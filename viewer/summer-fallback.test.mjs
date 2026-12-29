@@ -74,11 +74,11 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
     changed[6]=["new survey"];
     assert.equal(cityFallback(changed),null);
   }
-  // These six new models retire two gable and four flat estimates.
-  for (const row of [3258,5000,5054,5123,5140,5913]) {
+  // These eight new models retire three gable and five flat estimates.
+  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912]) {
     const b = B.find(candidate => candidate[4] === row);
     assert.ok(houseLook(b), "loaded model for " + row);
     assert.equal(cityFallback(b, districtStudy(b)), null);
   }
-  assert.deepEqual(counts,{gable:601, inset:535, study:63, mansard:7,shed:1,gambrel:3,hip:1});
+  assert.deepEqual(counts,{gable:600, inset:534, study:63, mansard:7,shed:1,gambrel:3,hip:1});
 });

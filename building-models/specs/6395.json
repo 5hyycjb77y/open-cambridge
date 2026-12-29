@@ -1,0 +1,1037 @@
+{
+ "address": "434 Windsor St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6395,
+ "lot": "80-87",
+ "building_id": "418-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766011.7480596225,
+   2960688.428189271
+  ],
+  "x_axis_deg": -22.35245458038433,
+  "z0_navd88_ft": 10.400241666666533
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3721.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:00:38 GMT",
+    "sha256": "7a5f20becbc4e983cc5908e16358d81782d9c68fd274abc5f8269b52ad33f9b1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3721",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Stucco"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2644"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 737,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.982,
+   "over_3ft": 0.014,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 737,
+   "covered": 1.0,
+   "median_ft": 0.19,
+   "bias_ft": -0.06,
+   "within_1ft": 0.938,
+   "over_3ft": 0.031
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1368,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 24,
+   "photo": 41,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1146098078996074,
+    -1.0191718844579971,
+    1.1662006966078866,
+    -69.36872412818266,
+    -8.234750336887581,
+    4.156695733919087,
+    1394.2987278272994
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.5198905437068224,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "434 Windsor St",
+  "notes": [
+   "Match: the photo shows a two-story stucco house with a bay on the left and a hipped hood over two doors on the right. The laser has the hood at the same place and the flat roof at 24.7 ft, and the City outline has the same bay and is the only building on lot 80-87. The camera was solved from two cornice corners, one hood corner and the front and back eave corners of the brick house next door, with a median miss of about 3.5 px. The top of the hood and the wall behind it then land within about half a foot of the laser, although they were not used.",
+   "The left door has the number 436. The City address list gives this building both 434 and 436 Windsor St.",
+   "Two copies of the same picture were available. Their server dates are May 2019 and February 2021. The trees are bare. Nothing in it differs from the 2021 laser scan."
+  ],
+  "unresolved": [
+   "The right, left and back walls are not in the photo. They are left plain, but they are not known to be blank. The shallow bay on the left side comes from the City outline.",
+   "A tree trunk hides the middle of the front bay. The right edge of the lower front window and the inner edges of the two windows on the right slant are guesses.",
+   "The steps to the doors are hidden by bins. They are drawn at the right end, which is a guess.",
+   "The thickness of the roof edge and the shape of the hood brackets are simplified. The band between the floors is left out.",
+   "The two boxes on the roof come from laser returns only. Their materials are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.6,
+    12.0,
+    24.4
+   ],
+   "A.fr": [
+    -29.6,
+    -12.5,
+    24.4
+   ],
+   "A.bl": [
+    31.4,
+    12.0,
+    24.4
+   ],
+   "A.br": [
+    31.4,
+    -12.5,
+    24.4
+   ],
+   "c1.fl": [
+    18.1,
+    7.3,
+    31.6
+   ],
+   "c1.fr": [
+    18.1,
+    2.4,
+    31.6
+   ],
+   "c1.bl": [
+    24.0,
+    7.3,
+    31.6
+   ],
+   "c1.br": [
+    24.0,
+    2.4,
+    31.6
+   ],
+   "c2.fl": [
+    -10.0,
+    4.6,
+    27.6
+   ],
+   "c2.fr": [
+    -10.0,
+    -0.5,
+    27.6
+   ],
+   "c2.bl": [
+    -4.7,
+    4.6,
+    27.6
+   ],
+   "c2.br": [
+    -4.7,
+    -0.5,
+    27.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1086,
+      98,
+      -31.3,
+      -12.5,
+      24.8
+     ],
+     [
+      396,
+      117,
+      -33.9,
+      7.3,
+      24.8
+     ],
+     [
+      1071,
+      534,
+      -32,
+      -11.4,
+      12
+     ],
+     [
+      1231,
+      347,
+      -20,
+      -18,
+      20.9
+     ],
+     [
+      1100,
+      588,
+      28.3,
+      -17.9,
+      20.6
+     ]
+    ],
+    "edges": [
+     [
+      1042,
+      181,
+      1087,
+      849,
+      -28.8,
+      -11.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -28.8,
+     30.4,
+     -11.2,
+     11.9
+    ],
+    "top": 23.5,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "main walls inside the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -28.5,
+      11.9
+     ],
+     [
+      -28.8,
+      11.9
+     ],
+     [
+      -32.1,
+      7
+     ],
+     [
+      -32.1,
+      1.3
+     ],
+     [
+      -28.8,
+      -2.9
+     ],
+     [
+      -28.5,
+      -2.9
+     ]
+    ],
+    "top": 23.5,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "front bay, City outline adjusted to the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     [
+      -15,
+      11.700000000000001
+     ],
+     [
+      -15,
+      11.9
+     ],
+     [
+      -11.6,
+      13.3
+     ],
+     [
+      -6.9,
+      13.3
+     ],
+     [
+      -3.1,
+      11.9
+     ],
+     [
+      -3.1,
+      11.700000000000001
+     ]
+    ],
+    "top": 23.5,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "shallow bay on the left side, from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     [
+      -30.2,
+      13.1
+     ],
+     [
+      -33.9,
+      7.4
+     ],
+     [
+      -33.9,
+      0.8
+     ],
+     [
+      -31.2,
+      -2.8
+     ],
+     [
+      -31.2,
+      -12.5
+     ],
+     [
+      31.7,
+      -12.5
+     ],
+     [
+      31.7,
+      13.1
+     ],
+     [
+      -1.8,
+      13.1
+     ],
+     [
+      -6,
+      14.6
+     ],
+     [
+      -11.8,
+      14.6
+     ],
+     [
+      -15.8,
+      13.1
+     ]
+    ],
+    "z": [
+     23.4,
+     23.8
+    ],
+    "material": "maroon",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 1",
+    "area": [
+     [
+      -15.8,
+      13.1
+     ],
+     [
+      -15.2,
+      13.32
+     ],
+     [
+      4.63,
+      -12.5
+     ],
+     [
+      -31.2,
+      -12.5
+     ],
+     [
+      -31.2,
+      -2.8
+     ],
+     [
+      -33.9,
+      0.8
+     ],
+     [
+      -33.9,
+      7.4
+     ],
+     [
+      -30.2,
+      13.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0276,
+       -0.0212,
+       23.7128
+      ]
+     ]
+    },
+    "material": "maroon",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 23.7,
+    "thick": 0.2,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 2",
+    "area": [
+     [
+      31.7,
+      13.1
+     ],
+     [
+      31.7,
+      -12.5
+     ],
+     [
+      -9.21,
+      -12.5
+     ],
+     [
+      0.16,
+      13.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0235,
+       -0.0086,
+       23.9589
+      ]
+     ]
+    },
+    "material": "maroon",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 23.7,
+    "thick": 0.2,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 3",
+    "area": [
+     [
+      -15.8,
+      13.1
+     ],
+     [
+      -11.8,
+      14.6
+     ],
+     [
+      -6.0,
+      14.6
+     ],
+     [
+      -1.8,
+      13.1
+     ],
+     [
+      31.7,
+      13.1
+     ],
+     [
+      31.7,
+      -2.28
+     ],
+     [
+      -31.75,
+      -2.06
+     ],
+     [
+      -33.9,
+      0.8
+     ],
+     [
+      -33.9,
+      7.4
+     ],
+     [
+      -30.2,
+      13.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0002,
+       0.0576,
+       23.9751
+      ]
+     ]
+    },
+    "material": "maroon",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 23.7,
+    "thick": 0.2,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 4",
+    "area": [
+     [
+      31.7,
+      -12.5
+     ],
+     [
+      -31.2,
+      -12.5
+     ],
+     [
+      -31.2,
+      -2.8
+     ],
+     [
+      -32.38,
+      -1.23
+     ],
+     [
+      31.7,
+      0.29
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0018,
+       -0.0762,
+       23.8147
+      ]
+     ]
+    },
+    "material": "maroon",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 23.7,
+    "thick": 0.2,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     18.4,
+     23.8,
+     2.7,
+     7
+    ],
+    "z": [
+     23.9,
+     31.2
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "chimney 2",
+    "area": [
+     -10,
+     -5,
+     -0.2,
+     4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.17,
+       0,
+       28.55
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 23.8,
+    "note": "low box on the roof, top fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -31.6,
+     -28.7,
+     -11.1,
+     -1.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.94,
+       0,
+       41.75
+      ],
+      [
+       0,
+       -0.93,
+       10.35
+      ],
+      [
+       0,
+       0.93,
+       22.35
+      ]
+     ]
+    },
+    "material": "maroon",
+    "roof": "hood",
+    "overhang": [
+     0.2,
+     0,
+     0.2,
+     0.2
+    ],
+    "base": 11.4,
+    "note": "hipped roof over the doors, laser returns and photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -30.6,
+     -28.75,
+     -2.75,
+     -2.25
+    ],
+    "z": [
+     10.2,
+     11.5
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left foot",
+    "area": [
+     -29.4,
+     -28.75,
+     -2.75,
+     -2.25
+    ],
+    "z": [
+     7.8,
+     10.3
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -30.6,
+     -28.75,
+     -10.95,
+     -10.45
+    ],
+    "z": [
+     10.2,
+     11.5
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right foot",
+    "area": [
+     -29.4,
+     -28.75,
+     -10.95,
+     -10.45
+    ],
+    "z": [
+     7.8,
+     10.3
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame left",
+    "area": [
+     -28.92,
+     -28.75,
+     -3.3,
+     -3
+    ],
+    "z": [
+     2.6,
+     9.9
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame middle",
+    "area": [
+     -28.92,
+     -28.75,
+     -7.2,
+     -5.35
+    ],
+    "z": [
+     2.6,
+     9.9
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame right",
+    "area": [
+     -28.92,
+     -28.75,
+     -9.9,
+     -9.55
+    ],
+    "z": [
+     2.6,
+     9.9
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame top",
+    "area": [
+     -28.92,
+     -28.75,
+     -9.9,
+     -3
+    ],
+    "z": [
+     9.4,
+     9.9
+    ],
+    "material": "maroon",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop",
+    "area": [
+     -32.4,
+     -28.7,
+     -10.7,
+     -2.2
+    ],
+    "z": [
+     "ground",
+     2.4
+    ],
+    "material": "stoop",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "stoop steps",
+    "wall": "right",
+    "at": -10.7,
+    "z": 2.4,
+    "span": [
+     -32.2,
+     -29
+    ],
+    "count": 4,
+    "material": "stoop",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail front",
+    "line": [
+     [
+      -32.2,
+      -2.4,
+      2.4
+     ],
+     [
+      -32.2,
+      -10.5,
+      2.4
+     ]
+    ],
+    "h": 3.2,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail left",
+    "line": [
+     [
+      -32.2,
+      -2.4,
+      2.4
+     ],
+     [
+      -29.1,
+      -2.4,
+      2.4
+     ]
+    ],
+    "h": 3.2,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay window lower",
+    "wall": "front",
+    "at": -32.1,
+    "box": [
+     3.4,
+     6.25,
+     4.65,
+     10.15
+    ],
+    "trim": "stone",
+    "lintel": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -28.8,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     798,
+     649,
+     876,
+     868
+    ],
+    "from": "photo",
+    "glass_from": 0.35
+   },
+   {
+    "type": "door",
+    "name": "front A door 2",
+    "wall": "front",
+    "at": -28.8,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     929,
+     654,
+     1022,
+     862
+    ],
+    "from": "photo",
+    "glass_from": 0.35
+   }
+  ],
+  "colors": {
+   "concrete": "#c6c3bd",
+   "trim": "#d9dade",
+   "maroon": "#5f2a33",
+   "hood": "#6a2c3a",
+   "frame": "#d9dade",
+   "door": "#c3c5c8",
+   "roof": "#9a9890",
+   "brick": "#8a5548",
+   "stone": "#8d4c42",
+   "stoop": "#6b3334",
+   "iron": "#26262a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      848,
+      287,
+      938,
+      455
+     ]
+    ],
+    "trim": "stone",
+    "lintel": 0.9,
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      454,
+      276,
+      542,
+      455
+     ],
+     [
+      665,
+      281,
+      726,
+      455
+     ],
+     [
+      652,
+      628,
+      725,
+      818
+     ],
+     [
+      336,
+      295,
+      386,
+      480
+     ],
+     [
+      318,
+      642,
+      372,
+      830
+     ]
+    ],
+    "trim": "stone",
+    "lintel": 0.9,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#5f2c2f"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#5f2c2f"
+   },
+   {
+    "on": "side bay",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#5f2c2f"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

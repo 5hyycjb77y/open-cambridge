@@ -1,0 +1,962 @@
+{
+ "address": "77 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6974,
+ "lot": "84-27",
+ "building_id": "377-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764914.2468647243,
+   2961105.2336092847
+  ],
+  "x_axis_deg": 155.24896773459938,
+  "z0_navd88_ft": 11.745383333333468
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/189096.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:36:35 GMT",
+    "sha256": "86c0c55aa908f3fcae097bf0c827297ebbfb805c86fed1faafb6ae51093d30c8"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/189096",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2214"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 899,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 899,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.11,
+   "within_1ft": 0.991,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1354,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 26,
+   "photo": 49,
+   "guess": 4
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2186923939612389,
+    -1.0951857695526128,
+    1.250935913227371,
+    -60.71487306058818,
+    -3.8399851825314557,
+    12.846187602863761,
+    1132.1150727479242
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.963244659200492,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "77 Tremont St",
+  "notes": [
+   "Match: number plates 75 and 77 beside the entry, and the City address list gives both numbers to this building. The angled bay at the left end, the straight wall to its right and the angled bay of the next house to the right all agree with City outlines and the laser.",
+   "The photo is undated, saved in 2019. The camera uses the foot of the left corner, two roof corners of the next house to the right, and five wall corners. It puts the eye about 13 ft up, which is too high for a person in the street, so depths are less certain than heights. A separate test with level siding lines moved most openings by less than half a foot.",
+   "The rear decks, their rails and the raised roof frames come from laser returns and City outlines."
+  ],
+  "unresolved": [
+   "The outline check scores 0.57 where 0.58 passes. Trees cover almost the whole top of the building in the photo, so there are few roof edges to compare. Wall corners, siding and openings line up by eye.",
+   "The three top floor bay windows are guesses, set at the height of the visible top floor pair. Only parts of their sills show through leaves. The tops of the visible top floor pair and of the left bay windows on the second floor are partly hidden too.",
+   "The right end of the photo misses the City wall by up to 1.5 ft at the ground, so the entry is drawn about 1 ft narrower than it looks. Entry depth and door position are estimates from a dark photo.",
+   "The left, right and back walls are unseen, not known to be blank. The laser has shelf-like returns about 1.5 ft deep on the right side near 6, 11, 16, 21, 26 and 31 ft. They could be a fire escape or shallow bays and are left out.",
+   "The two raised roof frames are drawn as skylights because the laser also returned from inside the building below them. That use is inferred. Deck posts are guesses and the deck stairs are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.7,
+    13.9,
+    35.9
+   ],
+   "A.fr": [
+    -24.7,
+    -14.1,
+    35.9
+   ],
+   "A.bl": [
+    25.3,
+    13.9,
+    35.9
+   ],
+   "A.br": [
+    25.3,
+    -14.1,
+    35.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      261,
+      1062,
+      -24.5,
+      14.1,
+      -0.3
+     ],
+     [
+      1270,
+      101,
+      -23.2,
+      -17,
+      33.1
+     ],
+     [
+      1470,
+      52,
+      -27.3,
+      -21.2,
+      32.95
+     ]
+    ],
+    "edges": [
+     [
+      261,
+      1022,
+      304,
+      591,
+      -24.5,
+      14.1
+     ],
+     [
+      378,
+      1022,
+      415,
+      566,
+      -26.7,
+      9.7
+     ],
+     [
+      576,
+      976,
+      594,
+      642,
+      -26.7,
+      3.8
+     ],
+     [
+      729,
+      886,
+      738,
+      615,
+      -24.5,
+      0
+     ],
+     [
+      1252,
+      1040,
+      1230,
+      615,
+      -24.6,
+      -15.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      25.3,
+      -14.1
+     ],
+     [
+      -21.8,
+      -14.1
+     ],
+     [
+      -21.8,
+      -15.6
+     ],
+     [
+      -24.5,
+      -15.6
+     ],
+     [
+      -24.5,
+      1
+     ],
+     [
+      25.3,
+      1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.0364,
+       35.64
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 12.2,
+    "note": "right half of a nearly flat roof that dips to the middle, plane fitted to laser returns; outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A left",
+    "area": [
+     [
+      -24.5,
+      1
+     ],
+     [
+      -24.5,
+      14.0
+     ],
+     [
+      25.3,
+      14.0
+     ],
+     [
+      25.3,
+      1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0015,
+       0.0383,
+       35.57
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 12.2,
+    "note": "left half of the roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "ground",
+    "area": [
+     [
+      25.3,
+      -14.1
+     ],
+     [
+      -21.8,
+      -14.1
+     ],
+     [
+      -21.8,
+      -15.6
+     ],
+     [
+      -24.5,
+      -15.6
+     ],
+     [
+      -24.5,
+      -13.85
+     ],
+     [
+      -17.0,
+      -13.85
+     ],
+     [
+      -17.0,
+      -7.2
+     ],
+     [
+      -24.5,
+      -7.2
+     ],
+     [
+      -24.5,
+      14.0
+     ],
+     [
+      25.3,
+      14.0
+     ]
+    ],
+    "top": 12.2,
+    "material": "wood",
+    "roof": "wood",
+    "overhang": 0,
+    "note": "ground floor walls around the open entry, which is read from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -24.3,
+      14.0
+     ],
+     [
+      -26.7,
+      9.7
+     ],
+     [
+      -26.7,
+      3.8
+     ],
+     [
+      -24.3,
+      0
+     ]
+    ],
+    "top": 36.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "three-story bay from the City footprint, roof height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "cornice",
+    "area": [
+     [
+      -24.8,
+      -15.9
+     ],
+     [
+      -23.6,
+      -15.9
+     ],
+     [
+      -23.6,
+      14.3
+     ],
+     [
+      -24.8,
+      14.3
+     ],
+     [
+      -27.0,
+      9.85
+     ],
+     [
+      -27.0,
+      3.65
+     ],
+     [
+      -24.8,
+      -0.15
+     ]
+    ],
+    "top": 36.2,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 34.3,
+    "note": "lower edge read from one gap in the leaves",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -20.5,
+     -16.95,
+     -13.85,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     3.1
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -17.0,
+    "box": [
+     -10.4,
+     -7.7,
+     3.1,
+     9.9
+    ],
+    "glass_from": 0.6,
+    "note": "door seen in shadow, depth estimated",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stair skylight",
+    "area": [
+     -7,
+     -1.5,
+     -13,
+     -9.3
+    ],
+    "z": [
+     35.6,
+     37.05
+    ],
+    "material": "glass",
+    "note": "raised frame in the laser; lower returns under it look like a stair seen through glass",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "room skylight",
+    "area": [
+     2.2,
+     6.8,
+     -10.6,
+     -6.8
+    ],
+    "z": [
+     35.5,
+     36.75
+    ],
+    "material": "glass",
+    "note": "raised frame in the laser; returns at 23.7 ft under it look like the third floor seen through glass",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear entry",
+    "area": [
+     25.2,
+     28.2,
+     10.4,
+     13.6
+    ],
+    "z": [
+     "ground",
+     13.2
+    ],
+    "material": "wood",
+    "note": "small rear projection, height from a few laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 1",
+    "area": [
+     25.2,
+     34,
+     -6.8,
+     5.4
+    ],
+    "z": [
+     2.9,
+     3.6
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 2",
+    "area": [
+     25.2,
+     34,
+     -6.8,
+     9.6
+    ],
+    "z": [
+     13.2,
+     13.8
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 3",
+    "area": [
+     25.2,
+     34,
+     -6.8,
+     5
+    ],
+    "z": [
+     23,
+     23.6
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      33.7,
+      -6.5
+     ],
+     [
+      33.7,
+      -0.8
+     ],
+     [
+      33.7,
+      4.8
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     23.2
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "deck post side",
+    "at": [
+     [
+      33.7,
+      9.3
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     13.3
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry step 1",
+    "area": [
+     -24.5,
+     -20.4,
+     -13.85,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     0.27
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step 2",
+    "area": [
+     -23.65,
+     -20.4,
+     -13.85,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     0.83
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step 3",
+    "area": [
+     -22.8,
+     -20.4,
+     -13.85,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     1.4
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step 4",
+    "area": [
+     -21.95,
+     -20.4,
+     -13.85,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     1.97
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step 5",
+    "area": [
+     -21.1,
+     -20.4,
+     -13.85,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     2.53
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck 1 rail 1",
+    "line": [
+     [
+      25.4,
+      -6.6,
+      3.6
+     ],
+     [
+      33.8,
+      -6.6,
+      3.6
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 1 rail 2",
+    "line": [
+     [
+      33.8,
+      -6.6,
+      3.6
+     ],
+     [
+      33.8,
+      5.2,
+      3.6
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 1 rail 3",
+    "line": [
+     [
+      33.8,
+      5.2,
+      3.6
+     ],
+     [
+      25.4,
+      5.2,
+      3.6
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 2 rail 1",
+    "line": [
+     [
+      25.4,
+      -6.6,
+      13.8
+     ],
+     [
+      33.8,
+      -6.6,
+      13.8
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 2 rail 2",
+    "line": [
+     [
+      33.8,
+      -6.6,
+      13.8
+     ],
+     [
+      33.8,
+      9.4,
+      13.8
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 2 rail 3",
+    "line": [
+     [
+      33.8,
+      9.4,
+      13.8
+     ],
+     [
+      25.4,
+      9.4,
+      13.8
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 3 rail 1",
+    "line": [
+     [
+      25.4,
+      -6.6,
+      23.6
+     ],
+     [
+      33.8,
+      -6.6,
+      23.6
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 3 rail 2",
+    "line": [
+     [
+      33.8,
+      -6.6,
+      23.6
+     ],
+     [
+      33.8,
+      4.8,
+      23.6
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck 3 rail 3",
+    "line": [
+     [
+      33.8,
+      4.8,
+      23.6
+     ],
+     [
+      25.4,
+      4.8,
+      23.6
+     ]
+    ],
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#6f91a6",
+   "trim": "#e6e8ec",
+   "frame": "#e6e8ec",
+   "door": "#5c2621",
+   "roof": "#77777a",
+   "red": "#6e2f2b",
+   "deck": "#8a8782",
+   "glass": "#46545f"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      312,
+      707,
+      371,
+      917
+     ],
+     [
+      435,
+      702,
+      548,
+      924
+     ],
+     [
+      611,
+      709,
+      710,
+      929
+     ],
+     [
+      347,
+      411,
+      409,
+      567
+     ],
+     [
+      467,
+      384,
+      569,
+      567
+     ],
+     [
+      632,
+      394,
+      720,
+      585
+     ],
+     [
+      385,
+      103,
+      428,
+      243
+     ],
+     [
+      489,
+      81,
+      593,
+      247
+     ],
+     [
+      645,
+      89,
+      744,
+      278
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      862,
+      408,
+      1088,
+      594
+     ],
+     [
+      869,
+      140,
+      1078,
+      291
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front ground",
+    "px": [
+     [
+      796,
+      766,
+      887,
+      855
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "ground",
+    "z": [
+     -5,
+     2.05
+    ],
+    "color": "#7a3b35"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     2.05
+    ],
+    "color": "#7a3b35"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

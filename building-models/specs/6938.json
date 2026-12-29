@@ -1,0 +1,790 @@
+{
+ "address": "16 Warren St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6938,
+ "lot": "36-250",
+ "building_id": "373-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767497.188639748,
+   2961090.7575645307
+  ],
+  "x_axis_deg": -9.349659167836132,
+  "z0_navd88_ft": 8.825441666666473
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2203.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:14:35 GMT",
+    "sha256": "411b1954d052e0f58dfbf9de5e9f35017014ea930103395304ab42161b2a3104"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2203",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "MXD THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2400"
+     ],
+     [
+      "Year Built",
+      "1989"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 244,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": -0.03,
+   "within_1ft": 0.951,
+   "over_3ft": 0.029,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 244,
+   "covered": 1.0,
+   "median_ft": 0.35,
+   "bias_ft": -0.29,
+   "within_1ft": 0.918,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 796,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 57,
+   "guess": 39
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0872357261508696,
+    -0.7102513762096535,
+    0.921244700001754,
+    -37.127910545589785,
+    -15.534927155705482,
+    5.550860935052611,
+    1079.9883757927098
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.796386244291302,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "16 Warren St",
+  "notes": [
+   "Match: 16 Warren St is the only building on lot 36-250. The photo shows three stories, three windows across, a level front eave and the entry at the right. The laser has the same level front eave at 27.7 ft and a 26 ft wide roof. The dry cleaner next door has the awning and sloping shed roof that the laser shows 2 ft to the right.",
+   "Camera: solved from three eave corners, the top of the awning next door, the ridge of the shed behind it and two wall corners. The front right eave corner is above the picture. Its mark is where the front and right roof edges meet when extended.",
+   "Camera check: heights on the front wall were not used. The window heads and sills on each floor and the door head come out level to within about 0.2 ft over 20 ft.",
+   "The awning and shed marks miss by 24 to 35 px, about 0.6 to 1 ft, because their ends are poorly marked in the laser.",
+   "The photo is undated. The copy on the server is from May 2019."
+  ],
+  "unresolved": [
+   "The left and back walls are not in the photo. Their windows are guesses.",
+   "The right wall is seen at a very steep angle with sun glare. Five windows were read in feet and could be off by a foot or more along the wall. A gate hides the first floor sills, so those copy the front. The third floor windows there are guesses.",
+   "The door is given in feet because its foot is below the picture. Its sill height and any step are guesses. Cars hide the foot of the front wall.",
+   "The mapped back steps are left out because no photo or laser return shows their form.",
+   "The chimney near the back is from a few laser returns at 33.5 ft. Its size and material are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.3,
+    13.1,
+    4.8
+   ],
+   "A.fr": [
+    -16.3,
+    -12.9,
+    4.8
+   ],
+   "A.bl": [
+    -9.8,
+    13.1,
+    4.8
+   ],
+   "A.br": [
+    -9.8,
+    -12.9,
+    4.8
+   ],
+   "A.r0": [
+    -13.1,
+    -10.9,
+    28.6
+   ],
+   "A.r1": [
+    -13.1,
+    11.2,
+    28.6
+   ],
+   "B.fl": [
+    -9.8,
+    13.1,
+    28.0
+   ],
+   "B.fr": [
+    -9.8,
+    -12.9,
+    28.1
+   ],
+   "B.bl": [
+    16.2,
+    13.1,
+    28.0
+   ],
+   "B.br": [
+    16.2,
+    -12.9,
+    28.1
+   ],
+   "c1.fl": [
+    -11.6,
+    4.2,
+    29.2
+   ],
+   "c1.fr": [
+    -11.6,
+    0.4,
+    29.2
+   ],
+   "c1.bl": [
+    -9.5,
+    4.2,
+    29.2
+   ],
+   "c1.br": [
+    -9.5,
+    0.4,
+    29.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      268,
+      282,
+      -17.3,
+      13.7,
+      27.7
+     ],
+     [
+      1241,
+      476,
+      16.8,
+      -13.8,
+      27.75
+     ],
+     [
+      1077,
+      -66,
+      -17.3,
+      -13.7,
+      27.7
+     ],
+     [
+      1332,
+      649,
+      -16.6,
+      -15.2,
+      10.5
+     ],
+     [
+      1324,
+      544,
+      -0.5,
+      -15.6,
+      17.7
+     ]
+    ],
+    "edges": [
+     [
+      318,
+      308,
+      257,
+      1114,
+      -15.7,
+      12.4
+     ],
+     [
+      1065,
+      144,
+      1182,
+      1178,
+      -15.7,
+      -12.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.7,
+     16.4,
+     -12.4,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.139,
+       29.63
+      ],
+      [
+       0,
+       -0.154,
+       29.8
+      ],
+      [
+       0.259,
+       -0.011,
+       32.0
+      ],
+      [
+       0.012,
+       0.021,
+       29.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.6,
+     0.4,
+     1.3,
+     1.3
+    ],
+    "note": "low roof with a ridge running back and a short slope to the front eave, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     11.5,
+     12.4,
+     0,
+     1.4
+    ],
+    "z": [
+     28.5,
+     33.4
+    ],
+    "material": "metal",
+    "note": "six laser returns at 33.5 ft, which the City peak height matches",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -15.799999999999999,
+     -15.299999999999999,
+     -12.5,
+     -11.8
+    ],
+    "z": [
+     1.7,
+     27.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -15.799999999999999,
+     -15.299999999999999,
+     11.8,
+     12.5
+    ],
+    "z": [
+     1.7,
+     27.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -15.819999999999999,
+     -15.6,
+     -11.8,
+     11.8
+    ],
+    "z": [
+     27,
+     27.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table right",
+    "area": [
+     -15.819999999999999,
+     -15.6,
+     -12.4,
+     -10.9
+    ],
+    "z": [
+     1.2,
+     1.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table left",
+    "area": [
+     -15.819999999999999,
+     -15.6,
+     -5.7,
+     12.4
+    ],
+    "z": [
+     1.2,
+     1.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry header",
+    "area": [
+     -15.95,
+     -15.6,
+     -10.95,
+     -5.85
+    ],
+    "z": [
+     6.75,
+     7.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap",
+    "area": [
+     -16.099999999999998,
+     -15.6,
+     -11.05,
+     -5.75
+    ],
+    "z": [
+     7.4,
+     7.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry jamb right",
+    "area": [
+     -15.899999999999999,
+     -15.6,
+     -10.85,
+     -10.4
+    ],
+    "z": [
+     0.3,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry jamb middle",
+    "area": [
+     -15.899999999999999,
+     -15.6,
+     -7.6,
+     -7.25
+    ],
+    "z": [
+     0.3,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry jamb left",
+    "area": [
+     -15.899999999999999,
+     -15.6,
+     -6.55,
+     -5.95
+    ],
+    "z": [
+     0.3,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sidelight panel",
+    "area": [
+     -15.819999999999999,
+     -15.6,
+     -7.25,
+     -6.55
+    ],
+    "z": [
+     0.3,
+     3.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sidelight head",
+    "area": [
+     -15.819999999999999,
+     -15.6,
+     -7.25,
+     -6.55
+    ],
+    "z": [
+     6.2,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sidelight",
+    "wall": "front",
+    "at": -15.7,
+    "box": [
+     -7.25,
+     -6.55,
+     3.4,
+     6.2
+    ],
+    "grid": [
+     1,
+     3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.7,
+    "box": [
+     -10.4,
+     -7.55,
+     0.35,
+     6.7
+    ],
+    "glass_from": 0.88,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry lamp",
+    "area": [
+     -16.3,
+     -15.799999999999999,
+     -9.05,
+     -8.55
+    ],
+    "z": [
+     7.0,
+     7.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "roof vent 1",
+    "at": [
+     [
+      2.5,
+      -1.1
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     28.6,
+     30.9
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "roof vent 2",
+    "at": [
+     [
+      8.2,
+      -1
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     28.6,
+     30.8
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "right side window 1",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     -14.5,
+     -11.5,
+     4.3,
+     9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 2",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     -5.4,
+     -2.4,
+     4.3,
+     9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 3",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     9.7,
+     12.7,
+     4.3,
+     9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 4",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     -4.4,
+     -1.4,
+     13.2,
+     18.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 5",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     9.7,
+     12.7,
+     13.2,
+     18.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 6",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     -4.4,
+     -1.4,
+     22,
+     27
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right side window 7",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     9.7,
+     12.7,
+     22,
+     27
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#cfc5a4",
+   "trim": "#e6e3d8",
+   "frame": "#3f4247",
+   "door": "#3a3f4b",
+   "roof": "#55565a",
+   "metal": "#8c8f92"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      354,
+      294,
+      415,
+      422
+     ],
+     [
+      572,
+      206,
+      666,
+      335
+     ],
+     [
+      812,
+      111,
+      943,
+      244
+     ],
+     [
+      332,
+      554,
+      401,
+      706
+     ],
+     [
+      567,
+      479,
+      668,
+      654
+     ],
+     [
+      831,
+      399,
+      974,
+      597
+     ],
+     [
+      316,
+      849,
+      385,
+      1039
+     ],
+     [
+      565,
+      812,
+      674,
+      1031
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.2
+    ],
+    "color": "#8f8d86"
+   }
+  ],
+  "blank": [
+   "right A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

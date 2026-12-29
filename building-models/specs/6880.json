@@ -1,0 +1,1149 @@
+{
+ "address": "395 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6880,
+ "lot": "80-5",
+ "building_id": "391-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765634.602791495,
+   2961043.333687487
+  ],
+  "x_axis_deg": 170.1614734324026,
+  "z0_navd88_ft": 10.662708333333333
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3673.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:36:45 GMT",
+    "sha256": "00b8ea1f3fde0a98354589cf00507331a254ba419725a0593581bf5771de680f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3673",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3480"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 853,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 853,
+   "covered": 1.0,
+   "median_ft": 0.57,
+   "bias_ft": -0.57,
+   "within_1ft": 0.774,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1133,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 94,
+   "guess": 63
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "0 openings off the wall, 2 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.494998773763366,
+    2.331383882492896,
+    -3.0325007364022634,
+    -54.726899938828275,
+    18.480126848958026,
+    4.676025424038736,
+    1292.2947999889702
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.399857953984355,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "395 Columbia St",
+  "notes": [
+   "Match: photo 3673 shows a detached three-story flat-roofed house whose doors carry the numbers 395 and 397. The City address list gives those two numbers to this building (391-5) and 395 1/2 and 397 1/2 to the house behind it (391-4, row 6889). The laser and City outline have the same bay right of center, door hood at the left, raised side roof edges at 32 ft and driveway on the left.",
+   "The windows on the left wall were placed with the solved camera from their edges, which the photo shows at a steep angle. The mailbox bank on that wall also shows in the photo of 389-391 Columbia St.",
+   "The photo is undated. It was on the City server by May 2019.",
+   "The windows on the left slanted side of the bay show in the photo. They are drawn at the heights of the front windows of the bay, which their sight lines support within about 0.3 ft; their width is a guess."
+  ],
+  "unresolved": [
+   "The right wall and the back are not in the photo. Their windows are guesses.",
+   "The right slanted side of the bay faces away from the camera. Its windows are repeated from the bay and are guesses.",
+   "Windows on the left wall are set in feet, good to about one foot. The rearmost ones on the second and third floors are the least certain, and the count could be one more or less.",
+   "The rooftop box at the back is in the laser only. The black pipe handrails and the chain-link fence are left out.",
+   "The gate fails on the two transom windows over the doors as an odd size. They really are about 1 ft tall in the photo, and only nine openings are read from photo boxes, so two are enough to fail it.",
+   "Windows on some slanted bay sides are seen in the photo, but the kit measured their heights up to about 1.5 ft off there. They are drawn at the heights of the front windows of the same bay instead, which the sight lines through the photo agree with to within about 1 ft. Their width is a guess.",
+   "Windows on some slanted bay sides are seen in the photo, but the kit measured their heights up to about 1.5 ft off there. They are drawn at the heights of the front windows of the same bay instead, which the sight lines through the photo agree with to within about 1 ft. Their width is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.2,
+    14.7,
+    32.0
+   ],
+   "A.fr": [
+    -20.2,
+    -14.8,
+    32.1
+   ],
+   "A.bl": [
+    21.3,
+    14.7,
+    30.1
+   ],
+   "A.br": [
+    21.3,
+    -14.8,
+    30.2
+   ],
+   "A.r0": [
+    -17.6,
+    -14.8,
+    32.0
+   ],
+   "A.r1": [
+    -18.6,
+    14.7,
+    31.9
+   ],
+   "d1.fl": [
+    16.8,
+    10.5,
+    35.7
+   ],
+   "d1.fr": [
+    16.8,
+    1.5,
+    36.6
+   ],
+   "d1.bl": [
+    20.6,
+    10.5,
+    35.7
+   ],
+   "d1.br": [
+    20.6,
+    1.5,
+    36.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      459,
+      62,
+      -20.6,
+      14.9,
+      32.1
+     ],
+     [
+      1253,
+      226,
+      -20.3,
+      -14.8,
+      32.2
+     ],
+     [
+      983,
+      111,
+      -23.2,
+      -1.8,
+      32.35
+     ],
+     [
+      373,
+      528,
+      21.3,
+      14.9,
+      31.95
+     ],
+     [
+      1126,
+      150,
+      -23.2,
+      -7.2,
+      32.35
+     ]
+    ],
+    "edges": [
+     [
+      489,
+      123,
+      462,
+      1169,
+      -19.75,
+      14.1
+     ],
+     [
+      1222,
+      265,
+      1346,
+      1083,
+      -19.75,
+      -14.05
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.75,
+     20.5,
+     -14.05,
+     14.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0507,
+       -0.0045,
+       31.047
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0,
+     0
+    ],
+    "note": "nearly flat roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "edge left",
+    "area": [
+     -19.75,
+     20.5,
+     12.9,
+     14.1
+    ],
+    "top": 32.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0.8,
+     0
+    ],
+    "base": 29,
+    "note": "raised roof edge along the side, level at 32 ft in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "edge right",
+    "area": [
+     -19.75,
+     20.5,
+     -14.05,
+     -12.9
+    ],
+    "top": 32.05,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0,
+     0.8
+    ],
+    "base": 29,
+    "note": "raised roof edge along the side, level at 32 ft in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stair head",
+    "area": [
+     17,
+     20.9,
+     1.7,
+     10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.115,
+       36.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.25,
+    "base": 29,
+    "note": "small rooftop box at the back, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -19.15,
+      -0.05
+     ],
+     [
+      -19.75,
+      -0.05
+     ],
+     [
+      -22.4,
+      -2.1
+     ],
+     [
+      -22.4,
+      -6.9
+     ],
+     [
+      -19.75,
+      -8.65
+     ],
+     [
+      -19.15,
+      -8.65
+     ]
+    ],
+    "top": 32.25,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "three-story bay, outline from the City footprint less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "fascia 1",
+    "area": [
+     [
+      -23.29,
+      -1.71
+     ],
+     [
+      -23.29,
+      -1.62
+     ],
+     [
+      -23.11,
+      -1.62
+     ],
+     [
+      -23.11,
+      -7.33
+     ],
+     [
+      -23.11,
+      -7.42
+     ],
+     [
+      -23.29,
+      -7.42
+     ]
+    ],
+    "z": [
+     31.35,
+     32.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia 2",
+    "area": [
+     [
+      -20.61,
+      0.41
+     ],
+     [
+      -20.53,
+      0.47
+     ],
+     [
+      -20.42,
+      0.33
+     ],
+     [
+      -23.14,
+      -1.78
+     ],
+     [
+      -23.22,
+      -1.83
+     ],
+     [
+      -23.33,
+      -1.69
+     ]
+    ],
+    "z": [
+     31.35,
+     32.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia 3",
+    "area": [
+     [
+      -20.64,
+      14.9
+     ],
+     [
+      -20.64,
+      14.99
+     ],
+     [
+      -20.46,
+      14.99
+     ],
+     [
+      -20.46,
+      0.34
+     ],
+     [
+      -20.46,
+      0.25
+     ],
+     [
+      -20.64,
+      0.25
+     ]
+    ],
+    "z": [
+     31.35,
+     32.03
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia 4",
+    "area": [
+     [
+      21.3,
+      14.99
+     ],
+     [
+      21.39,
+      14.99
+     ],
+     [
+      21.39,
+      14.81
+     ],
+     [
+      -20.55,
+      14.81
+     ],
+     [
+      -20.64,
+      14.81
+     ],
+     [
+      -20.64,
+      14.99
+     ]
+    ],
+    "z": [
+     31.35,
+     32.03
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia 5",
+    "area": [
+     [
+      -20.55,
+      -14.94
+     ],
+     [
+      -20.64,
+      -14.94
+     ],
+     [
+      -20.64,
+      -14.76
+     ],
+     [
+      21.3,
+      -14.76
+     ],
+     [
+      21.39,
+      -14.76
+     ],
+     [
+      21.39,
+      -14.94
+     ]
+    ],
+    "z": [
+     31.35,
+     32.03
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia 6",
+    "area": [
+     [
+      -20.64,
+      -9.08
+     ],
+     [
+      -20.64,
+      -8.99
+     ],
+     [
+      -20.46,
+      -8.99
+     ],
+     [
+      -20.46,
+      -14.85
+     ],
+     [
+      -20.46,
+      -14.94
+     ],
+     [
+      -20.64,
+      -14.94
+     ]
+    ],
+    "z": [
+     31.35,
+     32.03
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia 7",
+    "area": [
+     [
+      -23.25,
+      -7.41
+     ],
+     [
+      -23.32,
+      -7.36
+     ],
+     [
+      -23.23,
+      -7.21
+     ],
+     [
+      -20.5,
+      -9.01
+     ],
+     [
+      -20.43,
+      -9.05
+     ],
+     [
+      -20.52,
+      -9.21
+     ]
+    ],
+    "z": [
+     31.35,
+     32.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -21.45,
+     -19.75,
+     3.8,
+     14.2
+    ],
+    "base": 10.0,
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       19.25
+      ],
+      [
+       0,
+       -0.3,
+       14.95
+      ],
+      [
+       0,
+       0.3,
+       9.5
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0.05,
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "hood brackets",
+    "wall": "front",
+    "at": -19.75,
+    "span": [
+     4.75,
+     12.95
+    ],
+    "every": 8.2,
+    "out": 1.4,
+    "width": 0.4,
+    "z": [
+     7.9,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame 1",
+    "area": [
+     -19.93,
+     -19.75,
+     12.7,
+     13.95
+    ],
+    "z": [
+     1.5,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame 2",
+    "area": [
+     -19.93,
+     -19.75,
+     8.3,
+     9.8
+    ],
+    "z": [
+     1.5,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame 3",
+    "area": [
+     -19.93,
+     -19.75,
+     4.55,
+     5.45
+    ],
+    "z": [
+     1.5,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head 1",
+    "area": [
+     -19.87,
+     -19.75,
+     9.8,
+     12.7
+    ],
+    "z": [
+     8.58,
+     8.82
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head 2",
+    "area": [
+     -19.87,
+     -19.75,
+     5.45,
+     8.3
+    ],
+    "z": [
+     8.58,
+     8.82
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door sill",
+    "area": [
+     -20.9,
+     -19.75,
+     4.6,
+     13.6
+    ],
+    "z": [
+     "ground",
+     1.55
+    ],
+    "material": "sill",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -22.1,
+     -20.9,
+     4.2,
+     13.7
+    ],
+    "z": [
+     "ground",
+     1.1
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -22.1,
+    "z": 1.1,
+    "span": [
+     4.2,
+     13.7
+    ],
+    "count": 3,
+    "run": 1.0,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "meters",
+    "area": [
+     -20.2,
+     -19.75,
+     -12.2,
+     -9.4
+    ],
+    "z": [
+     3.1,
+     4.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "mailboxes",
+    "area": [
+     -13.7,
+     -9.5,
+     14.1,
+     14.549999999999999
+    ],
+    "z": [
+     3.0,
+     5.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "left wall first floor",
+    "wall": "left",
+    "at": 14.1,
+    "centers": [
+     -2.8,
+     9.9,
+     16.4
+    ],
+    "width": 2.8,
+    "z": [
+     3.9,
+     9.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "left wall second floor",
+    "wall": "left",
+    "at": 14.1,
+    "centers": [
+     -2.2,
+     4.3,
+     11.9,
+     16.9
+    ],
+    "width": 2.8,
+    "z": [
+     13.5,
+     18.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "left wall third floor",
+    "wall": "left",
+    "at": 14.1,
+    "centers": [
+     -2.2,
+     4.8,
+     12.6,
+     18.0
+    ],
+    "width": 2.8,
+    "z": [
+     23.0,
+     28.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "transom 1",
+    "wall": "front",
+    "at": -19.75,
+    "px": [
+     "photo-0",
+     524,
+     798,
+     623,
+     837
+    ],
+    "style": "casement",
+    "grid": [
+     3,
+     1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "transom 2",
+    "wall": "front",
+    "at": -19.75,
+    "px": [
+     "photo-0",
+     684,
+     801,
+     774,
+     839
+    ],
+    "style": "casement",
+    "grid": [
+     3,
+     1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 1",
+    "wall": "front",
+    "at": -19.75,
+    "px": [
+     "photo-0",
+     524,
+     847,
+     625,
+     1116
+    ],
+    "glass_from": 0.84,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 2",
+    "wall": "front",
+    "at": -19.75,
+    "px": [
+     "photo-0",
+     684,
+     848,
+     783,
+     1108
+    ],
+    "glass_from": 0.84,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "edge slope left",
+    "area": [
+     -19.75,
+     20.5,
+     11.9,
+     12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       19.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 29,
+    "note": "inner slope of the raised roof edge, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "edge slope right",
+    "area": [
+     -19.75,
+     20.5,
+     -12.9,
+     -11.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       19.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 29,
+    "note": "inner slope of the raised roof edge, from laser returns",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#9dbccb",
+   "trim": "#e3e3e8",
+   "frame": "#e3e3e8",
+   "door": "#5e1a18",
+   "roof": "#9a9a98",
+   "concrete": "#8b857c",
+   "brick": "#4a2522",
+   "sill": "#54646c",
+   "slate": "#8b8a88",
+   "metal": "#a9abad"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      604,
+      225,
+      694,
+      388
+     ],
+     [
+      606,
+      500,
+      700,
+      684
+     ]
+    ],
+    "trim": "casing",
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      1009,
+      245,
+      1102,
+      396
+     ],
+     [
+      1044,
+      512,
+      1147,
+      684
+     ],
+     [
+      1073,
+      817,
+      1182,
+      1012
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.7
+    ],
+    "color": "#4a2522"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     0.7
+    ],
+    "color": "#4a2522"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

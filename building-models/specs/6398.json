@@ -1,0 +1,708 @@
+{
+ "address": "5 Eighth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6398,
+ "lot": "34-12",
+ "building_id": "423-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767928.2069651901,
+   2960688.561998635
+  ],
+  "x_axis_deg": 170.26828523508303,
+  "z0_navd88_ft": 8.694208333333258
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1736.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:42:20 GMT",
+    "sha256": "ebaf505e09735e09614f154c89bc5a98c5be8128bec473658f41e6ba17c5f003"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1736.jpg",
+    "taken": "2018-12-04",
+    "server_date": "Wed, 24 Feb 2021 19:46:09 GMT",
+    "sha256": "67366b60578623939faa18319bbab46c356ae82b0100a12f7e2d46644e0168cf"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1736",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2382"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 422,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.02,
+   "within_1ft": 0.967,
+   "over_3ft": 0.028,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 422,
+   "covered": 0.865,
+   "median_ft": 0.11,
+   "bias_ft": -0.06,
+   "within_1ft": 0.986,
+   "over_3ft": 0.005
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 752,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 59,
+   "guess": 28
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.216257209410011,
+    0.44675746987333764,
+    -0.7011071467986125,
+    30.425024268134106,
+    -33.13956209572238,
+    3.66004838781047,
+    823.8395148644023
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 6.394767894640675,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "5 Eighth St",
+  "notes": [
+   "Match: 5 Eighth St stands behind the street buildings, so the photo is taken from the yard and shows the BACK and right sides. The laser has the same three-story block with a nearly flat roof and wide eaves, joined on the left by a low strip to a taller neighbor. The camera was solved from two roof corners, wall corners and one roof corner of that neighbor; the neighbor corner, before it was used, landed within about 15 px of its place in the photo.",
+   "The main photo is stamped 4 December 2018. A second one, stamped 26 September 2017, shows the same yard side with leaves.",
+   "The back porch, the fire escape and its stair were placed by projecting photo points onto planes. The two windows partly hidden by the porch post and by lens flare are placed in feet, helped by the 2017 photo."
+  ],
+  "unresolved": [
+   "The street side stands about 3 ft from the building in front and is in no photo. It is not known to be blank.",
+   "The left side is hidden by the next house.",
+   "The mapped height of the low strip on the left comes from the laser. What stands inside it is not visible.",
+   "Window sills read about half a foot higher at the far end, from small errors in the camera.",
+   "The open fire escape stair is drawn as a sloped slab. The depth of the platform and the side wall of the porch are guesses.",
+   "Small basement windows at ground level are left out. The whole photo is in shade, so the wall color is judged a little lighter than it looks."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.6,
+    21.5,
+    28.1
+   ],
+   "A.fr": [
+    -10.6,
+    -22.0,
+    28.1
+   ],
+   "A.bl": [
+    10.4,
+    21.5,
+    28.1
+   ],
+   "A.br": [
+    10.4,
+    -22.0,
+    28.1
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      67,
+      143,
+      -10.6,
+      -22.1,
+      29.4
+     ],
+     [
+      805,
+      257,
+      10.8,
+      17.2,
+      27.5
+     ],
+     [
+      802,
+      369,
+      9.2,
+      15.8,
+      18.6
+     ],
+     [
+      899,
+      231,
+      14.8,
+      22.7,
+      29.7
+     ]
+    ],
+    "edges": [
+     [
+      298,
+      24,
+      282,
+      748,
+      9.2,
+      -20.6
+     ],
+     [
+      106,
+      161,
+      88,
+      362,
+      -8.7,
+      -20.6
+     ],
+     [
+      790,
+      264,
+      802,
+      366,
+      9.2,
+      15.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -8.7,
+     9.2,
+     -20.6,
+     15.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.083,
+       -0.007,
+       28.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.9,
+     1.6,
+     1.4,
+     1.4
+    ],
+    "note": "nearly flat roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "link",
+    "area": [
+     -8.7,
+     9.2,
+     15.5,
+     21.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.004,
+       -0.111,
+       19.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low strip against the next house, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "link back",
+    "area": [
+     3.3,
+     9.2,
+     15.5,
+     21.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.54,
+       28.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.8,
+     0,
+     0
+    ],
+    "note": "small slope at the back of the low strip, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "porch roof",
+    "area": [
+     9.1,
+     14.7,
+     -8,
+     3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.29,
+       0,
+       13.6
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     9.1,
+     14.5,
+     -7.2,
+     0.3
+    ],
+    "z": [
+     "ground",
+     1.5
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      14.2,
+      -7
+     ],
+     [
+      14.2,
+      0
+     ],
+     [
+      9.5,
+      -7
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     1.4,
+     8.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch half wall",
+    "area": [
+     14.05,
+     14.35,
+     -6.8,
+     -0.2
+    ],
+    "z": [
+     1.4,
+     3.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch half wall left",
+    "area": [
+     9.2,
+     14.2,
+     -0.1,
+     0.2
+    ],
+    "z": [
+     1.4,
+     3.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "right",
+    "at": -7.2,
+    "z": 1.5,
+    "span": [
+     9.9,
+     14
+    ],
+    "count": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch stair rail",
+    "line": [
+     [
+      14.2,
+      -7.1,
+      1.5
+     ],
+     [
+      14.2,
+      -9.6,
+      0.2
+     ]
+    ],
+    "h": 2.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "back A window porch",
+    "wall": "back",
+    "at": 9.2,
+    "box": [
+     8.9,
+     11.2,
+     4,
+     8.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "back A window fire escape",
+    "wall": "back",
+    "at": 9.2,
+    "box": [
+     10,
+     12.1,
+     12.5,
+     17.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape floor",
+    "area": [
+     9.1,
+     12.2,
+     2.9,
+     13.4
+    ],
+    "z": [
+     11.1,
+     11.5
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape rail 1",
+    "line": [
+     [
+      12.1,
+      2.9,
+      11.5
+     ],
+     [
+      12.1,
+      13.3,
+      11.5
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape rail 2",
+    "line": [
+     [
+      9.2,
+      3,
+      11.5
+     ],
+     [
+      12.1,
+      3,
+      11.5
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fire escape stair",
+    "area": [
+     9.9,
+     12.2,
+     13.3,
+     22.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.24,
+       28
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "metal",
+    "note": "open stair drawn as one sloped slab",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape stair rail 1",
+    "line": [
+     [
+      12.1,
+      13.3,
+      11.5
+     ],
+     [
+      12.1,
+      22.1,
+      0.6
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape stair rail 2",
+    "line": [
+     [
+      10.05,
+      13.2,
+      11.4
+     ],
+     [
+      10.05,
+      22,
+      0.55
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#cfd1d3",
+   "trim": "#e4e4e4",
+   "frame": "#e4e4e4",
+   "door": "#dfe0e2",
+   "roof": "#8b8a88",
+   "metal": "#3a3a3d",
+   "deck": "#8a857e"
+  },
+  "openings": [
+   {
+    "on": "back A",
+    "px": [
+     [
+      380,
+      76,
+      435,
+      208
+     ],
+     [
+      484,
+      130,
+      532,
+      247
+     ],
+     [
+      603,
+      193,
+      640,
+      289
+     ],
+     [
+      692,
+      235,
+      723,
+      324
+     ],
+     [
+      740,
+      261,
+      770,
+      337
+     ],
+     [
+      382,
+      265,
+      440,
+      402
+     ],
+     [
+      492,
+      301,
+      540,
+      421
+     ],
+     [
+      612,
+      341,
+      651,
+      443
+     ],
+     [
+      704,
+      370,
+      737,
+      454
+     ],
+     [
+      378,
+      499,
+      441,
+      647
+     ],
+     [
+      495,
+      510,
+      547,
+      639
+     ],
+     [
+      715,
+      525,
+      752,
+      618
+     ]
+    ],
+    "door": [
+     [
+      633,
+      524,
+      685,
+      695
+     ]
+    ]
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.9
+    ],
+    "color": "#8b8a96"
+   }
+  ],
+  "blank": [
+   "right A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

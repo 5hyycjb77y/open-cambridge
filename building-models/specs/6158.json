@@ -1,0 +1,554 @@
+{
+ "address": "173 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6158,
+ "lot": "85-78",
+ "building_id": "385-52",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765108.5845113886,
+   2960542.9316196614
+  ],
+  "x_axis_deg": 157.2471682146129,
+  "z0_navd88_ft": 13.451416666666741
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4113.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:37:09 GMT",
+    "sha256": "60536f077647c356bc59c112262902d350958763d9974d018b5fcac73383e39c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4113",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "770"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 386,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.01,
+   "within_1ft": 0.984,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 386,
+   "covered": 1.0,
+   "median_ft": 0.84,
+   "bias_ft": -0.78,
+   "within_1ft": 0.593,
+   "over_3ft": 0.041
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 518,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 12,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1804119504710984,
+    -1.0617522450832397,
+    1.0910486864821936,
+    -82.48695169304912,
+    -19.405126906866712,
+    2.7653866285102713,
+    6291.567084877412
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 13.7718246501492,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "173 Elm St",
+  "notes": [
+   "Match: the photo looks past the corner of the house in front to a low shingled house. The laser has the same steep gable with its eave at 14 ft, the same break to a lean-to roof 9 ft from the back, and a brick building about 60 ft high right behind.",
+   "The camera was solved from three eave corners, two wall corners and the back corner of the house in front. It lands about 63 ft from this house, on the street side. Not used and still in place: the shingles end at a level 3 ft along the whole wall, and the far downspout stands where the laser has the end of the main roof.",
+   "A corner miss of 14 pixels is about 0.15 ft here, since the photo is zoomed in.",
+   "The photo has no date on it. The file is dated May 2019. No change from the laser is visible."
+  ],
+  "unresolved": [
+   "Only the right wall and about 3 ft of the front are in the photo. Windows on the front, left and back walls are guesses, not known to exist. The entry door was not seen and is not drawn.",
+   "The low addition on the left, the chimney and the small porch are not in the photo. The first two follow the laser and City outline. The porch is left out.",
+   "The lower part of the wall is red brick or painted block where seen on the right. It is carried around as a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.8,
+    6.4,
+    14.4
+   ],
+   "A.fr": [
+    -19.8,
+    -8.1,
+    14.1
+   ],
+   "A.bl": [
+    13.0,
+    6.4,
+    14.4
+   ],
+   "A.br": [
+    13.0,
+    -8.1,
+    14.1
+   ],
+   "A.r0": [
+    -19.8,
+    -0.7,
+    22.8
+   ],
+   "A.r1": [
+    13.0,
+    -0.7,
+    22.8
+   ],
+   "B.fl": [
+    13.0,
+    6.4,
+    13.1
+   ],
+   "B.fr": [
+    13.0,
+    -8.1,
+    13.1
+   ],
+   "B.bl": [
+    21.2,
+    6.4,
+    10.7
+   ],
+   "B.br": [
+    21.2,
+    -8.1,
+    10.7
+   ],
+   "B.r0": [
+    13.6,
+    -8.1,
+    13.1
+   ],
+   "B.r1": [
+    13.6,
+    6.4,
+    13.1
+   ],
+   "C.fl": [
+    -11.3,
+    11.4,
+    11.2
+   ],
+   "C.fr": [
+    -11.3,
+    6.4,
+    13.6
+   ],
+   "C.bl": [
+    -2.3,
+    11.4,
+    11.2
+   ],
+   "C.br": [
+    -2.3,
+    6.4,
+    13.6
+   ],
+   "C.r0": [
+    -11.3,
+    6.7,
+    13.5
+   ],
+   "C.r1": [
+    -2.3,
+    6.7,
+    13.5
+   ],
+   "c1.fl": [
+    -8.6,
+    -0.8,
+    25.4
+   ],
+   "c1.fr": [
+    -8.6,
+    -3.7,
+    25.4
+   ],
+   "c1.bl": [
+    -4.8,
+    -0.8,
+    25.4
+   ],
+   "c1.br": [
+    -4.8,
+    -3.7,
+    25.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      604,
+      49,
+      -19.8,
+      -8.1,
+      13.9
+     ],
+     [
+      1010,
+      389,
+      12,
+      -8.1,
+      13.8
+     ],
+     [
+      1074,
+      655,
+      21.3,
+      -8,
+      10.5
+     ]
+    ],
+    "edges": [
+     [
+      599,
+      135,
+      634,
+      1108,
+      -19.4,
+      -7.6
+     ],
+     [
+      1066,
+      658,
+      1084,
+      1114,
+      20.8,
+      -7.6
+     ],
+     [
+      332,
+      0,
+      370,
+      1182,
+      -30.6,
+      -7.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.4,
+     11.8,
+     -7.6,
+     6.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.24,
+       23.85
+      ],
+      [
+       0,
+       -1.24,
+       22.35
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0.2,
+     0.5,
+     0.5
+    ],
+    "note": "steep gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     11.7,
+     20.8,
+     -7.6,
+     6.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.36,
+       0,
+       18.2
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.2,
+     0.4
+    ],
+    "note": "lean-to at the back, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -10.9,
+     -2.7,
+     5.9,
+     11.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.45,
+       16.5
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0.4,
+     0.4,
+     0
+    ],
+    "note": "low addition on the left, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -8.6,
+     -4.8,
+     -3.7,
+     -0.8
+    ],
+    "z": [
+     16.8,
+     25.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "vent pipe",
+    "at": [
+     [
+      -6.3,
+      -7.8
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     3.6,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspouts",
+    "at": [
+     [
+      -19.2,
+      -7.7
+     ],
+     [
+      11.6,
+      -7.7
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     2.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#8c7d66",
+   "trim": "#e6e6e4",
+   "frame": "#e8e8ea",
+   "door": "#6a5a4a",
+   "roof": "#77747a",
+   "brick": "#7a3b3a",
+   "metal": "#999999"
+  },
+  "openings": [
+   {
+    "on": "right A",
+    "px": [
+     [
+      754,
+      508,
+      806,
+      709
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      887,
+      530,
+      931,
+      770
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      1018,
+      618,
+      1047,
+      821
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#7a3b3a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#7a3b3a"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#7a3b3a"
+   },
+   {
+    "on": "A",
+    "z": [
+     13.1,
+     14.4
+    ],
+    "color": "#dedcd6",
+    "wall": "right"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

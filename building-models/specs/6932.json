@@ -1,0 +1,680 @@
+{
+ "address": "76 Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6932,
+ "lot": "22-50",
+ "building_id": "393-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769097.7941862257,
+   2961074.285816624
+  ],
+  "x_axis_deg": -99.77680733709448,
+  "z0_navd88_ft": 9.153524999999881
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/955.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:56:12 GMT",
+    "sha256": "bd06257998b058d874eb4a320f31ae91f6e3e7d35b959d7c10c2e354ee408131"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/955.jpg",
+    "taken": "1980-01-01",
+    "server_date": "Wed, 24 Feb 2021 18:55:48 GMT",
+    "sha256": "612c28404c5831da414f879c3be671d926b3862e03792506c38a1df97ab5c244"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/955",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1880"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1604,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.0,
+   "within_1ft": 0.985,
+   "over_3ft": 0.012,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1604,
+   "covered": 1.0,
+   "median_ft": 0.57,
+   "bias_ft": -0.33,
+   "within_1ft": 0.978,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1085,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 34,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.30643266474266,
+    -0.7936613941629054,
+    0.8732658283675101,
+    -54.2994583566898,
+    -16.617211810538336,
+    6.814884792590584,
+    749.4100192688842
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.3245205547075822,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "76 Winter St",
+  "notes": [
+   "Match: the wall carries the number 76. The photos show a gable-front house with a flat canopy over a door at the right. The laser has the same ridge at 27.2 ft, eaves at 19.7 ft and canopy at 12.3 ft.",
+   "The camera is from the newer photo, on the assessor's site by February 2021. Its stamped date of 1980 is a camera default. The older photo, on the site by May 2019, shows the same house and paint in shade. The color is from the newer photo.",
+   "The camera uses the ridge, both roof corners, the two canopy corners and the foot of the right corner. The far end of the right eave was not used and misses by about 13 px of a 1300 px wide picture.",
+   "The rear part has a lower roof that falls to the back, as the laser shows."
+  ],
+  "unresolved": [
+   "The left side and the back are not readable in either photo. Their windows are guesses.",
+   "The right side is seen at a steep angle. Two windows were read there. The front upper one is partly hidden by an air conditioner and wires, so its sill is a guess. A strip of white trim below and behind it may be another window and is left out. Further windows near the back are too narrow in the photo to measure and are left out.",
+   "The small roof vent comes from two laser returns. It could be a pipe or a chimney.",
+   "The outside stairs the City maps on the right belong to the space between the houses, behind a fence, and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.4,
+    9.2,
+    20.8
+   ],
+   "A.fr": [
+    -27.4,
+    -10.8,
+    19.9
+   ],
+   "A.bl": [
+    26.6,
+    9.2,
+    20.8
+   ],
+   "A.br": [
+    26.6,
+    -10.8,
+    19.9
+   ],
+   "A.r0": [
+    -27.4,
+    -0.1,
+    27.0
+   ],
+   "A.r1": [
+    26.6,
+    -0.1,
+    27.0
+   ],
+   "B.fl": [
+    -27.4,
+    10.7,
+    19.9
+   ],
+   "B.fr": [
+    -27.4,
+    9.2,
+    19.9
+   ],
+   "B.bl": [
+    19.6,
+    10.7,
+    20.1
+   ],
+   "B.br": [
+    19.6,
+    9.2,
+    20.1
+   ],
+   "c1.fl": [
+    -14.0,
+    3.1,
+    29.3
+   ],
+   "c1.fr": [
+    -14.0,
+    1.3,
+    29.3
+   ],
+   "c1.bl": [
+    -11.9,
+    3.1,
+    29.3
+   ],
+   "c1.br": [
+    -11.9,
+    1.3,
+    29.3
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      463,
+      4,
+      -27.4,
+      -0.1,
+      27.2
+     ],
+     [
+      707,
+      105,
+      -27.4,
+      -10.9,
+      19.85
+     ],
+     [
+      280,
+      203,
+      -27.4,
+      10.9,
+      19.65
+     ],
+     [
+      698,
+      307,
+      -28.3,
+      -10.4,
+      12.25
+     ],
+     [
+      554,
+      320,
+      -28.3,
+      -4.6,
+      12.35
+     ],
+     [
+      718,
+      659,
+      -26.6,
+      -10.2,
+      -0.15
+     ]
+    ],
+    "edges": [
+     [
+      298,
+      236,
+      285,
+      544,
+      -26.6,
+      10.2
+     ],
+     [
+      698,
+      158,
+      720,
+      630,
+      -26.6,
+      -10.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.6,
+     19.0,
+     -10.2,
+     10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0019,
+       -0.6911,
+       27.13
+      ],
+      [
+       0.0005,
+       0.6836,
+       27.27
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.75,
+     0.6,
+     1.1,
+     1.1
+    ],
+    "note": "gable roof, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      18.8,
+      8.9
+     ],
+     [
+      27.4,
+      8.9
+     ],
+     [
+      27.4,
+      -6.3
+     ],
+     [
+      26.1,
+      -6.3
+     ],
+     [
+      26.1,
+      -10.1
+     ],
+     [
+      18.8,
+      -10.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2927,
+       0,
+       26.82
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "rear part under a lower roof falling to the back, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "right front window",
+    "wall": "right",
+    "at": -10.2,
+    "box": [
+     -21.7,
+     -19.3,
+     13.4,
+     17.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door canopy",
+    "area": [
+     -28.3,
+     -26.5,
+     -10.4,
+     -4.6
+    ],
+    "z": [
+     11.25,
+     12.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "canopy bracket left",
+    "area": [
+     -27.6,
+     -26.5,
+     -5.75,
+     -5.2
+    ],
+    "z": [
+     9.5,
+     11.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "canopy bracket right",
+    "area": [
+     -27.6,
+     -26.5,
+     -10.15,
+     -9.6
+    ],
+    "z": [
+     9.5,
+     11.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel low",
+    "area": [
+     -26.700000000000003,
+     -26.55,
+     -9.4,
+     -5.95
+    ],
+    "z": [
+     7.35,
+     8.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel top",
+    "area": [
+     -26.700000000000003,
+     -26.55,
+     -9.4,
+     -5.95
+    ],
+    "z": [
+     10.75,
+     11.3
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel left",
+    "area": [
+     -26.700000000000003,
+     -26.55,
+     -6.3,
+     -5.95
+    ],
+    "z": [
+     8.7,
+     10.75
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel right",
+    "area": [
+     -26.700000000000003,
+     -26.55,
+     -9.4,
+     -8.95
+    ],
+    "z": [
+     8.7,
+     10.75
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -13.8,
+     -12.1,
+     1.5,
+     2.9
+    ],
+    "z": [
+     22,
+     29.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent",
+    "area": [
+     11.3,
+     12.1,
+     -2.2,
+     -1.4
+    ],
+    "z": [
+     24,
+     29.7
+    ],
+    "material": "brick",
+    "note": "two laser returns at 29.7 ft",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "white rake boards",
+    "area": [
+     -27.3,
+     -26.55,
+     -11.1,
+     11.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0019,
+       -0.6911,
+       26.75
+      ],
+      [
+       0.0005,
+       0.6836,
+       26.9
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#3a5f80",
+   "panel": "#e8e2c8",
+   "trim": "#eceae6",
+   "frame": "#eef0f2",
+   "door": "#eceef0",
+   "roof": "#6f6e70",
+   "brick": "#7c4a3e",
+   "concrete": "#b9b6a4"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      447,
+      74,
+      499,
+      147
+     ],
+     [
+      358,
+      214,
+      414,
+      313
+     ],
+     [
+      532,
+      180,
+      607,
+      285
+     ],
+     [
+      355,
+      377,
+      412,
+      482
+     ]
+    ],
+    "door": [
+     [
+      603,
+      457,
+      678,
+      646
+     ]
+    ]
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      611,
+      365,
+      671,
+      406
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      777,
+      285,
+      788,
+      366
+     ],
+     [
+      788,
+      406,
+      796,
+      486
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 1": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#b9b6a4"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#b9b6a4"
+   }
+  ],
+  "blank": [
+   "front B",
+   "left B",
+   "right B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

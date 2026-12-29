@@ -1,0 +1,827 @@
+{
+ "address": "395 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6889,
+ "lot": "80-5",
+ "building_id": "391-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765578.932325653,
+   2961050.252554239
+  ],
+  "x_axis_deg": 160.12756096919983,
+  "z0_navd88_ft": 11.41730000000006
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0356_143816.JPG",
+    "taken": "2022-07-04",
+    "server_date": "Tue, 05 Jul 2022 03:32:52 GMT",
+    "sha256": "bfab91bdbeff084a2db5a08de6041ff8f1f42e33a0de0f54b8fe04607090ac2a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3673",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,799"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 667,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 667,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": -0.03,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 883,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 53,
+   "guess": 82
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "0 openings off the wall, 3 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.1127583684898699,
+    2.1113625227980326,
+    -3.1608425117516328,
+    -40.23574978649095,
+    11.667888108238358,
+    4.183397999632435,
+    1165.9921417131293
+   ],
+   "size": [
+    1600,
+    1067
+   ],
+   "median_px": 5.382999540681878,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "395 Columbia St",
+  "notes": [
+   "Match: the photo of July 4, 2022 shows the numbers 395 1/2 and 397 1/2 on the two doors, and data/addresses.csv gives both to building 391-4, this row. The bay on the left with the entry on the right, the rear wing on the left and the flat roof at 32 ft fit the City outline and the laser.",
+   "The camera was solved from three roof points, five wall corners of this house and the rear corner of the front house as modeled for row 6880. A corner of the left neighbor was not used: it is drawn 1 px from its place at the top of the photo and 11 px at mid height.",
+   "Marked boxes are the top left and bottom right corners of openings that lean in this steep view."
+  ],
+  "unresolved": [
+   "The three right slant windows of the bay are seen almost edge on, so their widths are set to a normal size.",
+   "Heights near the ground could be off by about half a foot: the ground is not in the photo, and the lowest reference point is the roof.",
+   "The right side, the back and most of the rear wing are not in the photo. Their windows are guesses.",
+   "The left side is seen at a very low angle. It has one window on each floor, whose near edge is measured at the same place on all three floors. The width is a guess.",
+   "The top of the photo cuts off two third-floor bay windows. Their tops are copied from the other third-floor windows.",
+   "Only the top of the front steps shows. Their place comes from the City map, their number and depth are guesses. The iron handrails, air conditioners and meters are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.8,
+    9.6,
+    32.0
+   ],
+   "A.fr": [
+    -18.8,
+    -14.4,
+    32.0
+   ],
+   "A.bl": [
+    17.7,
+    9.6,
+    32.0
+   ],
+   "A.br": [
+    17.7,
+    -14.4,
+    32.0
+   ],
+   "B.fl": [
+    0.7,
+    18.6,
+    32.4
+   ],
+   "B.fr": [
+    0.7,
+    9.6,
+    32.4
+   ],
+   "B.bl": [
+    17.7,
+    18.6,
+    32.4
+   ],
+   "B.br": [
+    17.7,
+    9.6,
+    32.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      858,
+      25,
+      -19.3,
+      -4.95,
+      32.3
+     ],
+     [
+      1088,
+      140,
+      -19.3,
+      -14.7,
+      32.3
+     ],
+     [
+      262,
+      220,
+      0.75,
+      8.65,
+      32.4
+     ]
+    ],
+    "edges": [
+     [
+      367,
+      0,
+      201,
+      1058,
+      -18.549999999999997,
+      8.6
+     ],
+     [
+      576,
+      0,
+      465,
+      1058,
+      -21.5,
+      5.2
+     ],
+     [
+      795,
+      0,
+      809,
+      1058,
+      -21.5,
+      -0.5
+     ],
+     [
+      838,
+      74,
+      855,
+      1058,
+      -18.4,
+      -4.6
+     ],
+     [
+      1066,
+      180,
+      1163,
+      1058,
+      -18.4,
+      -13.8
+     ],
+     [
+      1298,
+      1,
+      1553,
+      1065,
+      -36.98,
+      5.04
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -18.4,
+     -17.5,
+     -13.8,
+     8.6
+    ],
+    "top": 32.24,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.6,
+     0.9
+    ],
+    "note": "outer wall and level roof edge, height from laser returns, outline from the City footprint less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left wall",
+    "area": [
+     -18.4,
+     16.8,
+     7.699999999999999,
+     8.6
+    ],
+    "top": 32.24,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.6,
+     0.6,
+     0
+    ],
+    "note": "outer wall and level roof edge, height from laser returns, outline from the City footprint less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right wall",
+    "area": [
+     -18.4,
+     16.8,
+     -13.8,
+     -12.9
+    ],
+    "top": 32.24,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.6,
+     0,
+     0.9
+    ],
+    "note": "outer wall and level roof edge, height from laser returns, outline from the City footprint less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back wall",
+    "area": [
+     15.9,
+     16.8,
+     -13.8,
+     8.6
+    ],
+    "top": 32.24,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.9
+    ],
+    "note": "outer wall and level roof edge, height from laser returns, outline from the City footprint less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "core",
+    "area": [
+     -17.95,
+     16.35,
+     -13.350000000000001,
+     8.15
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0243,
+       0,
+       31.674
+      ],
+      [
+       0,
+       0,
+       32.24
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof dished toward the middle; one of four slopes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "slope left",
+    "area": [
+     -17.95,
+     16.35,
+     -13.350000000000001,
+     8.15
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0019,
+       0.0532,
+       31.775
+      ],
+      [
+       0,
+       0,
+       32.24
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof dished toward the middle; one of four slopes fitted together to laser returns",
+    "base": 30,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "slope right",
+    "area": [
+     -17.95,
+     16.35,
+     -13.350000000000001,
+     8.15
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0065,
+       -0.0585,
+       31.347
+      ],
+      [
+       0,
+       0,
+       32.24
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof dished toward the middle; one of four slopes fitted together to laser returns",
+    "base": 30,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "slope back",
+    "area": [
+     -17.95,
+     16.35,
+     -13.350000000000001,
+     8.15
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0256,
+       0,
+       31.657
+      ],
+      [
+       0,
+       0,
+       32.24
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof dished toward the middle; one of four slopes fitted together to laser returns",
+    "base": 30,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     1.4,
+     16.8,
+     8.299999999999999,
+     17.6
+    ],
+    "top": 32.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.6,
+     0.6,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -17.799999999999997,
+      8.55
+     ],
+     [
+      -18.549999999999997,
+      8.55
+     ],
+     [
+      -21.5,
+      5.2
+     ],
+     [
+      -21.5,
+      -0.5
+     ],
+     [
+      -18.4,
+      -4.6
+     ],
+     [
+      -17.799999999999997,
+      -4.6
+     ]
+    ],
+    "top": 32.24,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.85,
+    "note": "three-story bay, City outline less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left wall window 1",
+    "box": [
+     -4.7,
+     -2.0,
+     5.4,
+     10.7
+    ],
+    "wall": "left",
+    "at": 8.6,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall window 2",
+    "box": [
+     -4.7,
+     -2.0,
+     14.6,
+     19.7
+    ],
+    "wall": "left",
+    "at": 8.6,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall window 3",
+    "box": [
+     -4.7,
+     -2.0,
+     23.6,
+     28.9
+    ],
+    "wall": "left",
+    "at": 8.6,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay front window 3",
+    "wall": "front",
+    "at": -21.5,
+    "box": [
+     0.95,
+     3.55,
+     23.6,
+     28.8
+    ],
+    "note": "top of the window is cut off by the photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay slant window 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     23.6,
+     28.8
+    ],
+    "turn": [
+     -20.02,
+     6.88,
+     -41.4
+    ],
+    "note": "only the lower part is in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 395 1/2",
+    "wall": "front",
+    "at": -18.4,
+    "px": [
+     "photo-0",
+     900,
+     768,
+     991,
+     1055
+    ],
+    "glass_from": 0.8,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 397 1/2",
+    "wall": "front",
+    "at": -18.4,
+    "px": [
+     "photo-0",
+     1042,
+     778,
+     1129,
+     1046
+    ],
+    "glass_from": 0.8,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood",
+    "area": [
+     -21,
+     -18.2,
+     -13.2,
+     -4.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       17.2
+      ]
+     ]
+    },
+    "base": 10.4,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "hood brackets",
+    "wall": "front",
+    "at": -18.4,
+    "span": [
+     -13.0,
+     -4.7
+    ],
+    "every": 8.3,
+    "out": 2,
+    "width": 0.35,
+    "z": [
+     9.3,
+     10.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post left",
+    "area": [
+     -18.52,
+     -18.299999999999997,
+     -5.55,
+     -5.1
+    ],
+    "z": [
+     3.4,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post right",
+    "area": [
+     -18.52,
+     -18.299999999999997,
+     -13.75,
+     -12.95
+    ],
+    "z": [
+     3.1,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -19.4,
+    "z": 3.45,
+    "back": 1.0,
+    "span": [
+     -12.7,
+     -5.3
+    ],
+    "count": 6,
+    "run": 0.56,
+    "material": "deck",
+    "note": "place from the City map, floor height from the photo",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#86aabd",
+   "trim": "#cfd3d6",
+   "frame": "#dcdfe2",
+   "door": "#4d1013",
+   "roof": "#8d8d8b",
+   "deck": "#77746f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      935,
+      169,
+      1010,
+      334
+     ],
+     [
+      951,
+      428,
+      1035,
+      625
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      624,
+      238,
+      727,
+      495
+     ],
+     [
+      596,
+      667,
+      716,
+      988
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      394,
+      223,
+      455,
+      452
+     ],
+     [
+      322,
+      660,
+      385,
+      992
+     ],
+     [
+      806,
+      39,
+      832,
+      241
+     ],
+     [
+      812,
+      332,
+      833,
+      564
+     ],
+     [
+      818,
+      711,
+      839,
+      988
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [],
+  "blank": [
+   "front left wall",
+   "front right wall",
+   "left A",
+   "right A",
+   "left core",
+   "right core",
+   "front core",
+   "front back wall",
+   "front B",
+   "left left wall"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

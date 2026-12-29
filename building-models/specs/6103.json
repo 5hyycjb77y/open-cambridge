@@ -1,0 +1,844 @@
+{
+ "address": "171 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6103,
+ "lot": "85-97",
+ "building_id": "385-59",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765139.5592085171,
+   2960490.977709546
+  ],
+  "x_axis_deg": 156.2097117156231,
+  "z0_navd88_ft": 11.909424999999985
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/189048.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:13:02 GMT",
+    "sha256": "387b2ae167c3caddc2dfea5a96a9a627ee39923f20b63d9aa5f3f7fdf452b2f1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/189048",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "995"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 977,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.03,
+   "within_1ft": 0.981,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 977,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": -0.13,
+   "within_1ft": 0.983,
+   "over_3ft": 0.005
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1237,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "guess": 76,
+   "photo": 50
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1671981217087277,
+    -0.7502560069818219,
+    1.0528147018337655,
+    -57.16133180717997,
+    -19.1700584519491,
+    6.451454399837269,
+    1242.1997185970793
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.3448659062575463,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "171 Elm St",
+  "notes": [
+   "Match: 171 Elm St is the only building of any size on lot 85-97. The photo shows a flat-roofed three-story house with one canted bay at the left and a hood over the entry at the right. The laser and City outline have the same bay, the same roof and a porch outline at the same place. Five eave corners fit the photo with a median miss of 2 px of 1600.",
+   "Check not used to solve the camera: the top of the entry hood lands at 13.2 ft, the same as the laser returns there.",
+   "Right wall windows are seen almost edge on. They were read as pixels, turned into feet on that wall, and entered in feet. Bay windows were entered in feet because leaves hide their lower parts."
+  ],
+  "unresolved": [
+   "A tree hides the first and most of the second floor of the bay. On the bay, only the two top windows and part of one second-floor window are seen. The others are guesses copied from the floors above.",
+   "The left and back walls are not in the photo. Their windows are guesses. Window widths on the right wall are good to about a foot.",
+   "The entry door stands back in a paneled recess of unknown depth. It is drawn on the front wall, with the left panel as a flat board.",
+   "A fence and shrubs hide the foundation, so its color and height are guesses. The number of steps is approximate. The fence and the meters are left out. The date of the photo is not known."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.7,
+    13.7,
+    34.8
+   ],
+   "A.fr": [
+    -22.7,
+    -13.8,
+    34.8
+   ],
+   "A.bl": [
+    24.3,
+    13.7,
+    34.8
+   ],
+   "A.br": [
+    24.3,
+    -13.8,
+    34.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      412,
+      89,
+      -26.7,
+      9.0,
+      35.05
+     ],
+     [
+      578,
+      49,
+      -26.7,
+      1.7,
+      35.05
+     ],
+     [
+      735,
+      90,
+      -22.9,
+      -2,
+      35.05
+     ],
+     [
+      1077,
+      25,
+      -22.9,
+      -14.2,
+      35.05
+     ],
+     [
+      1188,
+      505,
+      24.4,
+      -14.2,
+      35.05
+     ]
+    ],
+    "edges": [
+     [
+      1054,
+      62,
+      1056,
+      1028,
+      -21.9,
+      -13.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -21.9,
+     24,
+     0,
+     12.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.047,
+       34.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.4,
+     1,
+     0
+    ],
+    "note": "flat roof draining to the middle, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -21.9,
+     24,
+     -13.2,
+     0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.045,
+       34.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.4,
+     0,
+     1
+    ],
+    "note": "flat roof draining to the middle, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay",
+    "area": [
+     [
+      -16.0,
+      -1.0
+     ],
+     [
+      -22.49,
+      -1.0
+     ],
+     [
+      -25.7,
+      2.12
+     ],
+     [
+      -25.7,
+      8.64
+     ],
+     [
+      -22.13,
+      12.95
+     ],
+     [
+      -16.0,
+      12.95
+     ]
+    ],
+    "top": 34.95,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "three-story canted bay, outline from the City footprint less the cornice",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof hatch",
+    "area": [
+     7.5,
+     16,
+     -5.9,
+     -1.9
+    ],
+    "base": 33.5,
+    "top": {
+     "planes": [
+      [
+       -0.28,
+       0,
+       39.8
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "sloped roof hatch, height and extent from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "inner slant first",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     5.5,
+     11.0
+    ],
+    "turn": [
+     -23.74,
+     0.21,
+     -314.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "outer slant first",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     5.9,
+     11.4
+    ],
+    "turn": [
+     -23.91,
+     10.79,
+     -39.64
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay front first",
+    "wall": "front",
+    "at": -25.7,
+    "box": [
+     3.6,
+     6.7,
+     5.9,
+     11.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "inner slant second",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     15.5,
+     20.900000000000002
+    ],
+    "turn": [
+     -23.74,
+     0.21,
+     -314.19
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "outer slant second",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     15.9,
+     21.3
+    ],
+    "turn": [
+     -23.91,
+     10.79,
+     -39.64
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay front second",
+    "wall": "front",
+    "at": -25.7,
+    "box": [
+     3.6,
+     6.7,
+     15.9,
+     21.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "inner slant third",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     24.8,
+     30.3
+    ],
+    "turn": [
+     -23.74,
+     0.21,
+     -314.19
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "outer slant third",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     25.2,
+     30.7
+    ],
+    "turn": [
+     -23.91,
+     10.79,
+     -39.64
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay front third",
+    "wall": "front",
+    "at": -25.7,
+    "box": [
+     3.6,
+     6.7,
+     25.2,
+     30.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right small third",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     -7.2,
+     -5.5,
+     27.7,
+     31.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right small second",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     -7.2,
+     -5.5,
+     17.9,
+     20.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right small first",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     -7.2,
+     -5.5,
+     8.9,
+     11.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right middle third",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     0.4,
+     3.2,
+     25.3,
+     30.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right middle second",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     0.4,
+     3.2,
+     15.8,
+     21.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right middle first",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     0.4,
+     3.2,
+     6.4,
+     11.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right rear third",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     13.4,
+     16.2,
+     25.5,
+     30.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right rear second",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     13.4,
+     16.2,
+     15.8,
+     21.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right rear first",
+    "wall": "right",
+    "at": -13.2,
+    "box": [
+     13.4,
+     16.2,
+     6.4,
+     11.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry frame right",
+    "area": [
+     -22.02,
+     -21.7,
+     -8.75,
+     -8.1
+    ],
+    "z": [
+     4.5,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frame left",
+    "area": [
+     -22.02,
+     -21.7,
+     -5.1,
+     -3.3
+    ],
+    "z": [
+     4.5,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frame head",
+    "area": [
+     -22.02,
+     -21.7,
+     -8.75,
+     -3.3
+    ],
+    "z": [
+     11.5,
+     12.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -24.7,
+     -21.7,
+     -10.4,
+     -2.9
+    ],
+    "z": [
+     12.6,
+     13.25
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -23.6,
+     -21.7,
+     -9.4,
+     -8.9
+    ],
+    "z": [
+     10.0,
+     12.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -23.6,
+     -21.7,
+     -3.2,
+     -2.7
+    ],
+    "z": [
+     10.0,
+     12.6
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry step",
+    "area": [
+     -23.6,
+     -21.7,
+     -8.6,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     4.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -23.6,
+    "z": 4.4,
+    "span": [
+     -8.4,
+     -3.4
+    ],
+    "count": 7,
+    "run": 0.7,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail right",
+    "line": [
+     [
+      -23.6,
+      -8.5,
+      4.4
+     ],
+     [
+      -27.6,
+      -8.5,
+      0.4
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail left",
+    "line": [
+     [
+      -23.6,
+      -3.3,
+      4.4
+     ],
+     [
+      -27.6,
+      -3.3,
+      0.4
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A right door 1",
+    "wall": "front",
+    "at": -21.9,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     794,
+     769,
+     871,
+     985
+    ],
+    "from": "photo",
+    "glass_from": 0.55
+   }
+  ],
+  "colors": {
+   "wood": "#e0d8b4",
+   "trim": "#e9e6d6",
+   "frame": "#eceae0",
+   "door": "#5a2e20",
+   "roof": "#8a8a88",
+   "deck": "#7a4a34",
+   "metal": "#9a9a98",
+   "concrete": "#8f8a80"
+  },
+  "openings": [
+   {
+    "on": "front A right",
+    "px": [
+     [
+      834,
+      201,
+      918,
+      338
+     ],
+     [
+      821,
+      459,
+      913,
+      615
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#a9a59a"
+   },
+   {
+    "on": "A right",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#a9a59a"
+   },
+   {
+    "on": "bay",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#a9a59a"
+   }
+  ],
+  "blank": [
+   "left bay",
+   "front bay",
+   "right A right",
+   "front A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

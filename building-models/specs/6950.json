@@ -1,0 +1,1255 @@
+{
+ "address": "15 Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6950,
+ "lot": "21-109",
+ "building_id": "379-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769593.6720481716,
+   2961085.4184131995
+  ],
+  "x_axis_deg": 70.46902379675159,
+  "z0_navd88_ft": 12.401549999999911
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/922.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:44:23 GMT",
+    "sha256": "4a22a633b17406b9c48da98beedcf611f7ad0d70dfe8c109ebb3558ac0915fb3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/922",
+    "exterior": [
+     [
+      "Style",
+      "INDUST-MFCTR"
+     ],
+     [
+      "Occupancy",
+      "WAREHOUSE"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3234"
+     ],
+     [
+      "Year Built",
+      "1944"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1097,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.03,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1097,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.08,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1570,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 60
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.5043393241500735,
+    -0.3061100086117737,
+    0.3699836973892395,
+    -25.734755351939935,
+    -63.35548948521951,
+    8.707829661016595,
+    1426.4795242383334
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.405164787272453,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "15 Winter St",
+  "notes": [
+   "Match: the photo shows a two-story painted block building at a street corner with a flat roof, a sharp-angled corner and a square chimney right at that corner. The City outline has the same skewed four sides, the laser has a flat roof at 21 ft and returns at 24.8 ft on that corner. A sign on the side gives the address 218 Monsignor O Brien Highway. Assessor record: two-story brick warehouse of 1944 on this lot.",
+   "The two street walls are not square to each other or to the plan, so windows and the door there cannot be pixel boxes. Their pixels were turned into feet with the solved camera on the true wall planes. Sills and heads of separate windows then agree within about 0.3 ft on each floor and on both walls, which was not fitted.",
+   "With the camera solved from roof corners and wall lines only, the two ground corners land 8 and 18 px (about 0.6 ft or less) from their laser heights.",
+   "The photo has no date stamp. Its server date is May 2019."
+  ],
+  "unresolved": [
+   "The gate reports almost no openings read. That is expected here: every opening is on a wall that is not square to the plan and is set in feet from its photo pixels, so the gate cannot test it. compare.png shows them on the photo.",
+   "The left end wall and the back are not in the photo. They are left plain because they are unseen, not known to be blank.",
+   "The first lower window on the front is partly hidden by a downpipe; its right edge is approximate.",
+   "Branches hide much of the two upper side windows. Their heads and sills follow the front windows.",
+   "Air conditioners, lamps and lettering are left out. A small porch and step in the City map on the back and side are not visible and are left out.",
+   "The roof color is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.0,
+    19.6,
+    21.1
+   ],
+   "A.fr": [
+    -14.0,
+    -23.9,
+    21.1
+   ],
+   "A.bl": [
+    10.5,
+    19.6,
+    21.1
+   ],
+   "A.br": [
+    10.5,
+    -23.9,
+    21.1
+   ],
+   "B.fl": [
+    10.5,
+    23.6,
+    21.1
+   ],
+   "B.fr": [
+    10.5,
+    2.1,
+    21.1
+   ],
+   "B.bl": [
+    17.5,
+    23.6,
+    21.1
+   ],
+   "B.br": [
+    17.5,
+    2.1,
+    21.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      725,
+      190,
+      -12.7,
+      -29.9,
+      20.8
+     ],
+     [
+      248,
+      429,
+      -21,
+      18.1,
+      20.65
+     ],
+     [
+      1256,
+      333,
+      10.1,
+      -24.5,
+      21.2
+     ],
+     [
+      710,
+      905,
+      -12.3,
+      -29.4,
+      2.6
+     ],
+     [
+      239,
+      773,
+      -20.6,
+      17.7,
+      1.9
+     ]
+    ],
+    "edges": [
+     [
+      733,
+      215,
+      710,
+      905,
+      -12.3,
+      -29.4
+     ],
+     [
+      253,
+      440,
+      239,
+      773,
+      -20.6,
+      17.7
+     ],
+     [
+      1255,
+      345,
+      1244,
+      940,
+      9.8,
+      -24.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.54,
+      17.77
+     ],
+     [
+      22.95,
+      25.3
+     ],
+     [
+      9.78,
+      -24.17
+     ],
+     [
+      -12.38,
+      -29.41
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0095,
+       0.0007,
+       21.04
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof falling slightly to the street, plane fitted to laser returns; walls set 0.4 ft inside the City roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof edge",
+    "area": [
+     [
+      -21,
+      18.1
+     ],
+     [
+      -12.7,
+      -29.9
+     ],
+     [
+      10.1,
+      -24.5
+     ],
+     [
+      23.5,
+      25.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0095,
+       0.0007,
+       21.02
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.55,
+     3.55,
+     13.05,
+     18.5
+    ],
+    "turn": [
+     -19.25,
+     10.33,
+     -350.19
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front upper window 1 sill",
+    "area": [
+     [
+      -19.8,
+      14.1
+     ],
+     [
+      -18.51,
+      6.61
+     ],
+     [
+      -18.9,
+      6.54
+     ],
+     [
+      -20.19,
+      14.03
+     ]
+    ],
+    "z": [
+     12.4,
+     13.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.7,
+     3.7,
+     13.05,
+     18.5
+    ],
+    "turn": [
+     -17.45,
+     -0.06,
+     -350.19
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front upper window 2 sill",
+    "area": [
+     [
+      -18.03,
+      3.85
+     ],
+     [
+      -16.68,
+      -3.94
+     ],
+     [
+      -17.08,
+      -4.0
+     ],
+     [
+      -18.42,
+      3.78
+     ]
+    ],
+    "z": [
+     12.4,
+     13.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.75,
+     3.75,
+     13.05,
+     18.5
+    ],
+    "turn": [
+     -15.66,
+     -10.46,
+     -350.19
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front upper window 3 sill",
+    "area": [
+     [
+      -16.24,
+      -6.5
+     ],
+     [
+      -14.88,
+      -14.38
+     ],
+     [
+      -15.27,
+      -14.45
+     ],
+     [
+      -16.63,
+      -6.57
+     ]
+    ],
+    "z": [
+     12.4,
+     13.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 4",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.75,
+     3.75,
+     13.05,
+     18.5
+    ],
+    "turn": [
+     -13.99,
+     -20.11,
+     -350.19
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front upper window 4 sill",
+    "area": [
+     [
+      -14.57,
+      -16.16
+     ],
+     [
+      -13.21,
+      -24.04
+     ],
+     [
+      -13.6,
+      -24.11
+     ],
+     [
+      -14.96,
+      -16.22
+     ]
+    ],
+    "z": [
+     12.4,
+     13.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -4.9,
+     4.9,
+     5.85,
+     8.6
+    ],
+    "turn": [
+     -19.11,
+     9.5,
+     -350.19
+    ],
+    "panes": 1,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front lower window 1 sill",
+    "area": [
+     [
+      -19.89,
+      14.59
+     ],
+     [
+      -18.13,
+      4.44
+     ],
+     [
+      -18.52,
+      4.37
+     ],
+     [
+      -20.28,
+      14.52
+     ]
+    ],
+    "z": [
+     5.2,
+     5.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -2.4,
+     2.4,
+     5.85,
+     8.6
+    ],
+    "turn": [
+     -17.18,
+     -1.64,
+     -350.19
+    ],
+    "panes": 1,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front lower window 2 sill",
+    "area": [
+     [
+      -17.53,
+      0.99
+     ],
+     [
+      -16.63,
+      -4.23
+     ],
+     [
+      -17.03,
+      -4.3
+     ],
+     [
+      -17.93,
+      0.92
+     ]
+    ],
+    "z": [
+     5.2,
+     5.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -2.6,
+     2.6,
+     5.85,
+     8.6
+    ],
+    "turn": [
+     -15.87,
+     -9.23,
+     -350.19
+    ],
+    "panes": 1,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front lower window 3 sill",
+    "area": [
+     [
+      -16.26,
+      -6.4
+     ],
+     [
+      -15.28,
+      -12.02
+     ],
+     [
+      -15.68,
+      -12.08
+     ],
+     [
+      -16.65,
+      -6.47
+     ]
+    ],
+    "z": [
+     5.2,
+     5.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 4",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -2.0,
+     2.0,
+     5.85,
+     8.6
+    ],
+    "turn": [
+     -14.52,
+     -17.01,
+     -350.19
+    ],
+    "panes": 1,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front lower window 4 sill",
+    "area": [
+     [
+      -14.81,
+      -14.78
+     ],
+     [
+      -14.04,
+      -19.21
+     ],
+     [
+      -14.44,
+      -19.28
+     ],
+     [
+      -15.2,
+      -14.84
+     ]
+    ],
+    "z": [
+     5.2,
+     5.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 5",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.9,
+     0.9,
+     5.85,
+     8.6
+    ],
+    "turn": [
+     -12.99,
+     -25.88,
+     -350.19
+    ],
+    "panes": 1,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front lower window 5 sill",
+    "area": [
+     [
+      -13.09,
+      -24.73
+     ],
+     [
+      -12.7,
+      -26.99
+     ],
+     [
+      -13.09,
+      -27.06
+     ],
+     [
+      -13.48,
+      -24.8
+     ]
+    ],
+    "z": [
+     5.2,
+     5.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.85,
+     3.85,
+     13.1,
+     18.5
+    ],
+    "turn": [
+     -5.25,
+     -27.72,
+     -256.68
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 1 sill",
+    "area": [
+     [
+      -9.26,
+      -28.57
+     ],
+     [
+      -1.28,
+      -26.68
+     ],
+     [
+      -1.19,
+      -27.07
+     ],
+     [
+      -9.17,
+      -28.96
+     ]
+    ],
+    "z": [
+     12.45,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.9,
+     3.9,
+     13.1,
+     18.5
+    ],
+    "turn": [
+     3.46,
+     -25.66,
+     -256.68
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 2 sill",
+    "area": [
+     [
+      -0.6,
+      -26.52
+     ],
+     [
+      7.47,
+      -24.61
+     ],
+     [
+      7.57,
+      -25.0
+     ],
+     [
+      -0.51,
+      -26.91
+     ]
+    ],
+    "z": [
+     12.45,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.9,
+     3.9,
+     4.35,
+     8.55
+    ],
+    "turn": [
+     -5.3,
+     -27.74,
+     -256.68
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 3 sill",
+    "area": [
+     [
+      -9.36,
+      -28.6
+     ],
+     [
+      -1.28,
+      -26.68
+     ],
+     [
+      -1.19,
+      -27.07
+     ],
+     [
+      -9.27,
+      -28.98
+     ]
+    ],
+    "z": [
+     3.7,
+     4.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 4",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -3.85,
+     3.85,
+     4.35,
+     8.55
+    ],
+    "turn": [
+     3.51,
+     -25.65,
+     -256.68
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 4 sill",
+    "area": [
+     [
+      -0.51,
+      -26.5
+     ],
+     [
+      7.47,
+      -24.61
+     ],
+     [
+      7.57,
+      -25.0
+     ],
+     [
+      -0.41,
+      -26.89
+     ]
+    ],
+    "z": [
+     3.7,
+     4.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front door opening",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.6,
+     1.6,
+     3.4,
+     9.9
+    ],
+    "turn": [
+     -13.65,
+     -22.04,
+     -350.19
+    ],
+    "panes": 1,
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door leaf",
+    "area": [
+     [
+      -13.51,
+      -20.94
+     ],
+     [
+      -13.06,
+      -23.56
+     ],
+     [
+      -13.33,
+      -23.6
+     ],
+     [
+      -13.78,
+      -20.99
+     ]
+    ],
+    "z": [
+     3.4,
+     5.8
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door side 1",
+    "area": [
+     [
+      -13.51,
+      -20.94
+     ],
+     [
+      -13.36,
+      -21.78
+     ],
+     [
+      -13.64,
+      -21.83
+     ],
+     [
+      -13.78,
+      -20.99
+     ]
+    ],
+    "z": [
+     5.8,
+     9.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door side 2",
+    "area": [
+     [
+      -13.12,
+      -23.16
+     ],
+     [
+      -13.06,
+      -23.56
+     ],
+     [
+      -13.33,
+      -23.6
+     ],
+     [
+      -13.4,
+      -23.21
+     ]
+    ],
+    "z": [
+     5.8,
+     9.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door head",
+    "area": [
+     [
+      -13.36,
+      -21.78
+     ],
+     [
+      -13.12,
+      -23.16
+     ],
+     [
+      -13.4,
+      -23.21
+     ],
+     [
+      -13.64,
+      -21.83
+     ]
+    ],
+    "z": [
+     8.9,
+     9.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     [
+      -11.9,
+      -28.75
+     ],
+     [
+      -10.0,
+      -28.3
+     ],
+     [
+      -10.28,
+      -26.72
+     ],
+     [
+      -12.17,
+      -27.17
+     ]
+    ],
+    "z": [
+     20.5,
+     24.0
+    ],
+    "material": "trim",
+    "note": "height from laser returns at 24.7 to 24.9 ft, width from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney cap",
+    "area": [
+     [
+      -11.95,
+      -28.82
+     ],
+     [
+      -12.24,
+      -27.13
+     ],
+     [
+      -10.23,
+      -26.65
+     ],
+     [
+      -9.93,
+      -28.35
+     ]
+    ],
+    "z": [
+     23.9,
+     24.8
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downpipe left",
+    "at": [
+     [
+      -18.4,
+      4.24
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     4.0,
+     20.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downpipe right",
+    "at": [
+     [
+      -12.81,
+      -28.08
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     8.5,
+     20.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "meter box",
+    "area": [
+     [
+      -12.72,
+      -27.15
+     ],
+     [
+      -12.5,
+      -28.43
+     ],
+     [
+      -13.14,
+      -28.54
+     ],
+     [
+      -13.36,
+      -27.26
+     ]
+    ],
+    "z": [
+     6.5,
+     8.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side sign",
+    "area": [
+     [
+      2.57,
+      -25.82
+     ],
+     [
+      9.77,
+      -24.12
+     ],
+     [
+      9.82,
+      -24.31
+     ],
+     [
+      2.62,
+      -26.02
+     ]
+    ],
+    "z": [
+     8.7,
+     11.7
+    ],
+    "material": "sign",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "concrete": "#83bbdc",
+   "trim": "#e6e9ea",
+   "frame": "#2d2c2b",
+   "door": "#eceeee",
+   "roof": "#8b8b88",
+   "metal": "#a9b0b0",
+   "sign": "#d5d7d5"
+  },
+  "openings": [],
+  "blank": [
+   "front A",
+   "right A",
+   "left A",
+   "back A"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

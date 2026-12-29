@@ -1,0 +1,999 @@
+{
+ "address": "25 Third St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6650,
+ "lot": "21-38",
+ "building_id": "400-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769724.51782625,
+   2960839.6856729193
+  ],
+  "x_axis_deg": 170.31173698341303,
+  "z0_navd88_ft": 24.540633333333393
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/184444.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:51:13 GMT",
+    "sha256": "51fe67d5e7af4f9b7127597ead1d22d32246ad08be5f084225e165c7cc709ec0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/184444",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "578"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1120,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 0.954,
+   "over_3ft": 0.024,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1120,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": 0.14,
+   "within_1ft": 0.926,
+   "over_3ft": 0.025
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1671,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 20,
+   "photo": 72
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9061319023770068,
+    -1.5094309374067933,
+    1.6682479249398272,
+    -58.64708635107655,
+    74.01444811964511,
+    10.997564099570159,
+    1559.7095140646834
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.815754622329994,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "25 Third St",
+  "notes": [
+   "Match: the door reads 25. The photo is dated 03/23/2017. It shows a brick gable front with a lower flat link and a taller house to its right, exactly the three parts the laser measures in this outline. The left wall of the top story over the link, at 39 ft, lands on its laser corners within about 10 px of 1600.",
+   "This outline is one half of the block: the brick house continues about 26 ft further back under another row. Its rear side windows and side dormer belong to that row and are left out. The tall chimney stands on the line between the two and is included; the laser filed it as vegetation at 37 ft, and the solved camera puts the photo chimney there within about half a foot without having used it."
+  ],
+  "unresolved": [
+   "The right part of the outline (19 Third St by the City address table) is outside the photo. Only the left wall of its top story shows. Its shape and roof are measured, but its walls are drawn plain because no photo shows them, not because they are known to be blank.",
+   "The back walls are not visible and are left plain.",
+   "Siding material on the right part is assumed to match the link.",
+   "The dormer on the right slope is from the laser; its face is not visible.",
+   "A wooden roof deck seen behind the link in 2017 is not modeled, since the 2021 laser shows no clear sign of it in this outline.",
+   "The entry recess depth and hood depth are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -6.1,
+    -7.9,
+    31.4
+   ],
+   "A.fr": [
+    -6.1,
+    -49.1,
+    31.8
+   ],
+   "A.bl": [
+    8.9,
+    -7.9,
+    31.4
+   ],
+   "A.br": [
+    8.9,
+    -49.1,
+    31.8
+   ],
+   "B.fl": [
+    -6.1,
+    9.7,
+    24.6
+   ],
+   "B.fr": [
+    -6.1,
+    -7.9,
+    24.6
+   ],
+   "B.bl": [
+    8.9,
+    9.7,
+    25.1
+   ],
+   "B.br": [
+    8.9,
+    -7.9,
+    25.1
+   ],
+   "C.fl": [
+    -6.1,
+    48.9,
+    25.0
+   ],
+   "C.fr": [
+    -6.1,
+    9.7,
+    25.3
+   ],
+   "C.bl": [
+    8.9,
+    48.9,
+    25.0
+   ],
+   "C.br": [
+    8.9,
+    9.7,
+    25.3
+   ],
+   "C.r0": [
+    -6.1,
+    28.8,
+    36.0
+   ],
+   "C.r1": [
+    8.9,
+    28.8,
+    36.0
+   ],
+   "D.fl": [
+    -9.1,
+    8.3,
+    24.3
+   ],
+   "D.fr": [
+    -9.1,
+    -9.1,
+    24.3
+   ],
+   "D.bl": [
+    -6.1,
+    8.3,
+    24.3
+   ],
+   "D.br": [
+    -6.1,
+    -9.1,
+    24.3
+   ],
+   "E.fl": [
+    -9.1,
+    48.9,
+    24.9
+   ],
+   "E.fr": [
+    -9.1,
+    8.3,
+    24.2
+   ],
+   "E.bl": [
+    -6.1,
+    48.9,
+    24.9
+   ],
+   "E.br": [
+    -6.1,
+    8.3,
+    24.2
+   ],
+   "E.r0": [
+    -9.1,
+    29.1,
+    36.4
+   ],
+   "E.r1": [
+    -6.1,
+    29.1,
+    36.4
+   ],
+   "F.fl": [
+    -9.6,
+    -14.6,
+    31.5
+   ],
+   "F.fr": [
+    -9.6,
+    -49.1,
+    31.6
+   ],
+   "F.bl": [
+    -6.1,
+    -14.6,
+    31.5
+   ],
+   "F.br": [
+    -6.1,
+    -49.1,
+    31.6
+   ],
+   "d1.fl": [
+    -5.9,
+    -4.6,
+    39.4
+   ],
+   "d1.fr": [
+    -5.9,
+    -16.5,
+    39.4
+   ],
+   "d1.bl": [
+    4.0,
+    -4.6,
+    39.4
+   ],
+   "d1.br": [
+    4.0,
+    -16.5,
+    39.4
+   ],
+   "d2.fl": [
+    1.6,
+    21.8,
+    32.8
+   ],
+   "d2.fr": [
+    1.6,
+    9.2,
+    32.8
+   ],
+   "d2.bl": [
+    8.8,
+    21.8,
+    32.8
+   ],
+   "d2.br": [
+    8.8,
+    9.2,
+    32.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1145,
+      124,
+      -9.5,
+      29.1,
+      36.5
+     ],
+     [
+      725,
+      322,
+      -9.5,
+      48.7,
+      25.2
+     ],
+     [
+      1434,
+      465,
+      -9.5,
+      8.9,
+      24.7
+     ],
+     [
+      1460,
+      286,
+      2.8,
+      -7.7,
+      39.2
+     ],
+     [
+      1598,
+      244,
+      -7,
+      -7.7,
+      39.8
+     ],
+     [
+      1418,
+      928,
+      -8.6,
+      9.6,
+      2.2
+     ]
+    ],
+    "edges": [
+     [
+      729,
+      363,
+      704,
+      917,
+      -8.6,
+      48
+     ],
+     [
+      1418,
+      486,
+      1415,
+      886,
+      -8.6,
+      9.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -8.6,
+     9.4,
+     9.6,
+     48
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0206,
+       0.5849,
+       19.28
+      ],
+      [
+       -0.0217,
+       -0.5767,
+       53.09
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.9,
+     0.6
+    ],
+    "base": 13,
+    "note": "gable, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C dormer",
+    "area": [
+     1.2,
+     7.5,
+     9.8,
+     25.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       30.75
+      ],
+      [
+       -0.62,
+       0,
+       36.1
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.5,
+     0,
+     0.2
+    ],
+    "base": 25,
+    "note": "gabled dormer on the right slope, from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -8.4,
+     9.1,
+     -9.2,
+     9.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.092,
+       0,
+       25.05
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0,
+     0,
+     0
+    ],
+    "note": "nearly flat link, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A front",
+    "area": [
+     -8.6,
+     9.1,
+     -48.3,
+     -15.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.071,
+       30.55
+      ],
+      [
+       0,
+       0.0729,
+       35.25
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "very low gable, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A link",
+    "area": [
+     -5.9,
+     9.1,
+     -15.4,
+     -9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.071,
+       30.55
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "penthouse",
+    "area": [
+     -6.9,
+     2.7,
+     -16.1,
+     -7.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.055,
+       0,
+       39.38
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0.15,
+    "base": 24,
+    "note": "top story over the link; laser height, left wall in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C low",
+    "area": [
+     [
+      -8.6,
+      9.6
+     ],
+     [
+      -8.6,
+      25.6
+     ],
+     [
+      -5.6,
+      25.6
+     ],
+     [
+      -5.6,
+      31.7
+     ],
+     [
+      -8.6,
+      31.7
+     ],
+     [
+      -8.6,
+      48
+     ],
+     [
+      9.4,
+      48
+     ],
+     [
+      9.4,
+      9.6
+     ]
+    ],
+    "top": 13.05,
+    "material": "brick",
+    "roof": "brick",
+    "overhang": 0,
+    "note": "ground floor with a recessed entry read from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     7.7,
+     10.3,
+     36.6,
+     40.3
+    ],
+    "z": [
+     28.5,
+     36.95
+    ],
+    "material": "brick",
+    "note": "from laser returns filed as vegetation; the photo shows the same chimney",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake boards",
+    "area": [
+     -9.56,
+     -9.2,
+     9.05,
+     48.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0206,
+       0.5849,
+       19.32
+      ],
+      [
+       -0.0217,
+       -0.5767,
+       53.13
+      ]
+     ]
+    },
+    "thick": 0.95,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pediment base",
+    "area": [
+     -9.4,
+     -8.6,
+     9,
+     48.7
+    ],
+    "z": [
+     24.1,
+     25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry landing",
+    "area": [
+     -6.4,
+     -5.6,
+     25.6,
+     31.7
+    ],
+    "z": [
+     "ground",
+     5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -6.4,
+    "z": 5,
+    "span": [
+     26.1,
+     31.2
+    ],
+    "count": 5,
+    "run": 0.55,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry posts",
+    "at": [
+     [
+      -8.55,
+      25.85
+     ],
+     [
+      -8.55,
+      31.45
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     2.1,
+     13
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry hood",
+    "area": [
+     -9.8,
+     -8.6,
+     24.6,
+     32.2
+    ],
+    "top": {
+     "planes": [
+      [
+       1.1,
+       0,
+       23.7
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "roof",
+    "note": "shingled hood; depth is a guess",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood base",
+    "area": [
+     -9.6,
+     -8.6,
+     24.8,
+     32
+    ],
+    "z": [
+     12.5,
+     12.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -5.6,
+    "px": [
+     "photo-0",
+     1073,
+     710,
+     1130,
+     864
+    ],
+    "glass_from": 0.88,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "air conditioner",
+    "area": [
+     -9.1,
+     -8.4,
+     -5.4,
+     -3.2
+    ],
+    "z": [
+     21,
+     22.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable air conditioner",
+    "area": [
+     -9.4,
+     -8.6,
+     26.9,
+     29.6
+    ],
+    "z": [
+     31,
+     32.4
+    ],
+    "material": "stone",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#a2524a",
+   "siding": "#e4dfd2",
+   "trim": "#f0f0ee",
+   "frame": "#f0f0ee",
+   "door": "#e8e8e6",
+   "roof": "#7d6c60",
+   "stone": "#c9c3b6"
+  },
+  "openings": [
+   {
+    "on": "front C",
+    "px": [
+     [
+      800,
+      379,
+      860,
+      527
+     ],
+     [
+      939,
+      406,
+      993,
+      539
+     ],
+     [
+      1103,
+      437,
+      1152,
+      558
+     ],
+     [
+      1243,
+      462,
+      1287,
+      578
+     ],
+     [
+      1333,
+      478,
+      1370,
+      581
+     ],
+     [
+      1006,
+      244,
+      1056,
+      357
+     ],
+     [
+      1204,
+      292,
+      1247,
+      394
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front C low",
+    "px": [
+     [
+      794,
+      655,
+      858,
+      798
+     ],
+     [
+      932,
+      665,
+      991,
+      802
+     ],
+     [
+      1239,
+      687,
+      1284,
+      806
+     ],
+     [
+      1335,
+      692,
+      1374,
+      807
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left C",
+    "px": [
+     [
+      631,
+      391,
+      665,
+      529
+     ],
+     [
+      549,
+      422,
+      582,
+      544
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left C low",
+    "px": [
+     [
+      623,
+      656,
+      657,
+      794
+     ],
+     [
+      542,
+      662,
+      572,
+      790
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1442,
+      514,
+      1467,
+      593
+     ],
+     [
+      1446,
+      708,
+      1471,
+      778
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1509,
+      544,
+      1563,
+      613
+     ],
+     [
+      1510,
+      714,
+      1563,
+      778
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "C",
+    "z": [
+     24.9,
+     45
+    ],
+    "color": "#e4dfd2"
+   },
+   {
+    "on": "C low",
+    "z": [
+     -5,
+     4.1
+    ],
+    "color": "#c9c3b6"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     5.85
+    ],
+    "color": "#c4c1bb"
+   },
+   {
+    "on": "A front",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#c4c1bb"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

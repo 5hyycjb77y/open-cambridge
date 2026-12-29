@@ -1,0 +1,3370 @@
+{
+ "address": "178 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6109,
+ "lot": "79-5",
+ "building_id": "434-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765254.6489184474,
+   2960488.9988227966
+  ],
+  "x_axis_deg": -22.583134999420817,
+  "z0_navd88_ft": 11.942233333333288
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3550.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:26:42 GMT",
+    "sha256": "34a663eab425fbb6dca017467570f36e51b516c9a4e5a1ceba16aab3bc328d6b"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3550.jpg",
+    "taken": "2020-04-01",
+    "server_date": "Wed, 24 Feb 2021 20:05:06 GMT",
+    "sha256": "96b1d4cfca7e0a4f00d6f0b9d28798cb1c5085e1ddd846116575ecb8c5f95907"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0141/IMG_3418_141900.JPG",
+    "taken": "",
+    "server_date": "Tue, 06 Mar 2018 02:11:34 GMT",
+    "sha256": "5e5ad51fef9716054562c7dfd51c4cff00c5acd5b8fb1c0cf9d9a08af40cc5ec"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3550",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1844,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 0.962,
+   "over_3ft": 0.018,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1844,
+   "covered": 1.0,
+   "median_ft": 0.29,
+   "bias_ft": 0.2,
+   "within_1ft": 0.986,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2277,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 30,
+   "photo": 177,
+   "guess": 30
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -2.4140179180812122,
+    2.1674031952802055,
+    -2.9820182584339427,
+    -80.55648742267913,
+    -5.701127863963483,
+    3.3905661170358923,
+    836.155414563724
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.35781793855168,
+   "renamed": {}
+  },
+  "photo-2": {
+   "cam": [
+    1.1033939287013461,
+    -0.6758255007214584,
+    0.9380374319843934,
+    -76.89256091526889,
+    -22.04540644070715,
+    5.789308893137735,
+    747.4686023292458
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.326279621118733,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "178 Elm St",
+  "notes": [
+   "Match: 178 Elm St is the only building on lot 79-5, and the number 178 is over the door in the newest photo. All three photos show a flat-roofed brick hall about 35 ft wide with a deep cornice. The laser and City outline have the same width, length and height.",
+   "Three photos were used. The front windows, stone bands and arches are read from the photo dated 1 April 2020, taken while the building was being rebuilt. The entry, the upper middle window and the right wall are read from the newest City photo (IMG_3418_141900), which shows the work finished. The older undated photo gives the left wall.",
+   "Date of the newest photo: its camera recorded 5 March 2018, 22:11. That cannot be right, because it is full daylight and the photo shows finished work that was still under way in April 2020. The City's file number falls between photos recorded in February and April 2022, so early 2022 is likely. This is inferred, not stated by the City.",
+   "The stone band heights used as marks were measured first in the older photo, with a camera solved only from the laser cornice corners, the laser roof line and the outline corners. A joint solve of the two older photos gave the same heights within 0.3 ft.",
+   "In the newest photo the ten band ends on the front wall fit the same heights and widths within 0.16 ft when the wall is flattened. Its solved camera is looser, up to about 0.35 ft off, probably from the wide lens, so the entry and right wall windows were measured on the flattened wall and set in feet instead of photo boxes.",
+   "The laser scan of spring 2021 shows two new open wells in the roof, about 13 ft deep."
+  ],
+  "unresolved": [
+   "The bottom of the entry door is hidden by a car. It is drawn down to the sidewalk.",
+   "The right wall is seen at a steep angle. Its near windows are good to about half a foot. The far column, about 58 ft back, is good to about 1.5 ft in height, so its rows are drawn level with the near ones. The last 10 ft of that wall, basement openings, vents and meters are left out.",
+   "The back wall is not visible. Its windows are guesses.",
+   "Three windows on the left wall come from the older photo, before the rebuilding, and may have changed. A tree hides the rest of that wall.",
+   "The arches are drawn with short straight pieces. The front basement windows, downspout, small wall fittings and back stairs are left out.",
+   "A rooftop unit is drawn from only three laser returns at about 44.6 ft.",
+   "The kit warns that window boxes do not sit on edges. With two cameras it compares the boxes drawn on the 2020 photo with the newest photo. Tested on the 2020 photo alone they score 0.77, above its limit of 0.60, and the check passes."
+  ],
+  "corners": {
+   "A.fl": [
+    -36.2,
+    17.3,
+    42.2
+   ],
+   "A.fr": [
+    -36.2,
+    -17.2,
+    41.6
+   ],
+   "A.bl": [
+    36.3,
+    17.3,
+    41.8
+   ],
+   "A.br": [
+    36.3,
+    -17.2,
+    41.2
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      223,
+      26,
+      -36.1,
+      18,
+      42.45
+     ],
+     [
+      231,
+      149,
+      -35.0,
+      17.2,
+      34.14
+     ],
+     [
+      213,
+      273,
+      -35.0,
+      17.2,
+      25.13
+     ],
+     [
+      191,
+      406,
+      -35.0,
+      17.2,
+      16.32
+     ],
+     [
+      180,
+      556,
+      -35.0,
+      17.2,
+      7.44
+     ],
+     [
+      778,
+      124,
+      -35.0,
+      -17.4,
+      34.14
+     ],
+     [
+      788,
+      255,
+      -35.0,
+      -17.4,
+      25.13
+     ],
+     [
+      802,
+      400,
+      -35.0,
+      -17.4,
+      16.32
+     ],
+     [
+      814,
+      564,
+      -35.0,
+      -17.4,
+      7.44
+     ]
+    ],
+    "edges": []
+   },
+   "photo-2": {
+    "marks": [
+     [
+      323.8,
+      283.5,
+      -35.0,
+      17.2,
+      34.14
+     ],
+     [
+      315.5,
+      383.4,
+      -35.0,
+      17.2,
+      25.13
+     ],
+     [
+      302.7,
+      494.7,
+      -35.0,
+      17.2,
+      16.32
+     ],
+     [
+      293.8,
+      615.0,
+      -35.0,
+      17.2,
+      7.44
+     ],
+     [
+      290.6,
+      638.7,
+      -35.0,
+      17.2,
+      6.15
+     ],
+     [
+      755.8,
+      158.1,
+      -35.0,
+      -17.4,
+      34.14
+     ],
+     [
+      773.1,
+      287.4,
+      -35.0,
+      -17.4,
+      25.13
+     ],
+     [
+      792.3,
+      435.8,
+      -35.0,
+      -17.4,
+      16.32
+     ],
+     [
+      812.2,
+      602.9,
+      -35.0,
+      -17.4,
+      7.44
+     ],
+     [
+      817.9,
+      634.9,
+      -35.0,
+      -17.4,
+      6.15
+     ],
+     [
+      309.1,
+      186.9,
+      -36.1,
+      18,
+      42.45
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -35.0,
+     10.7,
+     -17.4,
+     17.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.019,
+       0.025,
+       41.46
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low-slope roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     15.2,
+     36.2,
+     -17.4,
+     17.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.012,
+       0.023,
+       41.29
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low-slope roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "strip left",
+    "area": [
+     10.7,
+     15.2,
+     7.5,
+     17.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.012,
+       0.023,
+       41.29
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "strip middle",
+    "area": [
+     10.7,
+     15.2,
+     -4.3,
+     3.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.012,
+       0.023,
+       41.29
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "strip right",
+    "area": [
+     10.7,
+     15.2,
+     -17.4,
+     -8.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.012,
+       0.023,
+       41.29
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof well left",
+    "area": [
+     10.6,
+     15.3,
+     3.5,
+     7.6
+    ],
+    "top": 28.4,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "open well in the roof, floor height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof well right",
+    "area": [
+     10.6,
+     15.3,
+     -8.2,
+     -4.2
+    ],
+    "top": 28.4,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "open well in the roof, floor height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet front",
+    "area": [
+     -35.0,
+     -32.8,
+     -17.4,
+     17.2
+    ],
+    "top": 42.3,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet right",
+    "area": [
+     -35.0,
+     36.2,
+     -17.4,
+     -16.3
+    ],
+    "top": 42.25,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet back",
+    "area": [
+     35.2,
+     36.2,
+     -17.4,
+     17.2
+    ],
+    "top": 42.4,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit",
+    "area": [
+     -14.3,
+     -10.8,
+     -6.5,
+     -5.0
+    ],
+    "z": [
+     41,
+     44.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice base",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     17.2
+    ],
+    "z": [
+     38.1,
+     39.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice frieze",
+    "area": [
+     -35.4,
+     -34.8,
+     -17.4,
+     17.2
+    ],
+    "z": [
+     39.2,
+     41.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice top",
+    "area": [
+     -36.1,
+     -34.8,
+     -18.1,
+     17.9
+    ],
+    "z": [
+     41.3,
+     42.4
+    ],
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "cornice brackets",
+    "wall": "front",
+    "at": -35.35,
+    "span": [
+     -16,
+     15.8
+    ],
+    "every": 1.95,
+    "out": 0.6,
+    "width": 0.5,
+    "z": [
+     40.5,
+     41.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice end left",
+    "area": [
+     -35.85,
+     -34.8,
+     16.5,
+     17.7
+    ],
+    "z": [
+     37.9,
+     41.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice end right",
+    "area": [
+     -35.85,
+     -34.8,
+     -17.9,
+     -16.7
+    ],
+    "z": [
+     37.9,
+     41.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill band",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     17.2
+    ],
+    "z": [
+     24.75,
+     25.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 1 1",
+    "area": [
+     -35.25,
+     -34.8,
+     15.405255888325765,
+     15.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9865088171758623,
+       78.88818842966104
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 1 2",
+    "area": [
+     -35.25,
+     -34.8,
+     14.6,
+     15.405255888325765
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.068181818181816,
+       33.93061424434794
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 1 3",
+    "area": [
+     -35.25,
+     -34.8,
+     13.5,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2862184555514283,
+       22.513949149944285
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 1 4",
+    "area": [
+     -35.25,
+     -34.8,
+     12.4,
+     13.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2862184555514283,
+       14.78605085005572
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 1 5",
+    "area": [
+     -35.25,
+     -34.8,
+     11.594744111674235,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.068181818181816,
+       5.0897051534389135
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 1 6",
+    "area": [
+     -35.25,
+     -34.8,
+     11.3,
+     11.594744111674235
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9865088171758623,
+       -28.747549634087243
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 2 1",
+    "area": [
+     -35.25,
+     -34.8,
+     8.955255888325766,
+     9.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9865088171758623,
+       53.175206558876724
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 2 2",
+    "area": [
+     -35.25,
+     -34.8,
+     8.15,
+     8.955255888325766
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.068181818181816,
+       27.04084151707523
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 2 3",
+    "area": [
+     -35.25,
+     -34.8,
+     7.05,
+     8.15
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.28621845555142805,
+       20.66784011163757
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 2 4",
+    "area": [
+     -35.25,
+     -34.8,
+     5.95,
+     7.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2862184555514283,
+       16.632159888362434
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 2 5",
+    "area": [
+     -35.25,
+     -34.8,
+     5.1447441116742345,
+     5.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.068181818181816,
+       11.979477880711627
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 2 6",
+    "area": [
+     -35.25,
+     -34.8,
+     4.85,
+     5.1447441116742345
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9865088171758503,
+       -3.0345677633028707
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 3 1",
+    "area": [
+     -35.25,
+     -34.8,
+     -5.094744111674235,
+     -4.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9865088171758503,
+       -2.8352423224440813
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 3 2",
+    "area": [
+     -35.25,
+     -34.8,
+     -5.8999999999999995,
+     -5.094744111674235
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.068181818181817,
+       12.032886971620712
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 3 3",
+    "area": [
+     -35.25,
+     -34.8,
+     -7.0,
+     -5.8999999999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.28621845555142805,
+       16.646470811140006
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 3 4",
+    "area": [
+     -35.25,
+     -34.8,
+     -8.1,
+     -7.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2862184555514283,
+       20.65352918886
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 3 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -8.905255888325765,
+     -8.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.068181818181816,
+       26.987432426166137
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 3 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -9.2,
+     -8.905255888325765
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9865088171758623,
+       52.97588111801793
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 4 1",
+    "area": [
+     -35.25,
+     -34.8,
+     -11.894744111674235,
+     -11.600000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9865088171758623,
+       -29.943502279240004
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 4 2",
+    "area": [
+     -35.25,
+     -34.8,
+     -12.700000000000001,
+     -11.894744111674235
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.068181818181816,
+       4.769250607984368
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 4 3",
+    "area": [
+     -35.25,
+     -34.8,
+     -13.8,
+     -12.700000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2862184555514283,
+       14.700185313390293
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 4 4",
+    "area": [
+     -35.25,
+     -34.8,
+     -14.9,
+     -13.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2862184555514283,
+       22.59981468660971
+      ]
+     ]
+    },
+    "thick": 0.86,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 4 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -15.705255888325766,
+     -14.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.068181818181816,
+       34.25106878980249
+      ]
+     ]
+    },
+    "thick": 1.66,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "low arch 4 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -16.0,
+     -15.705255888325766
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9865088171758623,
+       80.0841410748138
+      ]
+     ]
+    },
+    "thick": 0.64,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 1",
+    "area": [
+     -35.25,
+     -34.8,
+     3.6993241534195827,
+     4.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.690958108143029,
+       31.063832432572116
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 2",
+    "area": [
+     -35.25,
+     -34.8,
+     2.843071785686863,
+     3.6993241534195827
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0987738510708644,
+       21.474502600271062
+      ]
+     ]
+    },
+    "thick": 1.63,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 3",
+    "area": [
+     -35.25,
+     -34.8,
+     1.561599557842105,
+     2.843071785686863
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.4905615316369542,
+       19.745311315181347
+      ]
+     ]
+    },
+    "thick": 1.09,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 4",
+    "area": [
+     -35.25,
+     -34.8,
+     0.050000000000000246,
+     1.561599557842105
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.14603692794962128,
+       19.20730184639748
+      ]
+     ]
+    },
+    "thick": 1.05,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -1.4615995578421044,
+     0.050000000000000246
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.14603692794962128,
+       19.192698153602517
+      ]
+     ]
+    },
+    "thick": 1.05,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -2.7430717856868627,
+     -1.4615995578421044
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.49056153163695404,
+       19.69625516201765
+      ]
+     ]
+    },
+    "thick": 1.09,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 7",
+    "area": [
+     -35.25,
+     -34.8,
+     -3.599324153419583,
+     -2.7430717856868627
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0987738510708638,
+       21.364625215163972
+      ]
+     ]
+    },
+    "thick": 1.63,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry arch 8",
+    "area": [
+     -35.25,
+     -34.8,
+     -3.9000000000000004,
+     -3.599324153419583
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.690958108143029,
+       30.694736621757816
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low band 1",
+    "area": [
+     -35.25,
+     -34.8,
+     15.7,
+     17.2
+    ],
+    "z": [
+     15.3,
+     16.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low band 2",
+    "area": [
+     -35.25,
+     -34.8,
+     9.25,
+     11.3
+    ],
+    "z": [
+     15.3,
+     16.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low band 3",
+    "area": [
+     -35.25,
+     -34.8,
+     4.0,
+     4.85
+    ],
+    "z": [
+     15.3,
+     16.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low band 4",
+    "area": [
+     -35.25,
+     -34.8,
+     -4.8,
+     -3.9
+    ],
+    "z": [
+     15.3,
+     16.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low band 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -11.6,
+     -9.2
+    ],
+    "z": [
+     15.3,
+     16.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low band 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     -16.0
+    ],
+    "z": [
+     15.3,
+     16.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry keystone",
+    "area": [
+     -35.35,
+     -34.9,
+     -1.5,
+     1.6
+    ],
+    "base": 18.9,
+    "top": {
+     "planes": [
+      [
+       0,
+       2.0,
+       21.9
+      ],
+      [
+       0,
+       -2.0,
+       22.099999999999998
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "stone",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 1 1",
+    "area": [
+     -35.25,
+     -34.8,
+     15.405255888325765,
+     15.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9016894806401985,
+       95.25652484605112
+      ]
+     ]
+    },
+    "thick": 0.63,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 1 2",
+    "area": [
+     -35.25,
+     -34.8,
+     14.6,
+     15.405255888325765
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0454545454545416,
+       51.255494792340514
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 1 3",
+    "area": [
+     -35.25,
+     -34.8,
+     13.5,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2801287011779928,
+       40.081737465902904
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 1 4",
+    "area": [
+     -35.25,
+     -34.8,
+     12.4,
+     13.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2801287011779864,
+       32.51826253409718
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 1 5",
+    "area": [
+     -35.25,
+     -34.8,
+     11.594744111674235,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0454545454545505,
+       23.028222065067787
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 1 6",
+    "area": [
+     -35.25,
+     -34.8,
+     11.3,
+     11.594744111674235
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9016894806401985,
+       -10.089091131234248
+      ]
+     ]
+    },
+    "thick": 0.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 2 1",
+    "area": [
+     -35.25,
+     -34.8,
+     8.955255888325766,
+     9.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9016894806401985,
+       70.09062769592184
+      ]
+     ]
+    },
+    "thick": 0.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 2 2",
+    "area": [
+     -35.25,
+     -34.8,
+     8.15,
+     8.955255888325766
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0454545454545416,
+       44.51231297415872
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 2 3",
+    "area": [
+     -35.25,
+     -34.8,
+     7.05,
+     8.15
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2801287011779926,
+       38.27490734330485
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 2 4",
+    "area": [
+     -35.25,
+     -34.8,
+     5.95,
+     7.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2801287011779864,
+       34.32509265669519
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 2 5",
+    "area": [
+     -35.25,
+     -34.8,
+     5.1447441116742345,
+     5.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0454545454545505,
+       29.771403883249636
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 2 6",
+    "area": [
+     -35.25,
+     -34.8,
+     4.85,
+     5.1447441116742345
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9016894806401865,
+       15.076806018895098
+      ]
+     ]
+    },
+    "thick": 0.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 3 1",
+    "area": [
+     -35.25,
+     -34.8,
+     -5.094744111674235,
+     -4.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9016894806401865,
+       15.271890492927106
+      ]
+     ]
+    },
+    "thick": 0.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 3 2",
+    "area": [
+     -35.25,
+     -34.8,
+     -5.8999999999999995,
+     -5.094744111674235
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.045454545454543,
+       29.8236766105224
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 3 3",
+    "area": [
+     -35.25,
+     -34.8,
+     -7.0,
+     -5.8999999999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2801287011779926,
+       34.33909909175405
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 3 4",
+    "area": [
+     -35.25,
+     -34.8,
+     -8.1,
+     -7.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2801287011779864,
+       38.2609009082459
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 3 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -8.905255888325765,
+     -8.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0454545454545505,
+       44.460040246886074
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 3 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -9.2,
+     -8.905255888325765
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9016894806401985,
+       69.89554322188982
+      ]
+     ]
+    },
+    "thick": 0.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 4 1",
+    "area": [
+     -35.25,
+     -34.8,
+     -11.894744111674235,
+     -11.600000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.9016894806401985,
+       -11.25959797542631
+      ]
+     ]
+    },
+    "thick": 0.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 4 2",
+    "area": [
+     -35.25,
+     -34.8,
+     -12.700000000000001,
+     -11.894744111674235
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0454545454545416,
+       22.714585701431524
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 4 3",
+    "area": [
+     -35.25,
+     -34.8,
+     -13.8,
+     -12.700000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2801287011779928,
+       32.434223923743694
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 4 4",
+    "area": [
+     -35.25,
+     -34.8,
+     -14.9,
+     -13.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2801287011779864,
+       40.16577607625621
+      ]
+     ]
+    },
+    "thick": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 4 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -15.705255888325766,
+     -14.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0454545454545505,
+       51.56913115597702
+      ]
+     ]
+    },
+    "thick": 1.62,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "high arch 4 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -16.0,
+     -15.705255888325766
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.9016894806401985,
+       96.42703169024318
+      ]
+     ]
+    },
+    "thick": 0.63,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 1",
+    "area": [
+     -35.25,
+     -34.8,
+     3.7031301767940183,
+     4.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -3.3515596614172365,
+       47.40623864566895
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 2",
+    "area": [
+     -35.25,
+     -34.8,
+     2.8577164466275358,
+     3.7031301767940183
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.997737175110329,
+       38.68972756580951
+      ]
+     ]
+    },
+    "thick": 1.47,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 3",
+    "area": [
+     -35.25,
+     -34.8,
+     1.5924653862238505,
+     2.8577164466275358
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.44545242527952955,
+       37.11145435299646
+      ]
+     ]
+    },
+    "thick": 0.88,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 4",
+    "area": [
+     -35.25,
+     -34.8,
+     0.10000000000000024,
+     1.5924653862238505
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1326082449197732,
+       36.61326082449198
+      ]
+     ]
+    },
+    "thick": 0.85,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -1.3924653862238499,
+     0.10000000000000024
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1326082449197732,
+       36.58673917550802
+      ]
+     ]
+    },
+    "thick": 0.85,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -2.657716446627535,
+     -1.3924653862238499
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.44545242527952955,
+       37.022363867940555
+      ]
+     ]
+    },
+    "thick": 0.88,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 7",
+    "area": [
+     -35.25,
+     -34.8,
+     -3.503130176794018,
+     -2.657716446627535
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.9977371751103284,
+       38.490180130787444
+      ]
+     ]
+    },
+    "thick": 1.47,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle high arch 8",
+    "area": [
+     -35.25,
+     -34.8,
+     -3.8,
+     -3.503130176794018
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       3.3515596614172365,
+       46.735926713385496
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high band 1",
+    "area": [
+     -35.25,
+     -34.8,
+     15.7,
+     17.2
+    ],
+    "z": [
+     33.3,
+     34.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high band 2",
+    "area": [
+     -35.25,
+     -34.8,
+     9.25,
+     11.3
+    ],
+    "z": [
+     33.3,
+     34.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high band 3",
+    "area": [
+     -35.25,
+     -34.8,
+     4.0,
+     4.85
+    ],
+    "z": [
+     33.3,
+     34.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high band 4",
+    "area": [
+     -35.25,
+     -34.8,
+     -4.8,
+     -3.8
+    ],
+    "z": [
+     33.3,
+     34.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high band 5",
+    "area": [
+     -35.25,
+     -34.8,
+     -11.6,
+     -9.2
+    ],
+    "z": [
+     33.3,
+     34.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high band 6",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     -16.0
+    ],
+    "z": [
+     33.3,
+     34.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "arched head 1",
+    "area": [
+     -35.06,
+     -34.9,
+     12.15,
+     14.85
+    ],
+    "base": 33.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.7508417508417504,
+       12.527272727272727
+      ],
+      [
+       0,
+       0,
+       35.099999999999994
+      ],
+      [
+       0,
+       -1.7508417508417504,
+       59.8
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "arched window head",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "arched head 2",
+    "area": [
+     -35.06,
+     -34.9,
+     5.699999999999999,
+     8.4
+    ],
+    "base": 33.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.7508417508417504,
+       23.820202020202018
+      ],
+      [
+       0,
+       0,
+       35.099999999999994
+      ],
+      [
+       0,
+       -1.7508417508417504,
+       48.507070707070696
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "arched window head",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "arched head 3",
+    "area": [
+     -35.06,
+     -34.9,
+     -8.35,
+     -5.65
+    ],
+    "base": 33.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.7508417508417504,
+       48.419528619528606
+      ],
+      [
+       0,
+       0,
+       35.099999999999994
+      ],
+      [
+       0,
+       -1.7508417508417504,
+       23.907744107744104
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "arched window head",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "arched head 4",
+    "area": [
+     -35.06,
+     -34.9,
+     -15.15,
+     -12.450000000000001
+    ],
+    "base": 33.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.7508417508417504,
+       60.32525252525252
+      ],
+      [
+       0,
+       0,
+       35.099999999999994
+      ],
+      [
+       0,
+       -1.7508417508417504,
+       12.002020202020198
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "arched window head",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "middle arched head",
+    "area": [
+     -35.06,
+     -34.9,
+     -2.85,
+     3.0500000000000003
+    ],
+    "base": 33.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0477657935285052,
+       36.78613251155624
+      ],
+      [
+       0,
+       0,
+       35.5
+      ],
+      [
+       0,
+       -1.0477657935285052,
+       36.99568567026194
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "arched window head",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry arched head",
+    "area": [
+     -35.06,
+     -34.9,
+     -2.85,
+     2.9499999999999997
+    ],
+    "base": 16.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.1285266457680252,
+       19.416300940438873
+      ],
+      [
+       0,
+       0,
+       18.0
+      ],
+      [
+       0,
+       -1.1285266457680252,
+       19.529153605015672
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "arched window head",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stone band thin left",
+    "area": [
+     -35.25,
+     -34.8,
+     3.2,
+     17.2
+    ],
+    "z": [
+     7.0,
+     7.65
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stone band thin right",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     -3.1
+    ],
+    "z": [
+     7.0,
+     7.65
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stone band thick left",
+    "area": [
+     -35.25,
+     -34.8,
+     3.2,
+     17.2
+    ],
+    "z": [
+     5.0,
+     6.15
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stone band thick right",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     -3.1
+    ],
+    "z": [
+     5.0,
+     6.15
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base stone left",
+    "area": [
+     -35.25,
+     -34.8,
+     3.2,
+     17.2
+    ],
+    "z": [
+     2.3,
+     3.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base stone right",
+    "area": [
+     -35.25,
+     -34.8,
+     -17.4,
+     -3.1
+    ],
+    "z": [
+     2.3,
+     3.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "second floor sill 1",
+    "area": [
+     -35.25,
+     -34.9,
+     11.65,
+     15.35
+    ],
+    "z": [
+     19.0,
+     19.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "second floor sill 2",
+    "area": [
+     -35.25,
+     -34.9,
+     5.199999999999999,
+     8.9
+    ],
+    "z": [
+     19.0,
+     19.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "second floor sill 3",
+    "area": [
+     -35.25,
+     -34.9,
+     -8.85,
+     -5.15
+    ],
+    "z": [
+     19.0,
+     19.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "second floor sill 4",
+    "area": [
+     -35.25,
+     -34.9,
+     -15.65,
+     -11.950000000000001
+    ],
+    "z": [
+     19.0,
+     19.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left old window 1",
+    "wall": "left",
+    "at": 17.2,
+    "box": [
+     -15.6,
+     -12.6,
+     24.9,
+     30.8
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left old window 2",
+    "wall": "left",
+    "at": 17.2,
+    "box": [
+     -6.4,
+     -3.4,
+     24.9,
+     30.8
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left old window 3",
+    "wall": "left",
+    "at": 17.2,
+    "box": [
+     -16.6,
+     -13.6,
+     6.9,
+     12.4
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry glass upper",
+    "area": [
+     -35.06,
+     -34.9,
+     -2.9,
+     2.9
+    ],
+    "z": [
+     14.1,
+     16.25
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry glass lower",
+    "area": [
+     -35.06,
+     -34.9,
+     -2.9,
+     2.9
+    ],
+    "z": [
+     10.8,
+     13.8
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry glass bar",
+    "area": [
+     -35.14,
+     -34.9,
+     -2.9,
+     2.9
+    ],
+    "z": [
+     13.8,
+     14.1
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry glass middle bar",
+    "area": [
+     -35.14,
+     -34.9,
+     -0.1,
+     0.1
+    ],
+    "z": [
+     14.1,
+     17.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry number panel",
+    "area": [
+     -35.12,
+     -34.9,
+     -2.9,
+     2.9
+    ],
+    "z": [
+     8.1,
+     10.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry transom",
+    "area": [
+     -35.06,
+     -34.9,
+     -2.6,
+     2.6
+    ],
+    "z": [
+     7.45,
+     8.1
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry head bar",
+    "area": [
+     -35.14,
+     -34.9,
+     -2.9,
+     2.9
+    ],
+    "z": [
+     7.1,
+     7.45
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry jamb left",
+    "area": [
+     -35.14,
+     -34.9,
+     2.6,
+     2.9
+    ],
+    "z": [
+     "ground",
+     8.1
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry jamb right",
+    "area": [
+     -35.14,
+     -34.9,
+     -2.9,
+     -2.6
+    ],
+    "z": [
+     "ground",
+     8.1
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post left",
+    "area": [
+     -35.14,
+     -34.9,
+     1.15,
+     1.45
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post right",
+    "area": [
+     -35.14,
+     -34.9,
+     -1.75,
+     -1.45
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side light left",
+    "area": [
+     -35.08,
+     -34.9,
+     1.45,
+     2.6
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side light glass left",
+    "area": [
+     -35.12,
+     -34.9,
+     1.7,
+     2.3
+    ],
+    "z": [
+     1.0,
+     6.6
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side light right",
+    "area": [
+     -35.08,
+     -34.9,
+     -2.6,
+     -1.75
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side light glass right",
+    "area": [
+     -35.12,
+     -34.9,
+     -2.45,
+     -1.95
+    ],
+    "z": [
+     1.0,
+     6.6
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -35.0,
+    "box": [
+     -1.45,
+     1.15,
+     -0.19999999999999998,
+     7.1
+    ],
+    "glass_from": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor middle",
+    "wall": "front",
+    "at": -35.0,
+    "box": [
+     -3.0,
+     3.0,
+     28.9,
+     33.8
+    ],
+    "panes": 2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry lamp left",
+    "area": [
+     -35.45,
+     -34.9,
+     3.5,
+     4.0
+    ],
+    "z": [
+     8.0,
+     9.1
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry lamp right",
+    "area": [
+     -35.45,
+     -34.9,
+     -3.7,
+     -3.2
+    ],
+    "z": [
+     8.0,
+     9.1
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right first floor window 1",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     -16.0,
+     -12.7,
+     8.0,
+     13.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right first floor window 2",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     -6.7,
+     -3.4,
+     8.0,
+     13.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right first floor window 3",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     3.5,
+     6.8,
+     8.0,
+     13.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right first floor window 4",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     22.8,
+     26.0,
+     8.0,
+     13.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right second floor window 1",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     -16.0,
+     -12.7,
+     19.9,
+     25.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right second floor window 2",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     -6.7,
+     -3.4,
+     19.9,
+     25.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right second floor window 3",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     3.5,
+     6.8,
+     19.9,
+     25.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right second floor window 4",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     22.8,
+     26.0,
+     19.9,
+     25.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right third floor window 1",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     -16.0,
+     -12.7,
+     31.0,
+     36.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right third floor window 2",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     -6.7,
+     -3.4,
+     31.0,
+     36.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right third floor window 3",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     3.5,
+     6.8,
+     31.0,
+     36.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right third floor window 4",
+    "wall": "right",
+    "at": -17.4,
+    "box": [
+     22.8,
+     26.0,
+     31.0,
+     36.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#84453f",
+   "stone": "#bdb5a8",
+   "trim": "#9a8e80",
+   "frame": "#8f8478",
+   "glass": "#7f929c",
+   "door": "#3d6296",
+   "roof": "#8f8f8d",
+   "panel": "#8b8079",
+   "wood": "#b58a5a",
+   "metal": "#9a9a98",
+   "lamp": "#2b2b2d"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      265,
+      146,
+      300,
+      215
+     ],
+     [
+      365,
+      144,
+      402,
+      209
+     ],
+     [
+      581,
+      132,
+      632,
+      200
+     ],
+     [
+      695,
+      125,
+      744,
+      196
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      243,
+      278,
+      284,
+      352
+     ],
+     [
+      344,
+      277,
+      391,
+      351
+     ],
+     [
+      583,
+      267,
+      634,
+      343
+     ],
+     [
+      703,
+      264,
+      757,
+      342
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      223,
+      445,
+      262,
+      555
+     ],
+     [
+      335,
+      445,
+      379,
+      555
+     ],
+     [
+      583,
+      444,
+      638,
+      561
+     ],
+     [
+      711,
+      444,
+      767,
+      562
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "left"
+   },
+   {
+    "on": "rear",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "left"
+   },
+   {
+    "on": "strip left",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "left"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "right"
+   },
+   {
+    "on": "rear",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "right"
+   },
+   {
+    "on": "strip right",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "right"
+   },
+   {
+    "on": "parapet right",
+    "z": [
+     -5,
+     45
+    ],
+    "color": "#7d5a4c",
+    "wall": "right"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left rear",
+   "left strip left",
+   "right A",
+   "right strip right",
+   "right rear",
+   "right parapet right",
+   "front parapet front",
+   "left parapet front",
+   "back parapet back"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

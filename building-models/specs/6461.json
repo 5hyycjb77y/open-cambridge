@@ -1,0 +1,1525 @@
+{
+ "address": "40-42 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6461,
+ "lot": "23-146",
+ "building_id": "416-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768876.2517190366,
+   2960737.7774559283
+  ],
+  "x_axis_deg": -9.691356312313138,
+  "z0_navd88_ft": 19.389724999999896
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1131.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:49:26 GMT",
+    "sha256": "74386e5349ed27172fa6815adf91688b77ca64d9ac0a203f298e5f26b958c8f0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1131",
+    "exterior": [
+     [
+      "Style",
+      "CLUB-HOUSE"
+     ],
+     [
+      "Occupancy",
+      "FRAT-ORGANIZ"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "CONCR-BLOCK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3000"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2144,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.03,
+   "within_1ft": 0.986,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2144,
+   "covered": 1.0,
+   "median_ft": 0.49,
+   "bias_ft": 0.45,
+   "within_1ft": 0.946,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1393,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 60,
+   "photo": 46
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.4306128145606698,
+    2.402281946290585,
+    -2.764934728649051,
+    -52.5440063684401,
+    18.156831675233192,
+    4.228760167938192,
+    1372.4195928745637
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.397478425426467,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "40-42 Fifth St",
+  "notes": [
+   "Match: the sign reads Club R Lusitania and the record calls it a club house with block walls. The door says 44. The City address list also gives 44 Fifth St for this building, while the assessor record says 40-42. The laser has the same parapet with raised corners at 20 ft and a raised middle at 21.3 ft, the sign and the awning.",
+   "The photo is undated, with a May 2019 server date.",
+   "The awning was left out of the camera solve as a check. Its outer corner lands within about 1.5 ft of the laser returns.",
+   "Two boxes and a duct on the roof are measured by the laser and are not visible in the photo."
+  ],
+  "unresolved": [
+   "The right, back and most of the left wall are not visible. They are left plain because they are unseen, not because they are known to be blank.",
+   "The three upper windows on the left are seen at a very steep angle. They were placed in feet, and their position may be off by 2 ft or more. Lower openings on that wall are possible.",
+   "A car hides the lower part of the front, including the foot of the right low window and the door. Those edges were set in feet.",
+   "The flags, security camera and roof antennas are left out. The lettering on the sign is only suggested by bars."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.6,
+    15.3,
+    19.0
+   ],
+   "A.fr": [
+    -24.6,
+    -15.2,
+    19.0
+   ],
+   "A.bl": [
+    24.4,
+    15.3,
+    18.4
+   ],
+   "A.br": [
+    24.4,
+    -15.2,
+    18.4
+   ],
+   "d1.fl": [
+    -20.2,
+    2.9,
+    21.6
+   ],
+   "d1.fr": [
+    -20.2,
+    -3.1,
+    22.3
+   ],
+   "d1.bl": [
+    -13.5,
+    2.9,
+    21.6
+   ],
+   "d1.br": [
+    -13.5,
+    -3.1,
+    22.3
+   ],
+   "d2.fl": [
+    -1.9,
+    2.3,
+    22.1
+   ],
+   "d2.fr": [
+    -1.9,
+    -3.1,
+    22.1
+   ],
+   "d2.bl": [
+    5.3,
+    2.3,
+    22.1
+   ],
+   "d2.br": [
+    5.3,
+    -3.1,
+    22.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      273,
+      1,
+      -24.7,
+      15.3,
+      20.1
+     ],
+     [
+      741,
+      63,
+      -24.7,
+      4.6,
+      21.35
+     ],
+     [
+      1063,
+      164,
+      -24.7,
+      -5.5,
+      21.35
+     ],
+     [
+      1321,
+      287,
+      -24.7,
+      -15.3,
+      20.1
+     ],
+     [
+      135,
+      492,
+      24.6,
+      15.2,
+      19.4
+     ],
+     [
+      210,
+      1095,
+      -24.7,
+      15.2,
+      -1.2
+     ]
+    ],
+    "edges": [
+     [
+      268,
+      25,
+      210,
+      1089,
+      -24.6,
+      15.2
+     ],
+     [
+      1326,
+      369,
+      1349,
+      788,
+      -24.6,
+      -15.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.9,
+     23.8,
+     -14.6,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0137,
+       -0.0013,
+       18.68
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof behind a parapet, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front",
+    "area": [
+     -24.6,
+     -23.9,
+     -15.2,
+     15.2
+    ],
+    "top": 19.05,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "front parapet, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left parapet",
+    "area": [
+     -23.9,
+     24.5,
+     14.6,
+     15.2
+    ],
+    "top": 19.4,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right parapet",
+    "area": [
+     -23.9,
+     24.5,
+     -15.2,
+     -14.6
+    ],
+    "top": 19.25,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back parapet",
+    "area": [
+     23.8,
+     24.5,
+     -14.6,
+     14.6
+    ],
+    "top": 19.2,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet low left",
+    "area": [
+     -24.6,
+     -23.9,
+     7.1,
+     13.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       19.45
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge low left",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     7.08,
+     13.42
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       19.509999999999998
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet low right",
+    "area": [
+     -24.6,
+     -23.9,
+     -13.4,
+     -8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       19.45
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge low right",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -13.42,
+     -7.98
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       19.509999999999998
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet corner left",
+    "area": [
+     -24.6,
+     -23.9,
+     13.4,
+     15.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       20.05
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge corner left",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     13.38,
+     15.219999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       20.11
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet corner right",
+    "area": [
+     -24.6,
+     -23.9,
+     -15.2,
+     -13.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       20.05
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge corner right",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -15.219999999999999,
+     -13.38
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       20.11
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet middle",
+    "area": [
+     -24.6,
+     -23.9,
+     -5.5,
+     4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       21.3
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge middle",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -5.52,
+     4.619999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0,
+       21.36
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve left 1",
+    "area": [
+     -24.6,
+     -23.9,
+     4.6,
+     4.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -2.3333333333333255,
+       32.033333333333296
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve left 1",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     4.58,
+     4.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -2.3333333333333255,
+       32.0933333333333
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve left 2",
+    "area": [
+     -24.6,
+     -23.9,
+     4.9,
+     5.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2000000000000028,
+       26.480000000000015
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve left 2",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     4.880000000000001,
+     5.42
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2000000000000028,
+       26.540000000000013
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve left 3",
+    "area": [
+     -24.6,
+     -23.9,
+     5.4,
+     6.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5000000000000026,
+       22.700000000000014
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve left 3",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     5.380000000000001,
+     6.119999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5000000000000026,
+       22.760000000000012
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve left 4",
+    "area": [
+     -24.6,
+     -23.9,
+     6.1,
+     7.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1999999999999993,
+       20.869999999999994
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve left 4",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     6.08,
+     7.119999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1999999999999993,
+       20.929999999999993
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve right 1",
+    "area": [
+     -24.6,
+     -23.9,
+     -5.8,
+     -5.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       2.333333333333332,
+       34.133333333333326
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve right 1",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -5.819999999999999,
+     -5.48
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       2.333333333333332,
+       34.19333333333333
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve right 2",
+    "area": [
+     -24.6,
+     -23.9,
+     -6.3,
+     -5.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.2000000000000028,
+       27.560000000000016
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve right 2",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -6.319999999999999,
+     -5.78
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.2000000000000028,
+       27.620000000000015
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve right 3",
+    "area": [
+     -24.6,
+     -23.9,
+     -7.0,
+     -6.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5000000000000019,
+       23.150000000000013
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve right 3",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -7.02,
+     -6.28
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5000000000000019,
+       23.21000000000001
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet curve right 4",
+    "area": [
+     -24.6,
+     -23.9,
+     -8.0,
+     -7.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1999999999999993,
+       21.049999999999994
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "base": 18.8,
+    "note": "shape from the photo, heights from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "blue edge curve right 4",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -8.02,
+     -6.98
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1999999999999993,
+       21.109999999999992
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "blue step left",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     13.3,
+     13.6
+    ],
+    "z": [
+     19.1,
+     20.1
+    ],
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "blue step right",
+    "area": [
+     -24.720000000000002,
+     -23.85,
+     -13.6,
+     -13.3
+    ],
+    "z": [
+     19.1,
+     20.1
+    ],
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red band",
+    "area": [
+     -24.630000000000003,
+     -24.400000000000002,
+     -15.18,
+     15.18
+    ],
+    "z": [
+     18.3,
+     19.35
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign",
+    "area": [
+     -25.9,
+     -24.5,
+     -4.9,
+     5.1
+    ],
+    "z": [
+     16.5,
+     18.75
+    ],
+    "material": "sign",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "sign face",
+    "area": [
+     -25.94,
+     -25.88,
+     -4.0,
+     3.6
+    ],
+    "z": [
+     17.55,
+     18.35
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign face low",
+    "area": [
+     -25.94,
+     -25.88,
+     -3.7,
+     2.7
+    ],
+    "z": [
+     16.85,
+     17.3
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign cross 1",
+    "area": [
+     -25.94,
+     -25.88,
+     4.05,
+     4.5
+    ],
+    "z": [
+     16.8,
+     18.5
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign cross 2",
+    "area": [
+     -25.94,
+     -25.88,
+     3.75,
+     4.8
+    ],
+    "z": [
+     17.45,
+     17.85
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front low window right",
+    "wall": "front",
+    "at": -24.6,
+    "box": [
+     -3.8,
+     -0.6,
+     0.8,
+     4.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "left upper windows",
+    "wall": "left",
+    "at": 15.2,
+    "centers": [
+     -12.5,
+     -3,
+     6.5
+    ],
+    "width": 3.2,
+    "z": [
+     9,
+     15
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -24.650000000000002,
+    "box": [
+     -13.4,
+     -10.8,
+     0.6,
+     7.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning",
+    "area": [
+     -28.1,
+     -24.6,
+     -16.0,
+     -9.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.72,
+       0,
+       28.75
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valance front",
+    "area": [
+     -28.12,
+     -28.0,
+     -16,
+     -9
+    ],
+    "z": [
+     7.75,
+     8.6
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "awning side left",
+    "area": [
+     -28.1,
+     -24.6,
+     -9.110000000000001,
+     -9.01
+    ],
+    "base": 7.75,
+    "top": {
+     "planes": [
+      [
+       0.72,
+       0,
+       28.7
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "awning side right",
+    "area": [
+     -28.1,
+     -24.6,
+     -16.03,
+     -15.93
+    ],
+    "base": 7.75,
+    "top": {
+     "planes": [
+      [
+       0.72,
+       0,
+       28.7
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof unit front",
+    "area": [
+     -20,
+     -13.7,
+     -2.9,
+     1.6
+    ],
+    "z": [
+     18,
+     22.45
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit front low",
+    "area": [
+     -16,
+     -13.7,
+     1.6,
+     3
+    ],
+    "z": [
+     18,
+     21.4
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit back",
+    "area": [
+     -1.8,
+     5.2,
+     -2.9,
+     1.2
+    ],
+    "z": [
+     18,
+     22.2
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit back low",
+    "area": [
+     2.4,
+     4.4,
+     1.2,
+     2.5
+    ],
+    "z": [
+     18,
+     21.2
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof duct low",
+    "area": [
+     15.2,
+     17.4,
+     -14,
+     -7.5
+    ],
+    "z": [
+     18,
+     20.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof duct high",
+    "area": [
+     15.2,
+     17.6,
+     -7.5,
+     -4.5
+    ],
+    "z": [
+     18,
+     21.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "concrete": "#b3c2b8",
+   "trim": "#e3c51f",
+   "frame": "#4b4a4c",
+   "door": "#4a2a28",
+   "roof": "#a9abab",
+   "blue": "#9fd3ea",
+   "sign": "#e6e3dc",
+   "awning": "#cc2a3a",
+   "dark": "#1f2224",
+   "metal": "#8c8f90",
+   "red": "#b23a44"
+  },
+  "openings": [
+   {
+    "on": "front front",
+    "px": [
+     [
+      363,
+      255,
+      519,
+      569
+     ],
+     [
+      757,
+      327,
+      881,
+      599
+     ],
+     [
+      1058,
+      389,
+      1159,
+      625
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front",
+    "px": [
+     [
+      320,
+      775,
+      480,
+      972
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "front",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet low left",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet low right",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet corner left",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet corner right",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet middle",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve left 1",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve left 2",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve left 3",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve left 4",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve right 1",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve right 2",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve right 3",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "parapet curve right 4",
+    "z": [
+     8.47,
+     25
+    ],
+    "color": "#b23a44",
+    "wall": "front"
+   },
+   {
+    "on": "front",
+    "z": [
+     -5,
+     8.47
+    ],
+    "color": "#338776",
+    "wall": "front"
+   }
+  ],
+  "blank": [],
+  "stoop": false,
+  "fill": false
+ }
+}

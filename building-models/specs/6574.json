@@ -1,0 +1,691 @@
+{
+ "address": "116 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6574,
+ "lot": "110-46",
+ "building_id": "394-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764202.9072595286,
+   2960823.588417485
+  ],
+  "x_axis_deg": -28.41452422379382,
+  "z0_navd88_ft": 10.662708333333333
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190843.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:52:08 GMT",
+    "sha256": "2f4e68c5e881570d81a299d876e7e0d5b6f461389637c8123a29068ea005982d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190843",
+    "exterior": [
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1242"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 467,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 0.972,
+   "over_3ft": 0.028,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 467,
+   "covered": 1.0,
+   "median_ft": 0.67,
+   "bias_ft": -0.64,
+   "within_1ft": 0.91,
+   "over_3ft": 0.049
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 719,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "guess": 46,
+   "photo": 50
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2992057940859216,
+    -0.6494846939476709,
+    0.8931046683819989,
+    -45.296738086807785,
+    -23.58036189618613,
+    5.817664091223273,
+    1197.2129381644654
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.511479120710885,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "116 Amory St",
+  "notes": [
+   "Match: the number 116 is on the corner board, and 116 Amory St is building 394-11 in data/addresses.csv. The laser has the same narrow front gable, 18 ft wide with its ridge at 30 ft. The gray-brown house behind it in the photo is building 394-15 on the same lot."
+  ],
+  "unresolved": [
+   "The left side stands about 7 ft from the next house and is not in the photo. Its windows, and those of the rear wing, are guesses.",
+   "A shrub hides the lower part of the middle ground floor window and most of the door. The window is given the height of its neighbor.",
+   "Two guessed windows that openings.png draws in red belong to the rear wing, behind the main house.",
+   "The front door is drawn from the top of its frame down to the ground. Its height and style are guesses.",
+   "The planter, fence and side meter are left out. The low roof behind the right rear corner comes from a few laser returns."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.4,
+    9.2,
+    24.0
+   ],
+   "A.fr": [
+    -21.4,
+    -9.3,
+    24.2
+   ],
+   "A.bl": [
+    7.4,
+    9.2,
+    24.0
+   ],
+   "A.br": [
+    7.4,
+    -9.3,
+    24.2
+   ],
+   "A.r0": [
+    -21.4,
+    -0.3,
+    30.0
+   ],
+   "A.r1": [
+    7.4,
+    -0.3,
+    30.0
+   ],
+   "B.fl": [
+    7.4,
+    9.2,
+    16.4
+   ],
+   "B.fr": [
+    7.4,
+    -9.3,
+    14.3
+   ],
+   "B.bl": [
+    14.6,
+    9.2,
+    16.4
+   ],
+   "B.br": [
+    14.6,
+    -9.3,
+    14.3
+   ],
+   "B.r0": [
+    7.4,
+    1.6,
+    20.4
+   ],
+   "B.r1": [
+    14.6,
+    1.6,
+    20.4
+   ],
+   "C.fl": [
+    14.6,
+    8.7,
+    16.2
+   ],
+   "C.fr": [
+    14.6,
+    -5.8,
+    15.3
+   ],
+   "C.bl": [
+    23.1,
+    8.7,
+    16.2
+   ],
+   "C.br": [
+    23.1,
+    -5.8,
+    15.3
+   ],
+   "C.r0": [
+    14.6,
+    2.2,
+    20.4
+   ],
+   "C.r1": [
+    23.1,
+    2.2,
+    20.4
+   ],
+   "d1.fl": [
+    7.1,
+    7.6,
+    25.1
+   ],
+   "d1.fr": [
+    7.1,
+    -8.7,
+    24.4
+   ],
+   "d1.bl": [
+    10.2,
+    7.6,
+    25.1
+   ],
+   "d1.br": [
+    10.2,
+    -8.7,
+    24.4
+   ],
+   "d1.r0": [
+    7.1,
+    0.1,
+    30.0
+   ],
+   "d1.r1": [
+    10.2,
+    0.1,
+    30.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      378,
+      235,
+      -21.6,
+      9.8,
+      23.7
+     ],
+     [
+      896,
+      84,
+      -21.6,
+      -10.2,
+      24.0
+     ],
+     [
+      1202,
+      447,
+      9.8,
+      -10.2,
+      23.9
+     ],
+     [
+      812,
+      1116,
+      -20.8,
+      -9.25,
+      -0.7
+     ],
+     [
+      1172,
+      998,
+      9.2,
+      -9.25,
+      0
+     ]
+    ],
+    "edges": [
+     [
+      858,
+      101,
+      824,
+      1036,
+      -20.8,
+      -9.25
+     ],
+     [
+      399,
+      246,
+      349,
+      671,
+      -20.8,
+      8.9
+     ],
+     [
+      1171,
+      459,
+      1172,
+      998,
+      9.2,
+      -9.25
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -20.8,
+     9.2,
+     -9.25,
+     8.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.659,
+       30.08
+      ],
+      [
+       0,
+       0.672,
+       30.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.6,
+     0.9,
+     0.95
+    ],
+    "note": "gable, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     9,
+     22.7,
+     -5.2,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.648,
+       21.92
+      ],
+      [
+       0,
+       0.695,
+       19.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.5
+    ],
+    "note": "rear wing, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear corner",
+    "area": [
+     9,
+     14.2,
+     -9.1,
+     -4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       18.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.2,
+     0.2,
+     0.5
+    ],
+    "note": "low roof beside the rear wing, from a few laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "wall": "right",
+    "at": -5.6,
+    "z": 2.6,
+    "span": [
+     14.6,
+     22.6
+    ],
+    "count": 4,
+    "run": 0.87,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "door awning",
+    "area": [
+     -24,
+     -20.7,
+     1.8,
+     8.9
+    ],
+    "base": 5.72,
+    "top": {
+     "planes": [
+      [
+       1.05,
+       0,
+       31.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "awning",
+    "overhang": 0,
+    "note": "shed roof over the door, read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent frame",
+    "area": [
+     -20.900000000000002,
+     -20.6,
+     -1.05,
+     0.85
+    ],
+    "z": [
+     26.5,
+     29.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "area": [
+     -20.96,
+     -20.6,
+     -0.75,
+     0.55
+    ],
+    "z": [
+     26.85,
+     28.95
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -20.8,
+    "box": [
+     3.2,
+     6.2,
+     -0.6,
+     5.0
+    ],
+    "glass_from": 0.6,
+    "trim": "casing",
+    "note": "only the top of the frame shows above a shrub",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -20.92,
+     -19.8,
+     -9.35,
+     -7.95
+    ],
+    "z": [
+     0.6,
+     23.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -20.92,
+     -19.8,
+     7.9,
+     9.0
+    ],
+    "z": [
+     0.6,
+     23.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b9bac3",
+   "trim": "#e4e5eb",
+   "frame": "#e6e7ea",
+   "door": "#8f9097",
+   "roof": "#77777a",
+   "awning": "#6b5349",
+   "concrete": "#c3c3c8",
+   "vent": "#a89a72"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      492,
+      221,
+      701,
+      342
+     ],
+     [
+      464,
+      484,
+      679,
+      652
+     ]
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      649,
+      814,
+      771,
+      993
+     ],
+     [
+      494,
+      810,
+      599,
+      983
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      913,
+      201,
+      957,
+      401
+     ],
+     [
+      987,
+      270,
+      1026,
+      457
+     ],
+     [
+      1145,
+      429,
+      1167,
+      529
+     ],
+     [
+      896,
+      462,
+      949,
+      676
+     ],
+     [
+      984,
+      518,
+      1024,
+      708
+     ],
+     [
+      1069,
+      582,
+      1096,
+      681
+     ],
+     [
+      1143,
+      625,
+      1166,
+      725
+     ],
+     [
+      883,
+      829,
+      939,
+      990
+     ],
+     [
+      975,
+      838,
+      1019,
+      978
+     ],
+     [
+      1143,
+      854,
+      1167,
+      954
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {},
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#c3c3c8"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#c3c3c8"
+   },
+   {
+    "on": "rear corner",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#c3c3c8"
+   }
+  ],
+  "blank": [
+   "front B",
+   "front rear corner",
+   "right rear corner"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

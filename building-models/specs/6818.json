@@ -1,0 +1,693 @@
+{
+ "address": "",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6818,
+ "lot": "21-129",
+ "building_id": "400-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769636.7833756591,
+   2960986.6061990503
+  ],
+  "x_axis_deg": -98.49975126052976,
+  "z0_navd88_ft": 16.929099999999895
+ },
+ "checked": "2026-12-29",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0005_143973.JPG",
+    "taken": "2022-07-18",
+    "server_date": "Mon, 18 Jul 2022 13:31:04 GMT",
+    "sha256": "c5e566b529e37d14ba76636245b351fc25ddfcf9843d18b17c8426412fc80d25"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/207711",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,001"
+     ],
+     [
+      "Year Built",
+      "1830"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 462,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 462,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": 0.06,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 927,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 49,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9108814645802468,
+    -1.2424891381793763,
+    1.5169041370997924,
+    -50.06402415713631,
+    15.86068738210673,
+    4.144882468921042,
+    1185.2073188479962
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.024963917578051,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "12 Winter St",
+  "notes": [
+   "Match: the photo of July 18, 2022 shows the number 12 on the left corner of a two-story house, its long side to the street, with a driveway on its left and a brick building beyond. The City address list puts 12 Winter St here (building 400-19). The outline has the same shape, 22 ft along the street and a driveway on the left, and the laser has the same roof with its ridge along the street and a tall chimney left of the middle.",
+   "The camera was solved from three roof corners, three wall corners and the foot of the left front corner, from laser heights and the outline. The median miss is 7 px in a 1600 px photo. The chimney was not used: the laser puts it within 6 px of where the photo shows it. The windows were not used either and come out level: sills at 4.0 to 4.2 and 12.4 ft, heads at 9.1 and 17.4 ft.",
+   "The right roof corner misses by 14 px, about half a foot, likely the end of the roof edge or the gutter.",
+   "The rear wing roof beyond 18 ft from the middle is filed as vegetation in the laser, but it is one flat sheet at 18.3 ft (median miss 0.07 ft) that continues the part filed as building, and the outline and a second chimney agree. So it is modeled as roof. The roof score here counts only the part filed as building."
+  ],
+  "unresolved": [
+   "The left wall is seen almost edge on. Its windows and door are set in feet from the photo: heights are good to about half a foot, widths and places along the wall to about a foot, and worse toward the back. A tree hides the top of the attic window, so its height is a guess. The last ground-floor window is placed short of the back corner by judgment.",
+   "The door on the left is read from a dark opening above a brick stoop. The door leaf itself, the pane over it and the stoop steps are guesses.",
+   "The right side, the back and the whole rear wing below its roof are not in the photo. They are left plain, which does not mean they have no windows or doors.",
+   "A utility pole hides a strip of the front about 4 ft wide near the left corner. No window edge shows on either side of it.",
+   "The two basement windows have dark red frames in the photo, drawn here in the window color. Wires and meters are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.3,
+    13.1,
+    18.3
+   ],
+   "A.fr": [
+    -23.3,
+    -8.4,
+    18.3
+   ],
+   "A.bl": [
+    7.2,
+    13.1,
+    19.4
+   ],
+   "A.br": [
+    7.2,
+    -8.4,
+    19.4
+   ],
+   "A.r0": [
+    -6.9,
+    -8.4,
+    27.8
+   ],
+   "A.r1": [
+    -6.9,
+    13.1,
+    27.8
+   ],
+   "B.fl": [
+    7.2,
+    0.6,
+    18.3
+   ],
+   "B.fr": [
+    7.2,
+    -8.9,
+    18.6
+   ],
+   "B.bl": [
+    29.2,
+    0.6,
+    18.3
+   ],
+   "B.br": [
+    29.2,
+    -8.9,
+    18.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1349,
+      345,
+      -23.6,
+      -9.4,
+      18.55
+     ],
+     [
+      1073,
+      293,
+      -7.15,
+      -9.6,
+      28
+     ],
+     [
+      510,
+      561,
+      8.7,
+      13.9,
+      18.6
+     ],
+     [
+      570,
+      1093,
+      -22.9,
+      13.1,
+      -0.75
+     ]
+    ],
+    "edges": [
+     [
+      583,
+      498,
+      566,
+      997,
+      -22.9,
+      13.1
+     ],
+     [
+      1328,
+      375,
+      1401,
+      955,
+      -22.9,
+      -8.6
+     ],
+     [
+      523,
+      369,
+      500,
+      911,
+      7.4,
+      13.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.9,
+     7.4,
+     -8.6,
+     13.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.603,
+       0.002,
+       32.29
+      ],
+      [
+       -0.598,
+       0.015,
+       23.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     1.3,
+     0.85,
+     0.95
+    ],
+    "note": "gable roof with its ridge along the street, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "area": [
+     [
+      7,
+      -8.6
+     ],
+     [
+      7,
+      0.9
+     ],
+     [
+      29.6,
+      0.9
+     ],
+     [
+      29.6,
+      -13.9
+     ],
+     [
+      18.6,
+      -13.9
+     ],
+     [
+      18.6,
+      -8.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.012,
+       -0.04,
+       18.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "nearly flat roof from laser returns; beyond 18 ft from the front they are filed as vegetation",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front chimney",
+    "area": [
+     -6.2,
+     -4.4,
+     3.2,
+     5.9
+    ],
+    "z": [
+     25,
+     32.3
+    ],
+    "material": "chimney",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear chimney",
+    "area": [
+     18.7,
+     20.5,
+     -3.9,
+     -1.4
+    ],
+    "z": [
+     17,
+     23.6
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left upper 1",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -17.7,
+     -14.7,
+     12.95,
+     17.8
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left upper 2",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -11.1,
+     -8.3,
+     13.05,
+     18.0
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left attic",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -5.9,
+     -3.2,
+     21.9,
+     25.0
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower 1",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -17.7,
+     -14.6,
+     4.45,
+     9.5
+    ],
+    "trim": "casing",
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower 2",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -10.5,
+     -7.9,
+     4.45,
+     9.6
+    ],
+    "trim": "casing",
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower 3",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     4.1,
+     6.6,
+     4.4,
+     9.6
+    ],
+    "trim": "casing",
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left transom",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -3.4,
+     0.1,
+     8.95,
+     10.1
+    ],
+    "trim": "casing",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left door",
+    "wall": "left",
+    "at": 13.1,
+    "box": [
+     -3.4,
+     0.1,
+     1.9,
+     8.75
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left stoop",
+    "area": [
+     -3.9,
+     1.2,
+     13.0,
+     16.1
+    ],
+    "z": [
+     "ground",
+     1.7
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "left stoop steps",
+    "wall": "left",
+    "at": 16.1,
+    "z": 1.7,
+    "span": [
+     -3.6,
+     1.0
+    ],
+    "count": 2,
+    "run": 1.1,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter",
+    "area": [
+     -23.95,
+     -23.45,
+     -9.55,
+     14.05
+    ],
+    "z": [
+     17.85,
+     18.42
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspout",
+    "at": [
+     [
+      -23.02,
+      -2.35
+     ]
+    ],
+    "d": 0.32,
+    "z": [
+     -0.9,
+     17.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c6c08e",
+   "trim": "#dcdad8",
+   "frame": "#dcdad8",
+   "door": "#6a6458",
+   "roof": "#8b8579",
+   "brick": "#7a453c",
+   "chimney": "#a89f90",
+   "concrete": "#a9a69e"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      766,
+      329,
+      862,
+      518
+     ],
+     [
+      990,
+      357,
+      1079,
+      535
+     ],
+     [
+      1228,
+      383,
+      1312,
+      550
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      769,
+      644,
+      865,
+      849
+     ],
+     [
+      1023,
+      652,
+      1113,
+      847
+     ],
+     [
+      1259,
+      663,
+      1346,
+      847
+     ]
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      727,
+      990,
+      841,
+      1066
+     ],
+     [
+      1118,
+      976,
+      1234,
+      1054
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     3,
+     2
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#7a453c",
+    "wall": "front"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#77716a",
+    "wall": "left"
+   }
+  ],
+  "blank": [
+   "right A",
+   "back A",
+   "left rear wing",
+   "right rear wing",
+   "back rear wing",
+   "front rear wing"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

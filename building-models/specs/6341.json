@@ -1,0 +1,689 @@
+{
+ "address": "12-14 Fulkerson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6341,
+ "lot": "34-20",
+ "building_id": "423-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767868.7513205598,
+   2960652.7478858763
+  ],
+  "x_axis_deg": -10.57428463548525,
+  "z0_navd88_ft": 8.300508333333244
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1743.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:24:45 GMT",
+    "sha256": "53ac33c12ab9b34bef1ccdf9b99b00ad59735c45a16751cf487b349f183847fd"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1743.jpg",
+    "taken": "2018-12-03",
+    "server_date": "Wed, 24 Feb 2021 19:46:38 GMT",
+    "sha256": "3753609bed5f8e124610ee3fb5d45cfbf3b901a7359e817054084de7a3e5dc0c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1743",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2382"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 458,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.0,
+   "within_1ft": 0.963,
+   "over_3ft": 0.031,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 458,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": -0.38,
+   "within_1ft": 0.959,
+   "over_3ft": 0.015
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1110,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 27,
+   "guess": 5
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.390403890086236,
+    -0.7134417857597094,
+    0.7389068762416645,
+    -119.14327453628779,
+    -48.618748747217566,
+    5.922243151767635,
+    1175.9016361439412
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.504411768270104,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "12-14 Fulkerson St",
+  "notes": [
+   "Match: the assessor photos of 12-14 Fulkerson St show row 6355 in front. In the one stamped 12/03/2018 this building stands behind it at the right edge, showing most of its right side. The camera was first solved on row 6355 alone. It then put this roof eave within about a foot (9 to 14 px of 1300) of the photo and the mapped 10.5 by 5 ft side porch under the porch roof in the photo. The laser has the same two stories and nearly flat roof.",
+   "The final camera uses corners of row 6355 from the laser and City outline plus one eave corner and one wall edge of this building.",
+   "House numbers 12-1/2 and 14-1/2 Fulkerson St are listed for this building ID.",
+   "The assessor record describes both buildings on the lot."
+  ],
+  "unresolved": [
+   "No photo shows the front, left and back walls, the back wing or the low side wing. They are drawn plain, not seen to be blank.",
+   "The right side is seen at a steep angle from about 90 ft, so window and door positions along it can be off by about a foot. The door is in shade under the porch.",
+   "The porch posts, the back end of the porch and its steps are guesses. The laser has only a few returns on the porch roof.",
+   "The small front part of the right wall is hidden by row 6355. The siding on unseen walls and the chimney material are guesses.",
+   "The automatic check says the outline does not match the photo. Row 6355 stands in front and hides most of the outline. The visible eave, windows and porch do line up.",
+   "A few returns up to 27 ft near the back of the roof may be a second flue and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.8,
+    13.0,
+    21.0
+   ],
+   "A.fr": [
+    -17.8,
+    -17.0,
+    21.1
+   ],
+   "A.bl": [
+    11.7,
+    13.0,
+    21.0
+   ],
+   "A.br": [
+    11.7,
+    -17.0,
+    21.1
+   ],
+   "B.fl": [
+    11.7,
+    8.5,
+    21.2
+   ],
+   "B.fr": [
+    11.7,
+    -3.0,
+    21.8
+   ],
+   "B.bl": [
+    26.2,
+    8.5,
+    21.2
+   ],
+   "B.br": [
+    26.2,
+    -3.0,
+    21.8
+   ],
+   "C.fl": [
+    -13.3,
+    19.0,
+    10.9
+   ],
+   "C.fr": [
+    -13.3,
+    13.0,
+    10.9
+   ],
+   "C.bl": [
+    1.2,
+    19.0,
+    11.1
+   ],
+   "C.br": [
+    1.2,
+    13.0,
+    11.1
+   ],
+   "C.r0": [
+    -5.9,
+    13.0,
+    13.5
+   ],
+   "C.r1": [
+    -5.9,
+    19.0,
+    13.5
+   ],
+   "c1.fl": [
+    -12.8,
+    -0.8,
+    24.9
+   ],
+   "c1.fr": [
+    -12.8,
+    -3.4,
+    24.9
+   ],
+   "c1.bl": [
+    -9.9,
+    -0.8,
+    24.9
+   ],
+   "c1.br": [
+    -9.9,
+    -3.4,
+    24.9
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      699,
+      100,
+      -70.66,
+      -24.03,
+      21.79
+     ],
+     [
+      148,
+      200,
+      -71.06,
+      16.77,
+      22.59
+     ],
+     [
+      898,
+      210,
+      -42.06,
+      -23.85,
+      21.09
+     ],
+     [
+      473,
+      342,
+      -72.29,
+      -11.14,
+      11.79
+     ],
+     [
+      1011,
+      306,
+      11.8,
+      -18,
+      20.55
+     ]
+    ],
+    "edges": [
+     [
+      699,
+      130,
+      699,
+      516,
+      -70.56,
+      -23.92
+     ],
+     [
+      147,
+      206,
+      141,
+      425,
+      -70.96,
+      16.67
+     ],
+     [
+      900,
+      217,
+      898,
+      496,
+      -42.17,
+      -23.65
+     ],
+     [
+      1001,
+      321,
+      1001,
+      374,
+      11.5,
+      -17.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -17.5,
+     11.5,
+     -17.2,
+     12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0096,
+       0.0484,
+       22.11
+      ],
+      [
+       -0.0093,
+       -0.0477,
+       21.74
+      ],
+      [
+       0,
+       0.55,
+       30.5
+      ]
+     ]
+    },
+    "overhang": [
+     0.2,
+     0.2,
+     0.8,
+     0.2
+    ],
+    "note": "nearly flat roof falling to both sides, planes fitted to laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     11.3,
+     25.8,
+     -2.7,
+     8.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.0478,
+       21.69
+      ]
+     ]
+    },
+    "overhang": 0.2,
+    "note": "flat-roofed back wing, plane fitted to laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -13,
+     1.1,
+     12.8,
+     19.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.361,
+       -0.043,
+       16.4
+      ],
+      [
+       -0.3225,
+       0.004,
+       11.55
+      ]
+     ]
+    },
+    "overhang": 0.3,
+    "note": "low side wing, planes fitted to laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -12.6,
+     -10.2,
+     -3.3,
+     -0.8
+    ],
+    "z": [
+     20.5,
+     28.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "porch roof",
+    "area": [
+     -10.9,
+     -0.2,
+     -22.5,
+     -17.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.13,
+       14.45
+      ],
+      [
+       0.9,
+       0,
+       21
+      ],
+      [
+       -0.9,
+       0,
+       11.2
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof",
+    "note": "height and slope from the few laser returns on it",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch beam front",
+    "area": [
+     -10.7,
+     -10.4,
+     -22.2,
+     -17.3
+    ],
+    "z": [
+     10.0,
+     11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam right",
+    "area": [
+     -10.7,
+     -0.4,
+     -22.2,
+     -21.9
+    ],
+    "z": [
+     10.0,
+     11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam back",
+    "area": [
+     -0.7,
+     -0.4,
+     -22.2,
+     -17.3
+    ],
+    "z": [
+     10.0,
+     10.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -10.8,
+     -0.3,
+     -22.3,
+     -17.2
+    ],
+    "z": [
+     2.2,
+     2.7
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -10.5,
+      -22
+     ],
+     [
+      -5.5,
+      -22
+     ],
+     [
+      -0.6,
+      -22
+     ]
+    ],
+    "d": 0.4,
+    "square": true,
+    "z": [
+     -0.3,
+     10.1
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "line": [
+     [
+      -10.5,
+      -22,
+      2.7
+     ],
+     [
+      -0.6,
+      -22,
+      2.7
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -10.8,
+    "z": 2.7,
+    "span": [
+     -21.6,
+     -18.2
+    ],
+    "count": 4,
+    "material": "deck",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#7f8672",
+   "trim": "#dcd8c2",
+   "frame": "#dcd8c2",
+   "door": "#8f9486",
+   "roof": "#8d8f92",
+   "deck": "#7d8a78",
+   "brick": "#74483f"
+  },
+  "openings": [
+   {
+    "on": "right A",
+    "px": [
+     [
+      919,
+      296,
+      932,
+      355
+     ],
+     [
+      939,
+      302,
+      950,
+      359
+     ],
+     [
+      970,
+      312,
+      980,
+      366
+     ],
+     [
+      986,
+      318,
+      995,
+      368
+     ],
+     [
+      921,
+      396,
+      934,
+      454
+     ],
+     [
+      972,
+      401,
+      982,
+      452
+     ],
+     [
+      988,
+      403,
+      998,
+      453
+     ]
+    ],
+    "door": [
+     [
+      961,
+      403,
+      970,
+      474
+     ]
+    ]
+   }
+  ],
+  "blank": [
+   "front A",
+   "left A",
+   "back A",
+   "front B",
+   "left B",
+   "right B",
+   "back B",
+   "front C",
+   "left C",
+   "back C"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

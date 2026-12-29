@@ -1,0 +1,735 @@
+{
+ "address": "183 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6204,
+ "lot": "85-48",
+ "building_id": "385-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765177.4458351444,
+   2960570.196190628
+  ],
+  "x_axis_deg": 156.27203014836766,
+  "z0_navd88_ft": 11.614149999999881
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190790.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:06:39 GMT",
+    "sha256": "fdeb90658d3bf1c9044d57dce2c1f2e6045a5869d05bdde25d2257ac1f617021"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190790",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "603"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 540,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": -0.03,
+   "within_1ft": 0.991,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 540,
+   "covered": 0.983,
+   "median_ft": 0.77,
+   "bias_ft": -0.73,
+   "within_1ft": 0.669,
+   "over_3ft": 0.026
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 807,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "photo": 33,
+   "guess": 41
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -2.7646097361467343,
+    2.1910390885303492,
+    -2.8257410007183545,
+    -59.89794955744344,
+    -11.25007868545063,
+    3.693535954469996,
+    1418.5180557017868
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.127146021873001,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "183 Elm St",
+  "notes": [
+   "Match: the number 183 is beside the door. The steep front gable, the two-story bay on the right and the sloped porch roof on the left agree with the laser and the City outline.",
+   "Camera from seven roof and eave corners measured by the laser, the foot of the bay and two wall corners, median miss about 9 px. The windows were not used and come out at plausible sizes.",
+   "Photo file dated May 2019, before the laser scan. No change is visible between them."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. The windows on the left and back and the rear door are guesses; the right wall is drawn without windows because it is unseen, not because it is known to be blank. Something, perhaps window trim, stands out from the right wall near the front and is left out.",
+   "The front steps run down on the left behind parked cars: their number and width are guesses.",
+   "The skylight on the left roof slope is read from a few laser returns below the roof.",
+   "The rear stairs and landing come from the laser and the City outline; the posts and rails are guesses.",
+   "The windows on the left slant of the bay are seen, but too steeply to measure, so they are repeated from the front of the bay at the same heights.",
+   "The lower part of the front door is partly hidden by the porch rail, and the pane drawn in it is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.6,
+    10.0,
+    25.1
+   ],
+   "A.fr": [
+    -19.6,
+    -10.5,
+    24.7
+   ],
+   "A.bl": [
+    9.8,
+    10.0,
+    25.1
+   ],
+   "A.br": [
+    9.8,
+    -10.5,
+    24.7
+   ],
+   "A.r0": [
+    -19.6,
+    0.0,
+    34.2
+   ],
+   "A.r1": [
+    9.8,
+    0.0,
+    34.2
+   ],
+   "B.fl": [
+    9.8,
+    10.0,
+    20.3
+   ],
+   "B.fr": [
+    9.8,
+    -10.5,
+    21.1
+   ],
+   "B.bl": [
+    22.4,
+    10.0,
+    20.3
+   ],
+   "B.br": [
+    22.4,
+    -10.5,
+    21.1
+   ],
+   "B.r0": [
+    9.8,
+    -2.6,
+    22.3
+   ],
+   "B.r1": [
+    22.4,
+    -2.6,
+    22.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      758,
+      63,
+      -20.4,
+      -0.1,
+      34.4
+     ],
+     [
+      454,
+      373,
+      -20.4,
+      10.9,
+      24.3
+     ],
+     [
+      1111,
+      267,
+      -20.4,
+      -10.7,
+      24.6
+     ],
+     [
+      385,
+      727,
+      -24,
+      10.3,
+      11.8
+     ],
+     [
+      665,
+      711,
+      -24,
+      1.5,
+      11.8
+     ],
+     [
+      942,
+      384,
+      -22.9,
+      -5.8,
+      20.6
+     ],
+     [
+      769,
+      406,
+      -22.9,
+      -0.5,
+      20.6
+     ],
+     [
+      962,
+      1049,
+      -22.2,
+      -5.5,
+      2.3
+     ]
+    ],
+    "edges": [
+     [
+      492,
+      406,
+      458,
+      1058,
+      -19.7,
+      9.7
+     ],
+     [
+      1071,
+      330,
+      1118,
+      948,
+      -19.7,
+      -9.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.7,
+     7.9,
+     -9.8,
+     9.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.936,
+       34.48
+      ],
+      [
+       0,
+       -0.936,
+       34.43
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.5,
+     1.5,
+     1.5
+    ],
+    "note": "gable roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7.8,
+     21.7,
+     -9.8,
+     9.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2,
+       23.05
+      ],
+      [
+       0,
+       -0.175,
+       22.03
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "note": "nearly flat rear roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -19.6,
+      -8.0
+     ],
+     [
+      -22.2,
+      -5.5
+     ],
+     [
+      -22.2,
+      -0.8
+     ],
+     [
+      -19.6,
+      1.4
+     ]
+    ],
+    "top": 20.6,
+    "material": "wood",
+    "note": "outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1 roof",
+    "area": [
+     [
+      -19.6,
+      -8.7
+     ],
+     [
+      -22.9,
+      -5.8
+     ],
+     [
+      -22.9,
+      -0.5
+     ],
+     [
+      -19.6,
+      2.1
+     ]
+    ],
+    "base": 19.7,
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       29.75
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "bay eave and slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -24.0,
+     -19.6,
+     1.5,
+     10.3
+    ],
+    "base": 11.1,
+    "top": {
+     "planes": [
+      [
+       0.41,
+       0,
+       21.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "slope and extent from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -24.0,
+     -19.6,
+     1.7,
+     8.2
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -23.6,
+      7.7
+     ],
+     [
+      -23.6,
+      2.1
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     2.8,
+     11.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post at wall",
+    "at": [
+     [
+      -20.0,
+      9.3
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     1.8,
+     11.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail front",
+    "line": [
+     [
+      -23.6,
+      7.4,
+      2.8
+     ],
+     [
+      -23.6,
+      2.4,
+      2.8
+     ]
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "left",
+    "at": 8.2,
+    "z": 2.8,
+    "span": [
+     -23.6,
+     -20.4
+    ],
+    "count": 4,
+    "run": 0.9,
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "skylight",
+    "area": [
+     -0.9,
+     2.5,
+     2.4,
+     3.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.936,
+       34.6
+      ]
+     ]
+    },
+    "thick": 0.25,
+    "material": "glass",
+    "note": "laser returns come from below the roof here, as through a skylight",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear landing",
+    "area": [
+     22.0,
+     27.2,
+     3.8,
+     9.1
+    ],
+    "z": [
+     11.2,
+     11.8
+    ],
+    "material": "deck",
+    "note": "laser returns at 11.8 ft over the mapped rear porch",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear posts",
+    "at": [
+     [
+      26.8,
+      4.2
+     ],
+     [
+      26.8,
+      8.7
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     1.7,
+     11.3
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear rail",
+    "line": [
+     [
+      26.9,
+      4.0,
+      11.8
+     ],
+     [
+      26.9,
+      8.9,
+      11.8
+     ]
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear rail side",
+    "line": [
+     [
+      22.2,
+      8.9,
+      11.8
+     ],
+     [
+      26.9,
+      8.9,
+      11.8
+     ]
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "rear stairs",
+    "wall": "right",
+    "at": 3.8,
+    "z": 11.8,
+    "span": [
+     22.4,
+     26.1
+    ],
+    "count": 13,
+    "run": 0.85,
+    "back": 0.3,
+    "material": "deck",
+    "note": "slope from laser returns, 9 ft at y 0.8 falling to 2 ft at y -8",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "rear door",
+    "wall": "back",
+    "at": 21.7,
+    "box": [
+     5,
+     7.8,
+     11.8,
+     18.4
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7d7c66",
+   "trim": "#dfe1e4",
+   "frame": "#d5d8dc",
+   "door": "#6b3524",
+   "roof": "#3c3b42",
+   "brick": "#7d4a3c",
+   "concrete": "#a8a298",
+   "deck": "#5a4038"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      554,
+      503,
+      629,
+      625
+     ]
+    ],
+    "door": [
+     [
+      593,
+      789,
+      679,
+      1026
+     ]
+    ]
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      672,
+      241,
+      874,
+      373
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      802,
+      437,
+      930,
+      618
+     ],
+     [
+      802,
+      738,
+      929,
+      945
+     ],
+     [
+      951,
+      437,
+      1035,
+      626
+     ],
+     [
+      965,
+      736,
+      1049,
+      945
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     5.0
+    ],
+    "color": "#dfe1e4"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

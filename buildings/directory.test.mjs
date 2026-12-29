@@ -44,7 +44,7 @@ test("independent roof and detached drawings do not shift study ledger or source
   assert.deepEqual(selected("height"), keys("../viewer/homes/roof-levels.json"));
   assert.equal(selected("detached").size, 432);
   assert.equal(walk(byRow.get(2640)), "walk.html?light=day#F_757927_2967543~roof~row-2640");
-  assert.equal(selected("height").size, 21);
+  assert.equal(selected("height").size, 19);
   const ledger = read("../docs/audit/landmarks.csv").toString().trimEnd().split("\n");
   assert.equal(selected("studied").size, ledger.length - 1);
   for (const r of rows) if (r.studied) assert.equal(+ledger[r.ledger - 1].split(",")[1], r.n);

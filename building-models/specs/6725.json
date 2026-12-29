@@ -1,0 +1,886 @@
+{
+ "address": "379 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6725,
+ "lot": "80-8",
+ "building_id": "391-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765576.6498603942,
+   2960914.395238609
+  ],
+  "x_axis_deg": 156.86614398982965,
+  "z0_navd88_ft": 10.597091666666726
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3676.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:26:39 GMT",
+    "sha256": "b75ac706dcd442bc0b1edd1b559344aa1cb96e46e269cd6047a74713e1bac2a2"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3676",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3662"
+     ],
+     [
+      "Year Built",
+      "1892"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 926,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.01,
+   "within_1ft": 0.983,
+   "over_3ft": 0.016,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 926,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": -0.06,
+   "within_1ft": 0.943,
+   "over_3ft": 0.051
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1168,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 32,
+   "photo": 43,
+   "guess": 111
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8804996817110786,
+    -0.9149714363741349,
+    1.4242523704478294,
+    -58.55749283187386,
+    2.228746864884254,
+    3.2982526285660176,
+    1156.3637701393477
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.6841707386482145,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "379 Columbia St",
+  "notes": [
+   "Match: the doors read 377 and 379, the two numbers the City address list gives this building. The slanted front bay, its place left of the entry and the three stories match the City outline and the laser roof at 36.7 ft.",
+   "The roof is a shallow dish: about 36.6 ft at the rim and 35.4 ft in the middle. Two planes follow it from front to back.",
+   "The low bump at the back of the roof is a stair head in shape. The chimney and the stair head cannot be seen from the street and come from the laser."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Their windows are guesses, and so are the windows of the left side bay.",
+   "The slanted left side of the front bay is partly behind a tree, but its three windows show.",
+   "The lower steps are hidden by a fence, so their number is a guess. Their extent is from the City map.",
+   "The use of the low rear projection is not known. Its height is from the laser."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.3,
+    12.6,
+    36.6
+   ],
+   "A.fr": [
+    -25.3,
+    -13.4,
+    36.6
+   ],
+   "A.bl": [
+    4.7,
+    12.6,
+    35.4
+   ],
+   "A.br": [
+    4.7,
+    -13.4,
+    35.4
+   ],
+   "B.fl": [
+    4.7,
+    12.6,
+    35.4
+   ],
+   "B.fr": [
+    4.7,
+    -13.4,
+    35.4
+   ],
+   "B.bl": [
+    24.7,
+    12.6,
+    36.6
+   ],
+   "B.br": [
+    24.7,
+    -13.4,
+    36.6
+   ],
+   "d1.fl": [
+    15.5,
+    6.9,
+    38.2
+   ],
+   "d1.fr": [
+    15.5,
+    -1.6,
+    41.5
+   ],
+   "d1.bl": [
+    23.8,
+    6.9,
+    38.2
+   ],
+   "d1.br": [
+    23.8,
+    -1.6,
+    41.5
+   ],
+   "d1.r0": [
+    15.5,
+    1.2,
+    44.3
+   ],
+   "d1.r1": [
+    23.8,
+    1.2,
+    44.3
+   ],
+   "c2.fl": [
+    -12.2,
+    6.6,
+    41.8
+   ],
+   "c2.fr": [
+    -12.2,
+    1.7,
+    41.8
+   ],
+   "c2.bl": [
+    -8.4,
+    6.6,
+    41.8
+   ],
+   "c2.br": [
+    -8.4,
+    1.7,
+    41.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      652,
+      111,
+      -27.2,
+      6.4,
+      36.9
+     ],
+     [
+      798,
+      114,
+      -27.3,
+      1.3,
+      36.9
+     ],
+     [
+      908,
+      164,
+      -25.1,
+      -3.1,
+      36.8
+     ],
+     [
+      1163,
+      176,
+      -25.1,
+      -13.4,
+      36.8
+     ]
+    ],
+    "edges": [
+     [
+      652,
+      154,
+      588,
+      1182,
+      -26.4,
+      6.1
+     ],
+     [
+      791,
+      154,
+      788,
+      1182,
+      -26.4,
+      1.1
+     ],
+     [
+      1145,
+      215,
+      1286,
+      1163,
+      -24.4,
+      -12.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -12.2,
+     -8.4,
+     1.7,
+     6.6
+    ],
+    "z": [
+     32.9,
+     41.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -24.4,
+      12
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      3,
+      -12.6
+     ],
+     [
+      -24.4,
+      -12.6
+     ],
+     [
+      -24.4,
+      -11.8
+     ],
+     [
+      -21.4,
+      -11.8
+     ],
+     [
+      -21.4,
+      -4.2
+     ],
+     [
+      -24.4,
+      -4.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.043,
+       0,
+       35.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "front half of a shallow dished roof, slope from laser returns; the entry is cut out of the ground floor",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -24.4,
+     -21.099999999999998,
+     -12.0,
+     -4.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.043,
+       0,
+       35.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0,
+     0
+    ],
+    "base": 11.1,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     2.8,
+     24,
+     -12.6,
+     12
+    ],
+    "top": {
+     "planes": [
+      [
+       0.055,
+       0,
+       35.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "note": "back half of the dished roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay F",
+    "area": [
+     [
+      -24.0,
+      10.6
+     ],
+     [
+      -24.4,
+      10.6
+     ],
+     [
+      -26.4,
+      6.1
+     ],
+     [
+      -26.4,
+      1.1
+     ],
+     [
+      -24.4,
+      -3
+     ],
+     [
+      -24.0,
+      -3
+     ]
+    ],
+    "top": 36.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay L",
+    "area": [
+     [
+      -9.6,
+      11.7
+     ],
+     [
+      -9.6,
+      12
+     ],
+     [
+      -5.7,
+      14.1
+     ],
+     [
+      -0.8,
+      14.1
+     ],
+     [
+      2.8,
+      12.1
+     ],
+     [
+      2.8,
+      11.7
+     ]
+    ],
+    "top": 36.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stair head",
+    "area": [
+     15.4,
+     23.6,
+     -1.7,
+     7.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.35,
+       46.9
+      ],
+      [
+       0,
+       0,
+       43.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "base": 35.5,
+    "note": "roof stair shed, shape from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear entry",
+    "area": [
+     23.8,
+     28,
+     -3.8,
+     3.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.65,
+       0,
+       29.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -24.4,
+     -21.4,
+     -11.8,
+     -4.2
+    ],
+    "z": [
+     "ground",
+     3.1
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 377",
+    "wall": "front",
+    "at": -21.4,
+    "px": [
+     "photo-0",
+     972,
+     892,
+     1058,
+     1126
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 379",
+    "wall": "front",
+    "at": -21.4,
+    "px": [
+     "photo-0",
+     1099,
+     892,
+     1198,
+     1126
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "mailboxes",
+    "area": [
+     -21.75,
+     -21.4,
+     -8.55,
+     -7.75
+    ],
+    "z": [
+     6.2,
+     9.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -24.4,
+    "z": 3.1,
+    "span": [
+     -12.3,
+     -4
+    ],
+    "count": 5,
+    "run": 1.1,
+    "material": "concrete",
+    "note": "extent from the City map, number of steps partly hidden",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail left",
+    "line": [
+     [
+      -24.599999999999998,
+      -4.2,
+      3.1
+     ],
+     [
+      -28.799999999999997,
+      -4.2,
+      0.7
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail right",
+    "line": [
+     [
+      -24.599999999999998,
+      -12.1,
+      3.1
+     ],
+     [
+      -28.799999999999997,
+      -12.1,
+      0.7
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e4e6ea",
+   "trim": "#f0f1f3",
+   "frame": "#eceef1",
+   "door": "#e2e4e8",
+   "roof": "#8b8a8a",
+   "concrete": "#77777a",
+   "brick": "#8a5a4c"
+  },
+  "openings": [
+   {
+    "on": "front bay F",
+    "px": [
+     [
+      677,
+      261,
+      754,
+      388
+     ],
+     [
+      658,
+      529,
+      748,
+      679
+     ],
+     [
+      642,
+      858,
+      746,
+      1046
+     ],
+     [
+      544,
+      273,
+      610,
+      404
+     ],
+     [
+      513,
+      532,
+      594,
+      687
+     ],
+     [
+      485,
+      859,
+      566,
+      1046
+     ],
+     [
+      823,
+      279,
+      884,
+      416
+     ],
+     [
+      821,
+      538,
+      894,
+      699
+     ],
+     [
+      823,
+      862,
+      905,
+      1046
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      999,
+      310,
+      1083,
+      433
+     ],
+     [
+      1020,
+      560,
+      1114,
+      711
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#6c6e72"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#6c6e72"
+   },
+   {
+    "on": "bay F",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#6c6e72"
+   },
+   {
+    "on": "bay L",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#6c6e72"
+   },
+   {
+    "on": "rear entry",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#6c6e72"
+   },
+   {
+    "on": "A",
+    "z": [
+     11.5,
+     12
+    ],
+    "color": "#f6f7f8",
+    "wall": "front"
+   },
+   {
+    "on": "A over entry",
+    "z": [
+     11.5,
+     12
+    ],
+    "color": "#f6f7f8",
+    "wall": "front"
+   },
+   {
+    "on": "bay F",
+    "z": [
+     11.5,
+     12
+    ],
+    "color": "#f6f7f8"
+   },
+   {
+    "on": "A",
+    "z": [
+     22,
+     22.5
+    ],
+    "color": "#f6f7f8",
+    "wall": "front"
+   },
+   {
+    "on": "A over entry",
+    "z": [
+     22,
+     22.5
+    ],
+    "color": "#f6f7f8",
+    "wall": "front"
+   },
+   {
+    "on": "bay F",
+    "z": [
+     22,
+     22.5
+    ],
+    "color": "#f6f7f8"
+   },
+   {
+    "on": "A",
+    "z": [
+     32,
+     32.5
+    ],
+    "color": "#f6f7f8",
+    "wall": "front"
+   },
+   {
+    "on": "A over entry",
+    "z": [
+     32,
+     32.5
+    ],
+    "color": "#f6f7f8",
+    "wall": "front"
+   },
+   {
+    "on": "bay F",
+    "z": [
+     32,
+     32.5
+    ],
+    "color": "#f6f7f8"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

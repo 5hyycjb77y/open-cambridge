@@ -1,0 +1,711 @@
+{
+ "address": "365-367 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6438,
+ "lot": "135-112",
+ "building_id": "384-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761227.8267584061,
+   2960724.726134296
+  ],
+  "x_axis_deg": 63.43331088903321,
+  "z0_navd88_ft": 31.29914999999988
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/10944.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:53:58 GMT",
+    "sha256": "7f141e8c6484e035aeefd31a072e758c6b97985b937d4c3b3835530aced97a96"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/10944",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1542"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 442,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 442,
+   "covered": 0.995,
+   "median_ft": 0.43,
+   "bias_ft": 0.43,
+   "within_1ft": 0.857,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 848,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 34,
+   "guess": 48
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.213513928216869,
+    -0.9877123849096576,
+    1.1222722066643505,
+    -63.19533846679731,
+    -8.185783851641235,
+    5.911756821049209,
+    1468.5579807452127
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.2592823177300465,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "365-367 Harvard St",
+  "notes": [
+   "Match: the number 365 is beside the door. The City address list gives 365 Harvard St to this building and 367 to the tall apartment house on the same lot (row 6383), which shares this photo. The laser has a two-story house with a low roof, its front eave at 25 ft, and a small roof over the door at 15 ft, as in the photo. The camera was solved from the two front eave corners and the two front corners of the door roof, all from the laser and City outline, with a median miss of about 3 px. The five front windows then line up in two rows within about 0.3 ft, although they were not used.",
+   "The photo date is not known. Its server date is May 2019. Nothing in it differs from the 2021 laser scan.",
+   "The brown door is a pair of leaves with a glazed upper half."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Windows there are guesses.",
+   "The number of front steps is read from the photo. How far they run toward the street comes from the solved camera, which puts the bottom about 1.5 ft farther out than the City outline does.",
+   "The laser shows a low flat top at about 8 ft behind the left part, outside the City outline. It was left out, as were the mapped rear deck and stairs."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.6,
+    9.9,
+    25.2
+   ],
+   "A.fr": [
+    -12.6,
+    -15.1,
+    25.2
+   ],
+   "A.bl": [
+    15.4,
+    9.9,
+    24.6
+   ],
+   "A.br": [
+    15.4,
+    -15.1,
+    24.6
+   ],
+   "B.fl": [
+    -12.6,
+    20.9,
+    25.3
+   ],
+   "B.fr": [
+    -12.6,
+    9.9,
+    25.3
+   ],
+   "B.bl": [
+    4.4,
+    20.9,
+    25.4
+   ],
+   "B.br": [
+    4.4,
+    9.9,
+    25.4
+   ],
+   "C.fl": [
+    -12.6,
+    -15.1,
+    25.4
+   ],
+   "C.fr": [
+    -12.6,
+    -18.6,
+    25.4
+   ],
+   "C.bl": [
+    5.4,
+    -15.1,
+    25.4
+   ],
+   "C.br": [
+    5.4,
+    -18.6,
+    25.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      303,
+      249,
+      -13.4,
+      20.9,
+      25
+     ],
+     [
+      1401,
+      192,
+      -13.4,
+      -18.8,
+      25.05
+     ],
+     [
+      702,
+      500,
+      -14.2,
+      4.8,
+      15.1
+     ],
+     [
+      919,
+      492,
+      -14.2,
+      -2.9,
+      15.1
+     ]
+    ],
+    "edges": [
+     [
+      348,
+      289,
+      318,
+      809,
+      -11.9,
+      20
+     ],
+     [
+      1359,
+      246,
+      1401,
+      818,
+      -11.9,
+      -17.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -11.9,
+     4.2,
+     -17.8,
+     20
+    ],
+    "top": {
+     "planes": [
+      [
+       0.2758,
+       0,
+       28.4
+      ],
+      [
+       0.0243,
+       0,
+       25.72
+      ],
+      [
+       -0.0749,
+       0,
+       25.59
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     0.7,
+     0.9,
+     0.8
+    ],
+    "note": "front block under one low roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     4,
+     14.9,
+     -14.3,
+     9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.2758,
+       0,
+       28.4
+      ],
+      [
+       0.0243,
+       0,
+       25.72
+      ],
+      [
+       -0.0749,
+       0,
+       25.59
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.5,
+     0.7,
+     0.8
+    ],
+    "note": "rear block under the same roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -14.1,
+     -11.8,
+     -2.8,
+     4.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.27,
+       0,
+       18.9
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "dark",
+    "overhang": 0.1,
+    "base": 14.55,
+    "note": "small roof over the doors, laser returns and photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door panel",
+    "area": [
+     -12.0,
+     -11.85,
+     -1.5,
+     3.6
+    ],
+    "z": [
+     12.25,
+     14.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -13.4,
+     -11.8,
+     -2,
+     4.1
+    ],
+    "z": [
+     "ground",
+     5
+    ],
+    "material": "stoop",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -13.4,
+    "z": 5,
+    "span": [
+     -1.8,
+     3.9
+    ],
+    "count": 6,
+    "run": 1.05,
+    "material": "stoop",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door side left",
+    "area": [
+     -12.05,
+     -11.85,
+     3.45,
+     4.25
+    ],
+    "z": [
+     5,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -13.7,
+     -11.85,
+     3.65,
+     4.05
+    ],
+    "z": [
+     13.2,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left foot",
+    "area": [
+     -12.6,
+     -11.85,
+     3.65,
+     4.05
+    ],
+    "z": [
+     11.3,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door side right",
+    "area": [
+     -12.05,
+     -11.85,
+     -2.35,
+     -1.5499999999999998
+    ],
+    "z": [
+     5,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -13.7,
+     -11.85,
+     -2.15,
+     -1.75
+    ],
+    "z": [
+     13.2,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right foot",
+    "area": [
+     -12.6,
+     -11.85,
+     -2.15,
+     -1.75
+    ],
+    "z": [
+     11.3,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -13.5,
+      4.05,
+      5
+     ],
+     [
+      -18.8,
+      4.05,
+      2
+     ]
+    ],
+    "h": 2.8,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stair post left",
+    "at": [
+     [
+      -18.9,
+      4.05
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     1.4,
+     5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -13.5,
+      -1.95,
+      5
+     ],
+     [
+      -18.8,
+      -1.95,
+      2
+     ]
+    ],
+    "h": 2.8,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stair post right",
+    "at": [
+     [
+      -18.9,
+      -1.95
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     1.4,
+     5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -11.9,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     751,
+     587,
+     817,
+     788
+    ],
+    "from": "photo",
+    "glass_from": 0.5
+   },
+   {
+    "type": "door",
+    "name": "front A door 2",
+    "wall": "front",
+    "at": -11.9,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     818,
+     587,
+     885,
+     788
+    ],
+    "from": "photo",
+    "glass_from": 0.5
+   }
+  ],
+  "colors": {
+   "wood": "#e2d5b6",
+   "trim": "#ebe7e0",
+   "frame": "#ebe7e0",
+   "door": "#5b3424",
+   "roof": "#5a5a5c",
+   "dark": "#3a393b",
+   "stoop": "#6d332f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      479,
+      289,
+      585,
+      450
+     ],
+     [
+      763,
+      273,
+      874,
+      446
+     ]
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1077,
+      255,
+      1204,
+      428
+     ],
+     [
+      463,
+      551,
+      570,
+      738
+     ],
+     [
+      1089,
+      533,
+      1222,
+      738
+     ]
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.2
+    ],
+    "color": "#6b302c"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     4.2
+    ],
+    "color": "#6b302c"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

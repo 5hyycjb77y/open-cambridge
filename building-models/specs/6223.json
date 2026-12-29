@@ -1,0 +1,749 @@
+{
+ "address": "15 Murdock St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6223,
+ "lot": "87-45",
+ "building_id": "415-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764519.3871581078,
+   2960578.990571782
+  ],
+  "x_axis_deg": 152.62810047898944,
+  "z0_navd88_ft": 12.565591666666801
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4275.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:10:30 GMT",
+    "sha256": "4fff09d71871269331b04c03787efca91420a72f974f4845cfe85b6e0c94b19a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/4275.jpg",
+    "taken": "2020-01-08",
+    "server_date": "Wed, 24 Feb 2021 20:12:36 GMT",
+    "sha256": "e5465c7d6419c43475fd75f6adc62a11ce8e60e651ab07f71f1bff75eaebee02"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4275",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "455"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 526,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": 0.01,
+   "within_1ft": 0.985,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 526,
+   "covered": 1.0,
+   "median_ft": 0.54,
+   "bias_ft": -0.52,
+   "within_1ft": 0.823,
+   "over_3ft": 0.034
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 418,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "photo": 37,
+   "guess": 15
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.164200248761533,
+    2.499957010638195,
+    -2.531462488775174,
+    -30.346828963185565,
+    21.6092395624755,
+    8.350269596855991,
+    1071.70307622795
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.549271356706197,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "15 Murdock St",
+  "notes": [
+   "Match: 15 Murdock St is the only building on lot 87-45. The photo, dated November 30, 2017, shows a small house with a steep gable end, a lower wing to its left and an enclosed sun porch in front. The laser and the City outline have all three parts in the same places, with the ridge at 20.1 ft. A photo dated January 8, 2020 shows the same house.",
+   "The four roof slopes and the porch hip were each fitted to laser returns."
+  ],
+  "unresolved": [
+   "The back, the right side and the end of the left wing are not in the photo. Their windows are guesses.",
+   "The roofs behind the wing were measured by laser, but no photo shows their walls.",
+   "The box beside the porch steps is read from the photo. How far it stands out from the wall is a rough estimate."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.6,
+    7.1,
+    15.0
+   ],
+   "A.fr": [
+    -10.6,
+    -20.9,
+    15.0
+   ],
+   "A.bl": [
+    5.4,
+    7.1,
+    15.0
+   ],
+   "A.br": [
+    5.4,
+    -20.9,
+    15.0
+   ],
+   "A.r0": [
+    -2.4,
+    -20.9,
+    20.0
+   ],
+   "A.r1": [
+    -2.4,
+    7.1,
+    20.0
+   ],
+   "B.fl": [
+    -4.1,
+    20.1,
+    10.7
+   ],
+   "B.fr": [
+    -4.1,
+    7.6,
+    10.7
+   ],
+   "B.bl": [
+    19.4,
+    20.1,
+    7.7
+   ],
+   "B.br": [
+    19.4,
+    7.6,
+    7.7
+   ],
+   "B.r0": [
+    -0.3,
+    7.6,
+    11.2
+   ],
+   "B.r1": [
+    -0.3,
+    20.1,
+    11.2
+   ],
+   "C.fl": [
+    -17.6,
+    -3.9,
+    10.6
+   ],
+   "C.fr": [
+    -17.6,
+    -20.9,
+    10.6
+   ],
+   "C.bl": [
+    -10.6,
+    -3.9,
+    10.7
+   ],
+   "C.br": [
+    -10.6,
+    -20.9,
+    10.7
+   ],
+   "D.fl": [
+    5.4,
+    7.6,
+    10.2
+   ],
+   "D.fr": [
+    5.4,
+    -1.4,
+    10.2
+   ],
+   "D.bl": [
+    11.4,
+    7.6,
+    9.5
+   ],
+   "D.br": [
+    11.4,
+    -1.4,
+    9.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      554,
+      197,
+      -2.58,
+      7.35,
+      20.1
+     ],
+     [
+      719,
+      336,
+      -11.3,
+      7.35,
+      14.5
+     ],
+     [
+      433,
+      421,
+      5.95,
+      7.35,
+      14.75
+     ],
+     [
+      1317,
+      457,
+      -11.3,
+      -21.2,
+      14.5
+     ],
+     [
+      1255,
+      519,
+      -18.3,
+      -3.7,
+      10.5
+     ],
+     [
+      1516,
+      562,
+      -18.3,
+      -21.3,
+      10.3
+     ]
+    ],
+    "edges": [
+     [
+      740,
+      369,
+      746,
+      917,
+      -10.4,
+      6.5
+     ],
+     [
+      1253,
+      554,
+      1250,
+      849,
+      -17,
+      -4.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.4,
+     5.2,
+     -20.3,
+     6.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.644,
+       -0.001,
+       21.756
+      ],
+      [
+       -0.628,
+       0.001,
+       18.473
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.85,
+     0.7,
+     0.8,
+     0.8
+    ],
+    "note": "gable roof with the ridge along the street, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -3.8,
+     5.4,
+     6.3,
+     20.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.54,
+       -0.02,
+       12.33
+      ],
+      [
+       -0.5,
+       -0.012,
+       12.79
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0,
+     0.6
+    ],
+    "note": "left wing gable, slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B back",
+    "area": [
+     5.3,
+     19.4,
+     8,
+     20.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.104,
+       0.018,
+       9.99
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.5,
+     0
+    ],
+    "note": "long low roof behind the wing, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     5.1,
+     10.9,
+     -1.1,
+     8.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.102,
+       0.027,
+       10.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0,
+     0.3
+    ],
+    "note": "low rear lean-to, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -17,
+     -10.3,
+     -20.4,
+     -4.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.235,
+       0.013,
+       14.92
+      ],
+      [
+       0.057,
+       0.254,
+       16.66
+      ],
+      [
+       0.05,
+       -0.208,
+       10.6
+      ]
+     ]
+    },
+    "material": "porch",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "enclosed sun porch with a shallow hipped roof, three slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "porch door",
+    "wall": "left",
+    "at": -4.4,
+    "px": [
+     "photo-0",
+     1145,
+     569,
+     1228,
+     822
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storage box",
+    "area": [
+     -13,
+     -10.35,
+     -4.45,
+     -1.7
+    ],
+    "z": [
+     "ground",
+     5.3
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storage box front",
+    "area": [
+     -13.05,
+     -10.35,
+     -1.72,
+     -1.6
+    ],
+    "z": [
+     "ground",
+     5.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storage box lid",
+    "area": [
+     -13.15,
+     -10.35,
+     -4.45,
+     -1.5
+    ],
+    "z": [
+     5.3,
+     5.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "left",
+    "at": -4.4,
+    "z": 2.6,
+    "span": [
+     -16.9,
+     -13.7
+    ],
+    "count": 4,
+    "run": 0.85,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front",
+    "area": [
+     -10.5,
+     -10.200000000000001,
+     5.5,
+     6.6
+    ],
+    "z": [
+     2.5,
+     14.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -10.5,
+     -9.6,
+     6.3,
+     6.6
+    ],
+    "z": [
+     2.5,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing corner board",
+    "area": [
+     -3.88,
+     -3.5,
+     19.650000000000002,
+     20.18
+    ],
+    "z": [
+     0.6,
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e2c674",
+   "brick": "#7d4a3e",
+   "trim": "#ececec",
+   "frame": "#e6e8ea",
+   "door": "#eeeeee",
+   "roof": "#83857f",
+   "porch": "#e6e6e8"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      862,
+      548,
+      943,
+      740
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      551,
+      299,
+      609,
+      465
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      385,
+      566,
+      501,
+      761
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      158,
+      554,
+      249,
+      660
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      1265,
+      554,
+      1319,
+      746
+     ],
+     [
+      1332,
+      556,
+      1374,
+      741
+     ],
+     [
+      1387,
+      560,
+      1425,
+      736
+     ],
+     [
+      1436,
+      564,
+      1473,
+      730
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left C",
+    "px": [
+     [
+      1050,
+      556,
+      1122,
+      704
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.4
+    ],
+    "color": "#9a968c"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     1.9
+    ],
+    "color": "#9a968c"
+   },
+   {
+    "on": "A",
+    "z": [
+     13.3,
+     14.6
+    ],
+    "color": "#ececec",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

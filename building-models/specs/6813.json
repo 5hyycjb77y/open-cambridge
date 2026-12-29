@@ -1,0 +1,2301 @@
+{
+ "address": "283 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6813,
+ "lot": "85-1",
+ "building_id": "381-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764963.0527164886,
+   2960842.597965483
+  ],
+  "x_axis_deg": -113.92109393722879,
+  "z0_navd88_ft": 11.41730000000006
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0149/IMG_0015_149161.JPG",
+    "taken": "2023-09-26",
+    "server_date": "Tue, 26 Sep 2023 15:34:16 GMT",
+    "sha256": "a18357d9fa56f09b35a0c614d501c032c67b851c31cf680751f80461ee536fb4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4064",
+    "exterior": [
+     [
+      "Style",
+      "COM-GRGE-SVC"
+     ],
+     [
+      "Occupancy",
+      "Improved City"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "44,135"
+     ],
+     [
+      "Year Built",
+      "1922"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 47987,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.0,
+   "within_1ft": 0.986,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 47987,
+   "covered": 1.0,
+   "median_ft": 0.65,
+   "bias_ft": 0.52,
+   "within_1ft": 0.726,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 45489,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 46,
+   "photo": 32,
+   "guess": 16
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill -0.5 ft above the ground",
+   "0 openings off the wall, 2 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.5780110452324979,
+    1.8858645312287203,
+    -1.8754598315759126,
+    186.1392708232799,
+    53.58044778623449,
+    5.568152240195167,
+    1170.737537997847
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.6704750093525744,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "283 Norfolk St",
+  "notes": [
+   "Match: the photo shows a one-story brick front with an angled corner and, at its left end, a long open black shed. The City outline and laser have both at the back of this row: an office end 50 ft wide with two angled corners and a parapet at 17.1 ft, and beside it a roof 113 ft long at 15 to 16 ft with a 16.9 ft edge.",
+   "The camera was solved from the brick corners and the ground only, with the lens length from the photo file. The top of the shed edge, which was held out, then lands at 16.6 to 17.2 ft at three places along it, against 16.9 ft in the laser.",
+   "The other building on the lot, row 6307, is two stories high and does not have this shape.",
+   "The photo is stamped 26 September 2023, after the laser. Nothing in it contradicts the 2021 laser shape.",
+   "The frame of the model faces Norfolk Street. The photo is taken from the yard behind, so it shows the back of that frame."
+  ],
+  "unresolved": [
+   "The gate reports the door sill 0.5 ft below ground because its ground surface is too high beside the building: the laser gives the yard as about -0.3 ft and the sill reads 0.96 ft, level with the ramp. It also calls two windows an odd size: they are one tall sash with a glass panel over it, 3.6 to 4.4 ft wide and 9.5 ft tall, and are kept as read.",
+   "Only one end of a very large building is in the photo. The main hall, both aisles, the side addition and the street front come from laser and the City outline. Their walls are drawn plain because their windows and doors are unseen, not because they are blank. A photo from Norfolk Street would settle it.",
+   "Ivy hides the left half of the brick front. A door and at least one more window are partly visible under it and are left out.",
+   "The shed is open toward the yard, with a low wall behind it. Its far end, its middle and back rows of posts and the post spacing beyond the two posts seen are guesses.",
+   "The ramp and step are approximate; a parked car hides the low end. The window on the angled wall is cut off by the edge of the photo, so its right side is a guess.",
+   "The materials of the skylights, the tall wall across the roof and all unseen walls are guesses. The assessor record gives brick walls and a membrane roof."
+  ],
+  "corners": {
+   "A.fl": [
+    -144.3,
+    -22.3,
+    15.5
+   ],
+   "A.fr": [
+    -144.3,
+    -83.6,
+    15.5
+   ],
+   "A.bl": [
+    86.2,
+    -22.3,
+    15.5
+   ],
+   "A.br": [
+    86.2,
+    -83.6,
+    15.5
+   ],
+   "B.fl": [
+    -144.3,
+    39.0,
+    21.7
+   ],
+   "B.fr": [
+    -144.3,
+    -22.3,
+    21.8
+   ],
+   "B.bl": [
+    86.2,
+    39.0,
+    21.7
+   ],
+   "B.br": [
+    86.2,
+    -22.3,
+    21.8
+   ],
+   "C.fl": [
+    -144.3,
+    91.6,
+    15.1
+   ],
+   "C.fr": [
+    -144.3,
+    39.0,
+    15.7
+   ],
+   "C.bl": [
+    86.2,
+    91.6,
+    15.1
+   ],
+   "C.br": [
+    86.2,
+    39.0,
+    15.7
+   ],
+   "D.fl": [
+    86.2,
+    -28.3,
+    15.9
+   ],
+   "D.fr": [
+    86.2,
+    -83.6,
+    15.0
+   ],
+   "D.bl": [
+    201.4,
+    -28.3,
+    15.9
+   ],
+   "D.br": [
+    201.4,
+    -83.6,
+    15.0
+   ],
+   "E.fl": [
+    86.2,
+    36.2,
+    15.3
+   ],
+   "E.fr": [
+    86.2,
+    -28.3,
+    15.3
+   ],
+   "E.bl": [
+    130.0,
+    36.2,
+    15.3
+   ],
+   "E.br": [
+    130.0,
+    -28.3,
+    15.3
+   ],
+   "d1.fl": [
+    -117.8,
+    -48.8,
+    17.1
+   ],
+   "d1.fr": [
+    -117.8,
+    -60.7,
+    17.1
+   ],
+   "d1.bl": [
+    -105.9,
+    -48.8,
+    17.1
+   ],
+   "d1.br": [
+    -105.9,
+    -60.7,
+    17.1
+   ],
+   "d1.r0": [
+    -117.8,
+    -54.6,
+    19.5
+   ],
+   "d1.r1": [
+    -105.9,
+    -54.6,
+    19.5
+   ],
+   "d2.fl": [
+    -75.7,
+    69.1,
+    17.1
+   ],
+   "d2.fr": [
+    -75.7,
+    57.3,
+    17.1
+   ],
+   "d2.bl": [
+    -63.8,
+    69.1,
+    17.1
+   ],
+   "d2.br": [
+    -63.8,
+    57.3,
+    17.1
+   ],
+   "d2.r0": [
+    -75.7,
+    63.2,
+    19.3
+   ],
+   "d2.r1": [
+    -63.8,
+    63.2,
+    19.3
+   ],
+   "d3.fl": [
+    -76.0,
+    -49.1,
+    17.3
+   ],
+   "d3.fr": [
+    -76.0,
+    -60.8,
+    17.1
+   ],
+   "d3.bl": [
+    -64.2,
+    -49.1,
+    17.3
+   ],
+   "d3.br": [
+    -64.2,
+    -60.8,
+    17.1
+   ],
+   "d3.r0": [
+    -76.0,
+    -54.7,
+    19.4
+   ],
+   "d3.r1": [
+    -64.2,
+    -54.7,
+    19.4
+   ],
+   "d4.fl": [
+    50.0,
+    -48.7,
+    17.2
+   ],
+   "d4.fr": [
+    50.0,
+    -60.5,
+    17.2
+   ],
+   "d4.bl": [
+    61.9,
+    -48.7,
+    17.0
+   ],
+   "d4.br": [
+    61.9,
+    -60.5,
+    17.0
+   ],
+   "d4.r0": [
+    55.7,
+    -60.5,
+    19.3
+   ],
+   "d4.r1": [
+    55.7,
+    -48.7,
+    19.3
+   ],
+   "d5.fl": [
+    49.9,
+    69.1,
+    17.1
+   ],
+   "d5.fr": [
+    49.9,
+    57.2,
+    16.9
+   ],
+   "d5.bl": [
+    62.1,
+    69.1,
+    17.1
+   ],
+   "d5.br": [
+    62.1,
+    57.2,
+    16.9
+   ],
+   "d5.r0": [
+    49.9,
+    63.3,
+    19.5
+   ],
+   "d5.r1": [
+    62.1,
+    63.3,
+    19.5
+   ],
+   "d6.fl": [
+    -33.8,
+    69.2,
+    17.1
+   ],
+   "d6.fr": [
+    -33.8,
+    57.4,
+    17.1
+   ],
+   "d6.bl": [
+    -21.9,
+    69.2,
+    17.0
+   ],
+   "d6.br": [
+    -21.9,
+    57.4,
+    17.0
+   ],
+   "d6.r0": [
+    -28.0,
+    57.4,
+    19.4
+   ],
+   "d6.r1": [
+    -28.0,
+    69.2,
+    19.4
+   ],
+   "d7.fl": [
+    8.0,
+    -48.8,
+    17.1
+   ],
+   "d7.fr": [
+    8.0,
+    -60.8,
+    16.9
+   ],
+   "d7.bl": [
+    20.2,
+    -48.8,
+    17.1
+   ],
+   "d7.br": [
+    20.2,
+    -60.8,
+    16.9
+   ],
+   "d7.r0": [
+    8.0,
+    -54.6,
+    19.4
+   ],
+   "d7.r1": [
+    20.2,
+    -54.6,
+    19.4
+   ],
+   "d8.fl": [
+    -34.0,
+    -48.8,
+    17.1
+   ],
+   "d8.fr": [
+    -34.0,
+    -60.5,
+    17.1
+   ],
+   "d8.bl": [
+    -21.9,
+    -48.8,
+    17.0
+   ],
+   "d8.br": [
+    -21.9,
+    -60.5,
+    17.0
+   ],
+   "d8.r0": [
+    -28.1,
+    -60.5,
+    19.5
+   ],
+   "d8.r1": [
+    -28.1,
+    -48.8,
+    19.5
+   ],
+   "d9.fl": [
+    7.9,
+    69.4,
+    17.1
+   ],
+   "d9.fr": [
+    7.9,
+    57.4,
+    17.1
+   ],
+   "d9.bl": [
+    19.9,
+    69.4,
+    17.0
+   ],
+   "d9.br": [
+    19.9,
+    57.4,
+    17.0
+   ],
+   "d9.r0": [
+    13.9,
+    57.4,
+    19.3
+   ],
+   "d9.r1": [
+    13.9,
+    69.4,
+    19.3
+   ],
+   "d10.fl": [
+    -117.8,
+    69.5,
+    16.8
+   ],
+   "d10.fr": [
+    -117.8,
+    57.4,
+    17.1
+   ],
+   "d10.bl": [
+    -105.9,
+    69.5,
+    16.8
+   ],
+   "d10.br": [
+    -105.9,
+    57.4,
+    17.1
+   ],
+   "d10.r0": [
+    -117.8,
+    63.1,
+    19.6
+   ],
+   "d10.r1": [
+    -105.9,
+    63.1,
+    19.6
+   ],
+   "c11.fl": [
+    -144.0,
+    1.1,
+    24.4
+   ],
+   "c11.fr": [
+    -144.0,
+    -3.4,
+    24.4
+   ],
+   "c11.bl": [
+    -142.5,
+    1.1,
+    24.4
+   ],
+   "c11.br": [
+    -142.5,
+    -3.4,
+    24.4
+   ],
+   "c12.fl": [
+    -13.6,
+    34.0,
+    24.1
+   ],
+   "c12.fr": [
+    -13.6,
+    32.5,
+    24.1
+   ],
+   "c12.bl": [
+    -8.0,
+    34.0,
+    24.1
+   ],
+   "c12.br": [
+    -8.0,
+    32.5,
+    24.1
+   ],
+   "d13.fl": [
+    9.8,
+    79.6,
+    19.6
+   ],
+   "d13.fr": [
+    9.8,
+    74.5,
+    19.6
+   ],
+   "d13.bl": [
+    18.0,
+    79.6,
+    19.6
+   ],
+   "d13.br": [
+    18.0,
+    74.5,
+    19.6
+   ],
+   "c14.fl": [
+    92.1,
+    36.1,
+    18.3
+   ],
+   "c14.fr": [
+    92.1,
+    32.1,
+    18.3
+   ],
+   "c14.bl": [
+    94.5,
+    36.1,
+    18.3
+   ],
+   "c14.br": [
+    94.5,
+    32.1,
+    18.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1446,
+      315,
+      136.7,
+      28.6,
+      17.2
+     ],
+     [
+      1449,
+      738,
+      136.3,
+      28.4,
+      -0.35
+     ],
+     [
+      790,
+      442,
+      136.7,
+      -21.6,
+      17.2
+     ]
+    ],
+    "edges": [
+     [
+      1450,
+      369,
+      1449,
+      689,
+      136.3,
+      28.4
+     ],
+     [
+      788,
+      474,
+      784,
+      615,
+      136.3,
+      -21.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "hall",
+    "area": [
+     -144.1,
+     87.9,
+     -27.6,
+     36.2
+    ],
+    "top": 22.0,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "middle roof, flat within 0.1 ft in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right aisle",
+    "area": [
+     -144.1,
+     87.9,
+     -83.5,
+     -27.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0128,
+       16.1
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left aisle",
+    "area": [
+     -144.1,
+     87.9,
+     36,
+     92.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.0129,
+       16.2
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side addition",
+    "area": [
+     -142.6,
+     -77.8,
+     92,
+     112.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1066,
+       28.0
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back corner",
+    "area": [
+     87.7,
+     102.3,
+     65.7,
+     92.2
+    ],
+    "top": 15.2,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "office",
+    "area": [
+     [
+      87.7,
+      -27.6
+     ],
+     [
+      128.9,
+      -27.6
+     ],
+     [
+      136.3,
+      -21.3
+     ],
+     [
+      136.3,
+      28.4
+     ],
+     [
+      129.9,
+      36.2
+     ],
+     [
+      87.7,
+      36.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0107,
+       0,
+       14.1
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "shed roof",
+    "area": [
+     87.7,
+     201.2,
+     -83.5,
+     -28.3
+    ],
+    "base": 14.6,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0183,
+       16.476
+      ]
+     ]
+    },
+    "material": "shed",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "shed front fascia",
+    "area": [
+     128.0,
+     201.4,
+     -28.4,
+     -27.9
+    ],
+    "z": [
+     12.8,
+     16.9
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shed front beam",
+    "area": [
+     88,
+     128.1,
+     -28.4,
+     -27.9
+    ],
+    "z": [
+     12.8,
+     16.9
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed end fascia",
+    "area": [
+     201,
+     201.5,
+     -83.6,
+     -27.9
+    ],
+    "z": [
+     12.8,
+     16.4
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed back fascia",
+    "area": [
+     87.7,
+     201.4,
+     -83.7,
+     -83.3
+    ],
+    "z": [
+     12.2,
+     15.4
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed back wall",
+    "area": [
+     87.7,
+     201.2,
+     -83.6,
+     -83.0
+    ],
+    "z": [
+     "ground",
+     9.0
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shed post 1",
+    "area": [
+     117.55,
+     118.45,
+     -29.349999999999998,
+     -28.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 2",
+    "area": [
+     117.55,
+     118.45,
+     -55.95,
+     -55.05
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 3",
+    "area": [
+     117.55,
+     118.45,
+     -83.35000000000001,
+     -82.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 4",
+    "area": [
+     144.85000000000002,
+     145.75,
+     -29.349999999999998,
+     -28.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shed post 5",
+    "area": [
+     144.85000000000002,
+     145.75,
+     -55.95,
+     -55.05
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 6",
+    "area": [
+     144.85000000000002,
+     145.75,
+     -83.35000000000001,
+     -82.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 7",
+    "area": [
+     171.95000000000002,
+     172.85,
+     -29.349999999999998,
+     -28.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shed post 8",
+    "area": [
+     171.95000000000002,
+     172.85,
+     -55.95,
+     -55.05
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 9",
+    "area": [
+     171.95000000000002,
+     172.85,
+     -83.35000000000001,
+     -82.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 10",
+    "area": [
+     199.25,
+     200.14999999999998,
+     -29.349999999999998,
+     -28.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 11",
+    "area": [
+     199.25,
+     200.14999999999998,
+     -55.95,
+     -55.05
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shed post 12",
+    "area": [
+     199.25,
+     200.14999999999998,
+     -83.35000000000001,
+     -82.45
+    ],
+    "z": [
+     "ground",
+     14.8
+    ],
+    "material": "shed",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "parapet front right",
+    "area": [
+     -144.3,
+     -143.4,
+     -83.6,
+     -27.6
+    ],
+    "z": [
+     15,
+     17.05
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet front middle",
+    "area": [
+     -144.3,
+     -143.4,
+     -27.6,
+     36.2
+    ],
+    "z": [
+     15,
+     24.2
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet front left",
+    "area": [
+     -144.3,
+     -143.4,
+     36.2,
+     92.3
+    ],
+    "z": [
+     15,
+     17.0
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet right",
+    "area": [
+     -143.4,
+     87.9,
+     -84.3,
+     -83.2
+    ],
+    "z": [
+     15,
+     17.15
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet left",
+    "area": [
+     -77.8,
+     87.9,
+     91.4,
+     92.5
+    ],
+    "z": [
+     15,
+     17.2
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet fire wall",
+    "area": [
+     87.1,
+     88.7,
+     -27.6,
+     36.2
+    ],
+    "z": [
+     15,
+     24.7
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet fire wall right",
+    "area": [
+     87.1,
+     88.5,
+     -83.5,
+     -27.6
+    ],
+    "z": [
+     15,
+     16.75
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet fire wall left",
+    "area": [
+     87.1,
+     88.5,
+     36.2,
+     91.4
+    ],
+    "z": [
+     15,
+     17.2
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "office parapet back",
+    "area": [
+     [
+      135.4,
+      -21.3
+     ],
+     [
+      136.3,
+      -21.3
+     ],
+     [
+      136.3,
+      28.4
+     ],
+     [
+      135.4,
+      28.4
+     ]
+    ],
+    "z": [
+     14.8,
+     16.3
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "office parapet angle left",
+    "area": [
+     [
+      136.3,
+      28.4
+     ],
+     [
+      135.4,
+      28.1
+     ],
+     [
+      128.9,
+      35.9
+     ],
+     [
+      129.9,
+      36.3
+     ]
+    ],
+    "z": [
+     14.8,
+     16.3
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "office parapet angle right",
+    "area": [
+     [
+      135.4,
+      -21.0
+     ],
+     [
+      136.3,
+      -21.3
+     ],
+     [
+      128.9,
+      -27.7
+     ],
+     [
+      127.9,
+      -27.3
+     ]
+    ],
+    "z": [
+     14.8,
+     16.3
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "office coping back",
+    "area": [
+     [
+      135.3,
+      -21.3
+     ],
+     [
+      136.55,
+      -21.3
+     ],
+     [
+      136.55,
+      28.4
+     ],
+     [
+      135.3,
+      28.4
+     ]
+    ],
+    "z": [
+     16.3,
+     17.15
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "office coping angle left",
+    "area": [
+     [
+      136.55,
+      28.4
+     ],
+     [
+      135.3,
+      28.1
+     ],
+     [
+      128.8,
+      35.9
+     ],
+     [
+      130.15,
+      36.3
+     ]
+    ],
+    "z": [
+     16.3,
+     17.15
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "office coping angle right",
+    "area": [
+     [
+      135.3,
+      -21.0
+     ],
+     [
+      136.55,
+      -21.3
+     ],
+     [
+      129.15,
+      -27.7
+     ],
+     [
+      127.80000000000001,
+      -27.3
+     ]
+    ],
+    "z": [
+     16.3,
+     17.15
+    ],
+    "material": "coping",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "stone band back",
+    "area": [
+     [
+      136.0,
+      -21.3
+     ],
+     [
+      136.38000000000002,
+      -21.3
+     ],
+     [
+      136.38000000000002,
+      28.4
+     ],
+     [
+      136.0,
+      28.4
+     ]
+    ],
+    "z": [
+     14.75,
+     15.6
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stone band angle left",
+    "area": [
+     [
+      136.38000000000002,
+      28.4
+     ],
+     [
+      136.0,
+      28.1
+     ],
+     [
+      129.5,
+      35.9
+     ],
+     [
+      129.98000000000002,
+      36.3
+     ]
+    ],
+    "z": [
+     14.75,
+     15.6
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stone band angle right",
+    "area": [
+     [
+      136.0,
+      -21.0
+     ],
+     [
+      136.38000000000002,
+      -21.3
+     ],
+     [
+      128.98000000000002,
+      -27.7
+     ],
+     [
+      128.5,
+      -27.3
+     ]
+    ],
+    "z": [
+     14.75,
+     15.6
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "office parapet side",
+    "area": [
+     88.7,
+     129.9,
+     35.3,
+     36.3
+    ],
+    "z": [
+     14.8,
+     17.1
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 1",
+    "area": [
+     -117.9,
+     -105.9,
+     -60.7,
+     -48.7
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       66.74799999999999
+      ],
+      [
+       -0.42,
+       0,
+       -27.247999999999998
+      ],
+      [
+       0,
+       0.42,
+       42.724000000000004
+      ],
+      [
+       0,
+       -0.42,
+       -3.224
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 2",
+    "area": [
+     -117.9,
+     -105.9,
+     57.3,
+     69.3
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       66.74799999999999
+      ],
+      [
+       -0.42,
+       0,
+       -27.247999999999998
+      ],
+      [
+       0,
+       0.42,
+       -6.8359999999999985
+      ],
+      [
+       0,
+       -0.42,
+       46.336
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 3",
+    "area": [
+     -75.9,
+     -63.900000000000006,
+     -60.7,
+     -48.7
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       49.108000000000004
+      ],
+      [
+       -0.42,
+       0,
+       -9.608
+      ],
+      [
+       0,
+       0.42,
+       42.724000000000004
+      ],
+      [
+       0,
+       -0.42,
+       -3.224
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 4",
+    "area": [
+     -75.9,
+     -63.900000000000006,
+     57.3,
+     69.3
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       49.108000000000004
+      ],
+      [
+       -0.42,
+       0,
+       -9.608
+      ],
+      [
+       0,
+       0.42,
+       -6.8359999999999985
+      ],
+      [
+       0,
+       -0.42,
+       46.336
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 5",
+    "area": [
+     -33.9,
+     -21.9,
+     -60.7,
+     -48.7
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       31.467999999999996
+      ],
+      [
+       -0.42,
+       0,
+       8.032000000000002
+      ],
+      [
+       0,
+       0.42,
+       42.724000000000004
+      ],
+      [
+       0,
+       -0.42,
+       -3.224
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 6",
+    "area": [
+     -33.9,
+     -21.9,
+     57.3,
+     69.3
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       31.467999999999996
+      ],
+      [
+       -0.42,
+       0,
+       8.032000000000002
+      ],
+      [
+       0,
+       0.42,
+       -6.8359999999999985
+      ],
+      [
+       0,
+       -0.42,
+       46.336
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 7",
+    "area": [
+     8,
+     20,
+     -60.7,
+     -48.7
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       13.870000000000001
+      ],
+      [
+       -0.42,
+       0,
+       25.63
+      ],
+      [
+       0,
+       0.42,
+       42.724000000000004
+      ],
+      [
+       0,
+       -0.42,
+       -3.224
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 8",
+    "area": [
+     8,
+     20,
+     57.3,
+     69.3
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       13.870000000000001
+      ],
+      [
+       -0.42,
+       0,
+       25.63
+      ],
+      [
+       0,
+       0.42,
+       -6.8359999999999985
+      ],
+      [
+       0,
+       -0.42,
+       46.336
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 9",
+    "area": [
+     50,
+     62,
+     -60.7,
+     -48.7
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       -3.7699999999999996
+      ],
+      [
+       -0.42,
+       0,
+       43.269999999999996
+      ],
+      [
+       0,
+       0.42,
+       42.724000000000004
+      ],
+      [
+       0,
+       -0.42,
+       -3.224
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 10",
+    "area": [
+     50,
+     62,
+     57.3,
+     69.3
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       -3.7699999999999996
+      ],
+      [
+       -0.42,
+       0,
+       43.269999999999996
+      ],
+      [
+       0,
+       0.42,
+       -6.8359999999999985
+      ],
+      [
+       0,
+       -0.42,
+       46.336
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "glass",
+    "overhang": 0,
+    "note": "pyramid about 12 ft square, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "angled window frame",
+    "area": [
+     [
+      134.92,
+      29.86
+     ],
+     [
+      135.08,
+      29.99
+     ],
+     [
+      131.68,
+      34.18
+     ],
+     [
+      131.53,
+      34.05
+     ]
+    ],
+    "z": [
+     3.2,
+     13.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "angled window upper",
+    "area": [
+     [
+      134.77,
+      30.05
+     ],
+     [
+      134.95,
+      30.2
+     ],
+     [
+      131.87,
+      34.01
+     ],
+     [
+      131.68,
+      33.86
+     ]
+    ],
+    "z": [
+     7.6,
+     13.05
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "angled window lower",
+    "area": [
+     [
+      134.77,
+      30.05
+     ],
+     [
+      134.95,
+      30.2
+     ],
+     [
+      131.87,
+      34.01
+     ],
+     [
+      131.68,
+      33.86
+     ]
+    ],
+    "z": [
+     3.5,
+     7.1
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "angled window sill",
+    "area": [
+     [
+      135.05,
+      29.7
+     ],
+     [
+      135.36,
+      29.96
+     ],
+     [
+      131.71,
+      34.46
+     ],
+     [
+      131.4,
+      34.21
+     ]
+    ],
+    "z": [
+     2.7,
+     3.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry ramp",
+    "area": [
+     136.2,
+     143.8,
+     3,
+     27
+    ],
+    "z": [
+     "ground",
+     0.85
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step",
+    "area": [
+     136.2,
+     143.8,
+     27,
+     28.9
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ramp rail post 1",
+    "area": [
+     143.32,
+     143.48,
+     3.52,
+     3.68
+    ],
+    "z": [
+     0.5,
+     3.8
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ramp rail post 2",
+    "area": [
+     143.32,
+     143.48,
+     9.22,
+     9.38
+    ],
+    "z": [
+     0.5,
+     3.8
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ramp rail post 3",
+    "area": [
+     143.32,
+     143.48,
+     14.92,
+     15.08
+    ],
+    "z": [
+     0.5,
+     3.8
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ramp rail post 4",
+    "area": [
+     143.32,
+     143.48,
+     20.82,
+     20.979999999999997
+    ],
+    "z": [
+     0.5,
+     3.8
+    ],
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "ramp rail",
+    "line": [
+     [
+      143.4,
+      3.5,
+      0.85
+     ],
+     [
+      143.4,
+      21,
+      0.85
+     ]
+    ],
+    "h": 3,
+    "material": "shed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout 1",
+    "area": [
+     136.3,
+     136.65,
+     17.9,
+     18.25
+    ],
+    "z": [
+     9,
+     16.9
+    ],
+    "material": "pipe",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout 2",
+    "area": [
+     136.3,
+     136.65,
+     26.1,
+     26.45
+    ],
+    "z": [
+     9,
+     16.9
+    ],
+    "material": "pipe",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel over door",
+    "area": [
+     136.2,
+     136.45,
+     20.2,
+     26.2
+    ],
+    "z": [
+     7.8,
+     8.4
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "back office door 1",
+    "wall": "back",
+    "at": 136.3,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     1293,
+     546,
+     1367,
+     700
+    ],
+    "from": "photo",
+    "trim": "none",
+    "glass_from": 0.9
+   }
+  ],
+  "colors": {
+   "brick": "#80493c",
+   "trim": "#4a4644",
+   "frame": "#3a3634",
+   "door": "#25272b",
+   "roof": "#97999a",
+   "shed": "#24272b",
+   "coping": "#4c4a49",
+   "stone": "#9d958c",
+   "concrete": "#8f8b83",
+   "metal": "#9a9d9e",
+   "glass": "#7d9199",
+   "pipe": "#8d8789"
+  },
+  "openings": [
+   {
+    "on": "back office",
+    "px": [
+     [
+      1001,
+      465,
+      1044,
+      622
+     ],
+     [
+      1124,
+      449,
+      1191,
+      629
+     ]
+    ],
+    "style": "hung",
+    "trim": "sill",
+    "door": []
+   },
+   {
+    "on": "back office",
+    "px": [
+     [
+      1288,
+      425,
+      1385,
+      532
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "blank": [
+   "front hall",
+   "left hall",
+   "right hall",
+   "back hall",
+   "front right aisle",
+   "left right aisle",
+   "right right aisle",
+   "back right aisle",
+   "front left aisle",
+   "left left aisle",
+   "right left aisle",
+   "back left aisle",
+   "front side addition",
+   "left side addition",
+   "right side addition",
+   "back side addition",
+   "front back corner",
+   "left back corner",
+   "right back corner",
+   "back back corner",
+   "front shed roof",
+   "left shed roof",
+   "right shed roof",
+   "back shed roof",
+   "left office",
+   "right office",
+   "front office"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

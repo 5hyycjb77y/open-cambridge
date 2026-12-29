@@ -1,0 +1,797 @@
+{
+ "address": "3 Gore Street Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6660,
+ "lot": "23-24",
+ "building_id": "410-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768505.2591378615,
+   2960870.6435744646
+  ],
+  "x_axis_deg": 170.08621134860962,
+  "z0_navd88_ft": 14.730941666666698
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1024.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:07:36 GMT",
+    "sha256": "3333aaf77783b18b1f9787e3167ab0a0850683bc46a0d923294f07fe8120cbe5"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1024.jpg",
+    "taken": "2020-06-08",
+    "server_date": "Wed, 24 Feb 2021 19:04:18 GMT",
+    "sha256": "f14314411d19ef52da9133ac06fded8c99dbbaf51ed56900670d0f477048ac18"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1024",
+    "exterior": [
+     [
+      "Style",
+      "CONTEMPORARY"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2964"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1188,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.95,
+   "over_3ft": 0.03,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1188,
+   "covered": 1.0,
+   "median_ft": 0.88,
+   "bias_ft": -0.86,
+   "within_1ft": 0.581,
+   "over_3ft": 0.036
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1289,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 74,
+   "guess": 48
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill 10.5 ft above the ground"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2797738716691127,
+    -0.5222813984847244,
+    0.5928979645315918,
+    -30.301262245023253,
+    -40.60768480829228,
+    4.78220594727284,
+    1105.1866960660382
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.831086700524632,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "3 Gore Street Pl",
+  "notes": [
+   "Match: the lot holds one building of this size. The photo shows the City outline: a long gabled house, its gable end toward Gore Street, a lower flat roofed section with a roof deck at the far end, and a two door porch where the outline steps out. The laser has the same gable, flat section and 11 ft porch roof. Camera corners miss by 1 to 8 px, median 3.",
+   "Main photo is from 2019 or before. A second photo of June 8, 2020 shows the same house and colors.",
+   "The upper door on the right side opens on an iron fire balcony at 9.6 ft, so its high sill is right. It is white in the photo; the kit has one door color."
+  ],
+  "unresolved": [
+   "The left and back walls are in no photo. Their windows are guesses.",
+   "The far end of the balcony and the drop ladder are simplified. The roof deck railing is read from the photo; its ends behind the roof are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.0,
+    15.3,
+    22.2
+   ],
+   "A.fr": [
+    -13.0,
+    -24.7,
+    22.2
+   ],
+   "A.bl": [
+    14.0,
+    15.3,
+    22.4
+   ],
+   "A.br": [
+    14.0,
+    -24.7,
+    22.4
+   ],
+   "A.r0": [
+    0.5,
+    -24.7,
+    34.6
+   ],
+   "A.r1": [
+    0.5,
+    15.3,
+    34.6
+   ],
+   "B.fl": [
+    -13.0,
+    25.3,
+    20.7
+   ],
+   "B.fr": [
+    -13.0,
+    15.3,
+    20.7
+   ],
+   "B.bl": [
+    14.0,
+    25.3,
+    20.0
+   ],
+   "B.br": [
+    14.0,
+    15.3,
+    20.0
+   ],
+   "d1.fl": [
+    -10.5,
+    22.2,
+    21.9
+   ],
+   "d1.fr": [
+    -10.5,
+    19.0,
+    21.9
+   ],
+   "d1.bl": [
+    -6.8,
+    22.2,
+    21.9
+   ],
+   "d1.br": [
+    -6.8,
+    19.0,
+    21.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      837,
+      92,
+      -14.5,
+      -24.9,
+      21.4
+     ],
+     [
+      1354,
+      391,
+      14.8,
+      -24.9,
+      21.7
+     ],
+     [
+      474,
+      626,
+      -16.5,
+      -11.7,
+      11.0
+     ],
+     [
+      313,
+      690,
+      -16.5,
+      1.2,
+      11.0
+     ],
+     [
+      223,
+      581,
+      -13.6,
+      25.2,
+      19.9
+     ]
+    ],
+    "edges": [
+     [
+      847,
+      252,
+      868,
+      997,
+      -13.1,
+      -23.9
+     ],
+     [
+      1334,
+      480,
+      1383,
+      935,
+      13.7,
+      -23.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.1,
+     13.7,
+     -23.9,
+     14.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.905,
+       0,
+       34.15
+      ],
+      [
+       -0.943,
+       0,
+       35.43
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     1.0,
+     0.6,
+     0.9
+    ],
+    "note": "gable, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -12.8,
+     13.5,
+     14,
+     24.4
+    ],
+    "top": 20.22,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.5,
+     0.8,
+     0
+    ],
+    "note": "flat deck roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch roof",
+    "area": [
+     -16.5,
+     -13,
+     -11.7,
+     1.2
+    ],
+    "z": [
+     10.0,
+     11.0
+    ],
+    "material": "panel",
+    "note": "City outline, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -16.6,
+     -13,
+     -11.4,
+     0.9
+    ],
+    "z": [
+     "ground",
+     1.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -15.9,
+      -11
+     ],
+     [
+      -15.9,
+      0.5
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     1.1,
+     10.0
+    ],
+    "material": "panel",
+    "order": true,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "line": [
+     [
+      -12.6,
+      14.9,
+      19.9
+     ],
+     [
+      -12.6,
+      24,
+      19.9
+     ]
+    ],
+    "h": 3.3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left",
+    "line": [
+     [
+      -12.6,
+      24,
+      19.9
+     ],
+     [
+      -6,
+      24,
+      19.9
+     ]
+    ],
+    "h": 3.3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 1",
+    "area": [
+     -13.22,
+     -11.5,
+     -24.02,
+     -22.2
+    ],
+    "z": [
+     "ground",
+     21.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 2",
+    "area": [
+     12.4,
+     13.69,
+     -24.02,
+     -22.6
+    ],
+    "z": [
+     "ground",
+     21.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 3",
+    "area": [
+     -13.22,
+     -12,
+     13.6,
+     14.5
+    ],
+    "z": [
+     "ground",
+     20
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return 1",
+    "area": [
+     -14.4,
+     -10.6,
+     -24.6,
+     -23.8
+    ],
+    "z": [
+     20.2,
+     21.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return 2",
+    "area": [
+     12.2,
+     14.6,
+     -24.6,
+     -23.8
+    ],
+    "z": [
+     20.2,
+     21.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire balcony floor",
+    "area": [
+     2.2,
+     8.6,
+     -26.5,
+     -23.8
+    ],
+    "z": [
+     9.4,
+     9.65
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire balcony rail",
+    "line": [
+     [
+      2.3,
+      -26.4,
+      9.6
+     ],
+     [
+      8.5,
+      -26.4,
+      9.6
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire balcony rail end 1",
+    "line": [
+     [
+      2.3,
+      -26.4,
+      9.6
+     ],
+     [
+      2.3,
+      -23.9,
+      9.6
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire balcony rail end 2",
+    "line": [
+     [
+      8.5,
+      -26.4,
+      9.6
+     ],
+     [
+      8.5,
+      -23.9,
+      9.6
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -13.1,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     428,
+     759,
+     462,
+     966
+    ],
+    "from": "photo",
+    "glass_from": 0.45
+   },
+   {
+    "type": "door",
+    "name": "front A door 2",
+    "wall": "front",
+    "at": -13.1,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     500,
+     742,
+     542,
+     974
+    ],
+    "from": "photo",
+    "glass_from": 0.45
+   },
+   {
+    "type": "door",
+    "name": "right A door 1",
+    "wall": "right",
+    "at": -23.9,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     1221,
+     462,
+     1280,
+     667
+    ],
+    "from": "photo",
+    "glass_from": 0.35
+   }
+  ],
+  "colors": {
+   "wood": "#7c8479",
+   "trim": "#e4e6e6",
+   "panel": "#a3aa97",
+   "frame": "#e6e8ea",
+   "door": "#7a5638",
+   "roof": "#6d7480",
+   "metal": "#35322f",
+   "stone": "#8c8a86"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      708,
+      342,
+      784,
+      507
+     ],
+     [
+      599,
+      407,
+      665,
+      556
+     ],
+     [
+      502,
+      460,
+      549,
+      599
+     ],
+     [
+      434,
+      500,
+      470,
+      620
+     ],
+     [
+      369,
+      538,
+      396,
+      649
+     ],
+     [
+      322,
+      566,
+      347,
+      667
+     ],
+     [
+      708,
+      690,
+      796,
+      903
+     ],
+     [
+      597,
+      708,
+      662,
+      900
+     ],
+     [
+      359,
+      763,
+      388,
+      896
+     ],
+     [
+      313,
+      775,
+      337,
+      902
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      273,
+      594,
+      295,
+      693
+     ],
+     [
+      240,
+      615,
+      258,
+      708
+     ],
+     [
+      263,
+      790,
+      283,
+      901
+     ],
+     [
+      231,
+      796,
+      247,
+      902
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1045,
+      89,
+      1122,
+      286
+     ],
+     [
+      1146,
+      154,
+      1214,
+      337
+     ],
+     [
+      1244,
+      711,
+      1302,
+      880
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     20.9,
+     22.4
+    ],
+    "color": "#a3aa97",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

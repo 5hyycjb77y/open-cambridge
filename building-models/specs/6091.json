@@ -1,0 +1,658 @@
+{
+ "address": "66 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6091,
+ "lot": "23-104",
+ "building_id": "442-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768830.884315826,
+   2960491.173263475
+  ],
+  "x_axis_deg": -9.036387184563129,
+  "z0_navd88_ft": 27.3293416666668
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1096.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:45:25 GMT",
+    "sha256": "1410f5cbfb2d387605095fee33231b5d5e54103d88a1c0821d305d1d845b4a3e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1096",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1285"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 949,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 949,
+   "covered": 0.999,
+   "median_ft": 0.47,
+   "bias_ft": -0.15,
+   "within_1ft": 0.89,
+   "over_3ft": 0.006
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 745,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 47,
+   "guess": 29
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.34270065070542,
+    -0.7343197176696604,
+    0.8668230177667381,
+    -47.40139888474954,
+    -24.08138551729166,
+    5.429669200312785,
+    1297.4815625298888
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.7757480205266,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "66 Fifth St",
+  "notes": [
+   "Match: the only building on lot 23-104. The photo shows a narrow gable-fronted house with a metal awning over a side door. The laser has the same gable, 23.8 ft at the ridge, and a thin sloping awning 11.5 to 12.6 ft up with ground under it. The City outline shows the awning as a solid bay and it was changed to an awning.",
+   "The camera was solved from the front gable, both ends of the right eave and three wall corners. The awning, which was not used, lands within about 0.5 ft of its laser place, and the sills along the right side come out level within 0.3 ft."
+  ],
+  "unresolved": [
+   "The left side, the back and the right side of the narrower rear part are not in the photo. Their windows are guesses.",
+   "The chimney stands where the laser returns are, 26 ft high. In the solved photo its top is about 1.7 ft higher and about 2 ft farther left, and the difference is not explained.",
+   "The door landing and steps are mostly hidden by trash cans and a fence. The City stair farther back on the right is not in view and is left out.",
+   "The low corner addition at the back right comes from the laser and the City outline only."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.4,
+    8.6,
+    17.7
+   ],
+   "A.fr": [
+    -22.4,
+    -5.9,
+    20.2
+   ],
+   "A.bl": [
+    23.6,
+    8.6,
+    17.7
+   ],
+   "A.br": [
+    23.6,
+    -5.9,
+    20.2
+   ],
+   "A.r0": [
+    -22.4,
+    -0.5,
+    23.6
+   ],
+   "A.r1": [
+    23.6,
+    -0.5,
+    23.6
+   ],
+   "B.fl": [
+    -22.4,
+    -5.9,
+    19.5
+   ],
+   "B.fr": [
+    -22.4,
+    -8.4,
+    18.7
+   ],
+   "B.bl": [
+    8.6,
+    -5.9,
+    19.5
+   ],
+   "B.br": [
+    8.6,
+    -8.4,
+    18.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      532,
+      37,
+      -22.5,
+      -0.8,
+      23.75
+     ],
+     [
+      300,
+      299,
+      -22.5,
+      8.7,
+      17.65
+     ],
+     [
+      823,
+      192,
+      -22.5,
+      -9.7,
+      17.9
+     ],
+     [
+      1169,
+      464,
+      8.6,
+      -9.7,
+      17.9
+     ]
+    ],
+    "edges": [
+     [
+      308,
+      322,
+      283,
+      837,
+      -22.2,
+      8.3
+     ],
+     [
+      812,
+      215,
+      812,
+      862,
+      -22.2,
+      -9.1
+     ],
+     [
+      1161,
+      480,
+      1158,
+      726,
+      8.2,
+      -9.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.2,
+     8.2,
+     -9.1,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.645,
+       23.2
+      ],
+      [
+       0,
+       0.658,
+       24.24
+      ]
+     ]
+    },
+    "overhang": [
+     0.4,
+     0.3,
+     0.35,
+     0.7
+    ],
+    "note": "front part, gable planes fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     8,
+     23.4,
+     -5.9,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.645,
+       23.2
+      ],
+      [
+       0,
+       0.655,
+       22.12
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.5,
+     0.35,
+     0.7
+    ],
+    "note": "narrower rear part, planes fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear shed",
+    "area": [
+     20.4,
+     23.5,
+     -8.7,
+     -5.8
+    ],
+    "top": 11.2,
+    "overhang": 0.3,
+    "note": "low corner addition, laser and City outline",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "awning",
+    "area": [
+     -10.8,
+     -4.5,
+     -12.6,
+     -9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.26,
+       14.95
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "trim",
+    "note": "metal awning over the side door; the City outline shows it as part of the building",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -16.8,
+     -15,
+     5.8,
+     7.8
+    ],
+    "z": [
+     17,
+     26
+    ],
+    "material": "chimney",
+    "note": "in the photo and in the laser returns, where it is filed as vegetation",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "gable vent",
+    "wall": "front",
+    "at": -22.2,
+    "px": [
+     "photo-0",
+     517,
+     93,
+     553,
+     160
+    ],
+    "style": "casement",
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door landing",
+    "area": [
+     -9.6,
+     -4.6,
+     -12.3,
+     -9.1
+    ],
+    "z": [
+     "ground",
+     3.4
+    ],
+    "material": "concrete",
+    "note": "steps seen behind trash cans, size guessed",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "door steps",
+    "wall": "right",
+    "at": -12.3,
+    "z": 3.4,
+    "span": [
+     -9.4,
+     -4.8
+    ],
+    "count": 3,
+    "run": 0.9,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter right",
+    "area": [
+     -22.6,
+     8.5,
+     -9.9,
+     -9.6
+    ],
+    "z": [
+     17.45,
+     17.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper shutter 1",
+    "area": [
+     -22.35,
+     -22.1,
+     4.7,
+     5.8
+    ],
+    "z": [
+     13.8,
+     19.05
+    ],
+    "material": "shutter",
+    "note": "placed in feet",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper shutter 2",
+    "area": [
+     -22.35,
+     -22.1,
+     -0.2,
+     0.9
+    ],
+    "z": [
+     13.8,
+     19.05
+    ],
+    "material": "shutter",
+    "note": "placed in feet",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper shutter 3",
+    "area": [
+     -22.35,
+     -22.1,
+     -1.9,
+     -0.8
+    ],
+    "z": [
+     13.8,
+     19.05
+    ],
+    "material": "shutter",
+    "note": "placed in feet",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper shutter 4",
+    "area": [
+     -22.35,
+     -22.1,
+     -6.5,
+     -5.45
+    ],
+    "z": [
+     13.8,
+     19.05
+    ],
+    "material": "shutter",
+    "note": "placed in feet",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#a8a1a0",
+   "trim": "#e9e9ec",
+   "frame": "#e9e9ec",
+   "door": "#6d7072",
+   "roof": "#77797c",
+   "shutter": "#22262a",
+   "chimney": "#5a4a45"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      394,
+      230,
+      492,
+      422
+     ],
+     [
+      570,
+      185,
+      683,
+      394
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      446,
+      521,
+      543,
+      721
+     ],
+     [
+      618,
+      498,
+      734,
+      716
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      619,
+      854,
+      683,
+      917
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      902,
+      522,
+      954,
+      726
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1015,
+      364,
+      1050,
+      452
+     ],
+     [
+      1087,
+      418,
+      1110,
+      546
+     ],
+     [
+      1129,
+      459,
+      1148,
+      564
+     ],
+     [
+      1083,
+      593,
+      1110,
+      729
+     ],
+     [
+      1129,
+      613,
+      1151,
+      740
+     ]
+    ],
+    "door": [
+     [
+      1012,
+      586,
+      1042,
+      783
+     ]
+    ]
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.4
+    ],
+    "color": "#7a4a40"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.4
+    ],
+    "color": "#7a4a40"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

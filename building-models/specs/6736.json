@@ -1,0 +1,886 @@
+{
+ "address": "20 Seventh St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6736,
+ "lot": "35-72",
+ "building_id": "402-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768239.4708451526,
+   2960917.6446198733
+  ],
+  "x_axis_deg": -26.287401963989527,
+  "z0_navd88_ft": 11.745383333333468
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190220.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:53:42 GMT",
+    "sha256": "0208518cdda46f4fb77810ce88abd94073f2e6b14ae40654f6f13a427f14fde8"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190220",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "752"
+     ],
+     [
+      "Year Built",
+      "1890"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1418,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.989,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1418,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": -0.28,
+   "within_1ft": 0.982,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1730,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 79,
+   "guess": 58
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.277791627745512,
+    -0.5205874791749735,
+    0.7224815272163101,
+    -39.60506726450983,
+    -34.128995455177815,
+    4.08227071907423,
+    1314.4040506608126
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.697536659574357,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "20 Seventh St",
+  "notes": [
+   "Match: the photo shows a two-story double house 43 ft wide with six upper windows, a flat roof falling to the back and a driveway on its right. The City outline, the 23.6 ft front and 21.3 ft back roof edges and the raised front edge in the laser agree.",
+   "The right front corner of the roof is cut off in the photo. Two of the camera marks are points at the foot of the front wall. Their heights come from laser ground returns. Their places along the wall came from a separate solve that used only laser corners and the fact that sills, heads and siding are level."
+  ],
+  "unresolved": [
+   "The back, the two rear wings and the left side are not in the photo. Windows on the back are guesses. The left side is 3 ft from the next house and its windows, if any, are unseen.",
+   "The recessed entries are in deep shade. Their depth, the left door and the side of the right entry are guesses, and the right door is only partly visible.",
+   "Window widths on the far left of the front may be about half a foot too wide, because they are seen at a steep angle. An air conditioner in one window and the electric meters are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.1,
+    21.5,
+    23.6
+   ],
+   "A.fr": [
+    -22.1,
+    -21.5,
+    23.6
+   ],
+   "A.bl": [
+    17.9,
+    21.5,
+    21.3
+   ],
+   "A.br": [
+    17.9,
+    -21.5,
+    21.3
+   ],
+   "A.r0": [
+    -20.1,
+    -21.5,
+    23.4
+   ],
+   "A.r1": [
+    -20.1,
+    21.5,
+    23.4
+   ],
+   "c1.fl": [
+    8.6,
+    1.7,
+    26.0
+   ],
+   "c1.fr": [
+    8.6,
+    -2.3,
+    26.0
+   ],
+   "c1.bl": [
+    11.2,
+    1.7,
+    26.0
+   ],
+   "c1.br": [
+    11.2,
+    -2.3,
+    26.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      108,
+      400,
+      -22,
+      22.1,
+      23.6
+     ],
+     [
+      1554,
+      510,
+      17.8,
+      -21.5,
+      21.3
+     ],
+     [
+      55,
+      991,
+      -20.9,
+      21.35,
+      -0.45
+     ],
+     [
+      1584,
+      1047,
+      17.25,
+      -21.3,
+      0
+     ],
+     [
+      542,
+      1123,
+      -20.9,
+      -9.6,
+      -0.7
+     ],
+     [
+      886,
+      1200,
+      -20.9,
+      -19.1,
+      -0.75
+     ]
+    ],
+    "edges": [
+     [
+      1004,
+      6,
+      994,
+      1116,
+      -20.9,
+      -21.3
+     ],
+     [
+      1554,
+      519,
+      1590,
+      1009,
+      17.25,
+      -21.3
+     ],
+     [
+      126,
+      441,
+      53,
+      948,
+      -20.9,
+      21.35
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.9,
+      21.35
+     ],
+     [
+      -20.9,
+      7.1
+     ],
+     [
+      -17.8,
+      7.1
+     ],
+     [
+      -17.8,
+      0.5
+     ],
+     [
+      -20.9,
+      0.5
+     ],
+     [
+      -20.9,
+      -0.5
+     ],
+     [
+      -17.8,
+      -0.5
+     ],
+     [
+      -17.8,
+      -7.1
+     ],
+     [
+      -20.9,
+      -7.1
+     ],
+     [
+      -20.9,
+      -21.3
+     ],
+     [
+      17.25,
+      -21.3
+     ],
+     [
+      17.25,
+      21.35
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.057,
+       0.004,
+       22.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "nearly flat roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear left",
+    "area": [
+     16.8,
+     24.25,
+     5.0,
+     15.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.02,
+       0,
+       21.95
+      ],
+      [
+       0,
+       0.7,
+       17.9
+      ],
+      [
+       0,
+       -0.7,
+       32.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.9,
+     0.6,
+     0.6
+    ],
+    "note": "rear wing from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear right",
+    "area": [
+     16.8,
+     24.25,
+     -15.4,
+     -5.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.02,
+       0,
+       21.9
+      ],
+      [
+       0,
+       0.7,
+       32.2
+      ],
+      [
+       0,
+       -0.7,
+       17.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.9,
+     0.6,
+     0.6
+    ],
+    "note": "rear wing from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front cornice",
+    "area": [
+     -22,
+     -20.2,
+     -21.9,
+     22.1
+    ],
+    "base": 22.7,
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       41.1
+      ],
+      [
+       -0.6,
+       0,
+       11.55
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "raised front roof edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     8.8,
+     10.9,
+     -2,
+     1.5
+    ],
+    "z": [
+     20,
+     25.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over the entry",
+    "area": [
+     -20.9,
+     -17.7,
+     -7.2,
+     7.2
+    ],
+    "base": 10.8,
+    "top": {
+     "planes": [
+      [
+       -0.057,
+       0.004,
+       22.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "upper floor carried over the recessed entries",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry canopy",
+    "area": [
+     -23,
+     -20.8,
+     -8.5,
+     8.6
+    ],
+    "base": 10.7,
+    "top": {
+     "planes": [
+      [
+       0.76,
+       0,
+       28.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "canopy brackets",
+    "wall": "front",
+    "at": -20.9,
+    "span": [
+     -7.75,
+     7.75
+    ],
+    "every": 15.4,
+    "out": 1.8,
+    "width": 0.4,
+    "z": [
+     7.6,
+     10.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "partition brick",
+    "area": [
+     -21,
+     -17.7,
+     -0.6,
+     0.6
+    ],
+    "z": [
+     1.1,
+     10.75
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry side",
+    "area": [
+     -20.88,
+     -17.75,
+     7.0,
+     7.15
+    ],
+    "z": [
+     1.1,
+     10.75
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right entry side",
+    "area": [
+     -20.88,
+     -17.75,
+     -7.15,
+     -7.0
+    ],
+    "z": [
+     1.1,
+     10.75
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -19.3,
+     -17.7,
+     -7.05,
+     7.05
+    ],
+    "z": [
+     "ground",
+     1.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "left entry steps",
+    "wall": "front",
+    "at": -19.3,
+    "z": 1.6,
+    "span": [
+     0.65,
+     7.0
+    ],
+    "count": 4,
+    "run": 0.55,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "right entry steps",
+    "wall": "front",
+    "at": -19.3,
+    "z": 1.6,
+    "span": [
+     -7.0,
+     -0.65
+    ],
+    "count": 4,
+    "run": 0.55,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right entry door",
+    "wall": "front",
+    "at": -17.8,
+    "box": [
+     -3.8,
+     -0.8,
+     1.6,
+     8.3
+    ],
+    "glass_from": 0.8,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left entry door",
+    "wall": "front",
+    "at": -17.8,
+    "box": [
+     1.3,
+     4.3,
+     1.6,
+     8.3
+    ],
+    "glass_from": 0.8,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -21.0,
+     -20.3,
+     -21.4,
+     -20.8
+    ],
+    "z": [
+     1.1,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -21.0,
+     -20.3,
+     20.9,
+     21.45
+    ],
+    "z": [
+     1.1,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e3e0e0",
+   "trim": "#d9d3cd",
+   "frame": "#e9ebee",
+   "door": "#5c1e1e",
+   "roof": "#8f8e8c",
+   "brick": "#7d4b47",
+   "slate": "#7a4a45",
+   "concrete": "#3a3536"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      144,
+      481,
+      163,
+      572
+     ],
+     [
+      218,
+      452,
+      239,
+      548
+     ],
+     [
+      315,
+      406,
+      343,
+      510
+     ],
+     [
+      450,
+      350,
+      486,
+      474
+     ],
+     [
+      608,
+      262,
+      662,
+      416
+     ],
+     [
+      809,
+      182,
+      885,
+      342
+     ],
+     [
+      111,
+      722,
+      129,
+      847
+     ],
+     [
+      183,
+      714,
+      200,
+      846
+     ],
+     [
+      581,
+      661,
+      634,
+      864
+     ],
+     [
+      793,
+      625,
+      876,
+      869
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      81,
+      953,
+      110,
+      1004
+     ],
+     [
+      154,
+      967,
+      188,
+      1029
+     ],
+     [
+      554,
+      1037,
+      643,
+      1135
+     ],
+     [
+      770,
+      1072,
+      894,
+      1194
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1330,
+      367,
+      1363,
+      524
+     ],
+     [
+      1396,
+      425,
+      1423,
+      565
+     ],
+     [
+      1509,
+      516,
+      1529,
+      631
+     ],
+     [
+      1348,
+      721,
+      1381,
+      897
+     ],
+     [
+      1415,
+      740,
+      1445,
+      900
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1340,
+      1057,
+      1378,
+      1105
+     ],
+     [
+      1415,
+      1040,
+      1454,
+      1095
+     ],
+     [
+      1511,
+      1026,
+      1534,
+      1071
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     1.1,
+     4.6
+    ],
+    "color": "#7d4b47"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#332e2e"
+   },
+   {
+    "on": "rear left",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#332e2e"
+   },
+   {
+    "on": "rear right",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#332e2e"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

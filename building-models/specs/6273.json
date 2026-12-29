@@ -1,0 +1,1131 @@
+{
+ "address": "84 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6273,
+ "lot": "110-43",
+ "building_id": "394-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764100.7871300476,
+   2960606.54528728
+  ],
+  "x_axis_deg": -27.363365534620485,
+  "z0_navd88_ft": 11.778191666666771
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7058.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:46:20 GMT",
+    "sha256": "cfd428a76be895aeae8a506b7cb0a1b8e84bf48f059c8151a783cf98b4ba50e1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7058",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1675"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 944,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.989,
+   "over_3ft": 0.008,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 944,
+   "covered": 1.0,
+   "median_ft": 0.65,
+   "bias_ft": -0.55,
+   "within_1ft": 0.862,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1223,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 25,
+   "photo": 35,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.182068988002716,
+    -0.7603924226177253,
+    1.0491063689662192,
+    -54.081356508084504,
+    -17.49048188724196,
+    5.926537098918011,
+    1059.2725815388812
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.450207799206697,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "84 Amory St",
+  "notes": [
+   "Match: the only building on the lot. The number over the door is blurred but looks like 84. The front gable, the two gables on the right side and the small flat-roofed side entry stand where the laser and the City outline have them.",
+   "The front bay window is not in the City outline because it is under the roof edge. Its 1.2 ft depth was read from the photo.",
+   "The draft called the side gables chimneys. They are roofs in the laser and the photo."
+  ],
+  "unresolved": [
+   "The left side and the back are not in the photo. Their windows are guesses.",
+   "The right side is seen at a steep angle. Windows there are placed from the photo, with normal widths, and any farther back are guesses.",
+   "A flat roof 13 ft up in the laser covers the mapped rear deck. It is modeled as an open porch; whether it has walls is unknown.",
+   "The brick foundation shows only on the front. Carrying it around the back is a guess.",
+   "The bargeboard scrollwork is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.0,
+    11.5,
+    19.4
+   ],
+   "A.fr": [
+    -29.0,
+    -7.0,
+    22.7
+   ],
+   "A.bl": [
+    12.3,
+    11.5,
+    19.4
+   ],
+   "A.br": [
+    12.3,
+    -7.0,
+    22.7
+   ],
+   "A.r0": [
+    -29.0,
+    0.2,
+    28.0
+   ],
+   "A.r1": [
+    12.3,
+    0.2,
+    28.0
+   ],
+   "B.fl": [
+    12.3,
+    11.5,
+    18.1
+   ],
+   "B.fr": [
+    12.3,
+    -7.0,
+    18.0
+   ],
+   "B.bl": [
+    30.0,
+    11.5,
+    18.1
+   ],
+   "B.br": [
+    30.0,
+    -7.0,
+    18.0
+   ],
+   "B.r0": [
+    12.3,
+    2.5,
+    24.0
+   ],
+   "B.r1": [
+    30.0,
+    2.5,
+    24.0
+   ],
+   "C.fl": [
+    -29.0,
+    -7.0,
+    22.1
+   ],
+   "C.fr": [
+    -29.0,
+    -12.0,
+    19.7
+   ],
+   "C.bl": [
+    11.5,
+    -7.0,
+    22.1
+   ],
+   "C.br": [
+    11.5,
+    -12.0,
+    19.7
+   ],
+   "C.r0": [
+    -29.0,
+    -7.5,
+    22.3
+   ],
+   "C.r1": [
+    11.5,
+    -7.5,
+    22.3
+   ],
+   "c1.fl": [
+    16.7,
+    11.1,
+    22.4
+   ],
+   "c1.fr": [
+    16.7,
+    7.3,
+    22.4
+   ],
+   "c1.bl": [
+    23.1,
+    11.1,
+    22.4
+   ],
+   "c1.br": [
+    23.1,
+    7.3,
+    22.4
+   ],
+   "c2.fl": [
+    -0.8,
+    -7.0,
+    24.7
+   ],
+   "c2.fr": [
+    -0.8,
+    -11.9,
+    24.7
+   ],
+   "c2.bl": [
+    4.7,
+    -7.0,
+    24.7
+   ],
+   "c2.br": [
+    4.7,
+    -11.9,
+    24.7
+   ],
+   "c3.fl": [
+    -21.3,
+    -6.2,
+    24.9
+   ],
+   "c3.fr": [
+    -21.3,
+    -11.6,
+    24.9
+   ],
+   "c3.bl": [
+    -16.6,
+    -6.2,
+    24.9
+   ],
+   "c3.br": [
+    -16.6,
+    -11.6,
+    24.9
+   ],
+   "d4.fl": [
+    16.2,
+    -2.4,
+    20.3
+   ],
+   "d4.fr": [
+    16.2,
+    -7.4,
+    20.3
+   ],
+   "d4.bl": [
+    23.0,
+    -2.4,
+    19.8
+   ],
+   "d4.br": [
+    23.0,
+    -7.4,
+    19.8
+   ],
+   "d4.r0": [
+    19.3,
+    -7.4,
+    22.6
+   ],
+   "d4.r1": [
+    19.3,
+    -2.4,
+    22.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      606,
+      132,
+      -29.1,
+      0.05,
+      28.3
+     ],
+     [
+      978,
+      361,
+      -29.1,
+      -12.4,
+      18.8
+     ],
+     [
+      1038,
+      316,
+      -18.8,
+      -12.5,
+      25.3
+     ],
+     [
+      1099,
+      511,
+      2.2,
+      -12.6,
+      25.1
+     ],
+     [
+      1189,
+      726,
+      -13,
+      -16.4,
+      11.8
+     ],
+     [
+      1024,
+      719,
+      -13,
+      -11,
+      12
+     ]
+    ],
+    "edges": [
+     [
+      944,
+      455,
+      939,
+      960,
+      -27.9,
+      -11.1
+     ],
+     [
+      322,
+      505,
+      260,
+      905,
+      -27.9,
+      10.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -27.9,
+     11.6,
+     -10.9,
+     10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.009,
+       -0.77,
+       28.127
+      ],
+      [
+       0.002,
+       0.771,
+       28.129
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0.4,
+     1.8,
+     0
+    ],
+    "note": "main gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable 1",
+    "area": [
+     -23.3,
+     -14.5,
+     -10.9,
+     -1
+    ],
+    "top": {
+     "planes": [
+      [
+       1.312,
+       0,
+       50.5
+      ],
+      [
+       -1.4,
+       0,
+       -0.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     1.6
+    ],
+    "base": 15,
+    "note": "right cross gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable 2",
+    "area": [
+     -2.4,
+     6.2,
+     -10.9,
+     -1
+    ],
+    "top": {
+     "planes": [
+      [
+       1.315,
+       0,
+       22.72
+      ],
+      [
+       -1.432,
+       0,
+       28.31
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     1.6
+    ],
+    "base": 15,
+    "note": "right cross gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     11.2,
+     29.4,
+     -5.9,
+     10.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.009,
+       -0.771,
+       26.451
+      ],
+      [
+       0,
+       0.769,
+       22.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     1.4,
+     1.3
+    ],
+    "note": "rear wing, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B cross gable",
+    "area": [
+     13,
+     25.7,
+     -5.9,
+     10.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       7.9
+      ],
+      [
+       -0.8,
+       0,
+       38.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     1.2,
+     1.3
+    ],
+    "base": 14,
+    "note": "cross gable over the rear wing, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C right",
+    "area": [
+     12.8,
+     26.2,
+     -11.6,
+     -5.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.455,
+       18.74
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.4
+    ],
+    "note": "low part on the right, roof slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C left",
+    "area": [
+     -3.2,
+     9.7,
+     10.5,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.403,
+       19.58
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0.4,
+     0
+    ],
+    "note": "low part on the left, roof slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -12.4,
+     -5.3,
+     -15.4,
+     -10.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.015,
+       0.183,
+       15.5
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.3
+    ],
+    "note": "roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry cornice",
+    "area": [
+     -13,
+     -5,
+     -16,
+     -10.9
+    ],
+    "z": [
+     11.2,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -13,
+     -12.3,
+     -15.4,
+     -10.9
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -13,
+    "z": 2.8,
+    "span": [
+     -15.3,
+     -11.2
+    ],
+    "count": 5,
+    "run": 0.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.4,
+    "px": [
+     "photo-0",
+     1054,
+     778,
+     1138,
+     969
+    ],
+    "glass_from": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front bay",
+    "area": [
+     -29.1,
+     -27.7,
+     -4.1,
+     3.3
+    ],
+    "base": 3.9,
+    "top": 12.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay cornice",
+    "area": [
+     -29.8,
+     -27.9,
+     -4.9,
+     4.1
+    ],
+    "z": [
+     12.6,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay side window",
+    "wall": "right",
+    "at": -4.1,
+    "box": [
+     -28.9,
+     -28.1,
+     6.7,
+     11.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front rake",
+    "area": [
+     -29.2,
+     -28.95,
+     -12.3,
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.009,
+       -0.77,
+       28.177
+      ],
+      [
+       0.002,
+       0.771,
+       28.179000000000002
+      ]
+     ]
+    },
+    "thick": 1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "gable 1 rake",
+    "area": [
+     -23.4,
+     -14.4,
+     -12.6,
+     -12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       1.312,
+       0,
+       50.5
+      ],
+      [
+       -1.4,
+       0,
+       -0.9
+      ]
+     ]
+    },
+    "thick": 1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "gable 2 rake",
+    "area": [
+     -2.5,
+     6.3,
+     -12.6,
+     -12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       1.315,
+       0,
+       22.72
+      ],
+      [
+       -1.432,
+       0,
+       28.31
+      ]
+     ]
+    },
+    "thick": 1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -27.979999999999997,
+     -27.45,
+     -10.98,
+     -10.4
+    ],
+    "z": [
+     3.6,
+     19.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -27.979999999999997,
+     -27.45,
+     10.3,
+     10.88
+    ],
+    "z": [
+     3.6,
+     19.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear porch roof",
+    "area": [
+     29.3,
+     36,
+     -5.2,
+     10.4
+    ],
+    "z": [
+     12.4,
+     13.1
+    ],
+    "material": "trim",
+    "note": "flat roof in the laser where the City maps a deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear porch floor",
+    "area": [
+     29.3,
+     35.8,
+     -5.2,
+     9
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "rear porch posts",
+    "at": [
+     [
+      35.4,
+      -4.8
+     ],
+     [
+      35.4,
+      2
+     ],
+     [
+      35.4,
+      8.7
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     2.5,
+     12.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "right eave 1",
+    "area": [
+     -29.1,
+     -23.2,
+     -12.3,
+     -10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.002,
+       0.771,
+       28.129
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "the eave stops at each side gable in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "right eave 2",
+    "area": [
+     -14.7,
+     -2.3,
+     -12.3,
+     -10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.002,
+       0.771,
+       28.129
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "the eave stops at each side gable in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "right eave 3",
+    "area": [
+     6.1,
+     12,
+     -12.3,
+     -10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.002,
+       0.771,
+       28.129
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "the eave stops at each side gable in the photo",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#b59870",
+   "trim": "#ece7dc",
+   "frame": "#8a2f36",
+   "door": "#7c2a30",
+   "roof": "#7d716c",
+   "deck": "#85776a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      437,
+      363,
+      537,
+      575
+     ],
+     [
+      671,
+      338,
+      789,
+      559
+     ]
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "door": []
+   },
+   {
+    "on": "front front bay",
+    "px": [
+     [
+      473,
+      652,
+      642,
+      839
+     ]
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      987,
+      446,
+      1003,
+      622
+     ],
+     [
+      982,
+      665,
+      1004,
+      902
+     ],
+     [
+      1035,
+      615,
+      1042,
+      702
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#75504a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#75504a"
+   },
+   {
+    "on": "C right",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#75504a"
+   },
+   {
+    "on": "C left",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#75504a"
+   },
+   {
+    "on": "front bay",
+    "z": [
+     4.5,
+     6
+    ],
+    "color": "#b59870"
+   }
+  ],
+  "blank": [
+   "left front bay",
+   "right entry"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

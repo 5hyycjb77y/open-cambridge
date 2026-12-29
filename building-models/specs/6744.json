@@ -1,0 +1,685 @@
+{
+ "address": "7 Trowbridge Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6744,
+ "lot": "135-14",
+ "building_id": "366-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   760962.5438586898,
+   2960936.924258222
+  ],
+  "x_axis_deg": -114.91081054674756,
+  "z0_navd88_ft": 24.967141666666713
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/10750.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:24:20 GMT",
+    "sha256": "bc2b8f672c0b229d25bad37c1d485a1f2f21b4f8d92958d2563863ca651b06c6"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/10750",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2047"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 420,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 420,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": 0.13,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 548,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "guess": 6,
+   "photo": 18
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "7 Trowbridge Pl, rear building",
+  "notes": [
+   "Match: photo 10750 is attached to rows 6744 and 6809 on lot 135-14. The green house in front is row 6809. The yellow house behind it on the left is this one: its front stands about 26 ft behind that house, as the City outline says. The City address points put number 11 here.",
+   "The part that shows was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/10750.jpg (SHA-256 bc2b8f672c0b229d25bad37c1d485a1f2f21b4f8d92958d2563863ca651b06c6, date unknown). The camera was solved outside the kit from the roof corners and wall edges of row 6809 plus the front eave corner of this building.",
+   "Proof: with the camera from row 6809 alone, the front eave corner lands 12 px and the left end of the ridge 12 px from their places in the photo (1300 px wide, about 13 px to a foot here). With the eave corner added, the ridge end, still not used, lands 7 px off, about half a foot.",
+   "Heights and places read from the photo were shifted by that remaining half foot.",
+   "The front cross gable, the front canopy and the rear porch and decks come from laser returns."
+  ],
+  "unresolved": [
+   "Only the left 8 ft of the front and the left side are in the photo. The rest of the front, the right side and the back are unseen. They are drawn plain, not known to be blank. The canopy on the front suggests an entry below it.",
+   "The right edge of the garage door is hidden. Its width is an estimate.",
+   "The left wall is seen almost edge-on. Its window places can be off by about 2 ft along the wall and their widths are assumed.",
+   "What stands under the rear porch, and its posts, are not known.",
+   "The walls are taken as 0.8 ft inside the City outline, which follows the roof."
+  ],
+  "colors": {
+   "wood": "#d9bf86",
+   "trim": "#e2d3a6",
+   "frame": "#d9cda6",
+   "door": "#d9d2cb",
+   "roof": "#85888d",
+   "deck": "#8a7460"
+  },
+  "blank": [
+   "right A",
+   "back A",
+   "front C",
+   "right C",
+   "left C",
+   "back C",
+   "right A right",
+   "back A right",
+   "front A right",
+   "back A middle",
+   "right A middle",
+   "left A middle",
+   "front A middle",
+   "left A right"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -8.1,
+     12.2,
+     -3.3,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.791,
+       0,
+       28.2
+      ],
+      [
+       -0.798,
+       0,
+       31.13
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0.8,
+     0.8,
+     0
+    ],
+    "note": "main gable, each slope fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A middle",
+    "area": [
+     -8.1,
+     5.7,
+     -12.6,
+     -3.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.791,
+       0,
+       28.2
+      ],
+      [
+       -0.798,
+       0,
+       31.13
+      ]
+     ]
+    },
+    "overhang": 0,
+    "note": "same roof, cut back behind the rear porch",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -8.1,
+     12.2,
+     -14.5,
+     -12.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.791,
+       0,
+       28.2
+      ],
+      [
+       -0.798,
+       0,
+       31.13
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0.4,
+     0,
+     0.8
+    ],
+    "note": "same roof",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -11.4,
+     1.8,
+     -13.5,
+     5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.783,
+       26.07
+      ],
+      [
+       0,
+       0.788,
+       32.45
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "front cross gable, each slope fitted to laser returns; hidden behind row 6809 in the photo",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front canopy",
+    "area": [
+     -14.1,
+     -11.3,
+     -2.6,
+     2.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.224,
+       0,
+       11.47
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof",
+    "note": "small sloping roof on the front, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear porch roof",
+    "area": [
+     5.6,
+     12.5,
+     -12.5,
+     -3.3
+    ],
+    "z": [
+     17.4,
+     18
+    ],
+    "material": "trim",
+    "note": "flat, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear porch deck",
+    "area": [
+     5.6,
+     13.2,
+     -12.5,
+     -3.3
+    ],
+    "z": [
+     7.9,
+     8.5
+    ],
+    "material": "deck",
+    "note": "height from laser returns near its outer edge, outline from the City deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear porch posts",
+    "at": [
+     [
+      12.2,
+      -12.2
+     ],
+     [
+      12.2,
+      -3.6
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     -0.5,
+     17.5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     12.1,
+     15.6,
+     4.9,
+     14.1
+    ],
+    "z": [
+     7.9,
+     8.55
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts",
+    "at": [
+     [
+      15.3,
+      5.2
+     ],
+     [
+      15.3,
+      13.8
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     -0.5,
+     8
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail",
+    "line": [
+     [
+      15.4,
+      5.1,
+      8.55
+     ],
+     [
+      15.4,
+      13.9,
+      8.55
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail left",
+    "line": [
+     [
+      12.3,
+      13.9,
+      8.55
+     ],
+     [
+      15.4,
+      13.9,
+      8.55
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail right",
+    "line": [
+     [
+      12.3,
+      5.1,
+      8.55
+     ],
+     [
+      15.4,
+      5.1,
+      8.55
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "garage door",
+    "wall": "front",
+    "at": -8.1,
+    "box": [
+     5.4,
+     13.2,
+     -0.5,
+     7.05
+    ],
+    "glass_from": 0.915,
+    "note": "left, top and bottom edges measured; the right edge is hidden",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window",
+    "wall": "front",
+    "at": -8.1,
+    "box": [
+     8.1,
+     11.15,
+     10.9,
+     16.2
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left attic window",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     3.6,
+     6.3,
+     21.8,
+     25.6
+    ],
+    "note": "seen almost edge-on: height measured, place along the wall within about 2 ft, width assumed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 1",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     3.1,
+     5.9,
+     11.2,
+     16.6
+    ],
+    "note": "seen almost edge-on: height measured, place along the wall within about 2 ft, width assumed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 2",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     8.5,
+     11.3,
+     11.4,
+     16.8
+    ],
+    "note": "seen almost edge-on: height measured, place along the wall within about 2 ft, width assumed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left low window",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     1.1,
+     3.6,
+     4.6,
+     7.4
+    ],
+    "style": "casement",
+    "note": "seen almost edge-on, foot hidden by a utility box; size assumed",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -8.7,
+    14.6,
+    22.6
+   ],
+   "A.fr": [
+    -8.7,
+    -15.4,
+    22.6
+   ],
+   "A.bl": [
+    6.3,
+    14.6,
+    26.4
+   ],
+   "A.br": [
+    6.3,
+    -15.4,
+    26.4
+   ],
+   "A.r0": [
+    1.6,
+    -15.4,
+    29.4
+   ],
+   "A.r1": [
+    1.6,
+    14.6,
+    29.4
+   ],
+   "B.fl": [
+    6.3,
+    14.6,
+    24.8
+   ],
+   "B.fr": [
+    6.3,
+    -3.4,
+    24.8
+   ],
+   "B.bl": [
+    12.8,
+    14.6,
+    20.9
+   ],
+   "B.br": [
+    12.8,
+    -3.4,
+    20.9
+   ],
+   "B.r0": [
+    7.2,
+    -3.4,
+    25.4
+   ],
+   "B.r1": [
+    7.2,
+    14.6,
+    25.4
+   ],
+   "C.fl": [
+    -12.2,
+    6.1,
+    21.3
+   ],
+   "C.fr": [
+    -12.2,
+    -14.4,
+    21.0
+   ],
+   "C.bl": [
+    -8.7,
+    6.1,
+    21.3
+   ],
+   "C.br": [
+    -8.7,
+    -14.4,
+    21.0
+   ],
+   "C.r0": [
+    -12.2,
+    -3.9,
+    29.1
+   ],
+   "C.r1": [
+    -8.7,
+    -3.9,
+    29.1
+   ],
+   "d1.fl": [
+    -9.0,
+    1.8,
+    24.7
+   ],
+   "d1.fr": [
+    -9.0,
+    -9.4,
+    25.1
+   ],
+   "d1.bl": [
+    -1.8,
+    1.8,
+    24.7
+   ],
+   "d1.br": [
+    -1.8,
+    -9.4,
+    25.1
+   ],
+   "d1.r0": [
+    -9.0,
+    -4.1,
+    29.0
+   ],
+   "d1.r1": [
+    -1.8,
+    -4.1,
+    29.0
+   ]
+  }
+ }
+}

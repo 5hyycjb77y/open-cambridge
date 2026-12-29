@@ -1,0 +1,1012 @@
+{
+ "address": "106 Antrim St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6912,
+ "lot": "114A-57",
+ "building_id": "368-34",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763748.1056530644,
+   2961063.155733434
+  ],
+  "x_axis_deg": -28.19860401717862,
+  "z0_navd88_ft": 12.565591666666801
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/21931.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:02:19 GMT",
+    "sha256": "c97993c64ed4fa046f0300a9483ddecc1701293d2e1e7ea20b4adc4108744047"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21931",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      "Church"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2645"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1399,
+   "covered": 1.0,
+   "median_ft": 0.3,
+   "bias_ft": 0.03,
+   "within_1ft": 0.893,
+   "over_3ft": 0.096,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1399,
+   "covered": 1.0,
+   "median_ft": 9.68,
+   "bias_ft": 9.68,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1035,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "guess": 34,
+   "photo": 44
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "0 openings off the wall, 2 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8466025571785002,
+    -1.3253654707673843,
+    1.5948495965478156,
+    -60.56552835612756,
+    18.579762192423665,
+    8.214997356840927,
+    1286.092796470055
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.116651215922274,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "106 Antrim St",
+  "notes": [
+   "Match: the photo shows number 106 beside the door, a front gable, a shed dormer on the left slope and an entry porch joined to a bay window under one roof. The City outline has the same porch and bay in the same order, and the laser has the gable and the dormer in the same places. The assessor calls it a church, but the building is a house.",
+   "Photo dated 08/18/2017 on the picture. The laser is from 2021 and shows the same roof.",
+   "The two laser passes over this steep roof disagree by about 0.7 ft in height, on both slopes. The model takes a plane between them, so the median miss of about 0.3 ft is a limit of the data.",
+   "The porch roof corners at 14.5 to 15 ft are used as low camera marks. They come from the City outline and laser returns filed as vegetation."
+  ],
+  "unresolved": [
+   "The entry stands just behind the porch posts. Its left end is behind a tree, so how far it runs to the left is a guess, and so is the post there.",
+   "Leaves hide the sill of the left second floor window, which is set level with the window on the right. Shrubs hide the foot of the bay window, and a truck its right side. The window on the right side of the bay shows only in part.",
+   "The left wall is behind trees and the right wall and back are not in view. Their windows are guesses. The dormer face is not visible and may have a window.",
+   "The dark blue brackets between the porch posts are left out. The haze in the photo makes the wall color uncertain.",
+   "The small back steps are from the City map, their height is a guess.",
+   "The gate calls two windows an odd size because it measures them on the front wall. They are the narrow ones on the slanted sides of the entry and the bay, and are drawn turned onto those sides at a guessed width."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.0,
+    11.5,
+    26.5
+   ],
+   "A.fr": [
+    -24.0,
+    -5.5,
+    32.8
+   ],
+   "A.bl": [
+    10.3,
+    11.5,
+    26.5
+   ],
+   "A.br": [
+    10.3,
+    -5.5,
+    32.8
+   ],
+   "A.r0": [
+    -24.0,
+    -0.4,
+    37.7
+   ],
+   "A.r1": [
+    10.3,
+    -0.4,
+    37.7
+   ],
+   "B.fl": [
+    10.3,
+    11.5,
+    13.4
+   ],
+   "B.fr": [
+    10.3,
+    -5.5,
+    13.6
+   ],
+   "B.bl": [
+    25.0,
+    11.5,
+    13.4
+   ],
+   "B.br": [
+    25.0,
+    -5.5,
+    13.6
+   ],
+   "B.r0": [
+    10.3,
+    3.0,
+    21.9
+   ],
+   "B.r1": [
+    25.0,
+    3.0,
+    21.9
+   ],
+   "C.fl": [
+    -22.0,
+    -5.5,
+    31.1
+   ],
+   "C.fr": [
+    -22.0,
+    -13.0,
+    24.5
+   ],
+   "C.bl": [
+    11.0,
+    -5.5,
+    31.1
+   ],
+   "C.br": [
+    11.0,
+    -13.0,
+    24.5
+   ],
+   "C.r0": [
+    -22.0,
+    -6.4,
+    32.1
+   ],
+   "C.r1": [
+    11.0,
+    -6.4,
+    32.1
+   ],
+   "d1.fl": [
+    8.8,
+    10.2,
+    27.1
+   ],
+   "d1.fr": [
+    8.8,
+    -6.3,
+    32.3
+   ],
+   "d1.bl": [
+    11.8,
+    10.2,
+    27.1
+   ],
+   "d1.br": [
+    11.8,
+    -6.3,
+    32.3
+   ],
+   "d1.r0": [
+    8.8,
+    -0.7,
+    37.7
+   ],
+   "d1.r1": [
+    11.8,
+    -0.7,
+    37.7
+   ],
+   "d2.fl": [
+    -4.3,
+    11.1,
+    32.2
+   ],
+   "d2.fr": [
+    -4.3,
+    3.3,
+    35.3
+   ],
+   "d2.bl": [
+    2.4,
+    11.1,
+    32.2
+   ],
+   "d2.br": [
+    2.4,
+    3.3,
+    35.3
+   ],
+   "d2.r0": [
+    -4.3,
+    3.6,
+    35.2
+   ],
+   "d2.r1": [
+    2.4,
+    3.6,
+    35.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      843,
+      37,
+      -22,
+      -0.5,
+      38.1
+     ],
+     [
+      497,
+      322,
+      -22,
+      12.5,
+      25.3
+     ],
+     [
+      437,
+      334,
+      -3.9,
+      11.9,
+      32.3
+     ],
+     [
+      911,
+      644,
+      -26.5,
+      0.4,
+      14.5
+     ],
+     [
+      948,
+      654,
+      -24.1,
+      -2.3,
+      15.0
+     ],
+     [
+      1068,
+      658,
+      -24.4,
+      -6.8,
+      14.9
+     ]
+    ],
+    "edges": [
+     [
+      1130,
+      615,
+      1153,
+      800,
+      -20.4,
+      -12.7
+     ],
+     [
+      518,
+      357,
+      507,
+      480,
+      -20.4,
+      11.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -9.2,
+    "z": 2.6,
+    "span": [
+     20.3,
+     25.1
+    ],
+    "count": 5,
+    "run": 1.03,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -20.4,
+     10.7,
+     -12.7,
+     11.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.99,
+       37.58
+      ],
+      [
+       0.004,
+       0.99,
+       38.45
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.55,
+     0.6,
+     1.15,
+     0.9
+    ],
+    "note": "front gable, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer",
+    "area": [
+     -3.8,
+     2.0,
+     3,
+     11.35
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.027,
+       -0.38,
+       36.485
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.5,
+    "base": 23,
+    "note": "shed dormer on the left slope, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     10.6,
+     24.7,
+     -5.0,
+     11.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.036,
+       -1.032,
+       25.8
+      ],
+      [
+       0.054,
+       1.007,
+       18.08
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.9,
+     0.8
+    ],
+    "note": "rear gabled wing, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     16.8,
+     28.6,
+     -8.7,
+     1.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.099,
+       0.023,
+       15.21
+      ],
+      [
+       -0.016,
+       0.47,
+       16.41
+      ],
+      [
+       0,
+       0,
+       12.65
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.6,
+     0.4,
+     0.6
+    ],
+    "note": "low rear part, roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay",
+    "area": [
+     [
+      -19.9,
+      -1.5
+     ],
+     [
+      -20.4,
+      -1.5
+     ],
+     [
+      -23.1,
+      -1.9
+     ],
+     [
+      -23.1,
+      -6.6
+     ],
+     [
+      -20.4,
+      -9.2
+     ],
+     [
+      -19.9,
+      -9.2
+     ]
+    ],
+    "top": 14.4,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "bay window on the ground floor, set from the photo inside the City footprint of its roof",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "bay entry",
+    "area": [
+     [
+      -20.299999999999997,
+      11.2
+     ],
+     [
+      -25.2,
+      11.2
+     ],
+     [
+      -25.2,
+      0.9
+     ],
+     [
+      -23.1,
+      -1.9
+     ],
+     [
+      -20.299999999999997,
+      -1.9
+     ]
+    ],
+    "top": 13.4,
+    "material": "shingle",
+    "roof": "trim",
+    "overhang": 0,
+    "note": "enclosed entry just behind the porch posts: its foot meets the floor about as low in the photo as the posts do",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     [
+      -20.299999999999997,
+      11.4
+     ],
+     [
+      -26.5,
+      11.2
+     ],
+     [
+      -26.5,
+      0.4
+     ],
+     [
+      -25.2,
+      -1.1
+     ],
+     [
+      -20.299999999999997,
+      -1.1
+     ]
+    ],
+    "base": 13.3,
+    "top": {
+     "planes": [
+      [
+       0.274,
+       -0.046,
+       21.98
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "slope from laser returns that the survey files as vegetation, outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay roof",
+    "area": [
+     [
+      -20.299999999999997,
+      -1.1
+     ],
+     [
+      -25.2,
+      -1.1
+     ],
+     [
+      -24.1,
+      -2.3
+     ],
+     [
+      -24.4,
+      -6.8
+     ],
+     [
+      -21.8,
+      -8.6
+     ],
+     [
+      -20.299999999999997,
+      -10.2
+     ]
+    ],
+    "base": 13.9,
+    "top": {
+     "planes": [
+      [
+       0.437,
+       0.029,
+       25.3
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "same roof carried over the bay, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     [
+      -20.349999999999998,
+      11.32
+     ],
+     [
+      -26.2,
+      11.32
+     ],
+     [
+      -26.2,
+      0.6
+     ],
+     [
+      -23.6,
+      -2.0
+     ],
+     [
+      -20.349999999999998,
+      -1.0
+     ]
+    ],
+    "z": [
+     "ground",
+     3.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -25.75,
+      10.8
+     ],
+     [
+      -25.75,
+      3.85
+     ],
+     [
+      -25.75,
+      1.05
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     3.5,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -26.2,
+    "z": 3.6,
+    "span": [
+     3.9,
+     8.1
+    ],
+    "count": 5,
+    "run": 1.0,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -26.2,
+      3.8,
+      3.6
+     ],
+     [
+      -30.0,
+      3.8,
+      1.5
+     ]
+    ],
+    "h": 2.8,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -26.2,
+      8.2,
+      3.6
+     ],
+     [
+      -30.0,
+      8.2,
+      1.5
+     ]
+    ],
+    "h": 2.8,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake boards",
+    "area": [
+     -22.05,
+     -21.93,
+     -13.799999999999999,
+     12.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.99,
+       37.56
+      ],
+      [
+       0,
+       0.99,
+       38.35
+      ]
+     ]
+    },
+    "thick": 0.85,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -4.95,
+     -3.7,
+     -5.9,
+     -3.7
+    ],
+    "z": [
+     30,
+     40.7
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "laser returns that the survey files as vegetation",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear chimney",
+    "area": [
+     21.9,
+     23.9,
+     2.1,
+     3.8
+    ],
+    "z": [
+     18,
+     26.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "laser returns that the survey files as vegetation",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front lower left",
+    "wall": "front",
+    "at": -20.4,
+    "box": [
+     5.19,
+     8.59,
+     16.85,
+     22.4
+    ],
+    "note": "top and sides read from the photo; leaves hide the sill, which is set level with the window on the right",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "area": [
+     -20.479999999999997,
+     -20.349999999999998,
+     -1.04,
+     0.03
+    ],
+    "z": [
+     34.2,
+     35.65
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay panel band",
+    "area": [
+     -23.18,
+     -23.05,
+     -6.5,
+     -2.0
+    ],
+    "z": [
+     12.4,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#c2d0ba",
+   "trim": "#e0e3df",
+   "frame": "#6a6f70",
+   "door": "#50626f",
+   "roof": "#7f807d",
+   "vent": "#c9bc8d",
+   "brick": "#7d5548"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      746,
+      199,
+      831,
+      350
+     ],
+     [
+      837,
+      210,
+      926,
+      358
+     ],
+     [
+      985,
+      468,
+      1073,
+      626
+     ]
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front bay entry",
+    "px": [
+     [
+      798,
+      735,
+      881,
+      932
+     ]
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front bay entry",
+    "px": [
+     [
+      892,
+      746,
+      919,
+      922
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay entry",
+    "door": [
+     [
+      619,
+      738,
+      693,
+      1015
+     ],
+     [
+      693,
+      738,
+      772,
+      1015
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "front bay",
+    "px": [
+     [
+      950,
+      736,
+      1040,
+      917
+     ],
+     [
+      1061,
+      738,
+      1090,
+      913
+     ]
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "door": []
+   }
+  ],
+  "paint": [],
+  "stoop": false,
+  "fill": true
+ }
+}

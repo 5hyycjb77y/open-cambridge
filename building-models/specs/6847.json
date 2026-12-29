@@ -1,0 +1,1129 @@
+{
+ "address": "21 Sciarappa St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6847,
+ "lot": "22-142",
+ "building_id": "393-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769278.2390010726,
+   2961020.505640299
+  ],
+  "x_axis_deg": 170.85426337094543,
+  "z0_navd88_ft": 11.778191666666771
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/192311.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:41:47 GMT",
+    "sha256": "b8216e4d49b218c8fd6dc03359f4cfc5d3f39bc82b7188b4e89001c303fcd5fb"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/192311",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "874"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1569,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.01,
+   "within_1ft": 0.929,
+   "over_3ft": 0.036,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1569,
+   "covered": 1.0,
+   "median_ft": 0.65,
+   "bias_ft": 0.3,
+   "within_1ft": 0.776,
+   "over_3ft": 0.076
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1097,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 54,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2406934761207986,
+    -0.7463780393622652,
+    0.9406696909579837,
+    -68.6528871721518,
+    -22.58084291357145,
+    4.655303459981364,
+    1381.7810165698165
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.216358518643256,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "21 Sciarappa St",
+  "notes": [
+   "Match: the house number 21 is on the entry wall. The photo shows a gable end toward the street, a recessed entry under a small sloped hood at the right, and a lower rear wing with a second gable. The laser has the same gable, hood and lower rear wing, and a flat-topped dormer through the ridge whose front corner shows at the left of the gable.",
+   "Stairs, floor of the entry and the depth of the recess were read from the photo with the solved camera and were not used to solve it. They give 0.7 ft risers and a 7 ft door, which is plausible."
+  ],
+  "unresolved": [
+   "The left, back and rear left walls are not in the photo. Their windows are guesses, and the sides of the long dormer are drawn plain because they are unseen.",
+   "The right wall is seen at a steep angle. Nothing shows on it except two small windows near its back end, whose size and place are approximate and were entered in feet.",
+   "The right edge of the front door is hidden by the entry wall. The door is taken as 3 ft wide.",
+   "Skylights are taken from laser returns that passed through the roof. Their size is approximate.",
+   "The deck and stair mapped behind the main house are left out. The laser has returns at about 8 ft there. The brackets under the hood are left out.",
+   "The roof corners miss by about 6 px because the exact edge of the eaves and gutters is uncertain."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.4,
+    5.6,
+    30.2
+   ],
+   "A.fr": [
+    -27.4,
+    -10.4,
+    22.2
+   ],
+   "A.bl": [
+    8.9,
+    5.6,
+    30.2
+   ],
+   "A.br": [
+    8.9,
+    -10.4,
+    22.2
+   ],
+   "A.r0": [
+    -27.4,
+    2.4,
+    32.9
+   ],
+   "A.r1": [
+    8.9,
+    2.4,
+    32.9
+   ],
+   "B.fl": [
+    8.9,
+    5.6,
+    21.9
+   ],
+   "B.fr": [
+    8.9,
+    -10.4,
+    21.4
+   ],
+   "B.bl": [
+    33.1,
+    5.6,
+    21.9
+   ],
+   "B.br": [
+    33.1,
+    -10.4,
+    21.4
+   ],
+   "B.r0": [
+    8.9,
+    -2.2,
+    27.1
+   ],
+   "B.r1": [
+    33.1,
+    -2.2,
+    27.1
+   ],
+   "C.fl": [
+    -27.4,
+    13.1,
+    22.6
+   ],
+   "C.fr": [
+    -27.4,
+    5.6,
+    28.6
+   ],
+   "C.bl": [
+    5.1,
+    13.1,
+    22.6
+   ],
+   "C.br": [
+    5.1,
+    5.6,
+    28.6
+   ],
+   "C.r0": [
+    -27.4,
+    6.3,
+    29.0
+   ],
+   "C.r1": [
+    5.1,
+    6.3,
+    29.0
+   ],
+   "d1.fl": [
+    -24.1,
+    7.8,
+    32.2
+   ],
+   "d1.fr": [
+    -24.1,
+    4.1,
+    32.2
+   ],
+   "d1.bl": [
+    3.0,
+    7.8,
+    32.2
+   ],
+   "d1.br": [
+    3.0,
+    4.1,
+    32.2
+   ],
+   "d2.fl": [
+    -13.1,
+    0.5,
+    32.2
+   ],
+   "d2.fr": [
+    -13.1,
+    -3.0,
+    32.2
+   ],
+   "d2.bl": [
+    -4.6,
+    0.5,
+    32.2
+   ],
+   "d2.br": [
+    -4.6,
+    -3.0,
+    32.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      708,
+      102,
+      -27.8,
+      2.0,
+      32.5
+     ],
+     [
+      439,
+      416,
+      -27.8,
+      14.3,
+      22.0
+     ],
+     [
+      1044,
+      315,
+      -27.8,
+      -10.4,
+      22.3
+     ],
+     [
+      1212,
+      535,
+      5.2,
+      -10.4,
+      22.2
+     ],
+     [
+      1287,
+      639,
+      33.3,
+      -10.4,
+      21.5
+     ]
+    ],
+    "edges": [
+     [
+      1017,
+      322,
+      1019,
+      886,
+      -26.5,
+      -9.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -26.5,
+      12.9
+     ],
+     [
+      5.0,
+      12.9
+     ],
+     [
+      5.0,
+      -9.5
+     ],
+     [
+      -26.5,
+      -9.5
+     ],
+     [
+      -26.5,
+      -8.1
+     ],
+     [
+      -20.9,
+      -8.1
+     ],
+     [
+      -20.9,
+      -3.3
+     ],
+     [
+      -26.5,
+      -3.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.836,
+       30.95
+      ],
+      [
+       0,
+       -0.82,
+       33.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0.3,
+     1.4,
+     0.9
+    ],
+    "note": "gable toward the street, planes fitted to laser returns; right wall and front wall from the photo, about 1 ft inside the eaves",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -26.5,
+     -20.599999999999998,
+     -8.4,
+     -2.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.836,
+       30.95
+      ],
+      [
+       0,
+       -0.82,
+       33.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0,
+     0,
+     0
+    ],
+    "base": 12.65,
+    "note": "same roof as A, over the recessed entry",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -27.75,
+     -27.5,
+     -10.45,
+     14.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.836,
+       30.9
+      ],
+      [
+       0,
+       -0.82,
+       33.57
+      ]
+     ]
+    },
+    "thick": 0.8,
+    "material": "trim",
+    "note": "follows the front roof edge",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "long dormer",
+    "area": [
+     -25.4,
+     5.0,
+     1,
+     6.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.012,
+       32.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.15,
+    "base": 27.5,
+    "note": "flat-topped dormer that rises through the ridge, from laser returns; only its front corner shows in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     5.0,
+     32.6,
+     -9.5,
+     6.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.706,
+       28.75
+      ],
+      [
+       0,
+       -0.691,
+       25.83
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     1.1,
+     0.9
+    ],
+    "note": "rear gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "vent pipe",
+    "at": [
+     [
+      -23.4,
+      5.1
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     31.5,
+     35.1
+    ],
+    "material": "metal",
+    "note": "laser returns at 35 ft; the pipe shows in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 1",
+    "area": [
+     -22.2,
+     -19.2,
+     -3.8,
+     -1.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.836,
+       31.099999999999998
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "glass",
+    "note": "laser returns from the floor below show a hole here; size approximate",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 2",
+    "area": [
+     -16.1,
+     -13.6,
+     -6.0,
+     -3.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.836,
+       31.099999999999998
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "glass",
+    "note": "laser returns from the floor below show a hole here; size approximate",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 3",
+    "area": [
+     -1.5,
+     0.5,
+     -3.8,
+     -1.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.836,
+       31.099999999999998
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "glass",
+    "note": "laser returns from the floor below show a hole here; size approximate",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 4",
+    "area": [
+     11,
+     13,
+     -7.4,
+     -5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.706,
+       28.9
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "glass",
+    "note": "laser returns from the floor below show a hole here; size approximate",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "entry hood",
+    "area": [
+     -29.9,
+     -26.5,
+     -8.9,
+     -2.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.53,
+       0,
+       28.75
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "roof",
+    "note": "slope from laser returns, ends from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood front board",
+    "area": [
+     -29.75,
+     -29.55,
+     -8.8,
+     -2.4
+    ],
+    "z": [
+     12.2,
+     12.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood left board",
+    "area": [
+     -29.75,
+     -26.5,
+     -2.6,
+     -2.4
+    ],
+    "z": [
+     12.2,
+     12.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood right board",
+    "area": [
+     -29.75,
+     -26.5,
+     -8.8,
+     -8.6
+    ],
+    "z": [
+     12.2,
+     12.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry board left",
+    "area": [
+     -26.58,
+     -26.2,
+     -3.32,
+     -2.68
+    ],
+    "z": [
+     4.2,
+     12.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry board right",
+    "area": [
+     -26.58,
+     -26.3,
+     -9.58,
+     -8.08
+    ],
+    "z": [
+     4.2,
+     12.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -26.58,
+     -25.9,
+     -9.58,
+     -9.4
+    ],
+    "z": [
+     4.2,
+     21.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front",
+    "area": [
+     -26.58,
+     -26.4,
+     -9.58,
+     -8.8
+    ],
+    "z": [
+     4.2,
+     21.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -26.58,
+     -26.4,
+     12.4,
+     12.98
+    ],
+    "z": [
+     4.2,
+     22.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill board",
+    "area": [
+     -26.6,
+     -26.4,
+     -3.3,
+     12.950000000000001
+    ],
+    "z": [
+     4.0,
+     4.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill board right end",
+    "area": [
+     -26.6,
+     -26.4,
+     -9.58,
+     -8.1
+    ],
+    "z": [
+     4.0,
+     4.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill board right side",
+    "area": [
+     -26.6,
+     32.7,
+     -9.6,
+     -9.4
+    ],
+    "z": [
+     4.0,
+     4.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -22.3,
+     -20.849999999999998,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     4.15
+    ],
+    "material": "stone",
+    "note": "floor height read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step 1",
+    "area": [
+     -26.3,
+     -22.2,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "stone",
+    "note": "step heights read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step 2",
+    "area": [
+     -25.5,
+     -22.2,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     1.25
+    ],
+    "material": "stone",
+    "note": "step heights read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step 3",
+    "area": [
+     -24.75,
+     -22.2,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     1.9
+    ],
+    "material": "stone",
+    "note": "step heights read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step 4",
+    "area": [
+     -23.9,
+     -22.2,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     2.65
+    ],
+    "material": "stone",
+    "note": "step heights read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step 5",
+    "area": [
+     -23.05,
+     -22.2,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     3.4
+    ],
+    "material": "stone",
+    "note": "step heights read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -20.9,
+    "box": [
+     -7.65,
+     -4.65,
+     4.95,
+     11.95
+    ],
+    "glass_from": 0.72,
+    "note": "left edge, top and sill read from the photo at the depth of the recess; the right edge is hidden by the entry wall",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "door sidelight",
+    "wall": "front",
+    "at": -20.9,
+    "box": [
+     -4.4,
+     -3.7,
+     6.1,
+     11.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door sill",
+    "area": [
+     -21.2,
+     -20.849999999999998,
+     -8.1,
+     -3.3
+    ],
+    "z": [
+     4,
+     4.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear side window upper",
+    "wall": "right",
+    "at": -9.5,
+    "box": [
+     29.3,
+     31.5,
+     17,
+     20.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear side window lower",
+    "wall": "right",
+    "at": -9.5,
+    "box": [
+     29.3,
+     31.5,
+     9.6,
+     13
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e6d698",
+   "trim": "#dfe1e6",
+   "frame": "#8d918f",
+   "door": "#1f2226",
+   "roof": "#6f7073",
+   "brick": "#99a09f",
+   "dark": "#3a3f45",
+   "stone": "#8f8d88"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      534,
+      409,
+      609,
+      545
+     ],
+     [
+      674,
+      382,
+      756,
+      527
+     ],
+     [
+      687,
+      178,
+      757,
+      282
+     ],
+     [
+      523,
+      644,
+      601,
+      784
+     ],
+     [
+      667,
+      631,
+      752,
+      780
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      510,
+      880,
+      588,
+      945
+     ],
+     [
+      655,
+      882,
+      741,
+      950
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A over entry",
+    "px": [
+     [
+      832,
+      352,
+      921,
+      506
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front A window 3": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front A window 6": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "front A window 7": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "rear side*": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "door sidelight": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.0
+    ],
+    "color": "#99a09f"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     4.0
+    ],
+    "color": "#99a09f"
+   }
+  ],
+  "blank": [
+   "right A",
+   "right B",
+   "right A over entry"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

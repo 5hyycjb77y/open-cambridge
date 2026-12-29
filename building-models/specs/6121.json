@@ -1,0 +1,948 @@
+{
+ "address": "25 Antrim St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6121,
+ "lot": "114-136",
+ "building_id": "364-63",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763318.7878509145,
+   2960508.290590108
+  ],
+  "x_axis_deg": 152.5565572450127,
+  "z0_navd88_ft": 14.402858333333288
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7729.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:31:47 GMT",
+    "sha256": "2465bbb3aca06a7d315d43a3f96b5d00662e3dcd0089aa03122046d0aa61401f"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/7729.jpg",
+    "taken": "2020-07-22",
+    "server_date": "Wed, 24 Feb 2021 17:32:18 GMT",
+    "sha256": "84b4a56187244c5a9ebfa36fd012a49c0b9a56f494fcd6c98cd80663ebf8906b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7729",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1953"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1467,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": -0.0,
+   "within_1ft": 0.941,
+   "over_3ft": 0.048,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1467,
+   "covered": 0.969,
+   "median_ft": 1.06,
+   "bias_ft": -1.02,
+   "within_1ft": 0.45,
+   "over_3ft": 0.036
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1177,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 27,
+   "photo": 32,
+   "guess": 33
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.102488842119733,
+    -0.9485417949377642,
+    1.1698165475075242,
+    -52.418402106598386,
+    -7.579408769434312,
+    5.563620882120488,
+    800.8179555426024
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 7.892604341352719,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "25 Antrim St",
+  "notes": [
+   "Match: the number 25 is beside the front door. The photo shows a mansard roof with two front dormers, a one-story bay on the right and a hooded double door on the left. The laser has both cornices, the bay roof and the hood at the same places. It is the only building on lot 114-136.",
+   "Photo dated July 22, 2020. An older photo of the same house shows the same front and a brick chimney.",
+   "The assessor lists asphalt shingle walls. The 2020 photo shows clapboards, which replaced the shingles in the older photo."
+  ],
+  "unresolved": [
+   "The side and back walls are not visible. Their windows, brick base, cornice trim and any side dormers are guesses.",
+   "The windows on both slanted sides of the front bay are in the photo. They are drawn at the height of the front one.",
+   "The slope of the mansard is read from its right edge in the photo.",
+   "The flower boxes, the trim panels of the door and the exact shape of the hood brackets are left out or simplified."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.3,
+    14.4,
+    24.7
+   ],
+   "A.fr": [
+    -23.3,
+    -13.6,
+    24.9
+   ],
+   "A.bl": [
+    11.2,
+    14.4,
+    24.7
+   ],
+   "A.br": [
+    11.2,
+    -13.6,
+    24.9
+   ],
+   "A.r0": [
+    -9.5,
+    0.0,
+    31.8
+   ],
+   "A.r1": [
+    -2.6,
+    0.0,
+    31.8
+   ],
+   "B.fl": [
+    11.2,
+    7.9,
+    14.6
+   ],
+   "B.fr": [
+    11.2,
+    -9.1,
+    14.6
+   ],
+   "B.bl": [
+    29.2,
+    7.9,
+    14.4
+   ],
+   "B.br": [
+    29.2,
+    -9.1,
+    14.4
+   ],
+   "B.r0": [
+    11.6,
+    -0.6,
+    18.6
+   ],
+   "B.r1": [
+    20.6,
+    -0.6,
+    18.5
+   ],
+   "d1.fl": [
+    11.0,
+    8.1,
+    23.9
+   ],
+   "d1.fr": [
+    11.0,
+    -1.0,
+    23.9
+   ],
+   "d1.bl": [
+    16.8,
+    8.1,
+    22.4
+   ],
+   "d1.br": [
+    16.8,
+    -1.0,
+    22.4
+   ],
+   "c2.fl": [
+    -7.4,
+    -3.4,
+    32.9
+   ],
+   "c2.fr": [
+    -7.4,
+    -6.6,
+    32.9
+   ],
+   "c2.bl": [
+    -4.9,
+    -3.4,
+    32.9
+   ],
+   "c2.br": [
+    -4.9,
+    -6.6,
+    32.9
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      787,
+      50,
+      -23.1,
+      -14.1,
+      25.1
+     ],
+     [
+      166,
+      112,
+      -23.1,
+      13.4,
+      25.1
+     ],
+     [
+      834,
+      227,
+      -23.9,
+      -14.7,
+      17.2
+     ],
+     [
+      94,
+      276,
+      -23.9,
+      14.6,
+      17.2
+     ],
+     [
+      97,
+      320,
+      -25.6,
+      12.2,
+      15
+     ],
+     [
+      286,
+      311,
+      -25.6,
+      5.4,
+      15
+     ],
+     [
+      472,
+      293,
+      -25.9,
+      -2.2,
+      14.9
+     ],
+     [
+      652,
+      278,
+      -25.9,
+      -7.5,
+      14.9
+     ]
+    ],
+    "edges": [
+     [
+      785,
+      290,
+      808,
+      643,
+      -22.6,
+      -13.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.6,
+     10.3,
+     -13.3,
+     13.2
+    ],
+    "top": 17.3,
+    "material": "wood",
+    "roof": "trim",
+    "overhang": [
+     1.3,
+     0.1,
+     1.4,
+     1.4
+    ],
+    "note": "main walls to the lower cornice, laser returns at 17.1 to 18 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -22.5,
+     10.3,
+     -13.2,
+     13.1
+    ],
+    "base": 17.2,
+    "top": {
+     "planes": [
+      [
+       6,
+       0,
+       152.4
+      ],
+      [
+       0,
+       6,
+       96.6
+      ],
+      [
+       0,
+       -6,
+       96
+      ],
+      [
+       0,
+       0,
+       25.4
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "overhang": 0,
+    "note": "steep lower roof between the two cornices, slope from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper roof",
+    "area": [
+     -21.6,
+     10.3,
+     -12.1,
+     12
+    ],
+    "base": 24.6,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.507,
+       31.95
+      ],
+      [
+       0,
+       -0.507,
+       32.03
+      ],
+      [
+       0.507,
+       0,
+       36.69
+      ],
+      [
+       -0.507,
+       0,
+       30.55
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     0.4,
+     1.6,
+     1.3
+    ],
+    "note": "low hip roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer L",
+    "area": [
+     -22.8,
+     -20,
+     5.4,
+     10.6
+    ],
+    "base": 17.4,
+    "top": 25,
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer R",
+    "area": [
+     -22.8,
+     -20,
+     -7.3,
+     -3.1
+    ],
+    "base": 17.4,
+    "top": 25,
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     10,
+     16,
+     -1.6,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.25,
+       0,
+       26.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "two-story rear block, laser returns at 23 to 24.5 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     10,
+     28.7,
+     -8.3,
+     7.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.485,
+       0,
+       28.54
+      ],
+      [
+       0,
+       0.485,
+       19.05
+      ],
+      [
+       0,
+       -0.485,
+       18.47
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "low rear wing, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     10,
+     18.6,
+     7,
+     12.2
+    ],
+    "top": 14.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     -1.9,
+     8.1,
+     -16.1,
+     -13
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5,
+       23.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "one-story side projection, laser returns at 14.8 to 16 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 3",
+    "area": [
+     [
+      -22,
+      0.2
+     ],
+     [
+      -22.6,
+      0.2
+     ],
+     [
+      -25.2,
+      -2.3
+     ],
+     [
+      -25.2,
+      -7.6
+     ],
+     [
+      -22.6,
+      -10
+     ],
+     [
+      -22,
+      -10
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.85,
+       0,
+       36.9
+      ],
+      [
+       0,
+       0,
+       16.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.7,
+    "note": "one-story front bay, roof from laser returns at 14.9 to 17 ft",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -25.4,
+     -22.4,
+     5.5,
+     12.6
+    ],
+    "base": 14.1,
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       30.3
+      ],
+      [
+       0,
+       0,
+       16.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "roof over the door on brackets, laser returns at 15 to 16 ft",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -24.6,
+     -22.5,
+     12,
+     12.4
+    ],
+    "z": [
+     12.2,
+     14.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -24.6,
+     -22.5,
+     5.7,
+     6.1
+    ],
+    "z": [
+     12.2,
+     14.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head",
+    "area": [
+     -22.8,
+     -22.4,
+     5.9,
+     12.3
+    ],
+    "z": [
+     12,
+     14.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper cornice",
+    "area": [
+     -22.9,
+     10.5,
+     -13.6,
+     13.4
+    ],
+    "z": [
+     24.1,
+     24.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "cornice brackets",
+    "wall": "front",
+    "at": -22.6,
+    "span": [
+     -12.6,
+     12.6
+    ],
+    "every": 2.1,
+    "out": 0.9,
+    "width": 0.35,
+    "z": [
+     15.7,
+     16.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.6,
+    "px": [
+     "photo-1",
+     160,
+     404,
+     285,
+     600
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -25.5,
+     -22.6,
+     5.7,
+     12.6
+    ],
+    "z": [
+     "ground",
+     4.2
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -25.5,
+    "z": 4.2,
+    "span": [
+     6.2,
+     12.2
+    ],
+    "count": 7,
+    "run": 0.75,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -25.5,
+      6.35,
+      4.2
+     ],
+     [
+      -29.6,
+      6.35,
+      0.6
+     ]
+    ],
+    "h": 3,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -25.5,
+      12.05,
+      4.2
+     ],
+     [
+      -29.6,
+      12.05,
+      0.6
+     ]
+    ],
+    "h": 3,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -7.4,
+     -4.9,
+     -6.6,
+     -3.4
+    ],
+    "z": [
+     27,
+     34.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#48544d",
+   "trim": "#e6e8ea",
+   "frame": "#e6e8ea",
+   "door": "#e2e5e8",
+   "roof": "#6d6f70",
+   "slate": "#565a58",
+   "brick": "#8c4a42",
+   "deck": "#8a8783"
+  },
+  "openings": [
+   {
+    "on": "front bay 3",
+    "px": [
+     [
+      515,
+      361,
+      605,
+      538
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer R",
+    "px": [
+     [
+      534,
+      126,
+      610,
+      245
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer L",
+    "px": [
+     [
+      240,
+      152,
+      308,
+      263
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#8c4a42"
+   },
+   {
+    "on": "bay 3",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#8c4a42"
+   },
+   {
+    "on": "A",
+    "z": [
+     15.4,
+     17.2
+    ],
+    "color": "#e6e8ea"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#8c4a42"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#8c4a42"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#8c4a42"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#8c4a42"
+   }
+  ],
+  "blank": [
+   "front A",
+   "left C"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

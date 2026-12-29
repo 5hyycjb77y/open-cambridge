@@ -1,0 +1,819 @@
+{
+ "address": "103 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6537,
+ "lot": "110-30",
+ "building_id": "374-48",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764037.1599465081,
+   2960796.9265905493
+  ],
+  "x_axis_deg": 152.34150487586936,
+  "z0_navd88_ft": 11.745383333333468
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0342_143800.JPG",
+    "taken": "2022-07-04",
+    "server_date": "Tue, 05 Jul 2022 02:45:50 GMT",
+    "sha256": "0980c081d2cb8b42d75e11868c7c4d1e5e4dfc9e67c46a1379b33b5e5a330cf3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7050",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,267"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 410,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 0.985,
+   "over_3ft": 0.012,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 410,
+   "covered": 0.988,
+   "median_ft": 0.29,
+   "bias_ft": -0.22,
+   "within_1ft": 0.963,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 705,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 16,
+   "guess": 3,
+   "photo": 20
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.8493230088489776,
+    2.496618614565714,
+    -2.5990992774672086,
+    -77.47588676238206,
+    35.718092890930706,
+    6.6685623165082974,
+    4178.084932185915
+   ],
+   "size": [
+    1600,
+    1067
+   ],
+   "median_px": 3.6787751557308073,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "103 Amory St",
+  "notes": [
+   "Match: the number 105 is on the wall, and the City address file gives 105 Amory St to building 374-48. Both photos are from July 4, 2022.",
+   "Which part of the house shows: a second City photo of the same day (7050_1) shows row 6508 in front with this corner behind it. A camera solved only from the laser corners and porch of row 6508, with the lens recorded in that file, puts the corner at x -14.5, y 15.3 and its eave at 13.5 ft. The City outline has the corner of the low left wing at x -14.5, y 15.3, and the laser has its eave at 13.3 ft.",
+   "Camera for the photo used here: the two ends of the wing's eave from the laser, its two wall corners, the back left corner of row 6508, and the height of the number 105 (5.5 ft) read in the other photo. Check: with the number left out and the lens unknown, the laser and outline marks alone give a zoom lens within the range of the camera used that day. The number then lands within 10 px of 1300, and the tops and sills of the casement windows, read in the other photo, within 20 px, about 0.5 ft.",
+   "The record says wood shingle siding. The photos show clapboards on this wing."
+  ],
+  "unresolved": [
+   "The photo shows only the left and front walls of the low front left wing. The main house, the rear part and the back wing are hidden by a tree and by row 6508. Their shape is from the laser and the City outline. Their walls are drawn plain because they are unseen, not because they have no windows.",
+   "The casement windows stand open in the photo and are drawn closed. A small cellar window left of the door shows only its top and is not drawn.",
+   "The lower half of the cellar door is behind a car. It is drawn down to the ground. The right edge of the colored glass window is hidden.",
+   "Heights of the front steps, back steps and back deck are guesses. The low roof at the back left is filed as vegetation in the City laser.",
+   "The color comes from the wing alone. The rest of the house may differ."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.2,
+    4.6,
+    23.4
+   ],
+   "A.fr": [
+    -14.2,
+    -11.3,
+    23.4
+   ],
+   "A.bl": [
+    5.3,
+    4.6,
+    23.4
+   ],
+   "A.br": [
+    5.3,
+    -11.3,
+    23.4
+   ],
+   "A.r0": [
+    -14.2,
+    -3.4,
+    26.3
+   ],
+   "A.r1": [
+    5.3,
+    -3.4,
+    26.3
+   ],
+   "B.fl": [
+    -14.2,
+    15.2,
+    13.9
+   ],
+   "B.fr": [
+    -14.2,
+    4.6,
+    13.9
+   ],
+   "B.bl": [
+    5.3,
+    15.2,
+    13.9
+   ],
+   "B.br": [
+    5.3,
+    4.6,
+    13.9
+   ],
+   "C.fl": [
+    5.3,
+    2.2,
+    19.6
+   ],
+   "C.fr": [
+    5.3,
+    -8.8,
+    21.1
+   ],
+   "C.bl": [
+    16.4,
+    2.2,
+    19.6
+   ],
+   "C.br": [
+    16.4,
+    -8.8,
+    21.1
+   ],
+   "C.r0": [
+    5.3,
+    -4.1,
+    24.5
+   ],
+   "C.r1": [
+    16.4,
+    -4.1,
+    24.5
+   ],
+   "D.fl": [
+    16.4,
+    2.2,
+    21.9
+   ],
+   "D.fr": [
+    16.4,
+    -8.8,
+    21.9
+   ],
+   "D.bl": [
+    23.8,
+    2.2,
+    19.1
+   ],
+   "D.br": [
+    23.8,
+    -8.8,
+    19.1
+   ],
+   "D.r0": [
+    17.0,
+    -8.8,
+    22.1
+   ],
+   "D.r1": [
+    17.0,
+    2.2,
+    22.1
+   ],
+   "E.fl": [
+    -17.7,
+    8.2,
+    21.9
+   ],
+   "E.fr": [
+    -17.7,
+    -11.3,
+    23.5
+   ],
+   "E.bl": [
+    -14.2,
+    8.2,
+    21.9
+   ],
+   "E.br": [
+    -14.2,
+    -11.3,
+    23.5
+   ],
+   "E.r0": [
+    -17.7,
+    -3.5,
+    26.3
+   ],
+   "E.r1": [
+    -14.2,
+    -3.5,
+    26.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      900,
+      318,
+      -14.9,
+      15.9,
+      13.35
+     ],
+     [
+      585,
+      425,
+      6.4,
+      15.9,
+      13.3
+     ],
+     [
+      972,
+      812,
+      -14.4,
+      14.75,
+      5.55
+     ]
+    ],
+    "edges": [
+     [
+      939,
+      369,
+      938,
+      849,
+      -14.4,
+      15.1
+     ],
+     [
+      645,
+      492,
+      644,
+      665,
+      5.3,
+      15.1
+     ],
+     [
+      1191,
+      689,
+      1194,
+      849,
+      -21.36,
+      13.62
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -17.6,
+     4.8,
+     -10.8,
+     4.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.375,
+       27.69
+      ],
+      [
+       0,
+       -0.381,
+       25.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.3,
+     0.7,
+     0.7
+    ],
+    "note": "low gable with its ridge front to back, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -14.4,
+     5.3,
+     4.3,
+     15.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       13.88
+      ],
+      [
+       0,
+       -0.42,
+       19.95
+      ],
+      [
+       0.45,
+       0,
+       20.1
+      ],
+      [
+       -0.35,
+       0,
+       15.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     1.0,
+     0,
+     0.8
+    ],
+    "note": "nearly flat one-story wing over a cellar, fitted to laser returns; the photo shows its front left corner",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -17.8,
+     -14.3,
+     4.3,
+     8.2
+    ],
+    "top": 13.85,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low part beside the front steps, outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     4.7,
+     17.9,
+     -10.2,
+     1.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.807,
+       28.12
+      ],
+      [
+       0,
+       -0.808,
+       21.32
+      ],
+      [
+       0,
+       0,
+       24.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.6,
+     0
+    ],
+    "note": "rear part with a steeper gable, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C left",
+    "area": [
+     5.2,
+     17.9,
+     1.5,
+     2.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.014,
+       -0.28,
+       20.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.2,
+     0,
+     0.9
+    ],
+    "note": "flatter lower edge of the rear roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     17.8,
+     23.5,
+     -10.7,
+     -1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.283,
+       0,
+       26.33
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.4,
+     0
+    ],
+    "note": "back part, roof falling to the back, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back porch",
+    "area": [
+     17.8,
+     23.7,
+     -1.1,
+     2.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.47,
+       0,
+       22.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.2,
+     0,
+     0.4
+    ],
+    "note": "outline from the City footprint. The roof is five or six returns on one slope that the City laser files as vegetation; open or closed below is unknown",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "left",
+    "at": 8.2,
+    "z": 3.9,
+    "span": [
+     -18.1,
+     -14.5
+    ],
+    "count": 6,
+    "run": 0.95,
+    "note": "outline from the City footprint; the photo of row 6508 shows a stair rail here; height is a guess",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "back steps",
+    "wall": "left",
+    "at": 2.3,
+    "z": 2.8,
+    "span": [
+     18.6,
+     21.9
+    ],
+    "count": 5,
+    "run": 0.95,
+    "note": "outline from the City footprint; height is a guess",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back deck",
+    "area": [
+     23.5,
+     27.2,
+     -9,
+     2.4
+    ],
+    "z": [
+     2.6,
+     2.9
+    ],
+    "material": "deck",
+    "note": "outline from the City footprint; height is a guess",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left gutter",
+    "area": [
+     -14.95,
+     6.35,
+     15.45,
+     16.1
+    ],
+    "z": [
+     12.85,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front left corner board",
+    "area": [
+     -14.47,
+     -14.05,
+     14.799999999999999,
+     15.17
+    ],
+    "z": [
+     3.9,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back left corner board",
+    "area": [
+     5.0,
+     5.359999999999999,
+     14.799999999999999,
+     15.17
+    ],
+    "z": [
+     3.9,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspout",
+    "at": [
+     [
+      -3.7,
+      15.2
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     3.9,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave lamp 1",
+    "area": [
+     -12.2,
+     -11.6,
+     15.1,
+     15.7
+    ],
+    "z": [
+     12.1,
+     12.9
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave lamp 2",
+    "area": [
+     4.7,
+     5.2,
+     15.1,
+     15.7
+    ],
+    "z": [
+     12.1,
+     12.9
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "cellar door",
+    "wall": "left",
+    "at": 15.1,
+    "box": [
+     -12.5,
+     -10.1,
+     0.9,
+     6.1
+    ],
+    "glass_from": 0.4,
+    "note": "top and sides from the photo; a car hides the lower half",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "colored glass window",
+    "wall": "front",
+    "at": -14.4,
+    "box": [
+     9.8,
+     11.8,
+     7.9,
+     11.4
+    ],
+    "style": "casement",
+    "note": "its left part shows; the right edge is hidden behind row 6508, width is a guess",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c2d3dc",
+   "trim": "#e2e5e5",
+   "frame": "#e2e5e5",
+   "door": "#cfd3d3",
+   "roof": "#5b5552",
+   "iron": "#3a3d3d",
+   "deck": "#8d857a"
+  },
+  "openings": [
+   {
+    "on": "left B",
+    "px": [
+     [
+      809,
+      473,
+      862,
+      668
+     ],
+     [
+      693,
+      505,
+      735,
+      684
+     ]
+    ],
+    "style": "casement",
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#cbc9c3"
+   }
+  ],
+  "blank": [
+   "front A",
+   "left A",
+   "right A",
+   "back A",
+   "front entry",
+   "left entry",
+   "right entry",
+   "back entry",
+   "front C",
+   "left C",
+   "right C",
+   "back C",
+   "front C left",
+   "left C left",
+   "right C left",
+   "back C left",
+   "front D",
+   "left D",
+   "right D",
+   "back D",
+   "front back porch",
+   "left back porch",
+   "right back porch",
+   "back back porch",
+   "back B",
+   "right B",
+   "front B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

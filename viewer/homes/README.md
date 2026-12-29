@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,370 are eligible and 3,257 emit a detail,
+December 23, 2026 snapshot, 3,138 are eligible and 3,031 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,13 +23,13 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,293 buildings have roof color estimates from paired flights or
+- 2,111 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
-- 21 upper roofs have a measured height correction in Illustrated.
+- 19 upper roofs have a measured height correction in Illustrated.
   `roof-levels.json` identifies the exact mesh, parcel links, original
   height cutoff, seated base and change in feet. Geometry keeps the
   source triangles. See [Roof heights](#roof-heights) below.
@@ -187,11 +187,25 @@ The close drawings can include estimated openings, and blank walls can
 mean that photographs did not show those sides. See the individual
 model notes before interpreting a door, an opening or a color.
 
+For rows 6000–6999 in [#243](https://github.com/burhanazeem/open-cambridge/issues/243),
+Walk uses 307 of 371 additional records, including 36 with close details.
+Eleven keep surveyed solar banks or roof features. Eight protect
+neighboring buildings and 6241 fails the deck fit. Another 44 are in
+`neighbor-walls.json` pending review, mostly because little of the
+building was visible in its photo. The 250 checked pairs cover 145
+neighbors, with a smallest gap of 1.526 feet. The gap from 123 Otis
+Street (16645) keeps the detached drawing behind 117–119 Otis Street. The
+wings at 185R Elm Street (6279) and 25 Winter Street (7009) stand less
+than eight feet from a model and lose their automatic details. Models
+6034 and 6630 use automatic openings because their measured trim comes
+within a foot of a neighbor. The models of 6050, 6527 and 6654 replace
+three rows in `overlap.json`.
+
 ## Overlapping walls
 
 Some solids have almost coincident exterior faces. At 6 Holden St, two
 complete window grids and their trim were drawn in the same place.
-`overlap.json` identifies 44 reviewed rows by the source mesh signature
+`overlap.json` identifies 41 reviewed rows by the source mesh signature
 and all parcel links. A change to either disables the correction. The
 filter only applies to estimated openings on these houses. It leaves
 site-specific elevations and the source solids alone.

@@ -1,0 +1,270 @@
+{
+ "address": "51 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6664,
+ "lot": "21-41",
+ "building_id": "999-3490",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769656.6252051179,
+   2960889.541215286
+  ],
+  "x_axis_deg": 80.77318658789746,
+  "z0_navd88_ft": 21.391033333333272
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/893.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:49:49 GMT",
+    "sha256": "f719b9ff0aca0a2a66574c546b70ce9d6f351f03e277bb5f4422b52d36e1dba4"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/893.jpg",
+    "taken": "1980-01-01",
+    "server_date": "Wed, 24 Feb 2021 18:51:05 GMT",
+    "sha256": "0cff421e5f1c091dcc1b49f77660294f9ea805dfd381b5a412c0916b0f83f292"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/893",
+    "exterior": [
+     [
+      "Style",
+      "ROW-END"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2836"
+     ],
+     [
+      "Year Built",
+      "1821"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 296,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.03,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 296,
+   "covered": 1.0,
+   "median_ft": 0.56,
+   "bias_ft": 0.56,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 391,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 4,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "51 Gore St, rear garage",
+  "notes": [
+   "Rear garage at the end of the driveway beside 51 Gore St. The assessor record and both photos are mainly of the brick house in front (row 16701), not this building.",
+   "Match: the camera was solved outside the kit from the two houses on Gore Street only (laser height of the white house, City corners, the lens length stored in the photo). The garage was not used, yet the top left corner of its roof lands 8 px left and 6 px below its place in a picture 1300 px wide, under 1 ft. The front was then measured in feet with the garage corner added to the fit.",
+   "Photo: https://housing.crschmidt.net/cambma-images-2021/893.jpg (SHA-256 0cff421e5f1c091dcc1b49f77660294f9ea805dfd381b5a412c0916b0f83f292). Its stored date, 1980, is a camera clock error; the copy was on the server on Feb 24, 2021."
+  ],
+  "unresolved": [
+   "Only about the left third of the front is in view. The rest is behind the house. Any more doors there are unseen, not known to be missing.",
+   "The right edge of the red door is hidden. Its 8 ft width assumes the handle marks the middle of a pair of leaves.",
+   "The left, right and back walls are in no photo. They are drawn plain, not seen to be blank.",
+   "Walls are taken 0.3 ft inside the City outline. Feature positions could be off by about 1 ft.",
+   "The roof color is a guess."
+  ],
+  "colors": {
+   "concrete": "#8a897b",
+   "trim": "#e8e9ea",
+   "door": "#702f39",
+   "roof": "#77787a",
+   "frame": "#702f39"
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -8.7,
+     8.75,
+     -14.6,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.038,
+       0,
+       11.224
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0.25,
+    "note": "one flat roof falling slightly to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge",
+    "area": [
+     -9.02,
+     -8.7,
+     4,
+     14.85
+    ],
+    "z": [
+     11.15,
+     11.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge, hidden part",
+    "area": [
+     -9.02,
+     -8.7,
+     -14.85,
+     4
+    ],
+    "z": [
+     11.15,
+     11.65
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "garage door left",
+    "wall": "front",
+    "at": -8.7,
+    "box": [
+     5.4,
+     13.5,
+     2.4,
+     9.5
+    ],
+    "trim": "none",
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel over the door",
+    "area": [
+     -8.78,
+     -8.399999999999999,
+     5.4,
+     13.5
+    ],
+    "z": [
+     9.5,
+     10.2
+    ],
+    "material": "door",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -9.0,
+    15.1,
+    11.5
+   ],
+   "A.fr": [
+    -9.0,
+    -14.9,
+    11.5
+   ],
+   "A.bl": [
+    9.0,
+    15.1,
+    10.9
+   ],
+   "A.br": [
+    9.0,
+    -14.9,
+    10.9
+   ]
+  }
+ }
+}

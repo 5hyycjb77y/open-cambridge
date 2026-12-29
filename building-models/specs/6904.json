@@ -1,0 +1,1620 @@
+{
+ "address": "15 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6904,
+ "lot": "22-32",
+ "building_id": "369-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768831.6044204795,
+   2961066.341879468
+  ],
+  "x_axis_deg": 170.53778624723248,
+  "z0_navd88_ft": 9.514416666666591
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/947.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:22:19 GMT",
+    "sha256": "f6283e340d67216cc2a4c19b1c2e2c789c99284b5566bfaea8aaa86e744a9b91"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/947.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 18:55:41 GMT",
+    "sha256": "f6fd72476568431c07a816a4f1c047764b12483f32508cc12462d6e5c162e6a4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/947",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1242"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 986,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.995,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 986,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": -0.32,
+   "within_1ft": 0.724,
+   "over_3ft": 0.006
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 758,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 30,
+   "photo": 68,
+   "guess": 22
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8275558286335866,
+    -1.536479533504349,
+    1.6743915301923453,
+    -51.00510587482915,
+    24.386773210118665,
+    6.040491539836099,
+    1391.191826594649
+   ],
+   "size": [
+    1600,
+    1069
+   ],
+   "median_px": 8.543515442966658,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "15 Fifth St",
+  "notes": [
+   "Match: number 15 is on the entry wall in the photo. The gable front, the low rear wing, the awning over the side entry and the small rear porch all have their place in the City outline and the laser. The awning and the rear porch were not used to solve the camera: the outer edge of the awning reads 10.3 ft in the photo and 10.2 ft in the laser, and the front of the rear porch lands at 21.6 ft from the middle of the house against 21.0 ft in the City outline.",
+   "A second photo served in February 2021 shows the same house, colors, shutters and awning.",
+   "Walls stand about half a foot inside the laser roof edge. The outer 0.5 ft of laser returns at the eaves is gutter and beam spread.",
+   "The entry sits in a recess about 1.4 ft deep."
+  ],
+  "unresolved": [
+   "The right wall faces a passage about 5 ft wide and the back is out of view. Their windows are guesses. So are any windows on the left wall of the low rear wing, which is hidden.",
+   "The entry door is seen at a sharp angle and its near edge is hidden, so it is set in feet and its width is a guess.",
+   "The iron gate at the front corner and the window air conditioners are left out.",
+   "The far end of the awning is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.1,
+    4.1,
+    20.5
+   ],
+   "A.fr": [
+    -25.1,
+    -8.9,
+    15.4
+   ],
+   "A.bl": [
+    7.0,
+    4.1,
+    20.5
+   ],
+   "A.br": [
+    7.0,
+    -8.9,
+    15.4
+   ],
+   "A.r0": [
+    -25.1,
+    0.7,
+    23.1
+   ],
+   "A.r1": [
+    7.0,
+    0.7,
+    23.1
+   ],
+   "B.fl": [
+    7.0,
+    4.1,
+    11.0
+   ],
+   "B.fr": [
+    7.0,
+    -8.9,
+    10.3
+   ],
+   "B.bl": [
+    28.4,
+    4.1,
+    11.0
+   ],
+   "B.br": [
+    28.4,
+    -8.9,
+    10.3
+   ],
+   "B.r0": [
+    7.0,
+    -1.8,
+    14.3
+   ],
+   "B.r1": [
+    28.4,
+    -1.8,
+    14.3
+   ],
+   "C.fl": [
+    -25.1,
+    9.6,
+    16.1
+   ],
+   "C.fr": [
+    -25.1,
+    4.1,
+    19.5
+   ],
+   "C.bl": [
+    8.4,
+    9.6,
+    16.1
+   ],
+   "C.br": [
+    8.4,
+    4.1,
+    19.5
+   ],
+   "C.r0": [
+    -25.1,
+    4.6,
+    19.8
+   ],
+   "C.r1": [
+    8.4,
+    4.6,
+    19.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1013,
+      -4,
+      -25.1,
+      0.71,
+      23.2
+     ],
+     [
+      722,
+      206,
+      -25.1,
+      9.8,
+      15.9
+     ],
+     [
+      1247,
+      308,
+      -25.1,
+      -8.35,
+      15.8
+     ],
+     [
+      326,
+      431,
+      8.6,
+      10.1,
+      15.5
+     ],
+     [
+      719,
+      955,
+      -24.7,
+      9.35,
+      -0.2
+     ],
+     [
+      1262,
+      889,
+      -24.7,
+      -7.95,
+      -0.36
+     ]
+    ],
+    "edges": [
+     [
+      720,
+      265,
+      719,
+      948,
+      -24.7,
+      9.35
+     ],
+     [
+      1238,
+      345,
+      1262,
+      880,
+      -24.7,
+      -7.95
+     ],
+     [
+      326,
+      443,
+      322,
+      763,
+      8.2,
+      9.35
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.7,
+     -11.1,
+     -7.95,
+     9.35
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.803,
+       23.75
+      ],
+      [
+       0.004,
+       0.804,
+       22.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0,
+     0.6,
+     0.45
+    ],
+    "note": "front gable, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A mid",
+    "area": [
+     -11.1,
+     -4.5,
+     -7.95,
+     7.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.803,
+       23.75
+      ],
+      [
+       0.004,
+       0.804,
+       22.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     0.45
+    ],
+    "note": "same roof, beside the entry recess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -11.1,
+     -4.5,
+     7.9,
+     9.35
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.803,
+       23.75
+      ],
+      [
+       0.004,
+       0.804,
+       22.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0.6,
+     0
+    ],
+    "base": 9.7,
+    "note": "same roof, over the entry recess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A back",
+    "area": [
+     -4.5,
+     8.2,
+     -7.95,
+     9.35
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.803,
+       23.75
+      ],
+      [
+       0.004,
+       0.804,
+       22.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.6,
+     0.45
+    ],
+    "note": "same roof as A",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7.999999999999999,
+     28.0,
+     -7.95,
+     4.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.002,
+       0.574,
+       15.42
+      ],
+      [
+       -0.006,
+       -0.595,
+       13.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.8,
+     0.6
+    ],
+    "note": "low rear wing, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rear porch roof",
+    "area": [
+     20.8,
+     27.0,
+     4.2,
+     8.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.009,
+       -0.139,
+       11.24
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear porch floor",
+    "area": [
+     21.1,
+     26.7,
+     4.3,
+     8.1
+    ],
+    "z": [
+     "ground",
+     2.0
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear porch wall left",
+    "area": [
+     21.1,
+     26.7,
+     7.85,
+     8.05
+    ],
+    "z": [
+     2.0,
+     4.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear porch wall back",
+    "area": [
+     26.5,
+     26.7,
+     4.3,
+     8.05
+    ],
+    "z": [
+     2.0,
+     4.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "rear porch posts",
+    "at": [
+     [
+      21.3,
+      7.85
+     ],
+     [
+      26.5,
+      7.85
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     1.9,
+     9.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "rear porch steps",
+    "wall": "front",
+    "at": 21.1,
+    "z": 2.0,
+    "span": [
+     4.5,
+     7.6
+    ],
+    "count": 3,
+    "run": 0.9,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry platform",
+    "area": [
+     -11.299999999999999,
+     -5.2,
+     7.800000000000001,
+     12.8
+    ],
+    "z": [
+     "ground",
+     2.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -11.299999999999999,
+    "z": 2.75,
+    "span": [
+     9.4,
+     12.8
+    ],
+    "count": 4,
+    "run": 1.15,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail",
+    "line": [
+     [
+      -5.3,
+      12.65,
+      2.75
+     ],
+     [
+      -11.299999999999999,
+      12.65,
+      2.75
+     ]
+    ],
+    "h": 2.7,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry stair rail",
+    "line": [
+     [
+      -11.299999999999999,
+      12.65,
+      2.75
+     ],
+     [
+      -14.5,
+      12.65,
+      0.7
+     ]
+    ],
+    "h": 2.7,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry end rail",
+    "line": [
+     [
+      -5.3,
+      9.4,
+      2.75
+     ],
+     [
+      -5.3,
+      12.65,
+      2.75
+     ]
+    ],
+    "h": 2.7,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "left",
+    "at": 7.9,
+    "box": [
+     -8.8,
+     -5.75,
+     2.75,
+     9.45
+    ],
+    "glass_from": 0.62,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "area": [
+     -24.8,
+     -24.65,
+     -0.05,
+     1.15
+    ],
+    "z": [
+     20.0,
+     21.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 1",
+    "area": [
+     -11.3,
+     -10.821428571428573,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 1",
+    "area": [
+     -11.3,
+     -10.821428571428573,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 2",
+    "area": [
+     -10.821428571428573,
+     -10.342857142857145,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 2",
+    "area": [
+     -10.821428571428573,
+     -10.342857142857145,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 3",
+    "area": [
+     -10.342857142857143,
+     -9.864285714285714,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 3",
+    "area": [
+     -10.342857142857143,
+     -9.864285714285714,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 4",
+    "area": [
+     -9.864285714285714,
+     -9.385714285714286,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 4",
+    "area": [
+     -9.864285714285714,
+     -9.385714285714286,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 5",
+    "area": [
+     -9.385714285714286,
+     -8.907142857142858,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 5",
+    "area": [
+     -9.385714285714286,
+     -8.907142857142858,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 6",
+    "area": [
+     -8.907142857142858,
+     -8.42857142857143,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 6",
+    "area": [
+     -8.907142857142858,
+     -8.42857142857143,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 7",
+    "area": [
+     -8.428571428571429,
+     -7.95,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 7",
+    "area": [
+     -8.428571428571429,
+     -7.95,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 8",
+    "area": [
+     -7.95,
+     -7.4714285714285715,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 8",
+    "area": [
+     -7.95,
+     -7.4714285714285715,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 9",
+    "area": [
+     -7.4714285714285715,
+     -6.992857142857143,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 9",
+    "area": [
+     -7.4714285714285715,
+     -6.992857142857143,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 10",
+    "area": [
+     -6.992857142857143,
+     -6.514285714285714,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 10",
+    "area": [
+     -6.992857142857143,
+     -6.514285714285714,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 11",
+    "area": [
+     -6.514285714285714,
+     -6.035714285714286,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 11",
+    "area": [
+     -6.514285714285714,
+     -6.035714285714286,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 12",
+    "area": [
+     -6.035714285714286,
+     -5.557142857142857,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 12",
+    "area": [
+     -6.035714285714286,
+     -5.557142857142857,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 13",
+    "area": [
+     -5.557142857142857,
+     -5.078571428571428,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "awning",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 13",
+    "area": [
+     -5.557142857142857,
+     -5.078571428571428,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning strip 14",
+    "area": [
+     -5.078571428571428,
+     -4.6,
+     9.33,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.026,
+       -0.25,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "trim",
+    "note": "awning plane from laser returns, stripes from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "awning valence 14",
+    "area": [
+     -5.078571428571428,
+     -4.6,
+     12.7,
+     12.8
+    ],
+    "z": [
+     9.75,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning near end 1",
+    "area": [
+     -11.3,
+     -11.200000000000001,
+     9.33,
+     9.905000000000001
+    ],
+    "z": [
+     9.75,
+     10.92375
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning far end 1",
+    "area": [
+     -4.699999999999999,
+     -4.6,
+     9.33,
+     9.905000000000001
+    ],
+    "z": [
+     9.75,
+     10.92375
+    ],
+    "material": "awning",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "awning near end 2",
+    "area": [
+     -11.3,
+     -11.200000000000001,
+     9.905000000000001,
+     10.48
+    ],
+    "z": [
+     9.75,
+     10.780000000000001
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning far end 2",
+    "area": [
+     -4.699999999999999,
+     -4.6,
+     9.905000000000001,
+     10.48
+    ],
+    "z": [
+     9.75,
+     10.780000000000001
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "awning near end 3",
+    "area": [
+     -11.3,
+     -11.200000000000001,
+     10.48,
+     11.055
+    ],
+    "z": [
+     9.75,
+     10.63625
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning far end 3",
+    "area": [
+     -4.699999999999999,
+     -4.6,
+     10.48,
+     11.055
+    ],
+    "z": [
+     9.75,
+     10.63625
+    ],
+    "material": "awning",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "awning near end 4",
+    "area": [
+     -11.3,
+     -11.200000000000001,
+     11.055,
+     11.629999999999999
+    ],
+    "z": [
+     9.75,
+     10.4925
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning far end 4",
+    "area": [
+     -4.699999999999999,
+     -4.6,
+     11.055,
+     11.629999999999999
+    ],
+    "z": [
+     9.75,
+     10.4925
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "awning near end 5",
+    "area": [
+     -11.3,
+     -11.200000000000001,
+     11.63,
+     12.205000000000002
+    ],
+    "z": [
+     9.75,
+     10.348749999999999
+    ],
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning far end 5",
+    "area": [
+     -4.699999999999999,
+     -4.6,
+     11.63,
+     12.205000000000002
+    ],
+    "z": [
+     9.75,
+     10.348749999999999
+    ],
+    "material": "awning",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "awning near end 6",
+    "area": [
+     -11.3,
+     -11.200000000000001,
+     12.205000000000002,
+     12.780000000000001
+    ],
+    "z": [
+     9.75,
+     10.205
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "awning far end 6",
+    "area": [
+     -4.699999999999999,
+     -4.6,
+     12.205000000000002,
+     12.780000000000001
+    ],
+    "z": [
+     9.75,
+     10.205
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper right shutter outer",
+    "area": [
+     -24.86,
+     -24.68,
+     -5.2,
+     -4.18
+    ],
+    "z": [
+     13.5,
+     17.75
+    ],
+    "material": "shutter",
+    "note": "top cut under the roof edge, as in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper right shutter inner",
+    "area": [
+     -24.86,
+     -24.68,
+     -0.82,
+     0.2
+    ],
+    "z": [
+     13.5,
+     18.35
+    ],
+    "material": "shutter",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e9eaee",
+   "trim": "#f0f1f4",
+   "frame": "#f0f1f4",
+   "door": "#dfe3e2",
+   "roof": "#8b8a88",
+   "shutter": "#22262e",
+   "awning": "#23272e",
+   "concrete": "#8e9390",
+   "iron": "#1c1d20"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      864,
+      149,
+      972,
+      362
+     ],
+     [
+      870,
+      463,
+      980,
+      679
+     ],
+     [
+      1066,
+      486,
+      1157,
+      679
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      523,
+      497,
+      566,
+      683
+     ],
+     [
+      608,
+      471,
+      666,
+      686
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "left A back",
+    "px": [
+     [
+      345,
+      553,
+      364,
+      674
+     ],
+     [
+      383,
+      553,
+      406,
+      672
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1056,
+      187,
+      1148,
+      385
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a3a8ab"
+   },
+   {
+    "on": "A mid",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a3a8ab"
+   },
+   {
+    "on": "A back",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a3a8ab"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a3a8ab"
+   }
+  ],
+  "blank": [],
+  "stoop": false,
+  "fill": true
+ }
+}
