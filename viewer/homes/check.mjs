@@ -239,7 +239,10 @@ export async function inspect({openings=false,paneRows}={}) {
     }
     const runs=lines({X:(b.box[0]+b.box[2])/2,Y:(b.box[1]+b.box[3])/2});
     const site=!portrait && homeEntrance({row,b:view,faces,streets},runs,riseAt,next);
-    if (!b.residential) assert.ok(!site && (!spec || spec.addresses?.length), "Secondary entrance "+row);
+    if (!b.residential) {
+      const garage=row===8045 && spec?.elmwood && !portrait.entrances.length && !portrait.stair;
+      assert.ok(!site && (!spec || spec.addresses?.length || garage), "Secondary entrance "+row);
+    }
     if (site) {
       const {base,ground,rise,count,run,depth}=site;
       assert.ok(!next?.hit(site,site.offset-site.half,site.offset+site.half,.13,0,depth),

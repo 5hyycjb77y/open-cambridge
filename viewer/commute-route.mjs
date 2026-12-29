@@ -1,5 +1,6 @@
 // Finds a route through walk/commute-graph.json.gz, which commute_graph.py writes from the
-// City's street centerlines. Everything runs here, so no address leaves the browser.
+// City's street centerlines. Bikes use the simulated bikes' streets, lanes and paths instead, from
+// bikeGraph below. Everything runs here, so no address leaves the browser.
 // Units are local feet and seconds. Headings are radians clockwise from north.
 const MPH = 5280 / 3600;
 // Feet per second. Driving depends on the City's street class: 0 local, 1 highway, 2 main street.
@@ -8,16 +9,11 @@ const BLOCK = 6; // seconds a car loses at each corner it passes, as in traffic/
 
 // Limited-access roads. The City maps no sidewalk along Route 2, and the other is a bridge for cars.
 const CARS_ONLY = ["Concord Tpk", "Memorial Dr overpass"];
-// Used only when the other way around is this many times as long.
-// Walkers: roads where City sidewalks and footpaths are missing for long stretches.
-// Bikes: highway-class roads where the City maps bike markings on less than half the length.
-// Greenough Blvd is that class too, but it is marked for bikes most of the way.
-const AVOID = {
-  walk: [2, ["Alewife Brook Pkwy", "Alewife T Station Access Rd", "Gerrys Landing Rd"]],
-  bike: [3, ["Alewife Brook Pkwy", "Alewife T Station Access Rd", "Fresh Pond Pkwy", "Gerrys Landing Rd",
-    "Land Blvd", "Memorial Dr", "Monsignor OBrien Hwy"]],
-  drive: [1, []],
-};
+// Roads where City sidewalks and footpaths are missing for long stretches. Walkers use them only
+// when the other way around is twice as long.
+const AVOID = ["Alewife Brook Pkwy", "Alewife T Station Access Rd", "Gerrys Landing Rd"];
+// How far a rider will go to use one kind of street instead of another, as FEEL in bikes/network.py.
+const FEEL = { path: 0.85, separated: 0.85, lane: 0.95, quiet: 1, main: 1.2, highway: 2.5 };
 // What a right turn, a left turn and turning back at a dead end add when comparing routes:
 // feet for walk and bike, seconds for drive. Reported distances and times leave this out.
 const TURN = { walk: [20, 20, 40], bike: [60, 90, 150], drive: [8, 14, 30] };
@@ -27,7 +23,7 @@ const REACH = 750; // ft. A point farther than this from every street is not in 
 const NAMED = { most: 1000, behind: (away) => 250 + 2 * away };
 const CORNER = 1; // ft. Closer than this to a corner is at the corner
 const APART = 15; // ft. A trip shorter than this is no trip
-const LOOK = 40; // ft of street used to measure its direction at a corner
+const LOOK = 40; // ft of street used to measure its direction at a corner, and to round a stop to one
 
 const names = { street: "st", avenue: "ave", road: "rd", drive: "dr", tpke: "tpk", turnpike: "tpk", mass: "massachusetts" };
 const plain = (street = "") =>
@@ -81,6 +77,17 @@ function createQueue() {
   };
 }
 
+// The simulated bikes' network, from read() in bikes/model.mjs, as a graph for createRouter.
+export function bikeGraph({ lines, links }) {
+  const names = [...new Set(lines.map((l) => l.street))], edges = [];
+  for (const { line, way, from, to } of links) {
+    const { street, kind, points } = lines[line];
+    if (edges[line]) edges[line][3] = 0; // a second link means both directions are open
+    else edges[line] = [names.indexOf(street), ...(way > 0 ? [from, to] : [to, from]), way, kind, 0, points.flat().map((v) => v * 10)];
+  }
+  return { names, edges };
+}
+
 export function createRouter(graph) {
   const edges = graph.edges.map(([name, from, to, oneWay, kind, footOnly, flat]) => {
     const points = [];
@@ -116,7 +123,7 @@ export function createRouter(graph) {
   const allowed = (w, mode) => {
     const e = edges[w >> 1];
     if (mode === "walk") return !CARS_ONLY.includes(e.street);
-    if (e.footOnly || (mode === "bike" && CARS_ONLY.includes(e.street))) return false;
+    if (e.footOnly) return false;
     return !e.oneWay || (e.oneWay === 1) === !(w & 1);
   };
 
@@ -151,22 +158,30 @@ export function createRouter(graph) {
     // Near the city line some one-way streets only leave for Somerville, and others only come
     // from there. A trip can end on the first kind and start on the second.
     const usable = first < 0 ? { start: main, end: main } : { start: spread(back, first), end: spread(next, first) };
-    const [factor, avoided] = AVOID[mode];
-    const weight = edges.map((e) => (avoided.includes(e.street) ? factor : 1) / (mode === "drive" ? SPEED.drive[e.class] : 1));
+    // Streets that lead somewhere: what is left after taking away dead ends, again and again.
+    const through = new Set([...edges.keys()].filter((e) => open[2 * e] || open[2 * e + 1]));
+    for (let before = Infinity; through.size < before;) {
+      before = through.size;
+      const meet = new Map();
+      for (const e of through) for (const n of [edges[e].from, edges[e].to]) meet.set(n, (meet.get(n) ?? 0) + 1);
+      for (const e of through) if (meet.get(edges[e].from) < 2 || meet.get(edges[e].to) < 2) through.delete(e);
+    }
+    const weight = edges.map((e) => mode === "drive" ? 1 / SPEED.drive[e.class] : mode === "bike" ? FEEL[e.class] ?? 1 : AVOID.includes(e.street) ? 2 : 1);
     const [right, left, around] = TURN[mode];
     const turning = (a, b) => {
       if (b === (a ^ 1)) return around;
       const t = angle(a, b) / (Math.PI / 2), size = Math.min(1.5, Math.abs(t));
       return size < 0.3 ? 0 : size * (t > 0 ? right : left);
     };
-    return (modes[mode] = { open, next, usable, weight, turning, corner: mode === "drive" ? BLOCK : 0 });
+    return (modes[mode] = { open, next, usable, through, weight, turning, corner: mode === "drive" ? BLOCK : 0 });
   }
 
   // The nearest street that can be used for a trip, or the named one when it is reasonably
-  // close. use says whether the trip starts or ends here. Without it the street must suit both.
+  // close. use says whether the trip starts or ends here. Without it the street must suit both. A
+  // stop must also be on a street that leads somewhere, so that nobody goes up a dead end and back.
   function locate({ x, y, street }, mode, use) {
-    const { usable } = rules(mode), wanted = plain(street);
-    const fits = (w) => (use ? usable[use].has(w) : usable.start.has(w) && usable.end.has(w));
+    const { usable, through } = rules(mode), wanted = plain(street);
+    const fits = (w) => (usable[use] ? usable[use].has(w) : usable.start.has(w) && usable.end.has(w) && (use !== "stop" || through.has(w >> 1)));
     let best = null, named = null;
     edges.forEach((e, edge) => {
       if (!fits(2 * edge) && !fits(2 * edge + 1)) return;
@@ -186,54 +201,71 @@ export function createRouter(graph) {
   }
 
   // The corner a point stands on, or null when it is partway along a street.
-  const cornerAt = ({ edge, d }) =>
-    d < CORNER ? edges[edge].from : edges[edge].feet - d < CORNER ? edges[edge].to : null;
+  const cornerAt = ({ edge, d }, near = CORNER) =>
+    Math.min(d, edges[edge].feet - d) >= near ? null : d < edges[edge].feet - d ? edges[edge].from : edges[edge].to;
 
-  // Dijkstra's algorithm. Returns [way, from, to] pieces, with distances measured along each way.
-  function search(start, end, mode) {
-    const { open, next, weight, turning, corner } = rules(mode);
-    const cost = new Float64Array(edges.length * 2).fill(Infinity);
-    const before = new Int32Array(edges.length * 2).fill(-1);
+  // Dijkstra's algorithm. Returns [way, from, to, stops passed by its end] pieces, with distances
+  // measured along each way. A state is a way and how many stops are behind it, so a route passes
+  // every stop in order. Cars go on from a stop. Others can turn back at the corner they reach there.
+  function search(start, end, mode, stops) {
+    const { open, next, weight, turning, corner } = rules(mode), ways = edges.length * 2;
+    const cost = new Float64Array(ways * (stops.length + 1)).fill(Infinity);
+    const before = new Int32Array(cost.length).fill(-1);
     const queue = createQueue();
     const startCorner = cornerAt(start), endCorner = cornerAt(end);
     const along = (w, p) => (w & 1 ? edges[p.edge].feet - p.d : p.d);
+    // How many stops are behind someone who has gone from a to b along a way.
+    const passed = (done, w, a, b) => {
+      for (let s; (s = stops[done]); done++) {
+        const d = s.corner === null ? (s.edge === w >> 1 ? along(w, s) : -1) : s.corner === head(w) ? edges[w >> 1].feet : s.corner === tail(w) ? 0 : -1;
+        if (d < a || d > b) break;
+        a = d;
+      }
+      return done;
+    };
     let best = Infinity, last = -1, final = -1;
-    const finish = (total, from, way) => {
-      if (total < best) [best, last, final] = [total, from, way];
+    const finish = (total, from, way, done) => {
+      if (done === stops.length && total < best) [best, last, final] = [total, from, way + done * ways];
     };
-    const relax = (total, from, way) => {
-      if (total >= cost[way]) return;
-      cost[way] = total;
-      before[way] = from;
-      queue.push(total, way);
+    const relax = (total, from, way, done) => {
+      const state = way + done * ways;
+      if (total >= cost[state]) return;
+      cost[state] = total;
+      before[state] = from;
+      queue.push(total, state);
     };
-    const enter = (so_far, from, way) => {
-      if (endCorner === null && way >> 1 === end.edge) finish(so_far + along(way, end) * weight[end.edge], from, way);
-      relax(so_far + edges[way >> 1].feet * weight[way >> 1], from, way);
+    const enter = (so_far, from, way, done) => {
+      const { feet } = edges[way >> 1];
+      if (endCorner === null && way >> 1 === end.edge) finish(so_far + along(way, end) * weight[end.edge], from, way, passed(done, way, 0, along(way, end)));
+      relax(so_far + feet * weight[way >> 1], from, way, passed(done, way, 0, feet));
     };
-    if (startCorner !== null) for (const w of leaving.get(startCorner)) open[w] && enter(0, -1, w);
+    if (startCorner !== null) for (const w of leaving.get(startCorner)) open[w] && enter(0, -1, w, 0);
     else
       for (const w of [2 * start.edge, 2 * start.edge + 1]) {
         if (!open[w]) continue;
         const from = along(w, start), to = along(w, end);
-        if (endCorner === null && end.edge === start.edge && to > from) finish((to - from) * weight[start.edge], -1, w);
-        relax((edges[start.edge].feet - from) * weight[start.edge], -1, w);
+        const { feet } = edges[start.edge];
+        if (endCorner === null && end.edge === start.edge && to > from) finish((to - from) * weight[start.edge], -1, w, passed(0, w, from, to));
+        relax((feet - from) * weight[start.edge], -1, w, passed(0, w, from, feet));
       }
     for (let top; (top = queue.pop()) && top[0] < best;) {
-      const [total, w] = top;
-      if (total > cost[w]) continue;
-      if (endCorner !== null && head(w) === endCorner) {
-        finish(total, before[w], w);
+      const [total, state] = top, w = state % ways, done = (state - w) / ways;
+      if (total > cost[state]) continue;
+      if (endCorner !== null && head(w) === endCorner && done === stops.length) {
+        finish(total, before[state], w, done);
         break;
       }
-      for (const v of next[w]) enter(total + corner + turning(w, v), w, v);
+      for (const v of next[w]) enter(total + corner + turning(w, v), state, v, done);
+      const here = stops[done - 1], back = w ^ 1;
+      if (here && mode !== "drive" && open[back] && (here.corner === null ? here.edge === w >> 1 : here.corner === head(w))) enter(total + turning(w, back), state, back, done);
     }
     if (final < 0) return null;
-    const ways = [final];
-    for (let w = last; w >= 0; w = before[w]) ways.unshift(w);
-    return ways.map((w, i) => [w,
-      i || startCorner !== null ? 0 : along(w, start),
-      i < ways.length - 1 || endCorner !== null ? edges[w >> 1].feet : along(w, end)]);
+    const taken = [final];
+    for (let state = last; state >= 0; state = before[state]) taken.unshift(state);
+    return taken.map((state, i) => [state % ways,
+      i || startCorner !== null ? 0 : along(state % ways, start),
+      i < taken.length - 1 || endCorner !== null ? edges[(state % ways) >> 1].feet : along(state % ways, end),
+      Math.floor(state / ways)]);
   }
 
   // One line of directions for each street, in order.
@@ -253,24 +285,39 @@ export function createRouter(graph) {
     return steps;
   }
 
-  function route(from, to, mode) {
+  // stops are places the route must pass, in order. A stop near a corner is at the corner.
+  function route(from, to, mode, stops = []) {
     const start = locate(from, mode, "start");
     if (!start) return { ok: false, reason: "start" };
     const end = locate(to, mode, "end");
     if (!end) return { ok: false, reason: "end" };
     if (Math.hypot(end.x - start.x, end.y - start.y) < APART) return { ok: false, reason: "same" };
-    const pieces = search(start, end, mode);
+    const passing = stops.map((s) => locate(s, mode, "stop"));
+    if (passing.includes(null)) return { ok: false, reason: "none" };
+    for (const s of passing) s.corner = cornerAt(s, LOOK);
+    const pieces = search(start, end, mode, passing);
     if (!pieces) return { ok: false, reason: "none" };
     const legs = pieces.map(([w, a, b]) => {
       const e = edges[w >> 1], reversed = Boolean(w & 1);
       const points = trim(e.points, e.along, ...(reversed ? [e.feet - b, e.feet - a] : [a, b]));
       if (reversed) points.reverse();
-      return { street: e.street, class: e.class, footOnly: e.footOnly, edge: w >> 1, reversed, oneWay: e.oneWay, points, feet: b - a };
+      return { street: e.street, class: e.class, footOnly: e.footOnly, edge: w >> 1, reversed, oneWay: e.oneWay, points, from: a, feet: b - a };
     });
     const feet = legs.reduce((sum, l) => sum + l.feet, 0);
+    // Where each stop is, and how far along the route.
+    const passes = [];
+    let gone = 0;
+    for (const [w, a, b, done] of pieces) {
+      while (passes.length < done) {
+        const s = passing[passes.length], e = edges[w >> 1], d = s.corner === null ? (w & 1 ? e.feet - s.d : s.d) : s.corner === head(w) ? e.feet : 0;
+        const [x, y] = trim(e.points, e.along, 0, w & 1 ? e.feet - d : d).at(-1);
+        passes.push({ x, y, feet: gone + d - a });
+      }
+      gone += b - a;
+    }
     const seconds = mode === "drive"
       ? legs.reduce((sum, l) => sum + l.feet / SPEED.drive[l.class], BLOCK * (legs.length - 1)) : feet / SPEED[mode];
-    return { ok: true, mode, feet, seconds, legs, steps: directions(pieces.map((p) => p[0]), legs),
+    return { ok: true, mode, feet, seconds, legs, stops: passes, steps: directions(pieces.map((p) => p[0]), legs),
       start: legs[0].points[0], end: legs.at(-1).points.at(-1) };
   }
 

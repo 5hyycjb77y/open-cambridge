@@ -13,7 +13,7 @@ December 23, 2026 snapshot, 3,137 are eligible and 3,032 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- Of 124 elevations in `studies.mjs`, 123 refer to exterior photographs
+- Of 126 elevations in `studies.mjs`, 125 refer to exterior photographs
   and one uses a proposed elevation. 61 use the porch study renderer.
   The balconies and lower landing at 85 Sherman have
   their own drawing. `openings.mjs` gives façade coordinates in
@@ -26,6 +26,8 @@ The groups below overlap.
   265 Norfolk lot. Two more secondary buildings have separate address
   records on [Brattle Circle](#brattle-circle). Two more points locate
   [52 Holworthy and 25 Homer](#holworthy-street-and-homer-avenue).
+  At [Elmwood](#elmwood) the stable has a point of its own. The
+  unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
 - 2,114 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
@@ -443,6 +445,74 @@ drawing follows the later view. All other offsets are under 6 px.
 These checks informed the drawings. Neither has an independent
 whole-building accuracy result.
 
+### Elmwood
+
+On lot 246-9 at 33 Elmwood Avenue the City maps three different
+buildings. Leave the main house, row 7965, as it is. The
+[National Register nomination, page 6](https://npgallery.nps.gov/GetAsset/fac56c51-fc68-4d6d-8600-fb003441fea5#page=6)
+describes two yellow clapboard buildings with white trim to its north.
+The names below follow the archival photographs. Current use, paint,
+sash divisions and the depths of the dark openings are uncertain.
+
+* [Garage, 8045](../../walk.html#F_753877_2962088~roof~row-8045)
+  is City ID 999-3557. The tile matches by location alone. The
+  [February 1964 photograph](https://cdash.cambridgema.gov/s/cdash/item/171067)
+  shows the side fanlight, three short windows beside a chimney,
+  an arc over each vehicle bay and six small vents under the ridge.
+  Look west from [the court](../../walk.html?light=day#point=-7167,-886).
+  The garage has no separate City address point. The fitted slopes
+  meet in four valleys. Two sides of the cupola are visible in the
+  photograph. The other sides repeat their louver pattern.
+* [Stable, 8086](../../walk.html#F_753877_2962088~roof~row-8086)
+  is City ID 306-14. Point 32112 locates 33-A on this building.
+  Compare the [February 1964 view](https://cdash.cambridgema.gov/s/cdash/item/171066)
+  with the [leaf-on view](https://cdash.cambridgema.gov/s/cdash/item/171103).
+  The latter shows the upper lights partly hidden by a trunk in
+  winter. Six laser points support the projecting balcony. Inspect
+  the [arch and the louvered end](../../walk.html?light=day#point=-7126,-829)
+  looking west. The original 2.03 ft roof correction still applies.
+
+**Checking the photographs.** In [the measurements](evidence/elmwood.json)
+the photo numbers refer to the Historical Commission collection. Resize
+the whole image to the recorded width and height. The camera parameters
+follow `building-models/solve.py`. Local x runs to the right along the
+court elevation, y into the building and z up from its Walk seat. See
+`coachPoint` and `stablePoint` in [the roof drawing](elmwood-shell.mjs).
+The garage peak behind the stable supplies a common landmark in the
+third photograph. The largest control point misses in the three views
+are 10.59, 12.35 and 4.32 pixels.
+
+`viewer/elmwood.test.mjs` projects 28 panes in 16 groups back into
+these views and samples the visible semicircles of the fanlights.
+Of 22 center comparisons, 17 differ by less than six pixels. The
+small stable window beside the arch would run off the City wall
+if moved all the way to the winter reading. Its center differs
+by 16.17 pixels. Four summer readings differ by 11–23 pixels.
+The drawing keeps the clearer winter positions at the low link
+and north end. Unseen openings are omitted.
+
+**Checking the roofs.** Take single class 6 returns more than 6 ft
+above the Walk seat, at least 1.5 ft inside the footprint. Compare
+the highest triangle in the odd 3 ft squares as at Brattle Circle.
+On 557 garage points the median absolute height difference falls
+from 3.403 ft to 0.062 ft. The 90th percentile falls from 3.735 to
+0.161 ft. Six misses exceed 0.8 ft around the valleys and cupola.
+The stable keeps the earlier drawing, with a median of 0.154 ft
+on 368 points under the same test. These are comparisons to the
+scan that guided the drawings. They do not establish present-day
+dimensions or accuracy of the entire building.
+
+**Checking the court.** The 2018, 2021, 2023 and 2026 flights show the
+reddish cross beside the drive. Its finish, the small central bed,
+clipped hedge ends and low planting are estimates. Check the openings
+between hedge runs 22195, 22336 and 22337. The garage sill overlaps
+the slightly skew drive edge. The stable has no added driveway.
+Tree cards retain the inventory measurements. The Illustrated cedar,
+false cypress and magnolia use local foliage adjustments. The low
+cypress follows the vegetation south of the stable while its root
+stays fixed. The drawn end siding sits 0.72 ft behind the corner
+boards. The thresholds and garden do not change walking routes.
+
 ### Roof heights
 
 On sloping lots the lowest wall and the seated ground can differ by
@@ -474,7 +544,7 @@ ridge. Eight elevated laser returns support its position and height.
 
 ## Sources and limits
 
-Checked December 27, 2026, with Brattle Circle, Holworthy and Homer added December 29.
+Checked December 27, 2026, with Brattle Circle, Holworthy, Homer and Elmwood added December 29.
 No photographs or lidar tiles ship with the
 viewer. Source hashes refer to the inputs used for reading, not to the
 HTML around them.
@@ -482,7 +552,7 @@ HTML around them.
 - `evidence/sources.json` stores kind, public record number, capture date
   if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Another 37 readings use
+  readings used saved exterior material. Another 41 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
   The plan reference for 8007 links to [case PB-264](https://www.cambridgema.gov/specialpermits/pb264).
@@ -519,7 +589,7 @@ Run at repository root with Node 24 and the project dependencies.
 
 ```sh
 node viewer/homes/select.mjs
-node --test viewer/homes.test.mjs
+node --test viewer/homes.test.mjs viewer/elmwood.test.mjs
 node viewer/homes/check.mjs --openings
 python3 street_build.py
 node viewer/circuit-build.mjs

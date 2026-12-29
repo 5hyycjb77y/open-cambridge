@@ -1,9 +1,10 @@
-// Turns a route's street center lines into the line one traveler follows: a lane, the right
-// edge of the road or a sidewalk, with rounded corners and a speed at every foot.
+// Turns a route's street center lines into the line one traveler follows: a lane or a sidewalk,
+// with rounded corners and a speed at every foot. A bike follows the simulated bikes' line.
 // No drawing and no clock here. at(t) depends only on t, so a trip is the same at any rate.
 // Positions are local feet, headings clockwise from north in radians, speeds ft/s.
 // Offsets are feet to the right of travel. Like traffic/lanes.py they are measured from the
 // City's road and sidewalk outlines. Which part of the road someone uses is an estimate.
+import { route as bikeLine, wanted } from "../bikes/ride.mjs";
 import { SPEED } from "./commute-route.mjs";
 import { pavement } from "./take-wheel.mjs";
 
@@ -14,7 +15,7 @@ const clamp = (v, a, b) => max(a, min(b, v));
 // ease: feet over which a change of offset is spread. grip: sideways ft/s². spin: radians a second.
 const MODES = {
   walk: { round: 5, ease: 14, grip: 3, spin: 1.3, gain: 2.5, brake: 2.5 },
-  bike: { round: 11, ease: 40, grip: 6, spin: 1.1, gain: 3, brake: 4.5 },
+  bike: { round: 11, grip: 6, spin: 1.1, gain: 3, brake: 4.5 },
   drive: { round: 16, ease: 50, grip: 8, spin: 0.9, gain: 5.5, brake: 7 },
 };
 const REACH = 60; // feet searched for a road edge
@@ -22,10 +23,10 @@ const STATION = 20; // feet between measurements
 const STEP = 5; // feet between points before smoothing
 const FINE = 1.5; // feet between points of the finished path
 const CORNER = 28 * (PI / 180); // sharper bends than this are corners
+const BACK = 2.9; // radians. A sharper bend than this is turning back
 const CROSS = 60; // feet a walker would go out of the way to avoid crossing a street
-const PARKED = 10.5; // feet from the curb to a bike passing a parked car
 // The Red Line runs down the middle of this bridge, with a roadway on each side.
-const KNOWN = { "Longfellow Bridge": { walk: 49, bike: 37, drive: 27 } };
+const KNOWN = { "Longfellow Bridge": { walk: 49, drive: 27 } };
 
 // Lookups from Walk's outlines, in tenths of a foot. Each index is built when it is first needed.
 // Footpaths are optional. They give a walker the riverside path where a road has no sidewalk.
@@ -102,14 +103,6 @@ export function lane({ left, right, apart }, oneWay) {
   return middle + clamp(drive / 2, 4.5, 7);
 }
 
-// A bike keeps right: near the curb on narrow roads, and outside the parked cars on wider ones.
-export function cycle(way, oneWay) {
-  const { left, right } = way, width = right - left;
-  const middle = oneWay || way.apart ? left : min(right, -left) < 10 && width >= 20 ? (left + right) / 2 : 0;
-  const room = right - middle, parking = oneWay || way.apart ? width >= 18 : room >= 11;
-  return parking ? max(right - PARKED, middle + min(3, room / 2)) : max(right - 3.5, middle + room / 2);
-}
-
 // The sidewalk on one side (1 right, -1 left), or null. Look `strip` feet past the curb:
 // farther on main roads, which can have a wide verge, than where the next thing is a front yard.
 function sidewalk(surfaces, x, y, rx, ry, way, side, strip) {
@@ -136,7 +129,7 @@ function measure(leg, mode, surfaces, side) {
   if (leg.footOnly) return { spots: [[leg.feet / 2, 0]], missing: 0 };
   const known = KNOWN[leg.street]?.[mode];
   if (known !== undefined) return { spots: [[leg.feet / 2, known * side]], missing: 0 };
-  const usual = mode === "walk" ? (leg.class === 0 ? 17 : 24) * side : leg.oneWay ? 0 : mode === "drive" ? 6 : 9;
+  const usual = mode === "walk" ? (leg.class === 0 ? 17 : 24) * side : leg.oneWay ? 0 : 6;
   if (!surfaces) return { spots: [[leg.feet / 2, usual]], missing: 0 };
   const spots = [], seen = [], away = min(0.3 * leg.feet, 30), count = max(1, round((leg.feet - 2 * away) / STATION));
   let bare = 0, blank = 0;
@@ -151,7 +144,7 @@ function measure(leg, mode, surfaces, side) {
       // Without a sidewalk, walk at the edge of a narrow road, or on the verge of one wide enough for parking.
       const curb = way && (side > 0 ? way.right : -way.left), verge = way ? max(2, curb < 11 ? curb - 2.5 : curb + 3) * side : usual;
       seen.push([d, by === null ? verge : by * side, by !== null]);
-    } else if (way) spots.push([d, (mode === "drive" ? lane : cycle)(way, !!leg.oneWay)]);
+    } else if (way) spots.push([d, lane(way, !!leg.oneWay)]);
     else blank++;
   }
   // A gap of a station or two in the sidewalk is a driveway, so keep the line of the sidewalk around it.
@@ -247,8 +240,9 @@ const extend = (p, q, feet) => { const size = hypot(p[0] - q[0], p[1] - q[1]) ||
 function corner(a, b) {
   const wide = max(a.wide, b.wide), far = 2.4 * wide + 12, look = ceil((4 * wide + 40) / STEP);
   const A = [...a.points, extend(a.points.at(-1), a.points.at(-2), far)], B = [extend(b.points[0], b.points[1], far), ...b.points];
+  const p = a.points.at(-1), q = b.points[0], turn = abs(turned(toward(a.points.at(-2), p), toward(q, b.points[1])));
   let best = null;
-  for (let i = A.length - 2; i >= max(0, A.length - 2 - look); i--) for (let j = 0; j < min(B.length - 1, look + 1); j++) {
+  if (turn < BACK) for (let i = A.length - 2; i >= max(0, A.length - 2 - look); i--) for (let j = 0; j < min(B.length - 1, look + 1); j++) {
     const m = meet(A[i], A[i + 1], B[j], B[j + 1]);
     if (!m || m.t < 0 || m.t > 1 || m.s < 0 || m.s > 1) continue;
     const score = abs(A.length - 2 - i) + abs(j);
@@ -259,7 +253,6 @@ function corner(a, b) {
     b.points = [[best.x, best.y, B[best.j + 1][2]], ...B.slice(best.j + 1)];
     return null;
   }
-  const p = a.points.at(-1), q = b.points[0], turn = abs(turned(toward(a.points.at(-2), p), toward(q, b.points[1])));
   if (turn < 2.3) {
     const m = meet(a.points.at(a.feet < far ? 0 : -6) ?? a.points[0], p, q, b.points[b.feet < far ? b.points.length - 1 : 5] ?? b.points.at(-1));
     if (m?.t < 0 && a.feet < far) return "before";
@@ -284,14 +277,16 @@ function upTo(points, [x, y]) {
   return out;
 }
 
-// Cut out small loops, where a line set to the inside of a tight bend crosses itself.
-function unloop(points) {
+// Cut out small loops, where a line set to the inside of a tight bend crosses itself, but not
+// where the route turned back in between.
+function unloop(points, turnedBack = () => false) {
   const out = [];
   for (const p of points) {
     const q = out.at(-1);
     if (q && hypot(p[0] - q[0], p[1] - q[1]) < 0.05) continue;
     if (q) for (let i = out.length - 3; i >= max(0, out.length - 24); i--) {
       const a = out[i], b = out[i + 1];
+      if (turnedBack(a, p)) break;
       if (max(a[0], b[0]) < min(p[0], q[0]) || min(a[0], b[0]) > max(p[0], q[0]) || max(a[1], b[1]) < min(p[1], q[1]) || min(a[1], b[1]) > max(p[1], q[1])) continue;
       const m = meet(a, b, q, p);
       if (!m || m.t < 0 || m.t > 1 || m.s < 0 || m.s > 1) continue;
@@ -318,7 +313,73 @@ function soften(xs, ys, reach) {
   return [ox, oy];
 }
 
+// A line of [x, y, where] points, `at` feet along it, with its corners rounded.
+function smooth(raw, at, rule) {
+  const n = max(2, round(at.at(-1) / FINE) + 1), xs = new Float64Array(n), ys = new Float64Array(n), where = new Float64Array(n);
+  for (let i = 0, k = 0; i < n; i++) {
+    const d = (at.at(-1) * i) / (n - 1);
+    while (k < raw.length - 2 && at[k + 1] < d) k++;
+    const t = (d - at[k]) / (at[k + 1] - at[k] || 1), a = raw[k], b = raw[k + 1];
+    xs[i] = a[0] + (b[0] - a[0]) * t; ys[i] = a[1] + (b[1] - a[1]) * t; where[i] = a[2] + (b[2] - a[2]) * t;
+  }
+  // The second pass eases into and out of each turn.
+  const [x, y] = soften(...soften(xs, ys, rule.round), rule.round / 3);
+  // Where the line all but stops, points can fall on top of each other.
+  const keep = [0];
+  for (let i = 1; i < n; i++) if (hypot(x[i] - x[keep.at(-1)], y[i] - y[keep.at(-1)]) > 0.25) keep.push(i);
+  if (keep.length < 2) keep.push(n - 1);
+  return { x: Float64Array.from(keep, (i) => x[i]), y: Float64Array.from(keep, (i) => y[i]), where: Float64Array.from(keep, (i) => where[i]) };
+}
+
 // ---- the path
+
+// A bike rides the line that simulated bikes ride (bikes/ride.mjs), so both keep to the bike lanes.
+// city comes from read() in bikes/model.mjs, and paths from lanes() in bikes/ride.mjs.
+export function bikePath({ legs }, city, paths, { inside } = {}) {
+  const linkOf = ({ edge, reversed }) => city.links.findIndex((l) => l.line === edge && l.way === (reversed ? -1 : 1));
+  const trip = { links: legs.map(linkOf), ends: [] };
+  let feet = 0;
+  for (const { edge } of legs) trip.ends.push(feet += city.lines[edge].length);
+  const line = bikeLine(city, paths, trip), last = legs.at(-1);
+  // A trip starts and ends partway along a street.
+  const from = wanted(trip, line, legs[0].from), to = wanted(trip, line, (trip.ends.at(-2) ?? 0) + last.from + last.feet);
+  const at = [0, ...line.at.map((d) => d - from).filter((d) => d > 0 && d < to - from), to - from];
+  const raw = at.map((d) => [...pointAt(line.points, line.at, from + d), from + d]);
+  const made = smooth(raw, at, MODES.bike), ends = [0, ...line.ends];
+  if (inside) clearBikeWalls(made, legs, city, ends, inside);
+  return timed(made, legs, ends.slice(0, -1), line.length, "bike");
+}
+
+// A modeled lane offset can put a rider through a building on a narrow street.
+// Ease back toward the mapped street at those points only. A centerline that
+// itself goes under a building (for example a passage) is not a safe correction.
+function clearBikeWalls({ x, y, where }, legs, city, ends, inside) {
+  function center(d) {
+    const k = find(ends, d), { edge, reversed } = legs[k], street = city.lines[edge];
+    const t = (d - ends[k]) / (ends[k + 1] - ends[k] || 1);
+    return pointAt(street.points, street.along, street.length * (reversed ? 1 - t : t));
+  }
+  // Stay on the mapped line for 30 feet on either side, then taper for
+  // another 30. Otherwise a row of buildings can make the rider slalom.
+  const reach = 60;
+  for (let pass = 0; pass < 4; pass++) {
+    let weight;
+    for (let i = 0; i < x.length; i++) {
+      if (!inside(x[i], y[i]) || inside(...center(where[i]))) continue;
+      weight ??= new Float64Array(x.length);
+      for (let j = find(where, where[i] - reach); j < x.length && where[j] <= where[i] + reach; j++) {
+        const t = clamp(2 * (1 - abs(where[j] - where[i]) / reach), 0, 1);
+        weight[j] = max(weight[j], t * t * (3 - 2 * t));
+      }
+    }
+    if (!weight) return;
+    for (let i = 0; i < x.length; i++) if (weight[i]) {
+      const [a, b] = center(where[i]);
+      x[i] += (a - x[i]) * weight[i];
+      y[i] += (b - y[i]) * weight[i];
+    }
+  }
+}
 
 export function buildPath(route, { surfaces = null, inside = null } = {}) {
   const mode = MODES[route.mode] ? route.mode : "walk", rule = MODES[mode], legs = streets(route);
@@ -429,31 +490,22 @@ export function buildPath(route, { surfaces = null, inside = null } = {}) {
       }
       if (next) done.push(next);
     }
-    const raw = unloop(unspike(done.flatMap((d) => d.points)));
+    const raw = unloop(unspike(done.flatMap((d) => d.points)), turnedBack);
     if (raw.length < 2) raw.push([raw[0][0], raw[0][1] + 0.1, raw[0][2]]);
     const at = [0];
     for (let i = 1; i < raw.length; i++) at.push(at[i - 1] + hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
-    const n = max(2, round(at.at(-1) / FINE) + 1), xs = new Float64Array(n), ys = new Float64Array(n), where = new Float64Array(n);
-    for (let i = 0, k = 0; i < n; i++) {
-      const d = (at.at(-1) * i) / (n - 1);
-      while (k < raw.length - 2 && at[k + 1] < d) k++;
-      const t = (d - at[k]) / (at[k + 1] - at[k] || 1), a = raw[k], b = raw[k + 1];
-      xs[i] = a[0] + (b[0] - a[0]) * t; ys[i] = a[1] + (b[1] - a[1]) * t; where[i] = a[2] + (b[2] - a[2]) * t;
-    }
-    // The second pass eases into and out of each turn.
-    const [x, y] = soften(...soften(xs, ys, rule.round), rule.round / 3);
-    // Where the line all but stops, points can fall on top of each other.
-    const keep = [0];
-    for (let i = 1; i < n; i++) if (hypot(x[i] - x[keep.at(-1)], y[i] - y[keep.at(-1)]) > 0.25) keep.push(i);
-    if (keep.length < 2) keep.push(n - 1);
-    return { x: Float64Array.from(keep, (i) => x[i]), y: Float64Array.from(keep, (i) => y[i]), where: Float64Array.from(keep, (i) => where[i]) };
+    return smooth(raw, at, rule);
   }
+
+  // Does the route turn back on itself between two points of the line? Then the way out and the way
+  // back share a sidewalk, and both are kept.
+  function turnedBack(a, b) { return cuts.some((c) => c.sharp > BACK && a[2] < c.d && c.d < b[2]); }
 
   // Drop points that double back where the street itself does not.
   function unspike(points) {
     const out = [];
     for (const p of points) {
-      while (out.length > 1) {
+      while (out.length > 1 && !turnedBack(out.at(-1), p)) {
         const a = out.at(-2), b = out.at(-1);
         if (hypot(p[0] - b[0], p[1] - b[1]) > 0.05) {
           if (abs(turned(toward(a, b), toward(b, p))) < 1.9) break;

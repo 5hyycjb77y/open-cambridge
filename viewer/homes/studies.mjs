@@ -11,6 +11,18 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // Two smaller buildings north of Elmwood. Only 33-A has its own
+  // address point. The garage has two vehicle bays and no assigned entry.
+  8045:{
+    id:"999-3557",main:0,bearing:106.94,
+    mesh:1756184652,adjusted:true,elmwood:true,lap:true,
+    paint:"f1dda6 faf8ed 504d40 fbfaef",floors:[.48,11.45],pattern:"plain",windows:[],
+  },
+  8086:{
+    id:"306-14",addresses:[32112],main:5,bearing:106.09,
+    mesh:472529466,adjusted:true,elmwood:true,lap:true,
+    paint:"f1dda6 faf8ed 504d40 fbfaef",floors:[.26,6.14],pattern:"plain",windows:[],
+  },
   // The street house is 52. Point 8615 belongs to 50 behind it.
   8177:{
     id:"279-57",addresses:[8616],main:0,bearing:77.366,

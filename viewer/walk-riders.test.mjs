@@ -107,6 +107,24 @@ test("a simulated car brakes for a bike in its lane and passes one at the side",
   assert.ok(far(13) > 500, "the car waited behind a bike in the bike lane");
 });
 
+test("A stale lane file can be retried without reloading Walk", async (t) => {
+  const { bikeCity } = await import("./walk-riders.js?retry");
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async (name, options) => {
+    requests.push([name, options?.cache]);
+    if (name === "bikes/lanes.json.gz" && requests.length === 2) return Response.json({ links: [] });
+    return new Response(file(name));
+  });
+  const pending = bikeCity();
+  assert.equal(bikeCity(), pending, "simulated riders and My commute share a request");
+  await assert.rejects(pending, /bike lanes do not match/);
+  const fresh = await bikeCity();
+  assert.equal(fresh.lanes.links.length, fresh.city.links.length);
+  assert.equal(await bikeCity(), fresh);
+  const pair = [["bikes/data.json.gz", "no-cache"], ["bikes/lanes.json.gz", "no-cache"]];
+  assert.deepEqual(requests, [...pair, ...pair]);
+});
+
 test("Walk draws, picks and describes simulated bikes", async (t) => {
   t.mock.method(globalThis, "fetch", async (path) => ({ ok: true, arrayBuffer: async () => { const b = file(path); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); } }));
   const scene = new Group(), bikes = await walkRiders(scene, { elevationAt: () => 0 }, false), [x, y] = places[1], cam = new PerspectiveCamera(61, 1, 0.35, 1450);

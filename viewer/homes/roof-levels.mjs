@@ -7,6 +7,7 @@ import { circleShell } from "./circle-shell.mjs";
 import { cottageShell } from "./cottage-shell.mjs";
 import { holworthyShell } from "./holworthy-shell.mjs";
 import { homerShell } from "./homer-shell.mjs";
+import { coachShell } from "./elmwood-shell.mjs";
 import { circleCottage, residentialShell, residentialWing } from "./scope.mjs";
 
 // Detect a different triangle set even when the source ID is unchanged.
@@ -24,6 +25,16 @@ export function signature(shape) {
 // only the approved upper vertices together, keeping the measured pitch,
 // overhang, lower doors and survey floor. Never edit a cached City tile.
 export function seatedRoof(b,lots,model,riseAt) {
+  // The Elmwood garage only. Keep the existing stable correction below.
+  if (b[4]===8045) {
+    const saved=links[b[4]];
+    if (!current || !model || !saved || !sameHouse(b,lots,saved) ||
+        !residentialShell(b) || !residentialWing(b,lots) || lots[719]?.main?.[4]!==7965) return;
+    if (b[1]===31.7 && b[6].join()==="2010-04-14,96.9,overlap,D-3,34.285" &&
+        signature(model)===1756184652 && model.floor===26.77865219116211)
+      return coachShell(model.floor);
+    return;
+  }
   if (b[4]===8177 || b[4]===8137) {
     const saved=links[b[4]];
     if (!current || !model || !saved || !sameHouse(b,lots,saved) || !residentialShell(b)) return;

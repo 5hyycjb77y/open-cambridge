@@ -1604,6 +1604,10 @@
       #commuteInfo {display:grid;align-content:center;min-height:42px;margin:8px 0;color:#475566}
       #commuteTotal {display:block;font-size:17px;line-height:1.25;color:var(--ink)}
       #commuteInfo[data-problem] {color:#9b362c}
+      #commute #commuteDrag {margin:0 0 8px;color:#475566}
+      #commute #commuteUndo {min-height:0;padding:0;background:none;text-decoration:underline}
+      /* A planned route gets a larger map, sized to what is left under the form. */
+      body:has(#commute:not([hidden])[data-view=setup]) #map[data-route] {--least:155px;--room:570px;width:clamp(var(--least),min(100dvh - var(--room),50vw - 345px),290px);height:auto;aspect-ratio:1;cursor:default;touch-action:none}
       #commute #commuteRetry {width:100%;margin-bottom:6px}
       #commute #commuteStart {width:100%;min-height:40px;font-size:14px}
       #commute small {display:block;margin-top:7px;color:#5b6675;line-height:1.35}
@@ -1639,7 +1643,9 @@
         #commuteInfo {margin:6px 0}
         #commute small {margin-top:5px}
         body:has(#commute:not([hidden])) :is(#nav,#junction,#timeMachine) {display:none}
+        #commute #commuteUndo {margin:-7px;padding:7px}
         body:has(#commute:not([hidden])) #map {bottom:14px}
+        body:has(#commute:not([hidden])[data-view=setup]) #map[data-route] {--least:104px;width:clamp(var(--least),100dvh - 605px,290px)}
         /* The trip sits under the street, with the route map in the top corner. */
         #commute:not([data-view=setup]) {top:auto;bottom:max(10px,env(safe-area-inset-bottom));max-height:44dvh;padding:9px 12px 10px}
         body:has(#commute:not([hidden]):not([data-view=setup])) #map {top:112px;bottom:auto}
@@ -2023,6 +2029,7 @@
           <p id="commuteSummary" hidden><b id="commuteTotal"></b> <span id="commuteArrive"></span></p>
           <p id="commuteMessage">Choose a start and an end.</p>
         </div>
+        <p id="commuteDrag" hidden>Drag the blue line on the map to change the route. <button type="button" id="commuteUndo" hidden>Undo changes</button></p>
         <button type="button" id="commuteRetry" hidden>Try again</button>
         <button type="button" id="commuteStart" disabled>Start</button>
         <small>Simulation only, not directions.</small>

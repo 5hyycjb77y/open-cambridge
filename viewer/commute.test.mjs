@@ -4,8 +4,10 @@ import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import { cambridgeClock } from "../traffic/model.mjs";
 import { createBikeState, MAX_LEAN } from "./bike.mjs";
-import { buildPath, createSurfaces } from "./commute-path.mjs";
-import { createRouter } from "./commute-route.mjs";
+import { read as readBikes } from "../bikes/model.mjs";
+import { lanes } from "../bikes/ride.mjs";
+import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
+import { bikeGraph, createRouter } from "./commute-route.mjs";
 import { Group, PerspectiveCamera } from "three";
 import { walkTraffic } from "./walk-traffic.js";
 import { allowance, createCommute, drawnSpeed, nextBlock, RATES, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
@@ -155,10 +157,11 @@ test("a trip that starts far from the loaded block waits for its own", () => {
 test("a planned trip across the city runs from start to end in every mode", () => {
   const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
   const router = createRouter(read("commute-graph.json.gz")), surfaces = createSurfaces(read("streets.json.gz"));
+  const bikes = readBikes(read("../bikes/data.json.gz")), paths = lanes(bikes, read("../bikes/lanes.json.gz"));
   for (const mode of ["walk", "bike", "drive"]) {
-    const route = router.route({ x: 1117, y: -1500 }, { x: 6750, y: -5600 }, mode);
+    const biking = mode === "bike", route = (biking ? createRouter(bikeGraph(bikes)) : router).route({ x: 1117, y: -1500 }, { x: 6750, y: -5600 }, mode);
     assert.equal(route.ok, true);
-    const path = buildPath(route, { surfaces }), trip = createCommute(path, { mode, minute: 480, rate: RATES[mode].at(-1) });
+    const path = biking ? bikePath(route, bikes, paths) : buildPath(route, { surfaces }), trip = createCommute(path, { mode, minute: 480, rate: RATES[mode].at(-1) });
     assert.ok(path.length > 5280);
     let last = trip.pose, spin = 0;
     drive(trip, 0.55);
@@ -230,5 +233,6 @@ test("Memorial Drive goes under the Longfellow Bridge, not over it", () => {
   assert(below > 40, "both roadways pass well below the deck");
   const at = (s, o, street = "Memorial Dr") => duck({ street }, ...longfellow.place(s, o));
   assert.deepEqual([at(18, 0), at(137, -HALF - 10), at(18, 200), at(18, 0, "Main St")], [1, 1, 0, 0]);
+  assert.equal(at(18, 0, "Dr. Paul Dudley White Path"), 1, "the riverside path goes under too");
   assert(at(18, 100) > 0 && at(18, 100) < 1, "the camera eases down");
 });
