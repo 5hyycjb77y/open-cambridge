@@ -11,6 +11,12 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // 373-14 has its own two address points around the corner from
+  // the shop in 373-16. Preserve the shop's Cambridge Street view.
+  6850: [6444,-1996,6469,-1973],
+  // Face the small gable on Webster. The first assessor image and
+  // the centre of the parcel are both on the other building.
+  663: [4965,-2535,4996,-2537],
   // The default view at 59 Moulton shows a service door at the back.
   12450: [-9698,4806,-9827,4898],
   // The intervening building hides 733 Concord from the avenue.
