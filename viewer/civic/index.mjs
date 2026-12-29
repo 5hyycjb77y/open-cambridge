@@ -74,6 +74,8 @@ import { edmunds } from "./edmunds.mjs";
 import { concordYard } from "./concord-yard.mjs";
 import { waldenYard } from "./walden-yard.mjs";
 import { carhouse } from "./carhouse.mjs";
+import { oakYard } from "./oak-yard.mjs";
+import { towerA } from "./tower-a.mjs";
 
 const schedule = {
   755: norfolkTrailer,
@@ -86,6 +88,8 @@ const schedule = {
   4557: korean,
   4638: moore,
   5034: king,
+  5186: oakYard,
+  5470: towerA,
   5478: spring,
   5636: annex,
   5885: oconnell,

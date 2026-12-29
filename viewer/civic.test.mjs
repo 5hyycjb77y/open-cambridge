@@ -79,7 +79,9 @@ async function fixture() {
           ...(f.front ? { roof, walls: faces } : {}),
           rise: (x, z = 0) => terrain.elevationAt(f.X + x * f.u + z * f.v, f.Y + x * f.v - z * f.u) - ground,
         }));
-        const court = study.courtView ? { nav: civicNav, parking: streets.parking, walls: createWalls(B) } : null;
+        const court = study.courtView
+          ? { nav: civicNav, surface: n === 5470 ? streets.footpaths : streets.parking, walls: createWalls(B) }
+          : null;
         return [n, { b, study, court, lot: P[b[5][0][0]][2], frames, display, model }];
       }),
     );
@@ -4016,16 +4018,28 @@ test("Edmunds Street shows the two paint losses on the door end and one turning 
   assert.equal(front.box.filter((v) => v[6] === 0xb55737).length, 1);
 });
 
-test("civic court views open on mapped parking with a clear path back to the street", () => {
-  for (const { court, study } of rows.values()) {
+test("civic court views open on mapped parking or the North Bank path with a clear return to the street", () => {
+  for (const [n, { court, study }] of rows) {
     if (!court) continue;
-    const { nav, parking, walls } = court,
-      [x, y, e, n] = study.courtView;
+    const { nav, surface, walls } = court,
+      [x, y, east, north] = study.courtView;
     for (const a of [-3, 0, 3])
-      for (const b of [-3, 0, 3]) assert.ok(parking.some((r) => insidePolygon(r, 10 * (x + a), 10 * (y + b))));
-    const road = nav.sample(nav.nearest(x, y, { dx: e - x, dy: n - y }));
+      for (const b of [-3, 0, 3])
+        assert.ok(
+          surface.some((r) => insidePolygon(r, 10 * (x + a), 10 * (y + b))),
+          String(n),
+        );
+    const road = nav.sample(nav.nearest(x, y, { dx: east - x, dy: north - y }));
     assert.ok(!walls.inside(x, y));
-    assert.equal(rejoin(walls, [x, y], road, 300).foot, null);
+    if (n === 5470) assert.equal(road.name, "Education St");
+    if (n === 5186) assert.equal(road.name, "Coolidge Ave");
+    let foot = [x, y];
+    for (let i = 0; foot && i < (n === 5470 ? 821 : 300); i++) {
+      const step = rejoin(walls, foot, road, 1);
+      assert.ok(!step.blocked, String(n));
+      foot = step.foot;
+    }
+    assert.equal(foot, null, String(n));
   }
   const {
     court,
@@ -4046,6 +4060,8 @@ test("the carhouse, yard roofs, trailer and booth are closed and reject a differ
     [2448, 16, 28, 15.483, 5],
     [2568, 24, 44, 18.91, 7],
     [3175, 24, 44, 16.636, 8],
+    [5186, 29, 54, 15.278, 1],
+    [5470, 56, 108, 30.083, 9],
   ]) {
     const { model, study, display } = rows.get(n);
     const size = dimensions(model),
@@ -4152,4 +4168,102 @@ test("the carhouse waiting area is open to the street with a screened side, corn
     0,
   );
   assert.ok(box.length > trace(3175, 195).find((t) => t.f.front).box.length + 180);
+});
+
+// Probe a small triangle at the stated station, with the same transform
+// and local heights that the survey wall uses for its split faces.
+function wallDepthAt({ f }, s, h) {
+  const point = (x, y) => [f.X + f.u * x, f.Y + f.v * x, y];
+  const clipped = f.recess([[point(s, h), point(s + 0.013, h), point(s, h + 0.015)], null, { nx: f.v, ny: -f.u }]);
+  assert.equal(clipped.length, 1);
+  const [x, y] = clipped[0][0][0];
+  return Math.abs(+((x - f.X) * -f.v + (y - f.Y) * f.u).toFixed(3));
+}
+test("the four Oak Avenue overhead doors sit beyond the lower service door and behind the slatted fence", () => {
+  const log = trace(5186),
+    front = log.find((a) => a.f.front),
+    { f, box, column } = front;
+  assert.equal(log.flatMap((a) => a.glass).length, 0);
+  assert.equal(wallDepthAt(front, 5, 6), 3.314);
+  assert.equal(wallDepthAt(front, 5, 9), 0);
+  for (const [x, d] of [
+    [27.5, 5.272],
+    [37.8, 4.849],
+    [50, 0.716],
+    [60, 0.716],
+  ]) {
+    assert.equal(wallDepthAt(front, x, 8), d);
+    assert.equal(wallDepthAt(front, x, 13), 0);
+  }
+  for (const x of [21.55, 33.2, 44.59, 55.84, 67.4]) assert.equal(wallDepthAt(front, x, 9), 0);
+  const bottoms = box.filter((a) => a[6] === 0x2d302a).map(([x, y]) => y - f.rise(x));
+  assert.equal(bottoms.length, 4);
+  assert.ok(bottoms.slice(0, 2).every((y) => y > 5) && bottoms.slice(2).every((y) => y < 0.5));
+  const { path } = gates.find((g) => g.id === 13714),
+    clip = gateOpenings(new Map([[5186, rows.get(5186).study]]), gates);
+  assert.deepEqual(clip(13714, "FENCE", path), [path.slice(6)]);
+  assert.equal(clip(13714, "FENCE", path.with(1, path[1] + 1)), undefined);
+  assert.equal(clip(13714, "WALL", path), undefined);
+  for (let j = 0; j < 8; j += 2) {
+    assert.ok(
+      column.some(
+        ([x, , z]) =>
+          Math.hypot(f.X + f.u * x + f.v * z - path[j] / 10, f.Y + f.v * x - f.u * z - path[j + 1] / 10) < 0.019,
+      ),
+    );
+  }
+  assert.ok(trace(5186, 180).find((a) => a.f.front).box.length < box.length / 3);
+});
+test("Signal Tower A keeps all five triplets aligned across the stepped west parapet and separate five-sided bays", () => {
+  const log = trace(5470),
+    track = log.filter((a) => a.f.recess).sort((a, b) => a.f.X - b.f.X),
+    bay = log.filter(({ f }) => !f.base && f.w < 8);
+  assert.equal(track.length, 3);
+  assert.equal(bay.length, 10);
+  assert.ok(bay.every((a) => a.glass.length));
+  const mid = track[1];
+  assert.ok(mid.f.front);
+  assert.deepEqual(
+    mid.sign.map((a) => a[5]),
+    ["BOSTON AND MAINE RAILROAD", "SIGNAL TOWER A"],
+  );
+  assert.equal(mid.glass.length, 16);
+  assert.equal(mid.gravel.length, 4);
+  const along = (f) => (f.X - track[0].f.X) * f.u + (f.Y - track[0].f.Y) * f.v;
+  for (const c of [5.27, 19.06, 34.28, 45.36, 59.46]) {
+    const wall = track.find((a) => along(a.f) <= c && c <= along(a.f) + a.f.w);
+    assert.equal(wallDepthAt(wall, c - along(wall.f), 17.4), 0.518);
+    assert.equal(wallDepthAt(wall, c - along(wall.f), 14.7), 0);
+  }
+  for (const c of [14.6, 27.5, 40.5, 53.44]) assert.equal(wallDepthAt(mid, c - along(mid.f), 18.231), 0);
+  assert.equal(mid.box.filter((a) => a[6] === 0x80786b && a[3] > 24 && Math.abs(a[8]) > 1.55).length, 2);
+  assert.equal(log.filter((a) => a.form.some((t) => t[2] === 0x608b79) && !a.f.front).length, 3);
+});
+
+test("the Tower A yard fence stops at both North Bank path rails only for this drawing", () => {
+  const { path } = gates.find((g) => g.id === 19525);
+  const cut = gateOpenings(new Map([[5470, rows.get(5470).study]]), gates);
+  assert.equal(cut(19525, "FENCE", path.with(40, path[40] + 1)), undefined);
+  assert.equal(cut(19525, "RETAINING", path), undefined);
+  const [start, end] = cut(19525, "FENCE", path);
+  assert.deepEqual(start.slice(0, -2), path.slice(0, 42));
+  assert.deepEqual(end.slice(2), path.slice(42));
+  const records = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz"))).fences;
+  for (const [id, [x, y]] of [
+    [19707, start.slice(-2)],
+    [19708, end],
+  ]) {
+    const rail = records.find(([n]) => n === id)[3];
+    assert.equal(cut(id, "FENCE", rail), undefined);
+    let distance = Infinity;
+    for (let k = 2; k < rail.length; k += 2) {
+      const a = rail[k - 2],
+        b = rail[k - 1],
+        u = rail[k] - a,
+        v = rail[k + 1] - b;
+      const t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v)));
+      distance = Math.min(distance, Math.hypot(x - a - u * t, y - b - v * t));
+    }
+    assert.ok(distance < 0.01);
+  }
 });

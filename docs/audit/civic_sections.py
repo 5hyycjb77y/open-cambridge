@@ -30,6 +30,12 @@ SECTIONS = {
             "shelter roof": (1, -10.56, 17, -1)}),
     3232: ([-5604.3325, 7549.9287, .7072, .707],
            {"walk": (3.46, .65, 5.1, 4.09), "roof screen": (3.2, -18, 9.62, -1.26)}),
+    5186: ([-7611.8046, -3483.6484, -.9811, -.1937],
+           {"garage apron": (0, 1, 70, 25), "west wing roof": (71.8, -26, 77, -2),
+            "low return roof": (2, -31.9, 66.9, -25.2)}),
+    5470: ([12504.502, -2993.7256, .5984, -.8012],
+           {"trackside": (0, 2, 68, 15), "deck roof": (2, -23, 66, -2),
+            "rear slope roof": (1, -34.5, 67.3, -26.3), "central brace": (31, 1.5, 38.5, 13.5)}),
     7688: (json.loads((ROOT / "viewer/civic/auburn-roof.json").read_text())["wall"],
            {"canopy roof": (-136, -80, -20, -68), "ward roof": (-122, -103, -25, -86),
             "upper roof": (-85, -119, 5, -110), "penthouse roof": (-95, -180, -17, -129),
@@ -336,6 +342,9 @@ def compare():
             if i in (2448, 2568):
                 from utility_roofs import check
                 check(i, s, t, z, roof, cls, echo, footprint)
+            if i in (5186, 5470):
+                from service_sections import check
+                check(i, s, t, z, roof, cls, echo)
             if i == 3175:
                 from carhouse import check, BASE
                 check(s, t, z, roof)
@@ -409,8 +418,10 @@ def compare():
                         sample = (cls >= 3) & (cls <= 5) & (high > 1) & (high < 15)
                     elif name != "upper square":
                         sample = cls == 2
-                if i == 3175:
+                if i in (3175, 5186, 5470):
                     sample = roof if name.endswith("roof") else cls == 2
+                    if name == "central brace":
+                        sample = (z > base + 1) & (z < base + 23)
                 if i == 3232:
                     sample = (z - base < 2) if name == "walk" else (echo == 1)
                 if i == 13067 and (name.endswith("chair") or name == "west ledge"):

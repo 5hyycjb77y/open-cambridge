@@ -240,4 +240,12 @@ export const sources = {
     "Yard office · 4300streetcar · Wikimedia Commons",
     "https://commons.wikimedia.org/wiki/File:North_Cambridge_bus_garage_construction_progress_November_2025_2.jpg",
   ],
+  5186: [
+    "City cemetery master plan · p. 58",
+    "https://www.cambridgema.gov/-/media/files/publicworksdepartment/cemetery/cambridgecemeterympbookview20240702.pdf#page=58",
+  ],
+  5470: [
+    "Signal Tower A · Historic Boston",
+    "https://historicboston.org/mbta-drawbridge-repair-endangers-historic-signal-tower/",
+  ],
 };

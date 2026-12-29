@@ -15,6 +15,22 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // The rail yard fence passes below North Bank Bridge. On Walk's
+  // flattened approach keep both bridge rails clear of the crossing.
+  {
+    row: 5470, id: 19525, segment: 20, from: .75205256, to: .90277911,
+    path: [
+      114899,-20495,116355,-21859,117609,-23066,117699,-23174,118884,-24290,119701,-25067,121130,-26442,
+      121130,-26476,121466,-26782,121500,-26830,121801,-27117,121878,-27167,122012,-27267,122144,-27393,
+      122311,-27595,122535,-27798,123214,-28469,123280,-28538,123313,-28588,123373,-28653,123947,-29071,
+      124770,-29878,124964,-30112,125266,-30437,125424,-30572,125503,-30556,125477,-30507,
+    ],
+  },
+  // The slatted screen along the north side of the Oak Avenue yard.
+  ...[0, 1, 2].map((segment) => ({
+    row: 5186, id: 13714, segment, from: 0, to: 1,
+    path: [-76098,-34569,-76117,-34511,-76560,-34579,-76982,-34654,-76950,-34853,-76901,-35070,-76856,-35316,-76751,-35293],
+  })),
   // The two wire gates at 503 Concord follow the same line as the
   // pickets on the rest of the survey, between the sidewalk and hedge.
   {
