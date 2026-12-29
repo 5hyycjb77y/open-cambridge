@@ -20,7 +20,7 @@ export const faialense = {
     floors: 2,
     paint: exterior,
     exteriorNote:
-      "The September 2024 photograph shows two entrances, one high display, two sash windows and a band of outlined panels continuing across the step in the roof. The 2021 laser survey places the parapet above the lower roof. The door depths, colors and panel divisions behind the parked truck and tree are estimates.",
+      "The September 30, 2024 photograph shows two entrances and continuous panels below the roof step. A permit from five days earlier calls for a new front door to the upstairs. Completion is unconfirmed. The lower parapet follows the 2021 laser heights. Door depths and hidden panels are estimates.",
   },
 };
 
