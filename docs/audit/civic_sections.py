@@ -228,7 +228,7 @@ def compare():
             if i == 7296:
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
-                shady_sections.check(i, s, t, z, roof)
+                shady_sections.check(i, s, t, z, roof, base, cls)
             if i == 8160:
                 from macht_roof import check
                 check(s, t, z, roof)

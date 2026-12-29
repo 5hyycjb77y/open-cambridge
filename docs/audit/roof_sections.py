@@ -44,10 +44,10 @@ def plane(x, z, h, mask):
     return np.linalg.lstsq(design[keep], y[keep], rcond=None)[0]
 
 
-def surface(vertices, triangles, x, z):
-    """Highest roof at each sample. Never extrapolate beyond a face."""
-    high = np.full_like(x, np.nan)
-    for a, b, c in vertices[triangles]:
+def panels(vertices, triangles, x, z):
+    """Yield the height and two barycentric coordinates on each roof face."""
+    for indices in triangles:
+        a, b, c = vertices[indices]
         normal = np.cross(b - a, c - a)
         if abs(normal[2]) <= .23 * np.linalg.norm(normal) or max(a[2], b[2], c[2]) < .5:
             continue
@@ -55,6 +55,13 @@ def surface(vertices, triangles, x, z):
         s, t = (np.c_[x - a[0], z - a[1]] @ np.linalg.inv(uv)).T
         mask = (s >= 0) & (t >= 0) & (s + t <= 1)
         level = a[2] + s * (b[2] - a[2]) + t * (c[2] - a[2])
+        yield indices, mask, level, s, t
+
+
+def surface(vertices, triangles, x, z):
+    """Highest roof at each sample. Never extrapolate beyond a face."""
+    high = np.full_like(x, np.nan)
+    for _, mask, level, _, _ in panels(vertices, triangles, x, z):
         high[mask] = np.fmax(high[mask], level[mask])
     return high
 

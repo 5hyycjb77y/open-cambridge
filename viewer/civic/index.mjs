@@ -50,6 +50,7 @@ import { sixth } from "./shady/sixth.mjs";
 import { eighth } from "./shady/eighth.mjs";
 import { seventh } from "./shady/seventh.mjs";
 import { flex } from "./shady/flex.mjs";
+import { classroom } from "./shady/classroom.mjs";
 
 const schedule = {
   3438: plaza,
@@ -65,6 +66,7 @@ const schedule = {
   6283: upperSchool,
   6361: eighth,
   6380: flex,
+  6443: classroom,
   6445: sixth,
   6492: anthony,
   6865: swiss,

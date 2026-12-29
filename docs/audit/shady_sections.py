@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 FOLDER = Path(__file__).resolve().parents[2] / "viewer/civic/shady"
 
 
@@ -22,16 +24,31 @@ SECTIONS = {
            {"landing": (2.4, 0, 7, 7.9), "foot": (11.7, 3, 14, 8),
             "upper tread": (37, 13.25, 50, 13.93), "field": (37, 17, 50, 20),
             "under porch": (-80, -36, -76, -14), "light": (9, -23.7, 24, -17.8)}),
+    6443: (wall("classroom"),
+           {"ramp foot": (2.2, .25, 5.3, 3.5), "ramp middle": (18, .25, 22, 3.5),
+            "ramp top": (34, .25, 37, 3.5), "landing": (38, -.5, 55, 3.5),
+            "stairs": (42, 5, 48, 6), "path": (42, 8, 48, 12),
+            "west cap": (14.5, -14.5, 20.5, -13), "middle cap": (36, -14.5, 51.7, -13),
+            "east cap": (67, -14.5, 72, -13)}),
     6445: (wall("sixth"),
            {"hood": (1, -2, 15, 1), "door": (3, 3, 14, 8), "deck": (17, -53, 28, -49),
             "well": (24, -11, 38, 0), "stairs": (39, -55, 45, -49)}),
 }
 
 
-def check(i, s, t, z, roof):
-    from shady_roofs import sixth, seventh, eighth, flex
-    studies = {6216: seventh, 6361: eighth, 6380: flex, 6445: sixth}
+def check(i, s, t, z, roof, base, cls):
+    from shady_roofs import sixth, seventh, eighth, flex, classroom
+    studies = {6216: seventh, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth}
     studies[i](s, t, z, roof)
+    if i == 6443:
+        # Inside the planting strip west of 505. Estimate the location of
+        # the lower branches independently of the 2024 crown center.
+        low = ((s > -10) & (s < -2) & (t > -26) & (t < -7)
+               & (cls == 4) & (z > base + 5.1) & (z < base + 13))
+        assert low.sum() == 4
+        x, y, u, v = wall("classroom")
+        a, b = np.median(s[low]), np.median(t[low])
+        assert (round((x + u*a + v*b)*10), round((y + v*a - u*b)*10)) == (-69727, -22902)
 
 
 def samples(i, name, z, base, roof):
@@ -47,6 +64,8 @@ def samples(i, name, z, base, roof):
             sample = (z > 7) & (z < 10.5)
     elif i == 6380:
         sample = roof if name == "light" else (z > 3) & (z < 10.5)
+    elif i == 6443:
+        sample = roof if name.endswith("cap") else (z > 8) & (z < 13)
     elif i == 6445:
         # Keep the ground returns below the overhangs. The
         # walk behind this wing meets the floor above.

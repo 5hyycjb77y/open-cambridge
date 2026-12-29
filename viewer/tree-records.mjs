@@ -83,13 +83,15 @@ export function treeIndex(points, data) {
   }
   return index;
 }
+// Walk stamps the sites revision. As in homes/identity, accept the
+// unstamped module in offline tests. See the sections in walk/CIVIC.md.
+const revision = "@@SITES@@";
+const knownYard = (t) => t.yard && (revision.startsWith("@@") || revision === "12099d029356");
+
 // Match the whole canopy estimate before adjusting any illustrated branches.
 // The card and the underlying tree keep the original row.
 function illustratedCrown(t, x, y) {
-  // Walk stamps the sites revision. As in homes/identity, accept the
-  // unstamped module in offline tests. See the two sections in walk/CIVIC.md.
-  const revision = "@@SITES@@";
-  if (!t.yard || (!revision.startsWith("@@") && revision !== "12099d029356")) return t.row;
+  if (!knownYard(t)) return t.row;
   // Clear the field stair at 7047 without changing the crown reaches.
   if (x === -63275 && y === -20042 &&
       t.row.join() === "192,43,15,14,75,32,30,66,70,62,4,20,20,19,19,17,12")
@@ -107,7 +109,15 @@ export function addExtraTrees(points, inventory, shapes, extra) {
   if (!inventory?.sha256 || inventory.records?.length !== points.length || shapes?.rows?.length !== points.length || shapes.sha256 !== inventory.sha256) return;
   const named = new Map();
   for (const t of extra) {
-    const x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10), i = points.length;
+    const i = points.length;
+    let x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10);
+    // Shady Hill 505. The canopy center puts the trunk through the west
+    // wall. Estimate its foot from the low vegetation returns in this bed.
+    if (knownYard(t) && x === -69693 && y === -22804 &&
+        t.row.join() === "234,47,21,49,79,61,41,59,63,70,67,19,20,18,16,14,13") {
+      x = -69727;
+      y = -22902;
+    }
     points.push([x, y, t.dbh]);
     if (!named.has(t.name)) named.set(t.name, inventory.names.push(t.name) - 1);
     // City source rows are positive. A separate seed keeps the extra

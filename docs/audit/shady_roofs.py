@@ -1,6 +1,6 @@
 """Cross sections at Shady Hill School, in feet relative to each City mesh."""
 import numpy as np
-from roof_sections import ROOT, city_mesh, plane, section, surface
+from roof_sections import ROOT, city_mesh, panels, plane, section, surface
 
 FOLDER = ROOT / "viewer/civic/shady"
 SIXTH = [-7030.752, -2313.3418, .9735, .2288]
@@ -130,4 +130,64 @@ def flex(s, t, height, roof, write=False):
     assert light.sum() >= 50
     new[[0, 3], 2] = plane(x, z, h, light) @ [15, -17.569, 1]
     section(6380, FOLDER / "flex-roof.json", FLEX, old, faces, new,
+            x, z, h, held, write)
+
+
+def tied_levels(old, faces, x, z, h, held, groups, limit=1.25):
+    """Fit one change of elevation per group of linked roof vertices.
+
+    Only training strips contribute. Interpolate the same three vertex
+    weights as the City surface. Downweight large residuals from foliage,
+    vents and seams. A unit penalty per offset favors the original level.
+    """
+    basis = np.zeros((len(old), len(groups)))
+    for j, group in enumerate(groups):
+        basis[group, j] = 1
+    assert np.all(basis.sum(axis=1) <= 1)
+    x, z, h = x[~held], z[~held], h[~held]
+    top = np.full_like(h, -np.inf)
+    design = np.zeros((len(h), len(groups)))
+    for corners, on_face, level, s, t in panels(old, faces, x, z):
+        use = on_face & (level > top)
+        top[use] = level[use]
+        a, b = s[use], t[use]
+        design[use] = np.c_[1 - a - b, a, b] @ basis[corners]
+    good = np.isfinite(top)
+    design, difference = design[good], (h - top)[good]
+    w = np.ones_like(difference)
+    prior = np.eye(len(groups))
+    for _ in range(10):
+        matrix = np.vstack([design * w[:, None], prior])
+        target = np.r_[difference * w, np.zeros(len(groups))]
+        offsets = np.linalg.lstsq(matrix, target, rcond=None)[0]
+        residual = abs(design @ offsets - difference)
+        w = np.sqrt(.16 / np.maximum(residual, .16))
+    if (w @ design).min() < 12 or max(abs(offsets)) > limit:
+        raise ValueError("Review the heights and support for each roof level")
+    new = old.copy()
+    new[:, 2] += basis @ offsets
+    return new
+
+
+CLASSROOM = [-6963.031, -2305.5754, .9768, .2141]
+
+
+def classroom(s, t, height, roof, write=False):
+    old, faces = city_mesh(6443, CLASSROOM)
+    assert old.shape == (57, 3) and faces.shape == (97, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 9.9081
+    held = x % 6 < 2
+    # Three shared eave heights, the ends of the lower roofs and the
+    # linked shoulders and peaks of the three short roof monitors.
+    new = tied_levels(old, faces, x, z, h, held, [
+        [39, 42], [28, 30], [22, 23, 26, 27, 32, 37, 44, 49],
+        [38, 43], [50, 51], [53, 54, 55, 56],
+        [0, 1, 3, 5, 6, 7, 9, 11, 12, 13, 15, 17, 52],
+        [18, 19, 20, 21, 24, 25],
+    ])
+    # These sill points belong to vertical faces. Carry the slope
+    # under each monitor through to its front rather than fitting air.
+    sill = [2, 4, 8, 10, 14, 16]
+    new[sill, 2] = np.interp(old[sill, 1], old[[53, 23], 1], new[[53, 23], 2])
+    section(6443, FOLDER / "classroom-roof.json", CLASSROOM, old, faces, new,
             x, z, h, held, write)

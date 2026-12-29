@@ -439,6 +439,40 @@ test("the two illustrated BB&N crowns clear the athletic stair and Upper School"
   }
 });
 
+test("the estimated yard trunk by Shady Hill 505 clears the siding and west eave", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length;
+  const extra = [...extraTrees.trees, ...yardTrees(packed("yard-trees.json.gz"))];
+  const index = extra.findIndex((t) => t.e === 754030.7 && t.n === 2960719.6);
+  assert.ok(index >= 0);
+  const source = structuredClone(extra[index]), i = n + index;
+  addExtraTrees(points, inventory, shapes, extra);
+  assert.deepEqual(inventory.records[i][6], source);
+  assert.deepEqual(points[i], [-69727, -22902, source.dbh]);
+  const tree = treeShapes(inventory, shapes)(i);
+  assert.deepEqual(tree.row, source.row);
+  assert.match(treeCard(inventory, i, tree.row).lines.join(" "), /Trunk position and size estimated/);
+  const item = toItem(points[i][0] / 10, -points[i][1] / 10, tree);
+  for (const level of [0, 1, 2]) {
+    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [] });
+    const bark = batch(), leaf = batch();
+    addTree(bark, leaf, item, level);
+    for (const { pos } of [bark, leaf]) {
+      assert.ok(pos.length);
+      for (let j = 0; j < pos.length; j += 3) {
+        const x = pos[j] + 6963.031, y = 2305.5754 - pos[j + 2];
+        const a = 0.9768 * x + 0.2141 * y, z = 0.2141 * x - 0.9768 * y;
+        if (z > -29.94 && z < 1.24 && pos[j + 1] + 8.79 < 9.908 + 10.8)
+          assert.ok(a < -1.27, "branch through the west eave at 505");
+      }
+    }
+  }
+  // A later canopy row at this point must keep its own placement.
+  const revised = { ...source, row: source.row.with(1, source.row[1] + 1) };
+  addExtraTrees(points, inventory, shapes, [revised]);
+  assert.deepEqual(points.at(-1).slice(0, 2), [-69693, -22804]);
+});
+
 test("every branch starts inside the wood it grows from", () => {
   for (const { row } of extraTrees.trees) {
     const g = growTree(shapeSize(row, 5), "Fagus", 5);

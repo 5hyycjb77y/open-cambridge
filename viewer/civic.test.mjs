@@ -2113,3 +2113,59 @@ test("506 opens the court porch and keeps both stair approaches clear of the fou
       assert.equal(f.walkLevel(-45.96, 31.91), undefined);
     }
 });
+
+test("505 shares the landing between the long ramp and the shorter flight under three roof monitors", () => {
+  const { study, model, display } = rows.get(6443);
+  assert.equal(study.surveyBase, 9.9081);
+  assert.equal(model.vertices.length, 171);
+  assert.equal(display.index.length, 291);
+  assert.ok(Math.abs(dimensions(display).h - study.peak) < 0.001);
+  assert.deepEqual(Array.from(display.index), Array.from(model.index));
+  for (const [i, value] of model.vertices.entries()) if (i % 3 !== 2) assert.equal(display.vertices[i], value);
+  const other = { ...model, vertices: Array.from(model.vertices) };
+  other.vertices[24 * 3] += 0.456;
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  const west = [
+      [-4.173, 3.833],
+      [1.33, 3.833],
+      [8.95, 3.833],
+      [38.46, 3.833],
+      [45.025, 3.833],
+      [45.025, 2.341],
+    ],
+    steps = [
+      [45.025, 11.779],
+      [45.025, 9.331],
+      [45.025, 4.854],
+      [45.025, 2.341],
+    ];
+  checkApproaches(
+    6443,
+    [west, [...west].reverse(), steps, [...steps].reverse()],
+    [
+      [0.478, 3.9],
+      [14, 5.2],
+      [41, 6],
+      [49.2, 8],
+      [58, 3.41],
+      [46.7, 10.01],
+    ],
+    [
+      [45.025, 2.341, 2.298],
+      [38.622, 3.69, 2.298],
+    ],
+  );
+  for (const grade of [true, false])
+    for (const mobile of [true, false]) {
+      const parts = trace(6443, 29, mobile, grade),
+        [{ f, glass }] = parts;
+      assert.equal(parts.flatMap((a) => a.glass).filter((g) => g[5] === 3).length, 2);
+      const lights = glass.filter((g) => g[2] < -9.84);
+      assert.equal(lights.length, 12);
+      assert.equal(lights.filter((g) => g[1] < 14).length, 6);
+      assert.equal(f.walkLevel(28, 5.65), undefined);
+      assert.equal(f.walkLevel(45.025, 3.833), 2.298);
+      assert.ok(f.walkLevel(9, 3.833) < f.walkLevel(18, 3.833));
+      assert.ok(f.walkLevel(45.025, 6) > f.walkLevel(45.025, 7.73));
+    }
+});
