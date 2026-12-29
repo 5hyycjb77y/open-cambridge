@@ -53,7 +53,9 @@ async function fixture(plain = false, onlyRow) {
       const shape = shapes.get(b[4]) ?? studies[b[4]]?.fittedFallback?.(b) ?? fallback(b);
       const { base } = placement(b);
       const roof = [];
-      wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => {
+      const size = dimensions(shape);
+      const display = studies[b[4]]?.displayShape?.(shape, size) ?? shape;
+      wallPlanes(display, size, b[7]?.[2], b[8]?.[2], null, (t) => {
         roof.push(t.map(([x, y, z]) => [x, y, base + z]));
       });
       obstructions.set(b, roof);
@@ -64,7 +66,9 @@ async function fixture(plain = false, onlyRow) {
         s = studies[row],
         shape = shapes.get(row) ?? s.fittedFallback?.(b) ?? fallback(b);
       const roof = [];
-      const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
+      const size = dimensions(shape);
+      const display = s.displayShape?.(shape, size) ?? shape;
+      const { faces } = wallPlanes(display, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
       const frames = districtFrames(b, faces, s, streets).map(({ f, tris }) => {
         // The north and east tower faces at 10 Fawcett overlap a lower
         // shell. Test the exact single layer left after the Illustrated cut.
@@ -413,6 +417,40 @@ test("Hampshire and Windsor meet at the oak door, separate from the inset at 94"
     assert.ok(u94 > 6 && u94 < 7 && d94 < -3);
     const rail = walls.find((w) => w.drawn.base > 13).boxes.find((q) => q[3] === 9.31);
     assert.ok(rail[2] > 2.5 && Math.abs(rail[1] + 13.94 + rail[4] - 26.06) < 0.02);
+  }
+});
+
+test("The rebuilt 228 Broadway canopy spans both old projections and leaves the roof plant alone", () => {
+  const { shape, frames, s } = cases.get(16892);
+  const original = structuredClone(shape);
+  const display = s.displayShape(shape, dimensions(shape));
+  assert.notEqual(display, shape);
+  assert.deepEqual(shape, original);
+  assert.equal(display.vertices.length, 103 * 3);
+  assert.ok(display.index.every((n) => n < 103));
+  // All eight rear roof stacks and boxes retain their original faces.
+  const high = (mesh) => Array.from(mesh.index).filter((i) => i < 80);
+  assert.deepEqual(high(display), high(shape));
+  for (const k of ["vertices", "index"]) {
+    const other = structuredClone(shape);
+    other[k][0]++;
+    assert.equal(s.displayShape(other, dimensions(shape)), other);
+  }
+  const front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.bearing - 28.84) < 0.01 && Math.abs(front.w - 50.565) < 0.005);
+  assert.ok(covers(front, front.w / 2, 0, front.w / 2, 16.39));
+  for (const mode of [close, { fine: false, mobile: true, dist: 165 }, { fine: false, mobile: false, dist: 336 }]) {
+    const { forms, panes } = trace(front, s, mode);
+    const stripes = forms.filter((q) => q[3] === "plan");
+    assert.ok(stripes.length);
+    assert.ok(stripes[0][0][0][0] < 1 && stripes.at(-1)[0][1][0] > front.w - 1);
+    for (let i = 1; i < stripes.length; i++) {
+      const [a, b] = [stripes[i - 1][0], stripes[i][0]];
+      assert.deepEqual(a[1], b[0]);
+      assert.deepEqual(a[2], b[3]);
+    }
+    assert.equal(panes.filter((q) => q[5] === 3).length, 2);
+    assert.equal(panes.filter((q) => q[5] === 6).length, 3);
   }
 });
 
