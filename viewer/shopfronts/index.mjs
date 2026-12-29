@@ -80,6 +80,9 @@ import { hurleyLab } from "./hurley-lab.mjs";
 import { spinelli } from "./spinelli.mjs";
 import { brickShops } from "./spinelli-brick.mjs";
 import { moulton } from "./moulton.mjs";
+import { webster } from "./webster.mjs";
+import { carriage } from "./carriage.mjs";
+import { warren } from "./warren.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -164,4 +167,7 @@ export const studies = studiesFor(
   spinelli,
   brickShops,
   moulton,
+  webster,
+  carriage,
+  warren,
 );
