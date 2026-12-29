@@ -43,7 +43,7 @@ def survey(report_path):
     if not __debug__:
         raise RuntimeError("Run the audit without Python optimization.")
     sites = HERE / "sites.dat"
-    assert hashlib.sha256(sites.read_bytes()).hexdigest() == "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9"
+    assert hashlib.sha256(sites.read_bytes()).hexdigest() == "12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b"
     with gzip.open(sites) as file:
         data = json.load(file)
     route = sh.LineString(json.loads((HERE/"memorial-route.json").read_text()))
@@ -91,6 +91,8 @@ def survey(report_path):
                 assert details[row]["building_id"] == b[0], row
             selected[row] = b, cached, distance
 
+    # The scene draws its reviewed studies from their own hashed copies.
+    models = cache.registered_models()
     raw = dict(cache.read_tiles(selected, models))
     assert set(raw) == selected.keys() & models.keys()
     cache.shipped_studies(selected, models)

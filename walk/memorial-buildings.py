@@ -103,7 +103,7 @@ def read_tiles(selected, meta):
             row, ground, n, m = struct.unpack_from("<IfII", data, offset)
             start = offset + 16
             offset = start + 12 * (n + m)
-            if row not in selected:
+            if row not in selected or row not in meta and row in STUDIES | SPATIAL:
                 continue
             assert meta[row]["building_id"] == selected[row][0][0]
             xyz = np.frombuffer(data, "<f4", 3*n, start).reshape(-1, 3).astype(float)
@@ -221,6 +221,14 @@ def reviewed_extrusion(row, poly, height):
 def study_digest(v, t):
     payload = json.dumps([v, t], separators=(",", ":"), allow_nan=False)
     return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def registered_models():
+    """Registry rows for this scene. The reviewed studies keep their own copies
+    of City models that the registry accepts despite a shared footprint peak."""
+    with (TILES / "models.csv").open() as file:
+        models = {int(r["row"]): r for r in csv.DictReader(file)}
+    return {row: r for row, r in models.items() if row not in STUDIES | SPATIAL}
 
 
 def studies(cache_dir, selected, metadata):
@@ -387,8 +395,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--obj-cache", type=Path, help="Rebuild study solids from pinned City archives (download if missing)")
     args = cli.parse_args()
-    with (TILES / "models.csv").open() as file:
-        metadata = {int(r["row"]): r for r in csv.DictReader(file)}
+    metadata = registered_models()
     road = LineString(json.loads((HERE / "memorial-route.json").read_text()))
     with gzip.open(HERE / "sites.dat") as file:
         sites = json.load(file)

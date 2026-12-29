@@ -50,7 +50,7 @@ async function loadRenderer() {
       export * as T from 'three';
       export {houses,ensureTiles,hasModel,hasHouse,hasOpenings} from './houses.js';
       export {readCity} from './context.js';
-      export {addPilot} from './pilot.js';`,
+      export {addPilot,cityShapes} from './pilot.js';`,
     },
     bundle: true,
     platform: "node",
@@ -422,6 +422,12 @@ async function build() {
   const api = await loadRenderer();
   const { P, B, streets } = await loadSnapshot(api);
   const pilots = pilotSet(api);
+  // Walk hands these background sites to the ordinary renderer. They stay in
+  // the original cohort, but the layout fields describe what is drawn.
+  const byId = new Map();
+  for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
+  const meshed = api.cityShapes(byId);
+  const authored = new Set([...pilots].filter((id) => !meshed.has(id)));
   const names = new Map(streets.paths.map(([name]) => [name.toLowerCase(), name]));
   const group = new api.T.Group();
   const mats = Object.fromEntries(
@@ -433,7 +439,7 @@ async function build() {
   const records = [];
   for (const b of B) {
     if (b[2] !== "BLDG" && !pilots.has(b[0])) continue;
-    const close = closeView(api, group, b, pilots, mats, streets);
+    const close = closeView(api, group, b, authored, mats, streets);
     records.push(describe(api, b, P, pilots, names, close));
   }
   if (args.commercial) {

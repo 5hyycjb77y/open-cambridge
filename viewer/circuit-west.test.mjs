@@ -22,7 +22,7 @@ test("west shop fronts keep their own trim without changing the Walk building", 
     assert.notEqual(drawn, b);
     assert.equal(drawn.business, undefined);
     assert.equal(drawn.housing, false);
-    assert.equal(drawn[1], row === 16996 ? 43 : height);
+    assert.equal(drawn[1], height);
     assert.equal(b.business.kind, "retail");
     assert.equal(b.housing, true);
     assert.equal(b[1], height);
@@ -44,9 +44,7 @@ test("private height estimates apply to the pinned fallback shapes only", () => 
       .sort((a, b) => a[0] - b[0]),
     [
       [16652, 25],
-      [16953, 43],
       [16954, 47],
-      [16996, 43],
     ],
   );
   for (const b of rows.filter((b) => westHeight(b))) {

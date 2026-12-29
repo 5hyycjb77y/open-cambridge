@@ -1,6 +1,6 @@
 # Cambridge exterior records
 
-This edition links 9,576 mapped buildings to at least one exterior or date field from the City's FY2027 assessment, including 9,260 with a registered 3D model. A date alone does not establish a wall material, architectural style or story count. The two data files use one-based source rows in this specific [building snapshot](../buildings.md). This matters because some city building identifiers repeat.
+This edition links 9,576 mapped buildings to at least one exterior or date field from the City's FY2027 assessment, including 9,339 with a registered 3D model. A date alone does not establish a wall material, architectural style or story count. The two data files use one-based source rows in this specific [building snapshot](../buildings.md). This matters because some city building identifiers repeat.
 
 ## Data fields
 

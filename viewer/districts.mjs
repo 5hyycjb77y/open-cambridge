@@ -8,6 +8,7 @@ import { facadeBatches } from "./avenue-batches.mjs";
 import { roofField } from "./avenue-light.mjs";
 import { illustrationHeight } from "./avenue-catalog.mjs";
 import { isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
+import { drawnOnFootprint, sharedPeak } from "./shared-peak.mjs";
 import { districtFrames, faceDistance, openWallRuns } from "./district-frames.mjs";
 import { districtWall, finishes } from "./district-wall.mjs";
 import { cycleParking } from "./district-racks.mjs";
@@ -64,7 +65,7 @@ export function districtStudy(b, terrainEnabled = true) {
   // neighbor. Only this unmeshed, automatically illustrated shop changes
   // here. A named Avenue illustration always takes precedence.
   if (isAvenueStudy(b) && (b[4] !== 18176 || isNamedAvenueStudy(b))) return;
-  if ((study.height || study.soffit) && (b[6] || study.sourceHeight !== b[1])) return;
+  if ((study.height || study.soffit) && ((b[6] && !sharedPeak(b)) || study.sourceHeight !== b[1])) return;
   if (study.sourceParcels && JSON.stringify(b[5]) !== study.sourceParcels) return;
   if (study.ring && JSON.stringify(b[3]) !== study.ring) return;
   if (study.supported && (b[2] !== "OVHD-WALKWAY" || !b[6] || study.sourcePeak == null)) return;
@@ -73,7 +74,7 @@ export function districtStudy(b, terrainEnabled = true) {
   // Only a drawing made on this exact extrusion can use a missing
   // survey. Retire it as soon as a matched model becomes available.
   if (study.sourcePeak === null) {
-    if (b[6] || !study.ring || study.sourceDate !== null || study.sourceHeight !== b[1]) return;
+    if ((b[6] && !sharedPeak(b)) || !study.ring || study.sourceDate !== null || study.sourceHeight !== b[1]) return;
   } else if (
     study.sourcePeak !== undefined &&
     (study.sourcePeak !== b[6]?.[4] || study.sourceDate !== b[6]?.[0] || study.sourceHeight !== b[1])
@@ -96,7 +97,7 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites,
   const sites = new Map();
   for (const b of near) {
     const study = districtStudy(b, terrainEnabled);
-    if (!study || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
+    if (!study || owned?.(b) || (b[6] && !drawnOnFootprint(b, study) && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     // Walk loads rectangular blocks. Keep each fitted study with its mesh
     // even at a corner of that block. Circuit uses its own distance budget.

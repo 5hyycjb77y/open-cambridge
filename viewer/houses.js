@@ -9,6 +9,8 @@ import { flatNormals } from "./flat-normals.mjs";
 import { commercialWalls } from "./commercial-walls.mjs";
 import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import { kendallTiers } from "./commercial.mjs";
+import { drawnOnFootprint } from "./shared-peak.mjs";
+import { estimatedHeight } from "./avenue-catalog.mjs";
 import { relief, frontageStyle } from "./frontage.js";
 import { addEntry, planEntrySteps } from "./entry.js";
 import { pitchedHouse, residentialHeight } from "./residential.mjs";
@@ -335,21 +337,22 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const look = finishFor(b, plain);
     const hold = look && detail.keepFallback?.has(row) && distance < detail.entry;
     const own = look && !hold ? drawn.get(row) : undefined;
-    const official = own ?? models.get(row);
+    const distant = !plain && distantSites?.get(row);
+    const design = !plain && (district?.sites.get(row) ?? distant);
+    const outlined = drawnOnFootprint(b, design) || (!plain && !design && avenue && estimatedHeight(b));
+    const official = own ?? (outlined ? undefined : models.get(row));
     if (look && !own) (group.userData.fallbackHouses ??= new Set()).add(row);
     // A superseded walk must not update the visible block's picking
     // information. Keep the source object's identity for all ownership tests.
     const view = appearances ? Object.create(b) : b;
     appearances?.set(b, view);
-    const distant = !plain && distantSites?.get(row);
-    const design = !plain && (district?.sites.get(row) ?? distant);
     const housing = view.homeDetail = !!(!plain && b.housing && !replaceFront && !design);
     const work = !plain && !replaceFront && !design && b.business;
     const yard = !plain && !own && !replaceFront && !design && !work && b[2]==="OUTBLDG" &&
       homes?.outbuilding?.(b,official);
     // An extruded worker shell has no pitched eaves. Keep the fitted
     // silhouette across a block transition even beyond the trim range.
-    const roofFit = !official && !b[6] && design?.fittedFallback?.(b);
+    const roofFit = !official && (!b[6] || drawnOnFootprint(b, design)) && design?.fittedFallback?.(b);
     const upperRoof = housing && !own && !work && official && homes?.upperRoof?.(b,official);
     const shell = plain || yard?.shape || roofFit || upperRoof ? undefined : shells?.rows.get(row);
     const home = housing && !own && !work && (official || shell) && homes?.match(b,!!upperRoof,official);

@@ -22,7 +22,7 @@ def main():
     runner=ROOT/"rerun-one.cjs";loader=root/"node_modules/tsx/dist/loader.mjs"
     proc=subprocess.run(["node","--import",str(loader),str(runner),args.south],env=dict(os.environ,MUTINY_ROOT=str(root)),capture_output=True,timeout=120,check=True)
     eb=proc.stdout
-    ib,tb=read(ROOT.parent/"berkshire/index.json"),read(ROOT.parent/"berkshire/7_3.json")
+    ib,tb=read(ROOT/"fixtures/block-index.json"),read(ROOT.parent/"berkshire/7_3.json")
     receipt=verify_receipt(eb,ib,tb,args.south)
     # This pin is retained from our own source-checked local subprocess; a receipt cannot self-authorize.
     pin=digest(eb)

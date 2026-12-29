@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { readCity } from "./context.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
@@ -27,7 +28,7 @@ async function campus() {
     for (const b of selected) {
       const row = b[4],
         study = studies[row];
-      const shape = model.get(row) ?? fallback(b, study.height);
+      const shape = (drawnOnFootprint(b, study) ? undefined : model.get(row)) ?? fallback(b, study.height);
       const roof = [];
       const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
       const frames = districtFrames(b, faces, study, null).map((item) => item.f);

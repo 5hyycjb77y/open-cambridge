@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,931 are eligible and 3,801 emit a detail,
+December 23, 2026 snapshot, 3,761 are eligible and 3,632 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,624 buildings have roof color estimates from paired flights or
+- 2,581 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
@@ -92,6 +92,26 @@ exclude two roofs extending past their walls (6047 and 13598). Of 33 homes
 sharing parcels with the new records, all remain eligible. The 26 additional
 clearance checks include six doorless wings on the same lot as a new model.
 Their gaps exceed eight feet. The smallest gap across all 26 is 2.507 feet.
+
+Together [#292](https://github.com/burhanazeem/open-cambridge/pull/292)
+and [#301](https://github.com/burhanazeem/open-cambridge/pull/301) add 303
+records and revise 19. Walk uses 281 new shapes and 18 revised ones. The
+photo studies take precedence at 32 Gold Star Road and 36 Seven Pines
+Avenue. All 173 homes leaving automatic selection get a packed shape.
+Sixteen new models stay out for deck fit. Three others (9736, 17638,
+17686) keep City walls for neighbor clearance. The wing at 17 Worcester
+Street clears the model on its lot by 21 feet. All 11 neighbors retain
+their drawings. The surveyed commercial roof at 19 Camp Street stays in
+place. At 8, 18 and 28 Seven Pines Avenue, `city-walls.json` preserves
+the City surfaces supporting the 2018 solar banks and the newer aerial
+study. The ordinary model packer omits the solar blocks in a saved spec.
+
+Read 37–39 Seven Pines Avenue (13819) and 24 Camp Street (13667) as
+illustrations of renovation plans. Finished work may differ. The laser
+survey predates the new dormers at 37–39 Seven Pines. Its median roof
+difference is 2.5 feet. Both records fail the automatic review, as do
+13676, 13712, 13731, 13780, 13820, 13866 and 18013. Check the individual
+model notes for the limits of the photographic evidence.
 
 [73–75 Otis Street](../../walk.html?light=day#F_769423_2960370~row-5972)
 is a separate measured drawing from [#249](https://github.com/burhanazeem/open-cambridge/pull/249).

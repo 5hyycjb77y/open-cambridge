@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { fallback, dimensions, wallPlanes } from "./building-geometry.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { buildings } from "./harvard-square-data.mjs";
@@ -36,7 +37,7 @@ function site(row) {
   if (views.has(row)) return views.get(row);
   const study = studies[row],
     b = buildingsByRow.get(row);
-  const shape = models.get(row) ?? fallback(b, study.height);
+  const shape = (drawnOnFootprint(b, study) ? undefined : models.get(row)) ?? fallback(b, study.height);
   const roof = [];
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
   const frames = districtFrames(b, faces, study).map(({ f }) => f);
@@ -78,7 +79,8 @@ test("Harvard studies use matching City IDs and leave earlier Square artwork alo
     assert.ok(!handled.has(row) && !b[9], String(row));
     if (study.height) {
       assert.equal(study.sourceHeight, b[1]);
-      assert.ok(!b[6] && !models.has(row));
+      assert.equal(!!b[6], models.has(row));
+      assert.equal(!!b[6], drawnOnFootprint(b, study), String(row));
       if (row === 3452) assert.equal(study.height, 0.13);
       else assert.ok(study.height >= 15 && study.height <= 45);
       unmeshed.push(row);

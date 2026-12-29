@@ -128,6 +128,14 @@ test("A model never replaces a protected drawing", async () => {
     assert.ok(custom.has(+row), "City walls " + row);
     assert.ok(ordinary.includes(+row), "Keep the residential frontage available on row " + row);
   }
+  // The three Seven Pines studies depend on City roof planes. Packing
+  // a mass here would hide two 2018 surveys and the newer 36-panel array.
+  const homeRoofs = JSON.parse(readFileSync(new URL("viewer/homes/roofs.json", root)));
+  for (const [row, banks] of [[13696, 2], [13716, 1], [13753, 11]]) {
+    const [id, , racks] = homeRoofs[row];
+    assert.equal(cityWalls[row], id);
+    assert.equal(racks.length, banks);
+  }
   // These holds protect another building. A held model itself may be ineligible.
   const held = JSON.parse(readFileSync(new URL("viewer/homes/neighbor-walls.json", root)));
   for (const [row, id] of Object.entries(held)) {

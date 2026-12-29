@@ -9,7 +9,7 @@ here = Path(__file__).resolve().parent
 source = here.parents[1] / "walk/tiles/G-4.bin"
 buf = source.read_bytes()
 # Face groups in stata.mjs refer to this particular triangulation.
-assert hashlib.sha256(buf).hexdigest() == "f36110e8f8c28c7143217e3103bd55366b7a299681a094dffda63a8b5b7e780c"
+assert hashlib.sha256(buf).hexdigest() == "e0bebb539ca2ade9ffa5c43fc2f4886c427851bdd609b202dd90d5277c748388"
 yaw = math.atan2(6098, 9062) - math.pi  # parallel to Vassar Street
 s, c = math.sin(yaw), math.cos(yaw)
 ft = 1200/3937

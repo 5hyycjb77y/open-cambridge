@@ -143,7 +143,7 @@ def verify(request_bytes,result_bytes,evidence_bytes,index_bytes,tile_bytes,expe
 def main():
     a=argparse.ArgumentParser(); subs=a.add_subparsers(dest="command",required=True)
     for c in ("request","verify"):
-        g=subs.add_parser(c);g.add_argument("--index",type=Path,default=P.parent/"berkshire/index.json");g.add_argument("--tile",type=Path,default=P.parent/"berkshire/7_3.json")
+        g=subs.add_parser(c);g.add_argument("--index",type=Path,default=P/"fixtures/block-index.json");g.add_argument("--tile",type=Path,default=P.parent/"berkshire/7_3.json")
         if c=="verify":
             g.add_argument("request",type=Path);g.add_argument("result",type=Path);g.add_argument("evidence",type=Path);g.add_argument("--expected-result-sha")
     args=a.parse_args()

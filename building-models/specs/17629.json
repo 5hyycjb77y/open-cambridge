@@ -1,0 +1,380 @@
+{
+ "address": "4 James Way",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17629,
+ "lot": "39-149",
+ "building_id": "417-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767201.0251955219,
+   2960291.2784749446
+  ],
+  "x_axis_deg": 66.98602616524421,
+  "z0_navd88_ft": 10.006541666666516
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/69/34.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "fc0c66909451f09322474d3e68e7e181be74a4e94f7680137f9eab1019740573"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2360_11498.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2360",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,296"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      624.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      672.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "8b73510e37b041bc78da4b457261da50638484b4",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 838,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.989,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 838,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": -0.31,
+   "within_1ft": 0.98,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 656,
+   "assessor_sqft": 624,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 25
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "4 James Way",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.5,
+    11.9,
+    18.5
+   ],
+   "A.fr": [
+    -15.5,
+    -11.6,
+    18.5
+   ],
+   "A.bl": [
+    15.0,
+    11.9,
+    18.9
+   ],
+   "A.br": [
+    15.0,
+    -11.6,
+    18.9
+   ],
+   "A.r0": [
+    0.1,
+    -11.6,
+    27.4
+   ],
+   "A.r1": [
+    0.1,
+    11.9,
+    27.4
+   ],
+   "c1.fl": [
+    0.8,
+    8.9,
+    30.1
+   ],
+   "c1.fr": [
+    0.8,
+    6.2,
+    30.1
+   ],
+   "c1.bl": [
+    3.4,
+    8.9,
+    30.1
+   ],
+   "c1.br": [
+    3.4,
+    6.2,
+    30.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.62,
+      -11.02
+     ],
+     [
+      -14.8,
+      11.11
+     ],
+     [
+      14.41,
+      11.31
+     ],
+     [
+      14.69,
+      -11.34
+     ],
+     [
+      13.19,
+      -11.41
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5874,
+       0.0062,
+       27.6169
+      ],
+      [
+       -0.58,
+       -0.0005,
+       27.6253
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.73,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     0.8,
+     3.4,
+     6.3,
+     8.8
+    ],
+    "z": [
+     24.4,
+     30.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.66,
+     5.66
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.66
+    ],
+    "turn": [
+     14.55,
+     -0.01,
+     -179.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.66,
+     5.66
+    ],
+    "width": 2.9,
+    "z": [
+     13.06,
+     17.21
+    ],
+    "turn": [
+     14.55,
+     -0.01,
+     -179.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.58
+    ],
+    "turn": [
+     -14.71,
+     0.04,
+     0.47
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.53,
+     5.53
+    ],
+    "width": 2.9,
+    "z": [
+     12.98,
+     17.06
+    ],
+    "turn": [
+     -14.71,
+     0.04,
+     0.47
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.71,
+    "box": [
+     3.98,
+     7.18,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.71,
+    "z": 2.8,
+    "span": [
+     3.28,
+     7.88
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d0d0d0",
+   "trim": "#f0f0f0",
+   "roof": "#6e5a54"
+  },
+  "fill": false
+ }
+}
