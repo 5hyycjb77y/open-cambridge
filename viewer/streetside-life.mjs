@@ -35,17 +35,15 @@ const lanes = tracks.routes.map(([area, role, base, xy], id) => {
   const speed = (role === "bike" ? 16.2 : role === "jog" ? 8.67 : 4.27) * (0.887 + 0.23 * rng());
   const rest = role === "jog" ? 0.66 : role === "walk" ? 2.5 + rng() * 3 : 0;
   const offset = ((0.12 + 0.76 * rng()) * length) / speed + (rng() < 0.49 ? 0 : length / speed + rest);
-  return { points, area, role, base, x0, x1, y0, y1, speed, length, rest, offset, id };
+  const ease = role === "bike" ? 0 : 0.54;
+  const duration = length / speed + ease, cycle = duration + rest;
+  return { points, area, role, base, x0, x1, y0, y1, speed, length, rest, offset, id, ease, duration, cycle };
 });
 
 // One full traversal, a short pause to turn, then a return. Ease the
 // stride to a stop before turning. Bikes keep to the oncoming side.
 export function streetPose(index, seconds) {
-  const { points, length, role, speed, base, offset, rest } = lanes[index];
-  // One half ease interval per end compensates for the slower stride.
-  const ease = role === "bike" ? 0 : 0.54;
-  const duration = length / speed + ease,
-    cycle = duration + rest;
+  const { points, length, role, speed, base, offset, rest, ease, duration, cycle } = lanes[index];
   const t = (seconds + offset) % (2 * cycle);
   const reverse = t >= cycle;
   const local = reverse ? t - cycle : t;
@@ -219,6 +217,12 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
     const u = Math.cos(yaw),
       v = Math.sin(yaw),
       r = model.scale;
+    if (point.grip) {
+      const [a, b, d] = model.grip;
+      point.grip[0] = x + (u * a + v * d) * r;
+      point.grip[1] = point.ground + h + (point.air ?? 0) + .008 + b * r;
+      point.grip[2] = -y + (u * d - v * a) * r;
+    }
     let j = vertices * 3;
     c.set(g.attributes.color.array, j);
     coverage.array.fill(point.fade, vertices, vertices + g.attributes.position.count);
@@ -260,6 +264,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
       point.fade,
     );
     footprints.setMatrixAt(count++, matrix);
+    return true;
   }
   const upload = (attr, size) => {
     attr.clearUpdateRanges();
@@ -290,6 +295,7 @@ export function streetsideLife(scene, mobile = false) {
     sphere = new T.Sphere();
   const range2 = (mobile ? 274 : 418) ** 2;
   const max = mobile ? 6 : 12;
+  const residents = [];
   let active = false;
   function update(cam, seconds = 0, layers = {}) {
     const a = cam.position.x,
@@ -309,8 +315,13 @@ export function streetsideLife(scene, mobile = false) {
       p.fade *= clamp((d - 1.9) / 1.36) * clamp((Math.sqrt(limit) - d) / 47);
       if (p.fade > 0) list.push({ p, id, d2 });
     }
+    residents.length = 0;
+    layers.daily?.nearby(a, b, Math.sqrt(range2), layers.clock, (p, id) => {
+      p.h = 0.39;
+      include(p, id, seen, range2);
+    }, layers.omit);
     for (const l of lanes) {
-      if (!layers[l.area] || (layers.simulatedBikes && l.role === "bike")) continue;
+      if (!layers[l.area] || l.id === layers.omit || (layers.simulatedBikes && l.role === "bike")) continue;
       const dx = Math.max(0, l.x0 - a, a - l.x1),
         dy = Math.max(0, l.y0 - b, b - l.y1);
       if (dx * dx + dy * dy > range2) continue;
@@ -345,7 +356,15 @@ export function streetsideLife(scene, mobile = false) {
       items.sort((a, b) => a.d2 - b.d2);
       for (let i = 0; i < Math.min(cap, items.length); i++) {
         const { p, id, d2 } = items[i];
-        draws.add(p, id, d2 < close * close);
+        if (layers.daily?.onLane && !p.resident && (p.role === "walk" || p.role === "jog")) {
+          Object.assign(p, layers.daily.onLane(lanes[id], seconds, layers.clock, streetPose));
+        }
+        const companion = layers.dogFor?.(id, p);
+        if (companion) p.grip = [];
+        if (draws.add(p, id, d2 < close * close)) {
+          if (p.resident) residents.push(p);
+          if (companion) layers.onDog?.(p, id, companion);
+        }
       }
     }
     draw(seen, max, mobile ? 56 : 105);
@@ -357,6 +376,23 @@ export function streetsideLife(scene, mobile = false) {
   return {
     group,
     update,
+    residents,
+    pick(ray, limit) {
+      if (!group.visible) return;
+      // The dynamic batch has no separate meshes per person.
+      let best, nearest = limit;
+      const point = new T.Vector3();
+      for (const p of residents) {
+        sphere.radius = 1.05;
+        for (const height of [1.1, 2.9, 4.65]) {
+          sphere.center.set(p.x, p.ground + p.h + height, -p.y);
+          if (!ray.ray.intersectSphere(sphere, point)) continue;
+          const d = point.distanceTo(ray.ray.origin);
+          if (d < nearest) { best = p; nearest = d; }
+        }
+      }
+      return best;
+    },
     get active() {
       return active && group.visible;
     },

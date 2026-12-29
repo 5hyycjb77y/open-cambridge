@@ -283,6 +283,12 @@ function withHubs(build) {
   return geo;
 }
 
+// Specialist traffic bodies use the same pivots and wheel shader.
+export function fleetGeometry(build) {
+  return withHubs(g => build(g, (x, r, z, s) => wheel(g, x, r, z, r, .81, s, true),
+    () => car(g, rng("car"), "suv")));
+}
+
 // A plain body for a known kind of car. Its paint is PAINT_MARK, so one shape can be tinted
 // for every car that shares it.
 export const PAINT_MARK = 0xff00ff;

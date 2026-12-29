@@ -28,7 +28,7 @@ export function viewLink(loc, { roof, plain }) {
 // opt-out must survive changing the view, copying the URL and going Back.
 const riverbend = (hash) => /^#riverbend(?:~|$)/.test(hash);
 export function pointViewLink(hash, state) {
-  return riverbend(hash) || /^#(?:dome(?:~|$)|(?:point|district|crossing|art)=)/.test(hash) ? viewLink(hash.slice(1).split("~")[0], state) : null;
+  return riverbend(hash) || /^#(?:dome(?:~|$)|(?:point|district|crossing|wildlife|art)=)/.test(hash) ? viewLink(hash.slice(1).split("~")[0], state) : null;
 }
 
 // The parcel map keeps its layers in the hash. Accept "&art=1" there on a street link too, and

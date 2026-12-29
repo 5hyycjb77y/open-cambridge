@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PerspectiveCamera, Vector3 } from "three";
-import { frameRide, rideHeading, riding } from "./ride-camera.js";
+import { frameResponse, frameRide, rideHeading, riding } from "./ride-camera.js";
 
 test("an actual vehicle, trip and route are all required", () => {
   const target = { vehicleId: "bus", tripId: "trip", route: "70" };
@@ -37,4 +37,21 @@ test("camera frames the drawn center in the visible canvas for bus, elevated and
       assert.ok(center.z > -1 && center.z < 1);
     }
   }
+});
+
+test("Responder camera stays lower than transit framing and avoids a trunk on the chase line", () => {
+  const camera = new PerspectiveCamera();
+  const ride = { pose: { at: [0,0], lift: 0, service: "fire" }, yaw: 0, orbit: 0, elevation: 0, zoom: .55 };
+  frameResponse(camera, ride, () => 1, 1200, 800);
+  const full = camera.position.z;
+  assert.ok(full > 25 && camera.position.y < 14);
+  // The engine preview looks back under the Chestnut Street canopy.
+  const preview = new PerspectiveCamera();
+  frameResponse(preview, { ...ride, orbit: 2.91, elevation: -.18 }, () => 1, 1200, 800);
+  assert.ok(preview.position.z < -25 && preview.position.y > 6 && preview.position.y < 8);
+  frameResponse(camera, ride, () => .7, 1200, 800);
+  const close = camera.position.z;
+  assert.ok(close < full * .71 && close > 15);
+  frameResponse(camera, ride, () => 1, 1200, 800);
+  assert.ok(camera.position.z > close && camera.position.z < full);
 });

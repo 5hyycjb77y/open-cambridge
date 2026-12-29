@@ -1,0 +1,189 @@
+// Original dog meshes and gait. Local feet, right/up/forward as in the
+// street figures. Keep the articulated parts in a single indexed draw.
+import * as T from "three";
+
+const { PI, sin, cos, min, max } = Math;
+const ink = 0x16161a, leather = 0xa8432d, cream = 0xffedcb, brass = 0xe3ae48;
+const coats = {
+  lab: [0x393332,0x262322,0x51453b],
+  golden: [0xda9b55,0xb97639,0xf8d398],
+  doodle: [0xc98d5d,0x95522f,0xf6cc97],
+  corgi: [0xba6632,0x904121,0xf6efde],
+};
+
+export function dogModel(breed, detail) {
+  const [coat,dark,light] = coats[breed];
+  const short = breed === "corgi", curly = breed === "doodle", feathered = breed === "golden";
+  const back = short ? 1.26 : 1.81, hip = back-.33, eye = back+.39;
+  const p=[], c=[], ix=[], bones=[];
+  const color = new T.Color();
+  const sides = detail ? 14 : 7;
+  function part(name,draw) {
+    const from=p.length/3;
+    draw();
+    bones.push({name,from,to:p.length/3});
+  }
+  // Width, depth, center and dye vary down each row of a section.
+  // A longitudinal section sweeps from rear to front, a vertical one
+  // from ground to shoulders. Both close at their ends.
+  function loft(rows, tint, vertical=false, n=sides) {
+    const first=p.length/3;
+    for (const [f,h,w,d,x=0,dye=tint,shade=1] of rows) {
+      const offset=p.length/3;
+      for(let j=0;j<n;j++) {
+        const u=j*2*PI/n, a=cos(u), b=sin(u);
+        const variation=(curly && tint===coat && detail) ? 1+.045*sin(78*j+31*offset) : 1;
+        p.push(x+w*a*variation, h+(vertical ? 0 : b*d*variation), -f+(vertical ? b*d*variation : 0));
+        color.setHex(dye).multiplyScalar(shade*(vertical ? .96 : .844+.156*b)*(.962+.038*cos(offset+31*j)));
+        c.push(color.r,color.g,color.b);
+        if (offset!==first) {
+          const k=offset+j, q=offset+(j+1)%n;
+          ix.push(k-n,k,q,q,q-n,k-n);
+        }
+      }
+    }
+    const last=p.length/3-n;
+    for(let j=1;j<n-1;j++)ix.push(first,first+j,first+j+1,last,last+j+1,last+j);
+  }
+  function oval(x,h,f,w,d,l,dye,n=detail?9:5) {
+    const sections=n>=8 ? 6 : 4, rows=[];
+    for(let j=0;j<=sections;j++) {
+      const a=PI*(.04+.92*j/sections), r=sin(a);
+      rows.push([f-l*cos(a),h,w*r,d*r,x]);
+    }
+    loft(rows,dye,false,n);
+  }
+
+  part("body",()=>{
+    loft([[-1.17,back-.31,.104,.18],[-1.06,back-.301,.291,.32],[-.81,back-.32,.419,.405],
+      [-.48,back-.315,.39,.391],[-.18,back-.314,.345,.36],[.26,back-.4,.394,.488],
+      [.57,back-.42,.424,.532],[.81,back-.357,.368,.45],[1,back-.31,.167,.271]],coat);
+    // Ruff behind the collar and lighter bib on the chest.
+    loft([[.72,back-.714,.165,.171],[.74,back-.45,.321,.286],[.77,back-.18,.355,.302],
+      [.835,back+.052,.29,.269],[.913,back+.241,.231,.195]],coat,true);
+    const bib = short || feathered || curly ? light : coat;
+    oval(0,back-.362,.962,.216,.365,.132,bib);
+    if (detail && (feathered || short)) for (let i=-4;i<=4;i++) {
+      const x=.057*i;
+      loft([[.925,back-.81+.037*Math.abs(i),.014,.03,x],
+        [.994,back-.54,.069,.09,x],[.985,back-.338,.063,.06,x]],bib,true,6);
+    }
+    loft([[.829,back+.019,.303,.288],[.849,back+.106,.306,.27]],short ? 0x237478 : leather,true);
+    if(detail) {
+      oval(0,back+.018,1.12,.063,.077,.022,brass);
+      oval(0,back+.104,.57,.072,.038,.026,brass);
+    }
+  });
+  part("head",()=>{
+    loft([[.717,eye-.022,.142,.226],[.822,eye+.025,.274,.31],[1.003,eye,.329,.352],
+      [1.217,eye-.041,.31,.318],[1.331,eye-.063,.232,.189]],coat);
+    const nose=short ? 1.652 : 1.817;
+    const muzzle=short || curly ? light : coat;
+    loft([[1.12,eye-.13,.235,.223],[1.429,eye-.131,.201,.151],[nose-.029,eye-.14,.126,.1]],muzzle);
+    oval(0,eye-.102,nose,.126,.094,.085,ink);
+    oval(0,eye-.26,1.43,.156,.072,.259,ink);
+    oval(0,eye-.304,1.412,.149,.059,.224,muzzle);
+    if (detail) {
+      oval(0,eye-.323,1.616,.091,.044,.134,0xce7872);
+      oval(0,eye-.365,1.711,.081,.071,.034,0xdd887d);
+      if (short) oval(0,eye+.081,1.265,.082,.19,.078,cream);
+    }
+    for (const s of [-1,1]) {
+      if (short) {
+        loft([[.933,eye+.084,.149,.156,s*.203],[.903,eye+.272,.135,.142,s*.269],
+          [.885,eye+.63,.015,.026,s*.367]],dark,true,9);
+        if (detail) loft([[1.036,eye+.227,.09,.046,s*.264],[.951,eye+.533,.016,.014,s*.35]],0xc98073,true,7);
+      } else {
+        loft([[1.024,eye-.341,.051,.088,s*.375],[.952,eye-.182,.1,.178,s*.395],
+          [.911,eye+.085,.108,.179,s*.332],[.906,eye+.244,.12,.117,s*.21]],dark,true,9);
+      }
+      oval(s*.21,eye+.011,1.291,.067,.066,.058,0x291d18);
+      if (detail) {
+        oval(s*.222,eye+.013,1.32,.045,.046,.049,0x100b09);
+        oval(s*.229,eye+.032,1.361,.012,.013,.014,0xfff6df);
+        oval(s*.2,eye+.116,1.246,.071,.028,.056,short ? cream : coat);
+        oval(s*.071,eye-.085,nose+.051,.032,.029,.033,0x09070a);
+        if (curly) for (let i=0;i<9;i++) {
+          const a=PI*i/9;
+          oval(s*.25*cos(a),eye+.246+.069*sin(a),.912+.29*sin(a),.106,.111,.1,coat,6);
+          if (i%2===0) oval(s*(.343+.05*sin(a)),eye-.249+i*.051,.93+.12*cos(i*2.1),.071,.114,.096,dark,5);
+        }
+      }
+    }
+  });
+  part("tail",()=>{
+    const fluff=feathered || curly;
+    if(short) oval(0,back-.205,-1.181,.129,.125,.167,light);
+    else loft([[-2.384,back+.174,.026,.032,0,fluff ? light : dark],
+      [-2.185,back+.12,.074,fluff ? .143 : .081],[-1.851,back-.063,.091,fluff ? .19 : .105],
+      [-1.432,back-.149,.116,fluff ? .191 : .111],[-.934,back-.203,.13,.14]],coat);
+  });
+
+  // Each leg has a distinct shoulder or hip, knee, lower limb and paw.
+  // Rest geometry extends straight down, with opposing knee bends in pose.
+  const legs=[];
+  for(const s of [-1,1]) for(const front of [false,true]) {
+    const x=.247*s, z=front ? .642 : -.792;
+    const ankle=.102, length=(hip-ankle)*.602;
+    legs.push({x,z,front,s,length});
+    part("upper",()=>{
+      loft([[z,hip-length-.056,.088,.094,x],[z,hip-length+.117,.122,.144,x],
+        [z,hip-.17,.168,front ? .184 : .263,x],[z,hip+.116,.132,.165,x]],coat,true,detail?10:6);
+    });
+    part("lower",()=>{
+      const dye = short ? light : coat;
+      loft([[z,hip-2*length,.066,.081,x],[z,hip-1.74*length,.063,.083,x],
+        [z,hip-1.23*length,.077,.103,x],[z,hip-length+.052,.092,.098,x]],dye,true,detail?8:5);
+    });
+    part("paw",()=>{
+      oval(x,ankle-.015,z+.043,.1,.087,.17,short ? light : coat,detail?7:5);
+      if (detail) for (let i=-1;i<=1;i++) oval(x+i*.046,.053,z+.155,.037,.05,.073,short ? light : coat,5);
+    });
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setIndex(ix);
+  geometry.setAttribute("position",new T.Float32BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));
+  geometry.setAttribute("color",new T.Float32BufferAttribute(c,3));
+  geometry.computeVertexNormals();
+  geometry.attributes.normal.setUsage(T.DynamicDrawUsage);
+  geometry.boundingSphere=new T.Sphere(new T.Vector3(0,back*.61,0),3.25);
+  const normals=geometry.attributes.normal.array.slice(), dest=geometry.attributes.position.array, dn=geometry.attributes.normal.array;
+  function pose(distance, effort, time) {
+    const stride=short ? 1.28 : 3.22;
+    const cycle=distance/stride, rise=.021*effort*(1-cos(4*PI*cycle));
+    let part=0;
+    function turn(h,f,angle,dx=0,dh=0,df=0,yaw=0) {
+      const {from,to}=bones[part++], a=cos(angle), b=sin(angle), u=cos(yaw), v=sin(yaw);
+      for (let i=3*from;i<3*to;i+=3) {
+        const depth=(p[i+1]-h)*b+(p[i+2]+f)*a;
+        dest[i]=dx+p[i]*u+depth*v;
+        dest[i+1]=h+dh+(p[i+1]-h)*a-(p[i+2]+f)*b;
+        dest[i+2]=-f-df+depth*u-p[i]*v;
+        const nz=normals[i+1]*b+normals[i+2]*a;
+        dn[i]=normals[i]*u+nz*v;
+        dn[i+1]=normals[i+1]*a-normals[i+2]*b;
+        dn[i+2]=nz*u-normals[i]*v;
+      }
+    }
+    turn(0,0,0,0,rise);
+    turn(back+.099,.859,.055*sin(cycle*PI*4)*effort-.17*(1-effort)*sin(time*.76),0,rise,0,.09*sin(time*.92));
+    turn(back-.191,-1,-.108+.105*cos(time*3),0,rise,0,.344*sin(time*5.15));
+    for(const {front,s,z,length} of legs) {
+      const u=(cycle+(s>0 ? .5 : 0)+(front ? .5 : 0))%1;
+      // Constant-speed stance over half a cycle. An eased airborne
+      // return brings that diagonal pair forward without foot skating.
+      const v=max(0,u*2-1);
+      const reach=stride*.25*effort*(u<.5 ? 1-4*u : -cos(PI*v));
+      const lift=.102+effort*(short ? .13 : .225)*sin(PI*v);
+      const dy=hip+rise-lift;
+      const bend=Math.acos(min(1,Math.hypot(reach,dy)/(2*length)))*(front?-1:1);
+      const angle=Math.atan2(reach,dy)+bend;
+      turn(hip,z,angle,0,rise);
+      turn(hip-length,z,angle-2*bend,0,rise+length*(1-cos(angle)),length*sin(angle));
+      turn(0,0,0,0,lift-.102,reach);
+    }
+    geometry.attributes.position.needsUpdate=geometry.attributes.normal.needsUpdate=true;
+  }
+  pose(0,0,0);
+  return {geometry,pose,collar:[0,back+.111,-.57],scale:short ? .77 : 1};
+}

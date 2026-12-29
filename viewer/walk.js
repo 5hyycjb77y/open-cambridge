@@ -1,3 +1,5 @@
+import { serviceFinish } from "./pavement-311.mjs";
+import { animalClock, wildlife, wildlifeStops, enterHabitat } from "./wildlife.mjs";
 import { summerTurfSteps } from "./summer-turf.mjs";
 import { summerBank } from "./summer-bank.mjs";
 import { riverPortrait, riverZoom } from "./summer-river.mjs";
@@ -31,9 +33,11 @@ import { figureBatch, streetsideLife } from "./streetside-life.mjs";
 import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
 import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
+import { dogFor, dogs } from "./walk-dogs.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
-import { createFooting } from "./walker-footing.mjs";
+import { createFooting, levelSurfaces } from "./walker-footing.mjs";
+import { waterRecovery, wheelStep } from "./water-recovery.mjs";
 import { createKaiju, lumber, playBlast, playStep, spelling } from "./kaiju.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { nearBrook } from "./avenue-brook.mjs";
@@ -151,8 +155,10 @@ import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorial
 import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
-import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
-import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { frameBoat, frameResponse, frameRide, rideHeading, seatRide } from "./ride-camera.js";
+import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
+import { fleet } from "./flight-paths.mjs";
+import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
@@ -166,12 +172,14 @@ import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
 import { walkGrandJunction } from "./walk-gj.js";
+import { yachtTraffic } from "./basin-cruisers.mjs";
 import { riverCrews } from "./walk-crews.mjs";
 import { quadOuting } from "./quad-outing.mjs";
 import { dockApproach, landingHeight, landingStep } from "./riverside-landing.mjs";
 import { techDinghies } from "./tech-dinghies.mjs";
 import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
+import { samples as responseSamples } from "./response-rates.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { ridersPanel } from "./riders-panel.mjs";
 import { bikeCity, walkRiders } from "./walk-riders.js";
@@ -180,6 +188,9 @@ import { bikeGraph, createRouter } from "./commute-route.mjs";
 import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
 import { createTripMap, drawRoute } from "./commute-map.mjs";
+import { createDailyLife, travelPath, localSeconds } from "./daily-life.mjs";
+import { createDailyPanel } from "./daily-panel.mjs";
+import { dailyBus } from "./daily-bus.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
@@ -210,7 +221,9 @@ const city = new T.Scene(),
   ray = new T.Raycaster();
 let district, avenue, skyline, river, riverStreets, bankRows;
 const pavingWeight = { value: 1 };
+let fauna, animalTime, wildMotion = false;
 let contact, life, traffic;
+let companions;
 let streetMotion = false, poolMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -580,7 +593,7 @@ async function showShops(on) {
   }
   dirty = true;
 }
-const meetModule = "../viewer/walk-multiplayer.js?v=20261229";
+const meetModule = "../viewer/walk-multiplayer.js?v=20261229-3";
 const invite = new URLSearchParams(location.search);
 let meetup, meetLoading;
 function loadMeetup() {
@@ -935,6 +948,7 @@ function carPanel(machine, paused = false) {
     : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
       (cars.moving === 1 ? "1 car driving nearby." : cars.moving + " cars driving nearby.") + (cars.chosen ? "" : " Select one for its details."));
   if (!$("carOffers").hidden && performance.now() - offered > 4000 && !$("carOffers").matches(":hover,:focus-within")) listOffers();
+  $("responseRides").hidden = !!ride || machine || !carsShown() || !$("carOffers").hidden;
   const card = cars.card();
   $("carDetail").hidden = !card;
   if (!card) return;
@@ -1277,6 +1291,44 @@ function getOff(message, dropOff) {
 let commute = null, commuteTools = {}, planned = null, ownCar = null,
   tripSky = null; // the moment a commute lights the scene for, in place of the visitor's sky
 const tripPaths = new WeakMap();
+let daily, dailyLoading, dailyPanel, coach;
+function loadDaily() {
+  dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(data => {
+    daily = createDailyLife(data, (x, y) => nav.sample(nav.nearest(x, y)).name);
+    dirty = true;
+    return daily;
+  });
+  return dailyLoading;
+}
+function dailyClock() {
+  if (ride?.trip) return ride.trip.minute * 60;
+  if (state.light === "time" && timeMachine?.active) return localSeconds(timeMachine.instant);
+  if (state.light === "live") return localSeconds(Date.now());
+  const hour = { morning: 8, golden: 17, evening: 18, night: 23, blueHourEmber: 20 }[state.light] ?? 12;
+  return hour * 3600 + streetTime;
+}
+function followNeighbor(resident, i, elapsed) {
+  const leg = resident.legs[i], mode = leg.bus ? "drive" : "walk";
+  const path = travelPath(leg, elapsed);
+  const route = { legs: [{ points: leg.line.points }], resident, bus: leg.bus };
+  tripPaths.set(route, path);
+  return startTrip({ route, mode, day: "weekday", minute: ((leg.start + elapsed) / 60) % 1440 });
+}
+function showDaily(hit) {
+  if (ride) getOut();
+  closeDetails();
+  closeTurnMenu();
+  if (trips.visible) trips.close();
+  openWardrobe(false);
+  offerCars(false);
+  commute?.close();
+  if (network.mode) setNetwork("");
+  if (utilities.mode) setUnderground("");
+  $("views").open = false;
+  if (!daily) dailyLoading = null;
+  dailyPanel.open(hit);
+}
+
 // Bikes take the simulated bikes' streets and lanes. Everyone else takes the City's street lines.
 const TRIP_TOOLS = {
   bike: async () => {
@@ -1284,7 +1336,7 @@ const TRIP_TOOLS = {
     return { router: createRouter(bikeGraph(bikes)), follow: (route) => bikePath(route, bikes, paths, walls) };
   },
   street: async () => {
-    const router = createRouter(await dataFile("walk/commute-graph.json.gz?v=@@COMMUTE@@")), surfaces = createSurfaces(streets);
+    const router = createRouter(await dataFile("walk/commute-graph.json.gz?v=@@COMMUTE@@")), surfaces = travelSurfaces;
     return { router, follow: (route) => buildPath(route, { surfaces, inside: walls.inside }) };
   },
 };
@@ -1323,7 +1375,7 @@ async function startTrip({ route, mode, day, minute }) {
   held.clear();
   const trip = createCommute(path, { mode, day, minute });
   ride = {
-    car: true, trip, route, target: { route: "" }, seat: walker.view === "first", orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
+    car: true, trip, route, target: { route: "" }, resident: route.resident, seat: !route.resident && walker.view === "first", orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
     turn: 0, rolled: 0, still: 0, wait: 0, bike: createBikeState(), dawn: tripInstant(Date.now(), day, minute),
     before: { light: state.light, cars: cars && { day: cars.day, minute: cars.minute, seed: cars.seed } },
     self: { x: 0, y: 0, size: mode === "drive" ? 15.5 : mode === "bike" ? 6 : 2 }, cars: true, failed: false,
@@ -1331,7 +1383,11 @@ async function startTrip({ route, mode, day, minute }) {
   document.body.dataset.riding = "commute";
   $("carPanel").hidden = true;
   if (cars) cars.choose(null);
-  if (mode === "drive") city.add((ownCar ??= commuteCar()).group);
+  if (route.bus) {
+    coach ??= dailyBus({ sky: lighting.windowSky, field: () => avenue?.field });
+    city.add(coach.group);
+    ride.eye = 6;
+  } else if (mode === "drive") city.add((ownCar ??= commuteCar()).group);
   tripSky = ride.dawn;
   state.light = "time";
   syncLighting();
@@ -1393,8 +1449,8 @@ function advanceTrip(dt) {
   if (trip.mode === "drive") {
     ride.rolled += seconds ? drawnSpeed("drive", speed, rate) * dt : 0;
     ride.turn += (clamp(turn * 150, -200, 200) - ride.turn) * Math.min(1, dt * 7);
-    $("carRig").toggleAttribute("hidden", !ride.seat);
-    if (ride.seat) showDashboard(seconds ? speed / 1.467 : 0);
+    $("carRig").toggleAttribute("hidden", !ride.seat || !!ride.route.bus);
+    if (ride.seat && !ride.route.bus) showDashboard(seconds ? speed / 1.467 : 0);
   } else {
     motion = stepMotion({ ...motion, steering: true, arriving: false, drive: 0, feet: null, rise: 0 }, { x, y, yaw: heading, dt });
     motion = { ...motion, heading, speed: Math.min(motion.speed, drawnSpeed(trip.mode, Infinity, 1)) };
@@ -1418,7 +1474,9 @@ function advanceTrip(dt) {
   if (performance.now() > (ride.told ?? 0) || trip.arrived !== ride.arrived) {
     ride.told = performance.now() + 180;
     ride.arrived = trip.arrived;
-    commute?.update(tripStatus(trip, { seat: ride.seat, slowed: ride.wait > 0.12, traffic: ride.traffic }));
+    const status = tripStatus(trip, { seat: ride.seat, slowed: ride.wait > 0.12, traffic: ride.traffic });
+    if (ride.resident) dailyPanel.update(status);
+    else commute?.update(status);
   }
 }
 // A control acts at once, even on a trip that has come to rest.
@@ -1436,6 +1494,8 @@ function tripView() {
   });
 }
 function endTrip(message, dropOff) {
+  if (ride.resident) dailyPanel.close();
+  coach?.group.removeFromParent();
   const { pose, yaw, before } = ride;
   ride = null;
   delete document.body.dataset.riding;
@@ -1478,6 +1538,12 @@ function seeTraveler(s, wet) {
   if (roll) cam.rotateZ(roll);
 }
 function seeOwnCar() {
+  if (ride.route.bus) {
+    coach.group.visible = !ride.seat;
+    coach.place(ride.pose, ride.route.bus, terrain);
+    if (ride.seat) return seatRide(cam, ride);
+    return frameRide(cam, ride, null, innerWidth, innerHeight);
+  }
   ownCar.group.visible = !ride.seat;
   ownCar.place(ride.pose, ride.rolled, !ride.trip.paused && ride.trip.pose.speed < 4, timedLook?.nightFactor ?? 0);
   if (ride.seat) return seatRide(cam, ride);
@@ -1558,6 +1624,26 @@ const neighbors = neighborhood(OC_NEIGHBORS, (town, air) => Promise.all([
   townTexture(town.picture),
 ]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).finally(() => { dirty = true; }));
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
+let flights, airTime = 0, airWait = 0, flightIndex = 0;
+function endFlyby() {
+  if (ride?.preview) {
+    delete ride.preview;
+    drone.group.visible = true;
+    $("spotFlight").textContent = "Spot flight";
+    $("spotFlight").setAttribute("aria-pressed", "false");
+    dirty = true;
+  }
+}
+function spotFlight() {
+  if (!ride?.drone || state.plain || !$("airTraffic").checked) return;
+  if (ride.preview) return endFlyby();
+  ride.preview = flyby(flightIndex++);
+  $("spotFlight").setAttribute("aria-pressed", "true");
+  $("spotFlight").textContent = "End flyby";
+  notice("Simulated flyby · " + fleet[ride.preview.event.type].name, 3000);
+  canvas.focus({ preventScroll: true });
+  dirty = true;
+}
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
@@ -1654,6 +1740,7 @@ function flyOff(illustrate = true) {
 }
 function droneView() {
   if (!ride?.drone) return;
+  endFlyby();
   ride.seat = !ride.seat;
   ride.orbit = ride.elevation = 0;
   $("droneView").textContent = ride.seat ? "Outside view" : "Drone's camera";
@@ -1666,7 +1753,11 @@ function advanceDrone(dt) {
   const typing = document.activeElement?.matches?.("input, select, textarea");
   roofs.update(solids, before.x, before.y);
   below.update(before.x, before.y).catch(console.error);
-  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey);
+  if (ride.preview) {
+    ride.preview.age += dt;
+    if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
+  }
+  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
   if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
@@ -1679,7 +1770,11 @@ function advanceDrone(dt) {
     ride.edge = false;
     ride.road = road.dist;
   }
-  if (next.capped && !before.capped) notice("400 ft up, the usual legal limit for a drone.");
+  if (!ride.highNotice && next.z > CEILING + survey(next.x, next.y).land) {
+    ride.highNotice = true;
+    notice("High flight is simulated. Hold Shift to climb faster.");
+  }
+  if (next.capped && !before.capped) notice(AIR_CEILING + " ft · top of the simulated airspace.");
   ride.craft = next;
   ride.pose = { at: [next.x, next.y] };
   // The view turns with the drone. After a look around, it swings back behind once you fly on.
@@ -1703,6 +1798,11 @@ function advanceDrone(dt) {
 }
 const poseNormal = new T.Vector3();
 function poseDrone() {
+  const enabled = !state.plain && $("airTraffic").checked && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
+  $("spotFlight").hidden = !enabled;
+  if (!enabled) endFlyby();
+  drone.group.visible = !ride.preview;
+  if (ride.preview) return frameFlight(cam, ride.preview);
   const d = ride.craft, spot = survey(d.x, d.y), { floor } = column(spot, d.z);
   if (floor === spot.land && terrain.enabled) terrain.normalAt(d.x, d.y, poseNormal);
   else poseNormal.set(0, 1, 0);
@@ -1721,6 +1821,7 @@ function poseDrone() {
   cam.lookAt(target[0], target[2], -target[1]);
 }
 function landDrone(message, dropOff) {
+  endFlyby();
   const { pose, yaw, orbit } = ride;
   ride = null;
   drone.group.removeFromParent();
@@ -2366,6 +2467,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     squareLamps(g, streets.lights);
   }
   if (plaza) pavePlaza(g, plaza, nextMats);
+  if (detail && new URLSearchParams(location.search).get("wear") !== "0")
+    serviceFinish(g, x, y, innerWidth < 700, () => { dirty = true; });
   // Capture only the pavement meshes. The shared AO canvas still belongs
   // to the visible block until this one is ready to take its place.
   const pavement = { children: g.children.slice(), userData: g.userData };
@@ -2699,6 +2802,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
+  deckPatch = previousStep = null;
   courtMesh = nextBankRows?.has(domeStop.row) ? h.getObjectByName("MIT · Killian Court") : null;
   if (courtMesh) courtMesh.geometry.computeBoundingBox();
   if (domeOrbit()) finishCrown(courtMesh);
@@ -3718,6 +3822,7 @@ function draw() {
     else if (ride.trip) ride.trip.mode === "drive" ? seeOwnCar() : seeTraveler(s, wet);
     else if (ride.rider) seeTraveler(s, wet);
     else if (ride.seat) seatRide(cam, ride);
+    else if (ride.pose.service) frameResponse(cam, ride, cameraReach, innerWidth, innerHeight);
     else frameRide(cam, ride, null, innerWidth, innerHeight);
   } else if (ride?.pose) {
     cam.near = STREET_NEAR;
@@ -3766,7 +3871,7 @@ function draw() {
       cam.updateProjectionMatrix();
     }
     const riding = bikeActive();
-    const eyeY = standingHeight(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
+    const eyeY = standingHeight(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT) - sink;
     cam.up.set(0, 1, 0);
     if (kaiju) {
       if (cam.view?.enabled) cam.clearViewOffset();
@@ -3819,7 +3924,12 @@ function draw() {
     const dim = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.6 : 0);
     crews.update(cam, riverClock(), dim);
     sails.update(cam, riverClock(), riverNow, dim);
+    if ($("launches").checked) {
+      launches ??= yachtTraffic(city, pocket.matches);
+      launches.update(cam, riverClock());
+    }
   } else if (crews) crews.group.visible = sails.group.visible = false;
+  if (launches && (!rowing || !$("launches").checked)) launches.group.visible = false;
   const pool = district?.poolTime;
   if (pool) {
     pool.value = streetTime;
@@ -3844,8 +3954,9 @@ function draw() {
   const nearRiver = acrossTheRiver(cx, cy, roof);
   const overRiver = nearRiver && !!boston;
   const farther = farCity(s);
-  const far = nearRiver ? bostonFar() : ride?.drone || kaiju ? droneRange() + 500 :
+  const groundFar = nearRiver ? bostonFar() : ride?.drone || kaiju ? droneRange() + 500 :
     state.plain || roof ? 1450 : farther ? streetRange() + 500 : 2200;
+  const far = ride?.drone ? Math.hypot(groundFar, Math.max(0, Math.ceil(cam.position.y / 100) * 100 - 400)) : groundFar;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
@@ -3872,6 +3983,8 @@ function draw() {
     const thin = !ride?.drone ? 0.0004 : innerWidth < 700 ? 0.00024 : 0.00013;
     city.fog.density += (Math.min(city.fog.density, thin) - city.fog.density) * out;
   }
+  if (ride?.drone && cam.position.y > 400)
+    city.fog.density = Math.min(city.fog.density, .88 / cam.position.y);
   if (overRiver) boston.update(city.fog.density, airy);
   neighbors.update({
     x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
@@ -3882,27 +3995,59 @@ function draw() {
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
   if (timedLook && Math.hypot(cx - timedLook.x, cy - timedLook.y) > (ride?.trip ? 1000 : 30)) applyLighting();
+  const airOn = !state.plain && !utilities.mode && !network.mode && !(trains?.visible && trains.xray) && $("airTraffic").checked;
+  if (airOn) {
+    flights ??= airTraffic(city, pocket.matches);
+    flights.group.visible = true;
+    const night = timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0);
+    flights.update(cam, airTime, city.fog.color, night, wet ? 1 : 0, ride?.preview);
+  } else if (flights) flights.group.visible = false;
   const tile = shadowTile(cx, cy);
   if (tile[0] !== shadowCenter[0] || tile[1] !== shadowCenter[1]) {
     shadowCenter = tile;
     shadowAt(...tile);
   }
+  wildMotion = false;
+  if (!localView && !roof && !state.plain && !utilities.mode && !network.mode &&
+      !(trains?.visible && trains.xray) && $("wildlife").checked) {
+    fauna ??= wildlife(city, pocket.matches);
+    wildMotion = fauna.update(cam, streetTime, terrain, animalTime ?? animalClock(state.light), river?.visible) > 0;
+  } else if (fauna) fauna.group.visible = false;
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
-  const moving = !!(longView || pool) && !roof && !state.plain && !utilities.mode && !network.mode &&
+  const moving = !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
-  streetMotion = !!longView && moving;
+  if (moving && !dailyLoading) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
+  streetMotion = !!(longView || daily) && moving;
+  const dog = onFoot() && !kaiju && !fall && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
+  if (dog || streetMotion) {
+    companions ??= dogs(city, pocket.matches);
+    companions.begin();
+    if (dog) {
+      const yaw = thirdPerson() ? -motion.heading : -state.yaw;
+      const grip = thirdPerson() ? person.grip :
+        [s.x - .56 * Math.cos(yaw), standingHeight(s.x, s.y) + 2.63, -s.y + .56 * Math.sin(yaw)];
+      companions.add({ x: s.x, y: s.y, yaw, ground: standingHeight(s.x, s.y), h: thirdPerson() ? footing.to : 0,
+        effort: motion.effort, fade: 1, grip }, -1, dog,
+        { cam, height: standingHeight, reach: cameraReach, time: motion.time }, !thirdPerson());
+    }
+  } else if (companions) companions.group.visible = false;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, simulatedBikes: riders.shown, walker: chasing() || ride?.trip || ride?.rider ? [s.x, s.y] : null };
+    areas.dogFor = dogFor;
+    areas.onDog = (point, id, breed) => companions.add(point, id, breed, {
+      cam, height: (x,y) => terrain.elevationAt(x,y), reach: cameraReach, time: streetTime,
+    });
     life ??= streetsideLife(city, pocket.matches);
-    life.update(cam, streetTime, areas);
-    if (!$("buses").checked && !carsShown() && !ride?.trip) {
+    life.update(cam, streetTime, { ...areas, daily, clock: dailyClock(), omit: ride?.resident?.id });
+    if (longView && !$("buses").checked && !carsShown() && !ride?.trip) {
       traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
       traffic.update(cam, streetTime, areas);
     }
   }
+  if (dog || streetMotion) companions.finish();
   if (!streetMotion && life) life.group.visible = false;
-  if ((!streetMotion || $("buses").checked || carsShown() || ride?.trip) && traffic) traffic.group.visible = false;
+  if ((!longView || !streetMotion || $("buses").checked || carsShown() || ride?.trip) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life?.userData, terrain, previousMaterials);
@@ -4011,20 +4156,22 @@ function followWalker(s) {
     const group = new T.Group();
     group.name = "Your character";
     city.add(group);
-    person = { group, draws: figureBatch(group, true, "Your character") };
+    person = { group, grip: [], draws: figureBatch(group, true, "Your character") };
   }
-  const role = riding ? "bike" : "walk";
-  const look = costumed && !riding ? beaver : walker.look;
+  const neighbor = ride?.resident;
+  const role = riding ? "bike" : neighbor?.role ?? "walk";
+  const look = neighbor ? neighbor.id : costumed && !riding ? beaver : walker.look;
   if (person.look !== look || person.role !== role) {
     person.figure?.geometry.dispose();
-    Object.assign(person, { look, role, figure: streetFigure(role, 0, true, false, look) });
+    const figure = neighbor ? streetFigure(role, (neighbor.id * 37) % 31 + 97, true) : streetFigure(role, 0, true, false, look);
+    Object.assign(person, { look, role, figure });
   }
   person.group.visible = view.fade > 0;
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
-    x: s.x, y: s.y, ground: base, h: lift, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
-    ...(riding ? {
+    x: s.x, y: s.y, ground: base - sink, h: lift, grip: person.grip, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
+    ...(neighbor ? { travel: trip.pose.travel ?? trip.pose.d, effort: trip.arrived ? 0 : trip.pose.effort ?? 1 } : riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
     } : {
@@ -4032,6 +4179,79 @@ function followWalker(s) {
     }),
   }, 0, true, person.figure);
   person.draws.finish();
+}
+// Test only free movement, after steering and jump physics, in either view.
+// Keep a small patch of the illustrated dock boards above the river. Never
+// probe moving objects, boats or the water mesh for solid footing.
+let travelSurfaces, recovery, deckPatch, previousStep, fall, ripple, sink = 0;
+function dryDeck(x, y) {
+  // A few road centerlines (including Alewife Brook) outlast their GIS pavement.
+  if (nav.nearest(x, y, { maxDist: 4 })) return true;
+  if (!solids || state.plain || !state.districts || !river?.visible) return false;
+  const h = terrain.waterAt?.(x, y) ?? 0;
+  if (deckPatch?.root !== solids || !deckPatch.surface.contains(x, y))
+    deckPatch = { root: solids, surface: levelSurfaces([solids], x, y, h) };
+  return (deckPatch.surface.under(x, y, h + 2) ?? -Infinity) > h - 4.35;
+}
+function stopAtWater() {
+  setWalk(false);
+  clearTurn();
+  clearBike();
+  motion = createMotion();
+  footing.newBlock(true);
+  yawAhead = swing = orbit = 0;
+}
+function resetWater() {
+  previousStep = fall = null;
+  sink = 0;
+  if (ripple) ripple.visible = false;
+}
+function checkWater(dt) {
+  if (kaiju || (!onFoot() && !cycling())) return resetWater();
+  const s = at(), docks = !state.plain && state.districts;
+  // A new map selection or view takes priority over a pending recovery.
+  if (fall && (s.x !== fall.x || s.y !== fall.y)) resetWater();
+  if (!fall) {
+    if (motion.feet !== null) { previousStep = null; return; }
+    const from = previousStep;
+    if (from && from.x === s.x && from.y === s.y && from.docks === docks) return;
+    const hit = recovery.entry(from, s, docks);
+    if (!hit) { previousStep = { x: s.x, y: s.y, docks }; return; }
+    const land = recovery.ashore(hit, from);
+    if (!land) return;
+    stopAtWater();
+    foot = [hit.x, hit.y];
+    const level = (terrain.waterAt?.(...foot) ?? 0) - (river?.visible ? 4.5 : .13);
+    const depth = standingHeight(...foot) - level + (cycling() ? BIKE_EYE_HEIGHT : WALK_EYE_HEIGHT) - .6;
+    fall = { ...hit, land, level, depth, elapsed: 0 };
+  }
+  dirty = true;
+  fall.elapsed += dt;
+  if (!reducedMotion.matches && fall.elapsed < .84) {
+    sink = Math.min(fall.depth, 16.1 * fall.elapsed ** 2);
+    if (sink > fall.depth - 5) {
+      if (!ripple) {
+        ripple = new T.Mesh(new T.RingGeometry(.87, 1, 40), new T.MeshBasicMaterial({
+          color: 0xd5f4fc, transparent: true, depthWrite: false, side: T.DoubleSide,
+        }));
+        ripple.rotation.x = -Math.PI / 2;
+        city.add(ripple);
+      }
+      ripple.visible = true;
+      ripple.position.set(fall.x, fall.level + .11, -fall.y);
+      ripple.scale.setScalar(.7 + fall.elapsed ** 2 * 6);
+      ripple.material.opacity = .85 * (1 - fall.elapsed / .84);
+    }
+    return;
+  }
+  stopAtWater();
+  foot = fall.land;
+  state.yaw = Math.atan2(foot[0] - fall.x, foot[1] - fall.y);
+  pos = nav.nearest(...foot, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
+  focusB = null;
+  resetWater();
+  if (Math.hypot(foot[0] - anchor[0], foot[1] - anchor[1]) > stride) loadBlock().catch(error);
+  notice("You fell in! Back on dry land nearby.", 3200);
 }
 // Walk with WASD, run with Shift and jump with Space, in either view.
 function controlWalker(dir, dt) {
@@ -4130,6 +4350,7 @@ function moveKaiju(dt) {
 }
 function jumpWalker() {
   if (kaiju) return inkBlast();
+  if (fall) return;
   if (motion.x === null) motion = { ...stepMotion(motion, { ...at(), yaw: state.yaw, dt: 0 }) };
   const { x, y } = at();
   motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0));
@@ -4348,7 +4569,7 @@ function towardDock(feet) {
 }
 const stepTolerance = .0001;
 function step(feet) {
-  if(placeBusy||localStep(feet))return;
+  if(fall||placeBusy||localStep(feet))return;
   if (!$("turns").hidden) closeTurnMenu();
   // During acceleration the first frame can ask for less than the
   // distance we use to detect a dead end. Let the next frame move us.
@@ -4401,7 +4622,7 @@ function step(feet) {
 // Held keys and the wheel move relative to the camera, not the street.
 const farthest = 700; // ft from any mapped street
 function roam(dir, feet) {
-  if (placeBusy) return;
+  if (placeBusy || fall) return;
   if (localView) {
     const way = alongPath(localView.path, localView.d, dir);
     if (way) localStep(way * feet, false);
@@ -4664,7 +4885,9 @@ function frame() {
     }
   }
   if(localView?.animate(dt))dirty=true;
-  if (bikeActive() && !meetup?.waiting) {
+  if (fall && (onFoot() || cycling())) {
+    held.clear();
+  } else if (bikeActive() && !meetup?.waiting) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
     if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
     const s = at(),
@@ -4773,16 +4996,27 @@ function frame() {
   }
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
-  if (!localView && (streetMotion || poolMotion) && !document.hidden && !reducedMotion.matches) {
+  if (!localView && (streetMotion || poolMotion || wildMotion) && !document.hidden && !reducedMotion.matches) {
     // An empty frustum must still advance until the next passer-by arrives.
-    const afloat = Math.min(crews?.group.visible ? crews.nearest : Infinity, sails?.group.visible ? sails.nearest : Infinity);
-    const interval = afloat < 400 ? 1 / 30 : poolMotion || life?.active || traffic?.group.visible || afloat < Infinity ? 1 / 18 : .4;
+    const afloat = Math.min(crews?.group.visible ? crews.nearest : Infinity, sails?.group.visible ? sails.nearest : Infinity,
+      launches?.group.visible ? launches.nearest : Infinity);
+    const interval = afloat < 400 ? 1 / 30 : poolMotion || wildMotion || life?.active || traffic?.group.visible || afloat < Infinity ? 1 / 18 : .4;
     streetTime += dt;
     streetWait += dt;
     if (streetWait >= interval) dirty = true;
     if (dirty) streetWait = 0;
   }
+  // Check the sky infrequently when no aircraft is in view. A passing
+  // flight must not make a stationary street view render continuously.
+  if (!document.hidden && !localView && !reducedMotion.matches) {
+    airTime += dt;
+    if (flights?.group.visible && (airWait += dt) >= (flights.active ? 1 / 18 : .4)) {
+      airWait = 0;
+      if (flights.active || flights.inFrame(cam, airTime)) dirty = true;
+    }
+  }
   moveWalker(dt);
+  checkWater(dt);
   if (meetup?.frame(dt)) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
   if (summerBudget && summerBudget.sample(performance.now(), dirty && !document.hidden &&
@@ -4896,15 +5130,19 @@ function syncPrecipitation(kind) {
 // Time Machine its own month and hour, and Live the weather and the USGS gauge.
 let riverNow, riverKey, riverGauge, riverAsked = 0;
 // Crews follow the same clock, running on from the hour of the chosen light.
+let launches = null;
 let crews = null, sails = null, riverLight, riverHour, riverSeconds = 0, riverSince = 0;
 const riverClock = () => riverSeconds + streetTime - riverSince;
 function syncRiver() {
   const isLive = state.light === "live";
+  animalTime = animalClock(state.light, timedLook ? tripSky ?? timeMachine.instant : isLive ? new Date() : null);
   riverNow = timedLook ? liveRiver(tripSky ?? timeMachine.instant) : isLive ? liveRiver(new Date(), liveLook?.wind, riverGauge) : lookConditions(state.light);
   if (riverLight !== state.light || (timedLook ? Math.abs(riverNow.hour - riverHour) > 0.02 : isLive && Math.abs(riverNow.hour * 3600 - riverClock()) > 90)) {
     riverHour = riverNow.hour;
     riverSeconds = riverHour * 3600;
     riverSince = streetTime;
+    airTime = timedLook || isLive ? riverSeconds + new Date(timedLook ? tripSky ?? timeMachine.instant : Date.now()).getUTCSeconds()
+      : presetStart(riverHour);
   }
   riverLight = state.light;
   const key = [riverNow.wind.toFixed(1), Math.round(riverNow.from), riverNow.flow].join();
@@ -5011,6 +5249,8 @@ function showMode() {
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
   $("activity").disabled = state.plain;
+  $("airTraffic").disabled = state.plain;
+  $("wildlife").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -5588,6 +5828,10 @@ function pick(x, y) {
   if(network.pick(ray))return;
   const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
   const walls = ray.intersectObject(solids, true);
+  if (dailyPanel && !ride && !state.roof && !state.plain && !utilities.mode && !network.mode) {
+    const neighbor = life?.pick(ray, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
+    if (neighbor) return showDaily(neighbor);
+  }
   if (!state.roof && !network.mode && !utilities.mode && inventory) {
     const record = treeHit(ray, trees, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
     if (record !== undefined) {
@@ -5665,6 +5909,18 @@ function controls(locate) {
     history.pushState(null, "", url);
     visit(url.searchParams);
   }
+  const wildlifeMenu = $("wildlifeStops");
+  for (const stop of wildlifeStops) wildlifeMenu.add(new Option(stop.name, stop.id));
+  wildlifeMenu.onchange = () => {
+    const id = wildlifeMenu.value;
+    wildlifeMenu.value = "";
+    $("views").open = false;
+    $("wildlife").checked = true;
+    $("views").querySelector("summary").focus();
+    if (id === "rat") chooseSky("blueHourEmber");
+    else if (animalTime && (animalTime.hour < 7 || animalTime.hour >= 16)) chooseSky("day");
+    visitStop("#wildlife=" + id);
+  };
   const tour = $("districtStops");
   for (const stop of districtStops) tour.add(new Option(stop.name, stop.id));
   tour.onchange = () => {
@@ -5820,6 +6076,17 @@ function controls(locate) {
       return { label: label || P[lot][2], x, y, street: splitAddress(label || "").street, nearby, elsewhere };
     });
   }
+  if ($("dailyPanel")) {
+    dailyPanel = createDailyPanel($("dailyPanel"), {
+      start: followNeighbor, load: loadDaily, now: dailyClock, change: steerTrip,
+      end: () => { if (ride?.resident) getOut(); },
+      nearby: () => life?.group.visible ? life.residents : [],
+    });
+    $("dailyOpen").onclick = e => {
+      e.preventDefault();
+      showDaily();
+    };
+  }
   if ($("commute")) {
     commute = createCommutePanel($("commute"), {
       search: commutePlaces,
@@ -5839,6 +6106,8 @@ function controls(locate) {
       camera: tripView,
     });
     $("commuteOpen").onclick = (e) => {
+      if (ride?.resident) getOut();
+      dailyPanel?.close();
       e.preventDefault();
       // Clear whatever else uses the left side, or hides the form.
       closeDetails();
@@ -6109,7 +6378,11 @@ function controls(locate) {
       } else if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
       else {
         const feet = clamp(-e.deltaY * 0.065, -24, 24);
-        roam(bearing(new Set(["w"]), state.yaw), feet);
+        if (!recovery || fall) return;
+        wheelStep(at(), feet, d => roam(bearing(new Set(["w"]), state.yaw), d), start => {
+          previousStep = start;
+          checkWater(0);
+        });
       }
       dirty = true;
     },
@@ -6505,6 +6778,8 @@ function controls(locate) {
   $("flyDrone").onclick = $("carDrone").onclick = flyOff;
   $("droneLand").onclick = () => getOut("Back on foot.");
   $("droneView").onclick = droneView;
+  $("spotFlight").onclick = spotFlight;
+  $("airTraffic").onchange = () => { dirty = true; };
   for (const pad of $("dronePads").children) {
     const knob = pad.firstElementChild, side = pad.dataset.stick;
     const move = (e) => {
@@ -6531,6 +6806,23 @@ function controls(locate) {
   }
   $("carOffersOff").onclick = () => offerCars(false);
   $("carRide").onclick = () => getIn(cars.chosen);
+  for (const button of $("responseRides").querySelectorAll("button")) {
+    button.onclick = () => {
+      if (!carsShown() || ride || state.light === "time") return;
+      const role = button.dataset.service, [minute, x, y] = responseSamples[role];
+      setCarTime("weekday", minute, true);
+      cars.update(x, y, 0, false, cam);
+      const offer = cars.offers(x, y).find(({ o }) => o.car.service === role);
+      if (!offer) return notice("That example trip is no longer available.");
+      getIn(offer.o);
+      if (ride?.car) {
+        seatView(false);
+        // Look back under the Chestnut Street canopy at the start of the engine trip.
+        ride.orbit = role === "fire" ? 2.91 : 0.27;
+        if (role === "fire") ride.elevation = -0.18;
+      }
+    };
+  }
   $("carOut").onclick = () => getOut("Back on foot.");
   $("quadBoard").onclick = boardQuad;
   $("quadOut").onclick = () => getOut("Back on Riverside's dock.");
@@ -6630,7 +6922,8 @@ function controls(locate) {
       if (chosen && districtStudy(chosen)) describe(chosen);
     }).catch(error);
   };
-  $("activity").onchange = () => { dirty = true; };
+  $("wildlife").onchange = () => { dirty = true; };
+  $("activity").onchange = $("launches").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);
@@ -6875,6 +7168,8 @@ async function start() {
       return state.plain || !westNear(x, y) ? end : annex.move(x, y, end[0] - x, end[1] - y);
     },
   };
+  travelSurfaces = createSurfaces(streets);
+  recovery = waterRecovery({ water, surfaces: travelSurfaces, blocked: walls.inside, supported: dryDeck });
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
@@ -6909,6 +7204,16 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    if (loc.startsWith("wildlife=")) {
+      const url = new URL(location.href);
+      const habitat = enterHabitat(loc.slice(9), state, url);
+      if (habitat) {
+        $("wildlife").checked = true;
+        if (url.href !== location.href) history.replaceState(null, "", url);
+        // goPoint refreshes the controls and rebuilds the block once.
+        return goPoint(habitat.x, habitat.y, { stop: habitat });
+      }
+    }
     if (loc === "dome") return goPoint(domeStop.x, domeStop.y, { stop: domeStop });
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
@@ -6929,6 +7234,9 @@ async function start() {
       if (publicArt.there(asked.item)) showArtCard(publicArt.withNeighbors(asked.item));
       else notice("Not here yet on the date you chose.");
       return;
+    }
+    if (loc === "yacht-club") {
+      return goPoint(7485, -6580, { stop: { focus: [7470, -6910], yaw: 3.18, tilt: .045 } });
     }
     if (loc === "riverbend") return goPoint(-3716.99, -1971.95, { riverbend: true });
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);

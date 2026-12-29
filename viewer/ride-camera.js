@@ -21,7 +21,7 @@ export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, pane
   const dy = sheet ? Math.max(0, height - panel.top - 100) / 2 : 0;
   cam.setViewOffset(width, height, -dx, dy, width, height);
   const range = zoom * (rail ? 125 : 72) * (sheet ? 1.25 : 1);
-  const pitch = Math.max(0.18, Math.min(1.48, (depth > 0 ? 1.22 : 0.56) + elevation));
+  const pitch = Math.max(pose.service === "fire" ? 0.04 : 0.18, Math.min(1.48, (depth > 0 ? 1.22 : 0.56) + elevation));
   const back = Math.cos(pitch) * range;
   cam.position.set(
     x - Math.sin(yaw + orbit) * back,
@@ -29,6 +29,22 @@ export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, pane
     -y + Math.cos(yaw + orbit) * back,
   );
   cam.lookAt(x, lift + 6, -y);
+}
+
+// Lower chase angle for the responder previews. Keep the vehicle in
+// front of walls and trunks, then ease back to the requested zoom.
+export function frameResponse(cam, ride, reach, width, height) {
+  const [x, y] = ride.pose.at;
+  const frame = (amount) => frameRide(cam, {
+    ...ride, zoom: ride.zoom * .76 * amount, elevation: ride.elevation - .34,
+  }, null, width, height);
+  frame(1);
+  const dx = cam.position.x - x, dy = -cam.position.z - y;
+  const free = reach(x, y, dx, dy), last = ride.near ?? 1;
+  ride.near = Math.min(free, last + (1 - last) * .05);
+  // Avoid pushing the camera into the rear of the vehicle.
+  const safety = ride.pose.service === "fire" ? 16 : 13;
+  if (ride.near < .995) frame(Math.min(1, Math.max(safety / Math.hypot(dx, dy), ride.near)));
 }
 
 // Follow the visitor's boat from astern, or look out from the bow seat. `duck`
