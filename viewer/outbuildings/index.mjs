@@ -6,7 +6,7 @@ import { current } from "../homes/identity.mjs";
 import { planes, wallFrame } from "../homes/frame.mjs";
 import { edges, panels } from "./finish.mjs";
 import { opening } from "./opening.mjs";
-import { pitchedOutbuilding } from "./shape.mjs";
+import { surveyedRoof } from "./shape.mjs";
 import drawings from "./drawings.json" with { type:"json" };
 
 export { roofColor } from "./covers.mjs";
@@ -16,12 +16,12 @@ export function outbuilding(b,lots,model) {
   if (!current || !item || b[2]!=="OUTBLDG" || b[0]!==item[0] || b.business ||
       b.use!=="Residential" || b.sharedSite || b[9] || b[5].length!==1 ||
       b[5][0][0]!==item[1] || b[5][0][1]<94) return;
-  const [,lot,parent,form,angle,drop,sample,ends]=item;
+  const [,lot,parent,form,angle,drop,sample,ends,level]=item;
   const house=lots[lot]?.main;
   if (!house?.residential || house[4]!==parent || house.business ||
       !!model!==(form==="mesh") || !!b[6]!==!!model) return;
-  const shape=drop && pitchedOutbuilding(b,form,angle,drop);
-  if (drop && !shape) return;
+  const {shape,rake}=surveyedRoof(b,form,angle,drop,level) ?? {};
+  if ((drop || level) && !shape) return;
   // Coordinate the accessory structure with the site's ordinary palette,
   // without copying a building record, a dwelling or an entry address.
   const style=frontageStyle(house,"wood");
@@ -29,13 +29,15 @@ export function outbuilding(b,lots,model) {
   const source={
     label:"Outbuilding survey and method",
     url:"https://github.com/burhanazeem/open-cambridge/tree/main/viewer/outbuildings",
-    note:(drop ? "The illustrated "+form+" roof is estimated from the 2021 USGS laser scan. " :
+    note:(level ? "The illustrated "+form+" roof follows the 2021 USGS laser scan. " +
+        "Its peak is "+(level[1]/20).toFixed(2)+" ft above Walk’s terrain. Geometry keeps the City height. " :
+      drop ? "The illustrated "+form+" roof is estimated from the 2021 USGS laser scan. " :
       "The survey uses the 2021 USGS laser scan and the City outline. ") +
       (sample?.[3] ? "Raised details follow City aerials. Their heights are approximate. " : "") +
       (ends ? "The driveway suggests an opening. The panel design and use are uncertain. " : "") +
       "Wall colors and trim are illustrative.",
   };
-  return {shape,style,source,ends,sample,form};
+  return {shape,rake,style,source,ends,sample,form};
 }
 
 export function finishOutbuilding(b,faces,yard,batch,fine,riseAt,next,lines) {
