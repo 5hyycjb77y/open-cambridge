@@ -70,6 +70,7 @@ import { waldenShops } from "./walden-shops.mjs";
 import { riverRental } from "./river-rental.mjs";
 import { convenience } from "./international.mjs";
 import { mainCherry } from "./main-cherry.mjs";
+import { mainBishop } from "./main-bishop.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -144,4 +145,5 @@ export const studies = studiesFor(
   riverRental,
   convenience,
   mainCherry,
+  mainBishop,
 );

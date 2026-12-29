@@ -10,6 +10,8 @@ Checked 2026-12-26. The City of Cambridge GIS [Rooftop Mechanicals](https://www.
 
 ## Matching and display
 
+At [853–863 Main St](../walk.html#F_764640_2957746~row-14155), the 2021 laser returns at the two Main Street eaves give the [Illustrated building](shopfronts/main-bishop.mjs) a shared base of 4.701 ft. Across the 120 fitting returns the median absolute roof height difference falls from 2.49 ft to 0.13 ft. On the opposite Bishop Allen edges the medians fall from 2.32 and 2.39 ft to 0.16 ft each. The west end still differs by 0.62 ft. The five original footprints remain in place. In survey order (4464–4468), the fitted tops are 40.08, 30.49, 40.18, 27.70 and 31.62 ft above that base. Geometry keeps the original placement.
+
 At [29 River St](../walk.html#F_762592_2958257~row-4767), the 2021 scan places the top of fan 3033 at 18.17 ft above Walk's base. The drawing keeps the original footprint and 14.77 ft support. The 2.3 ft survey housing remains the default with districts off.
 
 At [290–294 Concord Ave](../walk.html#F_755033_2965036~row-10795), the 2021 laser returns over fan 7235 cluster at 18.86 feet above the mesh base. The [Walden corner](shopfronts/walden-shops.mjs) uses that lid height with the archived position and 16.66-foot support. The default 0.2-foot cover remains available with districts off.
