@@ -24,6 +24,14 @@ SECTIONS = {
             "west landing": (-37, -31, -34, -27), "west stair": (-42.4, -31, -41.2, -27),
             "roof light": (3, -11, 12, -2), "court": (19, -44, 32, -41),
             "old stair": (18, 7, 31, 12)}),
+    6269: (wall("beginners"),
+           {"east eave": (46, -39, 48, -1), "north landing": (-8, -42, -1, -40),
+            "north approach": (-8, -50, -1, -46), "north path": (-8, -57, -1, -55),
+            "south landing": (-10, 0, -2, 3), "south step": (-10, 4, -2, 5),
+            "south path": (-10, 7, -2, 10), "cupola": (18, -24, 26, -17),
+            "west ridge": (-44, -21, -28, -19.7), "skylight": (-25, -23, -15, -18),
+            "web top": (-39, -86, -36, -84), "web sling": (-42, -89, -33, -80),
+            "web rail": (-42, -89, -33, -80), "web shoulder": (-47, -94, -28, -75)}),
     6361: (wall("eighth"),
            {"canopy": (1, .25, 16, 4.1), "deck": (1, 4.5, 16, 7), "lip": (2, 13, 16, 15),
             "court": (2, 18, 16, 25), "stack": (36.48, -24.4, 40.83, -19.85)}),
@@ -56,8 +64,8 @@ SECTIONS = {
 
 
 def check(i, s, t, z, roof, base, cls):
-    from shady_roofs import sixth, seventh, eighth, flex, classroom, admissions, green, beehive
-    studies = {6195: beehive, 6216: seventh, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth, 6592: green}
+    from shady_roofs import sixth, seventh, eighth, flex, classroom, admissions, green, beehive, beginners
+    studies = {6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth, 6592: green}
     if i == 6551:
         return admissions(s, t, z, roof, cls)
     studies[i](s, t, z, roof)
@@ -83,6 +91,16 @@ def samples(i, name, z, base, roof):
             sample = (z > 3) & (z < 8) if name.endswith(("door", "walk")) else roof
     elif i == 6216:
         sample = roof if name == "roof light" else (z > 3) & (z < 10)
+    elif i == 6269:
+        # Isolate the three levels of the steel frame from the ropes
+        # below and the path under the low eaves from the roof above.
+        if name in ("west ridge", "skylight", "cupola"):
+            sample = (roof & (z > 43)) if name == "cupola" else roof
+        else:
+            low, high = {"east eave": (15, 16.25), "web top": (26, 28),
+                         "web sling": (17, 18.6), "web rail": (21, 22.2),
+                         "web shoulder": (12, 13.1)}.get(name, (4, 9))
+            sample = (z > low) & (z < high)
     elif i == 6361:
         if name == "canopy":
             sample = (z > 18) & (z < 21)

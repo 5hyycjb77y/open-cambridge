@@ -394,3 +394,70 @@ def beehive(s, t, height, roof, write=False):
     ], limit=2)
     section(6195, FOLDER / "beehive-roof.json", BEEHIVE, old, faces, new,
             x, z, h, held, write, remove=remove, add=add)
+
+
+BEGINNERS = [-6700.7158, -2427.4829, .9757, .2192]
+
+
+def beginners(s, t, height, roof, write=False):
+    """Align the 2010 Commons and classroom wing to the four hip slopes."""
+    old, faces = city_mesh(6269, BEGINNERS)
+    assert old.shape == (105, 3) and faces.shape == (189, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 6.66
+    held = (x + .721*z) % 6 < 2
+    # Opposite slopes meet on the center lines of the Commons. The
+    # offset of their intersection from the old apex also puts the
+    # shorter classroom walls back on the City's footprint.
+    panel = np.argmin(np.c_[z + 42.3, -z, 42.5 - x, x], axis=1)
+    take = ~held & (x > 2) & (x < 41) & (z > -39) & (z < -2) & (h < 32)
+    north, south, east, west = [plane(x, z, h, take & (panel == i)) for i in range(4)]
+    axes = np.array([north - south, east - west])
+    peak = np.linalg.solve(axes[:, :2], -axes[:, 2])
+    shift = peak - old[24, :2]
+    assert 1 < shift[0] < 1.4 and .7 < shift[1] < 1
+    aligned = old.copy()
+    aligned[:, :2] += shift
+
+    # Read the square cap independently of the roof beneath it.
+    cap = ~held & (h > 34) & (x > 15) & (x < 30)
+    assert cap.sum() > 30
+    edge = np.maximum(abs(x[cap] - peak[0]), abs(z[cap] - peak[1]))
+    pitch, tip = np.polyfit(edge, h[cap], 1)
+    assert -.75 < pitch < -.55 and 41 < tip < 41.6
+    aligned[24, 2] = tip
+    aligned[25:29, 2] = tip + pitch*np.max(abs(old[25:29, :2] - old[24, :2]))
+
+    # The plane to the west stops above the low eave. Returns through
+    # the glazing include both heights along the same vertical edge.
+    below = ~held & (x > -51) & (x < -46) & (z > -34) & (z < -8) & (h < 14)
+    edge = x[below].max()
+    assert -49.2 < edge < -48.2
+    aligned[[36, 37, 38], 0] = edge
+
+    new = tied_levels(aligned, faces, x, z, h, held, [
+        [50, 51, 52, 53], [54, 55, 59, 61, 63, 64], [99, 36],
+        [97, 100, 7, 11, 13, 17, 6, 9, 12, 15], [2, 4, 20, 22],
+        [33, 35, 39, 40, 43, 47, 48, 67, 69, 73, 75, 77, 83, 85, 87, 91, 93, 95],
+        [37, 38], [41, 101, 34, 96], [8, 10, 14, 16], [0, 3, 18, 21], [29, 30, 31, 32],
+    ])
+    # A horizontal lip along the east wall reaches beyond the sloping
+    # panels. Extend it one foot, leaving its wall and windows below.
+    lip = ~held & (x > new[59, 0]) & (x < 45)
+    assert lip.sum() >= 12 and x[lip].max() > 44.3
+    edge = new[[59, 61]].copy()
+    edge[:, 0] += 1
+    edge[:, 2] = np.median(h[lip])
+    new = np.vstack([new, edge])
+    add = [[59, 105, 106], [59, 106, 61]]
+
+    # Keep the strict common sample check. Account separately for the
+    # narrow strip outside the original model. No returns may be lost.
+    inside = np.isfinite(surface(old, faces, x, z))
+    top = surface(new.round(3), np.vstack([faces, add]), x, z)
+    assert np.isfinite(top).all() and (~inside).sum() == 59
+    extra = held & ~inside
+    print(f"6269, {extra.sum()} held-out points outside the source roof, "
+          f"mean absolute vertical difference {abs(top[extra] - h[extra]).mean():.3f} ft",
+          file=sys.stderr)
+    section(6269, FOLDER / "beginners-roof.json", BEGINNERS, old, faces, new,
+            x[inside], z[inside], h[inside], held[inside], write, add=add)

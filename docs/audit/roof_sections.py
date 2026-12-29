@@ -88,7 +88,9 @@ def section(row, path, wall, old, faces, new, x, z, h, held, write, remove=(), a
         if i < len(old) and np.array_equal(new[i], old[i]):
             continue
         # A null plan coordinate keeps the original double exactly.
-        changed.append([i, *(None if i < len(old) and t == old[i, j] else round(float(t), 3)
+        # The viewer always adds the stored height to the building
+        # base, even for a purely horizontal adjustment.
+        changed.append([i, *(None if j < 2 and i < len(old) and t == old[i, j] else round(float(t), 3)
                              for j, t in enumerate((u, v, level)))])
     record = dict(wall=wall, vertices=changed, remove=list(remove), add=list(add))
     # Score the rounded coordinates actually used by Walk.

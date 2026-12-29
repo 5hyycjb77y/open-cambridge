@@ -2450,3 +2450,73 @@ test("Only the Beehive service screen replaces a mapped fence and the court keep
   assert.ok(front.box.some(([x, y, z, w, h]) => Math.abs(x - 106.38) < 0.012 && Math.abs(y + h - 7.12) < 0.024));
   assert.ok(front.box.some(([x, y, z, w, h]) => Math.abs(x - 119.34) < 0.012 && Math.abs(y + h - 8.53) < 0.075));
 });
+
+test("Beginners and the Commons retain a transparent lantern, stepped wing and two separate paths", () => {
+  const { model, display, study } = rows.get(6269);
+  assert.equal(display.vertices.length, 107 * 3);
+  assert.equal(display.index.length, model.index.length + 6);
+  assert.ok(display.vertices.every(Number.isFinite));
+  const size = dimensions(model);
+  assert.ok(Math.abs(display.vertices[24 * 3 + 2] - size.base - 41.238) < 0.005);
+  // A vertex can move in plan while retaining its original elevation.
+  for (let i = 0; i < model.vertices.length; i += 3)
+    if (model.vertices[i + 2] - size.base > 6) assert.ok(display.vertices[i + 2] - size.base > 6);
+  const stale = { ...model, vertices: Array.from(model.vertices) };
+  stale.vertices[55 * 3] += 0.142;
+  assert.equal(study.displayShape(stale, size), stale);
+  for (const mobile of [false, true]) {
+    const walls = trace(6269, 19, mobile);
+    const cupola = walls.filter((d) => d.f.omit);
+    assert.equal(cupola.length, 4);
+    assert.ok(cupola.every((d) => d.f.base > 31 && d.clearGlass.length === 1 && d.clearGlass[0][3] > 5));
+    const halls = walls.filter((d) => d.f.walkLevel);
+    assert.equal(halls.length, 2);
+    assert.ok(halls.every((d) => d.f.recess && d.glass.filter((g) => g[5] === 3 && g[2] < -2).length === 2));
+    const main = walls.find((d) => d.f.front);
+    assert.equal(main.apron.find((a) => a[3] === "asphalt")[0].length, 8);
+    const cap = main.form
+      .flatMap((r) => r[0])
+      .filter(([x, , z]) => Math.abs(x + 38.77) < 0.001 && Math.abs(z + 85.71) < 0.001);
+    const deck = main.f.rise(-38.77, -85.71) + 0.565;
+    assert.ok(Math.abs(Math.max(...cap.map((q) => q[1])) - deck - 20.514 - 0.342) < 0.002);
+  }
+  for (const [x, y, north] of [
+    [6.619, 0.86, true],
+    [18.019, 1.309, false],
+  ]) {
+    const path = [
+      [x, 16],
+      [x, 9],
+      [x, 5.71],
+      [x, 4.384],
+      [x, 3.13],
+      [x, 2.211],
+    ];
+    checkApproaches(
+      6269,
+      [path, path.toReversed()],
+      [
+        [x, 11],
+        [x + 4.5, 3],
+        [x - 4.5, 3],
+      ],
+      [[x, 2.211, y]],
+      (f) => f.walkLevel && f.bearing > 340 === north,
+    );
+  }
+});
+test("The playground retains the gate between the two mapped fence runs", () => {
+  const { fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[6269, studies[6269]]]);
+  const found = fences.filter(([id, k, , points]) => stationWork(sites, id, k, points));
+  assert.deepEqual(
+    found.map((r) => r[0]),
+    [12372, 16690],
+  );
+  for (const [id, k, , path] of found) {
+    for (const alt of [new Map(), new Map([[6269, studies[6195]]])]) assert.ok(!stationWork(alt, id, k, path));
+    assert.ok(!stationWork(sites, id, "WALL", path));
+    assert.ok(!stationWork(sites, id, k, path.with(-1, path.at(-1) + 1)));
+    assert.ok(!stationWork(sites, id, k, path.slice(2)));
+  }
+});

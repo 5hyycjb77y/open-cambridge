@@ -54,6 +54,7 @@ import { classroom } from "./shady/classroom.mjs";
 import { admissions } from "./shady/admissions.mjs";
 import { administration } from "./shady/green.mjs";
 import { beehive } from "./shady/beehive.mjs";
+import { beginners } from "./shady/beginners.mjs";
 
 const schedule = {
   3438: plaza,
@@ -67,6 +68,7 @@ const schedule = {
   6195: beehive,
   6216: seventh,
   6231: woodStudio,
+  6269: beginners,
   6283: upperSchool,
   6361: eighth,
   6380: flex,
@@ -137,6 +139,7 @@ export function draw(f, p, study) {
 export { schoolFence } from "./fletcher-yard.mjs";
 export { mosesFence, mosesWall } from "./moses-court.mjs";
 export { poolFence } from "./mccrehan-fence.mjs";
+export { beginnersRails } from "./shady/beginners-walk.mjs";
 export { beehiveFence } from "./shady/beehive-yard.mjs";
 export { admissionRails } from "./shady/admissions-walk.mjs";
 export { sixthWall } from "./shady/sixth-court.mjs";
