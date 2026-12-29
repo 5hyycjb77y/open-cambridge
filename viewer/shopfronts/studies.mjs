@@ -11,6 +11,8 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The two-tier canopy faces the courtyard on Hurley.
+  15020: [9120,-3588,9121,-3525],
   // The City address point falls near the east shutter. Face the
   // red canopy and double door at the west end on Charles instead.
   14907: [6656,-3427,6648,-3458],

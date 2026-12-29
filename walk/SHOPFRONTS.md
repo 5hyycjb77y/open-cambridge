@@ -297,6 +297,7 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 
 | Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
 | --- | --- | --- | --- | --- |
+| [14-24 Spring St](../walk.html#F_770055_2959550~row-15020) · 15020 | 526-3 | 18-77 · [11 Hurley exterior views](https://www.biomedrealty.com/properties/11-hurley-st) · 2025-02-25 in street filename | 3.8 / 15.5 | City [address point 13818](../data/addresses.csv) puts 11 Hurley on the opposite wall from Spring. The oblique and close views guide the glazed return, revolving door, name and two offset shades. The high photograph (vertical centre fitted, 3.9 / 10.2 px) shows the end lights, second-storey strip, screened plant and stairs. [Roof comparison](../viewer/commercial-roofs.md) against the 2021 scan. The courtyard follows Walk’s grade. Its planting, the hidden Spring and Second bays and service doors are estimates. |
 
 ## Check a change
 

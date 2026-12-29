@@ -5,7 +5,7 @@ import { ground } from "../neighborhood-east-joinery.mjs";
 import { pivot } from "../neighborhood-joinery.mjs";
 import { rail } from "../district-stonework.mjs";
 import { facing, letters, light } from "./joinery.mjs";
-import { lamp, roofAt, shrub, surface, shutter } from "./shed-parts.mjs";
+import { lamp, planting, roofAt, shrub, surface, shutter } from "./shed-parts.mjs";
 import { arcade, wallSections } from "./arcade.mjs";
 
 const buff = 0xd6cbb1,
@@ -731,8 +731,9 @@ function sixth(f, p) {
     p.box((l + r) / 2, 3.29, 0.32, r - l - 0.29, 0.091, 8.77, 0x514033);
   }
   // Bushes on the terrace, with a lower row near the landing.
-  planting(f, p, 0.88, 41.8, [6.23, 6.72, 5.56, 5.93, 4.76, 5.02, 4.74, 3.79, 3.18]);
-  planting(f, p, 60.61, f.w - 0.82, [4.71, 5.49, 6.06, 5.93, 6.86, 7.09, 6.44]);
+  // The hedge drops beside both rails and stops short of the flight.
+  planting(f, p, 0.88, 41.8, [6.23, 6.72, 5.56, 5.93, 4.76, 5.02, 4.74, 3.79, 3.18], 3.34, 1.41, 3.37);
+  planting(f, p, 60.61, f.w - 0.82, [4.71, 5.49, 6.06, 5.93, 6.86, 7.09, 6.44], 3.34, 1.41, 3.37);
   forecourt(f, p);
   if (f.fine) {
     for (const x of [9.91, 40.48, 66.58, 79.69, 89.71]) {
@@ -744,50 +745,6 @@ function sixth(f, p) {
       p.column(x, base - 0.47, 6.65, 0.66, 0.85, iron);
       p.column(x, base + 12.64, 6.65, 0.89, 0.43, porcelain);
       p.column(x, base + 13.05, 6.65, 1.57, 0.26, iron);
-    }
-  }
-}
-
-// The steps break a deep, clipped hedge. Give each bank a continuous
-// skirt down to its raised soil, with separate, overlapping crowns.
-// Shorten the shrubs adjacent to the rails as in the parking-lot view.
-function planting(f, p, left, right, heights) {
-  const count = heights.length,
-    span = (right - left) / count;
-  const base = 3.34;
-  const dark = 0x364228,
-    leaf = 0x4c6131,
-    shoot = 0x627838;
-  for (let j = 0; j < count; j++) {
-    const x = left + span * (j + 0.5),
-      h = heights[j];
-    const n = f.fine ? 9 : 6,
-      r = span * (j === 0 || j === count - 1 ? 0.517 : 0.614);
-    const point = (i, band, scale) => {
-      const a = ((i + 0.17 * j) * 2 * Math.PI) / n;
-      const t = Math.sin(7 * (i % n) + j * 5 + x * 0.71);
-      const y = base + h * band + 0.24 * t;
-      return [x + r * scale * Math.cos(a), y, 1.41 + scale * (3.37 + 0.39 * t) * Math.sin(a)];
-    };
-    const center = [x + 0.17 * Math.sin(x), base + h + 0.31, 1.51];
-    for (let i = 0; i < n; i++) {
-      const a = point(i, 0.72, 0.94),
-        b = point(i + 1, 0.72, 0.94);
-      p.form(
-        [point(i, 0.018, 0.66), point(i + 1, 0.018, 0.66), b, a],
-        0,
-        (i + j) % 3 ? dark : 0x3e5029,
-        "plan",
-      );
-      if (!f.fine) {
-        p.form([a, b, center], 0, leaf, "plan");
-        continue;
-      }
-      const l = point(i, 0.95, 0.62),
-        r = point(i + 1, 0.95, 0.62);
-      p.form([a, b, r], 0, (i + j) % 2 ? 0x475d2d : leaf, "plan");
-      p.form([a, r, l], 0, (i + j) % 4 ? 0x536a33 : leaf, "plan");
-      p.form([l, r, center], 0, i % 3 ? shoot : 0x597132, "plan");
     }
   }
 }
