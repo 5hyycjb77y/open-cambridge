@@ -164,4 +164,5 @@ export const sources = {
     "https://eckmacneelyarchitects.com/portfolio-item/sixth-grade-building-shady-hill-school/",
   ],
   6361: ["Middle School Courtyard · Shady Hill School", "https://www.shs.org/about/our-campus"],
+  6216: ["Shady Hill · Perry Dean Rogers Partners", "https://www.perrydean.com/shady-hill-upper-school-expansion"],
 };

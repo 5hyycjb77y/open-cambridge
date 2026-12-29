@@ -2009,3 +2009,54 @@ test("Shady Hill VIII slopes toward the court and joins the other half of the br
   assert.ok(Math.abs(b.f.walkLevel(9.29, 6.39) + 4.8531 - 9.611) < 0.01);
   assert.ok(b.f.walkLevel(9.29, 15) < b.f.walkLevel(9.29, 9));
 });
+
+test("Grade VII separates the two west stairs, north recess and south monitor", () => {
+  const { study, model, display } = rows.get(6216);
+  assert.equal(study.surveyBase, 4.6653);
+  assert.equal(model.vertices.length, 228);
+  assert.equal(display.index.length, 402);
+  assert.deepEqual(Array.from(display.index), Array.from(model.index));
+  for (const [i, value] of model.vertices.entries())
+    if (i % 3 !== 2 || (i >= 51 && i < 87)) assert.equal(display.vertices[i], value);
+  const other = { ...model, vertices: Array.from(model.vertices) };
+  other.vertices[68 * 3] += 0.35;
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  const west = [
+      [-47, -29.381],
+      [-42.319, -29.381],
+      [-37.588, -29.381],
+      [-37.254, -29.381],
+    ],
+    field = [
+      [-40, -0.725],
+      [-34.08, -0.725],
+      [-29.147, -0.725],
+      [-27.53, -0.725],
+      [-27.53, -6.194],
+    ];
+  checkApproaches(
+    6216,
+    [field, [...field].reverse(), west, [...west].reverse()],
+    [
+      [-36.5, 1.42],
+      [-41, -26.11],
+      [-27.3, 3.65],
+      [-38.6, -14],
+      [20, 8],
+    ],
+    [],
+  );
+  for (const mobile of [true, false])
+    for (const grade of [true, false]) {
+      const all = trace(6216, 25, mobile, grade),
+        [{ f, glass }] = all;
+      assert.equal(all.filter((a) => a.f.recess).length, 2);
+      assert.equal(glass.filter((g) => g[2] < -2).length, 3);
+      assert.ok(all[0].form.some((a) => a[2] === 0xd7d7d0));
+      assert.equal(all.flatMap((a) => a.column).length, 2);
+      assert.equal(all.flatMap((a) => a.glass).filter((g) => g[5] === 3).length, 4);
+      assert.equal(f.walkLevel(-37.254, -29.381), grade ? 4.37 : 2.976);
+      assert.equal(f.walkLevel(-27.53, -6.194), grade ? 3.885 : 2.893);
+      assert.equal(f.walkLevel(24.86, 8.32), undefined);
+    }
+});
