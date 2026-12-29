@@ -1697,3 +1697,49 @@ test("BB&N separates the two entrances and follows the two arcs around the green
       assert.equal(court.column.filter((b) => b[3] === 2.68).length, 5);
     }
 });
+
+test("the small north building keeps its plan, shallow ridge and open garage-side return", () => {
+  const { display, study, model } = rows.get(7221);
+  const size = dimensions(model);
+  assert.equal(model.vertices.length, 48);
+  assert.equal(display.vertices.length, 54);
+  assert.equal(display.index.length, 96);
+  assert.ok(Math.abs(dimensions(display).h - 27.751) < 0.001);
+  for (const [i, a] of model.vertices.entries()) if (i % 3 !== 2) assert.equal(display.vertices[i], a);
+  const vertices = Array.from(model.vertices);
+  vertices[2] += 0.12;
+  const other = { ...model, vertices };
+  assert.equal(study.displayShape(other, size), other);
+  const steps = [
+    [39.85, 17],
+    [39.85, 0],
+    [40, -3],
+    [40, -14],
+  ];
+  checkApproaches(
+    7221,
+    [steps, [...steps].reverse()],
+    [
+      [43, 6],
+      [39, 10],
+      [36, -4],
+      [37.3, -7],
+    ],
+    [],
+  );
+  for (const mobile of [false, true])
+    for (const grade of [true, false]) {
+      const all = trace(7221, 20, mobile, grade);
+      assert.equal(all.length, 9);
+      const [front] = all;
+      assert.equal(front.sign[0][5], "BB&N");
+      assert.equal(front.f.walkLevel(39.85, 0), grade ? 4.34 : 3.97);
+      assert.equal(front.glass.filter((g) => g[5] === 3 && g[2] < -6).length, 1);
+      const open = all.filter(({ f }) => typeof f.recess === "function");
+      assert.equal(open.length, 2);
+      assert.ok(open.some(({ f }) => f.w < 7 && f.bearing < 90));
+      const garage = all.find(({ f }) => Math.abs(f.w - 24.54) < 0.01);
+      assert.equal(garage.glass.length, 11);
+      assert.equal(garage.box.filter((b) => b[3] === 8.49).length, 5);
+    }
+});

@@ -17,6 +17,14 @@ export const courts = new Map([
       [-6398.1, -2648.9, 4.36, 3.34], [-6402.2, -2649.5, 3.69, 3.14],
     ],
   }],
+  // The bed along the retaining wall above the small parking lot.
+  [7221, {
+    trees: [],
+    shrubs: [
+      [-6420.6, -1752.6, 3, 2.6], [-6418.3, -1750.5, 3.9, 2.7], [-6417, -1747.5, 3.31, 2.8],
+      [-6416.2, -1744.4, 3.73, 3.7], [-6415.5, -1741.1, 2.31, 1.84],
+    ],
+  }],
   // Low screen under the clock and the pair by the BB&N balcony.
   [7047, {
     trees: [],

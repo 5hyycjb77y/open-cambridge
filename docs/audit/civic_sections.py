@@ -24,6 +24,9 @@ SECTIONS = {
             "glass rise": (-117.8, -42.7, -93, -36), "field arc": (-50, -212, -29, -174),
             "light 1": (-192.3, -44.3, -189.7, -41.7), "light 2": (-181.3, -55.3, -178.7, -52.7),
             "light 3": (-164.3, -58.3, -161.7, -55.7), "light 4": (-153.3, -61.3, -150.7, -58.7)}),
+    7221: ((-6417.042, -1737.5233, .4699, .8827),
+           {"parking": (16, 1, 29, 13), "bank": (-13, -45, 31, -37),
+            "entry roof": (2, -4.7, 11, -1.6), "gable": (-9, -20.7, 35, -19.1)}),
     7047: ((-6624.4297, -2106.3796, .98, .1988),
            {"field edge": (22, 3, 202, 12), "rink eave": (22, -4, 202, -1.2),
             "rink crest": (40, -92, 190, -89), "clock": (249, -30, 259, -20),
@@ -216,6 +219,9 @@ def compare():
                 check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
+            if i == 7221:
+                from bbn_north import check
+                check(s, t, z, roof)
             if i == 6283:
                 # Inspect all non-building echoes above the entrance bed
                 # for low branches near the hall wall.
@@ -238,6 +244,8 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 7221:
+                    sample = roof if name in ("entry roof", "gable") else cls == 2
                 if i == 6283:
                     # Isolate the shade over the landing and the two lower
                     # planes of the copper entrance beneath a broad tree.
