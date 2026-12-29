@@ -169,7 +169,7 @@ Six permit images were compared directly with their earlier public renderings. T
 
 ## Reproduce the review
 
-The [ledger](landmarks.csv) includes 1,838 distinct rows across [architecture](../../walk/DISTRICTS.md), Mass Ave, the pilot, Harvard Square, campus, Circuit, individual waterfront studies, [shopfronts](../../walk/SHOPFRONTS.md) and [home drawings](../../viewer/homes/README.md). The 16 [house models](landmarks-houses.csv) and six [river shelters](../../walk/river-basin.md) bring that to 1,860. The drawing schedules include 286 district, 576 neighborhood, 160 shopfront and 120 residential front rows.
+The [ledger](landmarks.csv) includes 1,842 distinct rows across [architecture](../../walk/DISTRICTS.md), Mass Ave, the pilot, Harvard Square, campus, Circuit, individual waterfront studies, [shopfronts](../../walk/SHOPFRONTS.md) and [home drawings](../../viewer/homes/README.md). The 16 [house models](landmarks-houses.csv) and six [river shelters](../../walk/river-basin.md) bring that to 1,864. The drawing schedules include 286 district, 576 neighborhood, 160 shopfront and 120 residential front rows.
 
 **Check the scope of each study.** A roof, deck or street elevation can have its own entry. A side or rear wall may still need inspection. The 97 [MIT and Kendall](../../viewer/campus/EAST.md) and 45 [West Campus](../../viewer/campus/WEST.md) entries include both individual designs and repeated window patterns. The table records every applicable schedule. [Walk chooses one drawing](../../viewer/campus/walk-priority.mjs) where these overlap earlier district work. Campus display heights stay in their own schedules.
 
