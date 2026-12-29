@@ -1,0 +1,342 @@
+{
+ "address": "27 Harris St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2133,
+ "lot": "151-108",
+ "building_id": "176-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   760440.4510995795,
+   2965123.7892845576
+  ],
+  "x_axis_deg": 43.540283243817086,
+  "z0_navd88_ft": 15.616766666666635
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/12192.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:02 GMT",
+    "sha256": "b4a23d61530f2d29abde4aa251a21cd642ef190b994944909f87bd4738e5f6ad"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/12192",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 327,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 327,
+   "covered": 1.0,
+   "median_ft": 1.16,
+   "bias_ft": 1.16,
+   "within_1ft": 0.254,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 6,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.6473499031089633,
+    -0.18442697364106103,
+    0.1405427605137902,
+    -19.987618617914016,
+    -26.498624542945695,
+    4.509565211100471,
+    1441.5731971446405
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.912006424344178,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "27 Harris St",
+  "notes": [
+   "Open carport for two cars: a flat roof with a deep brown fascia on brown posts, a rough stone wall along the right side, and stone piers along the open left side. The roof, its slope and its size match the laser and this lot has no other building.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The photo check flagged only that almost no openings were read. A carport has no windows or doors to read.",
+   "The back side and the back left corner are not visible. The back is drawn open with one guessed pier at the corner.",
+   "The photo suggests the floor rises about 1 ft toward the middle pier. The floor is not drawn."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.8,
+    12.3,
+    8.7
+   ],
+   "A.fr": [
+    -10.8,
+    -12.2,
+    8.0
+   ],
+   "A.bl": [
+    10.7,
+    12.3,
+    8.7
+   ],
+   "A.br": [
+    10.7,
+    -12.2,
+    8.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1361,
+      122,
+      -10.75,
+      -12.2,
+      8.2
+     ],
+     [
+      841,
+      322,
+      -10.75,
+      12.2,
+      8.7
+     ],
+     [
+      1342,
+      865,
+      -10.75,
+      -12.0,
+      0.0
+     ],
+     [
+      844,
+      640,
+      -10.75,
+      12.0,
+      0.0
+     ]
+    ],
+    "edges": [
+     [
+      1355,
+      185,
+      1342,
+      862,
+      -10.75,
+      -12.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.6,
+     10.8,
+     -12.2,
+     12.4
+    ],
+    "base": 7.0,
+    "top": {
+     "planes": [
+      [
+       0.001,
+       0.027,
+       8.33
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right wall",
+    "area": [
+     -10.4,
+     10.6,
+     -12.35,
+     -11.3
+    ],
+    "z": [
+     "ground",
+     7.9
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front left pier",
+    "area": [
+     -11.7,
+     -10.1,
+     12.0,
+     12.9
+    ],
+    "z": [
+     "ground",
+     8.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left middle pier",
+    "area": [
+     -3.5,
+     -1.4,
+     11.5,
+     12.5
+    ],
+    "z": [
+     "ground",
+     7.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left beam",
+    "area": [
+     -10.4,
+     10.6,
+     11.6,
+     12.3
+    ],
+    "z": [
+     7.1,
+     8.2
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back left pier",
+    "area": [
+     9.4,
+     10.6,
+     11.4,
+     12.4
+    ],
+    "z": [
+     "ground",
+     7.3
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front post right",
+    "area": [
+     -10.75,
+     -10.3,
+     -12.0,
+     -11.55
+    ],
+    "z": [
+     "ground",
+     7.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front post left",
+    "area": [
+     -10.75,
+     -10.3,
+     11.4,
+     12.0
+    ],
+    "z": [
+     "ground",
+     7.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "stone": "#76736a",
+   "wood": "#6d4a47",
+   "trim": "#6d4a47",
+   "metal": "#7b5552",
+   "roof": "#77736e",
+   "deck": "#8b8983"
+  },
+  "openings": [],
+  "fill": false
+ }
+}

@@ -1,0 +1,616 @@
+{
+ "address": "118 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5482,
+ "lot": "86-108",
+ "building_id": "475-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765035.6049781548,
+   2960023.544893858
+  ],
+  "x_axis_deg": -22.68601493804727,
+  "z0_navd88_ft": 12.959291666666443
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4231.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:34:33 GMT",
+    "sha256": "73e62af39008a2fd21e487dc7354af921c86e996a33fb63bbfe88bf258ac19e5"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/4231.jpg",
+    "taken": "2020-07-14",
+    "server_date": "Wed, 24 Feb 2021 20:10:50 GMT",
+    "sha256": "cf03766ff3dbaa9a1a3bc3475a20ca0c7e0e8ee224f316c4567a9ed4fc810abc"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4231",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2679"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 587,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.11,
+   "within_1ft": 0.993,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 587,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": -0.02,
+   "within_1ft": 0.993,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 907,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 41,
+   "guess": 108
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9790412666479008,
+    -1.0534915189111742,
+    1.3456563644220854,
+    -54.242856132976016,
+    0.3582188613435636,
+    6.584412856379672,
+    1012.0469183418619
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.4508315249672767,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "118 Elm St",
+  "notes": [
+   "Match: the City outline has one full-height angled bay at the front left that runs into the left corner, and a plain front at the right. The photo shows the same three-story flat-roofed house, with the entry under a hood at the right. Five laser eave corners and three wall corners fit one camera with a median miss of 2.5 px. The laser hood stands at 12 ft where the photo has it.",
+   "The 2020 photo shows the same house from another angle. The front steps come from it, since a car hides them in the photo used for the camera.",
+   "Tree returns hang over the back half of the roof in the laser. The roof height uses only the building class."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not visible. Their windows are guesses.",
+   "The second floor window over the entry is half behind a tree. Its right edge is a guess.",
+   "A few laser returns stand up to 3 ft above the roof near the front left. They are too few to say what they are, so nothing is modeled there.",
+   "The number and width of the front steps, the hidden side of the entry recess and its depth of about 3 ft are estimates. The step railings are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.0,
+    11.8,
+    34.9
+   ],
+   "A.fr": [
+    -20.0,
+    -11.7,
+    34.9
+   ],
+   "A.bl": [
+    22.0,
+    11.8,
+    34.9
+   ],
+   "A.br": [
+    22.0,
+    -11.7,
+    34.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      526,
+      49,
+      -24.0,
+      8.2,
+      35.3
+     ],
+     [
+      718,
+      49,
+      -24.0,
+      1.3,
+      35.3
+     ],
+     [
+      788,
+      117,
+      -20.9,
+      -1.5,
+      35.2
+     ],
+     [
+      1068,
+      121,
+      -20.9,
+      -12.2,
+      35.15
+     ],
+     [
+      455,
+      139,
+      -19.4,
+      11.9,
+      35.2
+     ]
+    ],
+    "edges": [
+     [
+      1040,
+      203,
+      1130,
+      1065,
+      -20.2,
+      -11.4
+     ],
+     [
+      539,
+      111,
+      495,
+      788,
+      -23.2,
+      7.9
+     ],
+     [
+      784,
+      164,
+      794,
+      985,
+      -20.2,
+      -0.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      21.4,
+      11.0
+     ],
+     [
+      21.4,
+      -11.2
+     ],
+     [
+      -20.2,
+      -11.4
+     ],
+     [
+      -20.2,
+      -10.3
+     ],
+     [
+      -17.2,
+      -10.3
+     ],
+     [
+      -17.2,
+      -3.3
+     ],
+     [
+      -20.2,
+      -3.3
+     ],
+     [
+      -20.2,
+      11.0
+     ]
+    ],
+    "top": 34.95,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof, laser median 34.95",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over entry",
+    "area": [
+     -20.2,
+     -17.0,
+     -10.4,
+     -3.2
+    ],
+    "top": 34.3,
+    "overhang": 0,
+    "base": 9.1,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -19.2,
+      -0.9
+     ],
+     [
+      -20.2,
+      -0.9
+     ],
+     [
+      -23.2,
+      1.6
+     ],
+     [
+      -23.2,
+      7.9
+     ],
+     [
+      -19.599999999999998,
+      11.0
+     ],
+     [
+      -18.7,
+      11.0
+     ]
+    ],
+    "top": 35.2,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "full-height angled bay",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "cornice",
+    "area": [
+     [
+      22.2,
+      11.7
+     ],
+     [
+      22.1,
+      -11.9
+     ],
+     [
+      -20.9,
+      -12.2
+     ],
+     [
+      -20.9,
+      -1.6
+     ],
+     [
+      -24.0,
+      1.3
+     ],
+     [
+      -24.0,
+      8.2
+     ],
+     [
+      -19.4,
+      11.9
+     ]
+    ],
+    "top": 34.9,
+    "thick": 1.0,
+    "material": "trim",
+    "note": "eave at the City outline and laser roof edge; its depth is from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "hood",
+    "area": [
+     -22.9,
+     -20.0,
+     -11.0,
+     -1.8
+    ],
+    "base": 10.5,
+    "top": {
+     "planes": [
+      [
+       1.9,
+       0,
+       54.2
+      ],
+      [
+       0.1,
+       0,
+       14.2
+      ],
+      [
+       0,
+       -1.9,
+       7.28
+      ],
+      [
+       0,
+       1.9,
+       31.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "entry hood, height from laser returns at 12 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood frieze",
+    "area": [
+     -22.6,
+     -20.099999999999998,
+     -10.6,
+     -2.2
+    ],
+    "z": [
+     9.3,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -21.4,
+     -20.099999999999998,
+     -3.0,
+     -2.5
+    ],
+    "z": [
+     8.0,
+     9.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -21.4,
+     -20.099999999999998,
+     -11.0,
+     -10.5
+    ],
+    "z": [
+     8.0,
+     9.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -20.5,
+     -17.099999999999998,
+     -10.3,
+     -3.3
+    ],
+    "z": [
+     "ground",
+     1.75
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -20.5,
+    "z": 1.75,
+    "span": [
+     -10.0,
+     -5.6
+    ],
+    "count": 4,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -17.2,
+    "px": [
+     "photo-0",
+     949,
+     802,
+     1044,
+     1012
+    ],
+    "glass_from": 0.87,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#a89c8f",
+   "trim": "#dcd9d8",
+   "frame": "#e6e6e8",
+   "door": "#d8d8dc",
+   "roof": "#77777a",
+   "deck": "#6d6a68"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      564,
+      181,
+      667,
+      322
+     ],
+     [
+      548,
+      446,
+      655,
+      618
+     ],
+     [
+      529,
+      766,
+      647,
+      974
+     ],
+     [
+      716,
+      193,
+      775,
+      359
+     ],
+     [
+      711,
+      455,
+      778,
+      634
+     ],
+     [
+      711,
+      772,
+      784,
+      969
+     ],
+     [
+      478,
+      191,
+      527,
+      357
+     ],
+     [
+      446,
+      458,
+      505,
+      642
+     ],
+     [
+      420,
+      772,
+      482,
+      975
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      842,
+      238,
+      935,
+      373
+     ],
+     [
+      847,
+      482,
+      933,
+      634
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "stoop": false,
+  "fill": true
+ }
+}

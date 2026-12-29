@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { animalClock, sites, population, wildlife, wildlifeStops } from "./wildlife.mjs";
+import { enterHabitat, animalClock, sites, population, wildlife, wildlifeStops } from "./wildlife.mjs";
 import { animal } from "./wildlife-models.mjs";
 import { pointViewLink } from "./links.mjs";
 import { isCharles } from "./memorial-water.mjs";
@@ -97,5 +97,19 @@ test("illustrative habitats follow mapped lawns, sidewalks and the river", () =>
     const polys=kind==="rat" ? walks : kind==="goose" || kind==="heron" ? water.filter(isCharles) : lawns;
     assert.ok(polys.some(p=>inside(x,y,p)), [kind,x,y].join());
     assert.ok(!B.some(b=>b[3].some(p=>inside(x,y,p))),[kind,x,y].join());
+  }
+});
+
+test("explicit goose and heron visits restore the Charles without changing other choices", () => {
+  for (const id of ["goose","heron","rabbit","west","unknown"]) {
+    const state = {memorial:false};
+    const url = new URL("https://example.org/walk.html?memorial=0&light=day#wildlife=" + id);
+    const stop = enterHabitat(id,state,url);
+    const river = id === "goose" || id === "heron";
+    assert.equal(stop?.id, id === "unknown" ? undefined : id);
+    assert.equal(state.memorial,river);
+    assert.equal(url.searchParams.has("memorial"),!river);
+    assert.equal(url.searchParams.get("light"),"day");
+    assert.equal(url.hash,"#wildlife=" + id);
   }
 });

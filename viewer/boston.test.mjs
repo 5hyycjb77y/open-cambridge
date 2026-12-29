@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { ShaderLib } from "three";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { bostonSteps, material } from "./boston.mjs";
@@ -79,4 +80,75 @@ test("clear days open the view and rain closes it", () => {
 
 test("a building keeps its paint between visits", () => {
   assert.deepEqual(material(12, 9000, -9000, 60, 2000), material(12, 9000, -9000, 60, 2000));
+});
+
+test("High filters distant windows without adding a draw pass or changing the surveyed roofs", () => {
+  const high = finishNow(bostonSteps({ data, detailed: true }));
+  for (const [x, y] of [[10020,-10430], [7615,-11686], [8023,-11187], [15828,-6815]]) {
+    assert.equal(high.topAt(x,y), boston.topAt(x,y));
+  }
+  const count = city => {
+    let n = 0;
+    city.group.traverse(m => { if (m.isMesh) n++; });
+    return n;
+  };
+  assert.equal(count(high), count(boston));
+  const run = city => {
+    const material = city.group.getObjectByName("Landmark buildings").material;
+    const shader = { ...ShaderLib.lambert, uniforms:{} };
+    material.onBeforeCompile(shader);
+    return shader;
+  };
+  const before = run(boston), after = run(high);
+  assert.doesNotMatch(before.fragmentShader,/facadeBands/);
+  assert.match(after.vertexShader,/skylineHeight = position.y/);
+  assert.match(after.fragmentShader,/facadeBands/);
+  assert.match(after.fragmentShader,/suiteShade/);
+  assert.ok(after.uniforms.skySun && after.uniforms.skyLow && after.uniforms.lamps);
+  boston.update(.001,true);
+  const standard = haze.value;
+  high.update(.001,true);
+  assert.ok(haze.value > 0 && haze.value < standard);
+  high.update(.001,false);
+  assert.equal(haze.value,.0004);
+});
+
+test("river finishes stay on windowed triangles and use the existing wall batches", () => {
+  const high = finishNow(bostonSteps({ data, detailed:true }));
+  const styles = new Set();
+  let bytes = 0, triangles = 0;
+  high.group.traverse(m => {
+    const a = m.geometry?.attributes;
+    if (!a?.frontage) return;
+    const f = a.frontage;
+    assert.equal(f.count, a.position.count);
+    bytes += f.array.byteLength;
+    triangles += f.count / 3;
+    for (let i = 0; i < f.count; i += 3) {
+      const style = f.getX(i);
+      assert.equal(style, f.getX(i+1));
+      assert.equal(style, f.getX(i+2));
+      const window = a.uv.getX(i) + a.uv.getX(i+1) + a.uv.getX(i+2) > 0;
+      assert.equal(style > 0, window);
+      if (!window) continue;
+      assert.ok(f.getZ(i) > 0 && f.getW(i) > 0);
+      styles.add(style);
+    }
+  });
+  assert.equal(styles.size, 9);
+  assert.ok(bytes < 4*1024*1024 && triangles < 320000);
+  boston.group.traverse(m => assert.equal(m.geometry?.attributes.frontage, undefined));
+  for (const [x,y] of [[8293,-11443],[7615,-11686],[14189,-8055],[10020,-10430]]) {
+    assert.equal(high.roofAt(x,y), boston.roofAt(x,y));
+  }
+});
+
+test("roof screens fit inside the survey and avoid narrow setbacks", async () => {
+  const { roofScreen } = await import("./boston-fronts.mjs");
+  const square = [0,0,100,0,100,100,0,100];
+  assert.equal(roofScreen(square,.9,195,190),null);
+  assert.equal(roofScreen([0,0,200,0,200,16,0,16],.9,195,130),null);
+  assert.equal(roofScreen([0,0,300,0,300,300,240,300,240,60,60,60,60,300,0,300],.9,195,130),null);
+  const { width, depth, rise } = roofScreen(square,.9,195,130);
+  assert.ok(Math.hypot(width+1,depth+1)<50 && rise>0 && rise<65);
 });

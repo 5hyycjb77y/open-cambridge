@@ -1,0 +1,396 @@
+{
+ "address": "80 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5424,
+ "lot": "24-41",
+ "building_id": "999-3462",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769233.4501417924,
+   2959964.3311528834
+  ],
+  "x_axis_deg": -100.24447787835297,
+  "z0_navd88_ft": 28.018316666666546
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1176.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:47:51 GMT",
+    "sha256": "fc74ea147ed28de31dcef37dfecd6094d0d92ead289423b77aa46335bd901862"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1176",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2347"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 318,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 318,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": 0.42,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 8,
+   "guess": 4
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "80 Thorndike St, garage",
+  "notes": [
+   "Rear garage behind the house at 80 Thorndike St. The photo shows it at the end of the drive, left of the house. Its front wall has a stepped parapet with three levels. The laser has the same three levels at 11.2, 11.9 and 12.6 ft, changing at the same places.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/1176.jpg (SHA-256 fc74ea147ed28de31dcef37dfecd6094d0d92ead289423b77aa46335bd901862, date stamp 01/12/2017). The camera was solved outside the kit. A first solve used only four roof corners of the house in front, one edge of the house at 78 Thorndike St and an assumed camera height. It put the garage parapet within about 1 ft sideways and 0.3 ft in height. The final solve also used three parapet corners and one ground corner of the garage, which then miss by up to 7 px of 1300. Feature positions could be off by about half a foot.",
+   "The assessor record describes the house in front, not this building."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain because they are unseen, not known to be blank.",
+   "The house in front hides the right quarter of the garage front. The right edge of the second door and its third pane are copied from the first door. The lowest right parapet step is from the laser.",
+   "The left porch corner of the house in front does not fit the camera. It misses by about 90 px, or 2 ft, and was left out. The cause is not known.",
+   "A thin glass line at the top of each garage door comes from the kit, not from the photo.",
+   "The wall looks like rough concrete block. The block pattern and the thin dark coping are not modeled."
+  ],
+  "colors": {
+   "concrete": "#8d8578",
+   "trim": "#e9ebeb",
+   "frame": "#2c2e30",
+   "glass": "#2c3034",
+   "door": "#dfe2e4",
+   "roof": "#8a8a88"
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A",
+   "left front wall",
+   "right front wall",
+   "back front wall"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9.3,
+     10.1,
+     -9.7,
+     9.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.03,
+       0,
+       9.86
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "nearly flat roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front wall",
+    "area": [
+     -10.2,
+     -9.1,
+     -9.8,
+     9.8
+    ],
+    "top": 11.15,
+    "material": "concrete",
+    "overhang": 0,
+    "note": "front parapet, lowest step from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet step 1",
+    "area": [
+     -10.2,
+     -9.1,
+     -5.9,
+     6.05
+    ],
+    "base": 10.9,
+    "top": 11.8,
+    "material": "concrete",
+    "overhang": 0,
+    "note": "height from laser returns, left end from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet step 2",
+    "area": [
+     -10.2,
+     -9.1,
+     -3.8,
+     4.03
+    ],
+    "base": 11.5,
+    "top": 12.5,
+    "material": "concrete",
+    "overhang": 0,
+    "note": "height from laser returns, ends from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "garage door left",
+    "wall": "front",
+    "at": -10.2,
+    "box": [
+     1.27,
+     9.04,
+     0.7,
+     8.5
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door right",
+    "wall": "front",
+    "at": -10.2,
+    "box": [
+     -8.6,
+     -0.82,
+     0.7,
+     8.4
+    ],
+    "glass_from": 0.92,
+    "note": "left edge and top seen, right edge copied from the other door",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left pane 1",
+    "area": [
+     -10.02,
+     -9.85,
+     6.85,
+     8.37
+    ],
+    "z": [
+     5.2,
+     6.08
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left pane 2",
+    "area": [
+     -10.02,
+     -9.85,
+     4.55,
+     6.08
+    ],
+    "z": [
+     5.2,
+     6.08
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left pane 3",
+    "area": [
+     -10.02,
+     -9.85,
+     2.26,
+     3.77
+    ],
+    "z": [
+     5.2,
+     6.08
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right pane 1",
+    "area": [
+     -10.02,
+     -9.85,
+     -2.89,
+     -1.38
+    ],
+    "z": [
+     5.0,
+     5.88
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right pane 2",
+    "area": [
+     -10.02,
+     -9.85,
+     -5.2,
+     -3.68
+    ],
+    "z": [
+     5.0,
+     5.88
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right pane 3",
+    "area": [
+     -10.02,
+     -9.85,
+     -7.5,
+     -5.98
+    ],
+    "z": [
+     5.0,
+     5.88
+    ],
+    "material": "glass",
+    "from": "guess"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -10.2,
+    9.7,
+    10.3
+   ],
+   "A.fr": [
+    -10.2,
+    -9.8,
+    10.3
+   ],
+   "A.bl": [
+    10.3,
+    9.7,
+    9.5
+   ],
+   "A.br": [
+    10.3,
+    -9.8,
+    9.5
+   ],
+   "c1.fl": [
+    -10.0,
+    5.1,
+    12.6
+   ],
+   "c1.fr": [
+    -10.0,
+    2.4,
+    12.6
+   ],
+   "c1.bl": [
+    -8.9,
+    5.1,
+    12.6
+   ],
+   "c1.br": [
+    -8.9,
+    2.4,
+    12.6
+   ]
+  }
+ }
+}

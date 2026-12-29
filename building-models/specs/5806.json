@@ -1,0 +1,1321 @@
+{
+ "address": "36 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5806,
+ "lot": "109-67",
+ "building_id": "455-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763907.732554643,
+   2960251.5711472537
+  ],
+  "x_axis_deg": -27.696148312288887,
+  "z0_navd88_ft": 16.502591666666575
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6997.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:28:11 GMT",
+    "sha256": "e9a3e5d72eba53a13f2ff1e72b6386b5959e07902fe802820c81df803565c364"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6997",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4406"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1483,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.02,
+   "within_1ft": 0.97,
+   "over_3ft": 0.024,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1483,
+   "covered": 0.999,
+   "median_ft": 0.64,
+   "bias_ft": -0.55,
+   "within_1ft": 0.909,
+   "over_3ft": 0.026
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1787,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 29,
+   "guess": 68,
+   "photo": 62
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1564021536133362,
+    -0.846173519419178,
+    1.1148617337344928,
+    -59.72460206998274,
+    -14.072151120102943,
+    3.5045129284889764,
+    1355.4023474874757
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.880068336157967,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "36 Amory St",
+  "notes": [
+   "Match: the photo shows a wide two story house with its ridge along the street, a gabled dormer and a brick chimney near each end and a recessed double entry in the middle. The laser finds the same two dormers and chimneys and the City outline has the same central porch.",
+   "The end of the ridge was left out of the camera marks. It fits about 15 to 25 px off, while the eaves, dormer peaks, a chimney top and both wall corners agree and give level window sills."
+  ],
+  "unresolved": [
+   "No photo shows the side walls, the back or the rear wing. Their windows and the back steps are guesses.",
+   "A tall narrow object behind the right chimney is known only from laser returns.",
+   "The depth of the recessed entry, about 3 ft, is read from the photo and not measured directly.",
+   "The foundation color on the sides is a guess carried round from the front."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.9,
+    17.3,
+    23.2
+   ],
+   "A.fr": [
+    -21.9,
+    -16.7,
+    23.2
+   ],
+   "A.bl": [
+    11.0,
+    17.3,
+    22.4
+   ],
+   "A.br": [
+    11.0,
+    -16.7,
+    22.4
+   ],
+   "A.r0": [
+    -6.3,
+    -16.7,
+    32.9
+   ],
+   "A.r1": [
+    -6.3,
+    17.3,
+    32.9
+   ],
+   "B.fl": [
+    11.0,
+    17.3,
+    9.4
+   ],
+   "B.fr": [
+    11.0,
+    -16.7,
+    9.4
+   ],
+   "B.bl": [
+    25.1,
+    17.3,
+    9.4
+   ],
+   "B.br": [
+    25.1,
+    -16.7,
+    9.4
+   ],
+   "B.r0": [
+    11.0,
+    0.3,
+    28.2
+   ],
+   "B.r1": [
+    25.1,
+    0.3,
+    28.2
+   ],
+   "C.fl": [
+    -21.9,
+    -16.7,
+    23.0
+   ],
+   "C.fr": [
+    -21.9,
+    -23.2,
+    23.0
+   ],
+   "C.bl": [
+    9.6,
+    -16.7,
+    23.2
+   ],
+   "C.br": [
+    9.6,
+    -23.2,
+    23.2
+   ],
+   "C.r0": [
+    -6.1,
+    -23.2,
+    33.3
+   ],
+   "C.r1": [
+    -6.1,
+    -16.7,
+    33.3
+   ],
+   "D.fl": [
+    -21.9,
+    23.3,
+    22.8
+   ],
+   "D.fr": [
+    -21.9,
+    17.3,
+    22.8
+   ],
+   "D.bl": [
+    9.6,
+    23.3,
+    23.0
+   ],
+   "D.br": [
+    9.6,
+    17.3,
+    23.0
+   ],
+   "D.r0": [
+    -6.1,
+    17.3,
+    33.1
+   ],
+   "D.r1": [
+    -6.1,
+    23.3,
+    33.1
+   ],
+   "d1.fl": [
+    -20.7,
+    17.5,
+    29.6
+   ],
+   "d1.fr": [
+    -20.7,
+    11.4,
+    29.7
+   ],
+   "d1.bl": [
+    -12.1,
+    17.5,
+    29.6
+   ],
+   "d1.br": [
+    -12.1,
+    11.4,
+    29.7
+   ],
+   "d2.fl": [
+    4.8,
+    5.8,
+    24.7
+   ],
+   "d2.fr": [
+    4.8,
+    -5.0,
+    24.7
+   ],
+   "d2.bl": [
+    11.0,
+    5.8,
+    24.7
+   ],
+   "d2.br": [
+    11.0,
+    -5.0,
+    24.7
+   ],
+   "d2.r0": [
+    4.8,
+    0.4,
+    27.9
+   ],
+   "d2.r1": [
+    11.0,
+    0.4,
+    27.9
+   ],
+   "d3.fl": [
+    -20.7,
+    -10.9,
+    29.8
+   ],
+   "d3.fr": [
+    -20.7,
+    -16.9,
+    29.8
+   ],
+   "d3.bl": [
+    -11.4,
+    -10.9,
+    29.8
+   ],
+   "d3.br": [
+    -11.4,
+    -16.9,
+    29.8
+   ],
+   "c4.fl": [
+    18.9,
+    13.7,
+    19.9
+   ],
+   "c4.fr": [
+    18.9,
+    12.2,
+    19.9
+   ],
+   "c4.bl": [
+    24.4,
+    13.7,
+    19.9
+   ],
+   "c4.br": [
+    24.4,
+    12.2,
+    19.9
+   ],
+   "c5.fl": [
+    18.7,
+    -11.3,
+    20.5
+   ],
+   "c5.fr": [
+    18.7,
+    -13.0,
+    20.5
+   ],
+   "c5.bl": [
+    24.2,
+    -11.3,
+    20.5
+   ],
+   "c5.br": [
+    24.2,
+    -13.0,
+    20.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      108,
+      348,
+      -22.4,
+      23.1,
+      22.6
+     ],
+     [
+      1494,
+      219,
+      -22.4,
+      -23.2,
+      22.6
+     ],
+     [
+      363,
+      128,
+      -21,
+      14.1,
+      31.3
+     ],
+     [
+      1147,
+      22,
+      -21,
+      -14.1,
+      31.3
+     ],
+     [
+      273,
+      123,
+      -16,
+      22.3,
+      35.5
+     ]
+    ],
+    "edges": [
+     [
+      132,
+      378,
+      74,
+      905,
+      -21.1,
+      22.2
+     ],
+     [
+      1465,
+      265,
+      1520,
+      960,
+      -21.1,
+      -22.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 24.9,
+    "z": 2.6,
+    "span": [
+     -18.7,
+     -15.6
+    ],
+    "count": 7,
+    "run": 0.95,
+    "back": 1.9840822079655833,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 24.8,
+    "z": 2.6,
+    "span": [
+     16.2,
+     18.6
+    ],
+    "count": 5,
+    "run": 0.85,
+    "back": 1.8038404810405295,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "body",
+    "area": [
+     [
+      -21.1,
+      22.2
+     ],
+     [
+      -21.1,
+      6.4
+     ],
+     [
+      -18.0,
+      6.4
+     ],
+     [
+      -18.0,
+      -7.3
+     ],
+     [
+      -21.1,
+      -7.3
+     ],
+     [
+      -21.1,
+      -22.2
+     ],
+     [
+      8.9,
+      -22.2
+     ],
+     [
+      8.9,
+      22.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.636,
+       0,
+       36.86
+      ],
+      [
+       -0.632,
+       0,
+       29.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.9,
+    "note": "gable roof with the ridge along the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over entry",
+    "area": [
+     -21.1,
+     -17.9,
+     -7.4,
+     6.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.636,
+       0,
+       36.86
+      ],
+      [
+       -0.632,
+       0,
+       29.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0,
+     0
+    ],
+    "base": 11.2,
+    "note": "upper wall over the recessed entry",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry wall",
+    "area": [
+     -18.05,
+     -17.0,
+     -7.3,
+     6.4
+    ],
+    "top": 11.3,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 2,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "area": [
+     8.8,
+     24.2,
+     -11.6,
+     11.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.691,
+       28.43
+      ],
+      [
+       0,
+       0.678,
+       27.85
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.7,
+     0.8,
+     0.8
+    ],
+    "note": "rear gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear left lean-to",
+    "area": [
+     [
+      8.8,
+      18.2
+     ],
+     [
+      9.6,
+      18.2
+     ],
+     [
+      12.4,
+      16.3
+     ],
+     [
+      24.2,
+      16.3
+     ],
+     [
+      24.2,
+      11.8
+     ],
+     [
+      8.8,
+      11.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.077,
+       14.32
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.7,
+     0.8,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear right lean-to",
+    "area": [
+     8.8,
+     24.2,
+     -16,
+     -11.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.217,
+       15.77
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.7,
+     0,
+     0.8
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left dormer",
+    "area": [
+     -20.8,
+     -9.2,
+     12.1,
+     16.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6,
+       22.7
+      ],
+      [
+       0,
+       -0.6,
+       39.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0.6,
+     0.6
+    ],
+    "base": 23,
+    "note": "gabled dormer, ridge height from laser returns, width from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer",
+    "area": [
+     -20.8,
+     -9.2,
+     -16.0,
+     -12.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6,
+       39.6
+      ],
+      [
+       0,
+       -0.6,
+       22.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0.6,
+     0.6
+    ],
+    "base": 23,
+    "note": "as the left dormer",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear dormer",
+    "area": [
+     4.9,
+     9.2,
+     -4.9,
+     5.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.691,
+       28.43
+      ],
+      [
+       0,
+       0.678,
+       27.85
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 21,
+    "note": "joins the rear wing ridge to the main roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left chimney",
+    "area": [
+     -16,
+     -13.1,
+     20.5,
+     22.2
+    ],
+    "z": [
+     26,
+     35.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right chimney",
+    "area": [
+     -15.3,
+     -12.4,
+     -21.6,
+     -20
+    ],
+    "z": [
+     26,
+     35.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     -1.1,
+     1.7,
+     -21.6,
+     -19.8
+    ],
+    "z": [
+     27,
+     36
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood",
+    "area": [
+     -25.0,
+     -21.1,
+     -8.0,
+     7.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.15,
+       0,
+       16.95
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0,
+     0.3,
+     0.3
+    ],
+    "base": 12.5,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry beam",
+    "area": [
+     -24.8,
+     -21.0,
+     -7.8,
+     6.8
+    ],
+    "z": [
+     11.1,
+     12.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry columns",
+    "at": [
+     [
+      -24.3,
+      5.8
+     ],
+     [
+      -24.3,
+      -6.9
+     ]
+    ],
+    "d": 0.85,
+    "z": [
+     2.7,
+     11.1
+    ],
+    "order": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -24.8,
+     -18.0,
+     -7.9,
+     6.6
+    ],
+    "z": [
+     "ground",
+     2.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -24.8,
+    "z": 2.7,
+    "span": [
+     -4.0,
+     2.2
+    ],
+    "count": 5,
+    "run": 0.95,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "right entry rail",
+    "line": [
+     [
+      -24.4,
+      -6.5,
+      2.7
+     ],
+     [
+      -24.4,
+      -4.1,
+      2.7
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "left entry rail",
+    "line": [
+     [
+      -24.4,
+      2.3,
+      2.7
+     ],
+     [
+      -24.4,
+      5.4,
+      2.7
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "right step rail",
+    "line": [
+     [
+      -24.4,
+      -4.1,
+      2.7
+     ],
+     [
+      -28.6,
+      -4.1,
+      0.3
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "left step rail",
+    "line": [
+     [
+      -24.4,
+      2.3,
+      2.7
+     ],
+     [
+      -28.6,
+      2.3,
+      0.3
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window air conditioner",
+    "area": [
+     -21.9,
+     -21.0,
+     -15.1,
+     -13.1
+    ],
+    "z": [
+     9.2,
+     10.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "cellar window",
+    "wall": "front",
+    "at": -21.1,
+    "box": [
+     -13.2,
+     -10.9,
+     1.1,
+     2.2
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left door",
+    "wall": "front",
+    "at": -18.05,
+    "px": [
+     "photo-0",
+     572,
+     703,
+     645,
+     911
+    ],
+    "glass_from": 0.88,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right door",
+    "wall": "front",
+    "at": -18.05,
+    "px": [
+     "photo-0",
+     785,
+     698,
+     875,
+     943
+    ],
+    "glass_from": 0.88,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry left side",
+    "area": [
+     -21.150000000000002,
+     -18.0,
+     6.28,
+     6.45
+    ],
+    "z": [
+     2.7,
+     11.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry right side",
+    "area": [
+     -21.150000000000002,
+     -18.0,
+     -7.35,
+     -7.18
+    ],
+    "z": [
+     2.7,
+     11.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d6d2a6",
+   "trim": "#dde1e2",
+   "frame": "#dde1e2",
+   "door": "#4e1218",
+   "roof": "#74757c",
+   "brick": "#7a4438",
+   "metal": "#9a958c",
+   "concrete": "#a3a197"
+  },
+  "openings": [
+   {
+    "on": "front body",
+    "px": [
+     [
+      201,
+      402,
+      265,
+      555
+     ],
+     [
+      372,
+      389,
+      452,
+      550
+     ],
+     [
+      539,
+      378,
+      630,
+      542
+     ],
+     [
+      783,
+      359,
+      890,
+      529
+     ],
+     [
+      981,
+      341,
+      1099,
+      518
+     ],
+     [
+      1228,
+      322,
+      1361,
+      506
+     ],
+     [
+      167,
+      661,
+      238,
+      826
+     ],
+     [
+      357,
+      657,
+      438,
+      833
+     ],
+     [
+      988,
+      649,
+      1105,
+      842
+     ],
+     [
+      1246,
+      635,
+      1386,
+      842
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front entry wall",
+    "px": [
+     [
+      670,
+      711,
+      687,
+      805
+     ],
+     [
+      753,
+      710,
+      769,
+      805
+     ]
+    ],
+    "trim": "none",
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front left dormer",
+    "px": [
+     [
+      325,
+      197,
+      394,
+      308
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front right dormer",
+    "px": [
+     [
+      1105,
+      98,
+      1199,
+      230
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front body window 5": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front body window 6": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front body window 7": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front body window 8": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front body window 9": {
+    "grid": [
+     2,
+     2
+    ]
+   },
+   "front body window 10": {
+    "grid": [
+     2,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "left dormer",
+    "wall": "front",
+    "z": [
+     22,
+     29.1
+    ],
+    "color": "#dde1e2"
+   },
+   {
+    "on": "right dormer",
+    "wall": "front",
+    "z": [
+     22,
+     29.1
+    ],
+    "color": "#dde1e2"
+   },
+   {
+    "on": "body",
+    "z": [
+     -5,
+     2.45
+    ],
+    "color": "#a3a197"
+   },
+   {
+    "on": "over entry",
+    "z": [
+     21.0,
+     22.3
+    ],
+    "color": "#dde1e2",
+    "wall": "front"
+   },
+   {
+    "on": "body",
+    "z": [
+     21.0,
+     22.3
+    ],
+    "color": "#dde1e2",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

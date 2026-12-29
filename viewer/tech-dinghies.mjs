@@ -1,6 +1,7 @@
 // MIT's Tech Dinghies under sail: hull, sail and two people, each drawn in one
-// batch. The motion comes from river/sailing.mjs. Original geometry, after the
+// batch. The motion comes from river/sailing.mjs. Hull and sail follow the
 // published size: 12 ft long, 4 ft 8 in wide, one sail of about 72 square feet.
+import { portrait } from "./portrait.mjs";
 import * as T from "three";
 import { createSailing, describeSailor } from "../river/sailing.mjs";
 import { marks } from "./walk-crews.mjs";
@@ -12,6 +13,13 @@ function mesher() {
   const p = [], c = [], ix = [], tint = new T.Color();
   const point = (v) => (p.push(...v), c.push(tint.r, tint.g, tint.b), p.length / 3 - 1);
   const api = {
+    head(x, y, z, skin) {
+      const start = p.length / 3;
+      portrait(z, (a, h, d, light) => {
+        tint.setHex(skin).multiplyScalar(light);
+        point([x - d * .9, y + h, z + a * .9]);
+      }, (a, b, d) => ix.push(start + a, start + b, start + d), false, false);
+    },
     quad(hex, ...points) {
       tint.setHex(hex);
       const k = points.map(point);
@@ -97,7 +105,8 @@ function people() {
   for (const [z, shirt, vest, hair, lean] of [[2.6, 0x2c3e57, 0xc23b2c, 0x2b211c, 0.25], [-0.5, 0x59646c, 0xd8b23a, 0x5a3a26, 0.35]]) {
     const x = 1.75;
     m.tube(vest, [[x, 1.38, z, 0.36, 0.8], [x + lean * 0.4, 2.1, z, 0.44, 0.75], [x + lean * 0.7, 2.78, z, 0.4, 0.7], [x + lean * 0.8, 3, z, 0.17]], 8);
-    m.tube(0xd9a27c, [[x + lean * 0.8, 2.95, z, 0.14], [x + lean * 0.8, 3.15, z, 0.2], [x + lean * 0.8, 3.45, z, 0.27], [x + lean * 0.8, 3.72, z, 0.15]], 8);
+    m.tube(0xd9a27c, [[x + lean * .8, 2.95, z, .14], [x + lean * .8, 3.24, z, .15]], 7);
+    m.head(x + lean * .8, 3.38, z, 0xd9a27c);
     m.tube(hair, [[x + lean * 0.8 + 0.05, 3.4, z, 0.29], [x + lean * 0.8 + 0.03, 3.65, z, 0.27], [x + lean * 0.8, 3.82, z, 0.1]], 8);
     for (const s of [-1, 1]) {
       m.tube(0x2a3138, [[x - 0.05, 1.5, z + s * 0.2, 0.2], [x - 1.1, 1.6, z + s * 0.24, 0.17], [x - 1.45, 0.4, z + s * 0.26, 0.11]], 6);

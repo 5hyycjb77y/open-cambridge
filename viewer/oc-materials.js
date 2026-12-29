@@ -96,9 +96,17 @@ export function boardPixels(pixels) {
 // Save original texels only during the trial. Restoring the exact canvas avoids
 // re-running the shared procedural random sequence or moving any wall details.
 const neutral = new WeakMap();
+// Wall and window-mask materials share the original canvas. Keep their
+// normal response aligned when the visitor switches the painted finish.
+const laps = new WeakMap();
+export function boardCourses(texture) {
+  if (!laps.has(texture)) laps.set(texture, { value: 0 });
+  return laps.get(texture);
+}
 export function setWallFinish(mats, enabled) {
   for (const [name, paint] of [["brick", brickPixels], ["boards", boardPixels]]) {
     const texture = mats[name].mat.map;
+    if (name === "boards") boardCourses(texture).value = enabled ? 24 : 16;
     if (enabled === neutral.has(texture)) continue;
     const canvas = texture.image, ctx = canvas.getContext("2d");
     if (enabled) {

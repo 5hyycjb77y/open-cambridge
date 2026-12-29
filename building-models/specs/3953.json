@@ -1,0 +1,613 @@
+{
+ "address": "174 Hamilton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3953,
+ "lot": "102-64",
+ "building_id": "704-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761981.4544975075,
+   2956287.110035045
+  ],
+  "x_axis_deg": -128.60726024314502,
+  "z0_navd88_ft": 9.612841666666503
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6030.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:42 GMT",
+    "sha256": "f88b995423b83649a1b69ee62295ea25e4c3718212209dee0b3eb10a6553135e"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/6030.jpg",
+    "taken": "2016-06-06",
+    "server_date": "Wed, 24 Feb 2021 17:20:20 GMT",
+    "sha256": "126ca63bcad8a25b5ffc927b490b002d7dc715e55f897296c9dd5afec182019c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6030",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2910"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1238,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 0.981,
+   "over_3ft": 0.019,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1238,
+   "covered": 1.0,
+   "median_ft": 0.81,
+   "bias_ft": 0.48,
+   "within_1ft": 0.542,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1421,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "guess": 50,
+   "photo": 44
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2762122909077942,
+    -0.6847049817663978,
+    0.8170675945283872,
+    -46.128268390201164,
+    -32.346424782212985,
+    7.917446574903581,
+    1437.5674858751665
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.452447005969455,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "174 Hamilton St",
+  "notes": [
+   "House number 174 is legible beside the front door in both photos, and the long gabled block, lower right wing and two chimneys match the laser.",
+   "The main photo is undated and wintry. The front windows left of the door are hidden there by a tree and were placed from the second saved photo, taken 2016-06-06. The door was dark in the main photo and red in 2016; red is used.",
+   "The footprint includes the eaves. Wall positions come from corners in the photo and laser hits on the back and right walls.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left and back walls are not in either photo. Their windows are guesses.",
+   "Two front windows and the right edges of others on the right wing are behind tree trunks, so their widths are estimates. The right wing's front corner fits the photo poorly near its base.",
+   "A hedge hides the bottom of the front door and the steps, and a fence hides the lower right side. A side door may be there. Sill height and step count are guesses.",
+   "The deck the City maps at the right and back of the wing is not modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.0,
+    -11.4,
+    20.6
+   ],
+   "A.fr": [
+    -14.0,
+    -27.5,
+    20.6
+   ],
+   "A.bl": [
+    14.0,
+    -11.4,
+    20.6
+   ],
+   "A.br": [
+    14.0,
+    -27.5,
+    20.6
+   ],
+   "A.r0": [
+    -0.0,
+    -27.5,
+    25.1
+   ],
+   "A.r1": [
+    -0.0,
+    -11.4,
+    25.1
+   ],
+   "B.fl": [
+    -14.0,
+    26.0,
+    24.9
+   ],
+   "B.fr": [
+    -14.0,
+    -11.4,
+    24.9
+   ],
+   "B.bl": [
+    14.0,
+    26.0,
+    24.7
+   ],
+   "B.br": [
+    14.0,
+    -11.4,
+    24.7
+   ],
+   "B.r0": [
+    0.0,
+    -11.4,
+    34.1
+   ],
+   "B.r1": [
+    0.0,
+    26.0,
+    34.1
+   ],
+   "c1.fl": [
+    -12.0,
+    -11.3,
+    29.1
+   ],
+   "c1.fr": [
+    -12.0,
+    -12.5,
+    29.1
+   ],
+   "c1.bl": [
+    -6.6,
+    -11.3,
+    29.1
+   ],
+   "c1.br": [
+    -6.6,
+    -12.5,
+    29.1
+   ],
+   "c2.fl": [
+    -3.5,
+    -11.1,
+    33.7
+   ],
+   "c2.fr": [
+    -3.5,
+    -12.2,
+    33.7
+   ],
+   "c2.bl": [
+    2.2,
+    -11.1,
+    33.7
+   ],
+   "c2.br": [
+    2.2,
+    -12.2,
+    33.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      788,
+      255,
+      -16.5,
+      -12.2,
+      23.4
+     ],
+     [
+      1578,
+      510,
+      14.5,
+      -28,
+      20.2
+     ],
+     [
+      2,
+      465,
+      -16.5,
+      26.5,
+      23.3
+     ],
+     [
+      1088,
+      81,
+      -1.4,
+      -14.8,
+      34.8
+     ],
+     [
+      1150,
+      64,
+      -1.4,
+      -17.2,
+      34.8
+     ],
+     [
+      778,
+      140,
+      -1.3,
+      -1.6,
+      36.9
+     ]
+    ],
+    "edges": [
+     [
+      747,
+      322,
+      746,
+      954,
+      -14.8,
+      -10
+     ],
+     [
+      1529,
+      522,
+      1551,
+      834,
+      12.6,
+      -26
+     ],
+     [
+      58,
+      505,
+      27,
+      911,
+      -14.8,
+      25
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.8,
+     12.6,
+     -26,
+     -9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.336,
+       0,
+       25.3
+      ],
+      [
+       -0.341,
+       0,
+       25.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.7,
+     1.9,
+     0,
+     2
+    ],
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -14.8,
+     14.6,
+     -10,
+     25
+    ],
+    "top": {
+     "planes": [
+      [
+       0.664,
+       0,
+       34.2
+      ],
+      [
+       -0.673,
+       0,
+       34.15
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.7,
+     1.9,
+     1.6,
+     2.2
+    ],
+    "note": "gable roof, mean miss 0.10 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 16.0,
+    "z": 2.6,
+    "span": [
+     4.2,
+     10.1
+    ],
+    "count": 4,
+    "run": 1.0,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "ridge chimney",
+    "area": [
+     -1.3,
+     1.0,
+     -3.9,
+     -1.6
+    ],
+    "z": [
+     30,
+     37.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "wing chimney",
+    "area": [
+     -1.4,
+     0.9,
+     -17.2,
+     -14.8
+    ],
+    "z": [
+     22,
+     34.8
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front B left upper",
+    "wall": "front",
+    "at": -14.8,
+    "box": [
+     15.5,
+     19.0,
+     15.6,
+     21.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front B left lower",
+    "wall": "front",
+    "at": -14.8,
+    "box": [
+     15.4,
+     19.4,
+     6.2,
+     12.0
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#9dc3d8",
+   "trim": "#e3e2dc",
+   "frame": "#e3e2dc",
+   "door": "#c4262b",
+   "roof": "#a39c92",
+   "brick": "#7a5148"
+  },
+  "openings": [
+   {
+    "on": "front B",
+    "px": [
+     [
+      304,
+      459,
+      377,
+      615
+     ],
+     [
+      523,
+      404,
+      610,
+      581
+     ],
+     [
+      514,
+      720,
+      610,
+      911
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "door": [
+     [
+      278,
+      745,
+      388,
+      972
+     ]
+    ],
+    "hood": true,
+    "px": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      942,
+      693,
+      1031,
+      905
+     ],
+     [
+      1249,
+      686,
+      1350,
+      849
+     ],
+     [
+      935,
+      410,
+      1022,
+      585
+     ],
+     [
+      1196,
+      388,
+      1290,
+      566
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1479,
+      689,
+      1506,
+      748
+     ],
+     [
+      1506,
+      695,
+      1534,
+      753
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      928,
+      239,
+      969,
+      348
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      821,
+      692,
+      913,
+      766
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "fill": true
+ }
+}

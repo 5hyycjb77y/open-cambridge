@@ -172,6 +172,84 @@ def road_lids(data):
     return lids
 
 
+def road_drains(data, lids):
+    """Fit in-service street catch basins to the curb beside them.
+
+    Each row keeps the City point and ID. The bearing follows the curb with the
+    road on its left, and the last number moves the drawing that many tenths of
+    a foot into the road. DPW details 2604.2 and 2604.6 set a 24 inch square
+    grate against the curb. The inventory gives neither a size nor a bearing.
+    """
+    def shapes(keys):
+        return sh.STRtree([sh.make_valid(sh.Polygon(flat(g[0]), [flat(r) for r in g[1:]]))
+                           for k in keys for g in data[k]])
+
+    def cover(tree, square):
+        return sh.union_all(tree.geometries[tree.query(square)]).intersection(square).area
+
+    roads = shapes(["roads"])
+    blocked = shapes(["walks", "islands", "footpaths", "parking", "drives"])
+    def edges(lines):
+        return sh.STRtree(sh.linestrings([e for line in lines for p in [flat(line)]
+                                          for e in zip(p, p[1:]) if e[0] != e[1]]))
+
+    curbs, paths = edges(data["curbs"]), edges(r[1] for r in data["paths"])
+    # Hampshire and Mass Ave draw their own grates from the same inventory.
+    fixtures = json.loads((HERE / "furniture.json").read_bytes())
+    fixtures += json.loads((HERE / "avenue-life.json").read_bytes())["fixtures"]
+    drawn = sh.STRtree(sh.points([r[1:3] for r in fixtures if r[0] == "grate"]))
+    covers = json.loads((HERE / "paving-covers.json").read_bytes()) + lids
+    covers = sh.STRtree(sh.points([r[:2] for r in covers]))
+    rows = json.loads(gzip.decompress((HERE.parent / "grid/core.json.gz").read_bytes()))["rows"]
+    half, gap = 10, 13  # The grate, then its center to the curb line past the drawn stone.
+    drains, spots, skipped = [], defaultdict(list), Counter()
+    for row in rows:
+        # Area drains, drywells and separators are mostly off the street.
+        if (row[:2] != ["inlet", "wet_catch"] or not row[4].startswith("In service.")
+                or not row[3].startswith(("Drainage catch basin", "Drainage drop inlet"))):
+            continue
+        x, y = row[8][0]
+        pt = sh.Point(x, y)
+        inside = roads.query(pt, predicate="intersects").size > 0
+        # A point just behind the curb still belongs to the gutter.
+        near = curbs.query_nearest(pt, max_distance=1000 if inside else 20, all_matches=False)
+        if not near.size and not inside:
+            skipped["off the street"] += 1
+            continue
+        if drawn.query(pt, predicate="dwithin", distance=30).size:
+            skipped["already drawn"] += 1
+            continue
+        # Some small ways have no mapped curb. Follow the street there.
+        edge = curbs.geometries[near[0]] if near.size else paths.geometries[paths.nearest(pt)]
+        (a, b), (c, d) = edge.coords
+        length = math.dist((a, b), (c, d))
+        u, v = (c-a)/length, (d-b)/length
+        off = (y-b)*u - (x-a)*v
+        # Put the road on the left. A point on the curb line needs a probe.
+        ahead = [roads.query(sh.Point(x - v*k, y + u*k), predicate="intersects").size > 0
+                 for k in (gap-off, -gap-off)]
+        if (off < 0) if inside and abs(off) > 1 else (ahead[1] and not ahead[0]):
+            u, v, off = -u, -v, -off
+        shift = max(0, math.ceil(gap-off)) if near.size else 0
+        e, n = x - v*shift, y + u*shift
+        square = sh.Polygon([(e + u*s - v*t, n + v*s + u*t)
+                             for s, t in ((-half, -half), (half, -half), (half, half), (-half, half))])
+        if cover(roads, square) < .98*square.area or cover(blocked, square) > .02*square.area:
+            skipped["no room on the road"] += 1
+        elif curbs.query(square.buffer(-1), predicate="intersects").size:
+            skipped["crosses a curb"] += 1
+        elif covers.query(sh.Point(e, n), predicate="dwithin", distance=24).size:
+            skipped["under a cover"] += 1
+        elif any((e-p)**2 + (n-q)**2 < (2*half)**2 for i in (-1, 0, 1) for j in (-1, 0, 1)
+                 for p, q in spots.get((e//20+i, n//20+j), ())):
+            skipped["overlaps another"] += 1
+        else:
+            spots[e//20, n//20].append((e, n))
+            drains.append([x, y, row[2], round(math.atan2(v, u) * 100000), shift])
+    print(len(drains), "street drains,", sum(r[4] > 0 for r in drains), "moved off the curb,", dict(skipped))
+    return drains
+
+
 def extract():
     raw = streets.source(HERE.parent / "sources", "BASEMAP_Sidewalks", False)
     data = json.loads(gzip.decompress((HERE / "streets.json.gz").read_bytes()))
@@ -208,7 +286,8 @@ def extract():
                                   for r in (p.exterior, *p.interiors)]] for a, p in found]])
     print(len(walks), "matched walk pieces", types, len(wells), "tree well pieces")
     print(len(cuts), "pieces follow more than one curb,", sum(len(c) for _, c in cuts), "sections")
-    return dict(labels=labels, cuts=cuts, wells=wells, lids=road_lids(data))
+    lids = road_lids(data)
+    return dict(labels=labels, cuts=cuts, wells=wells, lids=lids, drains=road_drains(data, lids))
 
 
 if __name__ == "__main__":

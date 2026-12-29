@@ -1,0 +1,613 @@
+{
+ "address": "42-44 Union St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5849,
+ "lot": "79-67",
+ "building_id": "451-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765694.0623073694,
+   2960289.151774078
+  ],
+  "x_axis_deg": -22.396334381030528,
+  "z0_navd88_ft": 11.05640833333335
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3598.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:18:10 GMT",
+    "sha256": "8c6b3912ec1dd496bb3cefb3ac221193f0b3b7b1f893d27ea4f2b9e50b62f6c6"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3598.jpg",
+    "taken": "2019-07-17",
+    "server_date": "Wed, 24 Feb 2021 20:05:19 GMT",
+    "sha256": "fbb50d95020eca9ea3b0f7b75ab0ea82ffdd2450ea93ed4bd9159c20b2404190"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3598",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 810,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 0.991,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 810,
+   "covered": 1.0,
+   "median_ft": 0.74,
+   "bias_ft": -0.73,
+   "within_1ft": 0.814,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1051,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 37,
+   "guess": 4
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "44 Union St",
+  "notes": [
+   "Match: neither photo is centered on this house. Both show row 5803, the gray two-story house in front and to the right on the same lot, with this beige house partly visible behind the tree at the left. The cameras were first solved from row 5803 alone. This house's front roof edge from the laser then fell within 9 px of the photo (1600 px wide), its gutter within 28 px, its steep roof edge within 16 px and its deck edge within 59 px. No other building stands there.",
+   "Two saved copies of assessor photos on a contributor's site were used: https://housing.crschmidt.net/prop-images/3598.jpg (SHA-256 8c6b3912ec1dd496bb3cefb3ac221193f0b3b7b1f893d27ea4f2b9e50b62f6c6, date unknown) and https://housing.crschmidt.net/cambma-images-2021/3598.jpg (SHA-256 fbb50d95020eca9ea3b0f7b75ab0ea82ffdd2450ea93ed4bd9159c20b2404190, taken 2019-07-17). For measuring, both cameras were solved together outside the kit from row 5803's corners plus those four laser lines. Window heads then came out level, the third-floor window falls where the laser has returns off its frame, and the deck rail top read 13.3 ft, the same as the laser. Openings were entered in feet and may be off by about half a foot.",
+   "Laser returns show a gable with a steep lower slope on each side, a gutter at 17.9 ft on both sides and one wide dormer in the middle of each side. The draft had a plain gable.",
+   "The address table gives 44 and 44-A Union St for this building. The lot record says 42-44."
+  ],
+  "unresolved": [
+   "A tree hides the left half of the front. Only its third-floor window is modeled there, from laser returns at the same heights as the right one. The rest is left plain: unseen, not known to be blank.",
+   "The left and back walls, the right wall behind the set-back, and the dormer walls are not visible. They are left plain: unseen, not known to be blank. The left side may have the same set-back as the right.",
+   "The deck beam and posts are modeled on the right only. The photos show parts of more beams, and a few laser returns at 14 to 15 ft over the deck are not explained.",
+   "The deck rail hides the foot of the two deck-level windows. They may be sliding doors. The side entry shows only as a dark opening. Its size is a guess, and so is the left end rail.",
+   "The front of the ground floor under the deck is mostly hidden and may have garage doors.",
+   "The laser has returns near 18.4 ft inside the roof outline, in two mirrored places about 2 ft behind the center. These may be skylights. They are not modeled.",
+   "Roof color is a middle value. It looks tan in low sun in one photo and gray in the other."
+  ],
+  "colors": {
+   "wood": "#d3cdbd",
+   "trim": "#e4e1d7",
+   "frame": "#e4e1d7",
+   "door": "#6b655c",
+   "roof": "#968a7f"
+  },
+  "blank": [],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "upper floors",
+    "area": [
+     -19,
+     19.2,
+     -15.1,
+     16.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.494,
+       34.2
+      ],
+      [
+       0,
+       -0.494,
+       34.93
+      ],
+      [
+       0,
+       5.6,
+       102.6
+      ],
+      [
+       0,
+       -5.6,
+       110.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.6,
+     0.3,
+     0.3
+    ],
+    "base": 17.3,
+    "note": "gable roof with a steep lower slope on both sides that ends in a gutter at 17.9 ft: planes and gutter lines from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19,
+     19.2,
+     -11.2,
+     14.4
+    ],
+    "top": 17.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "lower floors. Right front wall set back under the roof, read from both photos. Left wall from the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right rear",
+    "area": [
+     -2.6,
+     19.2,
+     -14.6,
+     -11
+    ],
+    "top": 17.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "the set-back ends at this wall, read from the photo. Outer face from the City outline",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer right",
+    "area": [
+     -4.3,
+     6.5,
+     -15.2,
+     -8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.47,
+       33.85
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "base": 17.4,
+    "note": "side dormer: outline and roof from laser returns. Its front cheek shows in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer left",
+    "area": [
+     -3.9,
+     7.8,
+     9.5,
+     17
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.47,
+       34.65
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "base": 17.4,
+    "note": "side dormer: outline and roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "under deck",
+    "area": [
+     -25,
+     -18.9,
+     -11.2,
+     12.7
+    ],
+    "top": 8.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "enclosed ground floor under the deck. Right front corner read from the photo, left end from the City deck outline",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck",
+    "area": [
+     -26.9,
+     -19,
+     -11.4,
+     12.8
+    ],
+    "z": [
+     8.8,
+     9.8
+    ],
+    "material": "trim",
+    "note": "floor height from laser returns, outline from the City",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "line": [
+     [
+      -26.6,
+      -11.1,
+      9.8
+     ],
+     [
+      -26.6,
+      12.5,
+      9.8
+     ]
+    ],
+    "h": 3.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail right",
+    "line": [
+     [
+      -26.6,
+      -11.1,
+      9.8
+     ],
+     [
+      -19.2,
+      -11.1,
+      9.8
+     ]
+    ],
+    "h": 3.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left",
+    "line": [
+     [
+      -26.6,
+      12.5,
+      9.8
+     ],
+     [
+      -19.2,
+      12.5,
+      9.8
+     ]
+    ],
+    "h": 3.5,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      -26.6,
+      -11.1
+     ],
+     [
+      -23.4,
+      -11.1
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     9.8,
+     17.4
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck beam right",
+    "area": [
+     -26.8,
+     -19,
+     -11.35,
+     -10.9
+    ],
+    "z": [
+     17.2,
+     17.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front band",
+    "area": [
+     -19.2,
+     -18.95,
+     -14.7,
+     -11.2
+    ],
+    "z": [
+     17.2,
+     18.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board lower",
+    "area": [
+     -19.12,
+     -18.9,
+     -11.32,
+     -10.75
+    ],
+    "z": [
+     0,
+     17.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board under deck",
+    "area": [
+     -25.12,
+     -24.9,
+     -11.32,
+     -10.75
+    ],
+    "z": [
+     0,
+     8.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "inner wall band",
+    "area": [
+     -2.75,
+     -2.55,
+     -14.6,
+     -11.2
+    ],
+    "z": [
+     8.9,
+     9.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window right",
+    "wall": "front",
+    "at": -19,
+    "box": [
+     -9,
+     -3.4,
+     20.8,
+     25.1
+    ],
+    "panes": 2,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window left",
+    "wall": "front",
+    "at": -19,
+    "box": [
+     4.6,
+     10.2,
+     20.8,
+     25.1
+    ],
+    "panes": 2,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "deck window 1",
+    "wall": "front",
+    "at": -19,
+    "box": [
+     -5.4,
+     -3,
+     10.1,
+     16.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "deck window 2",
+    "wall": "front",
+    "at": -19,
+    "box": [
+     -8.3,
+     -6.1,
+     10.1,
+     16.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 1",
+    "wall": "right",
+    "at": -11.2,
+    "box": [
+     -16,
+     -12.9,
+     12.2,
+     16.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 2",
+    "wall": "right",
+    "at": -11.2,
+    "box": [
+     -8.4,
+     -5.6,
+     12.2,
+     16.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 3",
+    "wall": "right",
+    "at": -11.2,
+    "box": [
+     -16,
+     -13.7,
+     5.6,
+     7.6
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 4",
+    "wall": "right",
+    "at": -11.2,
+    "box": [
+     -8.4,
+     -6.1,
+     5.6,
+     7.6
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "inner window",
+    "wall": "front",
+    "at": -2.6,
+    "box": [
+     -12.7,
+     -11.4,
+     13.2,
+     16.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side entry",
+    "wall": "front",
+    "at": -2.6,
+    "box": [
+     -14,
+     -11.6,
+     1.4,
+     8.6
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -19.9,
+    14.1,
+    28.0
+   ],
+   "A.fr": [
+    -19.9,
+    -14.9,
+    26.8
+   ],
+   "A.bl": [
+    20.1,
+    14.1,
+    28.0
+   ],
+   "A.br": [
+    20.1,
+    -14.9,
+    26.8
+   ],
+   "A.r0": [
+    -19.9,
+    0.7,
+    34.4
+   ],
+   "A.r1": [
+    20.1,
+    0.7,
+    34.4
+   ]
+  }
+ }
+}

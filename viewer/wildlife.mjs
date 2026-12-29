@@ -240,3 +240,15 @@ export function wildlife(city, mobile) {
   }
   return { group,update };
 }
+
+// Both menu selections and direct links enter through the same location
+// handler. Only a visit to an aquatic species should change the river layer.
+export function enterHabitat(id, state, url) {
+  const stop = wildlifeStops.find(s => s.id === id);
+  if (!stop) return;
+  if (id === "goose" || id === "heron") {
+    state.memorial = true;
+    url.searchParams.delete("memorial");
+  }
+  return stop;
+}

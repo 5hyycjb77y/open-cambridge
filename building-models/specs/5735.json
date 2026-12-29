@@ -1,0 +1,3081 @@
+{
+ "address": "63-71 Fulkerson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5735,
+ "lot": "33-105",
+ "building_id": "467-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767636.2400776091,
+   2960195.3007652364
+  ],
+  "x_axis_deg": 169.78710340326447,
+  "z0_navd88_ft": 8.79263333333317
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1688.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:22:30 GMT",
+    "sha256": "b2eb45413a713ab8e9fad51c6c7d4d46f0c699d17994d3abeb292dbd7d2b327f"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1688.jpg",
+    "taken": "2019-04-02",
+    "server_date": "Wed, 24 Feb 2021 19:45:17 GMT",
+    "sha256": "93fac5a333969ad932318c32bdb431f5feafe5a8f5bf105c12754c2d94116bfb"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1688",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1902,
+   "covered": 1.0,
+   "median_ft": 0.2,
+   "bias_ft": 0.1,
+   "within_1ft": 0.859,
+   "over_3ft": 0.097,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1902,
+   "covered": 0.998,
+   "median_ft": 0.81,
+   "bias_ft": -0.8,
+   "within_1ft": 0.656,
+   "over_3ft": 0.165
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2279,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 55,
+   "photo": 94,
+   "guess": 181
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.5892861569949711,
+    -1.57674175501838,
+    1.9516400718182667,
+    -39.14731331985076,
+    51.06504398069844,
+    5.661065777226306,
+    1201.5667531352908
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.73757452618503,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "63-71 Fulkerson St",
+  "notes": [
+   "Match: the photo shows a row of white townhouses with house number 69 on the second door. City addresses 63, 65, 67 and 69 Fulkerson St all belong to this building. The laser and City outline have the same four bays, four entry hoods and set-back upper floor. The left end is the end seen in the photo.",
+   "The four homes repeat every 16.6 ft. Homes 1 and 2 were read from the photo, homes 3 and 4 repeat them and agree with what shows between the branches.",
+   "The four gabled screens above the front bays are in the laser file but filed as vegetation. Their peak (29 ft) and ends were read from those returns and match the photo.",
+   "The second listed photo (2021 set) shows a different, brick building numbered 71 and was not used."
+  ],
+  "unresolved": [
+   "The right end and the back are not in the photo. Their windows are guesses. The back bays below the top floor copy the canted front bays.",
+   "The upper front wall behind the terraces is mostly hidden. A brown canopy shows there but the terrace doors do not, so none are modeled.",
+   "Boxes and narrow posts on the roof are known only from the laser. What they are is not known.",
+   "Right-hand sides of the front bays face away from the camera. Their windows copy the left-hand sides.",
+   "The back foot of the left wall lands about 1.5 ft lower in the photo than the laser ground, probably lens distortion at the picture edge."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.9,
+    32.7,
+    21.1
+   ],
+   "A.fr": [
+    -16.9,
+    -33.8,
+    21.1
+   ],
+   "A.bl": [
+    -6.7,
+    32.7,
+    21.1
+   ],
+   "A.br": [
+    -6.7,
+    -33.8,
+    21.1
+   ],
+   "B.fl": [
+    -6.7,
+    32.7,
+    31.2
+   ],
+   "B.fr": [
+    -6.7,
+    -33.8,
+    31.2
+   ],
+   "B.bl": [
+    17.1,
+    32.7,
+    30.9
+   ],
+   "B.br": [
+    17.1,
+    -33.8,
+    30.9
+   ],
+   "d1.fl": [
+    -9.4,
+    -23.1,
+    29.0
+   ],
+   "d1.fr": [
+    -9.4,
+    -29.8,
+    29.0
+   ],
+   "d1.bl": [
+    -6.3,
+    -23.1,
+    31.2
+   ],
+   "d1.br": [
+    -6.3,
+    -29.8,
+    31.2
+   ],
+   "d1.r0": [
+    -6.5,
+    -29.8,
+    31.1
+   ],
+   "d1.r1": [
+    -6.5,
+    -23.1,
+    31.1
+   ],
+   "d2.fl": [
+    1.5,
+    30.3,
+    33.1
+   ],
+   "d2.fr": [
+    1.5,
+    26.9,
+    33.1
+   ],
+   "d2.bl": [
+    4.8,
+    30.3,
+    33.1
+   ],
+   "d2.br": [
+    4.8,
+    26.9,
+    33.1
+   ],
+   "c3.fl": [
+    3.9,
+    -11.1,
+    33.8
+   ],
+   "c3.fr": [
+    3.9,
+    -14.5,
+    33.8
+   ],
+   "c3.bl": [
+    6.4,
+    -11.1,
+    33.8
+   ],
+   "c3.br": [
+    6.4,
+    -14.5,
+    33.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      406,
+      43,
+      -7.1,
+      33.5,
+      31.5
+     ],
+     [
+      665,
+      62,
+      -19,
+      33.2,
+      25.2
+     ],
+     [
+      576,
+      1115,
+      -16.7,
+      33.3,
+      0.1
+     ],
+     [
+      1077,
+      244,
+      -19,
+      11.7,
+      29.2
+     ],
+     [
+      599,
+      252,
+      -16.8,
+      33.4,
+      21
+     ],
+     [
+      129,
+      293,
+      17.3,
+      33.5,
+      31.4
+     ],
+     [
+      978,
+      702,
+      -21.1,
+      23.3,
+      10.3
+     ],
+     [
+      1099,
+      716,
+      -21.1,
+      16.3,
+      10.3
+     ]
+    ],
+    "edges": [
+     [
+      598,
+      258,
+      576,
+      1114,
+      -16.7,
+      33.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.7,
+     -6,
+     -33.6,
+     33.3
+    ],
+    "top": 21.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "lower front range with flat terraces on top",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -7.0,
+     17.3,
+     -33.7,
+     33.4
+    ],
+    "top": 31.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "upper floor, flat roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 1 front bay",
+    "area": [
+     [
+      -16.4,
+      33.199999999999996
+     ],
+     [
+      -18.7,
+      30.4
+     ],
+     [
+      -18.7,
+      26.4
+     ],
+     [
+      -16.4,
+      23.599999999999998
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "canted bay: City outline and laser, corners checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 1 front gable",
+    "area": [
+     -19.0,
+     -18.1,
+     23.599999999999998,
+     33.199999999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.83,
+       5.628
+      ],
+      [
+       0,
+       -0.83,
+       52.772
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.9,
+    "note": "siding screen with a gabled top standing on the bay, height and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "unit 1 corner boards",
+    "at": [
+     [
+      -16.65,
+      33.05
+     ],
+     [
+      -18.6,
+      30.4
+     ],
+     [
+      -18.6,
+      26.4
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 1 corner board right",
+    "at": [
+     [
+      -16.65,
+      23.75
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "unit 1 gable panel",
+    "area": [
+     -19.08,
+     -18.9,
+     26.7,
+     28.7
+    ],
+    "z": [
+     24.2,
+     27.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "unit 1 terrace canopy",
+    "area": [
+     -9.3,
+     -6.9,
+     20.2,
+     29.8
+    ],
+    "z": [
+     29.4,
+     29.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 bay first left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     31.8,
+     -39.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 bay first right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     25.0,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 bay first front",
+    "wall": "front",
+    "at": -18.7,
+    "px": [
+     "photo-0",
+     746,
+     681,
+     841,
+     911
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 bay second left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     31.8,
+     -39.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 bay second right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     25.0,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 bay second front",
+    "wall": "front",
+    "at": -18.7,
+    "px": [
+     "photo-0",
+     746,
+     332,
+     837,
+     538
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 entry first",
+    "wall": "front",
+    "at": -16.7,
+    "px": [
+     "photo-0",
+     865,
+     721,
+     919,
+     901
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 1 entry second",
+    "wall": "front",
+    "at": -16.7,
+    "px": [
+     "photo-0",
+     905,
+     443,
+     948,
+     606
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "unit 1 door",
+    "wall": "front",
+    "at": -16.7,
+    "glass_from": 0.9,
+    "px": [
+     "photo-0",
+     934,
+     738,
+     985,
+     964
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "unit 1 entry hood",
+    "area": [
+     -21,
+     -16.5,
+     16.4,
+     23.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       27.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "base": 10.0,
+    "note": "shed hood, slope and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "unit 1 landing",
+    "area": [
+     -20.8,
+     -16.6,
+     16.6,
+     20.2
+    ],
+    "z": [
+     2.45,
+     2.7
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "unit 1 steps",
+    "wall": "left",
+    "at": 20.2,
+    "z": 2.7,
+    "span": [
+     -20.6,
+     -16.8
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "unit 1 landing base",
+    "area": [
+     -20.6,
+     -20.35,
+     16.700000000000003,
+     20.2
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "unit 1 lattice",
+    "line": [
+     [
+      -20.5,
+      16.700000000000003
+     ],
+     [
+      -20.5,
+      20.2
+     ]
+    ],
+    "z": [
+     0.6,
+     2.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 1 landing posts",
+    "at": [
+     [
+      -20.5,
+      16.8
+     ],
+     [
+      -20.5,
+      20.0
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     5.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 1 stair post",
+    "at": [
+     [
+      -20.5,
+      22.7
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     3.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 1 landing rail front",
+    "line": [
+     [
+      -20.5,
+      16.8,
+      2.7
+     ],
+     [
+      -20.5,
+      20.0,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 1 landing rail right",
+    "line": [
+     [
+      -20.5,
+      16.8,
+      2.7
+     ],
+     [
+      -18.4,
+      16.8,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 1 stair rail",
+    "line": [
+     [
+      -20.5,
+      20.0,
+      2.7
+     ],
+     [
+      -20.5,
+      22.7,
+      0.6
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 1 terrace rail front",
+    "line": [
+     [
+      -16.9,
+      16.6,
+      20.95
+     ],
+     [
+      -16.9,
+      23.6,
+      20.95
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 1 terrace rail posts",
+    "at": [
+     [
+      -16.9,
+      16.7
+     ],
+     [
+      -16.9,
+      20.0
+     ],
+     [
+      -16.9,
+      23.5
+     ]
+    ],
+    "d": 0.2,
+    "z": [
+     20.7,
+     24
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "unit 1 terrace fence",
+    "area": [
+     -16.4,
+     -7,
+     15.5,
+     15.7
+    ],
+    "z": [
+     21,
+     27.2
+    ],
+    "material": "deck",
+    "note": "board fence between terraces, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 1 back bay",
+    "area": [
+     [
+      17.0,
+      33.8
+     ],
+     [
+      19.0,
+      31
+     ],
+     [
+      19.0,
+      27
+     ],
+     [
+      17.0,
+      24.2
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "position from the City outline, canted shape copied from the front",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "unit 1 back upper bay",
+    "area": [
+     17.0,
+     19.1,
+     24.1,
+     33.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.52,
+       19.72
+      ],
+      [
+       0,
+       -0.52,
+       49.879999999999995
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.6,
+    "note": "top floor bay with a gabled top, height and ends from laser returns; its lower edge shows in the photo at the left corner",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 2 front bay",
+    "area": [
+     [
+      -16.4,
+      16.5
+     ],
+     [
+      -18.7,
+      13.7
+     ],
+     [
+      -18.7,
+      9.7
+     ],
+     [
+      -16.4,
+      6.8999999999999995
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "canted bay: City outline and laser, corners checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 2 front gable",
+    "area": [
+     -19.0,
+     -18.1,
+     6.8999999999999995,
+     16.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.83,
+       19.489
+      ],
+      [
+       0,
+       -0.83,
+       38.911
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.9,
+    "note": "siding screen with a gabled top standing on the bay, height and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "unit 2 corner boards",
+    "at": [
+     [
+      -16.65,
+      16.35
+     ],
+     [
+      -18.6,
+      13.7
+     ],
+     [
+      -18.6,
+      9.7
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 2 corner board right",
+    "at": [
+     [
+      -16.65,
+      7.049999999999999
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "unit 2 gable panel",
+    "area": [
+     -19.08,
+     -18.9,
+     10.0,
+     12.0
+    ],
+    "z": [
+     24.2,
+     27.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "unit 2 terrace canopy",
+    "area": [
+     -9.3,
+     -6.9,
+     3.6999999999999993,
+     10.1
+    ],
+    "z": [
+     29.4,
+     29.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 bay first left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     15.1,
+     -39.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 bay first right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     8.3,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 bay first front",
+    "wall": "front",
+    "at": -18.7,
+    "px": [
+     "photo-0",
+     1102,
+     747,
+     1146,
+     880
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 bay second left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     15.1,
+     -39.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 bay second right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     8.3,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 bay second front",
+    "wall": "front",
+    "at": -18.7,
+    "px": [
+     "photo-0",
+     1086,
+     501,
+     1126,
+     630
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 entry first",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     3.6999999999999993,
+     6.199999999999999,
+     4.7,
+     9.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "unit 2 entry second",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     1.4000000000000021,
+     3.8000000000000007,
+     14.0,
+     19.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "unit 2 door",
+    "wall": "front",
+    "at": -16.7,
+    "glass_from": 0.9,
+    "box": [
+     -0.1999999999999993,
+     2.6999999999999993,
+     2.7,
+     9.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "unit 2 entry hood",
+    "area": [
+     -21,
+     -16.5,
+     -0.3000000000000007,
+     6.800000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       27.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "base": 10.0,
+    "note": "shed hood, slope and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "unit 2 landing",
+    "area": [
+     -20.8,
+     -16.6,
+     -0.09999999999999787,
+     3.5
+    ],
+    "z": [
+     2.45,
+     2.7
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "unit 2 steps",
+    "wall": "left",
+    "at": 3.5,
+    "z": 2.7,
+    "span": [
+     -20.6,
+     -16.8
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "unit 2 landing base",
+    "area": [
+     -20.6,
+     -20.35,
+     2.1371793224034263e-15,
+     3.5
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "unit 2 lattice",
+    "line": [
+     [
+      -20.5,
+      2.1371793224034263e-15
+     ],
+     [
+      -20.5,
+      3.5
+     ]
+    ],
+    "z": [
+     0.6,
+     2.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 2 landing posts",
+    "at": [
+     [
+      -20.5,
+      0.10000000000000214
+     ],
+     [
+      -20.5,
+      3.3
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     5.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 2 stair post",
+    "at": [
+     [
+      -20.5,
+      6.0
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     3.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 2 landing rail front",
+    "line": [
+     [
+      -20.5,
+      0.10000000000000214,
+      2.7
+     ],
+     [
+      -20.5,
+      3.3,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 2 landing rail right",
+    "line": [
+     [
+      -20.5,
+      0.10000000000000214,
+      2.7
+     ],
+     [
+      -18.4,
+      0.10000000000000214,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 2 stair rail",
+    "line": [
+     [
+      -20.5,
+      3.3,
+      2.7
+     ],
+     [
+      -20.5,
+      6.0,
+      0.6
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "unit 2 terrace rail front",
+    "line": [
+     [
+      -16.9,
+      -0.09999999999999787,
+      20.95
+     ],
+     [
+      -16.9,
+      6.900000000000002,
+      20.95
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "unit 2 terrace rail posts",
+    "at": [
+     [
+      -16.9,
+      0.0
+     ],
+     [
+      -16.9,
+      3.3000000000000007
+     ],
+     [
+      -16.9,
+      6.800000000000001
+     ]
+    ],
+    "d": 0.2,
+    "z": [
+     20.7,
+     24
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "unit 2 terrace fence",
+    "area": [
+     -16.4,
+     -7,
+     -1.1999999999999993,
+     -1.0
+    ],
+    "z": [
+     21,
+     27.2
+    ],
+    "material": "deck",
+    "note": "board fence between terraces, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 2 back bay",
+    "area": [
+     [
+      17.0,
+      17.0
+     ],
+     [
+      19.0,
+      14.2
+     ],
+     [
+      19.0,
+      10.2
+     ],
+     [
+      17.0,
+      7.3999999999999995
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "position from the City outline, canted shape copied from the front",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "unit 2 back upper bay",
+    "area": [
+     17.0,
+     19.1,
+     7.299999999999999,
+     17.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.52,
+       28.455999999999996
+      ],
+      [
+       0,
+       -0.52,
+       41.144
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.6,
+    "note": "top floor bay with a gabled top, height and ends from laser returns; its lower edge shows in the photo at the left corner",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 3 front bay",
+    "area": [
+     [
+      -16.4,
+      -0.20000000000000018
+     ],
+     [
+      -18.7,
+      -3
+     ],
+     [
+      -18.7,
+      -7
+     ],
+     [
+      -16.4,
+      -9.8
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "canted bay: City outline and laser, corners checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 3 front gable",
+    "area": [
+     -19.0,
+     -18.1,
+     -9.8,
+     -0.20000000000000018
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.83,
+       33.35
+      ],
+      [
+       0,
+       -0.83,
+       25.05
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.9,
+    "note": "siding screen with a gabled top standing on the bay, height and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "unit 3 corner boards",
+    "at": [
+     [
+      -16.65,
+      -0.34999999999999964
+     ],
+     [
+      -18.6,
+      -3
+     ],
+     [
+      -18.6,
+      -7
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 3 corner board right",
+    "at": [
+     [
+      -16.65,
+      -9.65
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "unit 3 gable panel",
+    "area": [
+     -19.08,
+     -18.9,
+     -6.7,
+     -4.7
+    ],
+    "z": [
+     24.2,
+     27.4
+    ],
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "block",
+    "name": "unit 3 terrace canopy",
+    "area": [
+     -9.3,
+     -6.9,
+     -13,
+     -6.6
+    ],
+    "z": [
+     29.4,
+     29.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 bay first left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     -1.6,
+     -39.4
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 bay first right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     -8.4,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 bay first front",
+    "wall": "front",
+    "at": -18.7,
+    "box": [
+     -6.75,
+     -3.25,
+     4.5,
+     10.1
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 bay second left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     -1.6,
+     -39.4
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 bay second right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     -8.4,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 bay second front",
+    "wall": "front",
+    "at": -18.7,
+    "box": [
+     -6.75,
+     -3.25,
+     13.9,
+     19.7
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 entry first",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     -13.0,
+     -10.5,
+     4.7,
+     9.8
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 3 entry second",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     -15.299999999999997,
+     -12.899999999999999,
+     14.0,
+     19.2
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "door",
+    "name": "unit 3 door",
+    "wall": "front",
+    "at": -16.7,
+    "glass_from": 0.9,
+    "box": [
+     -16.9,
+     -14.0,
+     2.7,
+     9.4
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "mass",
+    "name": "unit 3 entry hood",
+    "area": [
+     -21,
+     -16.5,
+     -17.0,
+     -9.899999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       27.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "base": 10.0,
+    "note": "shed hood, slope and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "unit 3 landing",
+    "area": [
+     -20.8,
+     -16.6,
+     -16.799999999999997,
+     -13.2
+    ],
+    "z": [
+     2.45,
+     2.7
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "unit 3 steps",
+    "wall": "left",
+    "at": -13.2,
+    "z": 2.7,
+    "span": [
+     -20.6,
+     -16.8
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "block",
+    "name": "unit 3 landing base",
+    "area": [
+     -20.6,
+     -20.35,
+     -16.699999999999996,
+     -13.2
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "lattice",
+    "name": "unit 3 lattice",
+    "line": [
+     [
+      -20.5,
+      -16.699999999999996
+     ],
+     [
+      -20.5,
+      -13.2
+     ]
+    ],
+    "z": [
+     0.6,
+     2.4
+    ],
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 3 landing posts",
+    "at": [
+     [
+      -20.5,
+      -16.599999999999998
+     ],
+     [
+      -20.5,
+      -13.399999999999999
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     5.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 3 stair post",
+    "at": [
+     [
+      -20.5,
+      -10.7
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     3.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 3 landing rail front",
+    "line": [
+     [
+      -20.5,
+      -16.599999999999998,
+      2.7
+     ],
+     [
+      -20.5,
+      -13.399999999999999,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 3 landing rail right",
+    "line": [
+     [
+      -20.5,
+      -16.599999999999998,
+      2.7
+     ],
+     [
+      -18.4,
+      -16.599999999999998,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 3 stair rail",
+    "line": [
+     [
+      -20.5,
+      -13.399999999999999,
+      2.7
+     ],
+     [
+      -20.5,
+      -10.7,
+      0.6
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 3 terrace rail front",
+    "line": [
+     [
+      -16.9,
+      -16.799999999999997,
+      20.95
+     ],
+     [
+      -16.9,
+      -9.799999999999997,
+      20.95
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 3 terrace rail posts",
+    "at": [
+     [
+      -16.9,
+      -16.7
+     ],
+     [
+      -16.9,
+      -13.399999999999999
+     ],
+     [
+      -16.9,
+      -9.899999999999999
+     ]
+    ],
+    "d": 0.2,
+    "z": [
+     20.7,
+     24
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "block",
+    "name": "unit 3 terrace fence",
+    "area": [
+     -16.4,
+     -7,
+     -17.9,
+     -17.7
+    ],
+    "z": [
+     21,
+     27.2
+    ],
+    "material": "deck",
+    "note": "board fence between terraces, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 3 back bay",
+    "area": [
+     [
+      17.0,
+      0.20000000000000018
+     ],
+     [
+      19.0,
+      -2.5999999999999996
+     ],
+     [
+      19.0,
+      -6.6
+     ],
+     [
+      17.0,
+      -9.399999999999999
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "position from the City outline, canted shape copied from the front",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "unit 3 back upper bay",
+    "area": [
+     17.0,
+     19.1,
+     -9.5,
+     0.3000000000000007
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.52,
+       37.192
+      ],
+      [
+       0,
+       -0.52,
+       32.407999999999994
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.6,
+    "note": "top floor bay with a gabled top, height and ends from laser returns; its lower edge shows in the photo at the left corner",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 4 front bay",
+    "area": [
+     [
+      -16.4,
+      -16.7
+     ],
+     [
+      -18.7,
+      -19.5
+     ],
+     [
+      -18.7,
+      -23.5
+     ],
+     [
+      -16.4,
+      -26.3
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "canted bay: City outline and laser, corners checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "unit 4 front gable",
+    "area": [
+     -19.0,
+     -18.1,
+     -26.3,
+     -16.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.83,
+       47.045
+      ],
+      [
+       0,
+       -0.83,
+       11.355
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.9,
+    "note": "siding screen with a gabled top standing on the bay, height and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "unit 4 corner boards",
+    "at": [
+     [
+      -16.65,
+      -16.85
+     ],
+     [
+      -18.6,
+      -19.5
+     ],
+     [
+      -18.6,
+      -23.5
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 4 corner board right",
+    "at": [
+     [
+      -16.65,
+      -26.15
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     0.3,
+     20.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "unit 4 gable panel",
+    "area": [
+     -19.08,
+     -18.9,
+     -23.2,
+     -21.2
+    ],
+    "z": [
+     24.2,
+     27.4
+    ],
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "block",
+    "name": "unit 4 terrace canopy",
+    "area": [
+     -9.3,
+     -6.9,
+     -29.5,
+     -23.1
+    ],
+    "z": [
+     29.4,
+     29.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 bay first left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     -18.1,
+     -39.4
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 bay first right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     4.5,
+     10.1
+    ],
+    "turn": [
+     -17.55,
+     -24.9,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 bay first front",
+    "wall": "front",
+    "at": -18.7,
+    "box": [
+     -23.25,
+     -19.75,
+     4.5,
+     10.1
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 bay second left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     -18.1,
+     -39.4
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 bay second right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.35,
+     1.35,
+     13.9,
+     19.7
+    ],
+    "turn": [
+     -17.55,
+     -24.9,
+     -320.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 bay second front",
+    "wall": "front",
+    "at": -18.7,
+    "box": [
+     -23.25,
+     -19.75,
+     13.9,
+     19.7
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 entry first",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     -29.5,
+     -27.0,
+     4.7,
+     9.8
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "window",
+    "name": "unit 4 entry second",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     -31.799999999999997,
+     -29.4,
+     14.0,
+     19.2
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "door",
+    "name": "unit 4 door",
+    "wall": "front",
+    "at": -16.7,
+    "glass_from": 0.9,
+    "box": [
+     -33.4,
+     -30.5,
+     2.7,
+     9.4
+    ],
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "mass",
+    "name": "unit 4 entry hood",
+    "area": [
+     -21,
+     -16.5,
+     -33.5,
+     -26.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       27.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "base": 10.0,
+    "note": "shed hood, slope and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "unit 4 landing",
+    "area": [
+     -20.8,
+     -16.6,
+     -33.3,
+     -29.7
+    ],
+    "z": [
+     2.45,
+     2.7
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "unit 4 steps",
+    "wall": "left",
+    "at": -29.7,
+    "z": 2.7,
+    "span": [
+     -20.6,
+     -16.8
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "block",
+    "name": "unit 4 landing base",
+    "area": [
+     -20.6,
+     -20.35,
+     -33.199999999999996,
+     -29.7
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "lattice",
+    "name": "unit 4 lattice",
+    "line": [
+     [
+      -20.5,
+      -33.199999999999996
+     ],
+     [
+      -20.5,
+      -29.7
+     ]
+    ],
+    "z": [
+     0.6,
+     2.4
+    ],
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 4 landing posts",
+    "at": [
+     [
+      -20.5,
+      -33.099999999999994
+     ],
+     [
+      -20.5,
+      -29.9
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     5.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 4 stair post",
+    "at": [
+     [
+      -20.5,
+      -27.2
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     3.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 4 landing rail front",
+    "line": [
+     [
+      -20.5,
+      -33.099999999999994,
+      2.7
+     ],
+     [
+      -20.5,
+      -29.9,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 4 landing rail right",
+    "line": [
+     [
+      -20.5,
+      -33.099999999999994,
+      2.7
+     ],
+     [
+      -18.4,
+      -33.099999999999994,
+      2.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 4 stair rail",
+    "line": [
+     [
+      -20.5,
+      -29.9,
+      2.7
+     ],
+     [
+      -20.5,
+      -27.2,
+      0.6
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "rail",
+    "name": "unit 4 terrace rail front",
+    "line": [
+     [
+      -16.9,
+      -33.4,
+      20.95
+     ],
+     [
+      -16.9,
+      -26.299999999999997,
+      20.95
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "column",
+    "name": "unit 4 terrace rail posts",
+    "at": [
+     [
+      -16.9,
+      -33.3
+     ],
+     [
+      -16.9,
+      -29.9
+     ],
+     [
+      -16.9,
+      -26.4
+     ]
+    ],
+    "d": 0.2,
+    "z": [
+     20.7,
+     24
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "guess",
+    "note": "repeats homes 1 and 2"
+   },
+   {
+    "type": "mass",
+    "name": "unit 4 back bay",
+    "area": [
+     [
+      17.0,
+      -16.5
+     ],
+     [
+      19.0,
+      -19.3
+     ],
+     [
+      19.0,
+      -23.3
+     ],
+     [
+      17.0,
+      -26.1
+     ]
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "position from the City outline, canted shape copied from the front",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "unit 4 back upper bay",
+    "area": [
+     17.0,
+     19.1,
+     -26.200000000000003,
+     -16.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.52,
+       45.876
+      ],
+      [
+       0,
+       -0.52,
+       23.723999999999997
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 20.6,
+    "note": "top floor bay with a gabled top, height and ends from laser returns; its lower edge shows in the photo at the left corner",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "terrace rail left",
+    "line": [
+     [
+      -16.8,
+      33.1,
+      20.95
+     ],
+     [
+      -7.1,
+      33.1,
+      20.95
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge left",
+    "area": [
+     -7.1,
+     17.3,
+     33.35,
+     33.55
+    ],
+    "z": [
+     30.7,
+     31.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge front",
+    "area": [
+     -7.2,
+     -6.9,
+     -33.7,
+     33.5
+    ],
+    "z": [
+     30.7,
+     31.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "terrace edge left",
+    "area": [
+     -16.8,
+     -7,
+     33.25,
+     33.45
+    ],
+    "z": [
+     20.3,
+     21.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "upper corner board",
+    "at": [
+     [
+      -6.95,
+      33.35
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     21,
+     31
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "back corner board",
+    "at": [
+     [
+      17.25,
+      33.35
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     0.8,
+     31
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof box 1",
+    "area": [
+     1.4,
+     5.4,
+     27.0,
+     30.200000000000003
+    ],
+    "z": [
+     31,
+     33.1
+    ],
+    "material": "roof",
+    "note": "raised object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof box 2",
+    "area": [
+     3.1999999999999997,
+     6.0,
+     17.9,
+     20.9
+    ],
+    "z": [
+     31,
+     33.2
+    ],
+    "material": "roof",
+    "note": "raised object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof box 3",
+    "area": [
+     3.9000000000000004,
+     6.5,
+     -14.3,
+     -11.3
+    ],
+    "z": [
+     31,
+     33.6
+    ],
+    "material": "roof",
+    "note": "raised object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent 1",
+    "area": [
+     0.9999999999999999,
+     1.7999999999999998,
+     31.5,
+     32.3
+    ],
+    "z": [
+     31,
+     35.8
+    ],
+    "material": "metal",
+    "note": "narrow object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent 2",
+    "area": [
+     2.0,
+     2.8,
+     15.700000000000001,
+     16.5
+    ],
+    "z": [
+     31,
+     35.8
+    ],
+    "material": "metal",
+    "note": "narrow object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent 3",
+    "area": [
+     1.9,
+     2.6999999999999997,
+     -1.4,
+     -0.6
+    ],
+    "z": [
+     31,
+     35.8
+    ],
+    "material": "metal",
+    "note": "narrow object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent 4",
+    "area": [
+     2.4,
+     3.1999999999999997,
+     -18.2,
+     -17.400000000000002
+    ],
+    "z": [
+     31,
+     35.8
+    ],
+    "material": "metal",
+    "note": "narrow object known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left back third",
+    "wall": "left",
+    "at": 33.4,
+    "px": [
+     "photo-0",
+     160,
+     308,
+     166,
+     407
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left back second",
+    "wall": "left",
+    "at": 33.4,
+    "px": [
+     "photo-0",
+     128,
+     543,
+     139,
+     662
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left front second",
+    "wall": "left",
+    "at": 33.3,
+    "px": [
+     "photo-0",
+     443,
+     384,
+     484,
+     558
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left front first",
+    "wall": "left",
+    "at": 33.3,
+    "px": [
+     "photo-0",
+     426,
+     706,
+     469,
+     917
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c9c6c8",
+   "trim": "#eceaec",
+   "frame": "#eceaec",
+   "door": "#6e1a1c",
+   "roof": "#6b6a6c",
+   "deck": "#7a6250",
+   "metal": "#2b2b2e"
+  },
+  "openings": [],
+  "blank": [
+   "left A",
+   "left B",
+   "left unit 1 front gable",
+   "right unit 1 front gable",
+   "front unit 1 front gable",
+   "back unit 1 front gable",
+   "front unit 1 entry hood",
+   "left unit 1 entry hood",
+   "right unit 1 entry hood",
+   "left unit 1 back upper bay",
+   "right unit 1 back upper bay",
+   "left unit 1 front bay",
+   "right unit 1 front bay",
+   "left unit 1 back bay",
+   "right unit 1 back bay",
+   "left unit 2 front gable",
+   "right unit 2 front gable",
+   "front unit 2 front gable",
+   "back unit 2 front gable",
+   "front unit 2 entry hood",
+   "left unit 2 entry hood",
+   "right unit 2 entry hood",
+   "left unit 2 back upper bay",
+   "right unit 2 back upper bay",
+   "left unit 2 front bay",
+   "right unit 2 front bay",
+   "left unit 2 back bay",
+   "right unit 2 back bay",
+   "left unit 3 front gable",
+   "right unit 3 front gable",
+   "front unit 3 front gable",
+   "back unit 3 front gable",
+   "front unit 3 entry hood",
+   "left unit 3 entry hood",
+   "right unit 3 entry hood",
+   "left unit 3 back upper bay",
+   "right unit 3 back upper bay",
+   "left unit 3 front bay",
+   "right unit 3 front bay",
+   "left unit 3 back bay",
+   "right unit 3 back bay",
+   "left unit 4 front gable",
+   "right unit 4 front gable",
+   "front unit 4 front gable",
+   "back unit 4 front gable",
+   "front unit 4 entry hood",
+   "left unit 4 entry hood",
+   "right unit 4 entry hood",
+   "left unit 4 back upper bay",
+   "right unit 4 back upper bay",
+   "left unit 4 front bay",
+   "right unit 4 front bay",
+   "left unit 4 back bay",
+   "right unit 4 back bay",
+   "front B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,5 +1,5 @@
-// Local livery, crew and reflection lighting. Everything is generated from
-// primitives so the tour has no remote requests or image dependencies.
+// Local livery, crew and reflections. CC0 head from walk/PORTRAITS.md.
+import {tourHead} from '../../viewer/portrait.mjs'
 import {RoundedBoxGeometry} from '../../viewer/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 // A streetscape light probe. This is a deliberately simplified reflection of
@@ -60,12 +60,12 @@ export function driver(T,type,index){
   }
   pose(coat,0,.9,.315,.214,.283,.137,.13)
   pose(skin,0,1.144,.277,.053,.086,.053)
-  pose(skin,0,1.23,.238,.081,.111,.093,-.09)
-  pose(skin,0,1.205,.145,.015,.019,.02)
+  const face=new T.Mesh(tourHead(T,index),new T.MeshStandardMaterial({color:skin,vertexColors:true,roughness:.78}))
+  face.rotation.y=Math.PI
+  face.position.set(0,1.23,.238)
   pose(hair,0,1.288,.257,.089,.073,.103,-.19)
   pose(hair,0,1.247,.31,.076,.091,.052)
   for(const side of [-1,1]){
-    pose(skin,.078*side,1.222,.254,.015,.019,.017)
     pose(0x1a1413,.031*side,1.229,.151,.012,.005,.006)
     pose(coat,.183*side,.969,.235,.067,.144,.067,.74)
     pose(coat,.176*side,.911,.086,.047,.128,.044,-1.14)
@@ -75,6 +75,7 @@ export function driver(T,type,index){
   const occupant=new T.InstancedMesh(head,cloth,poses.length)
   poses.forEach(([matrix,color],i)=>{occupant.setMatrixAt(i,matrix);occupant.setColorAt(i,color)})
   occupant.position.set(-.38,type===1?.15:0,0)
+  occupant.add(face)
   return occupant
 }
 

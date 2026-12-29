@@ -1,0 +1,2266 @@
+{
+ "address": "93 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5684,
+ "lot": "25-40",
+ "building_id": "465-33",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769036.0491902733,
+   2960157.2535613896
+  ],
+  "x_axis_deg": 81.16232330601751,
+  "z0_navd88_ft": 38.28732499999987
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/83/68.jpg",
+    "taken": "",
+    "server_date": "Tue, 19 Jul 2016 17:22:02 GMT",
+    "sha256": "193f942075906c2284f76adb0df80eaa58961b60e1cafc918425ce679c891dbe"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0156/100_0023_156672.JPG",
+    "taken": "2025-05-19",
+    "server_date": "Mon, 19 May 2025 20:02:54 GMT",
+    "sha256": "fb240c57f5c1609893b20f8a0b678f2b723e3480e95b4df53bf0bc1378e4c709"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1292",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1860"
+     ],
+     [
+      "Year Built",
+      "1846"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 3824,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.986,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 3824,
+   "covered": 0.999,
+   "median_ft": 0.39,
+   "bias_ft": -0.39,
+   "within_1ft": 0.958,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2347,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 37,
+   "photo": 154,
+   "guess": 102
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.4499578649902523,
+    2.2433163014545388,
+    -3.0983503834485746,
+    -67.63901161965728,
+    31.748344571098624,
+    7.795878670062714,
+    1213.0793219297093
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.9696744685641525,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "93 Thorndike St",
+  "notes": [
+   "Match: photo-1 (19 May 2025) shows a three-story block of three houses, numbers 97 at the left and 93 at the right, with three angled two-story bays, a steep slate front with six dormers and a flat roof. The City outline of row 5684 has the same three bays at the same spacing and the square return at the right end. The laser has the flat roof at 34 to 35 ft and the bay tops at 24.3 ft. data/addresses.csv places 93 and 95 Thorndike St in this building (465-33).",
+   "Photo-0 (2016) shows the same block painted green. The model uses the colors of 2025.",
+   "The assessor text in the record (two stories, gable) describes a different building on the lot, not this one.",
+   "The camera uses three roof corners and three cornice corners from the laser and City outline."
+  ],
+  "unresolved": [
+   "A tree hides most of the middle bay, the fourth dormer and the windows over the left and middle doors in 2025. They repeat the seen ones. Photo-0 shows all six dormers and the windows over the doors, but they were not measured there.",
+   "Windows on the left side are entered in feet because that wall is seen at a sharp angle. Positions are good to about 1.5 ft, and leaves hide the foot of the two tall ones. A few vents are left out.",
+   "The three entries are recessed in the photo. They are drawn as a door with a glass panel over it at the wall face. Step count is read from the photo, and cars hide some of the lowest steps.",
+   "Small basement windows under the bays show in 2016 and are hidden by cars in 2025. They are left out.",
+   "The right side, the back and both rear wings are not visible. Their windows are guesses.",
+   "The City outline has a 1.4 ft deep strip on the right side of the right wing. The laser has no roof there, so it is left out.",
+   "Chimneys and skylights are placed from the laser only. Their material is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.3,
+    22.6,
+    34.4
+   ],
+   "A.fr": [
+    -27.3,
+    -22.4,
+    34.4
+   ],
+   "A.bl": [
+    12.7,
+    22.6,
+    33.8
+   ],
+   "A.br": [
+    12.7,
+    -22.4,
+    33.8
+   ],
+   "B.fl": [
+    12.7,
+    19.1,
+    24.2
+   ],
+   "B.fr": [
+    12.7,
+    -4.4,
+    24.1
+   ],
+   "B.bl": [
+    31.7,
+    19.1,
+    24.2
+   ],
+   "B.br": [
+    31.7,
+    -4.4,
+    24.1
+   ],
+   "C.fl": [
+    12.7,
+    -12.4,
+    24.3
+   ],
+   "C.fr": [
+    12.7,
+    -23.4,
+    24.6
+   ],
+   "C.bl": [
+    31.2,
+    -12.4,
+    24.3
+   ],
+   "C.br": [
+    31.2,
+    -23.4,
+    24.6
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      583,
+      319,
+      -25.7,
+      23.3,
+      34.7
+     ],
+     [
+      1425,
+      474,
+      -25.7,
+      -22.7,
+      34.7
+     ],
+     [
+      446,
+      626,
+      13.2,
+      23.3,
+      33.2
+     ],
+     [
+      677,
+      523,
+      -29.3,
+      20.8,
+      24.3
+     ],
+     [
+      1416,
+      630,
+      -29.0,
+      -15.7,
+      24.3
+     ],
+     [
+      1494,
+      652,
+      -27.5,
+      -22.8,
+      24.2
+     ]
+    ],
+    "edges": [
+     [
+      579,
+      559,
+      554,
+      1118,
+      -26.6,
+      22.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.6,
+     12.7,
+     -22.3,
+     22.8
+    ],
+    "top": {
+     "planes": [
+      [
+       6.6,
+       0,
+       201.5
+      ],
+      [
+       -0.027,
+       0,
+       34.135
+      ],
+      [
+       -0.158,
+       0,
+       35.25
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.4,
+     0.5,
+     0.3
+    ],
+    "note": "main block with a steep slate front and a nearly flat roof, planes from laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "top cornice",
+    "area": [
+     -26.0,
+     -24.8,
+     -22.8,
+     23.3
+    ],
+    "z": [
+     33.3,
+     34.75
+    ],
+    "material": "trim",
+    "note": "front roof edge at 34.7 ft in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing left",
+    "area": [
+     12.6,
+     31.2,
+     -3.6,
+     18.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.085,
+       24.62
+      ],
+      [
+       0,
+       -0.095,
+       26.0
+      ]
+     ]
+    },
+    "overhang": 0.5,
+    "note": "rear wing, laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing right",
+    "area": [
+     12.6,
+     30.7,
+     -22.9,
+     -12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.045,
+       23.68
+      ]
+     ]
+    },
+    "overhang": 0.5,
+    "note": "rear wing, laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay left",
+    "area": [
+     [
+      -26.3,
+      22.0
+     ],
+     [
+      -26.6,
+      22.0
+     ],
+     [
+      -28.4,
+      19.9
+     ],
+     [
+      -28.4,
+      15.3
+     ],
+     [
+      -26.6,
+      13.2
+     ],
+     [
+      -26.3,
+      13.2
+     ]
+    ],
+    "top": 24.0,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "two-story angled bay, City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left upper cornice",
+    "area": [
+     [
+      -26.3,
+      22.81
+     ],
+     [
+      -27.5,
+      22.81
+     ],
+     [
+      -29.299999999999997,
+      20.349999999999998
+     ],
+     [
+      -29.299999999999997,
+      14.850000000000001
+     ],
+     [
+      -27.5,
+      12.389999999999999
+     ],
+     [
+      -26.3,
+      12.389999999999999
+     ]
+    ],
+    "base": 23.1,
+    "top": {
+     "planes": [
+      [
+       -0.0,
+       -0.35,
+       32.18
+      ],
+      [
+       0.282,
+       -0.207,
+       36.68
+      ],
+      [
+       0.35,
+       0.0,
+       34.45
+      ],
+      [
+       0.282,
+       0.207,
+       29.41
+      ],
+      [
+       -0.0,
+       0.35,
+       19.86
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "note": "cornice top from laser returns at 24.3 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left lower cornice",
+    "area": [
+     [
+      -26.3,
+      22.81
+     ],
+     [
+      -27.5,
+      22.81
+     ],
+     [
+      -29.299999999999997,
+      20.349999999999998
+     ],
+     [
+      -29.299999999999997,
+      14.850000000000001
+     ],
+     [
+      -27.5,
+      12.389999999999999
+     ],
+     [
+      -26.3,
+      12.389999999999999
+     ]
+    ],
+    "base": 13.3,
+    "top": {
+     "planes": [
+      [
+       -0.0,
+       -2.0,
+       60.12
+      ],
+      [
+       1.614,
+       -1.181,
+       85.83
+      ],
+      [
+       2.0,
+       0.0,
+       73.1
+      ],
+      [
+       1.614,
+       1.181,
+       44.25
+      ],
+      [
+       -0.0,
+       2.0,
+       -10.28
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left panel",
+    "area": [
+     -28.459999999999997,
+     -28.299999999999997,
+     15.9,
+     19.299999999999997
+    ],
+    "z": [
+     5.3,
+     6.3
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sill band",
+    "area": [
+     [
+      -26.3,
+      22.135
+     ],
+     [
+      -26.75,
+      22.135
+     ],
+     [
+      -28.549999999999997,
+      19.974999999999998
+     ],
+     [
+      -28.549999999999997,
+      15.225000000000001
+     ],
+     [
+      -26.75,
+      13.065
+     ],
+     [
+      -26.3,
+      13.065
+     ]
+    ],
+    "z": [
+     6.5,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left brackets 13.3",
+    "wall": "front",
+    "at": -28.4,
+    "span": [
+     15.600000000000001,
+     19.599999999999998
+    ],
+    "every": 2,
+    "out": 0.7,
+    "width": 0.35,
+    "z": [
+     12.5,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left brackets 23.1",
+    "wall": "front",
+    "at": -28.4,
+    "span": [
+     15.600000000000001,
+     19.599999999999998
+    ],
+    "every": 2,
+    "out": 0.7,
+    "width": 0.35,
+    "z": [
+     22.3,
+     23.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "bay middle",
+    "area": [
+     [
+      -26.3,
+      7.6
+     ],
+     [
+      -26.6,
+      7.6
+     ],
+     [
+      -28.4,
+      5.0
+     ],
+     [
+      -28.4,
+      0.3
+     ],
+     [
+      -26.6,
+      -2.2
+     ],
+     [
+      -26.3,
+      -2.2
+     ]
+    ],
+    "top": 24.0,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "two-story angled bay, City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle upper cornice",
+    "area": [
+     [
+      -26.3,
+      8.41
+     ],
+     [
+      -27.5,
+      8.41
+     ],
+     [
+      -29.299999999999997,
+      5.45
+     ],
+     [
+      -29.299999999999997,
+      -0.15000000000000002
+     ],
+     [
+      -27.5,
+      -3.0100000000000002
+     ],
+     [
+      -26.3,
+      -3.0100000000000002
+     ]
+    ],
+    "base": 23.1,
+    "top": {
+     "planes": [
+      [
+       -0.0,
+       -0.35,
+       27.14
+      ],
+      [
+       0.299,
+       -0.182,
+       33.95
+      ],
+      [
+       0.35,
+       0.0,
+       34.45
+      ],
+      [
+       0.296,
+       0.186,
+       32.91
+      ],
+      [
+       -0.0,
+       0.35,
+       25.25
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "note": "cornice top from laser returns at 24.3 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle lower cornice",
+    "area": [
+     [
+      -26.3,
+      8.41
+     ],
+     [
+      -27.5,
+      8.41
+     ],
+     [
+      -29.299999999999997,
+      5.45
+     ],
+     [
+      -29.299999999999997,
+      -0.15000000000000002
+     ],
+     [
+      -27.5,
+      -3.0100000000000002
+     ],
+     [
+      -26.3,
+      -3.0100000000000002
+     ]
+    ],
+    "base": 13.3,
+    "top": {
+     "planes": [
+      [
+       -0.0,
+       -2.0,
+       31.32
+      ],
+      [
+       1.709,
+       -1.039,
+       70.23
+      ],
+      [
+       2.0,
+       0.0,
+       73.1
+      ],
+      [
+       1.693,
+       1.065,
+       64.25
+      ],
+      [
+       -0.0,
+       2.0,
+       20.52
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle panel",
+    "area": [
+     -28.459999999999997,
+     -28.299999999999997,
+     0.8999999999999999,
+     4.4
+    ],
+    "z": [
+     5.3,
+     6.3
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle sill band",
+    "area": [
+     [
+      -26.3,
+      7.734999999999999
+     ],
+     [
+      -26.75,
+      7.734999999999999
+     ],
+     [
+      -28.549999999999997,
+      5.075
+     ],
+     [
+      -28.549999999999997,
+      0.22499999999999998
+     ],
+     [
+      -26.75,
+      -2.335
+     ],
+     [
+      -26.3,
+      -2.335
+     ]
+    ],
+    "z": [
+     6.5,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "middle brackets 13.3",
+    "wall": "front",
+    "at": -28.4,
+    "span": [
+     0.6,
+     4.7
+    ],
+    "every": 2,
+    "out": 0.7,
+    "width": 0.35,
+    "z": [
+     12.5,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "middle brackets 23.1",
+    "wall": "front",
+    "at": -28.4,
+    "span": [
+     0.6,
+     4.7
+    ],
+    "every": 2,
+    "out": 0.7,
+    "width": 0.35,
+    "z": [
+     22.3,
+     23.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "bay right",
+    "area": [
+     [
+      -26.3,
+      -7.9
+     ],
+     [
+      -26.6,
+      -7.9
+     ],
+     [
+      -28.4,
+      -10.0
+     ],
+     [
+      -28.4,
+      -15.2
+     ],
+     [
+      -26.6,
+      -17.3
+     ],
+     [
+      -26.3,
+      -17.3
+     ]
+    ],
+    "top": 24.0,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "two-story angled bay, City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right upper cornice",
+    "area": [
+     [
+      -26.3,
+      -7.09
+     ],
+     [
+      -27.5,
+      -7.09
+     ],
+     [
+      -29.299999999999997,
+      -9.55
+     ],
+     [
+      -29.299999999999997,
+      -15.649999999999999
+     ],
+     [
+      -27.5,
+      -18.11
+     ],
+     [
+      -26.3,
+      -18.11
+     ]
+    ],
+    "base": 23.1,
+    "top": {
+     "planes": [
+      [
+       -0.0,
+       -0.35,
+       21.72
+      ],
+      [
+       0.282,
+       -0.207,
+       30.5
+      ],
+      [
+       0.35,
+       0.0,
+       34.45
+      ],
+      [
+       0.282,
+       0.207,
+       35.71
+      ],
+      [
+       -0.0,
+       0.35,
+       30.54
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "note": "cornice top from laser returns at 24.3 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right lower cornice",
+    "area": [
+     [
+      -26.3,
+      -7.09
+     ],
+     [
+      -27.5,
+      -7.09
+     ],
+     [
+      -29.299999999999997,
+      -9.55
+     ],
+     [
+      -29.299999999999997,
+      -15.649999999999999
+     ],
+     [
+      -27.5,
+      -18.11
+     ],
+     [
+      -26.3,
+      -18.11
+     ]
+    ],
+    "base": 13.3,
+    "top": {
+     "planes": [
+      [
+       -0.0,
+       -2.0,
+       0.32
+      ],
+      [
+       1.614,
+       -1.181,
+       50.51
+      ],
+      [
+       2.0,
+       0.0,
+       73.1
+      ],
+      [
+       1.614,
+       1.181,
+       80.27
+      ],
+      [
+       -0.0,
+       2.0,
+       50.72
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right panel",
+    "area": [
+     -28.459999999999997,
+     -28.299999999999997,
+     -14.6,
+     -10.6
+    ],
+    "z": [
+     5.3,
+     6.3
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right sill band",
+    "area": [
+     [
+      -26.3,
+      -7.765000000000001
+     ],
+     [
+      -26.75,
+      -7.765000000000001
+     ],
+     [
+      -28.549999999999997,
+      -9.925
+     ],
+     [
+      -28.549999999999997,
+      -15.274999999999999
+     ],
+     [
+      -26.75,
+      -17.435000000000002
+     ],
+     [
+      -26.3,
+      -17.435000000000002
+     ]
+    ],
+    "z": [
+     6.5,
+     6.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "right brackets 13.3",
+    "wall": "front",
+    "at": -28.4,
+    "span": [
+     -14.899999999999999,
+     -10.3
+    ],
+    "every": 2,
+    "out": 0.7,
+    "width": 0.35,
+    "z": [
+     12.5,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "right brackets 23.1",
+    "wall": "front",
+    "at": -28.4,
+    "span": [
+     -14.899999999999999,
+     -10.3
+    ],
+    "every": 2,
+    "out": 0.7,
+    "width": 0.35,
+    "z": [
+     22.3,
+     23.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "wall upper cornice",
+    "area": [
+     -27.5,
+     -26.3,
+     -22.8,
+     23.3
+    ],
+    "base": 23.1,
+    "top": {
+     "planes": [
+      [
+       0.35,
+       0,
+       33.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "note": "laser returns at 24.3 ft between the bays",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wall lower cornice",
+    "area": [
+     -27.5,
+     -26.3,
+     -22.8,
+     23.0
+    ],
+    "base": 13.3,
+    "top": {
+     "planes": [
+      [
+       2,
+       0,
+       69.5
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer 1",
+    "wall": "front",
+    "at": -26.95,
+    "center": 19.3,
+    "width": 3.6,
+    "depth": 2.2,
+    "z0": 25.0,
+    "eave": 31.1,
+    "peak": 32.8,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window 1",
+    "wall": "front",
+    "at": -26.95,
+    "px": [
+     "photo-1",
+     648.2,
+     394.1,
+     716.4,
+     518.8
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer 2",
+    "wall": "front",
+    "at": -26.95,
+    "center": 12.2,
+    "width": 3.6,
+    "depth": 2.2,
+    "z0": 25.0,
+    "eave": 31.1,
+    "peak": 32.8,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window 2",
+    "wall": "front",
+    "at": -26.95,
+    "px": [
+     "photo-1",
+     818.8,
+     422.4,
+     881.2,
+     536.5
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer 3",
+    "wall": "front",
+    "at": -26.95,
+    "center": 4.6,
+    "width": 3.6,
+    "depth": 2.2,
+    "z0": 25.0,
+    "eave": 31.1,
+    "peak": 32.8,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window 3",
+    "wall": "front",
+    "at": -26.95,
+    "box": [
+     3.2499999999999996,
+     5.949999999999999,
+     25.8,
+     30.8
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer 4",
+    "wall": "front",
+    "at": -26.95,
+    "center": -2.6,
+    "width": 3.6,
+    "depth": 2.2,
+    "z0": 25.0,
+    "eave": 31.1,
+    "peak": 32.8,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window 4",
+    "wall": "front",
+    "at": -26.95,
+    "box": [
+     -3.95,
+     -1.25,
+     25.8,
+     30.8
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer 5",
+    "wall": "front",
+    "at": -26.95,
+    "center": -10.05,
+    "width": 3.6,
+    "depth": 2.2,
+    "z0": 25.0,
+    "eave": 31.1,
+    "peak": 32.8,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window 5",
+    "wall": "front",
+    "at": -26.95,
+    "px": [
+     "photo-1",
+     1249.4,
+     495.3,
+     1304.1,
+     602.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer 6",
+    "wall": "front",
+    "at": -26.95,
+    "center": -17.65,
+    "width": 3.6,
+    "depth": 2.2,
+    "z0": 25.0,
+    "eave": 31.1,
+    "peak": 32.8,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window 6",
+    "wall": "front",
+    "at": -26.95,
+    "px": [
+     "photo-1",
+     1364.7,
+     516.4,
+     1425.8,
+     617.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry 1",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     9.0,
+     12.0,
+     5.2,
+     11.2
+    ],
+    "glass_from": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry transom 1",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     9.0,
+     12.0,
+     11.4,
+     12.7
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps 1",
+    "wall": "front",
+    "at": -26.700000000000003,
+    "z": 5.2,
+    "span": [
+     8.9,
+     12.1
+    ],
+    "count": 7,
+    "run": 0.72,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 1a",
+    "area": [
+     -27.0,
+     -26.5,
+     8.4,
+     8.9
+    ],
+    "z": [
+     4.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 1b",
+    "area": [
+     -27.0,
+     -26.5,
+     12.1,
+     12.6
+    ],
+    "z": [
+     4.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry 2",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     -6.0,
+     -3.0,
+     5.2,
+     11.2
+    ],
+    "glass_from": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry transom 2",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     -6.0,
+     -3.0,
+     11.4,
+     12.7
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps 2",
+    "wall": "front",
+    "at": -26.700000000000003,
+    "z": 5.2,
+    "span": [
+     -6.1,
+     -2.9
+    ],
+    "count": 7,
+    "run": 0.72,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 2a",
+    "area": [
+     -27.0,
+     -26.5,
+     -6.6,
+     -6.1
+    ],
+    "z": [
+     4.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 2b",
+    "area": [
+     -27.0,
+     -26.5,
+     -2.9,
+     -2.4
+    ],
+    "z": [
+     4.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry 3",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     -21.2,
+     -18.200000000000003,
+     5.2,
+     11.2
+    ],
+    "glass_from": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry transom 3",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     -21.2,
+     -18.200000000000003,
+     11.4,
+     12.7
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps 3",
+    "wall": "front",
+    "at": -26.700000000000003,
+    "z": 5.2,
+    "span": [
+     -21.3,
+     -18.1
+    ],
+    "count": 7,
+    "run": 0.72,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 3a",
+    "area": [
+     -27.0,
+     -26.5,
+     -21.8,
+     -21.3
+    ],
+    "z": [
+     4.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 3b",
+    "area": [
+     -27.0,
+     -26.5,
+     -18.1,
+     -17.6
+    ],
+    "z": [
+     4.6,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window over entry 1",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     9.3,
+     12.0,
+     16.4,
+     21.6
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window over entry 2",
+    "wall": "front",
+    "at": -26.6,
+    "box": [
+     -5.9,
+     -3.2,
+     16.4,
+     21.6
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left top",
+    "wall": "left",
+    "at": 22.8,
+    "box": [
+     -15.8,
+     -11.0,
+     26.4,
+     31.8
+    ],
+    "trim": "casing",
+    "note": "seen at a sharp angle, position good to about 1.5 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left middle",
+    "wall": "left",
+    "at": 22.8,
+    "box": [
+     -5.2,
+     -1.8,
+     18.0,
+     22.9
+    ],
+    "trim": "casing",
+    "note": "seen at a sharp angle, position good to about 1.5 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left tall 1",
+    "wall": "left",
+    "at": 22.8,
+    "box": [
+     1.4,
+     5.2,
+     16.5,
+     22.6
+    ],
+    "trim": "casing",
+    "note": "seen at a sharp angle, position good to about 1.5 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left tall 2",
+    "wall": "left",
+    "at": 22.8,
+    "box": [
+     8.2,
+     11.4,
+     16.5,
+     22.6
+    ],
+    "trim": "casing",
+    "note": "seen at a sharp angle, position good to about 1.5 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower 1",
+    "wall": "left",
+    "at": 22.8,
+    "box": [
+     0.2,
+     4.3,
+     5.8,
+     11.8
+    ],
+    "trim": "casing",
+    "note": "seen at a sharp angle, position good to about 1.5 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower 2",
+    "wall": "left",
+    "at": 22.8,
+    "box": [
+     7.0,
+     10.6,
+     5.7,
+     11.5
+    ],
+    "trim": "casing",
+    "note": "seen at a sharp angle, position good to about 1.5 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle front lower",
+    "wall": "front",
+    "at": -28.4,
+    "box": [
+     1.3,
+     4.0,
+     6.9,
+     12.2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle front upper",
+    "wall": "front",
+    "at": -28.4,
+    "box": [
+     1.3,
+     4.0,
+     16.8,
+     21.7
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left slant l1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     6.9,
+     12.2
+    ],
+    "turn": [
+     -27.5,
+     20.95,
+     -40.6012946450044
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left slant l2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     16.8,
+     21.7
+    ],
+    "turn": [
+     -27.5,
+     20.95,
+     -40.6012946450044
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left slant r1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     6.9,
+     12.2
+    ],
+    "turn": [
+     -27.5,
+     14.25,
+     -319.3987053549956
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left slant r2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     16.8,
+     21.7
+    ],
+    "turn": [
+     -27.5,
+     14.25,
+     -319.3987053549956
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "middle slant l1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     6.9,
+     12.2
+    ],
+    "turn": [
+     -27.5,
+     6.3,
+     -34.69515353123393
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle slant l2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     16.8,
+     21.7
+    ],
+    "turn": [
+     -27.5,
+     6.3,
+     -34.69515353123393
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "middle slant r1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     6.9,
+     12.2
+    ],
+    "turn": [
+     -27.5,
+     -0.95,
+     -324.2461127455633
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "middle slant r2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     16.8,
+     21.7
+    ],
+    "turn": [
+     -27.5,
+     -0.95,
+     -324.2461127455633
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right slant l1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     6.9,
+     12.2
+    ],
+    "turn": [
+     -27.5,
+     -8.95,
+     -40.60129464500443
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right slant l2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     16.8,
+     21.7
+    ],
+    "turn": [
+     -27.5,
+     -8.95,
+     -40.60129464500443
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right slant r1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     6.9,
+     12.2
+    ],
+    "turn": [
+     -27.5,
+     -16.25,
+     -319.3987053549956
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right slant r2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.95,
+     0.95,
+     16.8,
+     21.7
+    ],
+    "turn": [
+     -27.5,
+     -16.25,
+     -319.3987053549956
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "chimney front right",
+    "area": [
+     -19.2,
+     -17.4,
+     -8.7,
+     -7.0
+    ],
+    "z": [
+     32,
+     38.9
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney front left",
+    "area": [
+     -19.2,
+     -17.5,
+     6.1,
+     8.0
+    ],
+    "z": [
+     32,
+     38.9
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney back right",
+    "area": [
+     3.7,
+     5.6,
+     -22.2,
+     -20.5
+    ],
+    "z": [
+     32,
+     38.3
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney back left",
+    "area": [
+     5.1,
+     6.9,
+     6.6,
+     9.4
+    ],
+    "z": [
+     32,
+     39.1
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney left wing",
+    "area": [
+     20.1,
+     21.5,
+     6.7,
+     9.4
+    ],
+    "z": [
+     23,
+     32.9
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney right wing",
+    "area": [
+     18.6,
+     20.4,
+     -22.7,
+     -20.9
+    ],
+    "z": [
+     23,
+     30.0
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "skylight 1",
+    "area": [
+     -9.0,
+     -5.3,
+     -19.6,
+     -17.2
+    ],
+    "z": [
+     33.8,
+     35.2
+    ],
+    "material": "metal",
+    "note": "raised returns, and returns from inside the building through the glass",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "skylight 2",
+    "area": [
+     -9.0,
+     -5.3,
+     -4.7,
+     -1.8
+    ],
+    "z": [
+     33.8,
+     35.2
+    ],
+    "material": "metal",
+    "note": "raised returns, and returns from inside the building through the glass",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "skylight 3",
+    "area": [
+     -9.0,
+     -5.3,
+     11.4,
+     14.2
+    ],
+    "z": [
+     33.8,
+     35.2
+    ],
+    "material": "metal",
+    "note": "raised returns, and returns from inside the building through the glass",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#53555c",
+   "trim": "#dcdde2",
+   "frame": "#1f2024",
+   "door": "#3c3e45",
+   "roof": "#6b6866",
+   "brick": "#7d5a4c",
+   "metal": "#9a9c9e"
+  },
+  "openings": [
+   {
+    "on": "front bay left",
+    "px": [
+     [
+      702,
+      609,
+      777,
+      748
+     ],
+     [
+      699,
+      876,
+      780,
+      1046
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front bay right",
+    "px": [
+     [
+      1375,
+      899,
+      1445,
+      1034
+     ],
+     [
+      1338,
+      677,
+      1405,
+      802
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1412,
+      694,
+      1492,
+      821
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.5
+    ],
+    "color": "#8d8b88"
+   },
+   {
+    "on": "wing left",
+    "z": [
+     -5,
+     4.5
+    ],
+    "color": "#8d8b88"
+   },
+   {
+    "on": "wing right",
+    "z": [
+     -5,
+     4.5
+    ],
+    "color": "#8d8b88"
+   },
+   {
+    "on": "bay left",
+    "z": [
+     -5,
+     4.5
+    ],
+    "color": "#8d8b88"
+   },
+   {
+    "on": "bay middle",
+    "z": [
+     -5,
+     4.5
+    ],
+    "color": "#8d8b88"
+   },
+   {
+    "on": "bay right",
+    "z": [
+     -5,
+     4.5
+    ],
+    "color": "#8d8b88"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}
