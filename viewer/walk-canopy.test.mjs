@@ -1,3 +1,4 @@
+import { aerialCoverage } from "./summer-canopy.mjs";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
@@ -292,4 +293,38 @@ test("picking follows a hidden, moving or fully grown leaf at each level", t => 
   assert.equal(click(1, 180, .5, .8), 41, "outside a shrinking spray");
   assert.equal(click(2, 140, .5, .1), 41, "group card yet to grow");
   assert.equal(click(2, 170, .5, .8), 8, "group card fully grown");
+});
+
+test("summer shading keeps the tree worker, canopy overlap and shared materials intact", t => {
+  mockCanvas(t);
+  const points = [[0, 0, 8], [390, 5, 10]];
+  function load(summer) {
+    const group = new T.Group();
+    finishNow(streetCanopy(points, describe, true, summer).initial(group, 0, 0, flat, null));
+    return group;
+  }
+  const original = load(false), preview = load(true);
+  assert.equal(original.children.length, preview.children.length);
+  assert.equal(new Set(preview.children.map(o => o.material)).size, 6);
+  for (const [i, mesh] of preview.children.entries()) {
+    const base = original.children[i];
+    assert.equal(mesh.material.map, base.material.map);
+    assert.equal(mesh.castShadow, base.castShadow);
+    assert.deepEqual(mesh.geometry.attributes.position.array, base.geometry.attributes.position.array);
+    assert.deepEqual(mesh.userData.treeRanges, base.userData.treeRanges);
+    assert.notEqual(mesh.material.customProgramCacheKey(), base.material.customProgramCacheKey());
+    const shader = { ...T.ShaderLib.lambert, uniforms: {} };
+    mesh.material.onBeforeCompile(shader);
+    assert.match(shader.vertexShader, /treeCoverage/);
+    assert.ok(shader.vertexShader.includes(aerialCoverage));
+    assert.ok(shader.uniforms.treeEye);
+    if (mesh.material.userData.crownSun) {
+      assert.match(shader.vertexShader, /vSummer/);
+      assert.match(shader.fragmentShader, /if \(!autumn\)/);
+      assert.equal(shader.uniforms.autumn, mesh.material.userData.autumn);
+      assert.equal(shader.uniforms.summerTime.value, 0);
+    } else assert.match(shader.fragmentShader, /gradientBark/);
+  }
+  dispose(preview);
+  dispose(original);
 });

@@ -1,0 +1,596 @@
+{
+ "address": "88 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5829,
+ "lot": "25-118",
+ "building_id": "465-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768801.276865182,
+   2960280.0022404785
+  ],
+  "x_axis_deg": -10.04813590941677,
+  "z0_navd88_ft": 35.07210833333314
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1355.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:29:49 GMT",
+    "sha256": "4f3698a9dff71aac98a59a7e1e7f830d93225789cb9025ac3c76019414230ec0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1355",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1956"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1098,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.02,
+   "within_1ft": 0.983,
+   "over_3ft": 0.014,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1098,
+   "covered": 1.0,
+   "median_ft": 0.34,
+   "bias_ft": -0.33,
+   "within_1ft": 0.895,
+   "over_3ft": 0.039
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1029,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 12,
+   "guess": 30
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.170725303129175,
+    -0.8647169189003452,
+    1.0681220522363704,
+    -62.339639062950084,
+    -10.297593708818484,
+    3.1009606763327633,
+    1322.4926679962284
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.370948799400637,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "88 Fifth St",
+  "notes": [
+   "Match: the photo shows a narrow gable-fronted house with 86 on its front corner. The City record calls the lot 88 Fifth St, but the City address point for this same building ID (465-10) is 86 Fifth St. The laser has the same gable, 27.2 ft at the ridge, and the same white gable house about 1 ft away at the right.",
+   "The camera was solved from the ridge end and eave ends in the laser, two wall corners set in under the City roof outline, and the eave end of the house at the right.",
+   "The number 78 door and hood at the left of the photo belong to the next building."
+  ],
+  "unresolved": [
+   "Only the front is visible. The left and back windows are guesses. The right wall is about 1 ft from the next house and was left plain because it is unseen, not because it is known to be blank. Wall colors on all sides but the front are guesses.",
+   "No entrance is visible. The laser has a small flat roof at 12.3 ft on the left side, probably over a door. The hood is modeled, the door is not.",
+   "The laser has a structure on the rear roof with an upright face toward the street. It may be a roof stair. Its material is a guess.",
+   "About a dozen laser returns near 28 ft over the middle of the rear roof are filed as vegetation. Nothing in the photo explains them, so nothing was modeled there.",
+   "A parked car hides the lower left of the foundation."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.2,
+    9.5,
+    19.5
+   ],
+   "A.fr": [
+    -29.2,
+    -9.0,
+    20.5
+   ],
+   "A.bl": [
+    12.1,
+    9.5,
+    19.5
+   ],
+   "A.br": [
+    12.1,
+    -9.0,
+    20.5
+   ],
+   "A.r0": [
+    -29.2,
+    -0.4,
+    26.9
+   ],
+   "A.r1": [
+    12.1,
+    -0.4,
+    26.9
+   ],
+   "B.fl": [
+    12.1,
+    9.5,
+    20.0
+   ],
+   "B.fr": [
+    12.1,
+    -9.0,
+    21.6
+   ],
+   "B.bl": [
+    29.8,
+    9.5,
+    20.0
+   ],
+   "B.br": [
+    29.8,
+    -9.0,
+    21.6
+   ],
+   "d1.fl": [
+    13.5,
+    -4.9,
+    27.3
+   ],
+   "d1.fr": [
+    13.5,
+    -8.6,
+    27.3
+   ],
+   "d1.bl": [
+    20.1,
+    -4.9,
+    22.6
+   ],
+   "d1.br": [
+    20.1,
+    -8.6,
+    22.6
+   ],
+   "d1.r0": [
+    14.1,
+    -8.6,
+    27.7
+   ],
+   "d1.r1": [
+    14.1,
+    -4.9,
+    27.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      796,
+      31,
+      -29.1,
+      -0.43,
+      27.22
+     ],
+     [
+      495,
+      310,
+      -29.1,
+      9.55,
+      19.5
+     ],
+     [
+      1150,
+      222,
+      -29.1,
+      -9.85,
+      19.97
+     ],
+     [
+      1189,
+      256,
+      -27.2,
+      -10.4,
+      19.5
+     ]
+    ],
+    "edges": [
+     [
+      517,
+      335,
+      484,
+      905,
+      -28.5,
+      8.9
+     ],
+     [
+      1125,
+      256,
+      1162,
+      911,
+      -28.5,
+      -9.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -28.5,
+     8.5,
+     -9.2,
+     8.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.774,
+       26.89
+      ],
+      [
+       0,
+       0.771,
+       27.57
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0.65,
+     0.65
+    ],
+    "note": "gable planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     8.4,
+     29.4,
+     -8.4,
+     8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.062,
+       20.69
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "note": "low rear roof falling slightly to the left, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof bulkhead",
+    "area": [
+     13.7,
+     21.1,
+     -8.9,
+     -5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.855,
+       0,
+       39.8
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 19.5,
+    "note": "upright face toward the street and a roof sloping to the back, fitted to laser returns; use not known",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side hood",
+    "area": [
+     -14.3,
+     -6.3,
+     8.8,
+     12.1
+    ],
+    "z": [
+     11.6,
+     12.3
+    ],
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -29,
+     -28.4,
+     -9.75,
+     9.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.774,
+       26.55
+      ],
+      [
+       0,
+       0.771,
+       27.23
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return left",
+    "area": [
+     -29,
+     -28.4,
+     7.6,
+     9.5
+    ],
+    "z": [
+     18.7,
+     19.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return right",
+    "area": [
+     -29,
+     -28.4,
+     -9.8,
+     -7.7
+    ],
+    "z": [
+     18.8,
+     19.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "left guess 1",
+    "wall": "left",
+    "at": 8.9,
+    "centers": [
+     -22,
+     0,
+     6
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     11
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left guess 2",
+    "wall": "left",
+    "at": 8.9,
+    "centers": [
+     -22,
+     0,
+     6
+    ],
+    "width": 2.9,
+    "z": [
+     13.7,
+     19.1
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 1",
+    "wall": "back",
+    "at": 29.4,
+    "centers": [
+     -4,
+     4
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     11
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 2",
+    "wall": "back",
+    "at": 29.4,
+    "centers": [
+     -4,
+     4
+    ],
+    "width": 2.9,
+    "z": [
+     13.7,
+     19.1
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#7f523d",
+   "trim": "#dfe0e2",
+   "frame": "#d8dade",
+   "door": "#8c8c8c",
+   "roof": "#6e6a68"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      756,
+      101,
+      850,
+      249
+     ],
+     [
+      743,
+      304,
+      853,
+      476
+     ],
+     [
+      736,
+      578,
+      852,
+      774
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     19.2,
+     28
+    ],
+    "color": "#a08f70",
+    "wall": "front"
+   },
+   {
+    "on": "A",
+    "z": [
+     2.1,
+     5.6
+    ],
+    "color": "#93846a"
+   },
+   {
+    "on": "A",
+    "z": [
+     -9,
+     2.1
+    ],
+    "color": "#a29b80"
+   },
+   {
+    "on": "B",
+    "z": [
+     2.1,
+     5.6
+    ],
+    "color": "#93846a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -9,
+     2.1
+    ],
+    "color": "#a29b80"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

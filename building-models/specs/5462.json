@@ -1,0 +1,1229 @@
+{
+ "address": "121 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5462,
+ "lot": "25-99",
+ "building_id": "480-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768586.885411361,
+   2959986.220573211
+  ],
+  "x_axis_deg": 80.55022799226559,
+  "z0_navd88_ft": 20.242741666666532
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1336.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:35:37 GMT",
+    "sha256": "c576b9edc8e0f0a13841a102420d0b62c6836935c0384398322d55f1efbc1072"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1336",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1198,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.976,
+   "over_3ft": 0.012,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1198,
+   "covered": 1.0,
+   "median_ft": 0.68,
+   "bias_ft": -0.1,
+   "within_1ft": 0.672,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1417,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 27,
+   "guess": 7,
+   "photo": 45
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.253876988695953,
+    -0.813456196793061,
+    0.9421122929816854,
+    -63.47595525306459,
+    -11.009944310684174,
+    5.629417710049205,
+    1217.2051681221055
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.481653707329859,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "121 Spring St",
+  "notes": [
+   "Match: the City outline is a long narrow house with its gable to the street, stepping right once along the drive and ending in a wide rear block across the drive. The photo shows all of these. A camera fitted to 8 laser and City roof corners puts the rear flat roof edge, which was not used, at 36 ft, the laser height, and the front ground within half a foot.",
+   "data/addresses.csv lists this building as 123, 123-A and 123-B Spring St. Number 121 is row 5427, the white house cut off at the right edge of the photo.",
+   "The passage under the rear block is about 9 ft wide and 8 ft high to its beam, measured on the front wall plane. Daylight shows through it."
+  ],
+  "unresolved": [
+   "The left wall, the back walls and the right side of the rear block are not in the photo. Their windows are guesses.",
+   "A street tree hides the lower left of the front, and evergreens hide the ground floor along the drive. Other windows there are left out because they are unseen, not because the wall is known to be blank.",
+   "Laser returns 4 to 5 ft high just inside the drive wall, and rails in the photo, suggest covered porches set into the ground floor along the drive. They are not modeled because the trees hide them.",
+   "The dormer windows along the drive are seen nearly edge-on. Their sizes are approximate, so they are given in feet.",
+   "The attic window has a round top, modeled square. The scalloped shingles above the trim band are modeled as plain siding.",
+   "The passage ceiling, its inside walls and its back opening are assumed to continue straight through.",
+   "The chimney is measured by the laser but does not show in the photo."
+  ],
+  "corners": {
+   "A.fl": [
+    -35.9,
+    15.6,
+    22.9
+   ],
+   "A.fr": [
+    -35.9,
+    -2.9,
+    22.0
+   ],
+   "A.bl": [
+    -25.5,
+    15.6,
+    22.9
+   ],
+   "A.br": [
+    -25.5,
+    -2.9,
+    22.0
+   ],
+   "A.r0": [
+    -35.9,
+    6.8,
+    30.1
+   ],
+   "A.r1": [
+    -25.5,
+    6.8,
+    30.1
+   ],
+   "B.fl": [
+    -25.5,
+    15.6,
+    23.0
+   ],
+   "B.fr": [
+    -25.5,
+    -2.9,
+    25.0
+   ],
+   "B.bl": [
+    16.1,
+    15.6,
+    23.0
+   ],
+   "B.br": [
+    16.1,
+    -2.9,
+    25.0
+   ],
+   "B.r0": [
+    -25.5,
+    5.2,
+    31.1
+   ],
+   "B.r1": [
+    16.1,
+    5.2,
+    31.1
+   ],
+   "C.fl": [
+    4.6,
+    -2.9,
+    23.8
+   ],
+   "C.fr": [
+    4.6,
+    -21.4,
+    23.8
+   ],
+   "C.bl": [
+    30.6,
+    -2.9,
+    32.7
+   ],
+   "C.br": [
+    30.6,
+    -21.4,
+    32.7
+   ],
+   "C.r0": [
+    23.5,
+    -21.4,
+    38.1
+   ],
+   "C.r1": [
+    23.5,
+    -2.9,
+    38.1
+   ],
+   "d1.fl": [
+    4.9,
+    -5.8,
+    27.0
+   ],
+   "d1.fr": [
+    4.9,
+    -12.5,
+    27.0
+   ],
+   "d1.bl": [
+    10.9,
+    -5.8,
+    28.8
+   ],
+   "d1.br": [
+    10.9,
+    -12.5,
+    28.8
+   ],
+   "d1.r0": [
+    9.4,
+    -12.5,
+    29.4
+   ],
+   "d1.r1": [
+    9.4,
+    -5.8,
+    29.4
+   ],
+   "c2.fl": [
+    24.3,
+    -17.9,
+    39.7
+   ],
+   "c2.fr": [
+    24.3,
+    -21.0,
+    39.7
+   ],
+   "c2.bl": [
+    28.5,
+    -17.9,
+    39.7
+   ],
+   "c2.br": [
+    28.5,
+    -21.0,
+    39.7
+   ],
+   "d3.fl": [
+    8.8,
+    0.9,
+    26.3
+   ],
+   "d3.fr": [
+    8.8,
+    -2.9,
+    26.3
+   ],
+   "d3.bl": [
+    16.3,
+    0.9,
+    32.8
+   ],
+   "d3.br": [
+    16.3,
+    -2.9,
+    32.8
+   ],
+   "d3.r0": [
+    16.2,
+    -2.9,
+    32.7
+   ],
+   "d3.r1": [
+    16.2,
+    0.9,
+    32.7
+   ],
+   "d4.fl": [
+    -21.4,
+    1.8,
+    27.0
+   ],
+   "d4.fr": [
+    -21.4,
+    -3.1,
+    27.0
+   ],
+   "d4.bl": [
+    -14.0,
+    1.8,
+    27.4
+   ],
+   "d4.br": [
+    -14.0,
+    -3.1,
+    27.4
+   ],
+   "d4.r0": [
+    -17.4,
+    -3.1,
+    29.8
+   ],
+   "d4.r1": [
+    -17.4,
+    1.8,
+    29.8
+   ],
+   "d5.fl": [
+    -6.4,
+    1.3,
+    27.3
+   ],
+   "d5.fr": [
+    -6.4,
+    -3.2,
+    27.3
+   ],
+   "d5.bl": [
+    0.5,
+    1.3,
+    27.6
+   ],
+   "d5.br": [
+    0.5,
+    -3.2,
+    27.6
+   ],
+   "d5.r0": [
+    -2.7,
+    -3.2,
+    29.7
+   ],
+   "d5.r1": [
+    -2.7,
+    1.3,
+    29.7
+   ],
+   "d6.fl": [
+    27.8,
+    -5.1,
+    35.6
+   ],
+   "d6.fr": [
+    27.8,
+    -13.1,
+    35.6
+   ],
+   "d6.bl": [
+    30.9,
+    -5.1,
+    34.8
+   ],
+   "d6.br": [
+    30.9,
+    -13.1,
+    34.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      948,
+      112,
+      -35.9,
+      -2.8,
+      22.3
+     ],
+     [
+      375,
+      233,
+      -35.9,
+      15.9,
+      22.6
+     ],
+     [
+      1038,
+      267,
+      -25.2,
+      -2.8,
+      22.4
+     ],
+     [
+      1130,
+      244,
+      -25.2,
+      -5.6,
+      22.4
+     ],
+     [
+      1118,
+      175,
+      -21.4,
+      -4.4,
+      27.1
+     ],
+     [
+      1146,
+      257,
+      -13.7,
+      -4.4,
+      27.1
+     ],
+     [
+      1211,
+      390,
+      4.3,
+      -6.1,
+      26.7
+     ],
+     [
+      1359,
+      372,
+      4.3,
+      -12.7,
+      26.7
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -21.3,
+    "z": 2.6,
+    "span": [
+     16.4,
+     24.3
+    ],
+    "count": 5,
+    "run": 0.9,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -35.1,
+     -24.2,
+     -1.95,
+     15.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.83,
+       24.55
+      ],
+      [
+       0,
+       -0.851,
+       36.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.85
+    ],
+    "note": "gable planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -24.4,
+     15.3,
+     -4.65,
+     15.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.843,
+       27.0
+      ],
+      [
+       0,
+       -0.828,
+       35.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.6,
+     0.8,
+     0
+    ],
+    "note": "gable planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     4.9,
+     30.2,
+     -20.7,
+     -1.7
+    ],
+    "base": 8.1,
+    "top": {
+     "planes": [
+      [
+       0.866,
+       0,
+       18.72
+      ],
+      [
+       0,
+       0,
+       36
+      ],
+      [
+       -2.4,
+       0,
+       102.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.4,
+     0.6
+    ],
+    "note": "steep front slope, flat top and steep back slope from laser returns. It spans the drive.",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C left base",
+    "area": [
+     14.9,
+     30.2,
+     -5.1,
+     -1.7
+    ],
+    "top": 8.3,
+    "material": "wood",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "C right base",
+    "area": [
+     4.9,
+     30.2,
+     -20.7,
+     -14.5
+    ],
+    "top": 8.3,
+    "material": "wood",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side dormer 1",
+    "area": [
+     -21.1,
+     -14,
+     -4.65,
+     3
+    ],
+    "base": 18,
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       43.2
+      ],
+      [
+       -0.75,
+       0,
+       16.799999999999997
+      ],
+      [
+       0,
+       0.7,
+       30.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "hipped dormer flush with the side wall, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side dormer 2",
+    "area": [
+     -6.4,
+     0.7,
+     -4.65,
+     3
+    ],
+    "base": 18,
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       32.0
+      ],
+      [
+       -0.75,
+       0,
+       27.799999999999997
+      ],
+      [
+       0,
+       0.7,
+       30.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "hipped dormer flush with the side wall, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C dormer",
+    "area": [
+     4.7,
+     13.5,
+     -12.4,
+     -6.1
+    ],
+    "base": 19.5,
+    "top": {
+     "planes": [
+      [
+       0.623,
+       0,
+       23.97
+      ],
+      [
+       0,
+       0.78,
+       36.95
+      ],
+      [
+       0,
+       -0.78,
+       22.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "hipped dormer, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer",
+    "area": [
+     27.5,
+     30.3,
+     -12.4,
+     -5.3
+    ],
+    "base": 26,
+    "top": {
+     "planes": [
+      [
+       -0.369,
+       0,
+       46.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back bay",
+    "area": [
+     29.8,
+     33.3,
+     -12.1,
+     -6.4
+    ],
+    "base": 8.1,
+    "top": {
+     "planes": [
+      [
+       -0.458,
+       0,
+       42.07
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "roof from laser returns. It starts above the drive because the photo shows daylight through the passage below.",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back lean-to",
+    "area": [
+     14.9,
+     18.1,
+     -1.9,
+     12
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.635,
+       0,
+       30.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     24.4,
+     28.4,
+     -21.5,
+     -18.2
+    ],
+    "z": [
+     24,
+     39.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side eave 1",
+    "area": [
+     -25.2,
+     -21.4,
+     -5.55,
+     -4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.843,
+       27.0
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "eave broken at the dormers, as the photo shows",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side eave 2",
+    "area": [
+     -13.7,
+     -6.7,
+     -5.55,
+     -4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.843,
+       27.0
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "eave broken at the dormers, as the photo shows",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side eave 3",
+    "area": [
+     1,
+     4.95,
+     -5.55,
+     -4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.843,
+       27.0
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "eave broken at the dormers, as the photo shows",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rear block eave 1",
+    "area": [
+     4.2,
+     4.95,
+     -21.3,
+     -12.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.866,
+       0,
+       18.72
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "eave broken at the dormer, as the photo shows",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rear block eave 2",
+    "area": [
+     4.2,
+     4.95,
+     -5.8,
+     -4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.866,
+       0,
+       18.72
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "note": "eave broken at the dormer, as the photo shows",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 1",
+    "area": [
+     16.3,
+     18.4,
+     -5.5,
+     -2.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.866,
+       0,
+       18.95
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "glass",
+    "note": "skylight, placed by projecting the photo onto the laser roof plane",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 2",
+    "area": [
+     16.3,
+     18.4,
+     -14.8,
+     -12.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.866,
+       0,
+       18.95
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "glass",
+    "note": "skylight, placed by projecting the photo onto the laser roof plane",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front band",
+    "area": [
+     -35.22,
+     -35,
+     -1.95,
+     15.1
+    ],
+    "z": [
+     18.8,
+     19.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right band",
+    "area": [
+     -35.0,
+     -24.5,
+     -2.07,
+     -1.85
+    ],
+    "z": [
+     18.6,
+     19.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "band beside dormer",
+    "area": [
+     4.78,
+     5,
+     -14.8,
+     -5
+    ],
+    "z": [
+     18.4,
+     19.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner board",
+    "area": [
+     -35.2,
+     -34.6,
+     -2.07,
+     -1.4
+    ],
+    "z": [
+     1.1,
+     18.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side corner board",
+    "area": [
+     -24.5,
+     -24,
+     -4.77,
+     -4.1
+    ],
+    "z": [
+     1.1,
+     19.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "passage lintel",
+    "area": [
+     4.72,
+     5,
+     -14.95,
+     -5
+    ],
+    "z": [
+     8.12,
+     8.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "passage right trim",
+    "area": [
+     4.72,
+     5,
+     -14.95,
+     -14.45
+    ],
+    "z": [
+     0.1,
+     8.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "passage lattice",
+    "line": [
+     [
+      5.05,
+      -14.52
+     ],
+     [
+      5.05,
+      -5.08
+     ]
+    ],
+    "z": [
+     7.25,
+     8.15
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "B window",
+    "wall": "right",
+    "at": -4.65,
+    "box": [
+     -22.1,
+     -19,
+     12.9,
+     17.7
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side dormer window 1",
+    "wall": "right",
+    "at": -4.65,
+    "box": [
+     -19.4,
+     -16.2,
+     20.7,
+     25.6
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side dormer window 2",
+    "wall": "right",
+    "at": -4.65,
+    "box": [
+     -6.0,
+     -2.9,
+     20.7,
+     25.6
+    ],
+    "trim": "casing",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b9bb92",
+   "trim": "#e6dcc0",
+   "frame": "#b5aea4",
+   "roof": "#b38b66",
+   "lattice": "#cfc6a4",
+   "brick": "#8a5546"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      474,
+      368,
+      561,
+      513
+     ],
+     [
+      702,
+      325,
+      806,
+      490
+     ],
+     [
+      710,
+      642,
+      812,
+      818
+     ],
+     [
+      579,
+      76,
+      680,
+      217
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      959,
+      343,
+      986,
+      527
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front C dormer",
+    "px": [
+     [
+      1230,
+      406,
+      1348,
+      484
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      1244,
+      559,
+      1364,
+      644
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.95
+    ],
+    "color": "#7f7c84"
+   },
+   {
+    "on": "C right base",
+    "z": [
+     -5,
+     3.2
+    ],
+    "color": "#7f7c84"
+   }
+  ],
+  "blank": [
+   "right B",
+   "left C left base",
+   "right C left base",
+   "left C right base",
+   "right C right base",
+   "front C right base",
+   "front C left base"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

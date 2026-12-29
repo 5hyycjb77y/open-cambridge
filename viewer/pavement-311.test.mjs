@@ -23,3 +23,26 @@ test("wear follows the street and sidewalk heights and stays bounded", () => {
     }
   }
 });
+
+test("a late texture redraws stationary marks without a camera change", async t => {
+  const T = await import("three");
+  let loaded;
+  t.mock.method(T.TextureLoader.prototype, "load", (url, done) => {
+    loaded = done;
+    return new T.Texture();
+  });
+  // Each page owns one shared material in either graphics setting.
+  for (const mode of ["standard", "high"]) {
+    const { serviceFinish } = await import("./pavement-311.mjs?" + mode);
+    const group = new T.Group(), [x,y] = marks[0];
+    let frames = 0;
+    serviceFinish(group, x/10, y/10, false, () => {
+      assert.equal(group.children[0].material.opacity, 1);
+      frames++;
+    });
+    assert.equal(group.children[0].material.opacity, 0);
+    assert.equal(frames, 0);
+    loaded();
+    assert.equal(frames, 1);
+  }
+});

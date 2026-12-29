@@ -1,0 +1,1035 @@
+{
+ "address": "8 Dana St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5479,
+ "lot": "116-43",
+ "building_id": "493-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761528.3998144717,
+   2959953.3549522283
+  ],
+  "x_axis_deg": -26.07683184210957,
+  "z0_navd88_ft": 45.47235000000004
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/8130.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:31:48 GMT",
+    "sha256": "b5475ecef19a3489fedea541314e3f2236c0b5e62a46912bf9aa7317e977ab48"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8130",
+    "exterior": [
+     [
+      "Style",
+      "RETIRE-HOME"
+     ],
+     [
+      "Occupancy",
+      "NURSING-HOME"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "CONCR-BLOCK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "31179"
+     ],
+     [
+      "Year Built",
+      "1972"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 11293,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.0,
+   "within_1ft": 0.981,
+   "over_3ft": 0.014,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 11293,
+   "covered": 1.0,
+   "median_ft": 0.59,
+   "bias_ft": 0.59,
+   "within_1ft": 0.855,
+   "over_3ft": 0.011
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 10007,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 28,
+   "photo": 85,
+   "guess": 192
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3538967247829088,
+    -0.5229273209209788,
+    0.6149466914791843,
+    -88.89746937930046,
+    -131.85320307211808,
+    0.279201178770772,
+    1371.4789446899078
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.9838614830638421,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "8 Dana St",
+  "notes": [
+   "Match: the photo shows a low flat-roofed brick nursing home whose sign names a nursing center. A west wing stands forward at the left, a long recessed front follows, and a taller-looking end block stands forward at the right, exactly the City outline. Independent laser corners on all three blocks fit one camera with a median miss of 2 px, and window sizes on every wall come out alike.",
+   "The assessor lists concrete block walls. The photo shows brick facing on every visible wall, so the model uses brick.",
+   "The brick stack on the recessed front is visible in the photo and in the laser. It is a chimney.",
+   "The glazed two-floor sunroom in the corner is fitted to laser returns; its curved eave is drawn as two flat slopes.",
+   "The two banner signs are left out."
+  ],
+  "unresolved": [
+   "The back, the left side, the north wing and most of the west front are not visible. Windows on the back, left and north walls are guesses. On the west front only the two bays nearest the yard show. The rest of that wall is left plain because trees hide it, not because it is known to be blank.",
+   "Cars, shrubs and shade hide the ground floor under the canopy. Its posts, doors and windows were not seen and are not modeled, so the canopy looks unsupported.",
+   "A small opening low on the right end wall, mostly behind shrubs, may be a door. It is left out.",
+   "The laser also shows a roof box about 3 ft high. Its use and wall material are unknown.",
+   "A person should confirm whether the canopy is open to the parking yard along its whole length."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.2,
+    9.7,
+    8.2
+   ],
+   "A.fr": [
+    -16.2,
+    -82.9,
+    8.2
+   ],
+   "A.bl": [
+    -5.9,
+    9.7,
+    10.0
+   ],
+   "A.br": [
+    -5.9,
+    -82.9,
+    10.0
+   ],
+   "B.fl": [
+    -5.9,
+    9.7,
+    28.0
+   ],
+   "B.fr": [
+    -5.9,
+    -82.9,
+    28.0
+   ],
+   "B.bl": [
+    35.3,
+    9.7,
+    28.0
+   ],
+   "B.br": [
+    35.3,
+    -82.9,
+    28.0
+   ],
+   "C.fl": [
+    -16.2,
+    71.4,
+    27.7
+   ],
+   "C.fr": [
+    -16.2,
+    9.7,
+    27.7
+   ],
+   "C.bl": [
+    35.3,
+    71.4,
+    28.1
+   ],
+   "C.br": [
+    35.3,
+    9.7,
+    28.1
+   ],
+   "D.fl": [
+    -50.1,
+    71.4,
+    27.3
+   ],
+   "D.fr": [
+    -50.1,
+    3.6,
+    27.3
+   ],
+   "D.bl": [
+    -16.2,
+    71.4,
+    27.7
+   ],
+   "D.br": [
+    -16.2,
+    3.6,
+    27.7
+   ],
+   "E.fl": [
+    -36.1,
+    3.6,
+    8.5
+   ],
+   "E.fr": [
+    -36.1,
+    -28.0,
+    7.4
+   ],
+   "E.bl": [
+    -16.2,
+    3.6,
+    10.6
+   ],
+   "E.br": [
+    -16.2,
+    -28.0,
+    9.5
+   ],
+   "E.r0": [
+    -16.2,
+    -2.7,
+    10.4
+   ],
+   "E.r1": [
+    -17.2,
+    3.6,
+    10.5
+   ],
+   "d1.fl": [
+    -2.2,
+    29.0,
+    31.4
+   ],
+   "d1.fr": [
+    -2.2,
+    16.4,
+    31.4
+   ],
+   "d1.bl": [
+    8.4,
+    29.0,
+    31.4
+   ],
+   "d1.br": [
+    8.4,
+    16.4,
+    31.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      131,
+      507,
+      -50.2,
+      3.1,
+      27.5
+     ],
+     [
+      568,
+      565,
+      -3.1,
+      3.3,
+      27.8
+     ],
+     [
+      1161,
+      385,
+      -11.6,
+      -83,
+      28.05
+     ],
+     [
+      1399,
+      325,
+      -11.6,
+      -99.1,
+      28.05
+     ],
+     [
+      1589,
+      427,
+      20.3,
+      -99,
+      28.05
+     ]
+    ],
+    "edges": [
+     [
+      129,
+      526,
+      113,
+      728,
+      -49.8,
+      3.5
+     ],
+     [
+      1399,
+      346,
+      1417,
+      730,
+      -11.2,
+      -98.6
+     ],
+     [
+      1586,
+      444,
+      1600,
+      624,
+      20.0,
+      -98.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -3.0,
+     35.3,
+     -83.2,
+     71.5
+    ],
+    "top": 28.0,
+    "material": "brick",
+    "roof": "roof",
+    "note": "flat roof; front wall stands where the laser roof edge is, about 3 ft behind the drafted line",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west",
+    "area": [
+     -49.8,
+     -2.5,
+     3.5,
+     71.3
+    ],
+    "top": 27.5,
+    "material": "brick",
+    "roof": "roof",
+    "note": "flat roof, laser median 27.5",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "end",
+    "area": [
+     -11.2,
+     20.0,
+     -98.6,
+     -83.0
+    ],
+    "top": 28.05,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "end back",
+    "area": [
+     19.5,
+     35.3,
+     -93.4,
+     -83.0
+    ],
+    "top": 28.1,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back wing",
+    "area": [
+     16.3,
+     35.2,
+     71,
+     87.9
+    ],
+    "top": 28.1,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear stub",
+    "area": [
+     35,
+     37.5,
+     47.3,
+     50.7
+    ],
+    "top": 28.0,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "penthouse",
+    "area": [
+     -2.2,
+     8.4,
+     16.4,
+     29.0
+    ],
+    "top": 31.35,
+    "material": "metal",
+    "roof": "roof",
+    "base": 27.4,
+    "note": "roof box measured by laser; its walls are not visible",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "canopy side",
+    "area": [
+     -16.4,
+     -2.5,
+     -83.4,
+     -27.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.222,
+       0,
+       11.45
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "base": 6.7,
+    "overhang": 0,
+    "note": "one-story shed roof with asphalt shingles and white fascia",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "canopy front",
+    "area": [
+     -36.3,
+     -2.5,
+     -28.2,
+     3.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.127,
+       0,
+       12.55
+      ],
+      [
+       0,
+       0.15,
+       11.95
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "base": 6.7,
+    "overhang": 0,
+    "note": "one-story hipped roof with asphalt shingles and white fascia",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "sunroom",
+    "area": [
+     -15.2,
+     -2.7,
+     -3.9,
+     3.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.66,
+       25.35
+      ],
+      [
+       0,
+       1.7,
+       28.7
+      ]
+     ]
+    },
+    "material": "glass",
+    "roof": "roof",
+    "base": 8.5,
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -3.9,
+     -1.5,
+     -23.2,
+     -20.4
+    ],
+    "z": [
+     "ground",
+     31.0
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "sunroom post 1",
+    "area": [
+     -15.3,
+     -15.05,
+     -4.05,
+     -3.8
+    ],
+    "z": [
+     8.8,
+     21.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom post 2",
+    "area": [
+     -12.2,
+     -11.95,
+     -4.05,
+     -3.8
+    ],
+    "z": [
+     8.8,
+     21.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom post 3",
+    "area": [
+     -9.1,
+     -8.85,
+     -4.05,
+     -3.8
+    ],
+    "z": [
+     8.8,
+     21.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom post 4",
+    "area": [
+     -6.0,
+     -5.75,
+     -4.05,
+     -3.8
+    ],
+    "z": [
+     8.8,
+     21.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom post 5",
+    "area": [
+     -3.1,
+     -2.85,
+     -4.05,
+     -3.8
+    ],
+    "z": [
+     8.8,
+     21.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom front post",
+    "area": [
+     -15.35,
+     -15.15,
+     -0.2,
+     0.05
+    ],
+    "z": [
+     9.5,
+     25
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom rail 1",
+    "area": [
+     -15.3,
+     -2.9,
+     -4.02,
+     -3.8
+    ],
+    "z": [
+     11.7,
+     11.85
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom front rail 1",
+    "area": [
+     -15.32,
+     -15.1,
+     -3.9,
+     3.5
+    ],
+    "z": [
+     11.7,
+     11.85
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom rail 2",
+    "area": [
+     -15.3,
+     -2.9,
+     -4.02,
+     -3.8
+    ],
+    "z": [
+     14.1,
+     14.25
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom front rail 2",
+    "area": [
+     -15.32,
+     -15.1,
+     -3.9,
+     3.5
+    ],
+    "z": [
+     14.1,
+     14.25
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom rail 3",
+    "area": [
+     -15.3,
+     -2.9,
+     -4.02,
+     -3.8
+    ],
+    "z": [
+     16.9,
+     17.25
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom front rail 3",
+    "area": [
+     -15.32,
+     -15.1,
+     -3.9,
+     3.5
+    ],
+    "z": [
+     16.9,
+     17.25
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom rail 4",
+    "area": [
+     -15.3,
+     -2.9,
+     -4.02,
+     -3.8
+    ],
+    "z": [
+     21.8,
+     22.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom front rail 4",
+    "area": [
+     -15.32,
+     -15.1,
+     -3.9,
+     3.5
+    ],
+    "z": [
+     21.8,
+     22.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom panel",
+    "area": [
+     -15.27,
+     -2.9,
+     -3.97,
+     -3.8
+    ],
+    "z": [
+     17.2,
+     19.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sunroom front panel",
+    "area": [
+     -15.27,
+     -15.1,
+     -3.9,
+     3.5
+    ],
+    "z": [
+     17.2,
+     19.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#6d4a3e",
+   "trim": "#d9dadb",
+   "frame": "#5d6264",
+   "door": "#6b5a50",
+   "roof": "#8b8a86",
+   "metal": "#b9bcbe",
+   "panel": "#3b4558",
+   "stone": "#5a4037"
+  },
+  "openings": [
+   {
+    "on": "right west",
+    "panes": 2,
+    "px": [
+     [
+      312,
+      558,
+      340,
+      599
+     ],
+     [
+      306,
+      655,
+      335,
+      698
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front main",
+    "panes": 2,
+    "px": [
+     [
+      615,
+      579,
+      634,
+      617
+     ],
+     [
+      650,
+      572,
+      673,
+      610
+     ],
+     [
+      610,
+      671,
+      631,
+      706
+     ],
+     [
+      648,
+      666,
+      672,
+      705
+     ],
+     [
+      869,
+      522,
+      917,
+      571
+     ],
+     [
+      931,
+      511,
+      986,
+      561
+     ],
+     [
+      869,
+      639,
+      917,
+      685
+     ],
+     [
+      931,
+      630,
+      986,
+      680
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right end",
+    "panes": 2,
+    "px": [
+     [
+      1416,
+      387,
+      1456,
+      466
+     ],
+     [
+      1427,
+      555,
+      1467,
+      626
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right end",
+    "px": [
+     [
+      1500,
+      428,
+      1525,
+      491
+     ],
+     [
+      1536,
+      447,
+      1558,
+      505
+     ],
+     [
+      1511,
+      580,
+      1536,
+      641
+     ],
+     [
+      1545,
+      591,
+      1569,
+      652
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front west",
+    "px": [
+     [
+      87,
+      546,
+      104,
+      586
+     ],
+     [
+      79,
+      647,
+      95,
+      686
+     ],
+     [
+      41,
+      656,
+      58,
+      695
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement",
+    "trim": "sill"
+   }
+  },
+  "paint": [
+   {
+    "on": "main",
+    "z": [
+     26.75,
+     28.4
+    ],
+    "color": "#d9dadb"
+   },
+   {
+    "on": "west",
+    "z": [
+     26.25,
+     27.9
+    ],
+    "color": "#d9dadb"
+   },
+   {
+    "on": "end",
+    "z": [
+     26.8,
+     28.45
+    ],
+    "color": "#d9dadb"
+   },
+   {
+    "on": "end back",
+    "z": [
+     26.85,
+     28.5
+    ],
+    "color": "#d9dadb"
+   },
+   {
+    "on": "back wing",
+    "z": [
+     26.85,
+     28.5
+    ],
+    "color": "#d9dadb"
+   },
+   {
+    "on": "rear stub",
+    "z": [
+     26.75,
+     28.4
+    ],
+    "color": "#d9dadb"
+   }
+  ],
+  "blank": [
+   "front end",
+   "right sunroom",
+   "front sunroom"
+  ],
+  "fill": true
+ }
+}

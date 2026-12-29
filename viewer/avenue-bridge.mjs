@@ -791,7 +791,8 @@ function passers(parent, eye, mobile) {
   function add(kind, id, pose, phase) {
     let shape = figures.get(id);
     if (!shape) {
-      const actor = createActor(kind, id);
+      // Keep the compact portrait on the entire span, including overlapping blocks.
+      const actor = createActor(kind, id, false);
       poseActor(actor, pose, phase);
       actor.updateMatrix();
       shape = actor.children[0].geometry.clone().applyMatrix4(actor.matrix);

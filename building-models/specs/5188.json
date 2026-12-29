@@ -1,0 +1,654 @@
+{
+ "address": "600 Green St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5188,
+ "lot": "121-25",
+ "building_id": "515-37",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761209.4907182069,
+   2959501.8497836264
+  ],
+  "x_axis_deg": -116.17399652115787,
+  "z0_navd88_ft": 10.597091666666726
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9206.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:10:31 GMT",
+    "sha256": "d82dc5a7e4378dd833698e8e32de74e7159081d6094c06dcf3c5e9624dbfec2c"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9206.jpg",
+    "taken": "2019-07-25",
+    "server_date": "Wed, 24 Feb 2021 17:39:54 GMT",
+    "sha256": "329bab142373ef4db23468441833de1b25ee021015a0d569125bded141c0fdbf"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9206",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1019"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 349,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.06,
+   "within_1ft": 0.983,
+   "over_3ft": 0.011,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 349,
+   "covered": 1.0,
+   "median_ft": 0.32,
+   "bias_ft": 0.12,
+   "within_1ft": 0.633,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 838,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 33,
+   "guess": 19
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.406812764682247,
+    -0.7396286514956886,
+    0.8280339325736269,
+    -53.67036035315436,
+    -29.447014539754193,
+    6.203457675968967,
+    992.5691911467768
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.4756472308818798,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "600 Green St",
+  "notes": [
+   "Match: number 600 is on the entry. Both photos show a story-and-a-half gable house with a steep roof and a low rear part. The laser has the same gable, 26.9 ft at the ridge and 17 ft at the eaves, with a low roof behind it, and the City outline has the same rear part.",
+   "The camera is solved on the 2019 photo and its focal length agrees with the photo file. The roof peak is just above the top of that picture, so its mark is where the two roof edges meet when extended.",
+   "The assessor photo, solved separately from the front windows, puts the left side of the entry at the same place within 0.1 ft.",
+   "The right wall was gray-beige in 2019 while the front was blue."
+  ],
+  "unresolved": [
+   "The check says the outline does not match the photo. Leaves cover the left roof edge and tree shade crosses the walls, and the roof corners fit within 5 pixels, so the flag is kept.",
+   "The entry box is in both photos but not in the City outline, which has only its stairs. Its depth is from the photo.",
+   "A fence hides the lower part of the right wall, so the window bottoms there are guesses. A slanted white frame by the right rear corner is modeled as a plain window.",
+   "The left wall has at least two ground-floor windows, seen too steeply in the assessor photo to place. The windows on it here are guesses. The back walls are not visible."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.0,
+    12.9,
+    17.6
+   ],
+   "A.fr": [
+    -19.0,
+    -11.6,
+    16.5
+   ],
+   "A.bl": [
+    11.5,
+    12.9,
+    17.6
+   ],
+   "A.br": [
+    11.5,
+    -11.6,
+    16.5
+   ],
+   "A.r0": [
+    -19.0,
+    1.3,
+    26.8
+   ],
+   "A.r1": [
+    11.5,
+    1.3,
+    26.8
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      597,
+      155,
+      -19.2,
+      -11.3,
+      17
+     ],
+     [
+      825,
+      278,
+      11.5,
+      -11.8,
+      16.6
+     ],
+     [
+      367,
+      -26,
+      -19.24,
+      1.37,
+      26.9
+     ]
+    ],
+    "edges": [
+     [
+      604,
+      232,
+      600,
+      400,
+      -18.1,
+      -11.1
+     ],
+     [
+      804,
+      312,
+      804,
+      376,
+      10.9,
+      -11.1
+     ],
+     [
+      198,
+      276,
+      195,
+      400,
+      -18.1,
+      13.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -18.1,
+     10.9,
+     -11.1,
+     13.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.807,
+       25.8
+      ],
+      [
+       0,
+       -0.79,
+       28
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0.7,
+     0.9,
+     0.7
+    ],
+    "note": "gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear ell",
+    "area": [
+     10.8,
+     23.1,
+     -9.8,
+     1.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.12,
+       0,
+       16.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "low rear roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear ell step",
+    "area": [
+     10.8,
+     15,
+     1.7,
+     5.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.12,
+       0,
+       16.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "from the City outline and laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "vestibule",
+    "area": [
+     -21.1,
+     -18,
+     -9.1,
+     -3.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.58,
+       0,
+       22.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0.3,
+     0.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -21.1,
+    "box": [
+     -7.6,
+     -4.7,
+     3.1,
+     10
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -21.1,
+    "z": 3.1,
+    "span": [
+     -7.9,
+     -4.6
+    ],
+    "count": 6,
+    "run": 0.95,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail 1",
+    "line": [
+     [
+      -25.8,
+      -4.7,
+      0.6
+     ],
+     [
+      -21.1,
+      -4.7,
+      3.1
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail 2",
+    "line": [
+     [
+      -25.8,
+      -7.8,
+      0.6
+     ],
+     [
+      -21.1,
+      -7.8,
+      3.1
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 1",
+    "wall": "right",
+    "at": -11.1,
+    "box": [
+     5.2,
+     8.8,
+     6.2,
+     10.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "ell right window 1",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     18.0,
+     21.0,
+     7.4,
+     11.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front rake board",
+    "area": [
+     -18.45,
+     -18.05,
+     -11.1,
+     13.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.807,
+       25.45
+      ],
+      [
+       0,
+       -0.79,
+       27.65
+      ]
+     ]
+    },
+    "thick": 1.3,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front right pilaster",
+    "area": [
+     -18.4,
+     -17,
+     -11.35,
+     -9.7
+    ],
+    "z": [
+     2.7,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front left pilaster",
+    "area": [
+     -18.4,
+     -17,
+     11.7,
+     13.35
+    ],
+    "z": [
+     2.7,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right cornice return",
+    "area": [
+     -19.1,
+     -17,
+     -11.7,
+     -8.7
+    ],
+    "z": [
+     15.5,
+     16.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left cornice return",
+    "area": [
+     -19.1,
+     -17,
+     10.7,
+     13.8
+    ],
+    "z": [
+     15.5,
+     16.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right frieze",
+    "area": [
+     -18.3,
+     11,
+     -11.35,
+     -11
+    ],
+    "z": [
+     14.1,
+     16.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left frieze",
+    "area": [
+     -18.3,
+     11,
+     13,
+     13.35
+    ],
+    "z": [
+     14.1,
+     16.3
+    ],
+    "material": "trim",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7fa3ad",
+   "trim": "#e2e2dc",
+   "frame": "#d8d8d4",
+   "door": "#4a3f3c",
+   "roof": "#5a5856",
+   "concrete": "#8f8c88"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      296,
+      132,
+      351,
+      243
+     ],
+     [
+      390,
+      120,
+      451,
+      231
+     ],
+     [
+      236,
+      322,
+      290,
+      422
+     ],
+     [
+      337,
+      316,
+      398,
+      431
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#8f8c88"
+   },
+   {
+    "on": "vestibule",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#8f8c88"
+   },
+   {
+    "on": "A",
+    "wall": "right",
+    "z": [
+     2.7,
+     16.5
+    ],
+    "color": "#b3aba6"
+   }
+  ],
+  "blank": [
+   "front vestibule",
+   "left vestibule",
+   "right vestibule",
+   "right A",
+   "right rear ell"
+  ],
+  "fill": true
+ }
+}

@@ -28,11 +28,11 @@ export function pavementWear(x, y, mobile, source = marks) {
   return g;
 }
 
-export function serviceFinish(group, x, y, mobile) {
+export function serviceFinish(group, x, y, mobile, redraw) {
   const geometry = pavementWear(x, y, mobile);
   if (!geometry) return;
   if (!material) {
-    const map = new T.TextureLoader().load("walk/pavement-311.webp", () => { material.opacity = 1; });
+    const map = new T.TextureLoader().load("walk/pavement-311.webp", () => { material.opacity = 1; redraw(); });
     map.colorSpace = T.SRGBColorSpace;
     map.anisotropy = 4;
     material = new T.MeshStandardMaterial({ map, opacity: 0, roughness: .96, transparent: true, depthWrite: false,

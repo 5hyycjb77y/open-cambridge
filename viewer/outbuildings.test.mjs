@@ -87,6 +87,14 @@ test("only detached, unclaimed residential rows with an independent main buildin
   }
 });
 
+test("a model holds a neighboring lot only without a reviewed gap",()=>{
+  // Models 252 and 4309 clip the lot of outbuilding 246. Outbuilding 1249, behind modeled 1259,
+  // clips the lot of outbuilding 1279. Outbuilding 16554 stands behind modeled 3886.
+  for (const n of [246,1279,15738,16554]) assert.ok(drawings[n] && city.eligible.has(n));
+  for (const [n,models] of [[246,[252,4309]],[1249,[1259]],[152,[3880,3886]],[16554,[3880,3886]]])
+    assert.deepEqual(neighbors[n].slice(1).map(([row])=>row),models);
+});
+
 test("a stale link, another lot, an exterior study or a missing City tile drops the drawing",()=>{
   const {b}=inspect(121);
   for (const change of [{0:"old"},{2:"BLDG"},{9:{}},{5:[[2,100]]},{business:{}},

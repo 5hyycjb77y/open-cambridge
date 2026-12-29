@@ -51,6 +51,13 @@ import { idealView } from "./ideal-view.mjs";
 import { cambridgeCorner } from "./cambridge-corner.mjs";
 import { mills } from "./mills.mjs";
 import { tremont } from "./tremont.mjs";
+import { turretSalon } from "./turret-salon.mjs";
+import { windsorCorner } from "./windsor-corner.mjs";
+import { broadwayAwning } from "./broadway-awning.mjs";
+import { cambridgeAtrium } from "./cambridge-atrium.mjs";
+import { satellite } from "./satellite.mjs";
+import { cambridgeGallery } from "./cambridge-gallery.mjs";
+import { broadwayColumbia } from "./broadway-columbia.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -106,4 +113,11 @@ export const studies = studiesFor(
   cambridgeCorner,
   mills,
   tremont,
+  turretSalon,
+  windsorCorner,
+  broadwayAwning,
+  cambridgeAtrium,
+  satellite,
+  cambridgeGallery,
+  broadwayColumbia,
 );
