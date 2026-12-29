@@ -191,4 +191,8 @@ export const sources = {
     "City of Cambridge · Assessor photograph",
     "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/80.jpg",
   ],
+  6489: [
+    "Shady Hill School · Grade IV windows",
+    "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271769.JPG",
+  ],
 };

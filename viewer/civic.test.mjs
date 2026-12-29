@@ -2708,3 +2708,97 @@ test("The Grade II loop encloses the climbing frame, keeps the crossing and stop
       }
   }
 });
+
+test("503 frames the paired display and separates the three southern roof lights from the north porch", () => {
+  const { study, model, display } = rows.get(6489),
+    size = dimensions(model);
+  assert.notEqual(model, display);
+  const changed = { ...model, vertices: Array.from(model.vertices) };
+  changed.vertices[3 * 50 + 2] += 0.13;
+  assert.equal(study.displayShape(changed, size), changed);
+  assert.equal(study.displayShape(model, { ...size, base: size.base + 0.04 }), model);
+  assert.deepEqual(display.vertices.slice(0, 3), study.displayShape(model, size).vertices.slice(0, 3));
+  for (const mobile of [false, true]) {
+    const log = trace(6489, 22, mobile),
+      monitor = log.find(({ f }) => f.front);
+    const high = monitor.glass.filter(([, y, z]) => y > 12 && z < -16);
+    assert.equal(high.length, 15);
+    assert.deepEqual(
+      [-45, -14, 10].map((x) => high.filter(([u]) => Math.abs(x - u) < 15).length),
+      [4, 7, 4],
+    );
+    assert.ok(high.every(([, y, z, w, h, kind, seed, turn]) => turn === Math.PI && y + h < 17.4));
+    const blade = log.find(({ sign }) => sign.some((q) => q[5] === "Grade Four   503"));
+    assert.equal(blade.sign.length, 2);
+    assert.equal(blade.glass.length, 2);
+    assert.ok(blade.f.bearing > 77 && blade.f.bearing < 79);
+    assert.equal(blade.form.filter(([pts]) => pts.length === 22).length, 2);
+    assert.ok(
+      !trace(6489, 180, mobile).some(({ form }) =>
+        form.some(([pts, , tone]) => pts.length === 22 && tone === 0xa3aada),
+      ),
+    );
+    assert.equal(log.filter(({ f }) => f.walkLevel).length, 2);
+    for (const door of log.filter(({ f }) => f.walkLevel))
+      assert.equal(door.glass.filter((q) => q[5] === 3).length, 1);
+  }
+  checkApproaches(
+    6489,
+    [
+      [
+        [-14.156, 3.752],
+        [-14.156, -2.541],
+        [-2.688, -2.541],
+      ],
+    ],
+    [
+      [-13, 1],
+      [-19, -2],
+      [-7, 0],
+      [-6, -5.3],
+      [4, 1],
+    ],
+    [
+      [-2.744, -2.671, 1.871],
+      [3.9, -3.01, 1.871],
+    ],
+    (f) => f.walkLevel && f.bearing > 340,
+  );
+  checkApproaches(
+    6489,
+    [
+      [
+        [14.457, 10.11],
+        [14.457, 2.555],
+        [5.875, 2.555],
+      ],
+    ],
+    [
+      [15, 8],
+      [12, 5],
+      [3.09, 2.457],
+      [5.764, 4.556],
+    ],
+    [
+      [14.457, 2.555, 1.066],
+      [5.875, 3.851, 1.066],
+    ],
+    (f) => f.walkLevel && f.bearing < 170,
+  );
+});
+
+test("Only the two matching fence segments at 503 give way to the fitted rails", () => {
+  const { fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[6489, studies[6489]]]);
+  const replaced = fences.filter(([id, k, , path]) => stationWork(sites, id, k, path));
+  assert.deepEqual(
+    replaced.map((q) => q[0]),
+    [12373, 12374],
+  );
+  for (const [id, k, , path] of replaced) {
+    for (const map of [new Map(), new Map([[6489, studies[6551]]])]) assert.ok(!stationWork(map, id, k, path));
+    assert.ok(!stationWork(sites, id, "WALL", path));
+    assert.ok(!stationWork(sites, id, k, path.slice(2)));
+    assert.ok(!stationWork(sites, id, k, path.with(0, path[0] - 1)));
+  }
+});

@@ -525,3 +525,50 @@ def second(s, t, height, roof, write=False):
     ])
     section(6185, FOLDER / "second-roof.json", SECOND, old, faces, new,
             x, z, h, held, write)
+
+
+def center_on_plan(row, wall, footprint, old, faces):
+    """Translate a shell to the City footprint's area center, without turning or stretching it."""
+    import shapely as geo
+    from shapely.affinity import affine_transform, translate
+
+    x0, y0, u, v = wall
+    local = translate(footprint, -(761000 + x0), -(2963000 + y0))
+    plan = affine_transform(local, [u, v, v, -u, 0, 0])
+    mesh = geo.union_all([geo.Polygon(old[f, :2]).buffer(0) for f in faces])
+    dx = plan.centroid.x - mesh.centroid.x
+    dz = plan.centroid.y - mesh.centroid.y
+    if max(abs(dx), abs(dz)) > 1.6:
+        raise ValueError(f"Review the horizontal fit for {row}")
+
+    def overlap(shape):
+        return shape.intersection(plan).area / shape.union(plan).area
+
+    before, after = overlap(mesh), overlap(translate(mesh, dx, dz))
+    if after <= before or after < .96:
+        raise ValueError(f"Review the footprint match for {row}")
+    print(f"{row} moved by ({dx:.3f}, {dz:.3f}) ft, overlap {before:.1%} → {after:.1%}", file=sys.stderr)
+    new = old.copy()
+    new[:, :2] += [dx, dz]
+    return new
+
+
+FOURTH = [-6772.4531, -2230.4035, -.9774, -.2113]
+
+
+def fourth(s, t, height, roof, footprint, write=False):
+    """Three raised lights run along the length of this classroom building."""
+    old, faces = city_mesh(6489, FOURTH)
+    assert old.shape == (85, 3) and faces.shape == (143, 3)
+    aligned = center_on_plan(6489, FOURTH, footprint, old, faces)
+    x, z, h = s[roof], t[roof], height[roof] - 10.6463
+    held = (x + .721*z) % 6 < 2
+    # Keep the two sets of lower eaves apart. Fit the three monitor
+    # edges separately. Keep the sparsely sampled front edge under the trees.
+    new = tied_levels(aligned, faces, x, z, h, held, [
+        [36, 37, 73, 69], [38, 39, 51, 57], [30, 31, 33, 34, 44, 48, 74, 79],
+        [45, 50], [40, 84], [43, 53], [0, 3], [2, 4, 6, 7, 9, 11],
+        [12, 13, 15, 17, 35], [18, 19, 21, 23], [8, 10, 14, 16, 20, 22, 82, 83],
+        [24, 25], [26, 27, 28, 29], [32, 80, 81],
+    ], limit=1.75)
+    section(6489, FOLDER / "fourth-roof.json", FOURTH, old, faces, new, x, z, h, held, write)

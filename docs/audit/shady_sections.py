@@ -67,6 +67,12 @@ SECTIONS = {
             "ramp foot": (113, -43.3, 115.8, -40),
             "hall ridge": (8, -20, 60, -18.8), "north ridge": (2.3, -55, 4.5, -37),
             "skylight": (91, -20.4, 98.3, -18.1)}),
+    6489: (wall("fourth"),
+           {"east ridge": (-43, -19, -38, -17.75), "central ridge": (-22, -18.7, -8, -17.6),
+            "west ridge": (8, -18.6, 14, -17.3), "porch": (-19, 3.5, -11.5, 6.7),
+            "ramp head": (-24, 2.1, -20, 5.8), "ramp mid": (-29, 2, -26, 5.7),
+            "ramp toe": (-37, 1.7, -32, 5.7), "rear deck": (-49, -32, -37, -28.25),
+            "rear walk": (-49, -45, -37, -40)}),
     6551: (wall("admissions"),
            {"front lawn": (12, -2, 21, .5), "east door": (23.5, -24, 27.5, -18.3),
             "turn": (29.6, -24, 33.8, -18.6), "walk": (37.5, -24, 42, -18.5),
@@ -78,11 +84,13 @@ SECTIONS = {
 }
 
 
-def check(i, s, t, z, roof, base, cls):
+def check(i, s, t, z, roof, base, cls, footprint):
     from shady_roofs import (sixth, seventh, eighth, flex, classroom, admissions, green,
-                             beehive, beginners, kindergarten, second)
+                             beehive, beginners, kindergarten, second, fourth)
     studies = {6185: second, 6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
                6443: classroom, 6445: sixth, 6458: kindergarten, 6592: green}
+    if i == 6489:
+        return fourth(s, t, z, roof, footprint)
     if i == 6551:
         return admissions(s, t, z, roof, cls)
     studies[i](s, t, z, roof)
@@ -150,6 +158,8 @@ def samples(i, name, z, base, roof):
             sample = (z > 6.5) & (z < 9.73)
     elif i == 6592:
         sample = roof if name.endswith("ridge") or name == "skylight" else (z > 10) & (z < 15)
+    elif i == 6489:
+        sample = roof if name.endswith("ridge") else abs(z - base) < 3
     elif i == 6551:
         sample = roof if name in ("roof light", "rear flat") else (z > 9) & (z < 14)
     elif i == 6445:

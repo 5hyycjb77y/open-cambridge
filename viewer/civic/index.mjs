@@ -57,6 +57,7 @@ import { beehive } from "./shady/beehive.mjs";
 import { beginners } from "./shady/beginners.mjs";
 import { kindergarten } from "./shady/kindergarten.mjs";
 import { second } from "./shady/second.mjs";
+import { fourth } from "./shady/fourth.mjs";
 
 const schedule = {
   3438: plaza,
@@ -78,6 +79,7 @@ const schedule = {
   6443: classroom,
   6445: sixth,
   6458: kindergarten,
+  6489: fourth,
   6492: anthony,
   6551: admissions,
   6592: administration,
@@ -145,6 +147,7 @@ export { mosesFence, mosesWall } from "./moses-court.mjs";
 export { poolFence } from "./mccrehan-fence.mjs";
 export { beginnersRails } from "./shady/beginners-walk.mjs";
 export { beehiveFence } from "./shady/beehive-yard.mjs";
+export { fourthRails } from "./shady/fourth-walk.mjs";
 export { admissionRails } from "./shady/admissions-walk.mjs";
 export { sixthWall } from "./shady/sixth-court.mjs";
 export { courtWalls } from "./windsor-court.mjs";
