@@ -101,6 +101,7 @@ export function blockFinish(streets, surfaces, paint, x, y, avenue) {
   if (surfaces && surfaces.labels.length !== streets.walks.length) surfaces = null;
   return {
     labels: surfaces?.labels ?? [], cuts: paved(surfaces), wells: surfaces?.wells ?? [], lids: surfaces?.lids ?? [],
+    drains: surfaces?.drains ?? [],
     paired: pairedMarkings(paint, streets.markings, avenue),
     paint(solid) {
       neighborhoodPaint(solid, paint, x, y, avenue);
