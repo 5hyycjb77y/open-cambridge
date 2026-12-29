@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Group } from "three";
 import { recordsFor } from "./walk-records.js";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import survey from "./commercial-roofs.json" with { type: "json" };
 import { buildingSite, createTerrain } from "./terrain.js";
@@ -41,6 +42,8 @@ async function fixture(plain = false, onlyRow) {
     await Promise.all([...near].map((b) => ensureTiles(b.box[0], b.box[1])));
     const { houses } = shellInputs([...near], 1e5, 1e5, undefined, undefined, plain);
     const shapes = new Map(houses.map((h) => [h.row, h.model]));
+    // Illustrated keeps a drawing made for the footprint over a shared-peak model.
+    for (const b of near) if (!plain && drawnOnFootprint(b, districtStudy(b))) shapes.delete(b[4]);
     const byRow = new Map(rows.map(b => [b[4],b]));
     const standard = b => buildingSite(b,terrain,streets);
     const seats = districtSeats(new Map(rows.map(b => [b[4],studies[b[4]]])),null,byRow,standard);

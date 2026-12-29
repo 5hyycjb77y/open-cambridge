@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from layers.records import Snapshot
 
 EDITION = "cambridge-2026-12-23"
-SITES = "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9"
+SITES = "12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b"
 ORTHO = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export"
 
 # These older photo records omit the snapshot key. Match the documented

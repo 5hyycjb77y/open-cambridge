@@ -4,7 +4,7 @@ const choices={
   all:"Building footprints",from_2010:"2010 model imagery",no_model:"No matching 3D model",notes:"With source notes",
   profiles:"Assessor profiles",permits:"Permit records",events:"Dated site history",
   later_date:"Later construction year",partial_match:"Under 85% on the main lot",multiple_parcels:"Overlaps several lots",
-  peak_gap_5ft:"Height gap of 5 ft or more",no_parcel:"No parcel match",no_wall:"Wall material unknown",
+  peak_gap_5ft:"Height gap of 5 ft or more",shared_footprint_peak:"Mapped height shared with a neighbor",no_parcel:"No parcel match",no_wall:"Wall material unknown",
   spatial_only:"Shape-only model match",unnumbered:"No numbered address",demo:"In the amendment viewer",unreviewed:"Missing source notes"
 };
 const size=20;

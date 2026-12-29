@@ -1,0 +1,417 @@
+{
+ "address": "196 Raymond St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12017,
+ "lot": "203B-21",
+ "building_id": "106-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756442.0663874274,
+   2967058.275994938
+  ],
+  "x_axis_deg": -155.73969068606516,
+  "z0_navd88_ft": 18.569516666666562
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG-0892_134114.JPG",
+    "taken": "2019-06-24",
+    "server_date": null,
+    "sha256": "262e999bb5354025c11b45fdd96ffd321aae5b97208316015caaa230e218fda6"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_22080_18941.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22080",
+    "exterior": [
+     [
+      "Style",
+      "RANCH"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "984"
+     ],
+     [
+      "Year Built",
+      "1966"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      984.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      41.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      984.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "8b73510e37b041bc78da4b457261da50638484b4",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 884,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 884,
+   "covered": 1.0,
+   "median_ft": 0.31,
+   "bias_ft": -0.31,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1290,
+   "assessor_sqft": 984,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 47
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "196 Raymond St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.7,
+    16.5,
+    11.2
+   ],
+   "A.fr": [
+    -20.7,
+    -16.5,
+    11.4
+   ],
+   "A.bl": [
+    21.3,
+    16.5,
+    11.2
+   ],
+   "A.br": [
+    21.3,
+    -16.5,
+    11.4
+   ],
+   "A.r0": [
+    -20.7,
+    -0.4,
+    16.6
+   ],
+   "A.r1": [
+    21.3,
+    -0.4,
+    16.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 21.4,
+    "z": 2.6,
+    "span": [
+     -8.9,
+     -4.3
+    ],
+    "count": 7,
+    "run": 0.98,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -22.44,
+      3.66
+     ],
+     [
+      -22.44,
+      8.04
+     ],
+     [
+      -20.04,
+      8.04
+     ],
+     [
+      -20.04,
+      15.64
+     ],
+     [
+      20.64,
+      15.64
+     ],
+     [
+      20.64,
+      -15.74
+     ],
+     [
+      -20.34,
+      -15.74
+     ],
+     [
+      -20.34,
+      3.66
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0043,
+       0.3324,
+       16.836
+      ],
+      [
+       -0.0038,
+       -0.3315,
+       16.6534
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.85
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.62
+    ],
+    "turn": [
+     -20.34,
+     -6.04,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.37,
+     -5.12,
+     5.12,
+     15.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.62
+    ],
+    "turn": [
+     0.15,
+     -15.74,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.46,
+     0.0,
+     10.46
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.49
+    ],
+    "turn": [
+     20.64,
+     -0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.25,
+     -5.09,
+     5.09,
+     15.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.49
+    ],
+    "turn": [
+     0.3,
+     15.64,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.64
+    ],
+    "turn": [
+     -20.04,
+     11.84,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -22.44,
+     5.85,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -20.34,
+    "box": [
+     -2.79,
+     0.41,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -20.34,
+    "z": 2.8,
+    "span": [
+     -3.49,
+     1.11
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6c8c7c",
+   "trim": "#e4e8e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

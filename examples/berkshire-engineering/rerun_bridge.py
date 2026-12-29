@@ -54,7 +54,7 @@ if __name__=="__main__":
     a.add_argument("--expected-result-sha")
     args=a.parse_args()
     try:
-        ib,tb=read(P.parent/"berkshire/index.json"),read(P.parent/"berkshire/7_3.json")
+        ib,tb=read(P/"fixtures/block-index.json"),read(P.parent/"berkshire/7_3.json")
         q=raw(context(ib,tb));eb=read(args.evidence)
         if args.result:
             out=verify_dynamic(q,read(args.result),eb,ib,tb,trusted_evidence_sha=args.trusted_evidence_sha,expected_result_sha=args.expected_result_sha)

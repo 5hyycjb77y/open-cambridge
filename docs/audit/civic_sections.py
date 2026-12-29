@@ -141,7 +141,7 @@ def compare():
     import shapely as geo
 
     data = (ROOT / "walk/sites.dat").read_bytes()
-    if hashlib.sha256(data).hexdigest() != "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9":
+    if hashlib.sha256(data).hexdigest() != "12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b":
         raise ValueError("Review the civic sections against the new snapshot")
     rows = {b[4]: b for b in json.loads(gzip.decompress(data))["B"]}
     keys = json.loads((ROOT / "viewer/civic/snapshot.json").read_text())

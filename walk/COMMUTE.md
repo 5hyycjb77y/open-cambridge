@@ -1,0 +1,74 @@
+# My commute
+
+Open **Views → My commute** in [Walk Cambridge](../walk.html). Choose a start, an end, a way to travel and a time to leave, then press **Start**. Walk plays the trip from door to door.
+
+This is a simulation, not directions. Do not navigate with it.
+
+## Controls
+
+- Pause, restart, change the view or end the trip from the panel. Drag to look around. V changes the view, Space pauses and Escape ends the trip.
+- Walking and biking play at 1x, 2x, 5x or 10x. Driving stops at 5x so the city can load in time. If loading falls behind, the trip waits briefly and says so.
+- Ending a trip leaves you on foot at that spot and restores your earlier light and traffic settings.
+
+Routes are found in the browser. Addresses are not sent anywhere, stored or put in the page link.
+
+## What is measured and what is estimated
+
+| Part | Basis |
+| --- | --- |
+| Streets, one-way directions, footbridge | [City centerlines](https://www.cambridgema.gov/gis/gisdatadictionary/trans/trans_centerlines), revised October 29, 2026, with the repairs below |
+| Position on the street | Estimated from the City's road, sidewalk and path outlines |
+| Speeds | Assumed: walk 3 mph, bike 12 mph, drive 16, 22 or 25 mph by street type, slower at corners |
+| Trip time | Follows from those speeds. No stops or delays, so driving times are short |
+| Other cars | The [traffic simulation](../traffic/README.md) for that hour, on every City street in Cambridge |
+| Light | Calculated sun position for the nearest matching weekday, Saturday or Sunday |
+
+## How a route is chosen
+
+`viewer/commute-route.mjs` runs Dijkstra's algorithm over streets and directions of travel. Walking and biking look for the shortest way and driving for the quickest. A small cost for each turn avoids zigzags. It affects the choice only, never the distance or time shown.
+
+- Cars and bikes obey one-way streets. Walkers do not need to.
+- Walkers and bikes never use Concord Turnpike (Route 2) or the Memorial Drive overpass. They avoid a few other highway-type roads when there is a reasonable alternative.
+- `viewer/commute-path.mjs` then moves the line to a lane, the right edge of the road or a sidewalk, and rounds the corners.
+
+## Where the code is
+
+| File | What it does |
+| --- | --- |
+| `commute_graph.py` | Writes the street network, `walk/commute-graph.json.gz`, from the City centerlines |
+| `viewer/commute-route.mjs` | Finds the route |
+| `viewer/commute-path.mjs` | Turns the route into a smooth trip with a position for every moment |
+| `viewer/commute.mjs` | Keeps the trip's clock, speeds and block loading |
+| `viewer/commute-panel.mjs` | The panel for the addresses, mode, time and playback |
+| `viewer/walk.js`, `viewer/walk-traffic.js` | Draw the trip in Walk, and move simulated traffic with its clock |
+
+Where Memorial Drive passes under the Longfellow Bridge, a trip follows the road below the deck and the camera ducks under it.
+
+## Repairs to the street lines
+
+`commute_graph.py` starts from the repaired network in `traffic/build.py` and changes three more things. The City file and the traffic simulation are untouched.
+
+- About 15 corners had two numbers at one spot, which cut streets such as Beacon Street in half. They are joined.
+- One piece of Monsignor O'Brien Highway started and ended at the same corner. It is reattached.
+- Twelve one-way lines ran against their own street, on Highland Avenue, Pearl Street, River Street, Land Boulevard and Memorial Drive. They are reversed and listed in `REVERSED`. On December 28, 2026, all 65 one-way lines on those streets that could be matched agreed with OpenStreetMap. Four could not be matched.
+
+## Limits
+
+- No turn bans, closures, traffic lights, rush-hour delays or live traffic.
+- Bikes use streets only, without off-street paths or contraflow lanes. The 51 one-way fields left blank by the City count as two-way.
+- Trips stay on streets in the City file. An address starts from the nearest point on its street, not its door.
+- The trip never waits for traffic. Cars behind you brake, and a car you would run into fades out.
+- Walkers can cross a large junction diagonally. A car can turn almost on the spot where ramps double back.
+
+Routes between six landmarks were compared with OpenStreetMap routing on December 28, 2026. Distances were within 10% for 30 of 30 walks, 23 of 30 bike rides and 22 of 30 drives.
+
+## Rebuild and test
+
+```sh
+python3 commute_graph.py
+python3 commute_graph.py --check
+python3 street_build.py
+node --test viewer/commute*.test.mjs
+```
+
+The first two commands need the packages in `requirements.txt`. The tests use the shipped graph.

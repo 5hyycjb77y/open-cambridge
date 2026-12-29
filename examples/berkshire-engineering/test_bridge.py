@@ -4,7 +4,7 @@ from exchange import *
 from rerun_bridge import adapt_dynamic,verify_dynamic
 from check_results import verify_receipt
 R=P
-I=read(P.parent/"berkshire/index.json");T=read(P.parent/"berkshire/7_3.json");Q=raw(context(I,T))
+I=read(P/"fixtures/block-index.json");T=read(P.parent/"berkshire/7_3.json");Q=raw(context(I,T))
 PINS=strict(read(R/"frozen-evidence-pins.json"))
 def receipt(s): return read(R/"fixtures"/f"result-{s}.json")
 def project(eb): return raw(adapt_dynamic(Q,eb,I,T))

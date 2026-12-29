@@ -31,6 +31,27 @@
 
 The City inventory includes some private sites and omits others. [extra-trees.json](extra-trees.json) lists those added one at a time, each with its source and limits. [extra.py](extra.py) measures their crowns from the same lidar. Walk adds them after the inventory and names the source when you click one. So far it holds one tree, the Houghton Beech at 1008 Massachusetts Avenue.
 
+### Yard trees
+
+Walk also draws 27,928 trees on parcels that no inventory lists. They come from the City's [2024 tree canopy map](https://www.cambridgema.gov/GIS/gisdatadictionary/Environmental/ENVIRONMENTAL_TreeCanopy2024), made by the University of Vermont Spatial Analysis Lab and released under the [PDDL](https://opendatacommons.org/licenses/pddl/1.0/). It outlines 60,347 crowns with a height for each, drawn by computer from lidar and imagery with some manual editing. The City asks that it be used for general mapping only. [yard.py](yard.py) picks the crowns and writes `walk/yard-trees.json.gz`. [yard-fit.json](yard-fit.json) counts what each rule removed:
+
+| Rule | Crowns |
+| --- | --- |
+| Under 15 ft tall or 5 ft in radius | 12,080 |
+| Holds a tree Walk already draws, from the inventory, a hand-set scene or a neighboring town | 16,158 |
+| Middle outside every parcel | 3,076 |
+| Gone in the 2026 aerial, checked near Granville Road only ([yard-gone.json](yard-gone.json)) | 5 |
+| No open ground for a trunk | 1,100 |
+| **Drawn** | **27,928** |
+
+Height and reach in eight directions are from the 2024 map. The height of the lowest leaves and the width at six heights are from the 2021 lidar for the 23,165 crowns where the two heights agree within 35%. The others use the usual proportions.
+
+- **Species is unknown.** Every one is drawn as a generic broadleaf tree, including evergreens.
+- **Trunks are estimated.** Each starts at the middle of the crown and moves to open ground if a building, pavement or water is there, by up to half the crown's radius. In 9,848 crowns that hold one recorded trunk, the trunk was a median of 4.2 ft from the middle and 74% were within half a radius. Thickness comes from the city size curves, reduced by a factor of 1.26 to match those same trees.
+- **One crown may be several trees**, or part of one. A computer drew the outlines.
+- **Trees may have gone since 2024.** In 100 picked at random, about 80 clearly show in the 2026 aerial, about 15 are too shaded or bare to judge and 5 look gone. The area near Granville Road was compared crown by crown. An AI assistant did both, and no person has confirmed them.
+- **Trees that hang over a street tree's trunk** count as that tree and are not drawn.
+
 ## How a tree is grown
 
 1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
@@ -77,7 +98,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - Scanned models exaggerate the thickness of small branches, so the share of wood in the trunk was matched only loosely.
 - Leaf weight, how much old wood keeps bending under a steady load, and how fast limbs thin between forks are our estimates. Real limbs also straighten themselves by growing stronger wood on one side, which is left out.
 - The ranking of shade tolerance is published. The light level at which a branch drops, and the size limit for rubbing, are our choices.
-- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json`, still limit lidar crowns, but not estimated ones.
+- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json` and `yard-trees.json.gz`, still limit lidar crowns, but not estimated ones.
 - City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.
 - Each of the six measured widths rests on few returns, so they are smoothed for drawing. A slice pinched between two wider ones is widened, which can hide a real gap in a crown. The stored measurements are not changed.
 - Lidar meets treetops first. Where the top two or more of the six slices are empty, the recorded height probably came from a wire or another stray return. For those 309 trees the drawing and the tree card use the height of the crown that was seen. The original lidar height stays in the data file.
@@ -104,6 +125,18 @@ python3 street_build.py               # needs atlas.b64, see the main README
 The measurement cache depends on the ordered inventory, tile size and measurement code. Run `measure` after changing any of them. Packing checks each cached trunk position and diameter before attaching a shape to its City record. Test these checks offline with `python3 -m unittest discover -s tree-models`.
 
 Walk draws each tree at one of three levels. Distance costs triangles, not leaves. Up to 78 ft away (58 ft on phones) a tree has full branching, and each spray is a slightly raised card of four triangles. Up to 300 ft (210 ft) it keeps every spray in the same place and at the same size, flattened to two triangles, on a lighter version of the same skeleton. The raised middles settle flat before the change, so the two levels meet without a visible step. A crown deep enough to hide it also gets a dark, solid core between 33 and 66 ft (25 and 49 ft), fitted to its own leaves. Only sprays buried in the core are left out past 78 ft. Conifers and small trees have none. Beyond that, up to 96 cards inside the same outline each show a whole group of sprays. Each card grows into place between 190 and 300 ft (130 and 210 ft) before the sprays near it draw in. Trees without a measured or estimated size keep every spray at any distance. Wood is still exchanged through a dotted mask.
+
+## Rebuild the yard trees
+
+Download [the canopy map](https://gis.cambridgema.gov/download/shp/ENVIRONMENTAL_TreeCanopy2024.shp.zip) (34 MB) to a folder outside the repository. This needs the packages above and `npm ci --prefix viewer`. The three parts can run at the same time and take a few minutes.
+
+```sh
+for part in 0 1 2; do python3 tree-models/yard.py measure ENVIRONMENTAL_TreeCanopy2024.shp.zip $part 3 & done; wait
+python3 tree-models/yard.py pack ENVIRONMENTAL_TreeCanopy2024.shp.zip
+python3 street_build.py
+```
+
+Run `pack` again after adding trees to a scene, so none is drawn twice.
 
 ## Rebuild the pilot
 

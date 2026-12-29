@@ -180,6 +180,32 @@ test("late tree windows stay covered through a long ride and a reversal", async 
   dispose(group);
 });
 
+test("opening draws near trees first and fills in the distance without a step", async t => {
+  mockCanvas(t);
+  const group = new T.Group(), points = [[10, 10, 8], [1700, 20, 9], [4000, 20, 9]];
+  const canopy = streetCanopy(points, describe, true);
+  const levels = () => new Set(group.children.map(m => m.userData.canopy.level));
+  const move = () => canopy.move(0, 0, flat, null, () => true, () => group);
+  finishNow(canopy.initial(group, 0, 0, flat, null, true));
+  assert.deepEqual(levels(), new Set([0, 1]));
+  const near = group.children.slice();
+  await canopy.move(0, 0, flat, null, () => false, () => assert.fail("superseded"));
+  assert.deepEqual(group.children, near);
+  const beside = move();
+  assert.ok(beside);
+  assert.equal(move(), undefined, "one request at a time");
+  await beside;
+  assert.ok(group.children.length > near.length, "the rest of the near level");
+  assert.deepEqual(levels(), new Set([0, 1]));
+  assert.ok(canopy.filling);
+  await move();
+  assert.equal(canopy.filling, false);
+  assert.deepEqual(levels(), new Set([0, 1, 2]));
+  assert.ok(near.every(m => group.children.includes(m)));
+  assert.equal(move(), undefined);
+  dispose(group);
+});
+
 test("five quick manual steps wait for the camera's own tree window", async () => {
   const group = new T.Group(), canopy = streetCanopy([], describe, true);
   const move = x => canopy.move(x, 0, flat, null, () => true, () => group);

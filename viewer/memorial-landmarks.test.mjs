@@ -25,7 +25,7 @@ test("memorial architecture is tied to the intended rows and the Great Dome is c
   const raw = readFileSync(new URL("../walk/sites.dat", import.meta.url));
   assert.equal(
     createHash("sha256").update(raw).digest("hex"),
-    "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9",
+    "12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b",
   );
   const sites = JSON.parse(gunzipSync(raw));
   const city = new Map(sites.B.map((b) => [b[4], b[0]]));

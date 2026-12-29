@@ -27,7 +27,7 @@ const pale = 0xdad6cc,
 const sash = { frame: white, sill: white, rows: 2, kind: 0 };
 export const markets = {
   16669: { ...frames, bearing: 10, floors: 3, kind: "wood", tone: 0xe3cf84, paint: yellowBay, blind: [100, 280] },
-  16667: { bearing: 10, floors: 3, kind: "wood", tone: 0xb5ab91, paint: shutters },
+  16667: { bearing: 10, floors: 3, kind: "wood", tone: 0xb5ab91, paint: shutters, blind: [100] },
   16680: { bearing: 10, floors: 3, kind: "wood", tone: 0xe3d3b7, paint: mill, blind: [280] },
   16681: { bearing: 10, floors: 2, kind: "wood", tone: 0xd7d6d0, paint: transoms, blind: [100, 280] },
   6718: { ...frames, bearing: 189, floors: 4, kind: "wood", tone: 0x92917d, paint: cornerBar },
