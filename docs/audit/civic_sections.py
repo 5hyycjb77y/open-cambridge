@@ -278,6 +278,19 @@ def compare():
                          & (cls != 6) & (z > base + 5))
                 report("over bed", strip)
                 report("below eave over bed", strip & (z < 39.8))
+                # Norway maple 13564 south of the roof. Count vegetation
+                # in the same zone at two heights, including later echoes.
+                # These returns may come from several trees.
+                dx = x - (761000 - 6288.5)
+                dy = y - (2963000 - 2740.7)
+                radius = np.hypot(dx, dy)
+                height = z - np.median(z[(cls == 2) & (radius < 12)])
+                zone = (radius < 32) & (radius > 15) & (cls >= 3) & (cls <= 5)
+                low = zone & (height >= 18) & (height < 33)
+                high = zone & (height >= 33) & (height < 55)
+                report("maple lower zone", low)
+                report("maple lower north", low & (dy > 15))
+                report("maple upper north", high & (dy > 15))
             if i == 5478:
                 # Very few laser echoes strike these vertical surfaces. Use
                 # broad strips around the four visible right-hand reveals.

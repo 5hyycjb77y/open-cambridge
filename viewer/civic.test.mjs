@@ -3337,6 +3337,9 @@ test("school and hospital crowns clear the Illustrated roofs without altering th
     assert.deepEqual(shape(i).near.slice(8), prior?.slice(8) ?? Array(8).fill(0));
     const item = toItem(x / 10, -y / 10, shape(i));
     assert.ok(item.size.spread.every((r, k) => r <= original.size.spread[k]));
+    assert.equal(item.size.height, original.size.height);
+    assert.equal(item.size.base, original.size.base);
+    assert.deepEqual(item.size.profile, original.size.profile);
     meshes.push([record[4], item, buildings]);
   }
   for (const [key, [buildings, x, y, expected, fit]] of Object.entries(crowns)) {

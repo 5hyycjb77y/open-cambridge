@@ -22,7 +22,7 @@ export function fitCivicCrowns(inventory, shapes, yards, points) {
     return;
 
   // Keep all City positions, diameters, full shapes and identifiers.
-  // Only limit growth towards a wall. A changed crowding estimate,
+  // Limit spread on these five crowns. A changed crowding estimate,
   // seed or species invalidates the check against these branches.
   for (const [key, [, source, species, row, old, reach]] of Object.entries(surveyed)) {
     const i = Number(key);
