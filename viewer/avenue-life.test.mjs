@@ -5,6 +5,7 @@ import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import * as T from "three";
 import { avenueLife, selectFigures } from "./avenue-life.mjs";
+import { drapeDetails } from "./terrain.js";
 import { streetFigure } from "./streetside-figure.mjs";
 import { dispose } from "./dispose.js";
 import { drawFurniture } from "./furniture.js";
@@ -127,4 +128,61 @@ test("the layer leaves other streets alone and preserves the Hampshire signal pa
   phase("red", "green");
   assert.notDeepEqual(neutral, lights.instanceColor.array);
   dispose(group);
+});
+
+test("A block refresh cannot change nearby parked cars or standing pedestrians", () => {
+  const before = [2230.41, -4541.26], here = [2109.20, -4444.12];
+  const grade = { enabled: true, elevationAt: (x, y) => 35 + .003*x + .002*y };
+  function faces(group, parked) {
+    const body = group.children.find(o => o.name.includes("illustrative pedestrians"));
+    const { index, attributes, drawRange } = body.geometry;
+    const { position, color, automobile } = attributes;
+    const picked = [];
+    // Block centers can sort bodies differently. Compare the same visible
+    // triangles, including which paint each corner receives.
+    for (let i = 0; i < drawRange.count; i += 3) {
+      const first = index.getX(i);
+      if (Boolean(automobile.getX(first)) !== parked) continue;
+      if (Math.hypot(position.getX(first)-here[0], position.getZ(first)+here[1]) > (parked ? 110 : 65)) continue;
+      let sum = 0;
+      for (let j = i; j < i + 3; j++) {
+        const k = index.getX(j);
+        for (const a of [position, color]) {
+          for (let c = 0; c < 3; c++) sum = Math.imul(31, sum) + Math.round(a.array[3*k+c] * 100000);
+        }
+      }
+      picked.push(sum);
+    }
+    assert.ok(picked.length);
+    return picked.sort((a, b) => a - b);
+  }
+  for (const mobile of [true, false]) {
+    function build(center) {
+      const group = new T.Group();
+      avenueLife(group, {}, ...center, mats, mobile, false, 155);
+      const actors = group.children.find(o => o.name.includes("illustrative pedestrians"));
+      drapeDetails(actors, grade);
+      return group;
+    }
+    const moving = build(before), arrived = build(here);
+    const parking = structuredClone(moving.userData.parkedCars);
+    const shadows = moving.children.find(o => o.name.includes("contact shade")).instanceMatrix.array;
+    const original = shadows.slice();
+    const parked = faces(moving, true), waiting = faces(moving, false);
+    const { geometry } = moving.children.find(o => o.name.includes("illustrative pedestrians"));
+    const indices = geometry.index;
+    const firstPedestrian = indices.array.findIndex(i => !geometry.attributes.automobile.getX(i));
+    assert.ok(firstPedestrian > 0);
+    moving.userData.focusFigures(...here, grade);
+    assert.deepEqual(parked, faces(moving, true));
+    assert.notDeepEqual(waiting, faces(moving, false));
+    assert.ok(indices.updateRanges.length && indices.updateRanges.every(r => r.start >= firstPedestrian));
+    for (const cars of [true, false]) assert.deepEqual(faces(moving, cars), faces(arrived, cars));
+    moving.userData.focusFigures(...before, grade);
+    assert.deepEqual(faces(moving, true), parked);
+    assert.deepEqual(moving.userData.parkedCars, parking);
+    assert.deepEqual(shadows, original);
+    dispose(moving);
+    dispose(arrived);
+  }
 });

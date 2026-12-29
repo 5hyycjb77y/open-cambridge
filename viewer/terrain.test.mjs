@@ -813,3 +813,29 @@ test("a measured house stays live while staging, keeps its skirt and can change 
   dispose(next);
   assert.equal(disposed, 1);
 });
+
+test("street uprights share world samples and still respect transformed parents", () => {
+  const group = new T.Group();
+  const make = () => {
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute([1, 0, -2, 1, 4, -2, 3, 4, -5], 3));
+    return new T.Mesh(g);
+  };
+  const street = make(), offset = make(), parent = new T.Group();
+  parent.position.set(18, 3, -10);
+  parent.scale.set(2, 2, 1);
+  parent.add(offset);
+  group.add(street, parent);
+  const samples = [];
+  drapeDetails(group, {
+    enabled: true,
+    elevationAt(x, y) {
+      samples.push([x, y]);
+      return x + y;
+    },
+  });
+  assert.deepEqual(samples.slice(0, 2), [[1, 2], [3, 5]]);
+  assert.deepEqual([...street.geometry.attributes.position.array], [1, 3, -2, 1, 7, -2, 3, 12, -5]);
+  assert.deepEqual([...offset.geometry.attributes.position.array], [1, 16, -2, 1, 20, -2, 3, 23.5, -5]);
+  dispose(group);
+});
