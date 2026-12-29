@@ -374,7 +374,7 @@ function roofDetails(f, p) {
 // beside the north end. Keep rails, paths and gates in their own layers.
 function aprons(p, start) {
   const strip = (stations, tint, fade) =>
-    p.gravel(
+    p.gravel?.(
       stations.map(([x, a, b]) => [x - start, a, b]),
       tint,
       fade,
