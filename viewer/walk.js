@@ -16,6 +16,7 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
 import { RANGE, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
+import { dogFor, dogs } from "./walk-dogs.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
 import { createFooting } from "./walker-footing.mjs";
@@ -189,6 +190,7 @@ const city = new T.Scene(),
 let district, avenue, skyline, river, riverStreets, bankRows;
 const pavingWeight = { value: 1 };
 let contact, life, traffic;
+let companions;
 let streetMotion = false, poolMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -3653,8 +3655,25 @@ function draw() {
   const moving = !!(longView || pool) && !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
   streetMotion = !!longView && moving;
+  const dog = onFoot() && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
+  if (dog || streetMotion) {
+    companions ??= dogs(city, pocket.matches);
+    companions.begin();
+    if (dog) {
+      const yaw = thirdPerson() ? -motion.heading : -state.yaw;
+      const grip = thirdPerson() ? person.grip :
+        [s.x - .56 * Math.cos(yaw), standingHeight(s.x, s.y) + 2.63, -s.y + .56 * Math.sin(yaw)];
+      companions.add({ x: s.x, y: s.y, yaw, ground: standingHeight(s.x, s.y), h: thirdPerson() ? footing.to : 0,
+        effort: motion.effort, fade: 1, grip }, -1, dog,
+        { cam, height: standingHeight, reach: cameraReach, time: motion.time }, !thirdPerson());
+    }
+  } else if (companions) companions.group.visible = false;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, walker: chasing() || ride?.trip ? [s.x, s.y] : null };
+    areas.dogFor = dogFor;
+    areas.onDog = (point, id, breed) => companions.add(point, id, breed, {
+      cam, height: (x,y) => terrain.elevationAt(x,y), reach: cameraReach, time: streetTime,
+    });
     life ??= streetsideLife(city, pocket.matches);
     life.update(cam, streetTime, areas);
     if (!$("buses").checked && !carsShown() && !ride?.trip) {
@@ -3662,6 +3681,7 @@ function draw() {
       traffic.update(cam, streetTime, areas);
     }
   }
+  if (dog || streetMotion) companions.finish();
   if (!streetMotion && life) life.group.visible = false;
   if ((!streetMotion || $("buses").checked || carsShown() || ride?.trip) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
@@ -3753,7 +3773,7 @@ function followWalker(s) {
     const group = new T.Group();
     group.name = "Your character";
     city.add(group);
-    person = { group, draws: figureBatch(group, true, "Your character") };
+    person = { group, grip: [], draws: figureBatch(group, true, "Your character") };
   }
   const role = riding ? "bike" : "walk";
   const look = costumed && !riding ? beaver : walker.look;
@@ -3765,7 +3785,7 @@ function followWalker(s) {
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
-    x: s.x, y: s.y, ground: base, h: lift, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
+    x: s.x, y: s.y, ground: base, h: lift, grip: person.grip, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
     ...(riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,

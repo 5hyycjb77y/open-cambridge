@@ -218,6 +218,12 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
     const u = Math.cos(yaw),
       v = Math.sin(yaw),
       r = model.scale;
+    if (point.grip) {
+      const [a, b, d] = model.grip;
+      point.grip[0] = x + (u * a + v * d) * r;
+      point.grip[1] = point.ground + h + (point.air ?? 0) + .008 + b * r;
+      point.grip[2] = -y + (u * d - v * a) * r;
+    }
     let j = vertices * 3;
     c.set(g.attributes.color.array, j);
     coverage.array.fill(point.fade, vertices, vertices + g.attributes.position.count);
@@ -259,6 +265,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
       point.fade,
     );
     footprints.setMatrixAt(count++, matrix);
+    return true;
   }
   const upload = (attr, size) => {
     attr.clearUpdateRanges();
@@ -344,7 +351,9 @@ export function streetsideLife(scene, mobile = false) {
       items.sort((a, b) => a.d2 - b.d2);
       for (let i = 0; i < Math.min(cap, items.length); i++) {
         const { p, id, d2 } = items[i];
-        draws.add(p, id, d2 < close * close);
+        const companion = layers.dogFor?.(id, p);
+        if (companion) p.grip = [];
+        if (draws.add(p, id, d2 < close * close) && companion) layers.onDog?.(p, id, companion);
       }
     }
     draw(seen, max, mobile ? 56 : 105);

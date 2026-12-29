@@ -166,7 +166,7 @@ function tailor(racing, distant = false) {
       }
   }
   // A bone rotates about its own origin. Pose from rest to avoid accumulated error.
-  function part(draw) {
+  function part(draw, grip) {
     const from = p.length;
     draw();
     const to = p.length;
@@ -175,6 +175,12 @@ function tailor(racing, distant = false) {
         s = sin(a),
         u = cos(yaw),
         v = sin(yaw);
+      // Palm center in the same arm frame as the animated fingers.
+      if (grip) {
+        grip[0] = x - .912 * s * v;
+        grip[1] = y - .912 * c;
+        grip[2] = -z - .912 * s * u;
+      }
       const pos = geometry.attributes.position.array,
         nor = geometry.attributes.normal.array;
       for (let i = from; i < to; i += 3) {
@@ -781,6 +787,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         [0.2, 0.44 * w * shape.waist, 0.29],
       ], 24), 0.44)
     : null;
+  const grip = [0, 0, 0];
   const limbs = both.map((s) => {
     const outer = part(() => {
       if (look === beaver) return form(pants, [[-1.51,.2,.21],[-.44,.243,.26],[.18,.24,.247]], 14);
@@ -995,7 +1002,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             m,
           );
       }
-    });
+    }, s < 0 ? grip : null);
     const prop =
       s > 0 && (phone || coffee)
         ? part(() => {
@@ -1152,7 +1159,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   pose(0);
   // A chosen character walks, runs and jumps with walker-gait.mjs.
   const rig = look && { trunk, head, limbs, skirted, armX, contacts };
-  return { geometry, scale, stride: stride * scale, pose, contacts, rig };
+  return { geometry, scale, stride: stride * scale, pose, contacts, rig, grip };
 }
 
 // The race jersey and number are original illustrations. Its map uses

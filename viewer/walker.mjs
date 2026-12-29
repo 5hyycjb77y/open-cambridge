@@ -24,6 +24,9 @@ const cloth = [["Charcoal", 0x33383d], ["Navy", 0x263752], ["Denim", 0x3f5c7e], 
 const shoes = [["Cream", 0xe6e3d9], ["Black", 0x1e2228], ["Leather", 0x7e5946], ["Navy", 0x343e5c],
   ["Red", 0xb5433a], ["Green", 0x3f7f62], ["Tan leather", 0x9c6136]];
 
+export const dogOptions = [["none","No dog"],["lab","Black Lab"],["golden","Golden retriever"],
+  ["doodle","Goldendoodle"],["corgi","Corgi"]];
+
 export const choices = [
   { key: "body", label: "Gender", options: [["woman", "Woman"], ["man", "Man"], ["nonbinary", "Nonbinary"]] },
   { key: "skin", label: "Skin", colors: skins },
@@ -40,13 +43,14 @@ export const choices = [
   { key: "extras", label: "Extras", toggles: [["backpack", "Backpack"], ["scarf", "Scarf"],
     ["headphones", "Headphones"], ["beard", "Beard"], ["belt", "Belt"]] },
   { key: "extraColor", label: "Accessory color", colors: cloth },
+  { key: "dog", label: "Walk with a dog", options: dogOptions },
 ];
 
 export const defaultLook = Object.freeze({
   body: "nonbinary", skin: 0xc78961, hair: "short", hairColor: 0x382621,
   top: "hoodie", topColor: 0x2f6b57, bottom: "trousers", bottomColor: 0x263752, shoes: 0xe6e3d9,
   hat: "none", glasses: "none", extraColor: 0xe0a63a,
-  backpack: true, scarf: false, headphones: false, beard: false, belt: false,
+  dog: "none", backpack: true, scarf: false, headphones: false, beard: false, belt: false,
 });
 
 // Saved settings can be old or edited by hand. Keep only choices that exist.
@@ -68,6 +72,7 @@ export function randomLook(random = Math.random) {
     if (toggles) for (const [name] of toggles) look[name] = random() < 0.3;
     else look[key] = options ? pick(options)[0] : pick(colors)[1];
   }
+  look.dog = "none"; // Adopting a companion is an explicit choice.
   if (look.body === "woman") look.beard = false;
   return look;
 }
@@ -81,6 +86,7 @@ export function writeCharacter(look) {
 }
 export function readCharacter(text) {
   const n = /^\d+(\.\d+)*$/.test(text ?? "") ? text.split(".").map(Number) : [];
+  if (n.length === choices.length - 1) n.push(0); // Links predating the companion field.
   if (n.length !== choices.length) return null;
   const look = {};
   choices.forEach(({ key, options, colors, toggles }, i) => {
