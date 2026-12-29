@@ -6817,7 +6817,9 @@ function controls(locate) {
       getIn(offer.o);
       if (ride?.car) {
         seatView(false);
-        ride.orbit = role === "fire" ? -0.18 : 0.27;
+        // Look back under the Chestnut Street canopy at the start of the engine trip.
+        ride.orbit = role === "fire" ? 2.91 : 0.27;
+        if (role === "fire") ride.elevation = -0.18;
       }
     };
   }

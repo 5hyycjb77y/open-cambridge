@@ -45,6 +45,10 @@ test("Responder camera stays lower than transit framing and avoids a trunk on th
   frameResponse(camera, ride, () => 1, 1200, 800);
   const full = camera.position.z;
   assert.ok(full > 25 && camera.position.y < 14);
+  // The engine preview looks back under the Chestnut Street canopy.
+  const preview = new PerspectiveCamera();
+  frameResponse(preview, { ...ride, orbit: 2.91, elevation: -.18 }, () => 1, 1200, 800);
+  assert.ok(preview.position.z < -25 && preview.position.y > 6 && preview.position.y < 8);
   frameResponse(camera, ride, () => .7, 1200, 800);
   const close = camera.position.z;
   assert.ok(close < full * .71 && close > 15);

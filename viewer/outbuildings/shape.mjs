@@ -53,8 +53,9 @@ function pitchedCopy(model,base,facets) {
 export function surveyedRoof(b,form,angle,drop,level,model) {
   if (form==="mesh") return level && !angle && !drop ? atLevel(b,model,level) : null;
   if (!level) return drop ? {shape:pitchedOutbuilding(b,form,angle,drop)} : null;
-  if (b[2]!=="OUTBLDG" || b[6] || b[3].length!==1 || b[3][0].length!==1 ||
-      !Array.isArray(level) || level.length!==3 || !level.every(Number.isSafeInteger)) return null;
+  if (b[2]!=="OUTBLDG" || b[6] || b[3].length!==1 || b[3][0].length!==1) return null;
+  if (level.planes) return !model && angle===0 ? slopes(b,form,drop,level) : null;
+  if (!Array.isArray(level) || level.length!==3 || !level.every(Number.isSafeInteger)) return null;
   const [original,top,shift]=level;
   if (original/20!==b[1] || Math.abs(top-original)>55 || top<96 || top>420 ||
       !Number.isInteger(drop) || (form!=="gable" && shift!==0)) return null;
@@ -68,6 +69,57 @@ export function surveyedShape(b,form,angle,drop,level,model) {
 
 export function pitchedOutbuilding(b,form,angle,drop) {
   return pitch(b,form,angle,drop,b[1],0)?.shape ?? null;
+}
+
+// Fit independent inclinations to an exact City outline. The origin is
+// the center of its east/north bounds, not a point on the original roof.
+function slopes(b,form,drop,{original,ring,peak,eave,planes}) {
+  const count=form==="hip" ? 4 : form==="gable" ? 2 : form==="shed" ? 1 : 0;
+  const source=b[3][0][0];
+  if (!count || !Array.isArray(planes) || planes.length!==count ||
+      original!==b[1] || !Array.isArray(ring) || ring.length!==source.length ||
+      ring.length<6 || ring.length%2 ||
+      !ring.every((v,i)=>Number.isSafeInteger(v) && v===source[i]) ||
+      !Number.isFinite(peak) || !Number.isFinite(eave) || eave<4.8 || peak>21 ||
+      Math.abs(original-peak)>2.75 || peak-eave<.5 || !Number.isInteger(drop) ||
+      Math.abs(drop/20-(peak-eave))>.0251) return null;
+  const points=[], f=[];
+  let area=0;
+  for (let i=0;i<ring.length;i+=2) {
+    const j=(i+2)%ring.length;
+    points.push([ring[i]/10,ring[i+1]/10]);
+    area+=ring[i]*ring[j+1]-ring[j]*ring[i+1];
+  }
+  area=Math.abs(area)/200;
+  if (area<32 || area>1480) return null;
+  function mid(k) {
+    const xs=points.map(p=>p[k]);
+    return (Math.min(...xs)+Math.max(...xs))/2;
+  }
+  const x=mid(0), y=mid(1);
+  for (const row of planes) {
+    if (!Array.isArray(row) || row.length!==3 || !row.every(Number.isSafeInteger)) return null;
+    const [a,b,c]=row;
+    if (Math.hypot(a,b)>94000) return null;
+    f.push(p=>(a*(p[0]-x)+b*(p[1]-y)+c)/100000);
+  }
+  const at=p=>Math.min(...f.map(fn=>fn(p)));
+  if (Math.abs(Math.min(...points.map(at))-eave)>.0001) return null;
+  const shape=clippedRoof(points,f,peak,area-.0001);
+  if (!shape) return null;
+  // A duplicated plane doubles the surface. A plane wholly above
+  // the others can disappear even if both heights still check out.
+  // Require every pitch to own part of the roof on its own.
+  const used=new Set(), v=shape.vertices;
+  for (let i=0;i<v.length && used.size<count;i+=9) {
+    if (!v[i+2] || !v[i+5] || !v[i+8]) continue;
+    const p=[(v[i]+v[i+3]+v[i+6])/3,(v[i+1]+v[i+4]+v[i+7])/3];
+    const z=at(p);
+    const low=f.filter(fn=>Math.abs(fn(p)-z)<1e-7);
+    if (low.length===1) used.add(low[0]);
+  }
+  if (used.size!==count) return null;
+  return {shape,rake:{at,band:Math.max(6,Math.min(15,eave-.6))}};
 }
 
 // The angle in the horizontal plane is in ten-thousandths of a radian.

@@ -23,7 +23,7 @@ export function useCityRoof(b, design, display) {
 // most two draws, one for rectilinear pieces and one for circular fans.
 export function commercialRoofs(group) {
   const boxes = [], drums = [], tint = new T.Color();
-  function building(b, shape, size, distance, waterfront = false, fanTops) {
+  function building(b, shape, size, distance, waterfront = false, fanTops, mounts) {
     const host = survey[b[4]];
     if (!host || !b.business || b.sharedSite || b[2] !== "BLDG" ||
         b[0] !== host[0] || b[6]?.[3] !== host[1] || distance >= 240 ||
@@ -35,10 +35,11 @@ export function commercialRoofs(group) {
     const counts = { fans: 0, generators: 0, housings: 0, arrays: 0, modules: 0 };
     const fine = distance < ((globalThis.innerWidth ?? 1024) < 700 ? 88 : 145);
     for (const [kind, id, x, y, milliradians, length, breadth, level, rise] of fits) {
-      const z = level/100, w = length/10, d = breadth/10;
-      // A street study at a measured datum can place a fan lid from
-      // laser returns. Keep the archived footprint, ID and support.
-      const top = kind === 1 ? fanTops?.[id] : undefined;
+      // A checked display mesh can lower a whole support plane. Use its
+      // matching curb and lid together, retaining the surveyed footprint.
+      const mount = kind && !waterfront ? mounts?.[id] : undefined;
+      const z = mount?.[0] ?? level/100, w = length/10, d = breadth/10;
+      const top = mount?.[1] ?? (kind === 1 ? fanTops?.[id] : undefined);
       const h = top > z + .4 ? top - z : rise/10;
       if (z > size.h + .01) continue;
       const a = milliradians/1000, c = Math.cos(a), s = Math.sin(a);

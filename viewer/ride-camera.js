@@ -21,7 +21,7 @@ export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, pane
   const dy = sheet ? Math.max(0, height - panel.top - 100) / 2 : 0;
   cam.setViewOffset(width, height, -dx, dy, width, height);
   const range = zoom * (rail ? 125 : 72) * (sheet ? 1.25 : 1);
-  const pitch = Math.max(0.18, Math.min(1.48, (depth > 0 ? 1.22 : 0.56) + elevation));
+  const pitch = Math.max(pose.service === "fire" ? 0.04 : 0.18, Math.min(1.48, (depth > 0 ? 1.22 : 0.56) + elevation));
   const back = Math.cos(pitch) * range;
   cam.position.set(
     x - Math.sin(yaw + orbit) * back,
