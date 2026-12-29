@@ -26,6 +26,7 @@ def main():
     if all(find_spec(name) for name in ("numpy", "shapefile", "shapely")):
         run(python, "-m", "unittest", "-q", "traffic.scenarios.test_build", "transportation.test_corridors")
         run(python, "-m", "traffic.scenarios.build", "--check")
+        run(python, "commute_graph.py", "--check")
     else:
         print("Skipped traffic scenario and corridor checks. Install the packages in requirements.txt to run them.", flush=True)
     run(python, "evidence/check.py")
