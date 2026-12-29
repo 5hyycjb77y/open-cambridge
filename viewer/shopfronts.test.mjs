@@ -278,6 +278,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
+    else if (row === 14152 || row === 14155) assert.equal(nav.sample(road).name, "Main St");
     else if (row === 10288 || row === 10444) assert.equal(nav.sample(road).name, "Huron Ave");
     else if (row === 16803 || row === 10541) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
@@ -1096,6 +1097,132 @@ test("Columbia keeps its high display windows on the shop side and the gate to t
   }
   const plain = trace(front, s, { ...close, roof: [] });
   assert.ok(!plain.forms.some(([path]) => path.every((v) => v[2] < -15)));
+});
+
+function openEdges({ index }) {
+  const seen = new Map();
+  for (let j = 0; j < index.length; j++) {
+    const a = index[j],
+      b = index[j % 3 === 2 ? j - 2 : j + 1];
+    assert.notEqual(a, b);
+    const k = Math.min(a, b) + ":" + Math.max(a, b);
+    seen.set(k, (seen.get(k) ?? 0) + (a < b ? 1 : -1));
+  }
+  return new Set([...seen].filter(([, v]) => v).map(([k]) => k));
+}
+
+test("Main and Cherry open six shades, retain the two roof records and carry the raised boards on posts", () => {
+  const { frames, shape, s } = cases.get(14152);
+  const original = structuredClone(shape);
+  const display = s.displayShape(shape);
+  assert.notEqual(display, shape);
+  assert.deepEqual(shape, original);
+  for (const key of ["index", "vertices"]) {
+    const changed = structuredClone(shape);
+    changed[key][0]++;
+    assert.equal(s.displayShape(changed), changed);
+  }
+  assert.deepEqual(
+    survey[14152][2].map((q) => q[1]),
+    [1426, 1427],
+  );
+  // The archived tile already contains split coplanar edges at the rear.
+  // No cut on the sign, front or corner should leave a new open edge.
+  const before = openEdges(shape);
+  for (const key of openEdges(display)) assert.ok(before.has(key), key);
+  assert.ok(Math.abs(frames[0].w - 93.85) < 0.02);
+  assert.ok(covers(frames[0], frames[0].w / 2, 0, frames[0].w / 2, 16.38));
+  for (const mode of [close, { fine: false, mobile: true, dist: 254 }, { fine: false, mobile: false, dist: 322 }]) {
+    const rendered = frames.map((f) => trace(f, s, mode));
+    const { boxes, forms, aprons, panes, drawn } = rendered[0];
+    assert.ok(drawn.recess);
+    assert.equal(aprons.length, 2);
+    assert.equal(boxes.filter((q) => q[4] === 12.18 && q[1] === 20.02).length, 2);
+    assert.equal(boxes.filter((q) => q[1] < 17 && q[1] + q[4] > 25).length, 0);
+    if (mode.fine) {
+      const lights = rendered[0].columns.filter(([x, , z]) => x > 62 && z > 1.5);
+      assert.equal(lights.filter(([, , z]) => z > 2).length, 6);
+      assert.ok(lights.every(([, y, , , h]) => y + h < 12.84));
+    }
+    const doors = panes.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 3);
+    assert.ok(doors.slice(0, 2).every(([x, , z]) => x > 38 && x < 47 && z < -2.7));
+    assert.ok(doors[2][0] > 78 && doors[2][0] < 82 && doors[2][2] < -1.1);
+    const hems = (wall) => wall.forms.filter((q) => q[2] === 0x792030);
+    assert.equal(hems(rendered[0]).length, 4);
+    assert.equal(rendered.flatMap(hems).length, 8);
+    const bends = rendered
+      .filter((w) => w.drawn.w < 4 && hems(w).length)
+      .sort((a, b) => b.drawn.bearing - a.drawn.bearing);
+    assert.equal(bends.length, 3);
+    function world({ drawn: f }, [x, y, d]) {
+      return [f.X + f.u * x + f.v * d, f.Y + f.v * x - f.u * d, y];
+    }
+    for (const [i, wall] of bends.entries()) {
+      assert.equal(wall.panes.length, 1);
+      if (!i) continue;
+      const prev = bends[i - 1];
+      for (let j = 0; j < 5; j++) {
+        const a = world(prev, prev.forms[j][0][1]),
+          b = world(wall, wall.forms[j][0][0]);
+        assert.ok(Math.hypot(...a.map((x, k) => x - b[k])) < 0.004);
+      }
+    }
+    assert.equal(forms.filter((q) => q[2] === 0xe6ac68).length, 2);
+  }
+});
+
+test("Main and Bishop Allen preserve the sloping bay between the restaurant and two rear doors", () => {
+  const { shape, frames, s, base } = cases.get(14155);
+  const original = structuredClone(shape);
+  const display = s.displayShape(shape);
+  assert.notEqual(display, shape);
+  assert.deepEqual(shape, original);
+  const before = openEdges(shape);
+  for (const key of openEdges(display)) assert.ok(before.has(key), key);
+  for (const key of ["index", "vertices"]) {
+    const changed = structuredClone(shape);
+    changed[key][0]++;
+    assert.equal(s.displayShape(changed), changed);
+  }
+  assert.equal(base, 4.701);
+  assert.deepEqual(
+    survey[14155][2].map(([, id]) => [id, s.fanTops[id]]),
+    [
+      [4464, 40.08],
+      [4465, 30.49],
+      [4466, 40.18],
+      [4467, 27.7],
+      [4468, 31.62],
+    ],
+  );
+  assert.ok(Math.abs(frames[0].w - 41.98) < 0.01);
+  const at = roofAt(frames[0]);
+  for (const mode of [close, { fine: false, mobile: true, dist: 239 }, { fine: false, mobile: false, dist: 335 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const { boxes, drawn, forms, panes } = walls[0];
+    assert.ok(drawn.recess);
+    assert.equal(boxes.filter((q) => q[1] === 4.05 && q[4] === 1.89).length, 4);
+    const doors = walls.flatMap((w) => w.panes.filter((p) => p[5] === 3));
+    assert.equal(doors.length, 3);
+    assert.ok(Math.abs(doors[0][0] - 30.815) < 0.001 && doors[0][2] < -3.9);
+    assert.ok(panes.some((q) => q[7] < -1.25 && q[2] < -2 && q[0] > 33));
+    for (const [x, height] of [
+      [22.17, 9.93],
+      [44.2, 10.41],
+    ]) {
+      const side = walls.find((w) => w.panes.some((p) => p[5] === 3 && p[0] === x));
+      assert.ok(side.boxes.some((q) => q[0] === x && q[1] === height - 0.1 && q[5] > 2));
+    }
+    // Each light straddles a diagonal. Sampling just the outside
+    // corners would miss a panel cutting through the middle of a fold.
+    const glass = forms.filter((q) => [0x70858c, 0x778b92].includes(q[2]));
+    assert.equal(glass.length, 24);
+    for (const [path] of glass) {
+      const center = [0, 1, 2].map((i) => path.reduce((s, q) => s + q[i], 0) / path.length);
+      for (const [x, h, d] of [...path, center]) assert.ok(Math.abs(at(x, -d) + 0.137 - h) < 0.002);
+    }
+  }
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
