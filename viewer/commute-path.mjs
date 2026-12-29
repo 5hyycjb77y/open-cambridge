@@ -23,6 +23,7 @@ const STATION = 20; // feet between measurements
 const STEP = 5; // feet between points before smoothing
 const FINE = 1.5; // feet between points of the finished path
 const CORNER = 28 * (PI / 180); // sharper bends than this are corners
+const BACK = 2.9; // radians. A sharper bend than this is turning back
 const CROSS = 60; // feet a walker would go out of the way to avoid crossing a street
 // The Red Line runs down the middle of this bridge, with a roadway on each side.
 const KNOWN = { "Longfellow Bridge": { walk: 49, drive: 27 } };
@@ -239,8 +240,9 @@ const extend = (p, q, feet) => { const size = hypot(p[0] - q[0], p[1] - q[1]) ||
 function corner(a, b) {
   const wide = max(a.wide, b.wide), far = 2.4 * wide + 12, look = ceil((4 * wide + 40) / STEP);
   const A = [...a.points, extend(a.points.at(-1), a.points.at(-2), far)], B = [extend(b.points[0], b.points[1], far), ...b.points];
+  const p = a.points.at(-1), q = b.points[0], turn = abs(turned(toward(a.points.at(-2), p), toward(q, b.points[1])));
   let best = null;
-  for (let i = A.length - 2; i >= max(0, A.length - 2 - look); i--) for (let j = 0; j < min(B.length - 1, look + 1); j++) {
+  if (turn < BACK) for (let i = A.length - 2; i >= max(0, A.length - 2 - look); i--) for (let j = 0; j < min(B.length - 1, look + 1); j++) {
     const m = meet(A[i], A[i + 1], B[j], B[j + 1]);
     if (!m || m.t < 0 || m.t > 1 || m.s < 0 || m.s > 1) continue;
     const score = abs(A.length - 2 - i) + abs(j);
@@ -251,7 +253,6 @@ function corner(a, b) {
     b.points = [[best.x, best.y, B[best.j + 1][2]], ...B.slice(best.j + 1)];
     return null;
   }
-  const p = a.points.at(-1), q = b.points[0], turn = abs(turned(toward(a.points.at(-2), p), toward(q, b.points[1])));
   if (turn < 2.3) {
     const m = meet(a.points.at(a.feet < far ? 0 : -6) ?? a.points[0], p, q, b.points[b.feet < far ? b.points.length - 1 : 5] ?? b.points.at(-1));
     if (m?.t < 0 && a.feet < far) return "before";
@@ -276,14 +277,16 @@ function upTo(points, [x, y]) {
   return out;
 }
 
-// Cut out small loops, where a line set to the inside of a tight bend crosses itself.
-function unloop(points) {
+// Cut out small loops, where a line set to the inside of a tight bend crosses itself, but not
+// where the route turned back in between.
+function unloop(points, turnedBack = () => false) {
   const out = [];
   for (const p of points) {
     const q = out.at(-1);
     if (q && hypot(p[0] - q[0], p[1] - q[1]) < 0.05) continue;
     if (q) for (let i = out.length - 3; i >= max(0, out.length - 24); i--) {
       const a = out[i], b = out[i + 1];
+      if (turnedBack(a, p)) break;
       if (max(a[0], b[0]) < min(p[0], q[0]) || min(a[0], b[0]) > max(p[0], q[0]) || max(a[1], b[1]) < min(p[1], q[1]) || min(a[1], b[1]) > max(p[1], q[1])) continue;
       const m = meet(a, b, q, p);
       if (!m || m.t < 0 || m.t > 1 || m.s < 0 || m.s > 1) continue;
@@ -454,18 +457,22 @@ export function buildPath(route, { surfaces = null, inside = null } = {}) {
       }
       if (next) done.push(next);
     }
-    const raw = unloop(unspike(done.flatMap((d) => d.points)));
+    const raw = unloop(unspike(done.flatMap((d) => d.points)), turnedBack);
     if (raw.length < 2) raw.push([raw[0][0], raw[0][1] + 0.1, raw[0][2]]);
     const at = [0];
     for (let i = 1; i < raw.length; i++) at.push(at[i - 1] + hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
     return smooth(raw, at, rule);
   }
 
+  // Does the route turn back on itself between two points of the line? Then the way out and the way
+  // back share a sidewalk, and both are kept.
+  function turnedBack(a, b) { return cuts.some((c) => c.sharp > BACK && a[2] < c.d && c.d < b[2]); }
+
   // Drop points that double back where the street itself does not.
   function unspike(points) {
     const out = [];
     for (const p of points) {
-      while (out.length > 1) {
+      while (out.length > 1 && !turnedBack(out.at(-1), p)) {
         const a = out.at(-2), b = out.at(-1);
         if (hypot(p[0] - b[0], p[1] - b[1]) > 0.05) {
           if (abs(turned(toward(a, b), toward(b, p))) < 1.9) break;

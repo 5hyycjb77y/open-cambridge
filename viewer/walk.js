@@ -177,6 +177,7 @@ import { lanes } from "../bikes/ride.mjs";
 import { bikeGraph, createRouter } from "./commute-route.mjs";
 import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
+import { createTripMap, drawRoute } from "./commute-map.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
@@ -1270,7 +1271,7 @@ function getOff(message, dropOff) {
 }
 // My commute: a trip along a route found in the browser. Like the quad it counts as a car for the
 // view and the exits, and `ride.trip` marks what differs. viewer/commute.mjs keeps its time.
-let commute = null, commuteTools = {}, planned = null, ownCar = null, cityRoads = null,
+let commute = null, commuteTools = {}, planned = null, ownCar = null,
   tripSky = null; // the moment a commute lights the scene for, in place of the visitor's sky
 const tripPaths = new WeakMap();
 // Bikes take the simulated bikes' streets and lanes. Everyone else takes the City's street lines.
@@ -1284,13 +1285,13 @@ const TRIP_TOOLS = {
     return { router, follow: (route) => buildPath(route, { surfaces, inside: walls.inside }) };
   },
 };
-async function planTrip({ from, to, mode }) {
+async function planTrip({ from, to, mode, stops }) {
   const kind = mode === "bike" ? "bike" : "street";
   const { router, follow } = await (commuteTools[kind] ??= TRIP_TOOLS[kind]()).catch((err) => {
     commuteTools[kind] = null; // a later try can load it
     throw err;
   });
-  const route = router.route(from, to, mode);
+  const route = router.route(from, to, mode, stops);
   if (!route.ok) return route;
   const path = follow(route), result = { ...route, seconds: path.duration };
   tripPaths.set(result, path);
@@ -1298,6 +1299,8 @@ async function planTrip({ from, to, mode }) {
 }
 function previewTrip(route) {
   planned = route;
+  $("map").toggleAttribute("data-route", !!route);
+  if (route) return tripMap.draw();
   lastUI = 0;
   dirty = true;
 }
@@ -1489,45 +1492,11 @@ function seeOwnCar() {
     cam.lookAt(x, lift + 6, -y);
   }
 }
-// The route over the streets: all of it before a trip, or the stretch nearby during one.
-function drawRoute(legs, width) {
-  ctx.beginPath();
-  for (const { points } of legs) points.forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"](x * 10, y * 10));
-  ctx.lineCap = ctx.lineJoin = "round";
-  ctx.strokeStyle = "#1b62c4";
-  ctx.lineWidth = width;
-  ctx.stroke();
-}
-function mapTrip({ legs, start, end }) {
-  const all = legs.flatMap((leg) => leg.points), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const size = 344, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const k = Math.min(0.49, 146 / Math.max(1, ...all.map(([x, y]) => Math.hypot(x - cx, y - cy)))); // the map is round
-  if (!cityRoads) {
-    cityRoads = new Path2D();
-    for (const [, line] of streets.paths) for (let i = 0; i < line.length; i += 2) cityRoads[i ? "lineTo" : "moveTo"](line[i], line[i + 1]);
-  }
-  ctx.fillStyle = "#e3e8dc";
-  ctx.fillRect(0, 0, size, size);
-  ctx.save();
-  ctx.translate(size / 2 - k * cx, size / 2 + k * cy);
-  ctx.scale(k / 10, -k / 10);
-  ctx.strokeStyle = "#fffef7";
-  ctx.lineWidth = Math.max(152, 30 / k);
-  ctx.stroke(cityRoads);
-  drawRoute(legs, 90 / k);
-  ctx.restore();
-  for (const [[x, y], color] of [[start, "#176e7b"], [end, "#e35527"]]) {
-    ctx.fillStyle = color;
-    ctx.strokeStyle = "white";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(size / 2 + k * (x - cx), size / 2 - k * (y - cy), 13, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.stroke();
-  }
-  shownMap = null; // a click would not mean a place nearby
-}
+// The planned route on the small map, where it can be dragged.
+const tripMap = createTripMap(mini, {
+  streets: () => streets.paths, route: () => (ride?.trip ? null : planned),
+  stops: () => commute.stops, change: (stops) => commute.reroute(stops),
+});
 // Boston across the river (viewer/boston.mjs). It loads the first time the visitor comes near the
 // Charles or takes off, and stays out of the way everywhere else.
 const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "live"]);
@@ -2779,7 +2748,11 @@ function* mapPaths(group, x, y) {
   return { roads, shapes, lots };
 }
 function updateMap(s) {
-  if (planned && !ride?.trip) return mapTrip(planned);
+  if (planned && !ride?.trip) return tripMap.draw();
+  if (mini.width !== 344) {
+    mini.width = mini.height = 344;
+    mini.removeAttribute("title");
+  }
   const size = 344,
     center = 172,
     k = 0.49;
@@ -2801,7 +2774,7 @@ function updateMap(s) {
   ctx.strokeStyle = "#fffef7";
   ctx.lineWidth = 152;
   ctx.stroke(mapRoads);
-  if (ride?.route) drawRoute(ride.route.legs, 110);
+  if (ride?.route) drawRoute(ctx, ride.route.legs, 110);
   ctx.restore();
   ctx.save();
   ctx.translate(center, center);
@@ -6699,7 +6672,7 @@ function controls(locate) {
     loadBlock(true).catch(error);
   };
   mini.onclick = (e) => {
-    if (!shownMap) return;
+    if (!shownMap || (planned && !ride?.trip)) return;
     trips.close();
     clearTurn();
     clearBike();

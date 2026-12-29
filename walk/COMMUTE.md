@@ -6,6 +6,7 @@ This is a simulation, not directions. Do not navigate with it.
 
 ## Controls
 
+- Before you start, drag the blue line on the small map to send the route down other streets. Each drag leaves a white dot that the route must pass. Drag a dot to move it, click it to remove it, or press **Undo changes**. A new address clears the dots.
 - Pause, restart, change the view or end the trip from the panel. Drag to look around. V changes the view, Space pauses and Escape ends the trip.
 - Walking and biking play at 1x, 2x, 5x or 10x. Driving stops at 5x so the city can load in time. If loading falls behind, the trip waits briefly and says so.
 - Ending a trip leaves you on foot at that spot and restores your earlier light and traffic settings.
@@ -28,6 +29,7 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 
 `viewer/commute-route.mjs` runs Dijkstra's algorithm over streets and directions of travel. Walking looks for the shortest way and driving for the quickest. Biking looks for a short way that favors bike lanes, paths and quiet streets, with the same weights as the simulated bikes (`FEEL` in `bikes/network.py`). A small cost for each turn avoids zigzags. It affects the choice only, never the distance or time shown.
 
+- A dot you dragged to moves to the nearest usable street, or to the corner if one is within 40 feet. The route passes the dots in order. Walkers and bikes can turn back at the corner they reach there, and cars drive on. Dots stay off dead ends. If another way to travel cannot pass the dots, they are dropped.
 - Cars and bikes obey one-way streets. Walkers do not need to.
 - Walkers and bikes never use Concord Turnpike (Route 2) or the Memorial Drive overpass. They avoid a few other highway-type roads when there is a reasonable alternative.
 - `viewer/commute-path.mjs` then moves the line to a car lane or a sidewalk, and rounds the corners. A bike instead follows the line from `bikes/ride.mjs`, the same code and lane data that simulated bikes use, so it keeps to the bike lane where there is one.
@@ -40,6 +42,7 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 | `viewer/commute-route.mjs` | Finds the route |
 | `viewer/commute-path.mjs` | Turns the route into a smooth trip with a position for every moment |
 | `viewer/commute.mjs` | Keeps the trip's clock, speeds and block loading |
+| `viewer/commute-map.mjs` | Draws the planned route on the small map and lets you drag it |
 | `viewer/commute-panel.mjs` | The panel for the addresses, mode, time and playback |
 | `viewer/walk.js`, `viewer/walk-traffic.js` | Draw the trip in Walk, and move simulated traffic with its clock |
 

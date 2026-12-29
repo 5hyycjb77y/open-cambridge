@@ -148,6 +148,41 @@ test("a one-way street over the city line can be an end but not a start", () => 
   assert.deepEqual(back.start, [400, 400]);
 });
 
+test("a route passes its stops in order, and only walkers and bikes turn back at one", () => {
+  // Two blocks side by side, with a dead end off the far one.
+  const { route } = town(["Low St", [[0, 0], [400, 0]]], ["Low St", [[400, 0], [800, 0]]], ["West St", [[0, 0], [0, 400]]], ["Mid St", [[400, 0], [400, 400]]],
+    ["East St", [[800, 0], [800, 400]]], ["High St", [[0, 400], [400, 400]]], ["High St", [[400, 400], [800, 400]]], ["Dead End", [[800, 400], [800, 700]]]);
+  const go = (stops, from = at(100, 0), to = at(700, 0), mode = "drive") => route(from, to, mode, stops);
+  assert.deepEqual(streets(go([])), ["Low St"]);
+  for (const mode of ["walk", "bike", "drive"]) {
+    const r = go([at(600, 410)], undefined, undefined, mode);
+    near(r.feet, 300 + 400 + 400 + 400 + 100);
+    assert.ok(streets(r).includes("High St"), mode);
+    near(r.stops[0].x, 600), near(r.stops[0].y, 400);
+    // The distance given for a stop is where it falls along the legs.
+    let left = r.stops[0].feet;
+    const leg = r.legs.find((l) => left <= l.feet || ((left -= l.feet), false)), [a, b] = leg.points;
+    near(a[0] + ((b[0] - a[0]) * left) / leg.feet, 600), near(a[1] + ((b[1] - a[1]) * left) / leg.feet, 400);
+  }
+  // Near a corner, a stop is the corner, so it does not send anyone down the side street.
+  assert.deepEqual(streets(go([at(410, 25)])), ["Low St"]);
+  assert.deepEqual([go([at(410, 25)]).stops[0].x, go([at(410, 25)]).stops[0].y], [400, 0]);
+  // On the street already used, a stop changes nothing. Behind the start, it means going around.
+  near(go([at(300, 5)]).feet, 600);
+  assert.ok(go([at(50, 5)]).feet > 1000);
+  // Order counts.
+  const there = go([at(200, 400), at(600, 400)]), back = go([at(600, 400), at(200, 400)]);
+  assert.ok(back.feet > there.feet && there.stops[0].feet < there.stops[1].feet && back.stops[0].feet < back.stops[1].feet);
+  for (const r of [there, back]) for (let i = 1; i < r.legs.length; i++) assert.notEqual(r.legs[i].edge, r.legs[i - 1].edge);
+  // A stop up a dead end is where it leaves the rest of the streets. A trip can still end there.
+  const dead = go([at(800, 550)]);
+  assert.deepEqual([dead.stops[0].x, dead.stops[0].y, streets(dead).includes("Dead End")], [800, 400, false]);
+  assert.equal(streets(go([at(600, 410)], undefined, at(800, 650))).at(-1), "Dead End");
+  // Out to the corner of High St and back down Mid St, or around the block by car.
+  for (const [mode, feet] of [["walk", 1000], ["bike", 1000], ["drive", 1600]]) near(go([at(400, 395)], at(300, 0), at(500, 0), mode).feet, feet);
+  assert.deepEqual(go([at(9000, 9000)]), { ok: false, reason: "none" });
+});
+
 test("trips that cannot be made say why", () => {
   const { route, locate } = town(...block);
   assert.equal(locate(at(5000, 0), "walk"), null);

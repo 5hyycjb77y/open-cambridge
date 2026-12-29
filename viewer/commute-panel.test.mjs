@@ -60,7 +60,7 @@ test("a route is asked for once both ends are set, and drawn when it arrives", a
   assert.equal(asked.length, 0);
   trip.set({ to: work });
   assert.equal(trip.phase, "finding");
-  assert.deepEqual(asked[0].question, { from: home, to: work, mode: "walk" });
+  assert.deepEqual(asked[0].question, { from: home, to: work, mode: "walk", stops: [] });
   assert.equal(trip.canStart, false);
   const route = { ok: true, feet: 100, seconds: 20 };
   asked[0].resolve(route);
@@ -120,6 +120,48 @@ test("a refused route and a failed load are different problems, and a load can b
   asked[2].resolve({ ok: true, feet: 9, seconds: 9 });
   await settle();
   assert.equal(trip.canStart, true);
+});
+
+test("dragging the route keeps the old one until a new one is found, and a new end forgets the drag", async () => {
+  const { trip, asked, drawn } = setup(), stop = { x: 5, y: 6 }, later = { x: 7, y: 8 };
+  trip.reroute([stop]);
+  assert.equal(asked.length, 0, "nothing to drag yet");
+  trip.set({ from: home, to: work });
+  asked[0].resolve({ ok: true, feet: 1 });
+  await settle();
+  trip.reroute([stop]);
+  assert.deepEqual([trip.phase, trip.route.feet, asked[1].question.stops], ["ready", 1, [stop]]);
+  asked[1].resolve({ ok: true, feet: 2 });
+  await settle();
+  assert.deepEqual([trip.route.feet, trip.trip.stops], [2, [stop]]);
+  // A place with no way through, or a failed load, changes nothing.
+  trip.reroute([stop, later]);
+  asked[2].resolve({ ok: false, reason: "none" });
+  await settle();
+  trip.reroute([later]);
+  asked[3].reject(new Error("offline"));
+  await settle();
+  assert.deepEqual([trip.phase, trip.route.feet, trip.trip.stops], ["ready", 2, [stop]]);
+  assert.ok(!drawn.includes(null));
+  trip.reroute([stop, later]);
+  asked[4].resolve({ ok: true, feet: 3 });
+  await settle();
+  // The way back passes them in the other order, and another way to travel keeps them.
+  trip.swap();
+  assert.deepEqual(asked[5].question.stops, [later, stop]);
+  trip.set({ mode: "bike" });
+  assert.deepEqual(asked[6].question.stops, [later, stop]);
+  // With no way through the stops, the trip goes without them.
+  asked[6].resolve({ ok: false, reason: "none" });
+  await settle();
+  assert.deepEqual([asked[7].question.mode, asked[7].question.stops], ["bike", []]);
+  asked[7].resolve({ ok: true, feet: 4 });
+  await settle();
+  trip.reroute([stop]);
+  asked[8].resolve({ ok: true, feet: 5 });
+  await settle();
+  trip.set({ to: { ...home } });
+  assert.deepEqual(asked[9].question.stops, []);
 });
 
 test("a trip status becomes the words in the controls", () => {

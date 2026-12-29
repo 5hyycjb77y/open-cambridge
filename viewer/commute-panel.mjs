@@ -74,7 +74,8 @@ export function tripText(status) {
 // The choices in the form and the route they give. Each change asks for a new route, and
 // an answer to an earlier question is dropped.
 export function createSetup({ plan, preview }, changed = () => {}) {
-  const trip = { from: null, to: null, mode: "walk", day: "weekday", minute: 8 * 60 };
+  // stops are places the visitor dragged the route to, in order.
+  const trip = { from: null, to: null, mode: "walk", day: "weekday", minute: 8 * 60, stops: [] };
   let asked = 0, drawn = false, phase = "empty", route = null, problem = "";
   function draw(next) {
     if (!next && !drawn) return;
@@ -94,15 +95,20 @@ export function createSetup({ plan, preview }, changed = () => {}) {
     show("finding");
     let answer;
     try {
-      answer = await plan({ from: trip.from, to: trip.to, mode: trip.mode });
+      answer = await plan({ from: trip.from, to: trip.to, mode: trip.mode, stops: trip.stops });
     } catch (e) {
       if (request !== asked) return;
       console.warn("Commute route unavailable", e);
       return show("problem", null, "failed");
     }
     if (request !== asked) return;
-    if (answer?.ok) show("ready", answer);
-    else show("problem", null, answer?.reason ?? "none");
+    if (answer?.ok) return show("ready", answer);
+    // Another way to travel may have no way through the stops. The trip matters more.
+    if (trip.stops.length) {
+      trip.stops = [];
+      return find();
+    }
+    show("problem", null, answer?.reason ?? "none");
   }
   return {
     get trip() { return { ...trip }; },
@@ -112,12 +118,23 @@ export function createSetup({ plan, preview }, changed = () => {}) {
     get canStart() { return phase === "ready" && trip.minute !== null; },
     // Day and time change the light and traffic, but not the route.
     set(values) {
-      const moved = ["from", "to", "mode"].some((k) => k in values && values[k] !== trip[k]);
-      Object.assign(trip, values);
+      const changes = (k) => k in values && values[k] !== trip[k];
+      const ends = changes("from") || changes("to"), moved = ends || changes("mode");
+      // A new start or end is a new trip. Another way to travel keeps the stops.
+      Object.assign(trip, ends && { stops: [] }, values);
       return moved ? find() : changed();
     },
-    swap() { return this.set({ from: trip.to, to: trip.from }); },
+    swap() { return this.set({ from: trip.to, to: trip.from, stops: trip.stops.toReversed() }); },
     find,
+    // Go through other stops. The route stays on the map meanwhile, and stays put if there is no way.
+    async reroute(stops) {
+      if (phase !== "ready") return;
+      const request = ++asked;
+      const answer = await plan({ from: trip.from, to: trip.to, mode: trip.mode, stops }).catch(() => null);
+      if (request !== asked || !answer?.ok) return;
+      trip.stops = stops;
+      show("ready", answer);
+    },
     // Closing the panel clears the map and drops any route still on its way.
     clear() {
       asked++;
@@ -282,6 +299,8 @@ export function createCommutePanel(root, actions) {
     const ready = setup.canStart && !note;
     get("Summary").hidden = !ready;
     get("Message").hidden = ready;
+    get("Drag").hidden = !ready;
+    get("Undo").hidden = !trip.stops.length;
     if (ready) {
       text(get("Total"), durationText(route.seconds) + " · " + distanceText(route.feet));
       text(get("Arrive"), arrivalText(trip.minute, route.seconds));
@@ -315,11 +334,15 @@ export function createCommutePanel(root, actions) {
     // Text that was typed but never chosen has no place to swap, so it is cleared.
     fields.from.put(ends[1]);
     fields.to.put(ends[0]);
-    setup.set({ from: ends[1], to: ends[0] });
+    setup.swap();
   };
   for (const mode of modes) mode.onchange = () => { if (mode.checked) setup.set({ mode: mode.value }); };
   time.oninput = () => setup.set({ minute: minuteOf(time.value) });
   day.onchange = () => setup.set({ day: day.value });
+  get("Undo").onclick = () => {
+    focus(start);
+    setup.reroute([]);
+  };
   retry.onclick = () => {
     focus(from);
     fields.from.close();
@@ -479,5 +502,5 @@ export function createCommutePanel(root, actions) {
     if (e.key === "Escape" && !e.defaultPrevented) dismiss();
   });
   showSetup();
-  return { open, close, update };
+  return { open, close, update, reroute: setup.reroute, get stops() { return setup.trip.stops; } };
 }

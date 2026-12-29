@@ -183,6 +183,18 @@ test("real routes stay on the pavement and sidewalks, and out of buildings", { s
   }
 });
 
+test("someone who goes out to a stop and turns back gets all the way there", () => {
+  const router = createRouter(data("commute-graph.json.gz")), surfaces = createSurfaces(data("streets.json.gz"));
+  // Harvard St, Concord Ave, Green St and Binney St. The way back uses the same sidewalk.
+  for (const [x, y, dx, dy] of [[1396, -2879, 900, -480], [-4805, 1326, 600, -500], [711, -3708, 500, -330], [9156, -4631, -900, 200]]) {
+    const route = router.route({ x: x + dx, y: y + dy }, { x: x + 0.8 * dx, y: y + 0.8 * dy }, "walk", [{ x, y }]);
+    assert.ok(route.legs.some((l, i) => l.edge === route.legs[i - 1]?.edge), "turns back");
+    const path = sound(buildPath(route, { surfaces }), "walk"), [stop] = route.stops;
+    assert.ok(Math.min(...path.points.map((p) => Math.hypot(p[0] - stop.x, p[1] - stop.y))) < 80, `reaches ${x}, ${y}`);
+    assert.ok(Math.abs(path.length / route.feet - 1) < 0.12, `${path.length.toFixed(0)} of ${route.feet.toFixed(0)} ft`);
+  }
+});
+
 test("bikes ride the simulated bikes' line, in the bike lanes", () => {
   const model = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../bikes/" + name, import.meta.url))));
   const bikes = read(model("data.json.gz")), paths = lanes(bikes, model("lanes.json.gz")), router = createRouter(bikeGraph(bikes));
