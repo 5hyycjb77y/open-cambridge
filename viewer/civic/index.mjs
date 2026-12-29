@@ -49,6 +49,7 @@ import { macht } from "./macht.mjs";
 import { sixth } from "./shady/sixth.mjs";
 import { eighth } from "./shady/eighth.mjs";
 import { seventh } from "./shady/seventh.mjs";
+import { flex } from "./shady/flex.mjs";
 
 const schedule = {
   3438: plaza,
@@ -63,6 +64,7 @@ const schedule = {
   6231: woodStudio,
   6283: upperSchool,
   6361: eighth,
+  6380: flex,
   6445: sixth,
   6492: anthony,
   6865: swiss,

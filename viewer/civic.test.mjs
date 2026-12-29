@@ -2060,3 +2060,56 @@ test("Grade VII separates the two west stairs, north recess and south monitor", 
       assert.equal(f.walkLevel(24.86, 8.32), undefined);
     }
 });
+
+test("506 opens the court porch and keeps both stair approaches clear of the four-square path", () => {
+  const { study, model, display } = rows.get(6380);
+  assert.equal(model.vertices.length, 309);
+  assert.equal(study.surveyBase, 6.8102);
+  assert.equal(display.index.length, 600);
+  assert.deepEqual(Array.from(display.index), Array.from(model.index));
+  for (const [i, value] of model.vertices.entries()) if (i % 3 !== 2) assert.equal(display.vertices[i], value);
+  const other = { ...model, vertices: Array.from(model.vertices) };
+  other.vertices[28 * 3 + 1] += 0.387;
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  const steps = [
+      [14.416, 21.481],
+      [14.416, 5.893],
+      [11.963, 5.893],
+      [7.356, 5.893],
+      [3.919, 5.893],
+      [3.919, 3.023],
+    ],
+    field = [
+      [44.626, 20.7],
+      // The eastern eave is inside the footprint clearance.
+      [44.626, 15.934],
+    ];
+  checkApproaches(
+    6380,
+    [steps, [...steps].reverse(), field, [...field].reverse()],
+    [
+      [8.31, 1.77],
+      [8.81, 9.04],
+      [14.351, 5.43],
+      [35.92, 14],
+      [53.67, 14.6],
+      [-45.96, 31.91],
+    ],
+    [],
+  );
+  for (const grade of [true, false])
+    for (const mobile of [true, false]) {
+      const parts = trace(6380, 28, mobile, grade),
+        [{ f, apron, glass }] = parts;
+      assert.equal(parts.filter((r) => r.f.recess).length, 5);
+      assert.equal(parts.flatMap((a) => a.glass).filter((g) => g[5] === 3).length, 6);
+      assert.equal(parts.flatMap((a) => a.sign).filter((s) => s[5] === "Grade Seven  506").length, 2);
+      assert.equal(glass.filter((g) => g[2] < -17).length, 7);
+      assert.equal(apron.filter(([, color, mark]) => color === 0xf2eddf && mark).length, 9);
+      assert.equal(f.walkLevel(3.91, 3.32), grade ? 2.806 : 2.719);
+      assert.equal(f.walkLevel(44.626, 15.934), undefined);
+      assert.equal(apron.filter((a) => a[3] === "stripe").length, 15);
+      assert.equal(apron.filter((a) => a[3] === "asphalt").length, 1);
+      assert.equal(f.walkLevel(-45.96, 31.91), undefined);
+    }
+});

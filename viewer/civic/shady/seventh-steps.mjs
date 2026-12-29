@@ -1,7 +1,7 @@
 // Two short stairs on the western end of 507. Both run east, but the
 // southern one turns under a side door and the northern one enters a
 // recess. Coordinates are those of the narrow wall facing the field.
-import { pivot } from "../../neighborhood-joinery.mjs";
+import { guard } from "./seventh-windows.mjs";
 import { rail } from "../../district-stonework.mjs";
 import { blend } from "../ramp-rails.mjs";
 
@@ -12,19 +12,6 @@ const wood = 0xb3a493,
 const ground = (f, x, z) => (f.rise?.(x, z) ?? 0) + 0.378;
 export const fieldLevel = (f) => (f.rise ? 3.885 : 2.893);
 export const upperLevel = (f) => (f.rise ? 4.37 : 2.976);
-
-function guard(p, x, z, u, v, y, h) {
-  const d = Math.hypot(u - x, v - z);
-  const q = pivot(p, x, z, Math.atan2(z - v, u - x));
-  const n = Math.ceil(d / 0.49);
-  for (let j = 0; j <= n; j++) {
-    const post = j === 0 || j === n;
-    const s = post ? 0.224 : 0.082;
-    q.box((d * j) / n, blend(y, h, j / n) - (post ? 0.31 : 0), 0, s, post ? 3.621 : 3.03, s, post ? iron : white);
-  }
-  for (const h0 of [0.263, 3.027]) rail(q, 0, y + h0, d, h + h0, 0, 0.141, 0.221, white);
-  rail(q, 0, y + 3.16, d, h + 3.16, 0, 0.131, 0.295, iron);
-}
 
 export function stairs(f, p) {
   const footprints = [];

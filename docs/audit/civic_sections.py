@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import sys
 
+import shady_sections
+
 ROOT = Path(__file__).resolve().parents[2]
 
 # Reference exterior wall start and unit tangent in Walk's local feet,
@@ -34,17 +36,7 @@ SECTIONS = {
             "upper tread": (282, -29.4, 285, -28.2), "lower tread": (282, -13.8, 285, -12.2),
             "above upper stair": (282, -28.4, 285, -22.4),
             "above lower stair": (282, -22.4, 285, -15.4)}),
-    6216: (json.loads((ROOT / "viewer/civic/shady/seventh-roof.json").read_text())["wall"],
-           {"field landing": (-28.6, -3.2, -25.9, 1.6), "field stair": (-34, -3, -33.2, 1.5),
-            "west landing": (-37, -31, -34, -27), "west stair": (-42.4, -31, -41.2, -27),
-            "roof light": (3, -11, 12, -2), "court": (19, -44, 32, -41),
-            "old stair": (18, 7, 31, 12)}),
-    6361: (json.loads((ROOT / "viewer/civic/shady/eighth-roof.json").read_text())["wall"],
-           {"canopy": (1, .25, 16, 4.1), "deck": (1, 4.5, 16, 7), "lip": (2, 13, 16, 15),
-            "court": (2, 18, 16, 25), "stack": (36.48, -24.4, 40.83, -19.85)}),
-    6445: (json.loads((ROOT / "viewer/civic/shady/sixth-roof.json").read_text())["wall"],
-           {"hood": (1, -2, 15, 1), "door": (3, 3, 14, 8), "deck": (17, -53, 28, -49),
-            "well": (24, -11, 38, 0), "stairs": (39, -55, 45, -49)}),
+    **shady_sections.SECTIONS,
     8160: (json.loads((ROOT / "viewer/civic/macht-roof.json").read_text())["wall"],
            {"portico": (17, 2, 30, 8), "floor": (21, 3, 27, 7), "approach": (21, 11, 27, 15),
             "east ramp": (12, 2, 16, 5), "turn": (1, 2, 5, 5), "end ramp": (1, 18, 5, 22),
@@ -235,15 +227,8 @@ def compare():
                 check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
-            if i == 6216:
-                from shady_roofs import seventh
-                seventh(s, t, z, roof)
-            if i == 6361:
-                from shady_roofs import eighth
-                eighth(s, t, z, roof)
-            if i == 6445:
-                from shady_roofs import sixth
-                sixth(s, t, z, roof)
+            if i in shady_sections.SECTIONS:
+                shady_sections.check(i, s, t, z, roof)
             if i == 8160:
                 from macht_roof import check
                 check(s, t, z, roof)
@@ -272,22 +257,8 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
-                if i == 6216:
-                    sample = roof if name == "roof light" else (z > 3) & (z < 10)
-                if i == 6361:
-                    if name == "canopy":
-                        sample = (z > 18) & (z < 21)
-                    elif name == "stack":
-                        sample = roof
-                    else:
-                        sample = (z > 7) & (z < 10.5)
-                if i == 6445:
-                    # Keep the ground returns below the overhangs. The
-                    # walk behind this wing meets the floor above.
-                    sample = {"hood": (z > base + 9) & (z < base + 13),
-                              "door": abs(z - base) < 2, "well": z < base + 1,
-                              "deck": (z > base + 4) & (z < base + 9),
-                              "stairs": z < base + 3}[name]
+                if i in shady_sections.SECTIONS:
+                    sample = shady_sections.samples(i, name, z, base, roof)
                 if i == 8160:
                     # Separate the covered landing from its roof. The
                     # parapet strip excludes the white deck just below.

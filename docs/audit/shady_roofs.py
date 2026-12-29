@@ -114,3 +114,20 @@ def seventh(s, t, height, roof, write=False):
     new[[11, 12, 14, 16], 2] = np.median(h[cap])
     section(6216, FOLDER / "seventh-roof.json", SEVENTH, old, faces, new,
             x, z, h, held, write)
+
+
+FLEX = [-6918.583, -2351.9357, .9767, .2145]
+
+
+def flex(s, t, height, roof, write=False):
+    old, faces = city_mesh(6380, FLEX)
+    assert old.shape == (103, 3) and faces.shape == (200, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 6.8102
+    held = x % 6 < 2
+    new = pitch(old, faces, x, z, h, held, 10.5, 17, 3500, (.93, 1.06))
+    # The lights over the field have a distinct pitch toward the north.
+    light = ~held & (x > 9) & (x < 24) & (z > -23.7) & (z < -17.8)
+    assert light.sum() >= 50
+    new[[0, 3], 2] = plane(x, z, h, light) @ [15, -17.569, 1]
+    section(6380, FOLDER / "flex-roof.json", FLEX, old, faces, new,
+            x, z, h, held, write)

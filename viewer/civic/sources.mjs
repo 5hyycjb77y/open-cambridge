@@ -165,4 +165,5 @@ export const sources = {
   ],
   6361: ["Middle School Courtyard · Shady Hill School", "https://www.shs.org/about/our-campus"],
   6216: ["Shady Hill · Perry Dean Rogers Partners", "https://www.perrydean.com/shady-hill-upper-school-expansion"],
+  6380: ["Shady Hill School · Middle School Courtyard", "https://www.shs.org/about/our-campus"],
 };

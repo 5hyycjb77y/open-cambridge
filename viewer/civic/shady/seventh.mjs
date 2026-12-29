@@ -1,6 +1,7 @@
 // Shady Hill 507, standing between the playing field and the brick court.
 // Two stairs run east on the west end, one turning before its door.
 // The broad stair in early field photographs was gone by the 2018 flight.
+import { fascia, panes, door } from "./seventh-windows.mjs";
 import { paleRoofs } from "./shallow-roofs.mjs";
 import { arcade } from "../../shopfronts/arcade.mjs";
 import { glazing } from "../glazing.mjs";
@@ -61,31 +62,6 @@ function slab(f, p, y = 3.724) {
   p.box(w / 2, h - 1.27, 0.067, w, 0.942, 0.178, 0xb7afa2);
   for (let j = 0, n = Math.round(w / 3.14); j < n; j++)
     p.box(((j + 0.5) * w) / n, h - 1.329, 0.196, 0.055, 1.113, 0.08, shadow);
-}
-
-function fascia(f, p) {
-  const { w, h } = f;
-  p.box(w / 2, h - 0.506, 0.482, w + 2.23, 0.353, 1.423, rim);
-  p.box(w / 2, h - 0.294, 1.22, w + 2.25, 0.283, 0.327, slate);
-  p.box(w / 2, h - 0.367, 1.367, w + 2.27, 0.12, 0.113, trim);
-}
-
-function panes(f, p, x, count, y = 6.231, h = 5.448, z = 0.33, drop = 0, pitch = 2.881) {
-  const w = count * pitch;
-  for (let i = 0; i < count; i++) {
-    const u = x + (i - (count - 1) / 2) * pitch;
-    glazing(f, p, u, y, pitch - 0.322, h, { z, kind: 1, rows: 2, tint: trim, bar: 0.139 });
-    if (i < drop) glazing(f, p, u, y - 1.777, pitch - 0.322, 1.553, { z, tint: trim, kind: 4 });
-  }
-  p.box(x, y + h + 0.181, z - 0.057, w + 0.17, 0.151, 0.226, rim);
-  p.box(x, y - 0.247, z - 0.019, w + 0.247, 0.183, 0.337, trim);
-}
-
-function door(f, p, x, y, z) {
-  p.box(x, y - 0.107, z - 0.17, 3.583, 7.668, 0.305, 0x85837d);
-  glazing(f, p, x, y + 0.635, 2.716, 6.301, { tint: trim, z: z + 0.072, kind: 3, bar: 0.201 });
-  p.box(x, y + 3.117, z + 0.288, 3.126, 0.119, 0.177, rim);
-  p.box(x + 1.248, y + 2.178, z + 0.304, 0.116, 1.761, 0.153, slate);
 }
 
 // The rail of the northwest stair disappears beneath the long hip.
