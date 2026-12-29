@@ -3911,10 +3911,12 @@ function draw() {
     if (reflective && publicArt?.visible) publicArt.reflect(reflect);
     else reflect();
   }
+  let summerPass = !pocket.matches;
   if (summerPreview) {
     const illustrated = !roof && !state.plain && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
     const enabled = !wet && (state.light === "day" || state.light === "morning" ||
       state.light === "golden" || state.light === "blueHourEmber" || !!timedLook || !!liveLook || !!embedNight);
+    summerPass ||= illustrated && enabled;
     const ready = fieldLight.update(cam, illustrated && state.grade && enabled,
       embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
     const status = ready ? "ready" : "ambient";
@@ -3924,9 +3926,10 @@ function draw() {
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life?.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
+  // Keep the same render target while the light tile loads. Switching
+  // destinations recompiles the visible scene on the first lit phone frame.
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
-    !wet && (summerPreview ? (!pocket.matches || fieldLight.uniforms.lightReady.value > 0)
-      : (!pocket.matches && state.light !== "live" && !timedLook)));
+    !wet && (summerPreview ? summerPass : (!pocket.matches && state.light !== "live" && !timedLook)));
   poolMotion = moving && (!!pool?.active || !!ground.userData.pondMotion);
   disposeMaterials(previousMaterials);
   retiring.afterDraw();
