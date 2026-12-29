@@ -66,6 +66,42 @@ def surface(vertices, triangles, x, z):
     return high
 
 
+def tied_levels(old, faces, x, z, h, held, groups, limit=1.25):
+    """Fit one change of elevation per group of linked roof vertices.
+
+    Only training strips contribute. Interpolate the same three vertex
+    weights as the City surface. Downweight large residuals from foliage,
+    vents and seams. A unit penalty per offset favors the original level.
+    """
+    basis = np.zeros((len(old), len(groups)))
+    for j, group in enumerate(groups):
+        basis[group, j] = 1
+    assert np.all(basis.sum(axis=1) <= 1)
+    x, z, h = x[~held], z[~held], h[~held]
+    top = np.full_like(h, -np.inf)
+    design = np.zeros((len(h), len(groups)))
+    for corners, on_face, level, s, t in panels(old, faces, x, z):
+        use = on_face & (level > top)
+        top[use] = level[use]
+        a, b = s[use], t[use]
+        design[use] = np.c_[1 - a - b, a, b] @ basis[corners]
+    good = np.isfinite(top)
+    design, difference = design[good], (h - top)[good]
+    w = np.ones_like(difference)
+    prior = np.eye(len(groups))
+    for _ in range(10):
+        matrix = np.vstack([design * w[:, None], prior])
+        target = np.r_[difference * w, np.zeros(len(groups))]
+        offsets = np.linalg.lstsq(matrix, target, rcond=None)[0]
+        residual = abs(design @ offsets - difference)
+        w = np.sqrt(.16 / np.maximum(residual, .16))
+    if (w @ design).min() < 12 or max(abs(offsets)) > limit:
+        raise ValueError("Review the heights and support for each roof level")
+    new = old.copy()
+    new[:, 2] += basis @ offsets
+    return new
+
+
 def compare(row, x, z, h, held, source, display):
     a, b = (surface(*mesh, x, z) for mesh in (source, display))
     if not np.array_equal(np.isfinite(a), np.isfinite(b)):

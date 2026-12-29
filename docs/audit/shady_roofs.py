@@ -2,7 +2,7 @@
 import sys
 
 import numpy as np
-from roof_sections import ROOT, city_mesh, panels, plane, section, surface
+from roof_sections import ROOT, city_mesh, plane, section, surface, tied_levels
 
 FOLDER = ROOT / "viewer/civic/shady"
 SIXTH = [-7030.752, -2313.3418, .9735, .2288]
@@ -133,42 +133,6 @@ def flex(s, t, height, roof, write=False):
     new[[0, 3], 2] = plane(x, z, h, light) @ [15, -17.569, 1]
     section(6380, FOLDER / "flex-roof.json", FLEX, old, faces, new,
             x, z, h, held, write)
-
-
-def tied_levels(old, faces, x, z, h, held, groups, limit=1.25):
-    """Fit one change of elevation per group of linked roof vertices.
-
-    Only training strips contribute. Interpolate the same three vertex
-    weights as the City surface. Downweight large residuals from foliage,
-    vents and seams. A unit penalty per offset favors the original level.
-    """
-    basis = np.zeros((len(old), len(groups)))
-    for j, group in enumerate(groups):
-        basis[group, j] = 1
-    assert np.all(basis.sum(axis=1) <= 1)
-    x, z, h = x[~held], z[~held], h[~held]
-    top = np.full_like(h, -np.inf)
-    design = np.zeros((len(h), len(groups)))
-    for corners, on_face, level, s, t in panels(old, faces, x, z):
-        use = on_face & (level > top)
-        top[use] = level[use]
-        a, b = s[use], t[use]
-        design[use] = np.c_[1 - a - b, a, b] @ basis[corners]
-    good = np.isfinite(top)
-    design, difference = design[good], (h - top)[good]
-    w = np.ones_like(difference)
-    prior = np.eye(len(groups))
-    for _ in range(10):
-        matrix = np.vstack([design * w[:, None], prior])
-        target = np.r_[difference * w, np.zeros(len(groups))]
-        offsets = np.linalg.lstsq(matrix, target, rcond=None)[0]
-        residual = abs(design @ offsets - difference)
-        w = np.sqrt(.16 / np.maximum(residual, .16))
-    if (w @ design).min() < 12 or max(abs(offsets)) > limit:
-        raise ValueError("Review the heights and support for each roof level")
-    new = old.copy()
-    new[:, 2] += basis @ offsets
-    return new
 
 
 CLASSROOM = [-6963.031, -2305.5754, .9768, .2141]

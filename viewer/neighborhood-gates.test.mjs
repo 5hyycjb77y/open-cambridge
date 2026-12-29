@@ -10,10 +10,11 @@ import { studies as tech } from "./neighborhood-tech.mjs";
 import { studies as west } from "./neighborhood-west.mjs";
 import { auburnOffice } from "./shopfronts/auburn-office.mjs";
 import { hancock } from "./shopfronts/hancock.mjs";
+import { studies as civic } from "./civic/index.mjs";
 import { brickShops } from "./shopfronts/spinelli-brick.mjs";
 import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+const studies = { ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
 
 test("the wall at 186 ends beside the kiosk door only when the study is present", () => {
   const [{id, path}] = gates.filter(g => g.row === 777);
@@ -52,6 +53,18 @@ test("only 30 Spinelli lifts the two complete deck rails", () => {
     assert.equal(split(id, "WALL", path), undefined);
     assert.equal(other(id, "FENCE", path), undefined);
   }
+});
+
+test("Marsh Post keeps the river fence, the south fence and the service pen", () => {
+  const cuts = gates.filter((g) => g.row === 6069);
+  assert.equal(cuts.length, 3);
+  const [{ id, path }, , short] = cuts;
+  const split = gateOpenings(new Map([[6069, civic[6069]]]), gates);
+  assert.deepEqual(split(id, "FENCE", path), [path.slice(0,6)]);
+  assert.deepEqual(split(short.id, "FENCE", short.path), []);
+  assert.equal(split(16656, "FENCE", path), undefined);
+  assert.equal(split(id, "FENCE", path.with(0,path[0]+1)), undefined);
+  assert.equal(gateOpenings(new Map([[5155, {}]]), gates)(id, "FENCE", path), undefined);
 });
 
 test("the Hancock pickets replace only the photographed front section", () => {

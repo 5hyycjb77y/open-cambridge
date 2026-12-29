@@ -15,6 +15,16 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // The short enclosure next to the bridge and the timber runs
+  // at the Marsh Post entry. Keep both long sides of the picnic lawn.
+  ...[2,3].map((segment) => ({
+    row: 6069, id: 10408, path: [-57001,-26696,-57300,-26877,-57949,-25983,-57620,-25706,-57633,-25679],
+    segment, from: 0, to: 1,
+  })),
+  {
+    row: 6069, id: 12339, path: [-57805,-25285,-57762,-25357],
+    segment: 0, from: 0, to: 1,
+  },
   // The last 4.1 feet of this low wall cross the photographed door
   // marked 186. End it beside the jamb and keep the rest of the run.
   {

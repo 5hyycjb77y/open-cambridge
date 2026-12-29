@@ -18,6 +18,7 @@ import { createWalls } from "./roam.mjs";
 import { districtFrames, insideRing } from "./district-frames.mjs";
 import { drawnOnFootprint } from "./shared-peak.mjs";
 import { studies, draw } from "./civic/index.mjs";
+import { courts } from "./neighborhood-gardens.mjs";
 import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
 import { standingSeams } from "./civic/anthony-roof.mjs";
@@ -155,6 +156,7 @@ test("terrain, mobile detail and distance retain valid shapes and bounded orname
   // Features above the surveyed roof or deck in the illustration.
   const tops = {
     3438: 8.5, // plaza railings
+    6069: 37.95, // flagpole at Marsh Post
     6089: 63.11, // tower parapet
     6453: 34.31, // stack over the north end of 516
     6629: 22.83, // mast at the Grade III deck
@@ -3369,6 +3371,9 @@ test("school and hospital crowns clear the Illustrated roofs without altering th
     assert.equal(shapes.rows[i], originals[i]);
     if (!surveyed[i]) assert.equal(shapes.near[i], near[i]);
   }
+  // The three Marsh Post crowns are private-lot drawings with no
+  // City identity. Exercise the same near and distant silhouettes.
+  for (const [x, y, , fit] of courts.get(6069).trees) meshes.push([fit.seed, toItem(x, -y, fit), [6069]]);
   for (const [key, item, buildings] of meshes) {
     const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [], fade: [] });
     const wood = batch(),
@@ -3471,6 +3476,82 @@ test("Lowell School reaches both gables by the front steps, rear steps and ramp"
       [38.77, 4.75, 5.95],
       [31.154, -77.4, 5.95],
       [32.46, -71.46, 5.95],
+    ],
+  );
+});
+
+test("Marsh Post keeps the two measured eaves, the lower porch, the inward door and the three flues", () => {
+  const { model, display, study, frames } = rows.get(6069);
+  const { base } = dimensions(model);
+  assert.notEqual(model.vertices, display.vertices);
+  assert.equal(study.displayShape(model, { base: base + 0.31 }), model);
+  for (const [k, h] of [
+    [20, 20.554],
+    [30, 20.269],
+    [16, 10.032],
+    [41, 10.757],
+    [43, 9.106],
+  ])
+    assert.ok(Math.abs(display.vertices[k * 3 + 2] - base - h) < 0.003);
+  const log = trace(6069);
+  assert.equal(log.length, 14);
+  const front = log.find((q) => q.f.front);
+  const gap = (display.vertices[48] - front.f.X) * front.f.v - (display.vertices[49] - front.f.Y) * front.f.u;
+  assert.ok(Math.abs(gap - 1.259) < 0.004);
+  // At the riverbank the narrowest return is the 6.75 ft back of
+  // the small shed. Its base must reach the same ground as the gable.
+  const river = log.filter(({ f }) => f.bearing < 120);
+  assert.equal(river.length, 5);
+  for (const { f, box } of river) {
+    const curb = box.find((b) => b[6] === 0x685447);
+    assert.ok(curb && curb[3] >= f.w && curb[1] < f.rise(0, 0) && curb[1] < f.rise(f.w, 0));
+  }
+  const porch = log.find((q) => q.sign.length);
+  assert.equal(typeof porch.f.recess, "function");
+  assert.deepEqual(
+    porch.sign.map((s) => s[5]),
+    ["AMERICAN LEGION", "MARSH POST 442"],
+  );
+  assert.ok(porch.glass.some((g) => g[2] < -5 && g[5] === 3));
+  const parking = log.filter((q) => q.f.bearing > 230 && q.f.bearing < 250 && q.f.w > 15);
+  assert.deepEqual(
+    parking.map((q) => q.glass.length),
+    [6, 2],
+  );
+  assert.equal(front.box.filter((b) => b[6] === 0x342f2b).length, 3);
+  assert.equal(front.column.filter(([x, y, z, d, h]) => y + h > 37).length, 3);
+  const far = trace(6069, 300).find((q) => q.f.front);
+  assert.ok(front.form.length > far.form.length + 1900);
+  assert.equal(frames.filter((f) => f.front).length, 1);
+});
+
+test("Marsh Post follows both arms of footpath 554 from the lot to the green doors", () => {
+  checkApproaches(
+    6069,
+    [
+      [
+        [-2.734, 24],
+        [-2.734, 21.8],
+        [-3.466, 9.1],
+        [-3.466, 8.7],
+      ],
+      [
+        [-23.421, 20],
+        [-23.421, 17.01],
+        [-26.401, 4.168],
+        [-26.401, 3.73],
+      ],
+    ],
+    [
+      [-13, 15],
+      [1, 13],
+      [-3.1, 24],
+      [-24, 20],
+      [-17, 6],
+    ],
+    [
+      [-3.466, 8.7, 0.893],
+      [-26.401, 3.73, 0.862],
     ],
   );
 });

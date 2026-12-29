@@ -2,6 +2,22 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Three clusters on the Marsh Post lawn. Heights, eight reaches
+  // and six widths from marsh_post.py. Trunks and diameters estimated.
+  [6069, {
+    trees: [
+      [-5772.4, -2584.9, 7.3, {seed: 606901, scientific: "",
+        row: [73, 22, 10, 27, 30, 27, 26, 31, 27, 14, 19, 20, 20, 18, 17, 15, 13]}],
+      [-5771.5, -2599.3, 6.6, {seed: 606902, scientific: "",
+        row: [66, 19, 8, 17, 18, 14, 25, 18, 20, 12, 13, 19, 20, 17, 17, 16, 15]}],
+      [-5768.3, -2612.5, 5.8, {seed: 606903, scientific: "",
+        row: [58, 18, 9, 8, 12, 13, 17, 24, 21, 3, 0, 9, 20, 19, 14, 10, 7]}],
+    ],
+    shrubs: [
+      [-5771.2, -2549, 2.92, 1.84], [-5769.7, -2551.4, 3.174, 2.111],
+      [-5768.2, -2554.1, 3.232, 2.062], [-5766.6, -2556.9, 2.766, 1.711],
+    ],
+  }],
   // Lowell School. Low planting under the two end walls and the taller hedge along the parking edge.
   [7932, {
     trees: [],

@@ -213,4 +213,5 @@ export const sources = {
     city + "/departments/capitalbuildingprojects/projectsinitiatives/25lowellstreet",
     "25 Lowell St",
   ],
+  6069: property(22170),
 };

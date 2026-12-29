@@ -14,6 +14,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    6069: (json.loads((ROOT / "viewer/civic/marsh-roof.json").read_text())["wall"],
+           {"flagpole": (-13.41, 14.12, -12.4, 15.18), "flue": (5.95, -20.95, 10.75, -16.82),
+            "porch": (-6.65, .2, -.24, 4.35), "walk": (-5, 5, 0, 9),
+            "service": (-30, 1, -21, 4), "patio": (48, -29, 62, 0),
+            "riverside": (0, -55, 29, -48),
+            "west table": (57, -35, 66, -5), "east table": (66, -35, 75, -5)}),
     6231: ((-6375.0552, -2467.9211, .9997, -.0247),
            {"deck": (2.5, 3, 20, 22), "field step": (-6.6, 4, -5.4, 16),
             "first ramp": (26, 2, 30.2, 5), "end ramp": (26, 24.6, 30.2, 28.5),
@@ -260,6 +266,10 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 6069:
+                from marsh_post import check, grove
+                check(s, t, z, roof)
+                grove(s, t, z, cls)
             if i == 7932:
                 from lowell_school import check
                 check(s, t, z, roof)
@@ -306,6 +316,19 @@ def compare():
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i in shady_sections.SECTIONS:
                     sample = shady_sections.samples(i, name, z, base, roof)
+                if i == 6069:
+                    from marsh_post import BASE
+                    above = z - BASE
+                    if name.endswith("table"):
+                        sample = (above > 1.6) & (above < 5)
+                    elif name == "flagpole":
+                        sample = z > 32
+                    elif name == "flue":
+                        sample = z > 28
+                    elif name == "porch":
+                        sample = (above > 7.9) & (above < 9.9)
+                    else:
+                        sample = abs(above) < 4
                 if i == 7932:
                     if name.endswith("gable"):
                         sample = (z > 36) & (z < 42)

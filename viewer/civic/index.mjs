@@ -63,6 +63,7 @@ import { third } from "./shady/third.mjs";
 import { music } from "./shady/music.mjs";
 import { studio } from "./shady/studio.mjs";
 import { lowell } from "./lowell.mjs";
+import { marshPost } from "./marsh-post.mjs";
 
 const schedule = {
   3438: plaza,
@@ -72,6 +73,7 @@ const schedule = {
   5478: spring,
   5636: annex,
   5885: oconnell,
+  6069: marshPost,
   6089: baptist,
   6185: second,
   6195: beehive,
