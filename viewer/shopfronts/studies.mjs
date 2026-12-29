@@ -11,6 +11,9 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The parcel pin opens on the back wall along Pleasant. The address
+  // point on 641-1 is on River, in the recess under the long cornice.
+  4588: [831,-5164,846,-5189],
   // The lot centre faces the garage. Follow the brick walk to 488.
   5006: [989,-3904,969,-3930],
   // The current entrance is under the right bay of the lower building.
