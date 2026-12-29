@@ -215,3 +215,34 @@ test("only modeled atriums add a clear glass draw, with no room canvas", () => {
     mesh.geometry.dispose();
   }
 });
+
+test("turned clear panes share the atrium batch and keep their centers, normals and picking rows", () => {
+  for (const mobile of [true, false]) {
+    const group = new Group();
+    const field = { texture: {}, center: {}, span: 500 };
+    const layer = facadeBatches(group, {}, field, mobile, "District");
+    const frame = { X: 5, Y: -9, base: 3, w: 31, u: 0, v: 1 };
+    layer.writer({ ...frame, row: 9703 }).clearGlass(1, 1, 0, 2, 3);
+    const pen = layer.writer({ ...frame, row: 7688 });
+    pen.clearGlass(7, 2, 4, 3, 8, Math.PI / 2);
+    pen.clearGlass(7, 2, 4, 3, 8, -Math.PI / 2);
+    layer.finish();
+    assert.equal(group.children.length, 1);
+    const [mesh] = group.children;
+    const { position, normal } = mesh.geometry.attributes;
+    assert.deepEqual([...mesh.userData.rows], [9703, 9703, 7688, 7688, 7688, 7688]);
+    assert.equal(normal.getX(0), 1);
+    for (const [start, sign] of [[4, -1], [8, 1]]) {
+      for (let j = 0; j < 4; j++) {
+        const i = start + j;
+        assert.equal(position.getX(i), 9 + (j === 1 || j === 2 ? 1.5 : -1.5) * sign);
+        assert.equal(position.getY(i), j < 2 ? 5 : 13);
+        assert.equal(position.getZ(i), 2);
+        assert.equal(normal.getZ(i), sign);
+        assert.ok(Math.abs(normal.getX(i)) < 1e-6);
+      }
+    }
+    assert.equal(mesh.material.uniforms.bwInterior.value, null);
+    dispose(group);
+  }
+});
