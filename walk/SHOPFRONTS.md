@@ -120,6 +120,12 @@ To check another pair, review the two projections, the visible opening outlines,
 | [428 Broadway](../walk.html#F_761537_2961081~row-6934) · 6934 | 384-12 | [135-87](https://www.cambridgema.gov/propertydatabase/10919) · `IMG_3711_144291.JPG` · 2018-07-26 | 10.6 / 15.5 | Plum gable with two pairs of sash and a single attic window. The white entrance is centered on the narrow shop. A car hides the lower panels and door sill. |
 | [442 Broadway](../walk.html#F_761357_2961172~row-7097) · 7097 | 384-5 | [135-26](https://www.cambridgema.gov/propertydatabase/10823) · `IMG_3710_144292.JPG` · 2018-07-26 | 18.6 / 28.4 | Fit the pizza counter, short upper wall, stair recess and projecting four-light bay at separate depths. The west wing is partly hidden by trees. The October 5, 2026 filing names Angelos Pizza at 444. Lettering and stair rails are approximate. |
 
+### Columbia St
+
+| Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [102 Columbia St](../walk.html#F_764750_2958582~row-14374) · 14374 | 579-19 | 75-128 · [International Convenience views](https://www.loc8nearme.com/massachusetts/cambridge/international-convenience/5498681/) · undated | 4.2 / 15.3 | The [City address point 991](../data/addresses.csv) links the store to 579-19. Use the view with the blue panel and red-to-yellow base for color. Two oblique views show an older fascia, the side boards, left air conditioner, projecting shutter, frame and metal screen. Their fits have larger errors of up to 44 px. The 2021 laser survey confirms the fall of the shingles. The front roof already contains the gabled structure. The second pale cover stops on the high side of the roof step. Hardware dimensions, painted panels and lettering are estimates. The neighboring fence and side passage stay intact. |
+
 ### Concord Ave
 
 | Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |

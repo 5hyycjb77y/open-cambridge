@@ -277,6 +277,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
+    else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
     else if (row === 10288 || row === 10444) assert.equal(nav.sample(road).name, "Huron Ave");
     else if (row === 16803 || row === 10541) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
@@ -1054,6 +1055,47 @@ test("River keeps the two rental doors outside the four sash pairs and opens bot
         assert.ok(Math.abs((a - rear.X) * rear.v - (c - rear.Y) * rear.u + depth) < 0.001);
     }
   }
+});
+
+test("Columbia keeps its high display windows on the shop side and the gate to the right of the step", () => {
+  const { frames, s } = cases.get(14374);
+  const front = frames[0],
+    flank = frames.find((v) => Math.abs(v.bearing - 22.5) < 0.01);
+  const at = roofAt(front);
+  assert.deepEqual(
+    survey[14374][2].map((q) => q[1]),
+    [1787],
+  );
+  for (const mode of [close, { ...close, mobile: true }, { fine: false, mobile: true, dist: 323 }]) {
+    const { panes, boxes, forms, signs } = trace(front, s, mode);
+    assert.deepEqual(
+      panes.map((q) => q[0]),
+      [17.08, 5.32, 11.67],
+    );
+    assert.ok(panes.slice(1).every(([x, y, d, w, h, k]) => k === 2 && y > 4.9 && covers(front, x, y, w / 2, h)));
+    const sill = boxes.find((q) => q[3] === 3.91 && q[5] === 1.61);
+    assert.ok(Math.abs(panes[0][1] - (sill[1] + sill[4]) - 0.49) < 0.002);
+    const posts = boxes.filter((q) => q[4] === 7.16);
+    assert.deepEqual(
+      posts.map((q) => q[0]),
+      [19.29, 23.08],
+    );
+    assert.ok(posts[0][0] - 0.049 > sill[0] + sill[3] / 2);
+    assert.ok(posts[1][0] < 24.02 && posts[1][2] > 0.19);
+    assert.ok(signs.some((q) => q[5] === "CONVENIENCE") === mode.fine);
+    const glass = frames.slice(1).flatMap((v) => trace(v, s, mode).panes);
+    assert.equal(glass.length, 0);
+    const vents = trace(flank, s, mode).boxes.filter((q) => q[0] === 27.72);
+    assert.ok(vents.every((q) => q[2] + q[5] / 2 < 1.4) && vents.length >= 2);
+    const slopes = forms.filter(([path]) => path.every((v) => v[2] < -15));
+    assert.equal(slopes.length, 5);
+    const roof = slopes.filter((q) => q[2] === 0x7c9092);
+    assert.equal(roof.length, 2);
+    for (const [path] of roof) for (const [x, y, z] of path) assert.ok(Math.abs(y - at(x, -z) - 0.049) < 0.001);
+    assert.ok(coversRoof(front, 10.99, -34.27, 4.025, 5.146, 12.86));
+  }
+  const plain = trace(front, s, { ...close, roof: [] });
+  assert.ok(!plain.forms.some(([path]) => path.every((v) => v[2] < -15)));
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
