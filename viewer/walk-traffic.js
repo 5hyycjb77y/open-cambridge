@@ -148,7 +148,7 @@ export function closeCars(cars, eye, phone, rider) {
 }
 
 export async function walkTraffic(scene, terrain, phone, outlines, parked = () => []) {
-  const response = await fetch("traffic/data.json");
+  const response = await fetch("traffic/data.json", { cache: "no-cache" });
   if (!response.ok) throw Error("Missing traffic data");
   const city = read(await response.json());
   const paintOf = c => c.appearance ??= appearance(city, c);
