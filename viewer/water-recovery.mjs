@@ -103,3 +103,10 @@ export function waterRecovery({ water, surfaces, blocked, supported = () => fals
   }
   return { entry, ashore, open };
 }
+
+// Wheel events can arrive in a burst before a frame. Snapshot the start
+// before moving so every bounded segment is checked, even after a map jump.
+export function wheelStep({ x, y }, feet, move, check) {
+  move(feet);
+  check({ x, y });
+}

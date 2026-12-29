@@ -5,6 +5,9 @@ import { facadeCanvasSteps, FACADE_KINDS } from "./facades.js";
 import { shadeArchitecture } from "./architecture.js";
 import { distantWindows, paintedWall, windowProfile } from "./window-mask.mjs";
 import { finishNow } from "./slices.mjs";
+import { cityFallback, needsFittedRoof } from "./summer-fallback.mjs";
+import { roofFinish } from "./summer-roof.mjs";
+import { summerPreview } from "./summer-preview.mjs";
 import { flatNormals } from "./flat-normals.mjs";
 import { commercialWalls } from "./commercial-walls.mjs";
 import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
@@ -54,13 +57,15 @@ async function loadTile(folder, tile, into) {
     rows.push([row, { vertices, index, floor, ...(into === drawn && finishParts(row)) }]);
   }
   if (o !== u.length) throw Error("Bad geometry " + tile.id);
-  for (const [id, obj] of rows) into.set(id, obj);
+  // A late river overview tile must never displace a full survey tile.
+  for (const [id, obj] of rows) if (folder !== "walk/" || !into.has(id)) into.set(id, obj);
 }
-export async function ensureTiles(x, y, plain = false) {
+export async function ensureTiles(x, y, plain = false, extraTile) {
   const needed = sources.filter(
     ([, { bbox: [a, b, c, d] }, into]) =>
       (!plain || into === models) && a <= x + 1050 && b <= y + 1050 && c >= x - 1050 && d >= y - 1050,
   );
+  if (!plain && extraTile) needed.push(["walk/", extraTile, models]);
   const result = await Promise.allSettled([
     ...(plain ? [] : detailsNear(x, y)),
     ...needed.map(([folder, t, into]) => {
@@ -138,6 +143,9 @@ class Batch {
     }
     this.endFace(row, eave, room, frame, projected);
   }
+  markRoof() {
+    (this.roofFaces ??= []).push(this.owners.length);
+  }
   // Finished triangles for one building, already in the viewer's axes.
   extend({ xyz, cols, uv }, row) {
     for (let i = 0; i < xyz.length; i++) this.xyz.push(xyz[i]);
@@ -145,9 +153,9 @@ class Batch {
     for (let i = 0; i < uv.length; i++) this.uv.push(uv[i]);
     for (let i = 0; i < xyz.length; i += 9) this.endFace(row, 0, 0, paint("#ffffff"), true);
   }
-  append(vertices, triangle, row, eave, room, roofTint, paintTint, frame) {
+  append(vertices, triangle, row, eave, room, roofTint, paintTint, frame, projectRoof) {
     let i = triangle * TRIANGLE_FLOATS;
-    const courses = roofTint && residentialRoofUV([i, i+6, i+12].map(k =>
+    const courses = (roofTint || projectRoof) && residentialRoofUV([i, i+6, i+12].map(k =>
       [vertices[k],-vertices[k+2],vertices[k+1]]));
     for (let j = 0; j < 3; j++, i += 6) {
       this.xyz.push(vertices[i], vertices[i + 1], vertices[i + 2]);
@@ -166,6 +174,11 @@ class Batch {
     g.setAttribute("position", new T.Float32BufferAttribute(this.xyz, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(this.cols, 3));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
+    if (this.roofFaces) {
+      const flags = new Uint8Array(this.owners.length * 3);
+      for (const i of this.roofFaces) flags.fill(1, i * 3, i * 3 + 3);
+      g.setAttribute("roofCourse", new T.BufferAttribute(flags, 1));
+    }
     if (this.info) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
     if (this.frames) g.setAttribute("framePaint", new T.Float32BufferAttribute(this.frames, 4));
     g.setAttribute("normal", flatNormals(g.attributes.position.array));
@@ -198,6 +211,7 @@ function paintedHouse(group, list, row) {
 }
 const neutral = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 neutral.userData.shared = true;
+roofFinish(neutral, true);
 const rgb = (v, t = 1) => [v * t, v * t, v * t];
 function distanceTo(b, x, y) {
   return Math.hypot(
@@ -273,6 +287,7 @@ export function shellInputs(near, x, y, exclude = () => false, detail = defaultD
     const row = b[4], look = finishFor(b, plain), model = (look && drawn.get(row)) ?? models.get(row);
     // The worker extrudes a constant height. Let the main thread clip
     // evidence-backed roof forms so they do not flatten during movement.
+    if (!model && !plain && summerPreview && needsFittedRoof(b)) continue;
     if (!model && (b.business?.peak || (b.housing && (b[8]?.[0] || !b[1])))) continue;
     if (model) bytes += model.vertices.byteLength + model.index.byteLength;
     houses.push({
@@ -369,14 +384,16 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const customHeight = proposed !== b[1] ? proposed : undefined;
     const project = work && !official && !b[1] && customHeight == null ? work.peak : undefined;
     const estimate = project ?? (housing && !b[1] ? residentialHeight(b) : undefined);
-    const pitch = housing && !ready && !official && customHeight == null ?
+    const estimatedRoof = summerPreview && !plain && !official && !ready && !design && !replaceFront &&
+      customHeight == null && !project && needsFittedRoof(b) ? cityFallback(b) : null;
+    const pitch = !estimatedRoof && housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
-    const shape = ready ? null : upperRoof || official || roofFit || yard?.shape || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
+    const shape = ready ? null : upperRoof || official || roofFit || yard?.shape || estimatedRoof || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
     const size = ready ?? dimensions(shape, design?.supported);
     const { h, drop } = size;
     if (drop > 0 || (!official && !b[1] && !design?.height))
       heightAdjustments.set(row, estimate && customHeight == null
-        ? { drop, peak:h, ...(project ? {commercial:true} : {housing:true}) } : { drop, peak:h });
+        ? { drop, peak:h, ...(project ? {commercial:true} : {housing:true}) } : { drop, peak:h, ...(estimatedRoof ? { inferred: true } : {}) });
     if (!official && !ready) raiseLink(shape, design);
     view.homeWing = !!home?.wing;
     const rec = b[7],
@@ -431,7 +448,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     }
     const frame = body && paint((painted ? design.frame ?? design.trim : null)
       ?? (profile === "modern" ? style.accent : style.trim));
-    const roof = plain ? neutral :
+    const roof = plain ? neutral : estimatedRoof && ["flat", "inset"].includes(estimatedRoof.form) ?
+      flatCover(b,true) || flatCover([],true) :
       ((housing || work) && !aux && flatCover(b, !!project)) || mats.shingle.mat;
     // Roof faces carry a shade near .45 for their slope.
     const tint = look ? paintOver(look.roof, roof, .45).toArray()
@@ -460,6 +478,10 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const upperWall = top && paint(top[1]);
     const crownColor = top?.[3] && new T.Color(top[1]).multiplyScalar(1 / .55);
     const roofColor = design?.roof != null && new T.Color(design.roof).multiplyScalar(1 / .55);
+    // Explicit seams, crowns and smooth, metal or tile covers retain their
+    // own finishes. The remaining pitched shells can take a course relief.
+    const courses = summerPreview && !plain && roofColor && !design.seams && design.roofShade == null &&
+      (!b[8]?.[1] || ["wood", "asphalt", "composition", "slate-clay"].includes(b[8][1]));
     // The finished model has its own windows, doors, porches and chimney.
     const finished = own && !ready && distance < detail.entry && detailFor(b);
     if (finished) {
@@ -522,8 +544,11 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         const coat = coats[shells.finishes[i] - 1];
         const material = color ? neutral : surface === ROOF ? coat?.roof ? mats.shingle.mat : (facet?.smooth ? smooth : flat ? lowRoof : pitched) : surface === BLANK
           ? coat?.blank ?? (blank ??= body ?? wallMaterial(key, variant, true)) : coat?.wall ?? wall;
+        const customRoof = courses && surface === ROOF && !flat && color === roofColor;
+        if (customRoof) batch(neutral).markRoof();
         batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : room,
-          surface === ROOF && (coat?.roof ?? facet?.tint ?? (flat ? flatTone : pitchTone)), color || (surface !== ROOF && (coat?.tint ?? baseTint)), frame);
+          surface === ROOF && (coat?.roof ?? facet?.tint ?? (flat ? flatTone : pitchTone)), color || (surface !== ROOF && (coat?.tint ?? baseTint)), frame,
+          customRoof || (summerPreview && surface === ROOF && !flat && material === mats.shingle.mat));
       }
       view.shop = null;
       view.windows = 0;
@@ -545,13 +570,16 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         // A single membrane can cross the flat/pitched threshold. Let
         // the face normals light that continuous surface without a stripe.
         const c = color.toArray().map(v => v * Math.fround(design?.roofShade ?? shade));
-        batch(neutral).face(pts, row, [c, c, c], roofUV(pts));
+        const detailed = courses && shade < .4 && color === roofColor;
+        if (detailed) batch(neutral).markRoof();
+        const uv = detailed ? residentialRoofUV(pts.map(p => p.map(Math.fround))) : roofUV(pts);
+        batch(neutral).face(pts, row, [c, c, c], uv);
         return;
       }
       if (slopes && shade < .4) slopes.push(pts);
       // Match the worker's float32 inputs before quantizing roof angles.
       // A rounding difference at a half-degree boundary shifts the shingles.
-      const coords = tint && pts.map(p => p.map(Math.fround));
+      const coords = (tint || (summerPreview && !plain && shade < .4 && pitched === mats.shingle.mat)) && pts.map(p => p.map(Math.fround));
       const uv = coords ? residentialRoofUV(coords) : roofUV(pts);
       const steepSide = coats[number - 1]?.roof;
       const facet = shade<.4 && aerial?.slope?.(coords);

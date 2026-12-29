@@ -1,0 +1,1911 @@
+{
+ "address": "209 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 729,
+ "lot": "34-136",
+ "building_id": "419-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767593.2010867794,
+   2960648.403377712
+  ],
+  "x_axis_deg": 79.15960764012294,
+  "z0_navd88_ft": 9.284758333333468
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1811.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:29:06 GMT",
+    "sha256": "4342d924f6d01c5779a551437fb7b4f5acd29b61b4f0c2967a4f206eb5863a7c"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1811.jpg",
+    "taken": "2018-12-03",
+    "server_date": "Wed, 24 Feb 2021 19:46:18 GMT",
+    "sha256": "1ee00cca86053feb5a18e0573d98738fb64e7cd136ace2fc421c460e025e5984"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1811",
+    "exterior": [
+     [
+      "Style",
+      "SVC-STATION"
+     ],
+     [
+      "Occupancy",
+      "PUB UTIL REG"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Year Built",
+      "1980"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 37,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 0.75
+  },
+  "walk_today": {
+   "returns": 37,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": -0.18,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 265,
+   "assessor_sqft": null,
+   "slice_ft": 6
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 102
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4196798035014113,
+    -0.706183559555567,
+    0.6974721842857944,
+    -34.504087532701526,
+    -21.038521800312548,
+    4.953005226073241,
+    948.2267140058384
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.9853206010884215,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "209 Otis St, utility building",
+  "slice": 6,
+  "notes": [
+   "Metal utility building behind a chain-link fence at the corner of the lot. Matched in two photos with separate cameras. In photo-0, seven corners of the City footprint and laser roof miss by a median of 3 px of 1600. In photo-1, taken from the other side, three roof points of this building and three of the small shed behind it miss by 0.8 to 2.5 px of 1024.",
+   "The laser survey labels most of this small roof as vegetation. Returns inside the footprint that lie on a smooth surface were treated as roof. There are few of them, about 60, but they fit two planes within half a foot. The original laser file was kept.",
+   "The front with its door, the right side and the concrete slab were read from photo-0. The door is a flush metal leaf. It has no glass. Its warning signs are left out.",
+   "The upper part of the back wall and right wall is visible in photo-1 (https://housing.crschmidt.net/cambma-images-2021/1811.jpg, SHA-256 1ee00cca86053feb5a18e0573d98738fb64e7cd136ace2fc421c460e025e5984, taken 2018-12-03). That photo is too small to measure details.",
+   "The photo check flags 'almost no openings read' because the building has one door and no window in view.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the left wall. It is drawn plain, not seen to be blank.",
+   "The back wall shows no window in its upper part, but parked cars hide the lower half. A box or framed sign about 1.5 ft wide, some 6 to 7.5 ft up and near the middle, and darker shapes near the corner toward the shed are too blurred to identify and are not modeled.",
+   "The slab is measured at the front and right front corner. Its back and left edges are guesses. In the photo it seems to run on to the left toward the other equipment.",
+   "The six louver groups in each row on the right wall are seen through the fence in shadow. Their size could be off by a few inches."
+  ],
+  "colors": {
+   "metal": "#98a2b1",
+   "trim": "#c0cad5",
+   "door": "#9fa8b4",
+   "roof": "#2b2c30",
+   "concrete": "#a89a80",
+   "frame": "#5d6675"
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      780.0,
+      464.6,
+      -9.15,
+      -0.13,
+      10.66
+     ],
+     [
+      965.2,
+      464.0,
+      -9.15,
+      -7.45,
+      9.61
+     ],
+     [
+      626.2,
+      505.5,
+      -9.15,
+      7.8,
+      9.91
+     ],
+     [
+      1159.4,
+      508.3,
+      9.15,
+      -7.45,
+      9.61
+     ],
+     [
+      964.0,
+      772.3,
+      -9,
+      -7.2,
+      0.5
+     ],
+     [
+      632.3,
+      744.0,
+      -9,
+      7.6,
+      0.5
+     ],
+     [
+      1157.5,
+      720.6,
+      9,
+      -7.2,
+      0.5
+     ]
+    ],
+    "edges": [
+     [
+      962.5,
+      473.8,
+      964.0,
+      770.8,
+      -9,
+      -7.2
+     ],
+     [
+      630.2,
+      511.4,
+      632.3,
+      743.1,
+      -9,
+      7.6
+     ],
+     [
+      1156.3,
+      516.9,
+      1157.5,
+      718.5,
+      9,
+      -7.2
+     ]
+    ]
+   }
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A",
+   "front A"
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9,
+     9,
+     -7.2,
+     7.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.143,
+       10.68
+      ],
+      [
+       0,
+       -0.095,
+       10.65
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": [
+     0.15,
+     0.15,
+     0.2,
+     0.25
+    ],
+    "note": "very low gable, ridge front to back",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "metal door",
+    "wall": "front",
+    "at": -9,
+    "px": [
+     "photo-0",
+     829.8,
+     508.3,
+     914.5,
+     761.5
+    ],
+    "trim": "none",
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "concrete slab",
+    "area": [
+     -9.4,
+     9.3,
+     -8.75,
+     7.9
+    ],
+    "z": [
+     "ground",
+     0.48
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step pad",
+    "area": [
+     -14.4,
+     -9.4,
+     -5.9,
+     -1.9
+    ],
+    "z": [
+     "ground",
+     0.48
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door header",
+    "area": [
+     -9.12,
+     -8.95,
+     -5.58,
+     -2.28
+    ],
+    "z": [
+     8.88,
+     9.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable louver 1.1",
+    "area": [
+     -9.06,
+     -8.9,
+     -1.66,
+     -1.28
+    ],
+    "z": [
+     9.6,
+     9.666
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable louver 1.2",
+    "area": [
+     -9.06,
+     -8.9,
+     -1.66,
+     -1.28
+    ],
+    "z": [
+     9.71,
+     9.776
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable louver 1.3",
+    "area": [
+     -9.06,
+     -8.9,
+     -1.66,
+     -1.28
+    ],
+    "z": [
+     9.82,
+     9.886
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable louver 2.1",
+    "area": [
+     -9.06,
+     -8.9,
+     -1.2,
+     -0.82
+    ],
+    "z": [
+     9.6,
+     9.666
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable louver 2.2",
+    "area": [
+     -9.06,
+     -8.9,
+     -1.2,
+     -0.82
+    ],
+    "z": [
+     9.71,
+     9.776
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable louver 2.3",
+    "area": [
+     -9.06,
+     -8.9,
+     -1.2,
+     -0.82
+    ],
+    "z": [
+     9.82,
+     9.886
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door louver 1.1",
+    "area": [
+     -9.06,
+     -8.9,
+     -4.32,
+     -3.91
+    ],
+    "z": [
+     7.78,
+     7.844
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door louver 1.2",
+    "area": [
+     -9.06,
+     -8.9,
+     -4.32,
+     -3.91
+    ],
+    "z": [
+     7.887,
+     7.951
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door louver 1.3",
+    "area": [
+     -9.06,
+     -8.9,
+     -4.32,
+     -3.91
+    ],
+    "z": [
+     7.993,
+     8.057
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door louver 2.1",
+    "area": [
+     -9.06,
+     -8.9,
+     -3.83,
+     -3.42
+    ],
+    "z": [
+     7.78,
+     7.844
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door louver 2.2",
+    "area": [
+     -9.06,
+     -8.9,
+     -3.83,
+     -3.42
+    ],
+    "z": [
+     7.887,
+     7.951
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door louver 2.3",
+    "area": [
+     -9.06,
+     -8.9,
+     -3.83,
+     -3.42
+    ],
+    "z": [
+     7.993,
+     8.057
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door louver 1.1",
+    "area": [
+     -9.06,
+     -8.9,
+     -4.22,
+     -3.82
+    ],
+    "z": [
+     1.36,
+     1.414
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door louver 1.2",
+    "area": [
+     -9.06,
+     -8.9,
+     -4.22,
+     -3.82
+    ],
+    "z": [
+     1.45,
+     1.504
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door louver 1.3",
+    "area": [
+     -9.06,
+     -8.9,
+     -4.22,
+     -3.82
+    ],
+    "z": [
+     1.54,
+     1.594
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door louver 2.1",
+    "area": [
+     -9.06,
+     -8.9,
+     -3.74,
+     -3.34
+    ],
+    "z": [
+     1.36,
+     1.414
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door louver 2.2",
+    "area": [
+     -9.06,
+     -8.9,
+     -3.74,
+     -3.34
+    ],
+    "z": [
+     1.45,
+     1.504
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door louver 2.3",
+    "area": [
+     -9.06,
+     -8.9,
+     -3.74,
+     -3.34
+    ],
+    "z": [
+     1.54,
+     1.594
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 1 1.1",
+    "area": [
+     -8.37,
+     -7.59,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 1 1.2",
+    "area": [
+     -8.37,
+     -7.59,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 1 1.3",
+    "area": [
+     -8.37,
+     -7.59,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 1 2.1",
+    "area": [
+     -7.51,
+     -6.73,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 1 2.2",
+    "area": [
+     -7.51,
+     -6.73,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 1 2.3",
+    "area": [
+     -7.51,
+     -6.73,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 1 1.1",
+    "area": [
+     -8.37,
+     -7.59,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 1 1.2",
+    "area": [
+     -8.37,
+     -7.59,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 1 1.3",
+    "area": [
+     -8.37,
+     -7.59,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 1 2.1",
+    "area": [
+     -7.51,
+     -6.73,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 1 2.2",
+    "area": [
+     -7.51,
+     -6.73,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 1 2.3",
+    "area": [
+     -7.51,
+     -6.73,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 2 1.1",
+    "area": [
+     -5.42,
+     -4.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 2 1.2",
+    "area": [
+     -5.42,
+     -4.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 2 1.3",
+    "area": [
+     -5.42,
+     -4.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 2 2.1",
+    "area": [
+     -4.56,
+     -3.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 2 2.2",
+    "area": [
+     -4.56,
+     -3.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 2 2.3",
+    "area": [
+     -4.56,
+     -3.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 2 1.1",
+    "area": [
+     -5.42,
+     -4.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 2 1.2",
+    "area": [
+     -5.42,
+     -4.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 2 1.3",
+    "area": [
+     -5.42,
+     -4.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 2 2.1",
+    "area": [
+     -4.56,
+     -3.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 2 2.2",
+    "area": [
+     -4.56,
+     -3.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 2 2.3",
+    "area": [
+     -4.56,
+     -3.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 3 1.1",
+    "area": [
+     -2.42,
+     -1.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 3 1.2",
+    "area": [
+     -2.42,
+     -1.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 3 1.3",
+    "area": [
+     -2.42,
+     -1.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 3 2.1",
+    "area": [
+     -1.56,
+     -0.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 3 2.2",
+    "area": [
+     -1.56,
+     -0.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 3 2.3",
+    "area": [
+     -1.56,
+     -0.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 3 1.1",
+    "area": [
+     -2.42,
+     -1.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 3 1.2",
+    "area": [
+     -2.42,
+     -1.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 3 1.3",
+    "area": [
+     -2.42,
+     -1.64,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 3 2.1",
+    "area": [
+     -1.56,
+     -0.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 3 2.2",
+    "area": [
+     -1.56,
+     -0.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 3 2.3",
+    "area": [
+     -1.56,
+     -0.78,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 4 1.1",
+    "area": [
+     0.58,
+     1.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 4 1.2",
+    "area": [
+     0.58,
+     1.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 4 1.3",
+    "area": [
+     0.58,
+     1.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 4 2.1",
+    "area": [
+     1.44,
+     2.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 4 2.2",
+    "area": [
+     1.44,
+     2.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 4 2.3",
+    "area": [
+     1.44,
+     2.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 4 1.1",
+    "area": [
+     0.58,
+     1.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 4 1.2",
+    "area": [
+     0.58,
+     1.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 4 1.3",
+    "area": [
+     0.58,
+     1.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 4 2.1",
+    "area": [
+     1.44,
+     2.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 4 2.2",
+    "area": [
+     1.44,
+     2.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 4 2.3",
+    "area": [
+     1.44,
+     2.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 5 1.1",
+    "area": [
+     3.63,
+     4.41,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 5 1.2",
+    "area": [
+     3.63,
+     4.41,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 5 1.3",
+    "area": [
+     3.63,
+     4.41,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 5 2.1",
+    "area": [
+     4.49,
+     5.27,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 5 2.2",
+    "area": [
+     4.49,
+     5.27,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 5 2.3",
+    "area": [
+     4.49,
+     5.27,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 5 1.1",
+    "area": [
+     3.63,
+     4.41,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 5 1.2",
+    "area": [
+     3.63,
+     4.41,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 5 1.3",
+    "area": [
+     3.63,
+     4.41,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 5 2.1",
+    "area": [
+     4.49,
+     5.27,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 5 2.2",
+    "area": [
+     4.49,
+     5.27,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 5 2.3",
+    "area": [
+     4.49,
+     5.27,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 6 1.1",
+    "area": [
+     6.58,
+     7.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 6 1.2",
+    "area": [
+     6.58,
+     7.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 6 1.3",
+    "area": [
+     6.58,
+     7.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 6 2.1",
+    "area": [
+     7.44,
+     8.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.7,
+     8.756
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 6 2.2",
+    "area": [
+     7.44,
+     8.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.793,
+     8.849
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper side louver 6 2.3",
+    "area": [
+     7.44,
+     8.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     8.887,
+     8.943
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 6 1.1",
+    "area": [
+     6.58,
+     7.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 6 1.2",
+    "area": [
+     6.58,
+     7.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 6 1.3",
+    "area": [
+     6.58,
+     7.36,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 6 2.1",
+    "area": [
+     7.44,
+     8.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.26,
+     1.316
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 6 2.2",
+    "area": [
+     7.44,
+     8.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.353,
+     1.409
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower side louver 6 2.3",
+    "area": [
+     7.44,
+     8.22,
+     -7.26,
+     -7.1
+    ],
+    "z": [
+     1.447,
+     1.503
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door face",
+    "area": [
+     -8.96,
+     -8.7,
+     -5.36,
+     -2.32
+    ],
+    "z": [
+     0.68,
+     8.85
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front roof edge",
+    "area": [
+     -9.22,
+     -9.05,
+     -7.42,
+     7.83
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.143,
+       10.64
+      ],
+      [
+       0,
+       -0.095,
+       10.61
+      ]
+     ]
+    },
+    "thick": 0.36,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "conduit left",
+    "at": [
+     [
+      -9.1,
+      0.9
+     ]
+    ],
+    "d": 0.26,
+    "z": [
+     0.4,
+     8.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "conduit right",
+    "at": [
+     [
+      -9.1,
+      0.28
+     ]
+    ],
+    "d": 0.26,
+    "z": [
+     0.4,
+     9.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "conduit box left",
+    "area": [
+     -9.35,
+     -8.95,
+     0.72,
+     1.1
+    ],
+    "z": [
+     8.65,
+     9.12
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "conduit box right",
+    "area": [
+     -9.35,
+     -8.95,
+     0.08,
+     0.48
+    ],
+    "z": [
+     8.95,
+     9.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door handle",
+    "area": [
+     -9.2,
+     -8.9,
+     -3.1,
+     -2.7
+    ],
+    "z": [
+     4.0,
+     4.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ]
+ }
+}

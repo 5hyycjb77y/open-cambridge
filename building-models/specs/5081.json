@@ -1,0 +1,828 @@
+{
+ "address": "524 Franklin St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5081,
+ "lot": "121-62",
+ "building_id": "535-34",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761200.4138903662,
+   2959256.1601277976
+  ],
+  "x_axis_deg": -114.35073932660298,
+  "z0_navd88_ft": 8.759824999999866
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9249.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:34 GMT",
+    "sha256": "27aa652d90264990360af347595fb035e823e8928c48ffed81bd613e4316b00e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9249",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4213"
+     ],
+     [
+      "Year Built",
+      "1905"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1536,
+   "covered": 0.996,
+   "median_ft": 0.16,
+   "bias_ft": 0.07,
+   "within_1ft": 0.956,
+   "over_3ft": 0.019,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1536,
+   "covered": 1.0,
+   "median_ft": 0.48,
+   "bias_ft": 0.46,
+   "within_1ft": 0.85,
+   "over_3ft": 0.029
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2517,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 29,
+   "guess": 56
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3419700429709074,
+    -0.6889552303697911,
+    0.6809071373355703,
+    -46.68785742644711,
+    -33.815308866719334,
+    6.49721601340225,
+    1140.139955944487
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 12.892410773098629,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "524 Franklin St",
+  "notes": [
+   "Match: the photo shows a one-story shingled wing along the street with a two-story part behind it, and a second gable to the right with a one-story lean-to and two doors in the corner between them. The laser and City outline have the same wing, the same corner, and the same two ridges at 24.2 and 22.6 ft, with the right one set back. The doors and windows were not used to solve the camera and come out at normal sizes.",
+   "The draft roof was replaced with planes fitted to the laser returns."
+  ],
+  "unresolved": [
+   "Trees hide much of the front. The upper window at the right shows only in part, the left upper window is half behind a trunk, and the lean-to roof on the right comes from the laser alone.",
+   "The left and back walls are not in the photo. Their windows are guesses. The far part of the right wall is seen almost edge-on, so its windows and a side door there are not measured; the windows shown are guesses.",
+   "Glare and shade make the colors estimates. The model draws the wood shingles as plain wood siding.",
+   "The solved camera misses the roof corners by about 13 px (roughly half a foot), because leaves and glare blur them. Window positions on the right wall can be off by 2 ft or more along the wall.",
+   "A strip between the front ridge and the flat rear roof has no laser returns. Its height is copied from the rear roof. An air conditioner in the front wall and a small railing are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.6,
+    -11.8,
+    15.3
+   ],
+   "A.fr": [
+    -18.6,
+    -28.6,
+    15.3
+   ],
+   "A.bl": [
+    10.1,
+    -11.8,
+    11.6
+   ],
+   "A.br": [
+    10.1,
+    -28.6,
+    11.6
+   ],
+   "A.r0": [
+    -7.1,
+    -28.6,
+    22.8
+   ],
+   "A.r1": [
+    -7.1,
+    -11.8,
+    22.8
+   ],
+   "B.fl": [
+    10.1,
+    -11.8,
+    14.0
+   ],
+   "B.fr": [
+    10.1,
+    -28.6,
+    11.9
+   ],
+   "B.bl": [
+    22.4,
+    -11.8,
+    14.0
+   ],
+   "B.br": [
+    22.4,
+    -28.6,
+    11.9
+   ],
+   "B.r0": [
+    10.1,
+    -13.3,
+    14.0
+   ],
+   "B.r1": [
+    22.4,
+    -13.3,
+    14.0
+   ],
+   "C.fl": [
+    -18.6,
+    27.4,
+    18.0
+   ],
+   "C.fr": [
+    -18.6,
+    -11.8,
+    18.0
+   ],
+   "C.bl": [
+    -6.3,
+    27.4,
+    22.5
+   ],
+   "C.br": [
+    -6.3,
+    -11.8,
+    22.5
+   ],
+   "C.r0": [
+    -8.9,
+    -11.8,
+    24.0
+   ],
+   "C.r1": [
+    -8.9,
+    27.4,
+    24.0
+   ],
+   "D.fl": [
+    -6.3,
+    27.4,
+    21.2
+   ],
+   "D.fr": [
+    -6.3,
+    -11.8,
+    21.2
+   ],
+   "D.bl": [
+    22.4,
+    27.4,
+    19.5
+   ],
+   "D.br": [
+    22.4,
+    -11.8,
+    19.5
+   ],
+   "D.r0": [
+    -2.0,
+    -11.8,
+    21.4
+   ],
+   "D.r1": [
+    -2.0,
+    27.4,
+    21.4
+   ],
+   "E.fl": [
+    -27.1,
+    27.4,
+    11.1
+   ],
+   "E.fr": [
+    -27.1,
+    -12.1,
+    11.1
+   ],
+   "E.bl": [
+    -18.6,
+    27.4,
+    11.5
+   ],
+   "E.br": [
+    -18.6,
+    -12.1,
+    11.5
+   ],
+   "d1.fl": [
+    -2.6,
+    -11.6,
+    21.3
+   ],
+   "d1.fr": [
+    -2.6,
+    -17.7,
+    20.4
+   ],
+   "d1.bl": [
+    12.7,
+    -11.6,
+    20.0
+   ],
+   "d1.br": [
+    12.7,
+    -17.7,
+    19.1
+   ],
+   "d1.r0": [
+    -2.6,
+    -12.4,
+    21.2
+   ],
+   "d1.r1": [
+    0.1,
+    -11.6,
+    21.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      997,
+      222,
+      -8.4,
+      -14,
+      24.4
+     ],
+     [
+      847,
+      322,
+      -18.7,
+      -13.9,
+      18.0
+     ],
+     [
+      283,
+      526,
+      -18.8,
+      20.8,
+      17.3
+     ],
+     [
+      575,
+      535,
+      -28.3,
+      -12.2,
+      11.1
+     ],
+     [
+      1415,
+      230,
+      -14.9,
+      -29,
+      18.1
+     ],
+     [
+      1468,
+      160,
+      -7,
+      -29,
+      22.6
+     ],
+     [
+      37,
+      671,
+      -28,
+      27.7,
+      10.9
+     ]
+    ],
+    "edges": [
+     [
+      615,
+      570,
+      619,
+      812,
+      -27.1,
+      -11.8
+     ],
+     [
+      830,
+      341,
+      828,
+      550,
+      -18,
+      -12.9
+     ],
+     [
+      1392,
+      656,
+      1403,
+      911,
+      -18.4,
+      -28.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -18,
+     -8.4,
+     -12.9,
+     20
+    ],
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       29.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.1,
+     0.6,
+     0.8
+    ],
+    "note": "front slope of the two-story part, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     -8.4,
+     -4.6,
+     -12.9,
+     20
+    ],
+    "top": 21.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "gap in the laser between the ridge and the rear roof; height taken from the rear roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     -4.6,
+     24,
+     -10.6,
+     26.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.081,
+       0,
+       21.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "nearly flat rear roof, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear mid",
+    "area": [
+     0,
+     12.6,
+     -16.8,
+     -10.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.081,
+       0,
+       21.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear bump",
+    "area": [
+     24,
+     27,
+     -10.2,
+     6.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.081,
+       0,
+       21.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left low",
+    "area": [
+     -18,
+     -2.5,
+     20,
+     26.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.18,
+       15.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "low roof along the left side",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front low",
+    "area": [
+     -27.1,
+     -18,
+     -11.8,
+     26.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.075,
+       0,
+       13.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.9,
+    "note": "one-story front wing",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.2,
+     -0.4,
+     -28.2,
+     -12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.586,
+       0,
+       26.75
+      ],
+      [
+       -0.689,
+       0,
+       18.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.5,
+     0.7,
+     0
+    ],
+    "note": "cross gable at the right, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A low",
+    "area": [
+     -18.4,
+     -14.2,
+     -28.2,
+     -12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       16.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.5,
+     0
+    ],
+    "note": "lean-to in front of the right gable",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -0.4,
+     22.2,
+     -28.4,
+     -10.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.15,
+       16.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "one-story back right part",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B back",
+    "area": [
+     22.2,
+     26,
+     -22.3,
+     -14.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.184,
+       0,
+       14.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door landing",
+    "area": [
+     -22.4,
+     -18.4,
+     -19.5,
+     -11.4
+    ],
+    "z": [
+     "ground",
+     0.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#7b6a5f",
+   "trim": "#4b4744",
+   "frame": "#dfe5e6",
+   "door": "#aebdb2",
+   "roof": "#5c5a5a"
+  },
+  "openings": [
+   {
+    "on": "front main",
+    "px": [
+     [
+      674,
+      410,
+      727,
+      542
+     ],
+     [
+      378,
+      518,
+      407,
+      582
+     ]
+    ],
+    "trim": "none",
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   },
+   {
+    "on": "front front low",
+    "px": [
+     [
+      98,
+      703,
+      132,
+      773
+     ],
+     [
+      459,
+      649,
+      519,
+      715
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right front low",
+    "px": [
+     [
+      656,
+      629,
+      726,
+      708
+     ]
+    ],
+    "door": [
+     [
+      747,
+      640,
+      821,
+      882
+     ]
+    ],
+    "style": "casement"
+   },
+   {
+    "on": "front A low",
+    "px": [
+     [
+      1099,
+      603,
+      1194,
+      779
+     ]
+    ],
+    "door": [
+     [
+      862,
+      649,
+      948,
+      874
+     ]
+    ],
+    "trim": "none",
+    "grid": [
+     3,
+     2
+    ]
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1451,
+      615,
+      1473,
+      747
+     ],
+     [
+      1487,
+      607,
+      1508,
+      745
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1145,
+      353,
+      1210,
+      471
+     ]
+    ],
+    "trim": "none",
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

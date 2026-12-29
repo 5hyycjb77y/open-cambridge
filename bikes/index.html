@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bikes by time of day · Open Cambridge</title>
+<meta name="description" content="Estimated bike traffic in Cambridge, Massachusetts by month, day and time, with simulated bikes you can follow.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css?v=20261229">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../home/block.svg" width="43" height="43" alt="">Open Cambridge</a>
+<nav><a href="#method">Method</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/bikes/README.md">Details</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>Cambridge bikes, hour by hour</h1>
+<p>Pick a month and a day, then move the clock to see how many bikes each street gets. Follow one from start to finish, or select a street. Built from City counts and Bluebikes trip records. <strong>This is a simulation, not live traffic.</strong></p>
+</div>
+<div id="work">
+<div id="frame">
+<canvas id="map" tabindex="0" role="application" aria-label="Map of streets colored by simulated bikes an hour, with moving bikes. Use arrow keys to pan, plus or minus to zoom, and Enter to select the street or counted place at the center."></canvas>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole city">⤢</button></div>
+<div id="tip" hidden></div>
+<div id="status" role="status" hidden></div>
+<button id="recenter" hidden>Back to the bike</button>
+<div id="legend"><div class="scale"><span>Bikes an hour</span><ol id="scale"></ol></div><div class="kinds"><span class="own"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/></svg>Own bike</span><span class="bluebikes"><svg width="13" height="13" aria-hidden="true"><path d="M6.5 0.5L12.5 6.5L6.5 12.5L0.5 6.5Z"/></svg>Bluebike</span><span class="place"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5"/></svg>Counted place</span></div></div>
+</div>
+<aside id="panel">
+<section id="time" aria-label="Month, day and time">
+<div class="now"><b id="clock">–</b><button id="play" aria-pressed="false">Play</button></div>
+<label class="field">Month <select id="month"></select></label>
+<div id="days" role="group" aria-label="Day of the week"></div>
+<input id="slider" type="range" min="0" max="1439" step="1" aria-label="Time of day">
+<div class="hours" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span></div>
+<label class="field">Speed <select id="speed"><option value="1">Real time</option><option value="10" selected>10 times faster</option><option value="60">60 times faster</option></select></label>
+<div id="show" role="group" aria-label="Which bikes to show"><button data-show="all">All bikes</button><button data-show="own">Own bikes</button><button data-show="bluebikes">Bluebikes</button></div>
+<p id="count" class="muted">Loading the streets…</p>
+</section>
+<section id="picked" aria-label="Selected street or place"><h2 id="name">Streets and places</h2><p id="ask">Select a street or a white circle on the map to see its bikes through the day.</p><div id="facts" hidden></div>
+<details id="list"><summary>Counted places</summary><ul id="places"></ul></details></section>
+<section id="follow" aria-label="Follow a bike"><h2>Follow a bike</h2><p id="hint">We can choose a bike for you. Or zoom in and select one on the map.</p><div id="bike" hidden></div><button id="pick" class="main">Follow a bike</button> <button id="stop" hidden>Stop following</button></section>
+</aside>
+</div>
+<section class="text" id="method">
+<h2>How it works</h2>
+<div class="columns">
+<div><h3>Start with the counts</h3><p>The City has <a href="https://data.cambridgema.gov/d/jwtp-n65u">bike sensors</a> at <span data-fill="sensors"></span> of the places marked here. At the other <span data-fill="others"></span> people counted by hand on one day, either <a href="https://data.cambridgema.gov/d/ijm6-q7em">for the City</a> at rush hour or for a street project. Sensors and people disagree, so we corrected the sensors and estimated an average week in each month of 2026. The targets are estimates too.</p></div>
+<div><h3>Place the Bluebikes</h3><p>We read <span data-fill="trips"></span> <a href="https://bluebikes.com/system-data">Bluebikes trips</a> from December 2025 through November 2026. Of these, <span data-fill="inCity"></span> have a likely route through Cambridge. The records say where a ride starts and ends, not how it gets there, so we chose the route. The map shows averages, never a single recorded ride.</p></div>
+<div><h3>Fill in everyone else</h3><p>We offer many possible trips between homes, jobs, other destinations and the city line. Then we give each one a weight, so that with the Bluebikes the total comes close to the estimate at every counted place. Hour by hour, own bikes miss the estimate by <span data-fill="fit"></span>% at the median.</p></div>
+<div><h3>Let them ride</h3><p>An average day has about <span data-fill="ownRides"></span> simulated own-bike rides and <span data-fill="blueRides"></span> Bluebikes rides. The average ride covers <span data-fill="ownMiles"></span> miles in the city on an own bike and <span data-fill="blueMiles"></span> on a Bluebike. Everyone rides at about 11 miles an hour without stopping, so the number riding now is probably a little low.</p></div>
+<div><h3>How far off it can be</h3><p>We hid each counted place in turn and predicted it from the rest. The typical miss was <span data-fill="hiddenFitted"></span>% with the fitted trips and <span data-fill="hiddenFirst"></span>% with our first guess, before any fitting. At <span data-fill="never"></span> more counted places that we kept out of the fit, the misses were <span data-fill="neverFitted"></span>% and <span data-fill="neverFirst"></span>%. Guessing the same number for all <span data-fill="never2"></span> missed by <span data-fill="neverSame"></span>%, so on one street the fit may add little.</p></div>
+<div><h3>Where it is weakest</h3><p>Trust it least on streets far from a counted place. The <span data-fill="others2"></span> places without a sensor were counted on one weekday, so their weekends are borrowed from places with sensors. The corrections lean on counts from 2022 to 2024, and we assume 2026 has as many bikes.</p></div>
+<div><h3>What is made up</h3><p>Every own bike, its route and its timing are simulated. Bluebikes use real average trips on a route we chose, at departure times drawn at random. No bike here stands for a real person. Traffic signals are left out.</p></div>
+</div>
+</section>
+</main>
+<footer>City of Cambridge open data: bike sensors, bicycle counts, contractors’ turning counts, bike facilities and street centerlines. Bluebikes system data. U.S. Census Bureau: LODES commuting data, 2024. Independent estimate. The City and Bluebikes have not reviewed it. Do not use it to plan a safe route.</footer>
+<script type="module" src="app.js?v=20261229"></script>
+</body>
+</html>

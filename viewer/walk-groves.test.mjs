@@ -128,3 +128,30 @@ test("river canopy clips complete offscreen runs, keeps compressed depth and res
   mesh.updateMatrixWorld();
   assert.deepEqual(draw(0, -1), { start: size * 2, count: size });
 });
+
+test("summer flecks follow both park tree levels and skip untextured objects", () => {
+  const park = new T.Group(), cell = new T.LOD();
+  park.userData.cellSize = 540;
+  park.add(cell);
+  const leaves = new T.MeshLambertMaterial({ alphaTest: .435 });
+  const bark = new T.MeshLambertMaterial();
+  for (const distance of [0, 838]) {
+    const group = new T.Group();
+    for (const material of [leaves, bark]) {
+      const mesh = new T.InstancedMesh(new T.PlaneGeometry(), material, 1);
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    }
+    cell.addLevel(group, distance, .05);
+  }
+  parkFade(park, null, true);
+  streetShadows(park);
+  for (const { object } of cell.levels) {
+    const [crown, trunk] = object.children;
+    const shader = compile(crown.material);
+    assert.match(shader.vertexShader, /instanceMatrix \* vec4\(transformed/);
+    assert.equal(shader.fragmentShader.match(/vec3 summer =/g).length, 1);
+    assert.equal(shader.uniforms.summerTime.value, 0);
+    assert.equal(compile(trunk.material).uniforms.summerTime, undefined);
+  }
+});

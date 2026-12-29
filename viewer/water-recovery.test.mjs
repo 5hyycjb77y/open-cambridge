@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { crossingAt, waterMask, waterRecovery } from "./water-recovery.mjs";
+import { crossingAt, waterMask, waterRecovery, wheelStep } from "./water-recovery.mjs";
 import { createSurfaces } from "./commute-path.mjs";
 import { createNavigator } from "./navigation.mjs";
 import { riverCrossings } from "./walk-surface.mjs";
@@ -72,4 +72,21 @@ test("the full Memorial bike path and public street network remain traversable",
       for (let k = 0; k <= count; k++) assert.ok(!shore.open(x + k * u / count, y + k * v / count, true), name);
     }
   }
+});
+
+test("two wheel movements in one frame stop at a narrow brook", () => {
+  const water = [[[0, -2000, 35, -2000, 35, 2000, 0, 2000]]];
+  const recovery = waterRecovery({ water, surfaces: createSurfaces({}), blocked: () => false });
+  const at = {x:-10,y:-70};
+  let hit;
+  for (let i=0; i<2 && !hit; i++) {
+    wheelStep(at, 24, feet => { at.x += feet; }, from => {
+      hit = recovery.entry(from,at);
+      if (hit) at.x = hit.x;
+    });
+  }
+  const {x} = at;
+  assert.equal(x,0);
+  assert.deepEqual(hit,{x:0,y:-70});
+  assert.equal(recovery.entry(null,{x:38,y:-70}),null);
 });

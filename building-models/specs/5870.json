@@ -1,0 +1,1012 @@
+{
+ "address": "31 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5870,
+ "lot": "87-15",
+ "building_id": "462-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764467.1370499418,
+   2960299.227718058
+  ],
+  "x_axis_deg": 152.33803825061673,
+  "z0_navd88_ft": 12.959291666666443
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4256.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:28:24 GMT",
+    "sha256": "d160172d596adef3b27482758e24b9c15bcaf1b13d14e83d77961b4ed42ba306"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/4256.jpg",
+    "taken": "2020-06-07",
+    "server_date": "Wed, 24 Feb 2021 20:12:17 GMT",
+    "sha256": "6bd7b7152018e4784e7f6415083049ea7d816ea06d0395acb5ef7bbe638b6b80"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4256",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2655"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1030,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.04,
+   "within_1ft": 0.991,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1030,
+   "covered": 1.0,
+   "median_ft": 0.8,
+   "bias_ft": -0.77,
+   "within_1ft": 0.669,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1300,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 16,
+   "photo": 58,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.3794069131553348,
+    -0.4716439323967824,
+    0.47679230009648543,
+    -28.102759395496676,
+    -46.23463632379442,
+    6.84782360199264,
+    829.5157221956396
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.359179066011075,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "31 Tremont St",
+  "notes": [
+   "Match: the photos show house number 4, and the City address file gives 4 Gardner Rd for this building ID; the record says 31 Tremont St. The laser has the same 38 ft long gable with its eave to the street, the gabled entry porch near the middle, the chimney near the left end of the ridge and the lower rear wing.",
+   "The walls named right here face Gardner Rd, because the kit took another street as the front. photo-1 (listed as taken 2020-06-07) was used for the camera, and photo-0 (dated 08/02/2013) for the attic window, the cornice across the gable and the porch base.",
+   "Camera marks are laser corners: eave tip, chimney, porch roof, rear eave and gable foot. They miss by a median of about 4 pixels."
+  ],
+  "unresolved": [
+   "No photo shows the back (rear yard) wall or the wall on the far side. Windows there are guesses, and the City maps two rear stairs that are left out.",
+   "The porch steps are hidden by a car in photo-1 and are a guess. The door sills are hidden too.",
+   "Two raised roof structures between the ridge and the rear wing come only from the laser.",
+   "A small raised box on the rear roof comes from three laser returns. What it is is unknown.",
+   "The attic window sits right of the ridge line in photo-0. A second one may be hidden behind the wires and the cornice.",
+   "Laser returns on the chimney are filed as vegetation. The brick chimney shows in both photos at that place."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.0,
+    7.3,
+    24.8
+   ],
+   "A.fr": [
+    -19.0,
+    -17.9,
+    24.0
+   ],
+   "A.bl": [
+    19.0,
+    7.3,
+    24.8
+   ],
+   "A.br": [
+    19.0,
+    -17.9,
+    24.0
+   ],
+   "A.r0": [
+    -19.0,
+    -4.7,
+    32.3
+   ],
+   "A.r1": [
+    19.0,
+    -4.7,
+    32.3
+   ],
+   "B.fl": [
+    -19.0,
+    18.1,
+    22.5
+   ],
+   "B.fr": [
+    -19.0,
+    7.3,
+    22.5
+   ],
+   "B.bl": [
+    19.0,
+    18.1,
+    22.5
+   ],
+   "B.br": [
+    19.0,
+    7.3,
+    22.5
+   ],
+   "d1.fl": [
+    -3.6,
+    10.6,
+    31.2
+   ],
+   "d1.fr": [
+    -3.6,
+    -2.0,
+    31.2
+   ],
+   "d1.bl": [
+    1.6,
+    10.6,
+    31.3
+   ],
+   "d1.br": [
+    1.6,
+    -2.0,
+    31.3
+   ],
+   "c2.fl": [
+    -14.0,
+    10.4,
+    24.8
+   ],
+   "c2.fr": [
+    -14.0,
+    6.9,
+    24.8
+   ],
+   "c2.bl": [
+    -7.9,
+    10.4,
+    24.8
+   ],
+   "c2.br": [
+    -7.9,
+    6.9,
+    24.8
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      875,
+      213,
+      20.3,
+      -18.75,
+      23.4
+     ],
+     [
+      300,
+      25,
+      -11,
+      -1.7,
+      34.9
+     ],
+     [
+      329,
+      36,
+      -8.7,
+      -1.7,
+      34.9
+     ],
+     [
+      689,
+      313,
+      -0.4,
+      -21.3,
+      14.5
+     ],
+     [
+      761,
+      377,
+      4.7,
+      -21.3,
+      12.0
+     ],
+     [
+      613,
+      360,
+      -5.4,
+      -21.3,
+      12.0
+     ],
+     [
+      74,
+      300,
+      -19.9,
+      19.3,
+      21.6
+     ],
+     [
+      81,
+      226,
+      -20.7,
+      7.7,
+      24.2
+     ]
+    ],
+    "edges": [
+     [
+      236,
+      118,
+      217,
+      607,
+      -19.2,
+      -16.4
+     ],
+     [
+      840,
+      260,
+      865,
+      567,
+      19.2,
+      -16.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.2,
+     19.2,
+     -16.4,
+     6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.005,
+       0.63,
+       35.24
+      ],
+      [
+       -0.004,
+       -0.637,
+       29.08
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.6,
+     1.2,
+     1.25,
+     2.3
+    ],
+    "plinth": {
+     "to": 2.6,
+     "material": "brick",
+     "out": 0.02
+    },
+    "note": "gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -18.6,
+     18.4,
+     6.2,
+     17.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.007,
+       -0.027,
+       22.89
+      ],
+      [
+       0.003,
+       -0.223,
+       25.84
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     1.0,
+     1.4,
+     0
+    ],
+    "plinth": {
+     "to": 2.6,
+     "material": "brick",
+     "out": 0.02
+    },
+    "note": "rear wing, nearly flat with a sloped edge, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof structure 1",
+    "area": [
+     -3.25,
+     1.45,
+     -4.2,
+     7.7
+    ],
+    "base": 24,
+    "top": {
+     "planes": [
+      [
+       0.36,
+       0,
+       32.55
+      ],
+      [
+       -0.33,
+       0,
+       32.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "raised structure from the ridge to the rear wing, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof structure 2",
+    "area": [
+     -2.6,
+     1.3,
+     7.7,
+     10.9
+    ],
+    "base": 22,
+    "top": 29.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "lower rear end of the raised structure, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "small roof box",
+    "area": [
+     -12.4,
+     -11.1,
+     9.1,
+     10.4
+    ],
+    "z": [
+     22,
+     24.4
+    ],
+    "material": "metal",
+    "note": "compact raised object in the laser, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -11,
+     -8.6,
+     -1.7,
+     0.2
+    ],
+    "z": [
+     28,
+     34.85
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "note": "brick chimney in both photos; top and size from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -5.3,
+     4.5,
+     -21.2,
+     -16.4
+    ],
+    "base": 11.3,
+    "top": {
+     "planes": [
+      [
+       0.46,
+       0,
+       14.55
+      ],
+      [
+       -0.46,
+       0,
+       14.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "porch gable from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "frieze street side",
+    "area": [
+     -19.32,
+     19.32,
+     -16.52,
+     -16.349999999999998
+    ],
+    "z": [
+     21.05,
+     22.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze left side",
+    "area": [
+     -19.32,
+     -19.15,
+     -16.52,
+     6.2
+    ],
+    "z": [
+     21.05,
+     22.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave soffit",
+    "area": [
+     -20.599999999999998,
+     20.3,
+     -18.5,
+     -16.4
+    ],
+    "z": [
+     22.7,
+     23.1
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable cornice",
+    "area": [
+     -20.7,
+     -19.15,
+     -18.5,
+     7.4
+    ],
+    "z": [
+     22.7,
+     23.6
+    ],
+    "material": "deck",
+    "note": "eave carried across the foot of the gable, seen in both photos; depth taken from the laser roof edge",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -19.3,
+     -18.75,
+     -16.5,
+     -15.95
+    ],
+    "z": [
+     2.6,
+     21.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     18.75,
+     19.3,
+     -16.5,
+     -15.95
+    ],
+    "z": [
+     2.6,
+     21.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board middle",
+    "area": [
+     -19.3,
+     -19.15,
+     5.8,
+     6.25
+    ],
+    "z": [
+     2.6,
+     21.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspout",
+    "at": [
+     [
+      -17.5,
+      -16.599999999999998
+     ],
+     [
+      17.2,
+      -16.599999999999998
+     ]
+    ],
+    "d": 0.28,
+    "square": true,
+    "z": [
+     0.6,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front attic window 1",
+    "wall": "front",
+    "at": -19.2,
+    "box": [
+     -7.3,
+     -4.9,
+     25.6,
+     28.5
+    ],
+    "note": "seen only in photo-0; feet from a second camera solved for that photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -4.7,
+     3.9,
+     -20.3,
+     -16.4
+    ],
+    "z": [
+     "ground",
+     3.1
+    ],
+    "material": "brick",
+    "note": "brick base seen in photo-0; floor height read above the parked car",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -4.2,
+      -20
+     ],
+     [
+      3.6,
+      -20
+     ]
+    ],
+    "d": 0.5,
+    "square": true,
+    "z": [
+     3.1,
+     11
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -4.6,
+     4,
+     -20.3,
+     -19.7
+    ],
+    "z": [
+     10.7,
+     11.4
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam left",
+    "area": [
+     -4.5,
+     -3.9,
+     -20.3,
+     -16.4
+    ],
+    "z": [
+     10.7,
+     11.4
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam right",
+    "area": [
+     3.3,
+     3.9,
+     -20.3,
+     -16.4
+    ],
+    "z": [
+     10.7,
+     11.4
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -4.2,
+      -20,
+      3.1
+     ],
+     [
+      -4.2,
+      -16.4,
+      3.1
+     ]
+    ],
+    "h": 2.7,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      3.6,
+      -20,
+      3.1
+     ],
+     [
+      3.6,
+      -16.4,
+      3.1
+     ]
+    ],
+    "h": 2.7,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "right",
+    "at": -20.3,
+    "z": 3.1,
+    "span": [
+     -3.4,
+     2.8
+    ],
+    "count": 5,
+    "run": 0.9,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door surround top",
+    "area": [
+     -4.3,
+     3.3,
+     -16.52,
+     -16.349999999999998
+    ],
+    "z": [
+     9.95,
+     11.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround left",
+    "area": [
+     -4.3,
+     -3.35,
+     -16.52,
+     -16.349999999999998
+    ],
+    "z": [
+     3.1,
+     9.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround middle",
+    "area": [
+     -1.2,
+     0,
+     -16.52,
+     -16.349999999999998
+    ],
+    "z": [
+     3.1,
+     9.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround right",
+    "area": [
+     2.35,
+     3.3,
+     -16.52,
+     -16.349999999999998
+    ],
+    "z": [
+     3.1,
+     9.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right A door 1",
+    "wall": "right",
+    "at": -16.4,
+    "box": [
+     -3.35,
+     -1.2,
+     3.15,
+     9.85
+    ],
+    "trim": "none",
+    "glass_from": 0.12,
+    "note": "feet read behind the porch posts; the sill is hidden by a car",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right A door 2",
+    "wall": "right",
+    "at": -16.4,
+    "box": [
+     0,
+     2.35,
+     3.15,
+     9.85
+    ],
+    "trim": "none",
+    "glass_from": 0.12,
+    "note": "feet read behind the porch posts; the sill is hidden by a car",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c9b9b4",
+   "trim": "#cfd3d6",
+   "frame": "#dfe3e6",
+   "door": "#d9dcd8",
+   "roof": "#8d8378",
+   "brick": "#6d4a42",
+   "deck": "#4a3532"
+  },
+  "openings": [
+   {
+    "on": "right A",
+    "px": [
+     [
+      377,
+      157,
+      440,
+      282
+     ],
+     [
+      585,
+      208,
+      632,
+      314
+     ],
+     [
+      744,
+      247,
+      782,
+      338
+     ],
+     [
+      376,
+      394,
+      442,
+      532
+     ],
+     [
+      755,
+      421,
+      797,
+      520
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      182,
+      183,
+      202,
+      293
+     ],
+     [
+      173,
+      397,
+      194,
+      537
+     ],
+     [
+      114,
+      453,
+      127,
+      539
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      98,
+      293,
+      109,
+      376
+     ],
+     [
+      96,
+      448,
+      106,
+      539
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "right A*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "blank": [],
+  "stoop": false,
+  "fill": true
+ }
+}

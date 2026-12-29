@@ -1,0 +1,1236 @@
+{
+ "address": "328 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5584,
+ "lot": "116-64",
+ "building_id": "466-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762082.4131920248,
+   2960091.1376954354
+  ],
+  "x_axis_deg": -109.72426527459086,
+  "z0_navd88_ft": 41.04322499999997
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_4604_146369.JPG",
+    "taken": "2023-03-22",
+    "server_date": "Thu, 23 Mar 2023 00:36:54 GMT",
+    "sha256": "9e8878e6311e08caa9d0d6cc1e372e068386fbc8754b0826279c5c4ff1fc1fc4"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0161/IMG_6144[1]_161853.JPG",
+    "taken": "2022-05-10",
+    "server_date": "Wed, 11 May 2022 02:47:14 GMT",
+    "sha256": "96e6087a57c92e4e35004ac30f0d2a58028b98225dc9ed2260e86ab8159685f3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8147",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1136,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.945,
+   "over_3ft": 0.045,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1136,
+   "covered": 0.993,
+   "median_ft": 0.36,
+   "bias_ft": 0.29,
+   "within_1ft": 0.925,
+   "over_3ft": 0.062
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1166,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 31,
+   "guess": 63,
+   "photo": 47
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill 8.6 ft above the ground",
+   "a door sill 8.8 ft above the ground"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.778726678594714,
+    -1.3730531375693504,
+    1.669025219340399,
+    -53.60322003123527,
+    21.957134364422508,
+    5.059869175843686,
+    519.2863350701019
+   ],
+   "size": [
+    640,
+    480
+   ],
+   "median_px": 0.6734408816869852,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "328 Harvard St",
+  "notes": [
+   "Match: photo-0 is the City photo dated 2023-03-22. It shows a rear building with a garage level, a covered porch on the left and two front gables. The laser of this row has the same stepped front: the left part is set back 5 ft behind a porch roof 13 to 16.5 ft high, the right part comes forward, and each has a small gable (ridges 33.9 and 33.6 ft). The address points 328-3 and 328-4 Harvard St also belong to this building. The pale green house at the right edge of the photo is the front house, row 5683.",
+   "The camera uses the City photo's own focal length and six roof corners taken from the laser. The step in the eave, both gables and the outer corners fit one camera at once.",
+   "Garage level: the laser puts the driveway at -3 ft, and the main floor is about 5 ft."
+  ],
+  "unresolved": [
+   "The right and back walls are not in the photo. Their windows and color are guesses.",
+   "The left wall is seen at a very flat angle. It is dark brown there with at least one tall dark window; the side bay is seen only in part, and its windows are not known.",
+   "Under the porch it is dark and a shrub hides much of it. The carport depth (garage door about 5 ft behind the wall above) is read from the photo and may be off by 2 ft. The wall closing the carport on the left is a guess.",
+   "The lower front corner of the right wing leans about 1 ft in this camera, probably lens distortion, so lower openings may be off by about 1 ft.",
+   "Two windows had blue tape and plastic on them on the photo date. The tape is not modeled and their sashes are a guess.",
+   "The gate flags two door sills about 8.7 ft above the ground. Both doors open onto the raised porch over the carport, so the flag is expected. The stairs up to the porch are not visible and not modeled.",
+   "Roof vent pipes in the photo are left out. The back stairs from the City outline are as drafted."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.4,
+    15.7,
+    24.0
+   ],
+   "A.fr": [
+    -22.4,
+    -16.8,
+    24.0
+   ],
+   "A.bl": [
+    19.6,
+    15.7,
+    27.0
+   ],
+   "A.br": [
+    19.6,
+    -16.8,
+    27.0
+   ],
+   "A.r0": [
+    -2.4,
+    -0.6,
+    39.7
+   ],
+   "A.r1": [
+    4.9,
+    -0.6,
+    39.7
+   ],
+   "B.fl": [
+    19.6,
+    9.1,
+    24.3
+   ],
+   "B.fr": [
+    19.6,
+    -0.8,
+    24.3
+   ],
+   "B.bl": [
+    24.6,
+    9.1,
+    24.3
+   ],
+   "B.br": [
+    24.6,
+    -0.8,
+    24.3
+   ],
+   "C.fl": [
+    19.6,
+    15.7,
+    24.1
+   ],
+   "C.fr": [
+    19.6,
+    9.1,
+    22.8
+   ],
+   "C.bl": [
+    24.6,
+    15.7,
+    24.1
+   ],
+   "C.br": [
+    24.6,
+    9.1,
+    22.8
+   ],
+   "C.r0": [
+    19.6,
+    12.6,
+    30.1
+   ],
+   "C.r1": [
+    24.6,
+    12.6,
+    30.1
+   ],
+   "c1.fl": [
+    -15.0,
+    9.2,
+    33.4
+   ],
+   "c1.fr": [
+    -15.0,
+    4.2,
+    33.4
+   ],
+   "c1.bl": [
+    -12.5,
+    9.2,
+    33.4
+   ],
+   "c1.br": [
+    -12.5,
+    4.2,
+    33.4
+   ],
+   "d2.fl": [
+    9.1,
+    11.3,
+    39.6
+   ],
+   "d2.fr": [
+    9.1,
+    -1.2,
+    39.6
+   ],
+   "d2.bl": [
+    22.3,
+    11.3,
+    29.4
+   ],
+   "d2.br": [
+    22.3,
+    -1.2,
+    29.4
+   ],
+   "d2.r0": [
+    9.1,
+    -1.2,
+    39.6
+   ],
+   "d2.r1": [
+    9.1,
+    11.3,
+    39.6
+   ],
+   "c3.fl": [
+    -7.1,
+    11.3,
+    34.6
+   ],
+   "c3.fr": [
+    -7.1,
+    8.9,
+    34.6
+   ],
+   "c3.bl": [
+    -4.7,
+    11.3,
+    34.6
+   ],
+   "c3.br": [
+    -4.7,
+    8.9,
+    34.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      256,
+      21,
+      -15.8,
+      6.67,
+      33.9
+     ],
+     [
+      431,
+      34,
+      -21.2,
+      -8.2,
+      33.6
+     ],
+     [
+      145,
+      64,
+      -18,
+      16.4,
+      26
+     ],
+     [
+      331,
+      105,
+      -18,
+      0.9,
+      26
+     ],
+     [
+      363,
+      77,
+      -23.2,
+      0.9,
+      26
+     ],
+     [
+      528,
+      119,
+      -23.2,
+      -17.6,
+      26
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 24.8,
+    "z": 2.6,
+    "span": [
+     7.7,
+     12.8
+    ],
+    "count": 5,
+    "run": 0.85,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 19.5,
+    "z": 2.6,
+    "span": [
+     -15.7,
+     -4.6
+    ],
+    "count": 7,
+    "run": 0.88,
+    "back": 1.2630705661313104,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "L front",
+    "area": [
+     -17,
+     -11.9,
+     0,
+     14.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.811,
+       39.4
+      ],
+      [
+       0.81,
+       0,
+       40.56
+      ],
+      [
+       0,
+       0.802,
+       40.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     1.5,
+     0
+    ],
+    "base": 4.6,
+    "note": "stands over an open carport",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "L",
+    "area": [
+     [
+      -11.9,
+      14.8
+     ],
+     [
+      24.8,
+      14.8
+     ],
+     [
+      24.8,
+      11.2
+     ],
+     [
+      19,
+      11.2
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      24.8,
+      1
+     ],
+     [
+      24.8,
+      -0.6
+     ],
+     [
+      -11.9,
+      -0.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.811,
+       39.4
+      ],
+      [
+       0.81,
+       0,
+       40.56
+      ],
+      [
+       -0.818,
+       0,
+       47.56
+      ],
+      [
+       0,
+       0.802,
+       40.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "R",
+    "area": [
+     [
+      -16,
+      -0.6
+     ],
+     [
+      19.6,
+      -0.6
+     ],
+     [
+      19.6,
+      -1.4
+     ],
+     [
+      14,
+      -1.4
+     ],
+     [
+      14,
+      -11.2
+     ],
+     [
+      19.6,
+      -11.2
+     ],
+     [
+      19.6,
+      -16.1
+     ],
+     [
+      -16,
+      -16.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.802,
+       40.4
+      ],
+      [
+       0.81,
+       0,
+       40.56
+      ],
+      [
+       -0.855,
+       0,
+       43.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "R front",
+    "area": [
+     -22.1,
+     -15.9,
+     -16.1,
+     0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.802,
+       40.4
+      ],
+      [
+       0.81,
+       0,
+       44.84
+      ],
+      [
+       0,
+       -0.832,
+       26.77
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     0.9,
+     1.5
+    ],
+    "base": 4.5,
+    "note": "front wing, hipped, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "R garage",
+    "area": [
+     -20,
+     -15.9,
+     -12.8,
+     -0.1
+    ],
+    "top": 4.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "garage level set back under the front wing",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "gable L",
+    "area": [
+     -15.7,
+     -4,
+     1.2,
+     14
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.834,
+       28.32
+      ],
+      [
+       0,
+       -0.807,
+       39.26
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0,
+     0
+    ],
+    "base": 25,
+    "note": "front gable, slopes and ridge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable R",
+    "area": [
+     -20.8,
+     -9,
+     -15,
+     -1.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.794,
+       40.16
+      ],
+      [
+       0,
+       -0.832,
+       26.77
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0,
+     0
+    ],
+    "base": 25,
+    "note": "front gable, slopes and ridge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back flat L",
+    "area": [
+     18.8,
+     24.3,
+     0.8,
+     11.4
+    ],
+    "top": 24.2,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat part cut into the back roof, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back flat R",
+    "area": [
+     13.8,
+     19.2,
+     -11.4,
+     -1.2
+    ],
+    "top": 24.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat part cut into the back roof, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     [
+      -1.9,
+      14.7
+     ],
+     [
+      -0.1,
+      17.4
+     ],
+     [
+      3.3,
+      17.4
+     ],
+     [
+      5.2,
+      14.7
+     ]
+    ],
+    "top": 23.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "outline from the City, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -22.4,
+     -16.9,
+     -1.5,
+     15.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.765,
+       0,
+       30.57
+      ],
+      [
+       0,
+       -0.72,
+       24.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0.5,
+     0.3
+    ],
+    "base": 11.9,
+    "note": "slope from laser returns, hip at the left end from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "flue 3",
+    "area": [
+     -6.6,
+     -5.2,
+     9.4,
+     10.8
+    ],
+    "z": [
+     30,
+     34.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -22.7,
+     -16.9,
+     -1.6,
+     16.1
+    ],
+    "z": [
+     3.7,
+     5
+    ],
+    "material": "tan",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -22.3,
+      15.8
+     ],
+     [
+      -22.3,
+      10.3
+     ],
+     [
+      -22.3,
+      4.3
+     ],
+     [
+      -22.3,
+      -1.3
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     4.9,
+     12
+    ],
+    "square": true,
+    "material": "tan",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post back",
+    "at": [
+     [
+      -17.3,
+      15.8
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     4.9,
+     12
+    ],
+    "square": true,
+    "material": "tan",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail front",
+    "line": [
+     [
+      -22.3,
+      15.8,
+      5
+     ],
+     [
+      -22.3,
+      -1.3,
+      5
+     ]
+    ],
+    "h": 2.9,
+    "material": "tan",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -22.3,
+      15.8,
+      5
+     ],
+     [
+      -17.3,
+      15.8,
+      5
+     ]
+    ],
+    "h": 2.9,
+    "material": "tan",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "carport side wall",
+    "area": [
+     -17,
+     -11.8,
+     14.2,
+     14.8
+    ],
+    "z": [
+     "ground",
+     4.7
+    ],
+    "material": "dark",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "porch door",
+    "wall": "front",
+    "at": -17,
+    "px": [
+     "photo-0",
+     289,
+     267,
+     321,
+     349
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 0,
+    "px": [
+     "photo-0",
+     346,
+     267,
+     362,
+     343
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door right",
+    "area": [
+     -20.12,
+     -19.9,
+     -12.2,
+     -5
+    ],
+    "z": [
+     -3.2,
+     3.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage side door",
+    "area": [
+     -20.12,
+     -19.9,
+     -4.6,
+     -2.6
+    ],
+    "z": [
+     -3.2,
+     3.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door left",
+    "area": [
+     -12.02,
+     -11.8,
+     3.9,
+     11.5
+    ],
+    "z": [
+     -3.2,
+     3.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left tall window",
+    "wall": "left",
+    "at": 14.8,
+    "box": [
+     -12.3,
+     -9.2,
+     16.8,
+     23
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "arched glass L",
+    "wall": "front",
+    "at": -15.9,
+    "center": 6.75,
+    "width": 4.7,
+    "depth": 0.5,
+    "z0": 29.4,
+    "eave": 29.42,
+    "peak": 31.2,
+    "head": "arc",
+    "material": "glass",
+    "roof": "frame",
+    "overhang": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "arched glass R",
+    "wall": "front",
+    "at": -21.0,
+    "center": -7.9,
+    "width": 4.7,
+    "depth": 0.5,
+    "z0": 29.2,
+    "eave": 29.22,
+    "peak": 31,
+    "head": "arc",
+    "material": "glass",
+    "roof": "frame",
+    "overhang": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "low sash L",
+    "wall": "front",
+    "at": -15.7,
+    "box": [
+     4.4,
+     9.1,
+     28.1,
+     29.35
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "post": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "low sash R",
+    "wall": "front",
+    "at": -20.8,
+    "box": [
+     -10.2,
+     -5.6,
+     27.9,
+     29.15
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "post": 0.15,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c6ccb4",
+   "trim": "#cfc6ac",
+   "tan": "#a3927d",
+   "dark": "#5b5150",
+   "frame": "#4a3c38",
+   "door": "#4a3f3c",
+   "roof": "#6d5653",
+   "metal": "#55504e",
+   "glass": "#8296a3"
+  },
+  "openings": [
+   {
+    "on": "front L front",
+    "px": [
+     [
+      202,
+      124,
+      298,
+      176
+     ]
+    ],
+    "panes": [
+     1,
+     1.9,
+     0.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "post": 0.15,
+    "door": []
+   },
+   {
+    "on": "front L front",
+    "px": [
+     [
+      273,
+      267,
+      288,
+      347
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front R front",
+    "px": [
+     [
+      407,
+      133,
+      453,
+      198
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "post": 0.15,
+    "door": []
+   },
+   {
+    "on": "front R front",
+    "px": [
+     [
+      410,
+      262,
+      438,
+      315
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "L front",
+    "z": [
+     22.6,
+     40
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "L",
+    "z": [
+     22.6,
+     40
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "R",
+    "z": [
+     22.6,
+     40
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "R front",
+    "z": [
+     22.6,
+     40
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "gable L",
+    "z": [
+     22.6,
+     40
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "gable R",
+    "z": [
+     22.6,
+     40
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "L front",
+    "z": [
+     -6,
+     22.6
+    ],
+    "color": "#5b5150",
+    "wall": "left"
+   },
+   {
+    "on": "L",
+    "z": [
+     -6,
+     22.6
+    ],
+    "color": "#5b5150",
+    "wall": "left"
+   },
+   {
+    "on": "side bay",
+    "z": [
+     -6,
+     24
+    ],
+    "color": "#5b5150"
+   },
+   {
+    "on": "R garage",
+    "z": [
+     -6,
+     5
+    ],
+    "color": "#5b5150"
+   },
+   {
+    "on": "L",
+    "z": [
+     -6,
+     4.6
+    ],
+    "color": "#5b5150",
+    "wall": "front"
+   },
+   {
+    "on": "R front",
+    "z": [
+     4.4,
+     5.1
+    ],
+    "color": "#a3927d"
+   },
+   {
+    "on": "porch roof",
+    "z": [
+     11,
+     14
+    ],
+    "color": "#a3927d"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

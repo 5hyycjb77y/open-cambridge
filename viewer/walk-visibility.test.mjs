@@ -3,7 +3,7 @@ import test from "node:test";
 import * as T from "three";
 import { runSlices, finishNow } from "./slices.mjs";
 import { housesSteps, shellInputs } from "./houses.js";
-import { needsBlock, outsideOverlap, avenueRange, shadowTile, snapShadow, streetShadows, shadowFade, corridorWeight, streetDensity, stride, walkDetail } from "./walk-visibility.mjs";
+import { aimAhead, needsBlock, outsideOverlap, ridingReach, avenueRange, shadowTile, snapShadow, streetShadows, shadowFade, corridorWeight, streetDensity, stride, walkDetail } from "./walk-visibility.mjs";
 
 test("the camera settles into neighborhood haze before a corridor can unload", () => {
   assert.equal(corridorWeight(90), 1);
@@ -116,4 +116,24 @@ test("a distant ride waits for its block and a new trip supersedes an old one", 
   assert.ok(!needsBlock(walk, walk, null));
   assert.ok(needsBlock(walk, bus, null));
   assert.ok(!outsideOverlap([walk[0] + stride + 30, walk[1]], walk));
+});
+
+// The fastest a visitor can pedal and fly, in feet a second, on a laptop that
+// takes `build` seconds for a block.
+test("a sprinting bike and a drone always have a finished block around them", () => {
+  function sprint(speed, build, reach, aim) {
+    let anchor = [0, 0], pending = null, done = 0, blocks = 0, furthest = 0;
+    for (let t = 0; t < 120; t += .05) {
+      const here = [speed * t, 0], next = aim ? aimAhead(here, [speed, 0], build) : here;
+      if (pending && t >= done) { anchor = pending; pending = null; blocks++; }
+      if (needsBlock(next, anchor, pending, reach)) { pending = next; done = t + build; }
+      furthest = Math.max(furthest, Math.abs(here[0] - anchor[0]));
+    }
+    return { blocks, furthest };
+  }
+  assert.equal(sprint(25, 14, undefined, false).blocks, 0, "the case that never published a block");
+  assert.ok(sprint(25, 14, ridingReach, true).blocks > 6);
+  assert.ok(sprint(25, 6, ridingReach, true).furthest < walkDetail.windows);
+  assert.ok(sprint(62, 5, ridingReach, true).furthest < walkDetail.windows);
+  assert.deepEqual(aimAhead([600, -800], [0, 0], 8), [600, -800], "a stopped rider is the center");
 });

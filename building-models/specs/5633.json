@@ -1,0 +1,907 @@
+{
+ "address": "150 Webster Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5633,
+ "lot": "78-71",
+ "building_id": "459-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765979.6370375073,
+   2960142.086221504
+  ],
+  "x_axis_deg": -168.04502444957174,
+  "z0_navd88_ft": 10.039349999999821
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3494.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:45:19 GMT",
+    "sha256": "2708b2ce2b1f4824d89a5cdd00be25e9336de7580d0ca251e62c92f7a65ef41f"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3494.jpg",
+    "taken": "2020-05-18",
+    "server_date": "Wed, 24 Feb 2021 20:04:00 GMT",
+    "sha256": "e9a538c1f4794ba7dd4601104564c03a3877702ead0259c03102a3cc2ebb8a3a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3494",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3789"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 830,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.03,
+   "within_1ft": 0.999,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 830,
+   "covered": 0.996,
+   "median_ft": 0.21,
+   "bias_ft": 0.12,
+   "within_1ft": 0.996,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1139,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 78,
+   "guess": 28
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.6962465413521952,
+    -1.3564372616453313,
+    1.7945187809623293,
+    -60.29782523429156,
+    27.515138772336314,
+    3.6718859432132636,
+    850.1478522819937
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.33724245334097,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "150 Webster Ave",
+  "notes": [
+   "Match: the photos show number 150 by the door, a front gable with a three-story canted bay left of center and an entry at the right. The City outline has the same bay and front stair, and the laser gives the same ridge, eaves and lower rear wing. The camera solved on five laser and wall corners misses them by about 2 px in a 1024 px photo.",
+   "The camera uses the May 2020 photo. The undated photo saved in May 2019 was solved separately (corner miss 5 to 7 px, 16 px at one eave, in a 1600 px photo) and gave the foot of the door, the steps and the right wall windows. It is not saved as a second camera because the kit cannot draw two photos of different sizes."
+  ],
+  "unresolved": [
+   "No photo shows the back walls or the left wall of the rear wing. Windows there are guesses, not measured.",
+   "The three small right wall windows are seen at a steep angle, so their widths and places are good to about a foot. A shrub hides the front of that wall at ground level.",
+   "The right stoop wall is mostly behind a shrub and its size is a guess.",
+   "Carving in the entry pediment, the curved brackets, lamps, mailboxes, the scalloped shingles in the gable and the small basement windows on the left wall are left out.",
+   "The laser has two returns near 12.7 ft beside the right end of the entry hood that the hood does not explain. They may be a wire or lamp."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.3,
+    12.0,
+    29.9
+   ],
+   "A.fr": [
+    -27.3,
+    -11.0,
+    30.3
+   ],
+   "A.bl": [
+    20.2,
+    12.0,
+    29.9
+   ],
+   "A.br": [
+    20.2,
+    -11.0,
+    30.3
+   ],
+   "A.r0": [
+    -27.3,
+    0.2,
+    39.5
+   ],
+   "A.r1": [
+    20.2,
+    0.2,
+    39.5
+   ],
+   "B.fl": [
+    20.2,
+    4.0,
+    30.7
+   ],
+   "B.fr": [
+    20.2,
+    -11.0,
+    30.4
+   ],
+   "B.bl": [
+    31.2,
+    4.0,
+    30.7
+   ],
+   "B.br": [
+    31.2,
+    -11.0,
+    30.4
+   ],
+   "B.r0": [
+    20.2,
+    -3.3,
+    36.6
+   ],
+   "B.r1": [
+    31.2,
+    -3.3,
+    36.6
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      571,
+      3,
+      -27.7,
+      0.28,
+      39.7
+     ],
+     [
+      391,
+      80,
+      -27.7,
+      12.1,
+      29.9
+     ],
+     [
+      724,
+      199,
+      -27.7,
+      -11.2,
+      30.1
+     ],
+     [
+      165,
+      354,
+      20.0,
+      12.1,
+      29.9
+     ],
+     [
+      386,
+      736,
+      -26.9,
+      11.3,
+      0
+     ]
+    ],
+    "edges": [
+     [
+      401,
+      97,
+      384,
+      693,
+      -26.9,
+      11.3
+     ],
+     [
+      699,
+      202,
+      730,
+      520,
+      -26.9,
+      -10.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.9,
+     18.9,
+     -10.3,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.835,
+       39.49
+      ],
+      [
+       0,
+       -0.835,
+       39.96
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     1.0,
+     0.8,
+     0.8
+    ],
+    "note": "gable roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     18.0,
+     29.8,
+     -10.3,
+     3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.832,
+       39.54
+      ],
+      [
+       0,
+       -0.832,
+       34.07
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.4,
+     0.8,
+     0.8
+    ],
+    "note": "rear wing, planes and back wall from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -26.0,
+      8.3
+     ],
+     [
+      -26.9,
+      8.3
+     ],
+     [
+      -29.4,
+      5.95
+     ],
+     [
+      -29.4,
+      1.05
+     ],
+     [
+      -26.9,
+      -1.7
+     ],
+     [
+      -26.0,
+      -1.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       39.6
+      ],
+      [
+       0.2055,
+       -0.2187,
+       38.12
+      ],
+      [
+       0.222,
+       0.2019,
+       37.1
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "canted bay, roof height from laser returns, sides from both photos",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front rake boards",
+    "area": [
+     -27.82,
+     -27.6,
+     -11.1,
+     12.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.835,
+       39.47
+      ],
+      [
+       0,
+       -0.835,
+       39.94
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left eave board",
+    "area": [
+     -27.7,
+     19.9,
+     12.05,
+     12.2
+    ],
+    "z": [
+     29.2,
+     29.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right eave board",
+    "area": [
+     -27.7,
+     31.2,
+     -11.2,
+     -11.05
+    ],
+    "z": [
+     29.5,
+     30.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "bay roof board",
+    "area": [
+     [
+      -26.0,
+      8.548
+     ],
+     [
+      -26.9,
+      8.548
+     ],
+     [
+      -30.02,
+      6.198
+     ],
+     [
+      -30.02,
+      0.802
+     ],
+     [
+      -26.9,
+      -1.948
+     ],
+     [
+      -26.0,
+      -1.948
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       39.45
+      ],
+      [
+       0.2055,
+       -0.2187,
+       37.97
+      ],
+      [
+       0.222,
+       0.2019,
+       36.95
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -26.9,
+    "box": [
+     -7.4,
+     -4.8,
+     2.6,
+     9.1
+    ],
+    "glass_from": 0.8,
+    "note": "size from the 2019 photo, with its own solved camera; the first photo hides its foot",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry surround left",
+    "area": [
+     -27.099999999999998,
+     -26.799999999999997,
+     -4.4,
+     -2.9
+    ],
+    "z": [
+     2.6,
+     10.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry surround right",
+    "area": [
+     -27.099999999999998,
+     -26.799999999999997,
+     -9.7,
+     -7.8
+    ],
+    "z": [
+     2.6,
+     10.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry surround top",
+    "area": [
+     -27.099999999999998,
+     -26.799999999999997,
+     -7.8,
+     -4.4
+    ],
+    "z": [
+     9.5,
+     10.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket left",
+    "area": [
+     -28.4,
+     -26.9,
+     -3.7,
+     -3.2
+    ],
+    "z": [
+     9.6,
+     10.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket right",
+    "area": [
+     -28.4,
+     -26.9,
+     -9.4,
+     -8.9
+    ],
+    "z": [
+     9.6,
+     10.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood base",
+    "area": [
+     -29.7,
+     -26.799999999999997,
+     -9.8,
+     -2.8
+    ],
+    "z": [
+     10.75,
+     11.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood gable",
+    "area": [
+     -29.6,
+     -26.799999999999997,
+     -9.7,
+     -2.9
+    ],
+    "base": 11.1,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5,
+       15.950000000000001
+      ],
+      [
+       0,
+       -0.5,
+       9.65
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.3,
+    "overhang": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop",
+    "area": [
+     -30,
+     -26.799999999999997,
+     -9.4,
+     -3.6
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "concrete",
+    "note": "size from the 2019 photo, with its own solved camera, width from the City stair outline",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -30,
+    "z": 2.6,
+    "span": [
+     -9.4,
+     -3.6
+    ],
+    "count": 4,
+    "run": 1.2,
+    "material": "concrete",
+    "note": "four risers seen in the 2019 photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop wall left",
+    "area": [
+     -30,
+     -26.9,
+     -4.2,
+     -3.6
+    ],
+    "z": [
+     "ground",
+     4.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop wall right",
+    "area": [
+     -30,
+     -26.9,
+     -9.4,
+     -8.8
+    ],
+    "z": [
+     "ground",
+     4.6
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right wall window 1",
+    "wall": "right",
+    "at": -10.3,
+    "box": [
+     5.8,
+     7.8,
+     15.8,
+     18.5
+    ],
+    "note": "size from the 2019 photo, with its own solved camera",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall window 2",
+    "wall": "right",
+    "at": -10.3,
+    "box": [
+     -6.7,
+     -3.9,
+     5.7,
+     9.6
+    ],
+    "note": "size from the 2019 photo, with its own solved camera",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall window 3",
+    "wall": "right",
+    "at": -10.3,
+    "box": [
+     5.3,
+     7.7,
+     5.9,
+     8.8
+    ],
+    "note": "size from the 2019 photo, with its own solved camera",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#bab7b4",
+   "trim": "#eceef2",
+   "frame": "#eceef2",
+   "door": "#2b4fa8",
+   "roof": "#6b6d72",
+   "concrete": "#d5d3d0"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      464,
+      104,
+      513,
+      213
+     ],
+     [
+      525,
+      106,
+      591,
+      230
+     ],
+     [
+      464,
+      299,
+      514,
+      417
+     ],
+     [
+      532,
+      299,
+      599,
+      428
+     ],
+     [
+      462,
+      490,
+      514,
+      630
+     ],
+     [
+      536,
+      494,
+      604,
+      630
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      632,
+      179,
+      682,
+      281
+     ],
+     [
+      645,
+      343,
+      693,
+      451
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      206,
+      317,
+      219,
+      383
+     ],
+     [
+      246,
+      264,
+      263,
+      342
+     ],
+     [
+      194,
+      436,
+      210,
+      508
+     ],
+     [
+      235,
+      402,
+      254,
+      484
+     ],
+     [
+      179,
+      567,
+      197,
+      644
+     ],
+     [
+      222,
+      545,
+      243,
+      635
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#c9c6c2"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#c9c6c2"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#c9c6c2"
+   }
+  ],
+  "blank": [
+   "right A",
+   "right B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

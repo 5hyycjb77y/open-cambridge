@@ -28,10 +28,11 @@ const pitched = new Set(["gable", "gambrel", "hip", "mansard", "shed"]);
 // area enclosing rectangle. Keep the original footprint, including returns.
 // The lower envelope of sloped planes gives a continuous piecewise-linear
 // height. Clip walls AND roof triangles so a ridge never bridges a notch.
-export function pitchedHouse(b, peak) {
-  const form = b[8]?.[0];
+export function pitchedHouse(b, peak, inferredForm) {
+  // A shape inferred directly from the footprint has no parcel dependency.
+  const form = inferredForm ?? b[8]?.[0];
   if (!pitched.has(form) || !(peak >= 13) || b[6] || b[3].length !== 1 ||
-      b[3][0].length !== 1 || !(b[5]?.[0]?.[1] >= 85)) return null;
+      b[3][0].length !== 1 || (!inferredForm && !(b[5]?.[0]?.[1] >= 85))) return null;
   const r = b[3][0][0];
   const points = [];
   for (let i = 0; i < r.length; i += 2) points.push([r[i]/10, r[i+1]/10]);

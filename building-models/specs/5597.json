@@ -1,0 +1,657 @@
+{
+ "address": "118 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5597,
+ "lot": "25-112",
+ "building_id": "486-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768754.7157250938,
+   2960097.7939999113
+  ],
+  "x_axis_deg": -99.18734463627567,
+  "z0_navd88_ft": 31.364766666666487
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1351.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:22:35 GMT",
+    "sha256": "dae0b05722199bf8bc4da4f607a9a7e52397019a523c54af76ac6664a1854e98"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1351",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2456"
+     ],
+     [
+      "Year Built",
+      "1860"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1093,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.0,
+   "within_1ft": 0.991,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1093,
+   "covered": 1.0,
+   "median_ft": 0.32,
+   "bias_ft": 0.12,
+   "within_1ft": 0.726,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1252,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 31,
+   "photo": 40
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3077292556447362,
+    -0.5812707966644488,
+    0.6012065143536478,
+    -47.384083592198095,
+    -47.618412107788046,
+    6.5248673823802825,
+    1295.4068049441528
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.05207103388718,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "118 Thorndike St",
+  "notes": [
+   "Match: the photo shows a gable house on a corner with a lower flat-roofed rear part that steps out to the right. The City outline has the same 3 ft jog 29 ft back from the front, and the laser has the same gable and low roof."
+  ],
+  "unresolved": [
+   "The left and back walls are not visible in the photo. The windows on the rear part are guesses. The left wall of the main part is drawn plain because it is unseen, not because it is known to be blank.",
+   "The laser shows a small raised box on the left roof slope. It may be a skylight or a dormer. No photo shows it, so its use is unknown.",
+   "Five laser returns near 33 ft stand 8 ft above the low rear roof about 19 ft back. Nothing identifies them, so they are left out.",
+   "The front door sits in a recess and the leaf itself is not visible. The door is drawn at the opening.",
+   "The rear deck steps are a guess.",
+   "The attic window has an arched head and an air conditioner hides its right half. It is drawn square.",
+   "The rear deck floats in the model: its posts and rails are not known."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.6,
+    11.5,
+    27.1
+   ],
+   "A.fr": [
+    -27.6,
+    -10.5,
+    26.6
+   ],
+   "A.bl": [
+    5.1,
+    11.5,
+    27.1
+   ],
+   "A.br": [
+    5.1,
+    -10.5,
+    26.6
+   ],
+   "A.r0": [
+    -27.6,
+    0.8,
+    33.9
+   ],
+   "A.r1": [
+    5.1,
+    0.8,
+    33.9
+   ],
+   "B.fl": [
+    5.1,
+    11.5,
+    25.3
+   ],
+   "B.fr": [
+    5.1,
+    -10.5,
+    23.8
+   ],
+   "B.bl": [
+    26.9,
+    11.5,
+    25.3
+   ],
+   "B.br": [
+    26.9,
+    -10.5,
+    23.8
+   ],
+   "C.fl": [
+    1.9,
+    -10.5,
+    23.7
+   ],
+   "C.fr": [
+    1.9,
+    -14.0,
+    23.7
+   ],
+   "C.bl": [
+    26.9,
+    -10.5,
+    23.7
+   ],
+   "C.br": [
+    26.9,
+    -14.0,
+    23.7
+   ],
+   "d1.fl": [
+    2.9,
+    1.6,
+    34.2
+   ],
+   "d1.fr": [
+    2.9,
+    -11.5,
+    25.9
+   ],
+   "d1.bl": [
+    6.3,
+    1.6,
+    34.6
+   ],
+   "d1.br": [
+    6.3,
+    -11.5,
+    26.2
+   ],
+   "d1.r0": [
+    4.0,
+    1.6,
+    34.4
+   ],
+   "d1.r1": [
+    6.3,
+    1.4,
+    34.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      293,
+      145,
+      -27.7,
+      -0.75,
+      34.0
+     ],
+     [
+      851,
+      323,
+      5.5,
+      -0.75,
+      34.0
+     ],
+     [
+      427,
+      233,
+      -27.7,
+      -11.6,
+      25.8
+     ],
+     [
+      1028,
+      411,
+      5.5,
+      -11.6,
+      25.8
+     ],
+     [
+      1045,
+      437,
+      1.6,
+      -14.6,
+      23.4
+     ],
+     [
+      1288,
+      507,
+      27.0,
+      -14.6,
+      23.5
+     ]
+    ],
+    "edges": [
+     [
+      436,
+      267,
+      446,
+      925,
+      -26.9,
+      -10.7
+     ],
+     [
+      1041,
+      463,
+      1059,
+      853,
+      1.9,
+      -14
+     ],
+     [
+      1277,
+      517,
+      1305,
+      860,
+      26.3,
+      -14
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -26.9,
+      11.4
+     ],
+     [
+      4.9,
+      11.4
+     ],
+     [
+      4.9,
+      -10.7
+     ],
+     [
+      -26.9,
+      -10.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       0.662,
+       33.56
+      ],
+      [
+       -0.008,
+       -0.662,
+       34.57
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "main gable, both planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      4.8,
+      11.3
+     ],
+     [
+      26.3,
+      11.3
+     ],
+     [
+      26.3,
+      -14
+     ],
+     [
+      1.9,
+      -14
+     ],
+     [
+      1.9,
+      -10.5
+     ],
+     [
+      4.8,
+      -10.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0048,
+       0.0676,
+       24.42
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "one low sloping roof over the rear part and the jog on the right, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left slope box",
+    "area": [
+     -8.7,
+     -4.0,
+     5,
+     10
+    ],
+    "base": 26.5,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.37,
+       33.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "raised box on the left slope known only from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     26.9,
+     32.9,
+     -3.7,
+     12.7
+    ],
+    "z": [
+     3.5,
+     4.0
+    ],
+    "material": "deck",
+    "note": "outline from the City deck layer, height from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "rear deck steps",
+    "wall": "right",
+    "at": -3.7,
+    "z": 4.0,
+    "span": [
+     26.9,
+     30
+    ],
+    "count": 5,
+    "run": 1.0,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "bow",
+    "area": [
+     -10.6,
+     -3.1,
+     -11.5,
+     -10.6
+    ],
+    "base": 6.6,
+    "top": 11.3,
+    "material": "wood",
+    "roof": "trim",
+    "overhang": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door",
+    "wall": "front",
+    "at": -26.9,
+    "px": [
+     "photo-0",
+     211,
+     713,
+     256,
+     907
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#cfd2d6",
+   "trim": "#dfe1e4",
+   "frame": "#c9cccd",
+   "door": "#b9b295",
+   "roof": "#77787a",
+   "deck": "#9a9488"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      305,
+      240,
+      347,
+      335
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      238,
+      487,
+      275,
+      566
+     ],
+     [
+      307,
+      451,
+      342,
+      531
+     ],
+     [
+      347,
+      430,
+      386,
+      512
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      294,
+      716,
+      373,
+      818
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      823,
+      462,
+      945,
+      567
+     ]
+    ],
+    "panes": 4,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      1107,
+      506,
+      1167,
+      587
+     ],
+     [
+      1121,
+      719,
+      1186,
+      803
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right bow",
+    "px": [
+     [
+      830,
+      712,
+      945,
+      802
+     ]
+    ],
+    "panes": 4,
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "bays": [],
+  "paint": [
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     -5,
+     3.0
+    ],
+    "color": "#6f6d69"
+   },
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     3.0,
+     6.6
+    ],
+    "color": "#6b4a48"
+   },
+   {
+    "on": "A",
+    "wall": "right",
+    "z": [
+     -5,
+     3.0
+    ],
+    "color": "#6b3535"
+   },
+   {
+    "on": "B",
+    "wall": "right",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#7a4a42"
+   }
+  ],
+  "blank": [
+   "front B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

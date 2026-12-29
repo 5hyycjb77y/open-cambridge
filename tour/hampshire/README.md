@@ -12,4 +12,4 @@ Building faces, the sign and restaurant interior, light, tree crowns, planting, 
 
 ## Credits
 
-The [CC0 vehicle meshes](../traffic/README.md) are adapted from Mike C. Fletcher's blender-vehicles. The [Industrial Sunset pure sky](https://polyhaven.com/a/industrial_sunset_puresky) reflection map by Sergej Majboroda and Jarod Guest is CC0 via Poly Haven. The walkers and riders use [original character geometry](../people/README.md). Bicycle geometry, canopies, road and restaurant textures are generated locally. This scene adds no external runtime requests.
+The [CC0 vehicle meshes](../traffic/README.md) are adapted from Mike C. Fletcher's blender-vehicles. The [Industrial Sunset pure sky](https://polyhaven.com/a/industrial_sunset_puresky) reflection map by Sergej Majboroda and Jarod Guest is CC0 via Poly Haven. The walkers and riders use [the shared character rig and CC0 head](../people/README.md). Bicycle geometry, canopies, road and restaurant textures are generated locally. This scene adds no external runtime requests.
