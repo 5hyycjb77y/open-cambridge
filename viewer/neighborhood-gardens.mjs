@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Arts Court. G2 identifies the yellowwood. Six low returns locate
+  // the planting circle. Only the diameter is guessed. See shady_sections.py.
+  [6300, {
+    trees: [[-7194.1, -2343.3, 7.4, {
+      seed: 6300514, scientific: "Cladrastis kentukea",
+      row: [74, 23, 9, 17, 19, 21, 22, 18, 24, 20, 24, 13, 19, 20, 19, 16, 16],
+    }]],
+    shrubs: [],
+  }],
   // West border and the small tree just inside the bend of walk 226, opposite 503.
   [6421, {
     trees: [
@@ -561,11 +570,14 @@ export function courtPlantings(sites, flora, x, y, mobile = false, overlap = 0) 
   for (const row of sites.keys()) {
     const plot = courts.get(row);
     if (!plot) continue;
-    for (const [a, b, d] of plot.trees) {
+    for (const [a, b, d, shape] of plot.trees) {
       const distance = Math.hypot(x - a, y - b);
       // Walk already draws these small gardens only on loaded lots.
       // Keep each tree's silhouette throughout the overlapping blocks.
-      if (distance <= reach) flora.tree(a, -b, d, !overlap && distance > near);
+      if (distance > reach) continue;
+      const far = !overlap && distance > near;
+      if (shape) flora.tree(a, -b, d, far, "", -1, shape);
+      else flora.tree(a, -b, d, far);
     }
     for (const [a, b, w, h] of plot.shrubs) {
       if (Math.hypot(x - a, y - b) <= near + 28) flora.shrub(a, -b, w, h);

@@ -129,3 +129,31 @@ test("a mobile street handoff keeps curbside bikes and garden tree silhouettes",
   assert.ok(close.length > 0);
   assert.deepEqual(trees(1632, -1295), close);
 });
+
+test("the yellowwood stays in its planting circle and never borrows an inventory record", async () => {
+  const { Vector3 } = await import("three");
+  const { generateTrees } = await import("./green.js");
+  function draw(sites, x) {
+    const points = [];
+    courtPlantings(sites, { tree: (...t) => points.push(t), shrub: assert.fail }, x, -2343.3, true);
+    return points;
+  }
+  assert.deepEqual(draw(new Set([6453]), -7194), []);
+  const site = new Set([6300]);
+  assert.deepEqual(draw(site, -6194), []);
+  for (const [x,far] of [[-7194,false], [-6950,true]]) {
+    const points = draw(site, x);
+    assert.equal(points.length, 1);
+    const [t] = points;
+    assert.deepEqual(t.slice(0,6), [-7194.1,2343.3,7.4,far,"",-1]);
+    assert.equal(t[6].scientific,"Cladrastis kentukea");
+    assert.deepEqual(t[6].row.slice(0,3), [74,23,9]);
+    const tree = generateTrees({ Vector3 }, points, 0, true);
+    for (const mesh of [tree.wood, tree.leaves]) {
+      assert.ok(mesh.ix.length && !mesh.ranges?.length);
+      assert.ok(mesh.pos.every(Number.isFinite));
+    }
+    const ys = tree.leaves.pos.filter((_,i) => i % 3 === 1);
+    assert.ok(Math.min(...ys)>5 && Math.max(...ys)>20 && Math.max(...ys)<27);
+  }
+});

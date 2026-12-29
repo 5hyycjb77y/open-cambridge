@@ -706,3 +706,57 @@ def third(s, t, height, roof, footprint, write=False):
     assert beyond.sum() == 2 and min(x[beyond]) > 40
     section(6629, FOLDER / "third-roof.json", THIRD, old, faces, new,
             x, z, h, held, write, remove=removed)
+
+
+MUSIC = [-7193.9419, -2258.3145, .2357, -.9718]
+STUDIO = [-7145.0411, -2356.8987, -.9728, -.2316]
+
+
+def arts(row, s, t, height, roof, footprint, write=False):
+    """Locate the two gables bordering the Arts Court independently."""
+    import shapely as geo
+    from shapely.affinity import affine_transform, translate
+
+    wall, base, name = {
+        6453: (MUSIC, 6.9226, "music"),
+        6300: (STUDIO, 6.2336, "studio"),
+    }[row]
+    old, faces = city_mesh(row, wall)
+    assert old.shape == (10, 3) and faces.shape == (16, 3)
+    x, z, h = s[roof], t[roof], height[roof] - base
+    held = (x + .713*z) % 6 < 2
+    # Both roofs are simple gables in the archived mesh. Fit the
+    # pitches away from the ridge, vents and raised glass. The
+    # comparison includes those features and low outliers too.
+    ordinary = ~held
+    if row == 6453:
+        ordinary &= (h < 31) & (h > 20)
+    else:
+        lights = ((x > 9) & (x < 32)) | ((x > 68) & (x < 91))
+        ordinary &= ~((z > -14.1) & (z < -7.2) & lights)
+    mid = old[2, 1]
+    pitches = [plane(x, z, h, ordinary & ((z-mid)*side > 2) & ((z-mid)*side < abs(mid)-1))
+               for side in (-1, 1)]
+    a, b, c = pitches[0]-pitches[1]
+    assert .79 < b < .87
+    x0, y0, u, v = wall
+    plan = affine_transform(translate(footprint, -(761000+x0), -(2963000+y0)), [u, v, v, -u, 0, 0])
+
+    def overlap(model):
+        shadow = geo.union_all([geo.Polygon(model[tri, :2]).buffer(0) for tri in faces])
+        return shadow.intersection(plan).area / shadow.union(plan).area
+
+    # Along the ridge use the footprint center. Across the ridge
+    # intersect the fitted slopes at each end, preserving the span.
+    dx = plan.centroid.x - old[2, 0] / 2
+    new = old.copy()
+    new[:, 0] += dx
+    new[:, 1] += -(a*new[:, 0] + c)/b - mid
+    assert np.max(abs(new[:, :2]-old[:, :2])) < 1.67
+    for k in (2, 3, 4, 6, 8, 9):
+        new[k, 2] = min(p @ [*new[k, :2], 1] for p in pitches)
+    before, after = map(overlap, (old, new))
+    assert after > .973 and after > before
+    print(f"{row} footprint overlap {before:.1%} → {after:.1%}", file=sys.stderr)
+    section(row, FOLDER / f"{name}-roof.json", wall, old, faces, new,
+            x, z, h, held, write)

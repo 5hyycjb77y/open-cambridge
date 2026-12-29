@@ -74,6 +74,15 @@ SECTIONS = {
             "toe": (43.5, -49.5, 47, -44.43), "walk": (43.5, -53.5, 47, -50),
             "west step": (-8.88, -15.79, -5.1, -13.7), "west path": (-9, -9.8, -5, -6),
             "east step": (46, -15.3, 50, -13.38), "east path": (46, -10, 50, -6)}),
+    6453: (wall("music"),
+           {"ridge": (25, -21.67, 65, -20.53), "west eave": (15, -4.1, 58, -2.66),
+            "stack": (15.7, -19.1, 19.3, -14.8), "west passage": (34, .5, 58, 7.4),
+            "south deck": (84.2, -18, 102.3, -4), "northwalk": (-10, -28, -2, -9)}),
+    6300: (wall("studio"),
+           {"ridge": (12, -15.7, 97, -14.35), "east glass": (10.2, -13.39, 30.1, -8.75),
+            "west glass": (69.1, -13.39, 89.48, -8.75), "planks": (20.5, 1.2, 70.6, 6.81),
+            "stone": (30.2, 11, 72.4, 34.5), "drain": (42, 17.4, 50.6, 22.1),
+            "bridge head": (-6, 23, 1.27, 26.82), "bridge mid": (-35, 23, -27, 27.31)}),
     6629: (wall("third"),
            {"west ridge": (0, -14.65, 23, -13.57), "east ridge": (-47.6, -61, -46.55, -24),
             "former box": (-26.5, 2.25, -20.5, 8.5), "west porch": (40, -16.5, 43, -12.5),
@@ -98,9 +107,34 @@ SECTIONS = {
 }
 
 
+def yellowwood(s, t, z, cls):
+    """Verify the single tree in the Arts Court independently of the street inventory."""
+    inside = (s > 27) & (t > 8) & (s < 61) & (t < 39)
+    crown = inside & (cls >= 3) & (cls <= 5) & (z > 9) & (z < 36)
+    low = crown & (z < 15.5)
+    assert crown.sum() == 180 and low.sum() == 6
+    X, Y, u, v = wall("studio")
+    a, b = X+s*u+t*v, Y+s*v-t*u
+    x, y = round(np.median(a[low]), 1), round(np.median(b[low]), 1)
+    assert (x, y) == (-7194.1, -2343.3)
+    # Use the median stone level on this small, nearly flat court.
+    # As in tree-models/extra.py, eight reaches and six vertical
+    # slices describe the canopy. Diameter is an illustration.
+    dx, dy, h = a[crown]-x, b[crown]-y, z[crown]-7.71
+    r = np.hypot(dx, dy)
+    sector = ((np.arctan2(dy, dx)*4/np.pi + .5)//1) % 8
+    reach = [np.percentile(r[sector == k], 92) for k in range(8)]
+    top, bottom = np.percentile(h, [99.5, 8])
+    bins = np.linspace(bottom, top, 7)
+    slices = [r[(h >= l) & (h <= u)] for l, u in zip(bins, bins[1:])]
+    wide = np.array([np.percentile(q, 85) if len(q) > 5 else 0 for q in slices])
+    profile = [top, bottom, *(2*p for p in reach), *(20*wide/wide.max())]
+    assert np.rint(profile).tolist() == [23, 9, 17, 19, 21, 22, 18, 24, 20, 24, 13, 19, 20, 19, 16, 16]
+
+
 def check(i, s, t, z, roof, base, cls, footprint):
     from shady_roofs import (sixth, seventh, eighth, flex, classroom, admissions, green,
-                             beehive, beginners, kindergarten, second, third, fourth, fifth)
+                             beehive, beginners, kindergarten, second, third, fourth, fifth, arts)
     studies = {6185: second, 6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
                6443: classroom, 6445: sixth, 6458: kindergarten, 6592: green}
     if i == 6421:
@@ -117,6 +151,10 @@ def check(i, s, t, z, roof, base, cls, footprint):
         over = plant & strip & (t >= -35.97) & (t < -17.25) & (z > base + 6)
         assert over.sum() == 212 and z[over].min() > base + 21
         return fifth(s, t, z, roof, footprint)
+    if i == 6300:
+        yellowwood(s, t, z, cls)
+    if i in (6300, 6453):
+        return arts(i, s, t, z, roof, footprint)
     if i == 6629:
         return third(s, t, z, roof, footprint)
     if i == 6489:
@@ -190,6 +228,13 @@ def samples(i, name, z, base, roof):
         sample = roof if name.endswith("ridge") or name == "skylight" else (z > 10) & (z < 15)
     elif i == 6421:
         sample = roof if name in ("south ridge", "light", "eave", "north light") else abs(z - base) < 3
+    elif i in (6300, 6453):
+        if name == "stack":
+            sample = roof & (z > base + 31)
+        elif name.endswith("glass") or name in ("ridge", "west eave"):
+            sample = roof
+        else:
+            sample = (z > 6.35) & (z < 8.95)
     elif i == 6629:
         if name.endswith("ridge") or name == "former box":
             sample = roof

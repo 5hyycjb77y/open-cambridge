@@ -1,3 +1,4 @@
+import { chair } from "./chair.mjs";
 // Court paving, the two wells beside the main entrance and the raised
 // wooden walk on the far side of the sixth-grade building.
 import { pivot } from "../../neighborhood-joinery.mjs";
@@ -137,30 +138,6 @@ export function backSteps(f, p) {
     0xafa996,
   );
 }
-// The large red chair stands next to the tree at the west edge of the
-// brick court. Set the back at a rake and round off the top of the boards.
-function chair(f, p) {
-  const x = -10.35,
-    z = 19.24;
-  const q = pivot(p, x, z, 1.31, ground(f, x, z)),
-    red = 0xb6362a,
-    shadow = 0x8b2b23;
-  for (const a of [-1, 1]) {
-    q.box(a * 1.653, -0.152, 1.346, 0.31, 3.03, 0.367, red);
-    const side = pivot(q, a * 1.482, 0, Math.PI / 2);
-    rail(side, -1.631, 1.921, 2.267, 0.093, 0, 0.429, 0.252, shadow);
-    rail(side, -1.671, 1.965, 1.601, 1.127, 0, 0.238, 0.24, red);
-    q.box(a * 1.664, 2.829, 0.093, 0.734, 0.175, 3.974, red);
-  }
-  q.box(0, 2.596, -1.536, 3.959, 0.228, 0.268, shadow);
-  for (let j = 0; j < 9; j++) q.box(0, 1.213 + 0.093 * j, -1.361 + 0.355 * j, 3.193, 0.143, 0.333, red);
-  for (let i = -3; i <= 3; i++) {
-    const h = 5.75 - 0.069 * i * i;
-    const side = pivot(q, i * 0.43, -1.178, Math.PI / 2);
-    rail(side, 0, 1.143, (h - 1.143) * 0.353, h, 0, 0.178, 0.397, i % 2 === 0 ? red : 0xb23229);
-  }
-}
-
 export function court(f, p, y) {
   for (const x of [2.86, f.w - 2.86]) {
     p.box(x, y - 0.163, 1.523, 4.754, 1.445, 2.276, 0xa16c39);
@@ -225,5 +202,5 @@ export function court(f, p, y) {
   ]) {
     p.box(x, ground(f, x, z) - 0.247, z, 3.49, 1.448, 1.75, 0xc1b7aa, 0, a);
   }
-  chair(f, p);
+  chair(pivot(p, -10.35, 19.24, 1.31, ground(f, -10.35, 19.24)), 0xb6362a, 0x8b2b23, 0xb23229);
 }

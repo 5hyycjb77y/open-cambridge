@@ -203,4 +203,9 @@ export const sources = {
     "Shady Hill School · Grade III boat",
     "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271786.JPG",
   ],
+  6453: [
+    "Shady Hill School · Arts Courtyard",
+    "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271930.JPG",
+  ],
+  6300: ["Machado Silvetti · Shady Hill School", "https://www.machado-silvetti.com/shady-hill-school"],
 };

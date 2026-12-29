@@ -27,16 +27,19 @@ import source from "./civic/snapshot.json" with { type: "json" };
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
 const hospitalNeighbors = [];
-let fieldShed;
+const courtNeighbor = [];
+let fieldShed, shopShell;
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
     const { B, P, streets, water } = await readCity();
     fieldShed = B.find((b) => b[4] === 657);
+    courtNeighbor.push(...B.filter((b) => b[4] === 6393));
     hospitalNeighbors.push(...B.filter((b) => b[4] === 1095 || b[4] === 7916));
     const rows = B.filter((b) => studies[b[4]]);
     await Promise.all(rows.filter((b) => b[6]).map((b) => ensureTiles(b.box[0], b.box[1])));
-    const { houses } = shellInputs(rows, 1e5, 1e5);
+    const { houses } = shellInputs(rows.concat(courtNeighbor), 1e5, 1e5);
+    shopShell = houses.find((h) => h.row === 6393)?.model;
     const models = new Map(houses.map((h) => [h.row, h.model]));
     const terrain = createTerrain(JSON.parse(read("data/terrain.json")), water);
     const byRow = new Map(rows.map((b) => [b[4], b]));
@@ -142,6 +145,7 @@ test("terrain, mobile detail and distance retain valid shapes and bounded orname
   const tops = {
     3438: 8.5, // plaza railings
     6089: 63.11, // tower parapet
+    6453: 34.31, // stack over the north end of 516
     6629: 22.83, // mast at the Grade III deck
     8517: 27.57, // chimney
     9581: 30.6, // mechanical equipment
@@ -963,7 +967,11 @@ test("Moses keeps the western wall returns and the Harvard fence jog specific to
 });
 
 function checkApproaches(row, paths, outside, landings, select = (f) => f.walkLevel) {
-  const walls = createWalls([...rows.values()].map(({ b }) => b).concat(row === 8160 ? hospitalNeighbors : []));
+  const walls = createWalls(
+    [...rows.values()]
+      .map(({ b }) => b)
+      .concat(row === 8160 ? hospitalNeighbors : row === 6300 ? courtNeighbor : []),
+  );
   for (const grade of [false, true])
     for (const mobile of [true, false]) {
       const { f } = trace(row, 35, mobile, grade).find((d) => select(d.f));
@@ -3015,4 +3023,162 @@ test("The ramps and courtyard at 502 stay open, and the west path stops before t
     [[4.53, 0.521, 0.642]],
     (f) => f.walkLevel && f.w < 10,
   );
+});
+
+test("Arts Court joins all three paths from Grade VIII, the lot and the narrow side of the Shop", () => {
+  assert.equal(courtNeighbor.length, 1);
+  // Use the same north wall axes as the deck and the old survey.
+  const route = (path) => path.map(([x, z, ...rest]) => [x + 1.034, z + 0.766, ...rest]);
+  const paths = [
+    [
+      [-78, 26.49],
+      [-67.61, 26.49],
+      [-54.56, 26.392],
+      [-34, 24.907],
+      [-16, 24.74],
+      [13, 24.74],
+      [23.39, 16.88],
+      [38.7, 18.76],
+      [49.34, 13.8],
+      [49.34, 2.26],
+    ],
+    [
+      [28.3, 86],
+      [28.3, 67],
+      [28.3, 54.4],
+      [25.689, 54.4],
+      [28.3, 54.4],
+      [28.3, 38.52],
+      [28.3, 19],
+      [27.3, 5.5],
+      [21.37, 3.78],
+    ],
+    [
+      [77, 3],
+      [64.67, 3.51],
+      [64.67, 26],
+      [58.32, 30],
+      [37.56, 22.54],
+      [19, 6.4],
+      [10.88, 12.23],
+    ],
+    [
+      [113, 3.37],
+      [102, 3.34],
+      [86, 3.72],
+      [73, 3.76],
+      [52, 3.602],
+      [48.96, 2.1],
+    ],
+  ];
+  checkApproaches(
+    6300,
+    paths.map(route),
+    route([
+      [-78, 26.49],
+      [-61.54, 23.54],
+      [-56, 21.52],
+      [-42, 30],
+      [-8, 28.27],
+      [0.019, 13],
+      [12, 42],
+      [81.36, 19],
+      [40, 44],
+      [26, 82],
+      [113, 3.37],
+    ]),
+    route([
+      [21.37, 3.78, 1.61],
+      [49.34, 2.26, 1.61],
+    ]),
+  );
+});
+
+test("514 and 516 keep their measured walls, roof lights, display windows and the two-storey glass corner", () => {
+  for (const n of [6300, 6453]) {
+    const { study, model, display } = rows.get(n);
+    assert.notEqual(model, display);
+    assert.equal(model.index.length, 48);
+    const changed = { ...model, vertices: Array.from(model.vertices) };
+    changed.vertices[0] += 0.167;
+    assert.equal(study.displayShape(changed, dimensions(model)), changed);
+  }
+  for (const [dist, mobile] of [
+    [24, false],
+    [18, true],
+    [154, true],
+    [360, false],
+  ]) {
+    const { form, glass } = trace(6300, dist, mobile).find(({ f }) => f.front);
+    const lights = form.filter(([, , c]) => c === 0x526770);
+    assert.equal(lights.length, 6);
+    for (const [pts] of lights)
+      for (const [x, y, z] of pts) {
+        assert.ok(x >= 10.976 && x <= 90.433 && (x <= 31.448 || x >= 69.44));
+        assert.ok(Math.abs(y - (11.877 + 0.00081 * x - 0.409 * z)) < 0.55 && y > 15);
+      }
+    const ends = glass.filter((a) => a[5] === 8 && Math.abs(a[7]) > 1.56).sort(([x], [y]) => x - y);
+    assert.deepEqual(
+      ends.map((a) => Math.sign(a[7])),
+      [-1, 1, -1, 1],
+    );
+    assert.ok(ends[0][0] < 8.62 && ends[1][0] > 22.295 && ends[2][0] < 71.579 && ends[3][0] > 85.256);
+    const music = trace(6453, dist, mobile),
+      west = music.find(({ f }) => f.front);
+    assert.ok(west.box.some(([x, y, z, w, h]) => Math.abs(x - 16.757) < 0.01 && Math.abs(y + h - 34.297) < 0.002));
+    const south = music.find(({ f }) => f.bearing > 166 && f.bearing < 167);
+    const turn = (wall, depth) =>
+      wall.glass.filter((a) => a[5] === 5 && Math.abs(a[2] - depth) < 0.01).map(([, y]) => Math.round(y * 10) / 10);
+    assert.deepEqual(turn(west, 1.343), [4, 4, 4, 4, 12.4, 12.4, 12.4, 12.4]);
+    assert.deepEqual(turn(south, 1.354), [4, 4, 4, 12.4, 12.4]);
+  }
+});
+
+test("the bridge replaces just the two surveyed Arts Court paths, only with its Studio", () => {
+  const { fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[6300, studies[6300]]]);
+  const found = fences.filter(([id, k, , path]) => stationWork(sites, id, k, path));
+  assert.deepEqual(
+    found.map((q) => q[0]),
+    [16786, 16787],
+  );
+  for (const [id, k, , path] of found) {
+    for (const alt of [new Map(), new Map([[6453, studies[6453]]]), new Map([[6300, studies[6453]]])])
+      assert.ok(!stationWork(alt, id, k, path));
+    assert.ok(!stationWork(sites, id, "WALL", path));
+    assert.ok(!stationWork(sites, id, k, path.slice(2)));
+    assert.ok(!stationWork(sites, id, k, path.with(-1, path.at(-1) + 1)));
+  }
+});
+
+test("the planks return to the three inside corners of the loaded Illustrated Shop", () => {
+  const { vertices: v } = shopShell;
+  for (const mobile of [true, false]) {
+    const { f, form } = trace(6300, 120, mobile).find(({ f }) => f.front);
+    const { X, Y, u, v: w } = f;
+    const local = (x, y) => [(x - X) * u + (y - Y) * w, (x - X) * w - (y - Y) * u];
+    // Coordinates of the Shop in the measured Studio frame.
+    const foot = [];
+    for (let i = 0; i < v.length; i += 3) foot.push(local(v[i], v[i + 1]));
+    const planks = form.flatMap(([path, , , plane]) =>
+      plane === "plan"
+        ? path.filter(
+            ([a, y, b]) =>
+              Math.abs(y - Math.max(1.61 + 0.016 * Math.max(0, a - 1.034 - 76), f.rise(a, b) + 0.399)) < 0.17,
+          )
+        : [],
+    );
+    for (const [x, z] of [
+      [36.33, 43.85],
+      [84.71, 43.8],
+      [84.68, 9.1],
+    ]) {
+      const corner = foot.find(([a, b]) => Math.hypot(x - a, z - b) < 0.11);
+      assert.ok(corner, "Shop wall moved " + [x, z]);
+      assert.ok(
+        planks.some(([a, , b]) => Math.hypot(corner[0] - a, corner[1] - b) < 0.15),
+        "open board end " + corner,
+      );
+    }
+  }
 });
