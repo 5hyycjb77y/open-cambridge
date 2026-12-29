@@ -1,3 +1,11 @@
+import { cambridgeClock } from "../traffic/model.mjs";
+
+// The shared traffic clock resolves the time zone to whole seconds.
+// Keep the same instant's fraction for a smooth walking pose.
+export function localSeconds(instant) {
+  return cambridgeClock(instant).minute * 60 + new Date(instant).getMilliseconds() / 1000;
+}
+
 // Synthetic weekdays in local feet. The ACS counts *usual* modes. The
 // likelihood of going out and the timing are model inputs, see DAILY-LIFE.md.
 export const population = 121203;

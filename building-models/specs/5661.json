@@ -1,0 +1,948 @@
+{
+ "address": "363 Windsor St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5661,
+ "lot": "79-81",
+ "building_id": "451-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765740.9365169881,
+   2960154.678077284
+  ],
+  "x_axis_deg": 164.78806750127896,
+  "z0_navd88_ft": 10.957983333333438
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/193892.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:57:45 GMT",
+    "sha256": "3dda08becdc35e58d9e1e52f31159a0738f56a1a48bc5c8f42f21db3599599ac"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/193892",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1070"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1003,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.98,
+   "over_3ft": 0.02,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1003,
+   "covered": 1.0,
+   "median_ft": 0.61,
+   "bias_ft": -0.57,
+   "within_1ft": 0.661,
+   "over_3ft": 0.031
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1369,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 53,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "363 Windsor St",
+  "notes": [
+   "Match: the number 363 is beside the door in the photo. The laser and City outline show the same front gable, the wider flat-roofed rear block with its angled right corner, and the front steps at the left.",
+   "Photo: https://housing.crschmidt.net/prop-images/193892.jpg, SHA-256 3dda08becdc35e58d9e1e52f31159a0738f56a1a48bc5c8f42f21db3599599ac.",
+   "The photo has about 10 percent vertical stretch, which the kit camera cannot represent, so no camera is saved. An outside camera with that stretch was solved from three roof points and one rear corner in the laser, the foot of the front right corner, two wall corners and level trim lines. The five corners fit within 0.6, 5.3, 9.7, 5.9 and 1.9 px at 1600 px. With the ground corner left out, a 1.1 stretch still puts it within 0.2 ft. The door then measures 3.0 by 6.6 ft.",
+   "All front openings, the front bay and the entry were placed in feet from that camera."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not visible, apart from the angled right corner of the rear block. They are left plain. Their windows are unseen, not known to be absent.",
+   "The front bay is not in the City outline and has no laser returns. Its depth, 2.1 ft, assumes its sides stand at 45 degrees.",
+   "The hood brackets and trim are simplified. The left stair rail is mostly hidden and is a guess.",
+   "The wall between the two rails and the fence in front are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.9,
+    11.2,
+    27.9
+   ],
+   "A.fr": [
+    -29.9,
+    -11.8,
+    26.1
+   ],
+   "A.bl": [
+    5.8,
+    11.2,
+    27.9
+   ],
+   "A.br": [
+    5.8,
+    -11.8,
+    26.1
+   ],
+   "A.r0": [
+    -29.9,
+    0.8,
+    37.3
+   ],
+   "A.r1": [
+    5.8,
+    0.8,
+    37.3
+   ],
+   "B.fl": [
+    5.8,
+    11.2,
+    23.3
+   ],
+   "B.fr": [
+    5.8,
+    -11.8,
+    23.3
+   ],
+   "B.bl": [
+    29.6,
+    11.2,
+    21.7
+   ],
+   "B.br": [
+    29.6,
+    -11.8,
+    21.7
+   ],
+   "B.r0": [
+    12.9,
+    -11.8,
+    24.5
+   ],
+   "B.r1": [
+    12.9,
+    11.2,
+    24.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -29.3,
+     5.2,
+     -10.9,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.005,
+       -0.912,
+       38.05
+      ],
+      [
+       0.006,
+       0.904,
+       36.86
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     0.3,
+     1.3,
+     1.3
+    ],
+    "note": "gable roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      5.2,
+      11.1
+     ],
+     [
+      22.2,
+      11.1
+     ],
+     [
+      22.2,
+      10.3
+     ],
+     [
+      28.8,
+      10.3
+     ],
+     [
+      28.8,
+      -12.3
+     ],
+     [
+      22.2,
+      -12.3
+     ],
+     [
+      22.2,
+      -13.5
+     ],
+     [
+      6.9,
+      -13.5
+     ],
+     [
+      5.2,
+      -11.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       24.03
+      ],
+      [
+       -0.371,
+       0,
+       31.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "note": "flat roof that slopes down at the back, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front bay",
+    "area": [
+     [
+      -29.0,
+      1.3
+     ],
+     [
+      -29.3,
+      1.3
+     ],
+     [
+      -31.400000000000002,
+      -0.85
+     ],
+     [
+      -31.400000000000002,
+      -5.6
+     ],
+     [
+      -29.3,
+      -8.0
+     ],
+     [
+      -29.0,
+      -8.0
+     ]
+    ],
+    "top": 12.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front bay roof",
+    "area": [
+     [
+      -29.0,
+      2.1
+     ],
+     [
+      -29.3,
+      2.1
+     ],
+     [
+      -32.2,
+      -0.5299999999999999
+     ],
+     [
+      -32.2,
+      -5.92
+     ],
+     [
+      -29.3,
+      -8.8
+     ],
+     [
+      -29.0,
+      -8.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       26.2
+      ],
+      [
+       0.15,
+       -0.35,
+       18.5
+      ],
+      [
+       0.15,
+       0.35,
+       20.85
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 12.7,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay cornice",
+    "area": [
+     [
+      -29.0,
+      1.9
+     ],
+     [
+      -29.3,
+      1.9
+     ],
+     [
+      -32.0,
+      -0.61
+     ],
+     [
+      -32.0,
+      -5.84
+     ],
+     [
+      -29.3,
+      -8.6
+     ],
+     [
+      -29.0,
+      -8.6
+     ]
+    ],
+    "z": [
+     12.2,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay sill",
+    "area": [
+     [
+      -29.0,
+      1.3800000000000001
+     ],
+     [
+      -29.3,
+      1.3800000000000001
+     ],
+     [
+      -31.48,
+      -0.818
+     ],
+     [
+      -31.48,
+      -5.632
+     ],
+     [
+      -29.3,
+      -8.08
+     ],
+     [
+      -29.0,
+      -8.08
+     ]
+    ],
+    "z": [
+     4.55,
+     4.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper left window",
+    "wall": "front",
+    "at": -29.3,
+    "box": [
+     6.2,
+     9.95,
+     17.25,
+     20.85
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper middle window",
+    "wall": "front",
+    "at": -29.3,
+    "box": [
+     -1.0,
+     2.8,
+     15.2,
+     20.95
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper right window",
+    "wall": "front",
+    "at": -29.3,
+    "box": [
+     -8.05,
+     -4.65,
+     15.25,
+     21.0
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "attic window",
+    "wall": "front",
+    "at": -29.3,
+    "box": [
+     -1.65,
+     3.2,
+     25.5,
+     30.0
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay middle window",
+    "wall": "front",
+    "at": -31.400000000000002,
+    "box": [
+     -5.05,
+     -1.5,
+     4.95,
+     10.5
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay left window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.85,
+     0.85,
+     5.0,
+     10.5
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "turn": [
+     -30.35,
+     0.23,
+     -44.32596310201552
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay right window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.9,
+     0.9,
+     5.0,
+     10.5
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "turn": [
+     -30.35,
+     -6.8,
+     -318.81407483429035
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable vent",
+    "wall": "front",
+    "at": -29.3,
+    "box": [
+     0.1,
+     1.2,
+     31.65,
+     33.2
+    ],
+    "trim": "none",
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right corner upper window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.05,
+     1.05,
+     15.9,
+     21.4
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "turn": [
+     6.05,
+     -12.3,
+     -324.6887865603668
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right corner lower window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.05,
+     1.05,
+     5.7,
+     11.2
+    ],
+    "trim": "casing",
+    "grid": [
+     0,
+     0
+    ],
+    "turn": [
+     6.05,
+     -12.3,
+     -324.6887865603668
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -29.3,
+    "box": [
+     6.45,
+     9.45,
+     2.95,
+     9.55
+    ],
+    "glass_from": 0.78,
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry side board left",
+    "area": [
+     -29.48,
+     -29.2,
+     10.55,
+     11.6
+    ],
+    "z": [
+     2.3,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry side board right",
+    "area": [
+     -29.48,
+     -29.2,
+     4.75,
+     5.4
+    ],
+    "z": [
+     2.3,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry head board",
+    "area": [
+     -29.48,
+     -29.2,
+     4.75,
+     11.6
+    ],
+    "z": [
+     10.3,
+     11.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket left",
+    "area": [
+     -30.400000000000002,
+     -29.3,
+     11.1,
+     11.6
+    ],
+    "z": [
+     9.3,
+     11.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket right",
+    "area": [
+     -30.400000000000002,
+     -29.3,
+     4.75,
+     5.25
+    ],
+    "z": [
+     9.3,
+     11.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -30.8,
+     -29.2,
+     4.4,
+     12.2
+    ],
+    "z": [
+     11.6,
+     12.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood roof",
+    "area": [
+     -31.0,
+     -29.2,
+     4.2,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       24.9
+      ],
+      [
+       0,
+       -0.5,
+       18.7
+      ],
+      [
+       0,
+       0.5,
+       10.4
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 12.3,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -32.0,
+     -29.3,
+     3.4,
+     11.1
+    ],
+    "z": [
+     "ground",
+     2.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -32.0,
+    "z": 2.2,
+    "span": [
+     3.4,
+     11.1
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "material": "metal",
+    "line": [
+     [
+      -32.0,
+      3.6,
+      2.2
+     ],
+     [
+      -34.8,
+      3.6,
+      -0.1
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail right",
+    "material": "metal",
+    "line": [
+     [
+      -29.4,
+      3.6,
+      2.2
+     ],
+     [
+      -32.0,
+      3.6,
+      2.2
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "material": "metal",
+    "line": [
+     [
+      -32.0,
+      10.9,
+      2.2
+     ],
+     [
+      -34.8,
+      10.9,
+      -0.1
+     ]
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -29.42,
+     -28.95,
+     -11.02,
+     -10.55
+    ],
+    "z": [
+     2.2,
+     24.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -29.42,
+     -28.95,
+     12.05,
+     12.52
+    ],
+    "z": [
+     2.2,
+     24.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#4a5b6b",
+   "trim": "#e4e6ea",
+   "frame": "#e4e6ea",
+   "door": "#b5383c",
+   "roof": "#77736e",
+   "brick": "#6b4a42",
+   "metal": "#26282b",
+   "concrete": "#a9a296"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "front bay",
+    "z": [
+     4.7,
+     13
+    ],
+    "color": "#e4e6ea"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#a9a296"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.5
+    ],
+    "color": "#8b867e"
+   }
+  ],
+  "blank": [
+   "left A",
+   "back A",
+   "left B",
+   "back B",
+   "right A",
+   "right B"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

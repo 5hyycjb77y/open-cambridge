@@ -1,0 +1,999 @@
+{
+ "address": "117-119 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5435,
+ "lot": "25-98",
+ "building_id": "480-37",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768655.0378430032,
+   2959961.3354004556
+  ],
+  "x_axis_deg": 80.15189600811475,
+  "z0_navd88_ft": 21.98158333333311
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1335.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:43:56 GMT",
+    "sha256": "1245581aa6e6d8f1ed4a2d5009c1b267bb0506a1cf751bdb00fedef7b1e2f2b6"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1335",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3256"
+     ],
+     [
+      "Year Built",
+      "1920"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 985,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.01,
+   "within_1ft": 0.995,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 985,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": 0.25,
+   "within_1ft": 0.996,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1174,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 52,
+   "guess": 38
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6202298414556744,
+    -1.3781670920893794,
+    1.8019290886563275,
+    -44.757216777719044,
+    19.699280029910305,
+    4.984076292517496,
+    1258.3460288720626
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.5654890838518485,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "117-119 Spring St",
+  "notes": [
+   "Match: the photo shows a three-story flat-roofed shingled house with a wide eave on a corner lot. The laser has a flat roof at 32 ft with a beveled eave at 31 ft on a 27 by 47 ft outline. With the camera set by the roof corners and wall corners, the window sills on each floor come out level across the front within about 0.3 ft.",
+   "Camera: two eave corners from the laser, one ground corner from the laser ground and three wall corners. The front right eave corner misses by about 13 pixels of 1300, about 0.4 ft.",
+   "The left wall is seen at a very shallow angle. Its twelve windows were placed in feet by projecting the photo onto the wall. Heights are good to about 0.5 ft, positions along the wall to about 1 ft. Each column and floor was averaged to one position, and all are drawn 2.4 ft wide."
+  ],
+  "unresolved": [
+   "No photo shows the right and back walls. Their windows are guesses.",
+   "The photo cuts off the top left of the front. A small third-floor window may be above the frame, over the two small windows below.",
+   "The stone foundation is seen on the front and the front end of the left wall. It is carried around the other walls as a guess.",
+   "The open entry is dark. Its depth, the inner door and the number of steps are guesses. Five treads show.",
+   "The front left basement window runs off the bottom of the photo. Its sill is a guess. Leaves cover the head of one third-floor window.",
+   "The laser shows two narrow groups of returns at 36.5 ft and a box at 33 to 34 ft on the roof. They are drawn as two chimneys and a hatch. No photo shows them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.6,
+    13.7,
+    31.9
+   ],
+   "A.fr": [
+    -23.6,
+    -14.3,
+    31.9
+   ],
+   "A.bl": [
+    19.9,
+    13.7,
+    31.9
+   ],
+   "A.br": [
+    19.9,
+    -14.3,
+    31.9
+   ],
+   "B.fl": [
+    19.9,
+    13.7,
+    31.8
+   ],
+   "B.fr": [
+    19.9,
+    -8.8,
+    31.8
+   ],
+   "B.bl": [
+    24.4,
+    13.7,
+    31.3
+   ],
+   "B.br": [
+    24.4,
+    -8.8,
+    31.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1204,
+      150,
+      -24.6,
+      -14.9,
+      31.1
+     ],
+     [
+      38,
+      514,
+      24.7,
+      14.8,
+      30.6
+     ],
+     [
+      1339,
+      1169,
+      -23.1,
+      -13.6,
+      -0.5
+     ]
+    ],
+    "edges": [
+     [
+      373,
+      74,
+      335,
+      1114,
+      -23.1,
+      13.2
+     ],
+     [
+      1163,
+      185,
+      1335,
+      1163,
+      -23.1,
+      -13.6
+     ],
+     [
+      74,
+      492,
+      10,
+      1083,
+      23.5,
+      13.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -23.1,
+      -13.6
+     ],
+     [
+      18.4,
+      -13.6
+     ],
+     [
+      18.4,
+      -7.3
+     ],
+     [
+      23.5,
+      -7.3
+     ],
+     [
+      23.5,
+      13.2
+     ],
+     [
+      -23.1,
+      13.2
+     ]
+    ],
+    "base": 11.15,
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.95
+      ],
+      [
+       0.3,
+       0,
+       38.55
+      ],
+      [
+       -0.3,
+       0,
+       38.55
+      ],
+      [
+       0,
+       -0.42,
+       37.3
+      ],
+      [
+       0,
+       0.3,
+       35.85
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1.4,
+    "note": "flat roof with a beveled edge, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A lower",
+    "area": [
+     [
+      -23.1,
+      -13.6
+     ],
+     [
+      18.4,
+      -13.6
+     ],
+     [
+      18.4,
+      -7.3
+     ],
+     [
+      23.5,
+      -7.3
+     ],
+     [
+      23.5,
+      13.2
+     ],
+     [
+      -23.1,
+      13.2
+     ],
+     [
+      -23.1,
+      4.75
+     ],
+     [
+      -15,
+      4.75
+     ],
+     [
+      -15,
+      -0.5
+     ],
+     [
+      -23.1,
+      -0.5
+     ]
+    ],
+    "top": 30.5,
+    "material": "shingle",
+    "note": "same outline with the open entry cut in; the depth of the entry is a guess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "eave",
+    "area": [
+     [
+      -24.7,
+      -15.1
+     ],
+     [
+      19.8,
+      -15.1
+     ],
+     [
+      19.8,
+      -8.7
+     ],
+     [
+      24.8,
+      -8.7
+     ],
+     [
+      24.8,
+      14.8
+     ],
+     [
+      -24.7,
+      14.8
+     ]
+    ],
+    "base": 30.7,
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.75
+      ],
+      [
+       0.3,
+       0,
+       38.349999999999994
+      ],
+      [
+       -0.3,
+       0,
+       38.349999999999994
+      ],
+      [
+       0,
+       -0.42,
+       37.099999999999994
+      ],
+      [
+       0,
+       0.3,
+       35.65
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -0.1,
+     3.2,
+     -3.1,
+     -0.2
+    ],
+    "z": [
+     31,
+     36.5
+    ],
+    "material": "brick",
+    "note": "11 returns at 36.3 to 36.7 ft; brick is a guess",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     15.4,
+     16.6,
+     -3.6,
+     -1.9
+    ],
+    "z": [
+     31,
+     36.4
+    ],
+    "material": "brick",
+    "note": "3 returns at 36.2 to 36.5 ft; brick is a guess",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof hatch",
+    "area": [
+     10.3,
+     12.9,
+     -0.3,
+     2.1
+    ],
+    "z": [
+     31,
+     33.5
+    ],
+    "material": "metal",
+    "note": "returns from 32.4 to 34.1 ft; likely a hatch or skylight",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry casing left",
+    "area": [
+     -23.220000000000002,
+     -23.05,
+     4.75,
+     5.3
+    ],
+    "z": [
+     -1.5,
+     11.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry casing right",
+    "area": [
+     -23.220000000000002,
+     -23.05,
+     -1.0,
+     -0.5
+    ],
+    "z": [
+     -1.5,
+     11.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry casing top",
+    "area": [
+     -23.220000000000002,
+     -23.05,
+     -1.0,
+     5.3
+    ],
+    "z": [
+     11.15,
+     11.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry shelf",
+    "area": [
+     -23.700000000000003,
+     -23.05,
+     -1.6,
+     5.6
+    ],
+    "z": [
+     11.75,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -18.8,
+    "z": 3.6,
+    "span": [
+     -0.47,
+     4.72
+    ],
+    "count": 7,
+    "run": 0.65,
+    "material": "deck",
+    "note": "five treads show; the count is an estimate",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -18.8,
+     -14.95,
+     -0.5,
+     4.75
+    ],
+    "z": [
+     "ground",
+     3.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "basement window 1",
+    "wall": "front",
+    "at": -23.1,
+    "box": [
+     7.7,
+     10.5,
+     0.9,
+     3.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -11.0,
+     -8.6,
+     25.4,
+     29.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -4.6,
+     -2.2,
+     25.4,
+     29.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 3",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     1.6,
+     4.0,
+     25.4,
+     29.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 4",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     14.4,
+     16.8,
+     25.4,
+     29.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 5",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -11.0,
+     -8.6,
+     16,
+     20.2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 6",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -4.6,
+     -2.2,
+     16,
+     20.2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 7",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     1.6,
+     4.0,
+     16,
+     20.2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 8",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     14.4,
+     16.8,
+     16,
+     20.2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 9",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -11.0,
+     -8.6,
+     6.2,
+     10.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 10",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -4.6,
+     -2.2,
+     6.2,
+     10.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 11",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     1.6,
+     4.0,
+     6.2,
+     10.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall 12",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     14.4,
+     16.8,
+     6.2,
+     10.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "right guess 1",
+    "wall": "right",
+    "at": -13.6,
+    "centers": [
+     -17,
+     -8,
+     1,
+     10
+    ],
+    "width": 2.4,
+    "z": [
+     6.2,
+     10.7
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 1",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -2,
+     8
+    ],
+    "width": 2.4,
+    "z": [
+     6.2,
+     10.7
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right guess 2",
+    "wall": "right",
+    "at": -13.6,
+    "centers": [
+     -17,
+     -8,
+     1,
+     10
+    ],
+    "width": 2.4,
+    "z": [
+     16,
+     20.2
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 2",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -2,
+     8
+    ],
+    "width": 2.4,
+    "z": [
+     16,
+     20.2
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right guess 3",
+    "wall": "right",
+    "at": -13.6,
+    "centers": [
+     -17,
+     -8,
+     1,
+     10
+    ],
+    "width": 2.4,
+    "z": [
+     25.4,
+     29.1
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 3",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -2,
+     8
+    ],
+    "width": 2.4,
+    "z": [
+     25.4,
+     29.1
+    ],
+    "trim": "none",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#8e9896",
+   "trim": "#eceef0",
+   "frame": "#e8eaec",
+   "roof": "#8d8d8c",
+   "stone": "#b3a78d",
+   "deck": "#59636a",
+   "brick": "#8a5a4a",
+   "metal": "#a9abad"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      754,
+      37,
+      831,
+      187
+     ],
+     [
+      942,
+      105,
+      1015,
+      261
+     ],
+     [
+      1058,
+      160,
+      1126,
+      303
+     ],
+     [
+      773,
+      327,
+      865,
+      524
+     ],
+     [
+      978,
+      391,
+      1061,
+      564
+     ],
+     [
+      1103,
+      425,
+      1179,
+      578
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      519,
+      247,
+      610,
+      359
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A lower",
+    "px": [
+     [
+      522,
+      668,
+      624,
+      788
+     ],
+     [
+      1132,
+      1047,
+      1227,
+      1154
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A lower",
+    "px": [
+     [
+      1019,
+      729,
+      1114,
+      921
+     ],
+     [
+      1154,
+      738,
+      1241,
+      921
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "trim": "none"
+   },
+   "front A window 7": {
+    "grid": [
+     3,
+     3
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A lower",
+    "z": [
+     -5,
+     3.45
+    ],
+    "color": "#b3a78d"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left A lower"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

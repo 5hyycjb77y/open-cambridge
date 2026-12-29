@@ -1,0 +1,1057 @@
+{
+ "address": "6 West St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5367,
+ "lot": "108-58",
+ "building_id": "485-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763213.7938441889,
+   2959902.328086468
+  ],
+  "x_axis_deg": -115.69335160983003,
+  "z0_navd88_ft": 23.392341666666653
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0159/100_0005_159159.JPG",
+    "taken": "2025-12-10",
+    "server_date": "Wed, 10 Dec 2025 15:49:46 GMT",
+    "sha256": "b7fa4e2f09b80ff68603c6dce82378e8e26fcda8d2580e84c3602a9633c5dff0"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0159/100_0006_159161.JPG",
+    "taken": "2025-12-10",
+    "server_date": "Wed, 10 Dec 2025 15:49:58 GMT",
+    "sha256": "a78f35363ff92cf208ff689dcce6c5ba07de56c00b60500c7be4fbb45da39204"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6905",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2343"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1330,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.02,
+   "within_1ft": 0.932,
+   "over_3ft": 0.061,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1330,
+   "covered": 1.0,
+   "median_ft": 0.99,
+   "bias_ft": 0.93,
+   "within_1ft": 0.505,
+   "over_3ft": 0.071
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 915,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 61,
+   "guess": 26
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.8356794876473058,
+    -1.2986526108094885,
+    1.6183791337876037,
+    -49.3081118065731,
+    24.87228975318978,
+    5.119372732149133,
+    1219.2533908562891
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.136769393436172,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "6 West St",
+  "notes": [
+   "Photo taken December 10, 2025, after the 2021 laser scan. Roof, dormers and deck still fit the laser.",
+   "Match: number 6 shows on the band over the garage. One camera fits six laser corners (both main eaves, both dormer gables, both ends of the low left roof) within 10 pixels of the 1600 pixel picture. The deck, left out of the fit, lands at 5.9 ft and 8.4 ft across, against 6.2 ft in the laser and 8.5 ft on the City map."
+  ],
+  "unresolved": [
+   "The right and back walls are not visible. Their windows are guesses, and the rear steps on the City map are left out.",
+   "Left wall windows are seen nearly edge-on, so their widths are approximate, and others may be hidden.",
+   "The steps up to the front deck are hidden by its railing and are left out.",
+   "The open bay beside the garage door is drawn as a dark panel. The lattice under the deck is left out.",
+   "The ground in front of the garage door is up to a foot lower in the photo than in the laser."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.3,
+    10.6,
+    27.0
+   ],
+   "A.fr": [
+    -19.3,
+    -13.4,
+    26.2
+   ],
+   "A.bl": [
+    20.7,
+    10.6,
+    27.0
+   ],
+   "A.br": [
+    20.7,
+    -13.4,
+    26.2
+   ],
+   "A.r0": [
+    -19.3,
+    -0.8,
+    35.8
+   ],
+   "A.r1": [
+    20.7,
+    -0.8,
+    35.8
+   ],
+   "B.fl": [
+    -17.8,
+    14.1,
+    7.3
+   ],
+   "B.fr": [
+    -17.8,
+    10.6,
+    19.8
+   ],
+   "B.bl": [
+    8.7,
+    14.1,
+    7.3
+   ],
+   "B.br": [
+    8.7,
+    10.6,
+    19.8
+   ],
+   "B.r0": [
+    -17.8,
+    11.6,
+    27.6
+   ],
+   "B.r1": [
+    8.7,
+    11.6,
+    27.6
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      1438,
+      308,
+      -20.3,
+      -13.8,
+      25.73
+     ],
+     [
+      828,
+      172,
+      -20.3,
+      11,
+      25.7
+     ],
+     [
+      726,
+      55,
+      -12.6,
+      11.6,
+      34.5
+     ],
+     [
+      603,
+      283,
+      5.3,
+      11.6,
+      34.5
+     ],
+     [
+      511,
+      551,
+      8.9,
+      15.1,
+      21.8
+     ],
+     [
+      650,
+      350,
+      -14.6,
+      15.1,
+      21.7
+     ]
+    ],
+    "edges": [
+     [
+      1391,
+      332,
+      1465,
+      886,
+      -19.2,
+      -12.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -19.2,
+      -12.6
+     ],
+     [
+      19.6,
+      -12.6
+     ],
+     [
+      19.6,
+      9.6
+     ],
+     [
+      -14,
+      9.6
+     ],
+     [
+      -14,
+      3.1
+     ],
+     [
+      -19.2,
+      3.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.796,
+       36.72
+      ],
+      [
+       0,
+       -0.82,
+       34.85
+      ]
+     ]
+    },
+    "overhang": 1.15,
+    "note": "main gable, planes fitted to laser returns; the front left corner is cut back for the entry",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper front",
+    "area": [
+     -19.2,
+     -13.9,
+     3,
+     9.6
+    ],
+    "base": 14.1,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.796,
+       36.72
+      ],
+      [
+       0,
+       -0.82,
+       34.85
+      ]
+     ]
+    },
+    "overhang": [
+     1.15,
+     0,
+     0,
+     1.15
+    ],
+    "note": "upper floors over the entry recess",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "base",
+    "area": [
+     -19.2,
+     -13.9,
+     3,
+     5.9
+    ],
+    "top": 5.9,
+    "material": "trim",
+    "roof": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left side",
+    "area": [
+     -14,
+     8.3,
+     9.4,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.748,
+       32.915
+      ]
+     ]
+    },
+    "overhang": [
+     0.6,
+     0.5,
+     1.2,
+     0
+    ],
+    "note": "lower roof along the left, plane fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle dormer",
+    "area": [
+     -10,
+     3.2,
+     1.5,
+     10.2
+    ],
+    "base": 25,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.23,
+       34.62
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0,
+     0.7,
+     0
+    ],
+    "note": "shed dormer between two gabled ones, from laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer",
+    "area": [
+     -15.3,
+     -9.6,
+     1.5,
+     10.4
+    ],
+    "base": 25,
+    "top": {
+     "planes": [
+      [
+       0.85,
+       0,
+       45.2
+      ],
+      [
+       -0.52,
+       0,
+       28.0
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0.3,
+     1.1,
+     0
+    ],
+    "note": "gabled dormer facing left, from laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer",
+    "area": [
+     2.9,
+     8.2,
+     1.5,
+     10.4
+    ],
+    "base": 25,
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       31.2
+      ],
+      [
+       -0.45,
+       0,
+       36.9
+      ]
+     ]
+    },
+    "overhang": [
+     0.3,
+     0.8,
+     1.1,
+     0
+    ],
+    "note": "gabled dormer facing left, from laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch gable",
+    "area": [
+     -19.8,
+     -13.9,
+     6.0,
+     14.0
+    ],
+    "base": 14.1,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.96,
+       28.5
+      ],
+      [
+       0,
+       0.96,
+       9.0
+      ]
+     ]
+    },
+    "overhang": [
+     0.4,
+     0,
+     0.4,
+     0.4
+    ],
+    "note": "gabled roof over the entry; left slope from laser returns, right slope and width from the photo",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -19.3,
+     -13.9,
+     3.1,
+     13.9
+    ],
+    "z": [
+     "ground",
+     6.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front deck",
+    "area": [
+     -23.7,
+     -19.2,
+     8.5,
+     17.8
+    ],
+    "z": [
+     "ground",
+     6.05
+    ],
+    "material": "deck",
+    "note": "height matches laser returns at 6.2 ft",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side deck",
+    "area": [
+     -19.2,
+     -16.2,
+     13.8,
+     17.3
+    ],
+    "z": [
+     "ground",
+     6.05
+    ],
+    "material": "deck",
+    "note": "outline from the City map",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck front rail",
+    "line": [
+     [
+      -23.6,
+      17.7,
+      6.05
+     ],
+     [
+      -23.6,
+      8.6,
+      6.05
+     ]
+    ],
+    "h": 3.5,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck right rail",
+    "line": [
+     [
+      -23.6,
+      8.6,
+      6.05
+     ],
+     [
+      -19.3,
+      8.6,
+      6.05
+     ]
+    ],
+    "h": 3.5,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail",
+    "line": [
+     [
+      -19.2,
+      8.6,
+      6.05
+     ],
+     [
+      -19.2,
+      3.3,
+      6.05
+     ]
+    ],
+    "h": 3,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck left rail",
+    "line": [
+     [
+      -23.6,
+      17.7,
+      6.05
+     ],
+     [
+      -16.3,
+      17.2,
+      6.05
+     ]
+    ],
+    "h": 3.5,
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      -23.55,
+      17.65
+     ],
+     [
+      -23.55,
+      8.65
+     ],
+     [
+      -19.3,
+      8.6
+     ],
+     [
+      -19.25,
+      3.35
+     ]
+    ],
+    "z": [
+     6,
+     9.8
+    ],
+    "d": 0.45,
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "band",
+    "area": [
+     -19.45,
+     -19.15,
+     -12.6,
+     5.7
+    ],
+    "z": [
+     4.0,
+     4.95
+    ],
+    "material": "navy",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -19.35,
+     -19.15,
+     -12.65,
+     -12.0
+    ],
+    "z": [
+     4.9,
+     24.8
+    ],
+    "material": "navy",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board entry",
+    "area": [
+     -19.35,
+     -19.15,
+     2.5,
+     3.15
+    ],
+    "z": [
+     4.9,
+     14.1
+    ],
+    "material": "navy",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry beam",
+    "area": [
+     -19.35,
+     -19.15,
+     2.5,
+     6.2
+    ],
+    "z": [
+     14.0,
+     14.6
+    ],
+    "material": "navy",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board upper left",
+    "area": [
+     -19.35,
+     -19.15,
+     9.0,
+     9.65
+    ],
+    "z": [
+     17,
+     25.6
+    ],
+    "material": "navy",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left side",
+    "area": [
+     -14.15,
+     -13.9,
+     13.25,
+     13.95
+    ],
+    "z": [
+     6.05,
+     21.8
+    ],
+    "material": "navy",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door",
+    "area": [
+     -19.45,
+     -19.15,
+     -6.3,
+     5.5
+    ],
+    "z": [
+     -1.8,
+     4.0
+    ],
+    "material": "garage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "open bay",
+    "area": [
+     -19.25,
+     -19.1,
+     -11,
+     -6.6
+    ],
+    "z": [
+     -1.5,
+     4.0
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left entry",
+    "wall": "front",
+    "at": -14,
+    "box": [
+     9.95,
+     12.75,
+     6.1,
+     12.6
+    ],
+    "glass_from": 0.72,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right entry",
+    "wall": "left",
+    "at": 3.1,
+    "box": [
+     -17.9,
+     -15.1,
+     6.1,
+     12.7
+    ],
+    "glass_from": 0.72,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sidelight",
+    "wall": "front",
+    "at": -14,
+    "box": [
+     6.7,
+     7.8,
+     6.5,
+     12.9
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "recess window",
+    "wall": "front",
+    "at": -14,
+    "box": [
+     3.4,
+     6.2,
+     7.7,
+     13
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement",
+    "note": "the railing hides its foot; it may be a glazed door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer window",
+    "wall": "left",
+    "at": 10.4,
+    "box": [
+     -13.8,
+     -10.9,
+     25.7,
+     32.6
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "note": "tall window with a round head, drawn square; seen nearly edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "back dormer window",
+    "wall": "left",
+    "at": 10.4,
+    "box": [
+     4.2,
+     7,
+     26.5,
+     31.3
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "note": "only the top shows",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle dormer window 1",
+    "wall": "left",
+    "at": 10.2,
+    "box": [
+     -7.1,
+     -3.9,
+     27,
+     30.5
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle dormer window 2",
+    "wall": "left",
+    "at": 10.2,
+    "box": [
+     -3.4,
+     -0.2,
+     27,
+     30.5
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 1",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -13,
+     -9.8,
+     6.9,
+     13.2
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "note": "seen nearly edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 2",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     4,
+     7.2,
+     8.6,
+     12.9
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "note": "seen nearly edge-on",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#cdc3bf",
+   "trim": "#3c4657",
+   "frame": "#e6e6e6",
+   "door": "#8c3b1e",
+   "roof": "#4c5057",
+   "navy": "#3c4657",
+   "deck": "#2b2d33",
+   "garage": "#d2cdc6",
+   "dark": "#26272b"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      1083,
+      113,
+      1196,
+      277
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front upper front",
+    "px": [
+     [
+      939,
+      314,
+      1063,
+      492
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1194,
+      357,
+      1378,
+      530
+     ],
+     [
+      1216,
+      619,
+      1412,
+      794
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "blank": [
+   "left left side",
+   "left middle dormer",
+   "left front dormer",
+   "left back dormer"
+  ],
+  "fill": true
+ }
+}

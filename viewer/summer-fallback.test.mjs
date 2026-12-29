@@ -1,0 +1,84 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { readCity } from "./context.js";
+import { dimensions } from "./building-geometry.mjs";
+import { cityFallback, needsFittedRoof, fittedPeak } from "./summer-fallback.mjs";
+import { houseLook } from "./house-models.mjs";
+import { districtStudy } from "./districts.mjs";
+
+// Count the covered plan area with courtyards subtracted. Integer tenths
+// give the exact reference area even on nearly collinear site boundaries.
+function footprint(b) {
+  let area=0;
+  for (const poly of b[3]) for (const [k,ring] of poly.entries()) {
+    let sum=0;
+    for (let i=0; i<ring.length; i+=2) {
+      const j=(i+2)%ring.length;
+      sum+=ring[i]*ring[j+1]-ring[j]*ring[i+1];
+    }
+    area+=(k ? -1 : 1)*Math.abs(sum)/200;
+  }
+  return area;
+}
+
+function checkCoping(b, m) {
+  const {vertices:v,index:f}=m;
+  const peak=fittedPeak(b), gpu=Float32Array.from(v);
+  let covered=0, lower=0;
+  for (let i=0;i<f.length;i+=3) {
+    const [a,c,d]=f.slice(i,i+3).map(j=>j*3);
+    if (Math.min(v[a+2],v[c+2],v[d+2])===0) continue; // original vertical walls
+    const projected=p=>((p[c]-p[a])*(p[d+1]-p[a+1])-(p[d]-p[a])*(p[c+1]-p[a+1]))/2;
+    const area=projected(v);
+    assert.ok(projected(gpu)>0,"float32 coping at "+b[4]);
+    assert.ok(area>0,"reversed or folded coping at "+b[4]);
+    covered+=area;
+    lower=Math.max(lower,peak-Math.min(v[a+2],v[c+2],v[d+2]));
+  }
+  assert.ok(lower>0 && lower<.4,"coping height at "+b[4]);
+  assert.ok(Math.abs(covered-footprint(b))<1e-5,"roof area minus courtyards at "+b[4]);
+  // A single inner vertex per contour corner. No new draw or extra solid.
+  const corners=b[3].flat().reduce((count,ring)=>count+ring.length/2,0);
+  assert.equal(v.length,6*corners*3);
+}
+
+test("all summer estimates keep survey rows, footprints, peaks and authored buildings separate", async t => {
+  t.mock.method(globalThis, "fetch", async url => new Response(readFileSync(new URL("../"+url.split("?")[0],import.meta.url))));
+  const { B }=await readCity();
+  const counts={};
+  for (const b of B) {
+    const study=districtStudy(b);
+    const m=cityFallback(b,study);
+    if (b[6] || houseLook(b)) {
+      assert.equal(m, null, "preserve the supplied building at "+b[4]);
+      assert.equal(fittedPeak(b), undefined);
+    }
+    if (!m) continue;
+    assert.equal(b[2],"BLDG");
+    assert.ok(!b[6]);
+    assert.ok(m.vertices.every(Number.isFinite));
+    assert.ok(m.index.every(i=>i>=0 && i*3<m.vertices.length));
+    const form = m.form ?? "study";
+    counts[form]=(counts[form]||0)+1;
+    if (form==="inset") checkCoping(b,m);
+    if (!needsFittedRoof(b)) continue;
+    assert.ok(!study);
+    assert.ok(Math.abs(dimensions(m).h-(b[1]||fittedPeak(b)))<.02, "peak "+b[4]);
+    const [w,s,e,n]=b.box;
+    for (let i=0;i<m.vertices.length;i+=3) {
+      const x=m.vertices[i],y=m.vertices[i+1];
+      assert.ok(x>=w-.001 && x<=e+.001 && y>=s-.001 && y<=n+.001,"outline "+b[4]);
+    }
+    const changed=b.slice();
+    changed[6]=["new survey"];
+    assert.equal(cityFallback(changed),null);
+  }
+  // These six new models retire two gable and four flat estimates.
+  for (const row of [3258,5000,5054,5123,5140,5913]) {
+    const b = B.find(candidate => candidate[4] === row);
+    assert.ok(houseLook(b), "loaded model for " + row);
+    assert.equal(cityFallback(b, districtStudy(b)), null);
+  }
+  assert.deepEqual(counts,{gable:601, inset:535, study:63, mansard:7,shed:1,gambrel:3,hip:1});
+});

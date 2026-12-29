@@ -1,0 +1,322 @@
+{
+ "address": "9 Ivy St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2341,
+ "lot": "262-25",
+ "building_id": "142-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755050.3043486129,
+   2965808.401007972
+  ],
+  "x_axis_deg": 155.77728145013702,
+  "z0_navd88_ft": 14.468474999999895
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/21423.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:38:21 GMT",
+    "sha256": "ad2b872935813c82feb4d2d0e6a3118f6134dfe7e84005e3fdabd65456ed5917"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21423",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1481"
+     ],
+     [
+      "Year Built",
+      "1928"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 284,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 284,
+   "covered": 1.0,
+   "median_ft": 0.5,
+   "bias_ft": -0.5,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 137,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 5,
+   "guess": 2
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 Ivy St, rear garage",
+  "notes": [
+   "Small gabled building behind the house at 9 Ivy St (row 11439). It shows at the left of the house, behind a lattice gate.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/21423.jpg (SHA-256 ad2b872935813c82feb4d2d0e6a3118f6134dfe7e84005e3fdabd65456ed5917, date stamp in the picture 06/11/2013). The camera was solved outside the kit, first from the front house and the brick garage next door, using the 2021 laser and City outlines. That camera put this building's ridge about 68 px from where the 4608 px photo shows it, or about 1.4 ft. The camera used for the measurements also fits the ridge and both roof edges, to 14 px or better. Feature positions could be off by about half a foot.",
+   "The assessor record describes the house in front, not this building.",
+   "Laser returns 30 to 60 ft up over this building are trees."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain, not seen to be blank. No garage door is visible.",
+   "A utility pole hides the left part of the front and the left edge of the door. The 3 ft door width is a guess. More openings may be behind the pole.",
+   "A gate hides the front below about 4.7 ft. The bottoms of the door and of the small dark opening are guesses. The dark opening has no visible trim or sash and may not be a window.",
+   "Seams between the wall boards, a wall light and a possible hatch in the gable are not drawn.",
+   "The walls are taken as 0.8 ft inside the City outline, which follows the roof."
+  ],
+  "colors": {
+   "wood": "#716e6d",
+   "trim": "#c6ccc4",
+   "frame": "#3a3b3c",
+   "door": "#7d98a5",
+   "roof": "#858681"
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.4,
+     13.4,
+     -7.1,
+     7.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.001,
+       0.721,
+       13.777
+      ],
+      [
+       -0.007,
+       -0.678,
+       12.781
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable end to the street",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -14.27,
+     -14.15,
+     -7.9,
+     7.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.001,
+       0.721,
+       13.726999999999999
+      ],
+      [
+       -0.007,
+       -0.678,
+       12.731
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry door",
+    "area": [
+     -13.46,
+     -13.35,
+     1.3,
+     4.3
+    ],
+    "z": [
+     0.9,
+     7.2
+    ],
+    "material": "door",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry door trim right",
+    "area": [
+     -13.540000000000001,
+     -13.35,
+     1.1,
+     1.3
+    ],
+    "z": [
+     0.9,
+     7.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry door trim left",
+    "area": [
+     -13.540000000000001,
+     -13.35,
+     4.3,
+     4.5
+    ],
+    "z": [
+     0.9,
+     7.4
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry door trim top",
+    "area": [
+     -13.540000000000001,
+     -13.35,
+     1.3,
+     4.3
+    ],
+    "z": [
+     7.2,
+     7.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "small dark opening",
+    "wall": "front",
+    "at": -13.4,
+    "box": [
+     -1.25,
+     -0.05,
+     4.4,
+     6.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -14.2,
+    8.1,
+    7.2
+   ],
+   "A.fr": [
+    -14.2,
+    -7.9,
+    8.2
+   ],
+   "A.bl": [
+    14.3,
+    8.1,
+    7.2
+   ],
+   "A.br": [
+    14.3,
+    -7.9,
+    8.2
+   ],
+   "A.r0": [
+    -14.2,
+    -0.5,
+    13.1
+   ],
+   "A.r1": [
+    14.3,
+    -0.5,
+    13.1
+   ]
+  }
+ }
+}

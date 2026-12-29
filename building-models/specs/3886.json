@@ -1,0 +1,929 @@
+{
+ "address": "146 Hamilton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3886,
+ "lot": "97-48",
+ "building_id": "713-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762183.6113202876,
+   2956126.0681591122
+  ],
+  "x_axis_deg": -128.76487534494885,
+  "z0_navd88_ft": 9.153524999999881
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5405.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:40 GMT",
+    "sha256": "676d99240422c2fd9e68705ed95c29affdd5dd72b562c1caf494374277c8d714"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5405",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1805"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 769,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.992,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 769,
+   "covered": 0.991,
+   "median_ft": 0.46,
+   "bias_ft": 0.24,
+   "within_1ft": 0.836,
+   "over_3ft": 0.038
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 993,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 19,
+   "guess": 16,
+   "photo": 47
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8808901151158943,
+    -1.4955186105427696,
+    1.6196851948377715,
+    -51.863958857957584,
+    18.820617078395383,
+    8.263564261296379,
+    1327.3913132531045
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 12.226063197391923,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "146 Hamilton St",
+  "notes": [
+   "The September 2017 photo matches this footprint: one-story left wing, entry tower over the front steps, wider right half with its corner where the plan puts it, and the taller blue block at the left rear. It is the only building on its lot.",
+   "The roof was redrawn from the laser points: a low hip above mansard walls, a truncated pyramid on the tower, and a flat one-story wing. The mansard walls are drawn upright although they lean in by about a foot.",
+   "The three-sided front bay is not on the City footprint. Its size comes from the photo.",
+   "The two left mansard windows are seen almost edge-on. Their places along the wall come from the photo; width and height follow the front window.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the right side or the rear, and a shrub covers the lower left side. Windows there are guesses or left out.",
+   "The dormer frames around the mansard windows and the cornice brackets are not modeled.",
+   "A tree covers the right end of the front, so an opening there could be missed.",
+   "The foundation height and color are mostly behind shrubs."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    15.2,
+    20.5
+   ],
+   "A.fr": [
+    -17.0,
+    -14.3,
+    22.4
+   ],
+   "A.bl": [
+    14.5,
+    15.2,
+    20.5
+   ],
+   "A.br": [
+    14.5,
+    -14.3,
+    22.4
+   ],
+   "A.r0": [
+    -4.4,
+    -2.1,
+    28.2
+   ],
+   "A.r1": [
+    1.9,
+    -2.1,
+    28.2
+   ],
+   "B.fl": [
+    -4.5,
+    -14.3,
+    23.2
+   ],
+   "B.fr": [
+    -4.5,
+    -18.3,
+    23.2
+   ],
+   "B.bl": [
+    14.5,
+    -14.3,
+    23.2
+   ],
+   "B.br": [
+    14.5,
+    -18.3,
+    23.2
+   ],
+   "C.fl": [
+    14.5,
+    15.2,
+    22.2
+   ],
+   "C.fr": [
+    14.5,
+    -1.8,
+    22.2
+   ],
+   "C.bl": [
+    18.5,
+    15.2,
+    21.1
+   ],
+   "C.br": [
+    18.5,
+    -1.8,
+    21.1
+   ],
+   "d1.fl": [
+    0.4,
+    -9.5,
+    26.2
+   ],
+   "d1.fr": [
+    0.4,
+    -14.7,
+    24.1
+   ],
+   "d1.bl": [
+    10.3,
+    -9.5,
+    26.2
+   ],
+   "d1.br": [
+    10.3,
+    -14.7,
+    24.1
+   ],
+   "d1.r0": [
+    0.4,
+    -9.8,
+    26.1
+   ],
+   "d1.r1": [
+    10.3,
+    -9.8,
+    26.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      802,
+      170,
+      -19.5,
+      1.2,
+      23.8
+     ],
+     [
+      492,
+      123,
+      -19.5,
+      9.8,
+      23.8
+     ],
+     [
+      242,
+      460,
+      -18.9,
+      15.5,
+      13.7
+     ],
+     [
+      212,
+      400,
+      12.0,
+      13.6,
+      22
+     ],
+     [
+      1178,
+      480,
+      -16.9,
+      -14.5,
+      15.7
+     ],
+     [
+      880,
+      1031,
+      -23.6,
+      1.0,
+      0.4
+     ],
+     [
+      642,
+      1061,
+      -23.6,
+      7.4,
+      0.4
+     ]
+    ],
+    "edges": [
+     [
+      1114,
+      529,
+      1122,
+      849,
+      -16.3,
+      -13.7
+     ],
+     [
+      252,
+      542,
+      252,
+      689,
+      -18.3,
+      14.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 18.7,
+    "z": 2.6,
+    "span": [
+     5.0,
+     9.2
+    ],
+    "count": 5,
+    "run": 1.0,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "lower",
+    "area": [
+     [
+      -16.3,
+      -13.7
+     ],
+     [
+      -16.3,
+      10.9
+     ],
+     [
+      13.5,
+      10.9
+     ],
+     [
+      13.5,
+      -17.8
+     ],
+     [
+      -3.8,
+      -17.8
+     ],
+     [
+      -3.8,
+      -13.7
+     ]
+    ],
+    "top": 15.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left wing",
+    "area": [
+     [
+      -18.3,
+      9.9
+     ],
+     [
+      -18.3,
+      14.9
+     ],
+     [
+      13.5,
+      14.9
+     ],
+     [
+      13.5,
+      9.9
+     ]
+    ],
+    "top": 13.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper",
+    "area": [
+     -15.9,
+     12.9,
+     -13.3,
+     10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.41,
+       0,
+       29.75
+      ],
+      [
+       0,
+       -0.41,
+       27.3
+      ],
+      [
+       0,
+       0.43,
+       28.9
+      ],
+      [
+       -0.42,
+       0,
+       28.7
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser",
+    "base": 15.3
+   },
+   {
+    "type": "mass",
+    "name": "upper right",
+    "area": [
+     -3.6,
+     12.9,
+     -17.3,
+     -6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       24.2
+      ],
+      [
+       0,
+       0.4,
+       30.1
+      ],
+      [
+       -0.42,
+       0,
+       28.7
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser",
+    "base": 15.3
+   },
+   {
+    "type": "mass",
+    "name": "back",
+    "area": [
+     12.3,
+     18.0,
+     -1.4,
+     13.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.28,
+       0,
+       26.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "tower",
+    "area": [
+     -19.0,
+     -15.2,
+     1.4,
+     9.6
+    ],
+    "top": {
+     "planes": [
+      [
+       1.8,
+       0,
+       58.9
+      ],
+      [
+       0,
+       -1.8,
+       41.2
+      ],
+      [
+       0,
+       1.8,
+       20.6
+      ],
+      [
+       -1.5,
+       0,
+       1.6
+      ],
+      [
+       0,
+       0,
+       28
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser",
+    "base": 15.6
+   },
+   {
+    "type": "block",
+    "name": "tower base",
+    "area": [
+     -19.0,
+     -16.0,
+     1.4,
+     9.6
+    ],
+    "z": [
+     13.0,
+     15.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "tower cornice",
+    "area": [
+     -19.5,
+     -16.0,
+     0.9,
+     10.1
+    ],
+    "z": [
+     15.4,
+     16.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front oriel",
+    "area": [
+     [
+      -16.0,
+      -0.3
+     ],
+     [
+      -16.4,
+      -0.3
+     ],
+     [
+      -18.2,
+      -3.6
+     ],
+     [
+      -18.2,
+      -7.7
+     ],
+     [
+      -16.4,
+      -9.8
+     ],
+     [
+      -16.0,
+      -9.8
+     ]
+    ],
+    "top": 14.3,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -5.5,
+     -3.3,
+     -6.2,
+     -4.5
+    ],
+    "z": [
+     25,
+     30.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -16.3,
+    "box": [
+     3.2,
+     6.2,
+     4.0,
+     11.1
+    ],
+    "glass_from": 0.925,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front oriel left slant",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.9,
+     0.9,
+     5.7,
+     11.2
+    ],
+    "turn": [
+     -17.3,
+     -1.95,
+     -28.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front oriel right slant",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.8,
+     0.8,
+     5.7,
+     11.2
+    ],
+    "turn": [
+     -17.3,
+     -8.75,
+     -319.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -18.9,
+      9.3,
+      4
+     ],
+     [
+      -18.9,
+      7.4,
+      4
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -19.2,
+      7.3,
+      4
+     ],
+     [
+      -23.0,
+      7.3,
+      0.9
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -19.2,
+      1.4,
+      4
+     ],
+     [
+      -23.0,
+      1.4,
+      0.9
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left mansard window 1",
+    "wall": "left",
+    "at": 10.8,
+    "box": [
+     -5.6,
+     -2.9,
+     16.9,
+     22.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left mansard window 2",
+    "wall": "left",
+    "at": 10.8,
+    "box": [
+     5.9,
+     8.6,
+     16.9,
+     22.2
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#93adb9",
+   "trim": "#d3d6d6",
+   "slate": "#8f908b",
+   "frame": "#dfe2e3",
+   "door": "#b03a44",
+   "roof": "#8a8a88"
+  },
+  "openings": [
+   {
+    "on": "front tower",
+    "px": [
+     [
+      588,
+      176,
+      708,
+      396
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left tower",
+    "px": [
+     [
+      465,
+      178,
+      487,
+      375
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front upper",
+    "px": [
+     [
+      865,
+      268,
+      954,
+      443
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front left wing",
+    "px": [
+     [
+      316,
+      572,
+      449,
+      800
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front lower",
+    "px": [
+     [
+      507,
+      576,
+      545,
+      766
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front oriel",
+    "px": [
+     [
+      913,
+      601,
+      999,
+      802
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "entry porch": {
+    "area": [
+     -19.2,
+     -16.3,
+     1.4,
+     9.6
+    ],
+    "top": 13.2,
+    "levels": [
+     4
+    ],
+    "steps": "front",
+    "span": [
+     1.4,
+     7.2
+    ],
+    "open": [
+     "front"
+    ]
+   }
+  },
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "left wing",
+    "wall": "front",
+    "z": [
+     3.6,
+     13.7
+    ],
+    "color": "#d3d6d6"
+   },
+   {
+    "on": "left wing",
+    "z": [
+     -5,
+     3.5
+    ],
+    "color": "#7d878d"
+   },
+   {
+    "on": "lower",
+    "z": [
+     -5,
+     3.3
+    ],
+    "color": "#7d878d"
+   },
+   {
+    "on": "back",
+    "z": [
+     -5,
+     3.3
+    ],
+    "color": "#7d878d"
+   },
+   {
+    "on": "front oriel",
+    "z": [
+     3.6,
+     4.7
+    ],
+    "color": "#93adb9"
+   }
+  ],
+  "blank": [
+   "left upper"
+  ],
+  "fill": true
+ }
+}

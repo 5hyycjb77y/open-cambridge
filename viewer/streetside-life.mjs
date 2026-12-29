@@ -94,8 +94,9 @@ export function streetPose(index, seconds) {
 
 // Dynamic geometry and index buffers are allocated once. Upload only the
 // occupied prefix. All moving figures use one lit draw plus one contact pass.
-export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail users") {
-  const max = mobile ? 12288 : 24576;
+export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail users", people = mobile ? 15 : 32) {
+  // 16-bit indices reach 65,536 points.
+  const max = Math.min(65000, Math.round(people / (mobile ? 15 : 32) * (mobile ? 12288 : 24576)));
   const geometry = new T.BufferGeometry();
   const attribute = (a, size) => new T.BufferAttribute(a, size).setUsage(T.DynamicDrawUsage);
   const p = new Float32Array(max * 3),
@@ -135,7 +136,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
   // onto the path with measured foot separation from the current stride.
   const drop = new T.Vector2(),
     shadow = new T.PlaneGeometry(1, 1);
-  const feet = new T.InstancedBufferAttribute(new Float32Array((mobile ? 15 : 32) * 4), 4);
+  const feet = new T.InstancedBufferAttribute(new Float32Array(people * 4), 4);
   shadow.setAttribute("feet", feet);
   const footprints = new T.InstancedMesh(
     shadow,
@@ -314,7 +315,7 @@ export function streetsideLife(scene, mobile = false) {
       include(p, id, seen, range2);
     }, layers.omit);
     for (const l of lanes) {
-      if (!layers[l.area] || l.id === layers.omit) continue;
+      if (!layers[l.area] || l.id === layers.omit || (layers.simulatedBikes && l.role === "bike")) continue;
       const dx = Math.max(0, l.x0 - a, a - l.x1),
         dy = Math.max(0, l.y0 - b, b - l.y1);
       if (dx * dx + dy * dy > range2) continue;

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-study="kiosk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harvard Square · Material study</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171b1d;color:white;font:15px system-ui}
+canvas{display:block;touch-action:none}
+header,nav{position:fixed;display:flex;align-items:center;gap:4px;padding:5px;background:#0d191cdb;border:1px solid #ffffff35;backdrop-filter:blur(14px);border-radius:12px}
+header{left:16px;top:16px}nav{bottom:18px;left:50%;transform:translateX(-50%)}
+strong{padding:0 12px;font-size:14px}button,a{cursor:pointer;font:600 14px system-ui;color:inherit;background:none;border:0;padding:10px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
+button:hover,a:hover{background:#ffffff28}button[aria-pressed=true]{background:#ffe1a1;color:#201f1c}
+#status{position:fixed;inset:43% 10% auto;text-align:center}
+@media(max-width:580px){header{left:50%;transform:translateX(-50%)}button,a,strong{padding:9px;font-size:12px}strong{white-space:nowrap}}
+</style>
+<div id="status" role="status">Loading Harvard Square…</div>
+<header><strong>Harvard Square</strong><button id="before">Original</button><button id="after">Study</button><a href="../walk.html#place=harvard">Walk ↗</a></header>
+<nav aria-label="Camera"><button>Plaza</button><button>Entrance</button><button>Yard</button><button>Corner</button><button id="save">Save PNG</button></nav>
+<script type="module" src="./light/studies.js"></script>
+</html>

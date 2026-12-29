@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { createDailyLife, population, totals, travelPath } from "./daily-life.mjs";
+import { createDailyLife, localSeconds, population, totals, travelPath } from "./daily-life.mjs";
 import * as T from "three";
 import { streetsideLife, streetPose } from "./streetside-life.mjs";
 import tracks from "../walk/streetside-life.json" with { type: "json" };
@@ -115,4 +115,23 @@ test("Mass Ave walkers and Memorial walkers and runners can be picked and follow
     }
     assert.equal(directions.size, 2);
   }
+});
+
+test("live and historical pedestrians move between seconds and across the boundary", () => {
+  const start = Date.parse("2026-07-01T17:00:00Z");
+  const leg = life.story.legs[0];
+  const path = travelPath(leg, 0);
+  let previous;
+  for (const ms of [100, 500, 900, 1100]) {
+    const time = localSeconds(start + ms);
+    assert.equal(time, 46800 + ms / 1000);
+    assert.equal(localSeconds(new Date(start + ms)), time);
+    const p = path.at(time - 46800);
+    if (previous) {
+      const distance = Math.hypot(p.x - previous.x, p.y - previous.y);
+      assert.ok(distance > 0 && distance < 3, distance);
+    }
+    previous = p;
+  }
+  assert.equal(localSeconds(Date.parse("2026-07-02T04:00:00.100Z")), .1);
 });

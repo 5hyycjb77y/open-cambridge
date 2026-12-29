@@ -1,0 +1,1079 @@
+{
+ "address": "351 Cardinal Medeiros Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5738,
+ "lot": "39-45",
+ "building_id": "469-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767045.5458559197,
+   2960210.039906433
+  ],
+  "x_axis_deg": 157.6182474768054,
+  "z0_navd88_ft": 9.186333333333183
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/187088.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:41:23 GMT",
+    "sha256": "16bb9a50ef15dbd104393ea65e91091a9ba72f6c4c0755922c652cc2655684db"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/187088",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "750"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 424,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.08,
+   "within_1ft": 0.965,
+   "over_3ft": 0.028,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 424,
+   "covered": 1.0,
+   "median_ft": 0.99,
+   "bias_ft": 0.99,
+   "within_1ft": 0.564,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 917,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 22,
+   "photo": 53,
+   "guess": 78
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2667738095019694,
+    0.3002933439311046,
+    -0.33859304969640786,
+    18.77116172216401,
+    -56.04991808461577,
+    4.858308519747951,
+    1343.431595404619
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.095091660698456,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "351 Cardinal Medeiros Ave",
+  "notes": [
+   "Match: the photo shows the Marney St side. The street sign reads Marney St and the door has number 2. The City lists 2 Marney St and 351 Cardinal Medeiros Ave as this one building. The canted bay beside the street corner, the flat wall with the door to its right, and the narrow gap to the next house match the City outline. Three stories and a flat roof at 34 ft match the laser.",
+   "The camera was solved from roof corners and upper wall corners only. The ground, shop front and step heights then fell within about a foot of the laser returns."
+  ],
+  "unresolved": [
+   "The Cardinal Medeiros Ave side, the left end and the back are not in the photo, apart from a sliver at the corner. Their windows are guesses, and stone on the ground floor of the Cardinal Medeiros Ave side is a guess carried around from the corner.",
+   "The corner entrance sits under the low roof and faces away from the camera. Its steps are in the laser; its door is a guess.",
+   "A taller part at the back left (41 ft) and two objects on the roof are known only from the laser. What they are is not known.",
+   "The wall facing the next house (the back in the model) is seen at a steep angle and partly behind a tree. No windows could be made out near the street end, so none are modeled there. Windows farther back are possible.",
+   "The house door is set back a foot or two behind the orange frame in the photo. The model puts it on the wall."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.2,
+    19.8,
+    14.7
+   ],
+   "A.fr": [
+    -13.2,
+    -19.7,
+    14.7
+   ],
+   "A.bl": [
+    12.8,
+    19.8,
+    14.7
+   ],
+   "A.br": [
+    12.8,
+    -19.7,
+    14.7
+   ],
+   "A.r0": [
+    -0.2,
+    -17.7,
+    34.1
+   ],
+   "A.r1": [
+    -0.2,
+    17.8,
+    34.1
+   ],
+   "c1.fl": [
+    -12.8,
+    6.4,
+    34.1
+   ],
+   "c1.fr": [
+    -12.8,
+    2.9,
+    34.1
+   ],
+   "c1.bl": [
+    -11.3,
+    6.4,
+    34.1
+   ],
+   "c1.br": [
+    -11.3,
+    2.9,
+    34.1
+   ],
+   "c2.fl": [
+    1.3,
+    -18.0,
+    34.2
+   ],
+   "c2.fr": [
+    1.3,
+    -19.9,
+    34.2
+   ],
+   "c2.bl": [
+    7.6,
+    -18.0,
+    34.2
+   ],
+   "c2.br": [
+    7.6,
+    -19.9,
+    34.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1137,
+      16,
+      13,
+      -19.7,
+      34.4
+     ],
+     [
+      709,
+      52,
+      -0.8,
+      -22.8,
+      34.4
+     ],
+     [
+      841,
+      92,
+      2.9,
+      -19.7,
+      34.3
+     ],
+     [
+      524,
+      108,
+      -8,
+      -22.8,
+      34.4
+     ],
+     [
+      455,
+      193,
+      -13.2,
+      -19.7,
+      34.4
+     ]
+    ],
+    "edges": [
+     [
+      1121,
+      135,
+      1145,
+      1058,
+      12.2,
+      -18.9
+     ],
+     [
+      485,
+      252,
+      438,
+      681,
+      -12.4,
+      -18.9
+     ],
+     [
+      704,
+      160,
+      681,
+      671,
+      -0.7,
+      -22
+     ],
+     [
+      838,
+      172,
+      827,
+      671,
+      2.6,
+      -18.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.4,
+     12.2,
+     -18.9,
+     18.9
+    ],
+    "top": 34.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "three stories, flat roof, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay",
+    "area": [
+     [
+      -10.6,
+      -18.4
+     ],
+     [
+      -10.6,
+      -18.9
+     ],
+     [
+      -7.9,
+      -22
+     ],
+     [
+      -0.7,
+      -22
+     ],
+     [
+      2.6,
+      -18.9
+     ],
+     [
+      2.6,
+      -18.4
+     ]
+    ],
+    "top": 34.15,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "base": 12.9,
+    "note": "canted bay on the two upper floors, outline from the City roof and laser wall returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "tower",
+    "area": [
+     4.9,
+     12.2,
+     15.6,
+     22.6
+    ],
+    "top": 40.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "taller back corner, outline from the City footprint and height from laser returns, not in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "shop",
+    "area": [
+     -7.6,
+     4,
+     -22,
+     -18.6
+    ],
+    "top": 12.9,
+    "material": "stone",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "stone-faced ground floor, front plane and right end from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skirt roof",
+    "area": [
+     [
+      -13,
+      -18.6
+     ],
+     [
+      -13,
+      -22.9
+     ],
+     [
+      4.6,
+      -22.9
+     ],
+     [
+      4.6,
+      -18.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5,
+       0,
+       20.55
+      ],
+      [
+       0,
+       0.5,
+       25.5
+      ],
+      [
+       -0.5,
+       0,
+       16.3
+      ],
+      [
+       0,
+       0,
+       15.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.05,
+    "base": 12.7,
+    "note": "low roof over the shop floor, edges and height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "skirt fascia",
+    "area": [
+     -12.95,
+     -7.7,
+     -22.8,
+     -22.4
+    ],
+    "z": [
+     12,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door cornice",
+    "area": [
+     4.5,
+     12.7,
+     -19.8,
+     -18.8
+    ],
+    "z": [
+     12.8,
+     13.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "shop window left",
+    "wall": "right",
+    "at": -22,
+    "px": [
+     "photo-0",
+     537,
+     818,
+     591,
+     961
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "shop window middle",
+    "wall": "right",
+    "at": -22,
+    "px": [
+     "photo-0",
+     586,
+     818,
+     679,
+     965
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "shop window right",
+    "wall": "right",
+    "at": -22,
+    "px": [
+     "photo-0",
+     676,
+     818,
+     729,
+     967
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop window hood",
+    "area": [
+     -6.2,
+     1.7,
+     -22.8,
+     -21.9
+    ],
+    "z": [
+     9.5,
+     10.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop panel",
+    "area": [
+     -5.6,
+     1.6,
+     -22.1,
+     -21.9
+    ],
+    "z": [
+     3.3,
+     5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement vent",
+    "wall": "right",
+    "at": -22,
+    "box": [
+     -4.0,
+     0.3,
+     0.6,
+     1.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "house door",
+    "wall": "right",
+    "at": -18.9,
+    "px": [
+     "photo-0",
+     969,
+     810,
+     1066,
+     1044
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door panel",
+    "area": [
+     7,
+     10.1,
+     -19,
+     -18.8
+    ],
+    "z": [
+     10.2,
+     11.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door post left",
+    "area": [
+     4.85,
+     5.65,
+     -19.3,
+     -18.8
+    ],
+    "z": [
+     2.4,
+     11.7
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door post right",
+    "area": [
+     10.2,
+     11,
+     -19.3,
+     -18.8
+    ],
+    "z": [
+     2.4,
+     11.7
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door side panel",
+    "area": [
+     5.65,
+     6.8,
+     -18.98,
+     -18.8
+    ],
+    "z": [
+     2.8,
+     11.7
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head",
+    "area": [
+     4.75,
+     11.1,
+     -19.3,
+     -18.8
+    ],
+    "z": [
+     11.7,
+     12.8
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "house steps",
+    "wall": "right",
+    "at": -19.4,
+    "z": 3,
+    "span": [
+     4.6,
+     11.2
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "house top step",
+    "area": [
+     4.6,
+     11.2,
+     -19.4,
+     -18.7
+    ],
+    "z": [
+     "ground",
+     3
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "house step rail posts",
+    "at": [
+     [
+      10.6,
+      -19.5
+     ],
+     [
+      10.6,
+      -22
+     ]
+    ],
+    "d": 0.15,
+    "z": [
+     0,
+     5.4
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "house step rail",
+    "line": [
+     [
+      10.6,
+      -19.4,
+      3
+     ],
+     [
+      10.6,
+      -22.1,
+      0.6
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "corner steps",
+    "wall": "front",
+    "at": -8.4,
+    "z": 4.6,
+    "span": [
+     -21.6,
+     -19
+    ],
+    "count": 6,
+    "run": 0.75,
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner landing",
+    "area": [
+     -8.4,
+     -7.5,
+     -21.6,
+     -18.8
+    ],
+    "z": [
+     "ground",
+     4.6
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "corner door",
+    "wall": "front",
+    "at": -7.6,
+    "box": [
+     -21.4,
+     -19.0,
+     4.6,
+     11.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "brackets",
+    "name": "eave brackets right",
+    "wall": "right",
+    "at": -18.9,
+    "span": [
+     4.2,
+     11.8
+    ],
+    "every": 2.5,
+    "out": 0.7,
+    "width": 0.3,
+    "z": [
+     32.2,
+     33.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "eave brackets bay",
+    "wall": "right",
+    "at": -22,
+    "span": [
+     -7.6,
+     -1
+    ],
+    "every": 3.2,
+    "out": 0.7,
+    "width": 0.3,
+    "z": [
+     32.2,
+     33.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof object front",
+    "area": [
+     -12,
+     -9.8,
+     -8.2,
+     -6.3
+    ],
+    "z": [
+     34,
+     38.5
+    ],
+    "material": "roof",
+    "note": "known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object back",
+    "area": [
+     9.4,
+     11.8,
+     10,
+     12.6
+    ],
+    "z": [
+     34,
+     41
+    ],
+    "material": "roof",
+    "note": "known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "bay third right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.07,
+     0.75,
+     25.2,
+     31
+    ],
+    "turn": [
+     0.95,
+     -20.45,
+     -226.79
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay third left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.9,
+     0.9,
+     25.3,
+     31
+    ],
+    "turn": [
+     -9.25,
+     -20.45,
+     -318.95
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay third front",
+    "wall": "right",
+    "at": -22,
+    "px": [
+     "photo-0",
+     581,
+     191,
+     649,
+     330
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third over door",
+    "wall": "right",
+    "at": -18.9,
+    "px": [
+     "photo-0",
+     950,
+     160,
+     1028,
+     310
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay second right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.85,
+     0.9,
+     15.2,
+     20.9
+    ],
+    "turn": [
+     0.95,
+     -20.45,
+     -226.79
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay second left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.9,
+     0.9,
+     15.3,
+     20.9
+    ],
+    "turn": [
+     -9.25,
+     -20.45,
+     -318.95
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay second front",
+    "wall": "right",
+    "at": -22,
+    "px": [
+     "photo-0",
+     564,
+     458,
+     630,
+     623
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second over door",
+    "wall": "right",
+    "at": -18.9,
+    "px": [
+     "photo-0",
+     946,
+     452,
+     1031,
+     625
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#dcd9a6",
+   "trim": "#e2e0d8",
+   "frame": "#e6e4dc",
+   "door": "#d9d4cb",
+   "roof": "#7a7a78",
+   "stone": "#8a7a66",
+   "orange": "#a9583c",
+   "brick": "#6d3a33",
+   "metal": "#4a3f3a"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     31.8,
+     34
+    ],
+    "color": "#dfddd4"
+   },
+   {
+    "on": "bay",
+    "z": [
+     31.8,
+     34
+    ],
+    "color": "#dfddd4"
+   },
+   {
+    "on": "A",
+    "z": [
+     2,
+     12.8
+    ],
+    "color": "#8a7a66",
+    "wall": "right"
+   },
+   {
+    "on": "A",
+    "z": [
+     2,
+     12.8
+    ],
+    "color": "#8a7a66",
+    "wall": "front"
+   },
+   {
+    "on": "shop",
+    "z": [
+     -5,
+     1.9
+    ],
+    "color": "#77756d"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#77756d",
+    "wall": "right"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#77756d",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "right A",
+   "back A",
+   "right bay",
+   "right shop",
+   "left shop",
+   "front shop",
+   "front bay",
+   "front skirt roof",
+   "right skirt roof",
+   "left skirt roof",
+   "right tower",
+   "front tower"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

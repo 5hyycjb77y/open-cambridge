@@ -1,0 +1,939 @@
+{
+ "address": "117 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5700,
+ "lot": "25-47",
+ "building_id": "465-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768784.0649838969,
+   2960185.8873198456
+  ],
+  "x_axis_deg": 80.90570887853386,
+  "z0_navd88_ft": 33.69415833333327
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1296.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:28:27 GMT",
+    "sha256": "b6f2268c03de12dfffb46d4b95e7310bdf2a55e0e2ee27d54a61c23c74634020"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1296.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:21:49 GMT",
+    "sha256": "238fb838bcecbcda9e48fbb19385cdab9b86b562ea41991aeca55c4b78921a92"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1296",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1796"
+     ],
+     [
+      "Year Built",
+      "1830"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 780,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.02,
+   "within_1ft": 0.991,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 780,
+   "covered": 1.0,
+   "median_ft": 0.24,
+   "bias_ft": -0.24,
+   "within_1ft": 0.968,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 959,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 74,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7251602083620186,
+    -1.5450410588063674,
+    1.7827978651210608,
+    -40.35673776653364,
+    41.632983254409055,
+    6.193283791006441,
+    1638.9102369422392
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.919308426881922,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "117 Thorndike St",
+  "notes": [
+   "Match: the photo shows number 117 by the door, a flat-roofed two-story corner house with the entry hood right of center and a lower part set back at the right. The City outline has the same hood, step back and wing. The laser gives the same hood (13.6 ft) and level front eave (24 ft). The eave was not used as a line in the camera solve except at its left end, yet its right end lands within half a foot.",
+   "The drafted roof mixed two levels. Both roofs were fitted again to laser returns: the main one falls from 24 to 22 ft toward the back, the right wing is about 1 ft lower."
+  ],
+  "unresolved": [
+   "The right and back walls are not visible. Their windows are guesses, and so are the two upper windows on the front of the right wing, which a tree hides.",
+   "Two small square objects near the back edge of the roof are known only from the laser, which filed the taller one (27 ft) as vegetation. What they are is unknown.",
+   "The camera used the older photo. The 2021 photo folder has a second view that agrees but is washed out by the sun.",
+   "The stair at the right end in the City outline is not visible and is left out.",
+   "The base of the right wing is dark in the photo, so its foundation is not drawn."
+  ],
+  "corners": {
+   "A.fl": [
+    -5.8,
+    27.8,
+    24.1
+   ],
+   "A.fr": [
+    -5.8,
+    -31.7,
+    22.1
+   ],
+   "A.bl": [
+    8.7,
+    27.8,
+    22.7
+   ],
+   "A.br": [
+    8.7,
+    -31.7,
+    20.8
+   ],
+   "A.r0": [
+    -5.8,
+    20.4,
+    23.8
+   ],
+   "A.r1": [
+    -4.5,
+    27.8,
+    24.0
+   ],
+   "B.fl": [
+    -9.8,
+    27.8,
+    23.8
+   ],
+   "B.fr": [
+    -9.8,
+    -10.7,
+    23.8
+   ],
+   "B.bl": [
+    -5.8,
+    27.8,
+    23.8
+   ],
+   "B.br": [
+    -5.8,
+    -10.7,
+    23.8
+   ],
+   "c1.fl": [
+    5.8,
+    -0.0,
+    25.4
+   ],
+   "c1.fr": [
+    5.8,
+    -3.2,
+    25.4
+   ],
+   "c1.bl": [
+    8.1,
+    -0.0,
+    25.4
+   ],
+   "c1.br": [
+    8.1,
+    -3.2,
+    25.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      86,
+      261,
+      9.2,
+      28.5,
+      23.7
+     ],
+     [
+      389,
+      -31,
+      -11.1,
+      28.5,
+      23.9
+     ],
+     [
+      1031,
+      529,
+      -13.4,
+      12.7,
+      13.6
+     ],
+     [
+      916,
+      554,
+      -9.8,
+      12.7,
+      13.6
+     ],
+     [
+      1226,
+      571,
+      -13.4,
+      5.1,
+      13.6
+     ]
+    ],
+    "edges": [
+     [
+      412,
+      62,
+      391,
+      942,
+      -9.8,
+      27.3
+     ],
+     [
+      142,
+      289,
+      113,
+      929,
+      8.4,
+      27.3
+     ],
+     [
+      1398,
+      738,
+      1406,
+      903,
+      -9.8,
+      -9.5
+     ],
+     [
+      1578,
+      741,
+      1583,
+      881,
+      -5.4,
+      -31.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9.8,
+     8.4,
+     -9.5,
+     27.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.099,
+       -0.007,
+       23.123
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0,
+     0.9
+    ],
+    "note": "nearly flat roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -5.4,
+     8.4,
+     -31.0,
+     -9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.078,
+       0.025,
+       22.203
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.8,
+     0,
+     0.7
+    ],
+    "note": "lower rear roof plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front cornice",
+    "area": [
+     -11.1,
+     -9.2,
+     -10.6,
+     28.5
+    ],
+    "z": [
+     23.1,
+     24.05
+    ],
+    "material": "trim",
+    "note": "edge and height from laser returns, depth of the board from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left cornice",
+    "area": [
+     -9.2,
+     9.2,
+     26.4,
+     28.5
+    ],
+    "z": [
+     22.9,
+     23.7
+    ],
+    "material": "trim",
+    "note": "level raised edge from laser returns, depth of the board from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     5.9,
+     8.1,
+     -3,
+     -0.2
+    ],
+    "z": [
+     21.8,
+     25.3
+    ],
+    "material": "roof",
+    "note": "laser only, purpose unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 2",
+    "area": [
+     5.4,
+     8.0,
+     -9.5,
+     -6.7
+    ],
+    "z": [
+     21.8,
+     27.1
+    ],
+    "material": "roof",
+    "note": "laser only, purpose unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -13.4,
+     -9.7,
+     5.1,
+     12.7
+    ],
+    "z": [
+     12.95,
+     13.6
+    ],
+    "material": "trim",
+    "note": "height and front edge from laser returns, thickness from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster left",
+    "area": [
+     -10.1,
+     -9.7,
+     11.6,
+     12.4
+    ],
+    "z": [
+     4.6,
+     12.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster right",
+    "area": [
+     -10.1,
+     -9.7,
+     5.4,
+     6.15
+    ],
+    "z": [
+     4.6,
+     12.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sidelight left",
+    "wall": "front",
+    "at": -9.8,
+    "box": [
+     10.65,
+     11.5,
+     6.6,
+     11.3
+    ],
+    "style": "casement",
+    "grid": [
+     1,
+     3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sidelight right",
+    "wall": "front",
+    "at": -9.8,
+    "box": [
+     6.3,
+     7.2,
+     6.6,
+     11.3
+    ],
+    "style": "casement",
+    "grid": [
+     1,
+     3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop landing",
+    "area": [
+     -11.6,
+     -9.7,
+     5.6,
+     12.2
+    ],
+    "z": [
+     "ground",
+     4.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -11.6,
+    "z": 4.5,
+    "span": [
+     6.2,
+     11.4
+    ],
+    "count": 6,
+    "run": 0.95,
+    "material": "stone",
+    "note": "six risers in the photo, foot and slope agree with laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right wing door",
+    "wall": "front",
+    "at": -5.4,
+    "box": [
+     -25.8,
+     -23.2,
+     4.2,
+     10.8
+    ],
+    "glass_from": 0.45,
+    "note": "foot and sides from the photo, top hidden by a tree and copied from a normal door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window right 2nd floor",
+    "wall": "front",
+    "at": -9.8,
+    "box": [
+     0.1,
+     3.2,
+     15.5,
+     20.3
+    ],
+    "trim": "casing",
+    "note": "only the left edge shows, the rest copied from its neighbor",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window far right 1st floor",
+    "wall": "front",
+    "at": -9.8,
+    "box": [
+     -5.8,
+     -2.7,
+     7.2,
+     12.1
+    ],
+    "trim": "casing",
+    "note": "top hidden by a tree, copied from its neighbor",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left upright",
+    "area": [
+     -10.3,
+     -9.95,
+     11.83,
+     12.17
+    ],
+    "z": [
+     9.1,
+     12.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left arm",
+    "area": [
+     -12.9,
+     -9.95,
+     11.83,
+     12.17
+    ],
+    "z": [
+     12.6,
+     12.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "hood bracket left brace",
+    "area": [
+     -12.7,
+     -10.0,
+     11.83,
+     12.17
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.3,
+       0,
+       -3.6
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right upright",
+    "area": [
+     -10.3,
+     -9.95,
+     5.63,
+     5.97
+    ],
+    "z": [
+     9.1,
+     12.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right arm",
+    "area": [
+     -12.9,
+     -9.95,
+     5.63,
+     5.97
+    ],
+    "z": [
+     12.6,
+     12.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "hood bracket right brace",
+    "area": [
+     -12.7,
+     -10.0,
+     5.63,
+     5.97
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.3,
+       0,
+       -3.6
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stoop side wall left",
+    "area": [
+     -16.6,
+     -9.8,
+     11.4,
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.73,
+       0,
+       14.6
+      ],
+      [
+       0,
+       0,
+       5.3
+      ]
+     ]
+    },
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stoop side wall right",
+    "area": [
+     -16.6,
+     -9.8,
+     5.0,
+     6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.73,
+       0,
+       14.6
+      ],
+      [
+       0,
+       0,
+       5.3
+      ]
+     ]
+    },
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wing 2nd floor window 1",
+    "wall": "front",
+    "at": -5.4,
+    "box": [
+     -29.4,
+     -26.6,
+     14.6,
+     19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right wing 2nd floor window 2",
+    "wall": "front",
+    "at": -5.4,
+    "box": [
+     -19.9,
+     -17.1,
+     14.6,
+     19
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d5d8df",
+   "trim": "#dfe1e6",
+   "frame": "#e4e6ea",
+   "door": "#c9ccd4",
+   "metal": "#2a2a33",
+   "roof": "#77787a",
+   "brick": "#7a4238",
+   "stone": "#a09d98"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      545,
+      203,
+      661,
+      428
+     ],
+     [
+      754,
+      261,
+      853,
+      468
+     ],
+     [
+      972,
+      322,
+      1055,
+      508
+     ],
+     [
+      542,
+      562,
+      665,
+      794
+     ],
+     [
+      761,
+      591,
+      858,
+      798
+     ],
+     [
+      1159,
+      640,
+      1236,
+      807
+     ]
+    ],
+    "door": [
+     [
+      991,
+      645,
+      1068,
+      894
+     ]
+    ]
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      556,
+      985,
+      644,
+      1077
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      176,
+      331,
+      225,
+      487
+     ],
+     [
+      273,
+      255,
+      335,
+      426
+     ],
+     [
+      164,
+      613,
+      201,
+      800
+     ],
+     [
+      263,
+      592,
+      322,
+      791
+     ],
+     [
+      182,
+      942,
+      197,
+      1034
+     ],
+     [
+      266,
+      948,
+      310,
+      1056
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1408,
+      734,
+      1452,
+      837
+     ],
+     [
+      1529,
+      748,
+      1566,
+      834
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.1
+    ],
+    "color": "#6f2f33"
+   },
+   {
+    "on": "A",
+    "z": [
+     4.1,
+     4.6
+    ],
+    "color": "#dfe1e6"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

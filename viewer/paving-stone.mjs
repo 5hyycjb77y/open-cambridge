@@ -2,6 +2,7 @@
 // corners, holes, slope and picking triangles remain those of the walk.
 import { pavingGLSL, pavingGrain } from "./paving-grain.mjs";
 import covers from "../walk/paving-covers.json" with { type: "json" };
+import surveyed from "../walk/sidewalk-grates.json" with { type: "json" };
 
 const directions = new WeakMap();
 export function slabAxis(ring) {
@@ -49,6 +50,50 @@ export function coverFan(x, y, emit, indices) {
     indices.push(start, start + i + 1, start + ((i + 1) % 32) + 1);
   }
 }
+
+// Street drains sit flush in the road. The City supplies the center and ID.
+// The bearing follows the curb and a few feet at most separate the drawing
+// from the mapped point. Half a grate is a foot, plus the edge of its frame.
+const drainHalf = 1.12;
+export function streetDrains(append, drains, x, y, radius = 350) {
+  for (const [a, b, , bearing, shift] of drains) {
+    if ((a / 10 - x) ** 2 + (b / 10 - y) ** 2 > radius ** 2) continue;
+    const u = Math.cos(bearing / 1e5),
+      v = Math.sin(bearing / 1e5);
+    append((a - v * shift) / 10, (b + u * shift) / 10, u, v);
+  }
+}
+export function drainPlate(x, y, u, v, emit, indices) {
+  const [a, b, c, d] = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) =>
+    emit(x + drainHalf * (u * s - v * t), y + drainHalf * (v * s + u * t), s, t));
+  indices.push(a, b, c, a, c, d);
+}
+
+// Outlines from City survey drawings, mostly vents above the Red Line. The
+// frame is flat iron and the bars inside it use their own surface tag.
+export function sidewalkGrates(quad, x, y, radius = 350) {
+  for (const [a, b, length, width, bearing] of surveyed.grates) {
+    const east = a / 10,
+      north = b / 10;
+    if ((east - x) ** 2 + (north - y) ** 2 > radius ** 2) continue;
+    const u = Math.cos(bearing / 1e5),
+      v = Math.sin(bearing / 1e5);
+    for (const [inset, bars] of [[0, false], [0.16, true]]) {
+      const s = length / 20 - inset,
+        t = width / 20 - inset;
+      quad([[-s, -t], [s, -t], [s, t], [-s, t]].map(([p, q]) =>
+        [east + u * p - v * q, north + v * p + u * q, p, q]), bars);
+    }
+  }
+}
+
+// The same outlines as flat rings, for paving laid over the City sidewalk.
+export const grateRings = surveyed.grates.map(([a, b, length, width, bearing]) => {
+  const u = Math.cos(bearing / 1e5) / 2,
+    v = Math.sin(bearing / 1e5) / 2;
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([s, t]) =>
+    [a + u * s * length - v * t * width, b + v * s * length + u * t * width]);
+});
 
 export const stoneGLSL = `
 vec3 pvConcrete(vec2 p, vec2 grid) {
@@ -121,6 +166,43 @@ vec3 pvIron(vec2 p,vec2 q) {
   vec3 seal=mix(vec3(.044,.038,.034),vec3(.090,.083,.078),smoothstep(.88,1.,r))*(.59+grit.r);
   return mix(iron,seal,smoothstep(.827,.864+aa,r+.056*(grit.g-.5)));
 }
+vec3 pvDrain(vec2 p,vec2 q) {
+  // Five by five hooded openings, as in DPW details 2604.2 and 2604.6.
+  vec2 ft = q*1.12, cell = (ft+.94)/.376, f = fract(cell);
+  float aa = clamp(length(fwidth(ft))*.6,.004,.3);
+  vec4 grit = texture2D(pvBed,p*.112);
+  float rot = pvHash(floor(p-ft+.01));
+  float reach = max(abs(ft.x),abs(ft.y));
+  vec2 bar = min(f,1.-f)*.376;
+  float slot = smoothstep(.034,.040+aa,bar.x)*smoothstep(.030,.036+aa,bar.y)*(1.-smoothstep(.93,.94+aa,reach));
+  // Each hood slopes from its lip into the dark opening behind it.
+  float hood = smoothstep(.52,.60+aa,f.y);
+  vec3 iron = mix(vec3(.105,.104,.101),vec3(.135,.094,.066),rot)*(.78+.62*grit.g);
+  vec3 tone = mix(iron*1.22,mix(vec3(.007,.008,.009),iron*.62,hood),slot);
+  // Blend to an even gray before the openings alias in the distance.
+  tone = mix(tone,iron*.62,smoothstep(.10,.30,length(fwidth(ft)))*(1.-smoothstep(.93,.97,reach)));
+  float seat = 1.-smoothstep(.012,.022+aa,abs(reach-.985));
+  tone *= 1.-.82*seat;
+  vec3 seal = mix(vec3(.044,.038,.034),vec3(.090,.083,.078),grit.b)*(.59+grit.r);
+  return mix(tone,seal,smoothstep(1.055,1.075+aa,reach+.03*(grit.g-.5)));
+}
+`;
+
+// Bearing bars span the short side, tied by cross rods and split into panels.
+const grateGLSL = `
+vec3 pvGrating(vec2 p,vec2 ft) {
+  vec4 grit = texture2D(pvBed,p*.112);
+  float pixel = length(fwidth(ft)), aa = clamp(pixel*.6,.002,.1);
+  float bar = abs(fract(ft.x/.12)-.5)*.12;
+  float rod = abs(fract(ft.y/.5)-.5)*.5;
+  float panel = abs(fract(ft.x/3.+.5)-.5)*3.;
+  float metal = max(1.-smoothstep(.016,.018+aa,bar),.8*(1.-smoothstep(.014,.016+aa,rod)));
+  vec3 iron = mix(vec3(.150,.152,.150),vec3(.172,.135,.104),texture2D(pvBed,p*.021).b)*(.70+.62*grit.g);
+  // The open share takes over once single bars are finer than a pixel.
+  metal = mix(metal,.32,smoothstep(.022,.07,pixel));
+  metal = max(metal,1.-smoothstep(.045,.05+aa,panel));
+  return mix(vec3(.010,.011,.012),iron,metal);
+}
 `;
 
 // Surface tags in the otherwise unused UVs of the solid batch keep paint,
@@ -134,6 +216,7 @@ export function streetStone(shader) {
     "varying vec2 pvTag;\n" +
     pavingGLSL +
     stoneGLSL +
+    grateGLSL +
     shader.fragmentShader.replace(
       "#include <color_fragment>",
       `
@@ -141,6 +224,10 @@ export function streetStone(shader) {
       vec3 surface = cameraPosition - vViewPosition * mat3(viewMatrix);
       if(pvTag.y>=2.9 && pvTag.y<=5.1)
         diffuseColor.rgb = pvIron(surface.xz,vec2(pvTag.x,4.-pvTag.y));
+      else if(pvTag.y>=6.9 && pvTag.y<=9.1)
+        diffuseColor.rgb = pvDrain(surface.xz,vec2(pvTag.x,pvTag.y-8.));
+      else if(pvTag.y>=11. && pvTag.y<=13.)
+        diffuseColor.rgb = pvGrating(surface.xz,vec2(pvTag.x,(pvTag.y-12.)*8.));
       else if(pvTag.y<-.5) diffuseColor.rgb = pvGranite(diffuseColor.rgb,surface.xz,pvTag.x,pvTag.y+1.);
       else if(abs(pvTag.y-1.)<.08) diffuseColor.rgb = pvGranite(diffuseColor.rgb,surface.xz,pvTag.x,surface.y);
       else if(abs(pvTag.y-2.)<.08 || (surface.y>.012 && surface.y<.04)) diffuseColor.rgb = pvPaint(diffuseColor.rgb,surface.xz);

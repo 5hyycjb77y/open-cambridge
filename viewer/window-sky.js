@@ -1,10 +1,16 @@
 import { streetSkyGLSL } from "./street-sky.js";
 import { diceGLSL, roomGLSL } from "./rooms.js";
 import { art } from "./architecture.js";
+import { summerPreview } from "./summer-preview.mjs";
+import { summerGlazing } from "./summer-coating.mjs";
 
 // Room-space eye ray, shared by real panes and by the painted windows in facade textures.
 export function reflectSky(material, sky) {
   material.userData.reflective = true;
+  if (summerPreview) {
+    material.userData.architecture = true;
+    material.defaultAttributeValues = { ...material.defaultAttributeValues, wallBase: [0] };
+  }
   material.customProgramCacheKey = () => "oc-window-sky-v1" + "-rooms";
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, {
@@ -13,6 +19,7 @@ export function reflectSky(material, sky) {
     });
     shader.vertexShader = `
       attribute vec4 room, pane;
+      ${summerPreview ? "attribute float wallBase; varying float vGlassLevel;" : ""}
       flat varying vec4 vRoom;
       flat varying vec4 vPane;
       flat varying vec4 vDice;
@@ -30,6 +37,7 @@ export function reflectSky(material, sky) {
       vFace = normalize(mat3(modelMatrix)*ocN);
       vSide = normalize(cross(vec3(0.,1.,0.),vFace)+vec3(1e-6,0.,0.));
       vRay = (modelMatrix*ocAt).xyz-cameraPosition;
+      ${summerPreview ? "vGlassLevel = (modelMatrix*ocAt).y - wallBase;" : ""}
       vRoom = room; vPane = pane; vDice = ocDice(room.z);
       vAt = pane.xy+(uv-.5)*pane.zw;
     `);
@@ -37,6 +45,7 @@ export function reflectSky(material, sky) {
       uniform vec3 ocSun, ocHigh, ocLow;
       uniform bool ocLite;
       uniform float ocOn;
+      ${summerPreview ? "varying float vGlassLevel;" : ""}
       flat varying vec4 vRoom;
       flat varying vec4 vPane;
       flat varying vec4 vDice;
@@ -51,6 +60,10 @@ export function reflectSky(material, sky) {
         vec3 sunIn = min(reflectedLight.directDiffuse/max(diffuseColor.rgb,vec3(.03)),vec3(1.5));
         vec3 inside = ocRoom(vAt,vec3(dot(vRay,vSide),vRay.y,dot(vRay,ocN)),vRoom,vPane,vDice,sunIn,ocLite);
         outgoingLight = ocGlass(inside,ocN,ocEye,ocSun,ocHigh,ocLow);
+        ${summerPreview ? `
+        outgoingLight = summerPane(inside,outgoingLight,ocN,ocEye,
+          vec3(cameraPosition.x+vRay.x,vGlassLevel,cameraPosition.z+vRay.z),
+          vAt,vPane,vRoom,ocSun,ocHigh,ocLow,ocDay,length(vRay)*.0011);` : ""}
       } else {
         // Keep the existing sky reflection for skylights and views without rooms.
         vec3 ocEye = normalize(vViewPosition);
@@ -65,6 +78,7 @@ export function reflectSky(material, sky) {
       }
       #include <opaque_fragment>
     `);
+    summerGlazing(shader, false);
   };
 }
 
