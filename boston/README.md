@@ -48,3 +48,26 @@ The Zakim Bridge follows its mapped road. Its tower and cable sizes are approxim
 | Newer building heights | BU, WHOOP, Boston Planning Department and Skyscraper Center descriptions | Facts only |
 
 The Boston Planning Department's 3D city model was not used, because its download page states no license.
+
+## High graphics from the river
+
+High keeps the mapped outlines and the original drone clearance index. The illustrations in
+`viewer/boston-fronts.mjs` distinguish blue mirror glass, dark glazing, horizontal spandrels,
+fins, bronze, brick and stone. The existing daylight colors and sun drive a filtered sky
+reflection. The lower reflected skyline, room lights, bay spacing and cladding are estimates.
+The Prudential has service bands and 111 Huntington has an open crown above its last setback.
+Some wide top floors end in a smaller mechanical enclosure within the recorded peak.
+The clock view uses the clear river sightline in High. Rain and mist keep their haze.
+
+### Photographic references
+
+These Wikimedia Commons photos guided the illustration. No photograph pixels ship in the viewer.
+Checked December 28, 2026. The older pictures predate some current buildings.
+
+| View | Photographer and date | License | Used to study |
+| --- | --- | --- | --- |
+| [BU and Back Bay](https://commons.wikimedia.org/wiki/File:BU_and_Back_Bay_skyline,_October_2021.jpg) | Chris Rycroft, October 28, 2021 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | One Dalton's dark glazing and the blue of 200 Clarendon |
+| [Sunset from Longfellow Bridge](https://commons.wikimedia.org/wiki/File:Back_Bay_Panorama_-_Sunset.jpg) | Eric Kilby, September 9, 2009 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Reflected sunset and the open crown at 111 Huntington |
+| [From the Charles](https://commons.wikimedia.org/wiki/File:Back_Bay_skyline_from_Charles_River_%2854592142897%29.jpg) | Ethan Long, camera date uncertain | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Prudential service bands |
+| [Longfellow and downtown](https://commons.wikimedia.org/wiki/File:Aerial_photos_of_Longfellow_Bridge_and_downtown_Boston_skyline.jpg) | CaribDigita, August 28, 2024 per EXIF | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Downtown vertical fins and Beacon Hill below |
+| [Panorama from Cambridge](https://commons.wikimedia.org/wiki/File:Boston_skyline_from_Cambridge_March_2016_panorama_2.jpg) | King of Hearts, March 26, 2016 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | West End materials and contrast |

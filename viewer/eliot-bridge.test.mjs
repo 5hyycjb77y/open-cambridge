@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import { arches, eliot, eliotBridge, eliotUnderpass, pawMarks, tunnels } from "./eliot-bridge.mjs";
+import { arches, eliot, eliotBridge, eliotUnderpass, pawMarks, pawSurface, tunnels } from "./eliot-bridge.mjs";
 
 // Flat banks at 6 ft with level water below the middle of the bridge.
 const wet = [arches[0].a, arches.at(-1).b];
@@ -77,4 +77,28 @@ test("the drawing builds with finite positions", (t) => {
     assert(array.every(Number.isFinite), mesh.name);
   });
   assert(points > 1000);
+});
+
+test("the photographic BEAR stencil stays on the upstream granite with its original fallback", () => {
+  const sketch = new T.Texture(), photo = new T.Texture();
+  const original = pawSurface(eliot.deckLevel, sketch, null);
+  const mark = pawSurface(eliot.deckLevel, sketch, photo);
+  assert.equal(mark.geometry.index.count, original.geometry.index.count);
+  assert.equal(mark.material.map, sketch);
+  assert.equal(original.geometry.parameters.width, .95);
+  const center = mark.localToWorld(new T.Vector3(0, .1, 0));
+  assert.ok(Math.abs(center.x - original.position.x) < .001);
+  assert.ok(Math.abs(center.z - original.position.z) < .001);
+  const { position } = mark.geometry.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const v = mark.localToWorld(new T.Vector3().fromBufferAttribute(position, i));
+    const h = v.y - eliot.deckLevel(v.x);
+    assert.ok(h > 3.5 && h < 3.51);
+    assert.ok(Math.abs(v.z - 23.8) < .95);
+  }
+  const shader = { ...T.ShaderLib.lambert, uniforms: {} };
+  mark.material.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.bearPhoto.value, photo);
+  assert.match(mark.userData.credit, /mterwiesch/);
+  assert.match(shader.fragmentShader, /textureSize\(bearPhoto/);
 });

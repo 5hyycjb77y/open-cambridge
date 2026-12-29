@@ -1,0 +1,700 @@
+{
+ "address": "27 Union St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5558,
+ "lot": "79-50",
+ "building_id": "443-40",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765511.2583686485,
+   2960083.0364826596
+  ],
+  "x_axis_deg": 157.98727018261783,
+  "z0_navd88_ft": 11.351683333333453
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3579.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:26:19 GMT",
+    "sha256": "cf55f11b3f9bb1f9aa662eadbfc367d7d341d6250b59af72b1f29ae7f998d17e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3579",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1437"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 461,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.03,
+   "within_1ft": 0.996,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 461,
+   "covered": 1.0,
+   "median_ft": 0.69,
+   "bias_ft": -0.69,
+   "within_1ft": 0.709,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 745,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 31,
+   "guess": 31
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7947779731810289,
+    -1.2997885397899864,
+    1.5898343278715241,
+    -43.05554584824663,
+    12.03997918698169,
+    5.502425453237123,
+    1231.4113104548105
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.154813435867548,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "27 Union St",
+  "notes": [
+   "Match: the door carries number 27, and the photo shows a front gable house with a narrower two-story wing set back about 16 ft on the left and a small porch at the left of the front with steps down to the left. The City outline has the same wing, porch and steps, and the laser has the same gable and a low shed roof on the wing.",
+   "The ridge end in the photo is behind leaves. It was placed where the two visible roof edges meet when extended."
+  ],
+  "unresolved": [
+   "Leaves cover much of the front. The middle upstairs window and the attic window show only in pieces: their left, right or lower edges were read and the rest was judged from the row, so the edge test on the window boxes fails.",
+   "The camera misses the laser corners by a median 6 px of 1600, and level lines on the front tilt by about 1 ft across the house. Heights of the porch, door sill and front foundation are uncertain by about 1 ft.",
+   "The foundation of the wing is nearly 3 ft high in the photo, higher than the front one as solved. The heights were left as measured.",
+   "The right and back walls are not visible. Windows there are guesses. The part of the left wall in front of the wing is seen and has no window; the left wall of the wing is not seen.",
+   "A flat surface about 1.8 ft above the ground behind the house shows in the laser only. It may be a deck or terrace and is left out.",
+   "The porch roof is hidden from the laser by a tree. Its height comes from the photo and its slope is unknown."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.5,
+    9.0,
+    20.5
+   ],
+   "A.fr": [
+    -17.5,
+    -13.0,
+    20.5
+   ],
+   "A.bl": [
+    13.5,
+    9.0,
+    20.5
+   ],
+   "A.br": [
+    13.5,
+    -13.0,
+    20.5
+   ],
+   "A.r0": [
+    -17.5,
+    -2.0,
+    28.3
+   ],
+   "A.r1": [
+    13.5,
+    -2.0,
+    28.3
+   ],
+   "B.fl": [
+    -1.5,
+    13.5,
+    20.8
+   ],
+   "B.fr": [
+    -1.5,
+    9.0,
+    20.8
+   ],
+   "B.bl": [
+    18.0,
+    13.5,
+    19.2
+   ],
+   "B.br": [
+    18.0,
+    9.0,
+    19.2
+   ],
+   "B.r0": [
+    2.4,
+    11.2,
+    21.6
+   ],
+   "B.r1": [
+    6.8,
+    11.2,
+    21.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      875,
+      18,
+      -18.1,
+      -2.02,
+      28.3
+     ],
+     [
+      1243,
+      338,
+      -18.1,
+      -13,
+      20.5
+     ],
+     [
+      449,
+      222,
+      -18.1,
+      9.1,
+      20.4
+     ],
+     [
+      206,
+      451,
+      -1.5,
+      14.4,
+      21.0
+     ],
+     [
+      208,
+      1137,
+      -0.8,
+      13.7,
+      0.1
+     ]
+    ],
+    "edges": [
+     [
+      397,
+      675,
+      380,
+      1009,
+      -0.8,
+      8.3
+     ],
+     [
+      480,
+      330,
+      439,
+      1060,
+      -16.9,
+      8.3
+     ],
+     [
+      1196,
+      395,
+      1240,
+      940,
+      -16.9,
+      -12.3
+     ],
+     [
+      238,
+      580,
+      202,
+      1003,
+      -0.8,
+      13.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.9,
+     12.9,
+     -12.3,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.708,
+       29.74
+      ],
+      [
+       0,
+       -0.708,
+       26.88
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0.6,
+     0.9,
+     0.8
+    ],
+    "note": "front gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left wing",
+    "area": [
+     -0.8,
+     12.9,
+     6.7,
+     13.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.151,
+       23.18
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.6,
+     0.7,
+     0
+    ],
+    "note": "two-story side wing under a low shed roof, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back wing",
+    "area": [
+     12.5,
+     17.4,
+     0.2,
+     12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2,
+       0,
+       22.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.5,
+     0.5
+    ],
+    "note": "two-story rear part under a low shed roof, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -20.3,
+     -16.8,
+     2.3,
+     7.8
+    ],
+    "z": [
+     1.4,
+     2.2
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "porch lattice",
+    "line": [
+     [
+      -20.2,
+      2.4
+     ],
+     [
+      -20.2,
+      7.7
+     ]
+    ],
+    "z": [
+     -0.2,
+     1.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "porch lattice right",
+    "line": [
+     [
+      -20.2,
+      2.4
+     ],
+     [
+      -16.9,
+      2.4
+     ]
+    ],
+    "z": [
+     -0.2,
+     1.4
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch roof",
+    "area": [
+     -20.7,
+     -16.8,
+     1.9,
+     8.6
+    ],
+    "z": [
+     9.2,
+     9.9
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -20.1,
+      2.5
+     ],
+     [
+      -20.1,
+      7.7
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     -0.2,
+     9.2
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail front",
+    "line": [
+     [
+      -20.1,
+      2.5,
+      2.2
+     ],
+     [
+      -20.1,
+      7.7,
+      2.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      -20.1,
+      2.5,
+      2.2
+     ],
+     [
+      -16.9,
+      2.5,
+      2.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "left",
+    "at": 7.8,
+    "z": 2.2,
+    "span": [
+     -20.2,
+     -17.1
+    ],
+    "count": 4,
+    "run": 0.85,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail front",
+    "line": [
+     [
+      -20.1,
+      7.8,
+      2.2
+     ],
+     [
+      -20.1,
+      10.3,
+      0.5
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail back",
+    "line": [
+     [
+      -17.2,
+      7.8,
+      2.2
+     ],
+     [
+      -17.2,
+      10.3,
+      0.5
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "step posts",
+    "at": [
+     [
+      -20.1,
+      10.4
+     ],
+     [
+      -17.2,
+      10.4
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     -0.2,
+     3.4
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d9d3ba",
+   "trim": "#e6e4d6",
+   "frame": "#3b4046",
+   "door": "#dcdcd0",
+   "roof": "#77736d",
+   "deck": "#3f5f52"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      554,
+      362,
+      698,
+      558
+     ],
+     [
+      813,
+      390,
+      941,
+      580
+     ],
+     [
+      1011,
+      414,
+      1119,
+      597
+     ]
+    ],
+    "door": [
+     [
+      544,
+      762,
+      678,
+      1073
+     ]
+    ],
+    "glass_from": 0.72
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      811,
+      118,
+      925,
+      285
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      866,
+      750,
+      1108,
+      973
+     ]
+    ],
+    "panes": 3,
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 1": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.2
+    ],
+    "color": "#5c5a5b"
+   },
+   {
+    "on": "left wing",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#5c5a5b"
+   },
+   {
+    "on": "back wing",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#5c5a5b"
+   }
+  ],
+  "blank": [
+   "front left wing",
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

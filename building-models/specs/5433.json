@@ -1,0 +1,1338 @@
+{
+ "address": "11 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5433,
+ "lot": "87-144",
+ "building_id": "462-27",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764274.6329788011,
+   2959962.9155418943
+  ],
+  "x_axis_deg": 153.82974778298794,
+  "z0_navd88_ft": 16.502591666666575
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4384.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:26:43 GMT",
+    "sha256": "f5fe74fd5d1ef950fa9e6c6d002df2e3230d7d534ce07d4773fa1d4951fd8f5c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4384",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1174"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 292,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.07,
+   "within_1ft": 0.979,
+   "over_3ft": 0.014,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 292,
+   "covered": 0.853,
+   "median_ft": 0.62,
+   "bias_ft": -0.62,
+   "within_1ft": 0.831,
+   "over_3ft": 0.036
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 746,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 52,
+   "guess": 22
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9316843841651419,
+    -1.4638608024955944,
+    1.576523913369645,
+    -61.32310075522534,
+    23.573976582943413,
+    6.074403943885838,
+    1880.348543024173
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.435940247532315,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "11 Tremont St",
+  "notes": [
+   "Match: the only photo is dated 2017-02-02. It shows a low gabled house with a wide shed dormer at the left, a lower roof stepping toward the street in two stages and a deck in the notch. The laser and the City outline have the same dormer, the same two steps and the same deck. The roof planes meet the photo without being drawn from it.",
+   "Camera: five roof corners from the laser and three wall corners. As a separate check, the wooden beam over the deck comes out at 11.6 ft in the photo and the laser has returns at 11.7 ft there. The deck rail comes out at 7.1 ft and the laser has returns at 7.2 to 7.6 ft."
+  ],
+  "unresolved": [
+   "The photo shows the wood frame over the deck as one post and one beam, apparently unfinished. The 2021 laser has returns at 11.7 ft across it, so something was added. The rafters are a guess at what that is.",
+   "No photo shows the back and right walls. Their windows are guesses. The front wall right of the bay is hidden by trees and is left plain.",
+   "The chimney is in the photo but has no laser return. Its depth and exact place behind the ridge are guesses, and it may be gone.",
+   "Fences hide the foot of the walls, the deck posts and the stair. The stair count and the posts are guesses.",
+   "The door is placed in feet because the deck rail hides its lower part.",
+   "The left wall is seen at a shallow angle, so the width of its window is rough. The gable wall above it cannot be read."
+  ],
+  "corners": {
+   "A.fl": [
+    -8.3,
+    4.0,
+    16.0
+   ],
+   "A.fr": [
+    -8.3,
+    -17.9,
+    16.0
+   ],
+   "A.bl": [
+    -2.2,
+    4.0,
+    19.1
+   ],
+   "A.br": [
+    -2.2,
+    -17.9,
+    19.1
+   ],
+   "A.r0": [
+    -3.4,
+    -17.9,
+    19.9
+   ],
+   "A.r1": [
+    -3.4,
+    4.0,
+    19.9
+   ],
+   "B.fl": [
+    -8.3,
+    18.6,
+    21.8
+   ],
+   "B.fr": [
+    -8.3,
+    4.0,
+    21.8
+   ],
+   "B.bl": [
+    -2.2,
+    18.6,
+    22.8
+   ],
+   "B.br": [
+    -2.2,
+    4.0,
+    22.8
+   ],
+   "C.fl": [
+    -2.2,
+    4.0,
+    22.4
+   ],
+   "C.fr": [
+    -2.2,
+    -17.9,
+    22.4
+   ],
+   "C.bl": [
+    12.2,
+    4.0,
+    21.0
+   ],
+   "C.br": [
+    12.2,
+    -17.9,
+    21.0
+   ],
+   "C.r0": [
+    2.2,
+    -17.9,
+    23.2
+   ],
+   "C.r1": [
+    2.2,
+    4.0,
+    23.2
+   ],
+   "D.fl": [
+    -2.2,
+    18.6,
+    22.1
+   ],
+   "D.fr": [
+    -2.2,
+    4.0,
+    22.1
+   ],
+   "D.bl": [
+    12.2,
+    18.6,
+    15.2
+   ],
+   "D.br": [
+    12.2,
+    4.0,
+    15.2
+   ],
+   "D.r0": [
+    0.5,
+    4.0,
+    24.1
+   ],
+   "D.r1": [
+    0.5,
+    18.6,
+    24.1
+   ],
+   "E.fl": [
+    -12.8,
+    9.1,
+    13.8
+   ],
+   "E.fr": [
+    -12.8,
+    -10.4,
+    13.8
+   ],
+   "E.bl": [
+    -8.3,
+    9.1,
+    15.3
+   ],
+   "E.br": [
+    -8.3,
+    -10.4,
+    15.3
+   ],
+   "c1.fl": [
+    -9.4,
+    8.7,
+    21.8
+   ],
+   "c1.fr": [
+    -9.4,
+    3.7,
+    21.8
+   ],
+   "c1.bl": [
+    -7.9,
+    8.7,
+    21.8
+   ],
+   "c1.br": [
+    -7.9,
+    3.7,
+    21.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      170,
+      148,
+      -9.1,
+      17.9,
+      21.6
+     ],
+     [
+      640,
+      203,
+      -9.1,
+      4.1,
+      21.6
+     ],
+     [
+      1073,
+      299,
+      1.3,
+      -18.4,
+      23.6
+     ],
+     [
+      95,
+      170,
+      1.3,
+      18.7,
+      23.6
+     ],
+     [
+      129,
+      394,
+      -9.5,
+      18.7,
+      14.9
+     ]
+    ],
+    "edges": [
+     [
+      164,
+      443,
+      160,
+      788,
+      -8.1,
+      17.3
+     ],
+     [
+      511,
+      492,
+      506,
+      788,
+      -12.6,
+      8.9
+     ],
+     [
+      1114,
+      542,
+      1116,
+      738,
+      -16.2,
+      -7.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -8.1,
+     11.3,
+     -17.2,
+     17.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       22.67
+      ],
+      [
+       -0.79,
+       0,
+       24.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.4,
+     0.7,
+     1.2,
+     1.1
+    ],
+    "note": "main gable, both planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer",
+    "area": [
+     -8.4,
+     1.4,
+     4.2,
+     17.3
+    ],
+    "base": 15.6,
+    "top": {
+     "planes": [
+      [
+       0.202,
+       0,
+       23.45
+      ],
+      [
+       -0.79,
+       0,
+       24.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.65,
+     0,
+     0.4,
+     0.3
+    ],
+    "note": "wide shed dormer from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer",
+    "area": [
+     1.1,
+     11.4,
+     -7.7,
+     3.6
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       -0.246,
+       0,
+       24.0
+      ],
+      [
+       0.8,
+       0,
+       22.67
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.4,
+     0.4
+    ],
+    "note": "shallow back roof between y -8 and 4 from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E",
+    "area": [
+     -12.6,
+     -7.3,
+     -9.6,
+     8.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4536,
+       0,
+       19.63
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     0,
+     1.1,
+     0.6
+    ],
+    "note": "lower front roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "F",
+    "area": [
+     -16.2,
+     -12.299999999999999,
+     -7.9,
+     0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4536,
+       0,
+       19.63
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0.5,
+     0.4
+    ],
+    "note": "front bay under the same roof plane",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     1.5,
+     3.1,
+     -7.6,
+     -5.6
+    ],
+    "z": [
+     21.5,
+     25.6
+    ],
+    "material": "brick",
+    "note": "top height from the photo at the ridge line; no laser return on it",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight frame",
+    "area": [
+     -4,
+     -0.5,
+     -3.8,
+     -1.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       22.95
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight glass",
+    "area": [
+     -3.7,
+     -0.8,
+     -3.5,
+     -1.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       23.0
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 1",
+    "area": [
+     -8.18,
+     -8.06,
+     16.7,
+     17.34
+    ],
+    "z": [
+     0,
+     14.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 2",
+    "area": [
+     -12.68,
+     -12.56,
+     8.3,
+     8.94
+    ],
+    "z": [
+     0,
+     12.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 3",
+    "area": [
+     -16.279999999999998,
+     -16.16,
+     -0.65,
+     0.04
+    ],
+    "z": [
+     0,
+     11.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 4",
+    "area": [
+     -16.279999999999998,
+     -16.16,
+     -7.94,
+     -7.35
+    ],
+    "z": [
+     0,
+     11.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 1 side",
+    "area": [
+     -8.1,
+     -7.6,
+     17.26,
+     17.38
+    ],
+    "z": [
+     0,
+     14.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay belt",
+    "area": [
+     -16.279999999999998,
+     -16.16,
+     -7.4,
+     -0.6
+    ],
+    "z": [
+     6.5,
+     7.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay strip 1",
+    "area": [
+     -16.279999999999998,
+     -16.16,
+     -3.1,
+     -2.75
+    ],
+    "z": [
+     7.1,
+     11.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay strip 2",
+    "area": [
+     -16.279999999999998,
+     -16.16,
+     -6.35,
+     -5.8
+    ],
+    "z": [
+     7.1,
+     11.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay strip 3",
+    "area": [
+     -16.279999999999998,
+     -16.16,
+     -4.7,
+     -4.3
+    ],
+    "z": [
+     0,
+     6.5
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "E belt",
+    "area": [
+     -12.68,
+     -12.56,
+     3.6,
+     8.4
+    ],
+    "z": [
+     11.05,
+     11.45
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround left",
+    "area": [
+     -12.68,
+     -12.56,
+     3.15,
+     3.7
+    ],
+    "z": [
+     4.1,
+     11.4
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround right",
+    "area": [
+     -12.68,
+     -12.56,
+     0,
+     0.12
+    ],
+    "z": [
+     4.1,
+     11.4
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround top",
+    "area": [
+     -12.68,
+     -12.56,
+     0.1,
+     3.2
+    ],
+    "z": [
+     10.95,
+     11.4
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer base trim",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     4.2,
+     17.3
+    ],
+    "z": [
+     15.7,
+     16.35
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer top trim",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     4.2,
+     17.3
+    ],
+    "z": [
+     20.6,
+     21.3
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer end trim L",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     17.0,
+     17.34
+    ],
+    "z": [
+     16.2,
+     20.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer end trim R",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     4.16,
+     4.6
+    ],
+    "z": [
+     16.2,
+     20.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer batten 1",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     13.709999999999999,
+     13.99
+    ],
+    "z": [
+     16.3,
+     20.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer batten 2",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     12.26,
+     12.540000000000001
+    ],
+    "z": [
+     16.3,
+     20.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer batten 3",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     10.86,
+     11.14
+    ],
+    "z": [
+     16.3,
+     20.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer batten 4",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     9.26,
+     9.540000000000001
+    ],
+    "z": [
+     16.3,
+     20.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer batten 5",
+    "area": [
+     -8.48,
+     -8.360000000000001,
+     7.8100000000000005,
+     8.09
+    ],
+    "z": [
+     16.3,
+     20.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck floor",
+    "area": [
+     [
+      -12.549999999999999,
+      0.05
+     ],
+     [
+      -16.22,
+      0.05
+     ],
+     [
+      -16.3,
+      -1.4
+     ],
+     [
+      -17,
+      -1.4
+     ],
+     [
+      -16.9,
+      3.6
+     ],
+     [
+      -15.5,
+      7.2
+     ],
+     [
+      -12.549999999999999,
+      7.2
+     ]
+    ],
+    "z": [
+     3.6,
+     4.1
+    ],
+    "material": "deck",
+    "note": "floor height from laser returns at 4.1 to 4.5 ft, outline from the City deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 1",
+    "line": [
+     [
+      -16.85,
+      -1.3,
+      4.1
+     ],
+     [
+      -16.8,
+      3.6,
+      4.1
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 2",
+    "line": [
+     [
+      -16.8,
+      3.6,
+      4.1
+     ],
+     [
+      -15.4,
+      7.1,
+      4.1
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 3",
+    "line": [
+     [
+      -16.85,
+      -1.3,
+      4.1
+     ],
+     [
+      -16.4,
+      -1.3,
+      4.1
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "rail posts",
+    "at": [
+     [
+      -16.8,
+      -1.25
+     ],
+     [
+      -16.75,
+      3.6
+     ],
+     [
+      -15.45,
+      7.0
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     3.9,
+     7.2
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      -16.8,
+      -1.2
+     ],
+     [
+      -16.75,
+      3.5
+     ],
+     [
+      -13,
+      7
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     3.6
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "deck steps",
+    "wall": "left",
+    "at": 7.2,
+    "z": 4.1,
+    "span": [
+     -15.2,
+     -12.8
+    ],
+    "count": 6,
+    "run": 0.65,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "beam post",
+    "at": [
+     [
+      -16.2,
+      6.7
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     0,
+     10.95
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "beam",
+    "area": [
+     -16.75,
+     -16.4,
+     -1.7,
+     8.2
+    ],
+    "z": [
+     10.95,
+     11.5
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rafter 1",
+    "area": [
+     -16.6,
+     -12.549999999999999,
+     1.22,
+     1.3800000000000001
+    ],
+    "z": [
+     11.35,
+     11.75
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rafter 2",
+    "area": [
+     -16.6,
+     -12.549999999999999,
+     3.02,
+     3.18
+    ],
+    "z": [
+     11.35,
+     11.75
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rafter 3",
+    "area": [
+     -16.6,
+     -12.549999999999999,
+     4.82,
+     4.98
+    ],
+    "z": [
+     11.35,
+     11.75
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rafter 4",
+    "area": [
+     -16.6,
+     -12.549999999999999,
+     6.62,
+     6.78
+    ],
+    "z": [
+     11.35,
+     11.75
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rafter 5",
+    "area": [
+     -16.6,
+     -12.549999999999999,
+     8.02,
+     8.18
+    ],
+    "z": [
+     11.35,
+     11.75
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     0.15,
+     3.1,
+     4.1,
+     10.9
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b03c46",
+   "trim": "#e6e8ec",
+   "frame": "#e6e8ec",
+   "door": "#5b2a28",
+   "roof": "#77787a",
+   "panel": "#5f6d68",
+   "deck": "#c9a24e",
+   "brick": "#b0745c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      238,
+      538,
+      446,
+      730
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front front dormer",
+    "px": [
+     [
+      191,
+      207,
+      290,
+      353
+     ],
+     [
+      519,
+      241,
+      604,
+      377
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front F",
+    "px": [
+     [
+      972,
+      538,
+      1046,
+      686
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left E",
+    "px": [
+     [
+      479,
+      608,
+      506,
+      688
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      110,
+      555,
+      121,
+      727
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none"
+   }
+  },
+  "blank": [
+   "front E",
+   "front A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,680 @@
+{
+ "address": "456 Putnam Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3879,
+ "lot": "102-116",
+ "building_id": "711-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761425.9791727298,
+   2956092.0837742835
+  ],
+  "x_axis_deg": 51.7808245196936,
+  "z0_navd88_ft": 15.944850000000045
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6096.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:05:03 GMT",
+    "sha256": "46efca4e74b330f387aaf283cbf32a807f148de6e4b96a5badf0d70eb7013a72"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6096",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE THREE FAM"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3269"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1353,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.02,
+   "within_1ft": 0.948,
+   "over_3ft": 0.039,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1353,
+   "covered": 1.0,
+   "median_ft": 0.47,
+   "bias_ft": -0.43,
+   "within_1ft": 0.82,
+   "over_3ft": 0.068
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1617,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "guess": 71,
+   "photo": 52
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0854611325578214,
+    -0.7575383097464464,
+    0.9892575873297899,
+    -49.94842034520038,
+    -21.840809577686915,
+    2.642499668777736,
+    1153.4568365560558
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.794022126440921,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "456 Putnam Ave",
+  "notes": [
+   "Photo match: only building on its lot. Gable front with a full-width front porch, a two-story side wing with a flat roof set back on the right, and a neighbor close on the right all agree with the footprint and laser.",
+   "Main front and right walls were set 1 to 1.8 ft inside the laser roof edge, as the photo shows deep eaves. The footprint is nearer the eave line.",
+   "Read from the photo: attic window, two second-floor windows, two porch windows, four right-side windows, one front and one side window on the right wing, white shutters, porch posts, right-hand rail.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left, back and most of the right wing's walls are not in the photo. Their windows are guesses.",
+   "The first floor of the right wall is behind vines, so it has no windows in the model.",
+   "The bottoms of both second-floor front windows are hidden by the porch roof and those of both porch windows by shrubs. Their heights are assumed.",
+   "The front door is a guess: the left end of the porch is dark and behind leaves. The step position is from the City outline.",
+   "A white window frame low on the right side of the wing is mostly behind a parked car and was left out.",
+   "Porch floor height and roof color are assumed. A front window at the far left could be hidden by the tree."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.0,
+    13.4,
+    24.8
+   ],
+   "A.fr": [
+    -29.0,
+    -13.1,
+    24.6
+   ],
+   "A.bl": [
+    5.5,
+    13.4,
+    24.8
+   ],
+   "A.br": [
+    5.5,
+    -13.1,
+    24.6
+   ],
+   "A.r0": [
+    -29.0,
+    0.1,
+    33.1
+   ],
+   "A.r1": [
+    5.5,
+    0.1,
+    33.1
+   ],
+   "B.fl": [
+    5.5,
+    13.4,
+    23.2
+   ],
+   "B.fr": [
+    5.5,
+    -13.1,
+    23.2
+   ],
+   "B.bl": [
+    28.5,
+    13.4,
+    23.7
+   ],
+   "B.br": [
+    28.5,
+    -13.1,
+    23.7
+   ],
+   "C.fl": [
+    1.5,
+    -13.1,
+    23.8
+   ],
+   "C.fr": [
+    1.5,
+    -18.1,
+    23.8
+   ],
+   "C.bl": [
+    28.5,
+    -13.1,
+    23.8
+   ],
+   "C.br": [
+    28.5,
+    -18.1,
+    23.8
+   ],
+   "D.fl": [
+    0.5,
+    17.4,
+    23.8
+   ],
+   "D.fr": [
+    0.5,
+    13.4,
+    23.8
+   ],
+   "D.bl": [
+    29.0,
+    17.4,
+    23.8
+   ],
+   "D.br": [
+    29.0,
+    13.4,
+    23.8
+   ],
+   "E.fl": [
+    -33.5,
+    13.4,
+    12.4
+   ],
+   "E.fr": [
+    -33.5,
+    -11.1,
+    12.4
+   ],
+   "E.bl": [
+    -29.0,
+    13.4,
+    13.6
+   ],
+   "E.br": [
+    -29.0,
+    -11.1,
+    13.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      791,
+      11,
+      -29.6,
+      -14.0,
+      24.3
+     ],
+     [
+      1057,
+      484,
+      1.1,
+      -14.0,
+      24.3
+     ],
+     [
+      1157,
+      468,
+      1.1,
+      -18.9,
+      23.8
+     ],
+     [
+      607,
+      411,
+      -34.1,
+      -11.8,
+      12.2
+     ],
+     [
+      761,
+      465,
+      -28.1,
+      -11.8,
+      13.7
+     ]
+    ],
+    "edges": [
+     [
+      753,
+      111,
+      758,
+      578,
+      -28.1,
+      -12.1
+     ],
+     [
+      1129,
+      500,
+      1166,
+      862,
+      2.6,
+      -17.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -28.1,
+     6.7,
+     -12.1,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.641,
+       33.02
+      ],
+      [
+       0.0,
+       -0.641,
+       33.37
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.4,
+     0,
+     1.5,
+     1.8
+    ],
+    "note": "gable roof, mean miss 0.17 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      4.3,
+      -14.3
+     ],
+     [
+      4.3,
+      14.6
+     ],
+     [
+      28.0,
+      14.6
+     ],
+     [
+      28.0,
+      -14.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.022,
+       0.0,
+       23.1
+      ],
+      [
+       -0.022,
+       0.0,
+       25.64
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.12 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     2.6,
+     27.9,
+     -17.3,
+     -11.0
+    ],
+    "top": 23.79,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.4,
+     0.6,
+     0,
+     1.5
+    ],
+    "note": "flat roof, mean miss 0.06 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     [
+      28.0,
+      16.5
+     ],
+     [
+      28.0,
+      12.2
+     ],
+     [
+      1.4,
+      12.2
+     ],
+     [
+      1.4,
+      16.6
+     ]
+    ],
+    "top": 23.83,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.14 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E",
+    "area": [
+     [
+      -32.7,
+      -10.4
+     ],
+     [
+      -32.7,
+      12.6
+     ],
+     [
+      -27.8,
+      12.6
+     ],
+     [
+      -27.8,
+      -10.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.262,
+       0.0,
+       21.19
+      ],
+      [
+       -0.262,
+       0.0,
+       6.27
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.19 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -33.5,
+    "z": 2.6,
+    "span": [
+     5.9,
+     11.6
+    ],
+    "count": 3,
+    "run": 1.15,
+    "back": 1.2999999999999972,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -28.2,
+    "box": [
+     7.2,
+     10.2,
+     3,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "porch slope",
+    "area": [
+     -33.4,
+     -28.0,
+     -11.2,
+     12.9
+    ],
+    "base": 11.9,
+    "top": {
+     "planes": [
+      [
+       0.262,
+       0.0,
+       21.19
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#dcded4",
+   "trim": "#eceeee",
+   "frame": "#d5d8da",
+   "door": "#6d6e6c",
+   "shutter": "#dfe2e6"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      384,
+      103,
+      458,
+      209
+     ],
+     [
+      366,
+      337,
+      434,
+      481
+     ],
+     [
+      558,
+      271,
+      638,
+      446
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      322,
+      678,
+      399,
+      834
+     ],
+     [
+      537,
+      635,
+      635,
+      852
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      806,
+      273,
+      848,
+      482
+     ],
+     [
+      894,
+      384,
+      926,
+      556
+     ],
+     [
+      955,
+      465,
+      982,
+      612
+     ],
+     [
+      1001,
+      527,
+      1023,
+      652
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      1061,
+      780,
+      1113,
+      849
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "right C",
+    "px": [
+     [
+      1147,
+      576,
+      1167,
+      692
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "E": {
+    "area": [
+     -33.4,
+     -28.1,
+     -11.2,
+     12.9
+    ],
+    "top": 12.2,
+    "levels": [
+     3
+    ],
+    "open": [
+     "front"
+    ]
+   }
+  },
+  "fill": true
+ }
+}

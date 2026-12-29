@@ -1,0 +1,266 @@
+{
+ "address": "358 Broadway",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 580,
+ "lot": "108-90",
+ "building_id": "473-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763079.2880140673,
+   2960186.261904525
+  ],
+  "x_axis_deg": -26.260079079070888,
+  "z0_navd88_ft": 21.98158333333311
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/185443.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:49:18 GMT",
+    "sha256": "a51c3b680accd5f1c8058443dc4d020f0cf6974641513d41fddbaa97dc112129"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/185443",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "970"
+     ],
+     [
+      "Year Built",
+      "1910"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 210,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 210,
+   "covered": 1.0,
+   "median_ft": 1.42,
+   "bias_ft": 1.42,
+   "within_1ft": 0.005,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 2
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "358 Broadway, concrete block building at the rear",
+  "notes": [
+   "One-story concrete-block building behind the houses on Broadway. The photo shows its Broadway end across the yard and its long driveway side. It is a roofed building, not a yard wall: laser returns cover the whole 766 sq ft footprint at 8.4 to 9.2 ft, and both ends have a parapet near 9.7 ft. The photo shows the same parapet, with an eave, gutter and downspout along the driveway side.",
+   "The photo is a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/185443.jpg (SHA-256 a51c3b680accd5f1c8058443dc4d020f0cf6974641513d41fddbaa97dc112129, date unknown). It mainly shows row 5778 at the front of the lot. The camera was solved outside the kit. A first solution used only neighboring houses and put this building's corners, eave and end walls within about 50 to 80 px of 5184 (1.3 to 2 ft) of their places in the photo. The final camera also uses this building. The roof edge of the brick house at the right misses by about 200 px and was left out.",
+   "City walls face: front is the left-hand street side as the kit found it, not Broadway. Broadway is on the side the kit calls left.",
+   "Heights and roof come from the laser. The block color, white-painted driveway side, coping, gutter and downspout come from the photo."
+  ],
+  "unresolved": [
+   "No photo shows the side away from the driveway or the far end. They are drawn plain, which means unseen, not known to be blank. The entrance is probably on one of them, because neither wall in the photo has a door.",
+   "A tree, a stump and the brick house hide the right third of the Broadway end. That part is assumed plain.",
+   "The roof color is a guess.",
+   "The assessor record for this lot and address lists a one-story office condo of 970 sq ft. That is larger than this 766 sq ft footprint, so the record may not be for this building alone."
+  ],
+  "colors": {
+   "concrete": "#80786b",
+   "trim": "#bdb3ab",
+   "roof": "#6f6d6a"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     9
+    ],
+    "color": "#cdc2b4",
+    "wall": "back"
+   }
+  ],
+  "blank": [
+   "left A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.0,
+     10.1,
+     -18.5,
+     18.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.03,
+       0.002,
+       8.71
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0,
+     0
+    ],
+    "note": "roof slopes gently down to the driveway side",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "Broadway end parapet",
+    "area": [
+     -10.0,
+     10.1,
+     18.4,
+     19.1
+    ],
+    "z": [
+     "ground",
+     9.5
+    ],
+    "material": "concrete",
+    "cap": {
+     "h": 0.2,
+     "out": 0.1,
+     "material": "trim"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "far end parapet",
+    "area": [
+     -10.0,
+     10.1,
+     -19.1,
+     -18.4
+    ],
+    "z": [
+     "ground",
+     9.5
+    ],
+    "material": "concrete",
+    "cap": {
+     "h": 0.2,
+     "out": 0.1,
+     "material": "trim"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gutter",
+    "area": [
+     10.8,
+     11.1,
+     -18.4,
+     18.3
+    ],
+    "z": [
+     8.0,
+     8.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout",
+    "area": [
+     10.1,
+     10.35,
+     -6.13,
+     -5.87
+    ],
+    "z": [
+     0.3,
+     8.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -10.1,
+    19.1,
+    9.2
+   ],
+   "A.fr": [
+    -10.1,
+    -18.9,
+    9.2
+   ],
+   "A.bl": [
+    9.9,
+    19.1,
+    8.4
+   ],
+   "A.br": [
+    9.9,
+    -18.9,
+    8.4
+   ]
+  }
+ }
+}

@@ -1,4 +1,5 @@
 import { Box3, Frustum, Matrix4, Vector3, Vector4 } from "three";
+import { summerPark } from "./summer-canopy.mjs";
 import { stride } from "./walk-visibility.mjs";
 
 // Load the bank early enough for the walker to cross one more block
@@ -63,7 +64,8 @@ function bankRange(mesh) {
 // their coverage over the same screen pixels instead of replacing every
 // branch in a cell on the same frame. Keep only one level active outside
 // this band and retain material sharing across all the cells.
-export function parkFade(park, farTrees) {
+export function parkFade(park, farTrees, summer = false) {
+  if (summer) summerPark(park);
   const eye = { value: new Vector4() }, opacity = { value: 1 };
   const cells = [], shared = new Map(), ground = new Set();
   const edge = park.userData.cellSize.toFixed(1);

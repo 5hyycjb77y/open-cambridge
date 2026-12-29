@@ -1,0 +1,3292 @@
+{
+ "address": "107 Webster Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5340,
+ "lot": "78-80",
+ "building_id": "491-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766160.3794578338,
+   2959854.511942754
+  ],
+  "x_axis_deg": 11.556193138310576,
+  "z0_navd88_ft": 9.5800333333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/22/33.jpg",
+    "taken": "",
+    "server_date": "Thu, 12 Mar 2015 17:35:03 GMT",
+    "sha256": "f8a5bcf800a61dff43bee49453ffa363ab45f8046f9363f16ccc5663085d9b4e"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/22/34.jpg",
+    "taken": "",
+    "server_date": "Thu, 12 Mar 2015 17:35:30 GMT",
+    "sha256": "3ad0e508853a69b774616b0486b88519ef2b4097d78ab57698e66901bc7c61d0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3499",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1380"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2302,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": -0.02,
+   "within_1ft": 0.965,
+   "over_3ft": 0.022,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2302,
+   "covered": 1.0,
+   "median_ft": 2.26,
+   "bias_ft": 2.23,
+   "within_1ft": 0.047,
+   "over_3ft": 0.057
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 3342,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 35,
+   "photo": 119,
+   "guess": 135
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.2769265466285444,
+    -0.2473457830122694,
+    0.3035764892786261,
+    -26.71429657891993,
+    -75.36295827279423,
+    3.238715036938382,
+    1526.930408787276
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.497897668590005,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "107 Webster Ave",
+  "notes": [
+   "Match: the photo shows a three-story brick block with a wide bracketed cornice, two round green bays and a carved stone reading ERECTED 1902. The City outline has the same two round bays at the same places on its Plymouth St side. Cornice corners at laser height, wall corners and the sidewalk fit one camera.",
+   "The street front here is Webster Ave. The photo shows the Plymouth St side (53 and 55 Plymouth St in the City address list), which is the right wall in this model.",
+   "Check not used to solve the camera: the pale chimney above the right bay lines up with laser returns at 41.9 ft.",
+   "The photo was uploaded on March 12, 2015, six years before the laser scan. The cornice and bays agree with the scan.",
+   "The assessor text in this record describes a two-story frame house, not this block."
+  ],
+  "unresolved": [
+   "The Webster Ave front, the slanted right end, the back and the courtyard walls are not visible in this photo. Their windows are guesses and their ground floors are left plain brick. Any shopfronts or doors there are missing. A street photo of Webster Ave would settle it.",
+   "The two pale chimneys near the Plymouth St wall rest on two and five laser returns, so their plan size is approximate.",
+   "Roof stacks and stair houses are laser boxes. Their materials are guesses.",
+   "The half-round transom over the main door is drawn square. The Plymouth St wall is drawn straight; the City outline bends by up to half a foot."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.8,
+    39.1,
+    34.9
+   ],
+   "A.fr": [
+    -26.8,
+    -32.4,
+    34.9
+   ],
+   "A.bl": [
+    -2.3,
+    39.1,
+    34.9
+   ],
+   "A.br": [
+    -2.3,
+    -32.4,
+    34.9
+   ],
+   "B.fl": [
+    -2.3,
+    -7.9,
+    34.6
+   ],
+   "B.fr": [
+    -2.3,
+    -32.4,
+    35.6
+   ],
+   "B.bl": [
+    25.2,
+    -7.9,
+    34.6
+   ],
+   "B.br": [
+    25.2,
+    -32.4,
+    35.6
+   ],
+   "C.fl": [
+    -2.3,
+    31.1,
+    34.5
+   ],
+   "C.fr": [
+    -2.3,
+    10.6,
+    34.5
+   ],
+   "C.bl": [
+    15.7,
+    31.1,
+    34.5
+   ],
+   "C.br": [
+    15.7,
+    10.6,
+    34.5
+   ],
+   "D.fl": [
+    21.2,
+    8.1,
+    35.0
+   ],
+   "D.fr": [
+    21.2,
+    -7.9,
+    35.0
+   ],
+   "D.bl": [
+    37.2,
+    8.1,
+    35.0
+   ],
+   "D.br": [
+    37.2,
+    -7.9,
+    35.0
+   ],
+   "d1.fl": [
+    -27.0,
+    35.3,
+    37.4
+   ],
+   "d1.fr": [
+    -27.0,
+    -32.4,
+    37.4
+   ],
+   "d1.bl": [
+    -21.9,
+    35.3,
+    37.4
+   ],
+   "d1.br": [
+    -21.9,
+    -32.4,
+    37.4
+   ],
+   "d2.fl": [
+    23.2,
+    8.4,
+    42.6
+   ],
+   "d2.fr": [
+    23.2,
+    4.1,
+    42.1
+   ],
+   "d2.bl": [
+    30.6,
+    8.4,
+    42.6
+   ],
+   "d2.br": [
+    30.6,
+    4.1,
+    42.1
+   ],
+   "d3.fl": [
+    -10.0,
+    6.9,
+    41.0
+   ],
+   "d3.fr": [
+    -10.0,
+    1.1,
+    41.0
+   ],
+   "d3.bl": [
+    -3.0,
+    6.9,
+    42.0
+   ],
+   "d3.br": [
+    -3.0,
+    1.1,
+    42.0
+   ],
+   "d4.fl": [
+    18.0,
+    -26.7,
+    37.4
+   ],
+   "d4.fr": [
+    18.0,
+    -32.3,
+    37.4
+   ],
+   "d4.bl": [
+    25.5,
+    -26.7,
+    37.4
+   ],
+   "d4.br": [
+    25.5,
+    -32.3,
+    37.4
+   ],
+   "d5.fl": [
+    8.9,
+    30.5,
+    41.5
+   ],
+   "d5.fr": [
+    8.9,
+    24.3,
+    41.5
+   ],
+   "d5.bl": [
+    15.5,
+    30.5,
+    42.2
+   ],
+   "d5.br": [
+    15.5,
+    24.3,
+    42.2
+   ],
+   "c6.fl": [
+    34.9,
+    -3.0,
+    37.4
+   ],
+   "c6.fr": [
+    34.9,
+    -7.6,
+    37.4
+   ],
+   "c6.bl": [
+    37.6,
+    -3.0,
+    37.4
+   ],
+   "c6.br": [
+    37.6,
+    -7.6,
+    37.4
+   ],
+   "c7.fl": [
+    -11.3,
+    -12.3,
+    40.5
+   ],
+   "c7.fr": [
+    -11.3,
+    -15.1,
+    40.5
+   ],
+   "c7.bl": [
+    -7.1,
+    -12.3,
+    40.5
+   ],
+   "c7.br": [
+    -7.1,
+    -15.1,
+    40.5
+   ],
+   "c8.fl": [
+    15.6,
+    -20.3,
+    39.7
+   ],
+   "c8.fr": [
+    15.6,
+    -22.7,
+    39.7
+   ],
+   "c8.bl": [
+    19.7,
+    -20.3,
+    39.7
+   ],
+   "c8.br": [
+    19.7,
+    -22.7,
+    39.7
+   ],
+   "c9.fl": [
+    -16.0,
+    -30.8,
+    38.7
+   ],
+   "c9.fr": [
+    -16.0,
+    -32.5,
+    38.7
+   ],
+   "c9.bl": [
+    -10.5,
+    -30.8,
+    38.7
+   ],
+   "c9.br": [
+    -10.5,
+    -32.5,
+    38.7
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      1558,
+      191,
+      24.8,
+      -33,
+      37.3
+     ],
+     [
+      1382,
+      145,
+      15.0,
+      -33.2,
+      37.3
+     ],
+     [
+      1156,
+      97,
+      3.6,
+      -33.6,
+      37.3
+     ],
+     [
+      268,
+      1158,
+      -24.7,
+      -31.6,
+      0.3
+     ]
+    ],
+    "edges": [
+     [
+      352,
+      36,
+      309,
+      620,
+      -24.6,
+      -31.5
+     ],
+     [
+      1527,
+      273,
+      1594,
+      714,
+      23.6,
+      -31.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     [
+      -1.7,
+      -7.9
+     ],
+     [
+      -1.7,
+      -7.9
+     ],
+     [
+      -1.7,
+      -7.9
+     ],
+     [
+      2.1,
+      -7.7
+     ],
+     [
+      2.1,
+      -7.7
+     ],
+     [
+      2.1,
+      -7.7
+     ],
+     [
+      2.0,
+      -5.5
+     ],
+     [
+      7.8,
+      -5.4
+     ],
+     [
+      7.8,
+      -5.4
+     ],
+     [
+      7.8,
+      -5.4
+     ],
+     [
+      17.37,
+      4.1
+     ],
+     [
+      18.05,
+      4.1
+     ],
+     [
+      18.05,
+      -31.5
+     ],
+     [
+      -24.66,
+      -31.5
+     ],
+     [
+      -25.75,
+      4.1
+     ],
+     [
+      -2.1,
+      4.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.028,
+       34.44
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "diagonal wing",
+    "area": [
+     [
+      22.3,
+      9.0
+     ],
+     [
+      38.0,
+      9.42
+     ],
+     [
+      38.0,
+      9.3
+     ],
+     [
+      38.0,
+      9.3
+     ],
+     [
+      38.0,
+      9.3
+     ],
+     [
+      43.89,
+      9.3
+     ],
+     [
+      23.62,
+      -31.5
+     ],
+     [
+      18.0,
+      -31.5
+     ],
+     [
+      18.0,
+      4.73
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.033,
+       -0.012,
+       33.96
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "north front",
+    "area": [
+     [
+      -2.3,
+      9.9
+     ],
+     [
+      -2.3,
+      9.9
+     ],
+     [
+      -2.3,
+      9.9
+     ],
+     [
+      -2.1,
+      4.0
+     ],
+     [
+      -25.74,
+      4.0
+     ],
+     [
+      -26.3,
+      22.05
+     ],
+     [
+      -0.95,
+      22.05
+     ],
+     [
+      -0.95,
+      9.94
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.012,
+       -0.029,
+       35.146
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "north back",
+    "area": [
+     [
+      16.3,
+      10.5
+     ],
+     [
+      -1.1,
+      9.94
+     ],
+     [
+      -1.1,
+      22.05
+     ],
+     [
+      15.96,
+      22.05
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.028,
+       -0.05,
+       35.105
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "north end",
+    "area": [
+     [
+      -23.5,
+      39.1
+     ],
+     [
+      7.6,
+      40.0
+     ],
+     [
+      7.9,
+      30.9
+     ],
+     [
+      7.9,
+      30.9
+     ],
+     [
+      7.9,
+      30.9
+     ],
+     [
+      15.7,
+      31.1
+     ],
+     [
+      15.97,
+      22.0
+     ],
+     [
+      -26.3,
+      22.0
+     ],
+     [
+      -26.83,
+      39.4
+     ],
+     [
+      -23.5,
+      39.4
+     ],
+     [
+      -23.5,
+      39.1
+     ],
+     [
+      -23.5,
+      39.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.024,
+       0.044,
+       33.03
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "round bay 1",
+    "area": [
+     [
+      -11.58,
+      -30.84
+     ],
+     [
+      -12.26,
+      -31.64
+     ],
+     [
+      -13.06,
+      -32.32
+     ],
+     [
+      -13.96,
+      -32.87
+     ],
+     [
+      -14.93,
+      -33.27
+     ],
+     [
+      -15.95,
+      -33.52
+     ],
+     [
+      -17.0,
+      -33.6
+     ],
+     [
+      -18.05,
+      -33.52
+     ],
+     [
+      -19.07,
+      -33.27
+     ],
+     [
+      -20.04,
+      -32.87
+     ],
+     [
+      -20.94,
+      -32.32
+     ],
+     [
+      -21.74,
+      -31.64
+     ],
+     [
+      -22.42,
+      -30.84
+     ],
+     [
+      -22.63,
+      -30.5
+     ],
+     [
+      -11.37,
+      -30.5
+     ]
+    ],
+    "base": 12,
+    "top": 35.5,
+    "material": "metal",
+    "note": "curve from the City outline, less the eave",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "round bay 2",
+    "area": [
+     [
+      14.02,
+      -30.84
+     ],
+     [
+      13.34,
+      -31.64
+     ],
+     [
+      12.54,
+      -32.32
+     ],
+     [
+      11.64,
+      -32.87
+     ],
+     [
+      10.67,
+      -33.27
+     ],
+     [
+      9.65,
+      -33.52
+     ],
+     [
+      8.6,
+      -33.6
+     ],
+     [
+      7.55,
+      -33.52
+     ],
+     [
+      6.53,
+      -33.27
+     ],
+     [
+      5.56,
+      -32.87
+     ],
+     [
+      4.66,
+      -32.32
+     ],
+     [
+      3.86,
+      -31.64
+     ],
+     [
+      3.18,
+      -30.84
+     ],
+     [
+      2.97,
+      -30.5
+     ],
+     [
+      14.23,
+      -30.5
+     ]
+    ],
+    "base": 12,
+    "top": 35.5,
+    "material": "metal",
+    "note": "curve from the City outline, less the eave",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice crown",
+    "area": [
+     [
+      45.9,
+      9.1
+     ],
+     [
+      32.6,
+      -17.1
+     ],
+     [
+      24.8,
+      -33.4
+     ],
+     [
+      14.36,
+      -33.4
+     ],
+     [
+      14.05,
+      -33.66
+     ],
+     [
+      12.9,
+      -34.36
+     ],
+     [
+      11.66,
+      -34.88
+     ],
+     [
+      10.35,
+      -35.19
+     ],
+     [
+      9.0,
+      -35.3
+     ],
+     [
+      7.65,
+      -35.19
+     ],
+     [
+      6.34,
+      -34.88
+     ],
+     [
+      5.1,
+      -34.36
+     ],
+     [
+      3.95,
+      -33.66
+     ],
+     [
+      3.64,
+      -33.4
+     ],
+     [
+      -11.38,
+      -33.4
+     ],
+     [
+      -12.15,
+      -34.06
+     ],
+     [
+      -13.3,
+      -34.76
+     ],
+     [
+      -14.54,
+      -35.28
+     ],
+     [
+      -15.85,
+      -35.59
+     ],
+     [
+      -17.2,
+      -35.7
+     ],
+     [
+      -18.55,
+      -35.59
+     ],
+     [
+      -19.86,
+      -35.28
+     ],
+     [
+      -21.1,
+      -34.76
+     ],
+     [
+      -22.25,
+      -34.06
+     ],
+     [
+      -23.02,
+      -33.4
+     ],
+     [
+      -26.5,
+      -33.4
+     ],
+     [
+      -28.8,
+      41.2
+     ],
+     [
+      -25.38,
+      41.26
+     ],
+     [
+      -23.2,
+      -30.0
+     ],
+     [
+      22.69,
+      -30.0
+     ],
+     [
+      42.88,
+      10.65
+     ]
+    ],
+    "z": [
+     36.2,
+     37.3
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice soffit",
+    "area": [
+     [
+      44.96,
+      8.8
+     ],
+     [
+      31.97,
+      -16.79
+     ],
+     [
+      24.36,
+      -32.7
+     ],
+     [
+      14.1,
+      -32.7
+     ],
+     [
+      13.64,
+      -33.09
+     ],
+     [
+      12.59,
+      -33.74
+     ],
+     [
+      11.44,
+      -34.21
+     ],
+     [
+      10.24,
+      -34.5
+     ],
+     [
+      9.0,
+      -34.6
+     ],
+     [
+      7.76,
+      -34.5
+     ],
+     [
+      6.56,
+      -34.21
+     ],
+     [
+      5.41,
+      -33.74
+     ],
+     [
+      4.36,
+      -33.09
+     ],
+     [
+      3.9,
+      -32.7
+     ],
+     [
+      -11.63,
+      -32.7
+     ],
+     [
+      -12.56,
+      -33.49
+     ],
+     [
+      -13.61,
+      -34.14
+     ],
+     [
+      -14.76,
+      -34.61
+     ],
+     [
+      -15.96,
+      -34.9
+     ],
+     [
+      -17.2,
+      -35.0
+     ],
+     [
+      -18.44,
+      -34.9
+     ],
+     [
+      -19.64,
+      -34.61
+     ],
+     [
+      -20.79,
+      -34.14
+     ],
+     [
+      -21.84,
+      -33.49
+     ],
+     [
+      -22.77,
+      -32.7
+     ],
+     [
+      -25.82,
+      -32.7
+     ],
+     [
+      -28.08,
+      40.51
+     ],
+     [
+      -25.56,
+      40.56
+     ],
+     [
+      -23.4,
+      -30.2
+     ],
+     [
+      22.82,
+      -30.2
+     ],
+     [
+      42.75,
+      9.93
+     ]
+    ],
+    "z": [
+     35.2,
+     36.3
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left shopfront",
+    "area": [
+     -24.72,
+     -10.4,
+     -31.62,
+     -28
+    ],
+    "top": 12,
+    "material": "wood",
+    "note": "ground floor cladding read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stone entry front",
+    "area": [
+     -10.4,
+     12.4,
+     -31.62,
+     -28
+    ],
+    "top": 12.3,
+    "material": "stone",
+    "note": "ground floor cladding read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "right shopfront",
+    "area": [
+     12.4,
+     23.4,
+     -31.62,
+     -28
+    ],
+    "top": 12.4,
+    "material": "wood",
+    "note": "ground floor cladding read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street band",
+    "area": [
+     -24.9,
+     23.6,
+     -31.95,
+     -31.4
+    ],
+    "z": [
+     12.0,
+     13.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street band cap",
+    "area": [
+     -25.1,
+     23.8,
+     -32.2,
+     -31.4
+    ],
+    "z": [
+     13.6,
+     13.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -24.7,
+     23.4,
+     -31.7,
+     -31.4
+    ],
+    "z": [
+     33.8,
+     35.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper sill belt 1",
+    "area": [
+     -24.7,
+     -21.9,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     26.1,
+     26.55
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill belt 1",
+    "area": [
+     -24.7,
+     -21.9,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     15.6,
+     16.05
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper sill belt 2",
+    "area": [
+     -12.1,
+     3.8,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     26.1,
+     26.55
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill belt 2",
+    "area": [
+     -12.1,
+     3.8,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     15.6,
+     16.05
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper sill belt 3",
+    "area": [
+     13.4,
+     23.5,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     26.1,
+     26.55
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill belt 3",
+    "area": [
+     13.4,
+     23.5,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     15.6,
+     16.05
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "date stone belt 1",
+    "area": [
+     -12.1,
+     -7.75,
+     -31.58,
+     -31.4
+    ],
+    "z": [
+     28.7,
+     30.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "date stone belt 2",
+    "area": [
+     -4.6,
+     -1.75,
+     -31.58,
+     -31.4
+    ],
+    "z": [
+     28.7,
+     30.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "date stone belt 3",
+    "area": [
+     1.3,
+     3.8,
+     -31.58,
+     -31.4
+    ],
+    "z": [
+     28.7,
+     30.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper lintel 1",
+    "area": [
+     -8.05,
+     -4.3,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     32.4,
+     33.25
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower lintel 1",
+    "area": [
+     -7.95,
+     -4.199999999999999,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     22.5,
+     23.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper lintel 2",
+    "area": [
+     -2.05,
+     1.6,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     32.4,
+     33.25
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower lintel 2",
+    "area": [
+     -1.95,
+     1.7000000000000002,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     22.5,
+     23.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper lintel 3",
+    "area": [
+     18.75,
+     22.1,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     32.4,
+     33.25
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower lintel 3",
+    "area": [
+     18.85,
+     22.2,
+     -31.62,
+     -31.4
+    ],
+    "z": [
+     22.5,
+     23.35
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 1 base",
+    "area": [
+     [
+      -11.34,
+      -31.01
+     ],
+     [
+      -12.05,
+      -31.85
+     ],
+     [
+      -12.89,
+      -32.56
+     ],
+     [
+      -13.82,
+      -33.14
+     ],
+     [
+      -14.84,
+      -33.56
+     ],
+     [
+      -15.9,
+      -33.81
+     ],
+     [
+      -17.0,
+      -33.9
+     ],
+     [
+      -18.1,
+      -33.81
+     ],
+     [
+      -19.16,
+      -33.56
+     ],
+     [
+      -20.18,
+      -33.14
+     ],
+     [
+      -21.11,
+      -32.56
+     ],
+     [
+      -21.95,
+      -31.85
+     ],
+     [
+      -22.66,
+      -31.01
+     ],
+     [
+      -22.98,
+      -30.5
+     ],
+     [
+      -11.02,
+      -30.5
+     ]
+    ],
+    "z": [
+     12.8,
+     13.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 1 lower sill",
+    "area": [
+     [
+      -11.34,
+      -31.01
+     ],
+     [
+      -12.05,
+      -31.85
+     ],
+     [
+      -12.89,
+      -32.56
+     ],
+     [
+      -13.82,
+      -33.14
+     ],
+     [
+      -14.84,
+      -33.56
+     ],
+     [
+      -15.9,
+      -33.81
+     ],
+     [
+      -17.0,
+      -33.9
+     ],
+     [
+      -18.1,
+      -33.81
+     ],
+     [
+      -19.16,
+      -33.56
+     ],
+     [
+      -20.18,
+      -33.14
+     ],
+     [
+      -21.11,
+      -32.56
+     ],
+     [
+      -21.95,
+      -31.85
+     ],
+     [
+      -22.66,
+      -31.01
+     ],
+     [
+      -22.98,
+      -30.5
+     ],
+     [
+      -11.02,
+      -30.5
+     ]
+    ],
+    "z": [
+     15.6,
+     16.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 1 lower head",
+    "area": [
+     [
+      -11.38,
+      -30.99
+     ],
+     [
+      -12.09,
+      -31.81
+     ],
+     [
+      -12.91,
+      -32.52
+     ],
+     [
+      -13.84,
+      -33.09
+     ],
+     [
+      -14.85,
+      -33.51
+     ],
+     [
+      -15.91,
+      -33.76
+     ],
+     [
+      -17.0,
+      -33.85
+     ],
+     [
+      -18.09,
+      -33.76
+     ],
+     [
+      -19.15,
+      -33.51
+     ],
+     [
+      -20.16,
+      -33.09
+     ],
+     [
+      -21.09,
+      -32.52
+     ],
+     [
+      -21.91,
+      -31.81
+     ],
+     [
+      -22.62,
+      -30.99
+     ],
+     [
+      -22.92,
+      -30.5
+     ],
+     [
+      -11.08,
+      -30.5
+     ]
+    ],
+    "z": [
+     22.7,
+     23.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 1 upper sill",
+    "area": [
+     [
+      -11.34,
+      -31.01
+     ],
+     [
+      -12.05,
+      -31.85
+     ],
+     [
+      -12.89,
+      -32.56
+     ],
+     [
+      -13.82,
+      -33.14
+     ],
+     [
+      -14.84,
+      -33.56
+     ],
+     [
+      -15.9,
+      -33.81
+     ],
+     [
+      -17.0,
+      -33.9
+     ],
+     [
+      -18.1,
+      -33.81
+     ],
+     [
+      -19.16,
+      -33.56
+     ],
+     [
+      -20.18,
+      -33.14
+     ],
+     [
+      -21.11,
+      -32.56
+     ],
+     [
+      -21.95,
+      -31.85
+     ],
+     [
+      -22.66,
+      -31.01
+     ],
+     [
+      -22.98,
+      -30.5
+     ],
+     [
+      -11.02,
+      -30.5
+     ]
+    ],
+    "z": [
+     25.7,
+     26.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 1 upper head",
+    "area": [
+     [
+      -11.38,
+      -30.99
+     ],
+     [
+      -12.09,
+      -31.81
+     ],
+     [
+      -12.91,
+      -32.52
+     ],
+     [
+      -13.84,
+      -33.09
+     ],
+     [
+      -14.85,
+      -33.51
+     ],
+     [
+      -15.91,
+      -33.76
+     ],
+     [
+      -17.0,
+      -33.85
+     ],
+     [
+      -18.09,
+      -33.76
+     ],
+     [
+      -19.15,
+      -33.51
+     ],
+     [
+      -20.16,
+      -33.09
+     ],
+     [
+      -21.09,
+      -32.52
+     ],
+     [
+      -21.91,
+      -31.81
+     ],
+     [
+      -22.62,
+      -30.99
+     ],
+     [
+      -22.92,
+      -30.5
+     ],
+     [
+      -11.08,
+      -30.5
+     ]
+    ],
+    "z": [
+     31.8,
+     32.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 1 frieze",
+    "area": [
+     [
+      -11.42,
+      -30.96
+     ],
+     [
+      -12.12,
+      -31.78
+     ],
+     [
+      -12.94,
+      -32.48
+     ],
+     [
+      -13.87,
+      -33.05
+     ],
+     [
+      -14.87,
+      -33.46
+     ],
+     [
+      -15.92,
+      -33.72
+     ],
+     [
+      -17.0,
+      -33.8
+     ],
+     [
+      -18.08,
+      -33.72
+     ],
+     [
+      -19.13,
+      -33.46
+     ],
+     [
+      -20.13,
+      -33.05
+     ],
+     [
+      -21.06,
+      -32.48
+     ],
+     [
+      -21.88,
+      -31.78
+     ],
+     [
+      -22.58,
+      -30.96
+     ],
+     [
+      -22.86,
+      -30.5
+     ],
+     [
+      -11.14,
+      -30.5
+     ]
+    ],
+    "z": [
+     33.8,
+     35.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "round bay 1 underside",
+    "area": [
+     [
+      -12.9,
+      -31.0
+     ],
+     [
+      -13.59,
+      -31.59
+     ],
+     [
+      -14.37,
+      -32.07
+     ],
+     [
+      -15.21,
+      -32.42
+     ],
+     [
+      -16.09,
+      -32.63
+     ],
+     [
+      -17.0,
+      -32.7
+     ],
+     [
+      -17.91,
+      -32.63
+     ],
+     [
+      -18.79,
+      -32.42
+     ],
+     [
+      -19.63,
+      -32.07
+     ],
+     [
+      -20.41,
+      -31.59
+     ],
+     [
+      -21.1,
+      -31.0
+     ],
+     [
+      -21.53,
+      -30.5
+     ],
+     [
+      -12.47,
+      -30.5
+     ]
+    ],
+    "base": 11.4,
+    "top": 12.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 1 second floor left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     16.3,
+     22.4
+    ],
+    "turn": [
+     -20.12,
+     -32.76,
+     -298.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 1 second floor middle",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     16.3,
+     22.4
+    ],
+    "turn": [
+     -17.0,
+     -33.54,
+     -270.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 1 second floor right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     16.3,
+     22.4
+    ],
+    "turn": [
+     -13.88,
+     -32.76,
+     -242.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 1 third floor left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     26.4,
+     31.7
+    ],
+    "turn": [
+     -20.12,
+     -32.76,
+     -298.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 1 third floor middle",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     26.4,
+     31.7
+    ],
+    "turn": [
+     -17.0,
+     -33.54,
+     -270.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 1 third floor right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     26.4,
+     31.7
+    ],
+    "turn": [
+     -13.88,
+     -32.76,
+     -242.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 2 base",
+    "area": [
+     [
+      14.26,
+      -31.01
+     ],
+     [
+      13.55,
+      -31.85
+     ],
+     [
+      12.71,
+      -32.56
+     ],
+     [
+      11.78,
+      -33.14
+     ],
+     [
+      10.76,
+      -33.56
+     ],
+     [
+      9.7,
+      -33.81
+     ],
+     [
+      8.6,
+      -33.9
+     ],
+     [
+      7.5,
+      -33.81
+     ],
+     [
+      6.44,
+      -33.56
+     ],
+     [
+      5.42,
+      -33.14
+     ],
+     [
+      4.49,
+      -32.56
+     ],
+     [
+      3.65,
+      -31.85
+     ],
+     [
+      2.94,
+      -31.01
+     ],
+     [
+      2.62,
+      -30.5
+     ],
+     [
+      14.58,
+      -30.5
+     ]
+    ],
+    "z": [
+     12.8,
+     13.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 2 lower sill",
+    "area": [
+     [
+      14.26,
+      -31.01
+     ],
+     [
+      13.55,
+      -31.85
+     ],
+     [
+      12.71,
+      -32.56
+     ],
+     [
+      11.78,
+      -33.14
+     ],
+     [
+      10.76,
+      -33.56
+     ],
+     [
+      9.7,
+      -33.81
+     ],
+     [
+      8.6,
+      -33.9
+     ],
+     [
+      7.5,
+      -33.81
+     ],
+     [
+      6.44,
+      -33.56
+     ],
+     [
+      5.42,
+      -33.14
+     ],
+     [
+      4.49,
+      -32.56
+     ],
+     [
+      3.65,
+      -31.85
+     ],
+     [
+      2.94,
+      -31.01
+     ],
+     [
+      2.62,
+      -30.5
+     ],
+     [
+      14.58,
+      -30.5
+     ]
+    ],
+    "z": [
+     15.6,
+     16.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 2 lower head",
+    "area": [
+     [
+      14.22,
+      -30.99
+     ],
+     [
+      13.51,
+      -31.81
+     ],
+     [
+      12.69,
+      -32.52
+     ],
+     [
+      11.76,
+      -33.09
+     ],
+     [
+      10.75,
+      -33.51
+     ],
+     [
+      9.69,
+      -33.76
+     ],
+     [
+      8.6,
+      -33.85
+     ],
+     [
+      7.51,
+      -33.76
+     ],
+     [
+      6.45,
+      -33.51
+     ],
+     [
+      5.44,
+      -33.09
+     ],
+     [
+      4.51,
+      -32.52
+     ],
+     [
+      3.69,
+      -31.81
+     ],
+     [
+      2.98,
+      -30.99
+     ],
+     [
+      2.68,
+      -30.5
+     ],
+     [
+      14.52,
+      -30.5
+     ]
+    ],
+    "z": [
+     22.7,
+     23.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 2 upper sill",
+    "area": [
+     [
+      14.26,
+      -31.01
+     ],
+     [
+      13.55,
+      -31.85
+     ],
+     [
+      12.71,
+      -32.56
+     ],
+     [
+      11.78,
+      -33.14
+     ],
+     [
+      10.76,
+      -33.56
+     ],
+     [
+      9.7,
+      -33.81
+     ],
+     [
+      8.6,
+      -33.9
+     ],
+     [
+      7.5,
+      -33.81
+     ],
+     [
+      6.44,
+      -33.56
+     ],
+     [
+      5.42,
+      -33.14
+     ],
+     [
+      4.49,
+      -32.56
+     ],
+     [
+      3.65,
+      -31.85
+     ],
+     [
+      2.94,
+      -31.01
+     ],
+     [
+      2.62,
+      -30.5
+     ],
+     [
+      14.58,
+      -30.5
+     ]
+    ],
+    "z": [
+     25.7,
+     26.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 2 upper head",
+    "area": [
+     [
+      14.22,
+      -30.99
+     ],
+     [
+      13.51,
+      -31.81
+     ],
+     [
+      12.69,
+      -32.52
+     ],
+     [
+      11.76,
+      -33.09
+     ],
+     [
+      10.75,
+      -33.51
+     ],
+     [
+      9.69,
+      -33.76
+     ],
+     [
+      8.6,
+      -33.85
+     ],
+     [
+      7.51,
+      -33.76
+     ],
+     [
+      6.45,
+      -33.51
+     ],
+     [
+      5.44,
+      -33.09
+     ],
+     [
+      4.51,
+      -32.52
+     ],
+     [
+      3.69,
+      -31.81
+     ],
+     [
+      2.98,
+      -30.99
+     ],
+     [
+      2.68,
+      -30.5
+     ],
+     [
+      14.52,
+      -30.5
+     ]
+    ],
+    "z": [
+     31.8,
+     32.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round bay 2 frieze",
+    "area": [
+     [
+      14.18,
+      -30.96
+     ],
+     [
+      13.48,
+      -31.78
+     ],
+     [
+      12.66,
+      -32.48
+     ],
+     [
+      11.73,
+      -33.05
+     ],
+     [
+      10.73,
+      -33.46
+     ],
+     [
+      9.68,
+      -33.72
+     ],
+     [
+      8.6,
+      -33.8
+     ],
+     [
+      7.52,
+      -33.72
+     ],
+     [
+      6.47,
+      -33.46
+     ],
+     [
+      5.47,
+      -33.05
+     ],
+     [
+      4.54,
+      -32.48
+     ],
+     [
+      3.72,
+      -31.78
+     ],
+     [
+      3.02,
+      -30.96
+     ],
+     [
+      2.74,
+      -30.5
+     ],
+     [
+      14.46,
+      -30.5
+     ]
+    ],
+    "z": [
+     33.8,
+     35.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "round bay 2 underside",
+    "area": [
+     [
+      12.7,
+      -31.0
+     ],
+     [
+      12.01,
+      -31.59
+     ],
+     [
+      11.23,
+      -32.07
+     ],
+     [
+      10.39,
+      -32.42
+     ],
+     [
+      9.51,
+      -32.63
+     ],
+     [
+      8.6,
+      -32.7
+     ],
+     [
+      7.69,
+      -32.63
+     ],
+     [
+      6.81,
+      -32.42
+     ],
+     [
+      5.97,
+      -32.07
+     ],
+     [
+      5.19,
+      -31.59
+     ],
+     [
+      4.5,
+      -31.0
+     ],
+     [
+      4.07,
+      -30.5
+     ],
+     [
+      13.13,
+      -30.5
+     ]
+    ],
+    "base": 11.4,
+    "top": 12.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 2 second floor left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     16.3,
+     22.4
+    ],
+    "turn": [
+     5.48,
+     -32.76,
+     -298.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 2 second floor middle",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     16.3,
+     22.4
+    ],
+    "turn": [
+     8.6,
+     -33.54,
+     -270.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 2 second floor right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     16.3,
+     22.4
+    ],
+    "turn": [
+     11.72,
+     -32.76,
+     -242.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 2 third floor left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     26.4,
+     31.7
+    ],
+    "turn": [
+     5.48,
+     -32.76,
+     -298.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 2 third floor middle",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     26.4,
+     31.7
+    ],
+    "turn": [
+     8.6,
+     -33.54,
+     -270.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round bay 2 third floor right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5,
+     1.5,
+     26.4,
+     31.7
+    ],
+    "turn": [
+     11.72,
+     -32.76,
+     -242.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left shop window",
+    "wall": "right",
+    "at": -31.62,
+    "px": [
+     "photo-1",
+     483.7,
+     793.8,
+     603.1,
+     972.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "stone front window left",
+    "wall": "right",
+    "at": -31.62,
+    "px": [
+     "photo-1",
+     870.2,
+     796.3,
+     969.8,
+     974.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "stone front window right",
+    "wall": "right",
+    "at": -31.62,
+    "px": [
+     "photo-1",
+     1238.2,
+     803.7,
+     1328.0,
+     962.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "main door",
+    "wall": "right",
+    "at": -31.62,
+    "px": [
+     "photo-1",
+     1070.8,
+     868.9,
+     1176.6,
+     1096.6
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main door transom",
+    "wall": "right",
+    "at": -31.62,
+    "box": [
+     -0.3,
+     2.5,
+     8.7,
+     10.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "note": "half-round in the photo, drawn square",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door pier left",
+    "area": [
+     -2.1,
+     -0.75,
+     -31.82,
+     -31.5
+    ],
+    "z": [
+     "ground",
+     7.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door pier cap left",
+    "area": [
+     -2.35,
+     -0.5,
+     -32.120000000000005,
+     -31.5
+    ],
+    "z": [
+     7.5,
+     8.4
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door pier right",
+    "area": [
+     2.95,
+     4.3,
+     -31.82,
+     -31.5
+    ],
+    "z": [
+     "ground",
+     7.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door pier cap right",
+    "area": [
+     2.7,
+     4.55,
+     -32.120000000000005,
+     -31.5
+    ],
+    "z": [
+     7.5,
+     8.4
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right shop window left",
+    "wall": "right",
+    "at": -31.62,
+    "px": [
+     "photo-1",
+     1379.7,
+     807.4,
+     1458.5,
+     958.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right shop door",
+    "wall": "right",
+    "at": -31.62,
+    "px": [
+     "photo-1",
+     1459.7,
+     850.5,
+     1554.5,
+     1054.8
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right shop window right",
+    "wall": "right",
+    "at": -31.62,
+    "box": [
+     19.4,
+     22.2,
+     5.4,
+     10.7
+    ],
+    "note": "cut by the edge of the photo; size copied from the window left of the door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window 1",
+    "wall": "right",
+    "at": -31.5,
+    "px": [
+     "photo-1",
+     849.2,
+     178.5,
+     931.7,
+     333.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window 2",
+    "wall": "right",
+    "at": -31.5,
+    "px": [
+     "photo-1",
+     1000.6,
+     209.2,
+     1080.6,
+     358.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window 3",
+    "wall": "right",
+    "at": -31.5,
+    "px": [
+     "photo-1",
+     1446.2,
+     288.0,
+     1512.6,
+     419.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower window 1",
+    "wall": "right",
+    "at": -31.5,
+    "px": [
+     "photo-1",
+     859.1,
+     443.1,
+     944.0,
+     609.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower window 2",
+    "wall": "right",
+    "at": -31.5,
+    "px": [
+     "photo-1",
+     1017.8,
+     461.5,
+     1102.8,
+     621.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower window 3",
+    "wall": "right",
+    "at": -31.5,
+    "px": [
+     "photo-1",
+     1479.4,
+     516.9,
+     1552.0,
+     659.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stair house north",
+    "area": [
+     9.1,
+     15.5,
+     23.2,
+     31.3
+    ],
+    "base": 33,
+    "top": 42,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stair house court",
+    "area": [
+     -10.1,
+     -2.4,
+     1.1,
+     7.2
+    ],
+    "base": 33,
+    "top": 42,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stair house rear",
+    "area": [
+     22.9,
+     30.5,
+     4.4,
+     8.3
+    ],
+    "base": 33,
+    "top": 42.4,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 1",
+    "area": [
+     -15.4,
+     -13,
+     21.8,
+     31.9
+    ],
+    "z": [
+     33.5,
+     40.3
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 2",
+    "area": [
+     -9.4,
+     -7.5,
+     22,
+     26.2
+    ],
+    "z": [
+     33.5,
+     40.1
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 3",
+    "area": [
+     -3.5,
+     -1.8,
+     20.9,
+     24.1
+    ],
+    "z": [
+     33.5,
+     41.7
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 4",
+    "area": [
+     20.8,
+     23.1,
+     -11.5,
+     -8.4
+    ],
+    "z": [
+     33.5,
+     42.2
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 5",
+    "area": [
+     -13.7,
+     -10.4,
+     -22.4,
+     -20.4
+    ],
+    "z": [
+     33.5,
+     40.7
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 6",
+    "area": [
+     -8.4,
+     -5,
+     -22.4,
+     -20.4
+    ],
+    "z": [
+     33.5,
+     40.6
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 7",
+    "area": [
+     10.5,
+     13.5,
+     -21.9,
+     -19.7
+    ],
+    "z": [
+     33.5,
+     40.6
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 8",
+    "area": [
+     15.7,
+     19.4,
+     -22.4,
+     -20.5
+    ],
+    "z": [
+     33.5,
+     39.6
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 9",
+    "area": [
+     9.7,
+     12.9,
+     -16.8,
+     -15
+    ],
+    "z": [
+     33.5,
+     40.5
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 10",
+    "area": [
+     15.8,
+     18.8,
+     -16.5,
+     -14.8
+    ],
+    "z": [
+     33.5,
+     39.5
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 11",
+    "area": [
+     -11,
+     -7.2,
+     -14.5,
+     -12.6
+    ],
+    "z": [
+     33.5,
+     40.4
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof stack 12",
+    "area": [
+     -18.4,
+     -16.5,
+     8.8,
+     10.1
+    ],
+    "z": [
+     33.5,
+     41.7
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "street wall chimney left",
+    "area": [
+     -11.1,
+     -9.4,
+     -31.6,
+     -30
+    ],
+    "z": [
+     33.5,
+     41.4
+    ],
+    "material": "concrete",
+    "note": "height from laser returns, pale color from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "street wall chimney right",
+    "area": [
+     15,
+     17,
+     -31.4,
+     -29.9
+    ],
+    "z": [
+     33.5,
+     41.9
+    ],
+    "material": "concrete",
+    "note": "height from laser returns, pale color from the photo",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "brick": "#8a4836",
+   "metal": "#5a6b5d",
+   "trim": "#e6e6ea",
+   "frame": "#e6e6ea",
+   "stone": "#c9bfae",
+   "wood": "#7d3a20",
+   "roof": "#8d8d8b",
+   "door": "#e8e8ec",
+   "concrete": "#b4b0a6"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "left shopfront",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#b3aea2"
+   },
+   {
+    "on": "stone entry front",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#b3aea2"
+   },
+   {
+    "on": "right shopfront",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#b3aea2"
+   }
+  ],
+  "blank": [
+   "right main",
+   "right left shopfront",
+   "right stone entry front",
+   "right right shopfront"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

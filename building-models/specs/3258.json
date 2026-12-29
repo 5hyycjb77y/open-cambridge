@@ -1,0 +1,313 @@
+{
+ "address": "9 Kassul Pk",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3258,
+ "lot": "187-47",
+ "building_id": "20-35",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753640.2967118567,
+   2970686.328795902
+  ],
+  "x_axis_deg": -176.0325835936695,
+  "z0_navd88_ft": 7.053791666666592
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/15358.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:01:36 GMT",
+    "sha256": "e0eb96d60f5bf1dd621af2a32c60ff44f18224c3e39133fb51a63b35e629089e"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/15358.jpg",
+    "taken": "2019-06-17",
+    "server_date": "Wed, 24 Feb 2021 18:25:22 GMT",
+    "sha256": "1b6787c38f015109373cecb6d4e0ef3e446bf2ab0dcd74d0e6ec62c9e1fe8822"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15358",
+    "exterior": [
+     [
+      "Style",
+      "CAPE-COD"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "904"
+     ],
+     [
+      "Year Built",
+      "1936"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 137,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 137,
+   "covered": 1.0,
+   "median_ft": 2.07,
+   "bias_ft": 2.07,
+   "within_1ft": 0.066,
+   "over_3ft": 0.212
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 141,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 1,
+   "guess": 8
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 Kassul Pk, shed",
+  "notes": [
+   "Small gabled shed at the end of the driveway, behind and to the right of the house. The photo shows the left half of its front.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/15358.jpg (SHA-256 1b6787c38f015109373cecb6d4e0ef3e446bf2ab0dcd74d0e6ec62c9e1fe8822, taken 2019-06-17). The camera was solved outside the kit from laser roof corners and a wall edge of the house in front. Without using this shed, it put the shed's left eave within about 8 px of 1024 of where the photo shows it, its roof edge within 4 px and the ground at its front within 4 px. 8 px is about half a foot there.",
+   "Measured in the photo: the left corner, the trim board across the gable, the left side of the door, and its small panes, two high and about 0.7 ft wide.",
+   "The assessor record describes the house in front, not this shed.",
+   "The laser survey labels the returns on this roof as vegetation. Returns inside the footprint that lie on smooth, even surfaces were treated as roof. The survey's own labels are kept in a separate file."
+  ],
+  "unresolved": [
+   "The photo cuts off the right half of the front. The door runs past the edge of the picture. Its 8.9 ft width and right half mirror the left side and are a guess, and so is the number of panes across.",
+   "No photo shows the left, right and back walls. They are drawn plain, not known to be blank.",
+   "The front has vertical boards. The model draws it with the kit's ordinary wood siding.",
+   "Trees hid the front 3 ft of the roof from the laser. It is taken to continue in line with the rest.",
+   "The front is in bright sun, so the light blue is an estimate."
+  ],
+  "colors": {
+   "wood": "#bfd9e1",
+   "trim": "#dfe6e2",
+   "frame": "#aebabf",
+   "door": "#a9b7bd",
+   "roof": "#7b7a76"
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -10.6,
+    6.4,
+    9.6
+   ],
+   "A.fr": [
+    -10.6,
+    -6.6,
+    8.8
+   ],
+   "A.bl": [
+    10.4,
+    6.4,
+    9.6
+   ],
+   "A.br": [
+    10.4,
+    -6.6,
+    8.8
+   ],
+   "A.r0": [
+    -10.6,
+    0.6,
+    13.9
+   ],
+   "A.r1": [
+    10.4,
+    0.6,
+    13.9
+   ]
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.3,
+     9.9,
+     -6.2,
+     6.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.753,
+       13.79
+      ],
+      [
+       0,
+       -0.753,
+       14.43
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.5,
+     0.25,
+     0.4
+    ],
+    "note": "gable roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "trim across the gable",
+    "area": [
+     -10.5,
+     -10.3,
+     -5.6,
+     6.4
+    ],
+    "z": [
+     8.9,
+     9.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "wide front door",
+    "wall": "front",
+    "at": -10.3,
+    "box": [
+     -4.45,
+     4.45,
+     0.65,
+     8.55
+    ],
+    "glass_from": 0.92,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door center rail",
+    "area": [
+     -10.42,
+     -10.2,
+     -0.3,
+     0.3
+    ],
+    "z": [
+     5.6,
+     8.5
+    ],
+    "material": "door",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left door panes",
+    "wall": "front",
+    "at": -10.35,
+    "box": [
+     0.25,
+     4.15,
+     5.6,
+     8.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     5,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right door panes",
+    "wall": "front",
+    "at": -10.35,
+    "box": [
+     -4.15,
+     -0.25000000000000044,
+     5.6,
+     8.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     5,
+     2
+    ],
+    "from": "guess"
+   }
+  ]
+ }
+}

@@ -1,0 +1,575 @@
+{
+ "address": "127 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5460,
+ "lot": "25-145",
+ "building_id": "480-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768522.1320478511,
+   2959987.988909954
+  ],
+  "x_axis_deg": 80.22498116112813,
+  "z0_navd88_ft": 17.65088333333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1380.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:46:22 GMT",
+    "sha256": "e746e3e078e7419621a25c9591a6a3bc818a0766e3ed4f57e76996d216f94f4f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1380",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1401"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 699,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.02,
+   "within_1ft": 0.991,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 699,
+   "covered": 1.0,
+   "median_ft": 0.78,
+   "bias_ft": -0.33,
+   "within_1ft": 0.588,
+   "over_3ft": 0.003
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 879,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "guess": 13,
+   "photo": 25
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3344230807095578,
+    -0.7216107827662228,
+    0.8181724286784172,
+    -55.418601890297445,
+    -25.7833450794603,
+    5.546751549680815,
+    1558.6181292438293
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.582058027660496,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "127 Spring St",
+  "notes": [
+   "Match: the photo shows the house number 127 on the gate and beside the side door. The narrow gable front, 19 ft wide with the ridge near the middle, and the landing at a side door on the right agree with the City outline and the 2021 laser."
+  ],
+  "unresolved": [
+   "The left side and back are not in the photo. Their windows are guesses.",
+   "The photo shows the side door hood, lamp and upper door frame. A fence hides the rest, so the door width and sill, the steps and the bottom of the third side window are guesses. The door is entered in feet, read from the photo at the wall plane.",
+   "The second object on the left roof slope is flat at 22.1 ft in the laser and about 4.5 by 3.4 ft. It is modeled as a small flat dormer but could be a wide chimney.",
+   "The pale base below the siding shows at the front only. It is carried around the other sides as a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.9,
+    8.2,
+    16.8
+   ],
+   "A.fr": [
+    -26.9,
+    -5.8,
+    20.6
+   ],
+   "A.bl": [
+    6.7,
+    8.2,
+    16.8
+   ],
+   "A.br": [
+    6.7,
+    -5.8,
+    20.6
+   ],
+   "A.r0": [
+    -26.9,
+    -1.1,
+    24.0
+   ],
+   "A.r1": [
+    6.7,
+    -1.1,
+    24.0
+   ],
+   "B.fl": [
+    6.7,
+    8.2,
+    12.6
+   ],
+   "B.fr": [
+    6.7,
+    -5.8,
+    10.8
+   ],
+   "B.bl": [
+    29.1,
+    8.2,
+    12.6
+   ],
+   "B.br": [
+    29.1,
+    -5.8,
+    10.8
+   ],
+   "B.r0": [
+    6.7,
+    2.6,
+    16.3
+   ],
+   "B.r1": [
+    29.1,
+    2.6,
+    16.3
+   ],
+   "C.fl": [
+    -26.9,
+    -5.8,
+    19.4
+   ],
+   "C.fr": [
+    -26.9,
+    -10.8,
+    16.4
+   ],
+   "C.bl": [
+    7.1,
+    -5.8,
+    19.4
+   ],
+   "C.br": [
+    7.1,
+    -10.8,
+    16.4
+   ],
+   "C.r0": [
+    -26.9,
+    -6.5,
+    19.8
+   ],
+   "C.r1": [
+    7.1,
+    -6.5,
+    19.8
+   ],
+   "d1.fl": [
+    -11.1,
+    7.8,
+    22.1
+   ],
+   "d1.fr": [
+    -11.1,
+    1.4,
+    22.1
+   ],
+   "d1.bl": [
+    -5.5,
+    7.8,
+    22.2
+   ],
+   "d1.br": [
+    -5.5,
+    1.4,
+    22.2
+   ],
+   "c2.fl": [
+    -1.5,
+    7.9,
+    22.1
+   ],
+   "c2.fr": [
+    -1.5,
+    4.5,
+    22.1
+   ],
+   "c2.bl": [
+    2.9,
+    7.9,
+    22.1
+   ],
+   "c2.br": [
+    2.9,
+    4.5,
+    22.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      593,
+      18,
+      -26.9,
+      -1.16,
+      24.2
+     ],
+     [
+      330,
+      364,
+      -26.9,
+      8.2,
+      16.6
+     ],
+     [
+      932,
+      255,
+      -26.9,
+      -10.8,
+      16.4
+     ]
+    ],
+    "edges": [
+     [
+      357,
+      382,
+      350,
+      816,
+      -26.2,
+      7.5
+     ],
+     [
+      913,
+      308,
+      908,
+      849,
+      -26.2,
+      -9.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.2,
+     6.4,
+     -9.9,
+     7.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.815,
+       23.27
+      ],
+      [
+       0,
+       0.815,
+       25.17
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.7,
+     0.7,
+     0.9
+    ],
+    "note": "one gable, planes fitted to laser returns; the draft split it in two",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     5.5,
+     28.3,
+     -4.9,
+     9.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.661,
+       18.07
+      ],
+      [
+       0,
+       0.683,
+       14.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "rear ell, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -11.1,
+     -5.3,
+     1,
+     7.9
+    ],
+    "base": 16.3,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       26.95
+      ],
+      [
+       -0.42,
+       0,
+       19.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "left dormer from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -1.6,
+     2.9,
+     4.5,
+     7.9
+    ],
+    "base": 16.3,
+    "top": 22.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "flat top at 22.1 ft in the laser, about 4.5 by 3.4 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side landing",
+    "area": [
+     -11.7,
+     -7.5,
+     -13.6,
+     -9.9
+    ],
+    "z": [
+     "ground",
+     3.1
+    ],
+    "material": "trim",
+    "note": "outline from the City deck layer, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "wall": "right",
+    "at": -9.9,
+    "z": 3.6,
+    "span": [
+     -15,
+     -11.7
+    ],
+    "count": 4,
+    "run": 0.95,
+    "note": "outline from the City stair layer",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -9.9,
+    "box": [
+     -14.8,
+     -12,
+     3.7,
+     10.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side door hood",
+    "area": [
+     -15.6,
+     -11.4,
+     -11.4,
+     -9.8
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b9c0a2",
+   "trim": "#dcdac6",
+   "frame": "#e9ebea",
+   "door": "#4a3b38",
+   "roof": "#8b8a86"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      471,
+      238,
+      560,
+      427
+     ],
+     [
+      633,
+      197,
+      736,
+      404
+     ],
+     [
+      464,
+      527,
+      556,
+      730
+     ],
+     [
+      629,
+      506,
+      737,
+      726
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      958,
+      508,
+      1007,
+      722
+     ],
+     [
+      1030,
+      538,
+      1071,
+      724
+     ],
+     [
+      1153,
+      585,
+      1175,
+      729
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#d9d9d0"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}
