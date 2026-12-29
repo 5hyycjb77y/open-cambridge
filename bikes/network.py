@@ -18,10 +18,11 @@ SPEED = 11 * MPH  # a comfortable pace, stops left out
 CORNER = 5  # seconds lost at each corner
 # How far a rider will go to use one kind of street instead of another. Less than 1 is preferred.
 # Our judgment, loosely after published route studies. Trips are tested with other values.
+# My commute chooses bike routes with the same numbers (FEEL in viewer/commute-route.mjs).
 FEEL = {"path": 0.85, "separated": 0.85, "lane": 0.95, "quiet": 1.0, "main": 1.2, "highway": 2.5}
 KIND = {"Separated Bike Lane": "separated", "Grade-Separated Bike Lane": "separated", "Separated Bike Lane with Contra-flow": "separated",
         "Buffered Bike Lane": "separated", "Bike Lane": "lane", "Contra-flow": "lane", "Bus/Bike Lane": "lane", "Shared Lane Pavement Marking": None, "Shared Street": None}
-# Highway-class roads with few bike markings, the same list as My commute (viewer/commute-route.mjs).
+# Highway-class roads with few bike markings.
 HIGHWAY = {"Alewife Brook Pkwy", "Alewife T Station Access Rd", "Fresh Pond Pkwy", "Gerrys Landing Rd", "Land Blvd", "Memorial Dr", "Monsignor OBrien Hwy"}
 CARS_ONLY = {"Concord Tpk", "Memorial Dr overpass"}
 # Streets where bikes ride both ways although cars go one way, and the City file does not say so.
@@ -30,6 +31,9 @@ CARS_ONLY = {"Concord Tpk", "Memorial Dr overpass"}
 BOTH_WAYS = {"Garden St", "Bow St", "Columbia St"}
 JOIN = [((-7902.7, 3268.9), (-7847.0, 3147.2))]  # the Concord Ave path to the crossing at New St
 SNAP = 45  # ft. A path this close to a street at its end, or crossing it, joins it
+# The river path runs along Memorial Dr, so riders get on and off at every corner within BESIDE feet.
+# It passes under the Longfellow Bridge without joining it.
+RIVER, BESIDE = "Dr. Paul Dudley White Path", 26
 
 
 def facilities():
@@ -60,12 +64,13 @@ class Network:
         shapes = [LineString(s["pts"]) for s in base]
         tree = STRtree(shapes)
         cuts = collections.defaultdict(set)
-        ties = []  # short links that join a path's end to the line beside it
+        ties = []  # short links that join a path to the line beside it
+        corners = sorted({p for s in base if s["street"] == "Memorial Dr" for p in (s["pts"][0], s["pts"][-1])})
         for i, s in enumerate(base):
             if s["kind"] != "path":
                 continue
             for j in map(int, tree.query(shapes[i], predicate="intersects")):
-                if j != i:
+                if j != i and (s["street"], base[j]["street"]) != (RIVER, "Longfellow Bridge"):
                     for p in getattr(shapes[i].intersection(shapes[j]), "geoms", [shapes[i].intersection(shapes[j])]):
                         if p.geom_type == "Point":
                             cuts[i].add(shapes[i].project(p)); cuts[j].add(shapes[j].project(p))
@@ -77,6 +82,11 @@ class Network:
                         at = shapes[j].project(p)
                         cuts[j].add(at)
                         ties.append((end, shapes[j].interpolate(at).coords[0]))
+            for p in corners if s["street"] == RIVER else ():
+                if shapes[i].distance(Point(p)) < BESIDE:
+                    at = shapes[i].project(Point(p))
+                    cuts[i].add(at)
+                    ties.append((p, shapes[i].interpolate(at).coords[0]))
         self.nodes, self.where = [], {}
         self.links = []
         for i, s in enumerate(base):

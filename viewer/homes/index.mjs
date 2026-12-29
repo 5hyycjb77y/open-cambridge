@@ -34,6 +34,7 @@ import { circle } from "./circle.mjs";
 import { cottage } from "./cottage.mjs";
 import { holworthy } from "./holworthy.mjs";
 import { homer } from "./homer.mjs";
+import { elmwood } from "./elmwood.mjs";
 import { dana } from "./dana.mjs";
 import { glassLobby, slider } from "./apartment.mjs";
 import { unionHouse, fixedLight, unionGate } from "./union-house.mjs";
@@ -55,12 +56,14 @@ export function match(b, lots, adjusted=true, model) {
   // These openings were read against the adjusted eave. An altered
   // tile must also retire the facade until both can be checked again.
   if (spec?.adjusted && !adjusted) return;
+  if (spec?.elmwood && (!residentialWing(b,lots) || lots[719]?.main?.[4]!==7965)) return;
   if (!b.residential) {
     if (!residentialWing(b,lots) || !b[5].every(([i])=>
       eligible.has(lots[i].main[4]) || separateWing(b,lots[i].main))) return;
-    // An individually addressed wing may have observed doors. With no
-    // separate address evidence retain the usual doorless treatment.
-    if (!spec?.addresses) return { wing:true, steep:steepRoof(b) };
+    // The photographed Elmwood garage has no assigned front door.
+    // Other unaddressed wings retain the usual doorless treatment.
+    if (!spec?.addresses && !(b[4]===8045 && spec?.elmwood))
+      return { wing:true, steep:steepRoof(b) };
   }
   if (!spec) return { ordinary:true, steep:steepRoof(b) };
   if (spec.id !== b[0] || !links[b[4]] || !sameHouse(b,lots,links[b[4]])) return;
@@ -101,6 +104,7 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   if (spec.cottage) return cottage(b,ctx,main);
   if (spec.holworthy) return holworthy(b,ctx,main);
   if (spec.homer) return homer(b,ctx,main);
+  if (spec.elmwood) return elmwood(b,ctx,main);
   if (spec.balconies) return mainStreet(ctx,main,spec.balconies,panels);
   if (spec.huron) return huron(b,ctx,main,spec.porch,panels);
   if (deck?.meacham) return meacham(b,ctx,main,spec,panels);

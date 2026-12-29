@@ -172,9 +172,9 @@ export function recess(faces, frame, left, right, height, depth, floor=0, keepSi
 // Cut through the display wall all the way to the crown. Restore the
 // two spandrels with the original wall UVs. The stone voussoirs hide
 // the chord edges (largest error under 0.02 feet for a 3-foot radius).
-export function roundRecess(faces, f, x, radius, spring, depth, rise=radius, floor=0) {
+export function roundRecess(faces, f, x, radius, spring, depth, rise=radius, floor=0, keepSill=false) {
   const top=spring+rise;
-  const shell=recess(faces,f,x-radius,x+radius,top,depth,floor);
+  const shell=recess(faces,f,x-radius,x+radius,top,depth,floor,keepSill);
   const at = (u,h) => [...point(f,u),h];
   for (let j=0; j<16; j++) {
     const a=j*Math.PI/16, b=(j+1)*Math.PI/16;

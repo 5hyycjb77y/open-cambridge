@@ -210,6 +210,23 @@ export function paths(streets, lots, ground, walk, x, y, range) {
   return {
     nearby,
     add(b, faces, site, study, next) {
+      if (study?.threshold) {
+        const axis=[study.frame.u,study.frame.v];
+        const ring=points=>points.flat().map(v=>v*10);
+        paving.types ??= new Array(paving.pos.length/3).fill(0);
+        paving.kind=1;
+        paving.plane([ring(study.threshold)],.314,concrete,axis);
+        if (study.gardenWalk) {
+          const [path,border,bed]=study.gardenWalk.map(ring);
+          paving.plane([border,bed],pathHeight,new Color(0xe5dac4),axis);
+          paving.kind=2;
+          paving.plane([path,border],pathHeight,new Color(0xc58e74),axis);
+          paving.kind=4;
+          paving.plane([bed],pathHeight,new Color(0x795d44),axis);
+        }
+        paving.kind=0;
+        return;
+      }
       if (study?.landing)
         paving.plane([study.landing.flat().map(v=>v*10)],pathHeight,concrete);
       if (study?.apron) {
