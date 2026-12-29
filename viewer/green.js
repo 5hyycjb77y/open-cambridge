@@ -265,6 +265,15 @@ function treeGeometry(T, curb, castShadows, canopy) {
       last = start;
     }
   }
+  // A fitted offset moves wood and leaves together, starting from
+  // the unchanged foot of the trunk. Positive north is negative scene z.
+  function lean(pos, first, [east, north, rise]) {
+    for (let i = first; i < pos.length; i += 3) {
+      const t = clamp(pos[i+1] / rise, 0, 1);
+      pos[i] += t * east;
+      pos[i+2] -= t * north;
+    }
+  }
   // Inventory trees with a measured or estimated size grow their own crown.
   // The level sets how much of it to draw. See tree-models/README.md.
   function grown(x, z, record, shape, level) {
@@ -273,14 +282,20 @@ function treeGeometry(T, curb, castShadows, canopy) {
     leaves.tone = autumnColors;
     leaves.fade = fades;
     const item = toItem(x, z, shape);
+    const stem = wood.pos.length, sprays = leaves.pos.length;
     addTree(wood, leaves, item, level);
+    if (shape.lean) {
+      lean(wood.pos, stem, shape.lean);
+      lean(leaves.pos, sprays, shape.lean);
+    }
     if (record >= 0) {
       (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
       (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
     }
     if (level === 2) return;
     const height = item.size.height, reach = Math.max(...item.size.spread);
-    shadePatch(x - height * 0.2, z - height * 0.12, reach * 2.2, reach * 2, 0.4);
+    const east = shape.lean?.[0] ?? 0, north = shape.lean?.[1] ?? 0;
+    shadePatch(x + east - height * 0.2, z - north - height * 0.12, reach * 2.2, reach * 2, 0.4);
   }
   function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, detail = 0, base = 0) {
     level = distant ? 2 : detail;

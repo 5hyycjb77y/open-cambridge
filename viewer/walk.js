@@ -41,6 +41,7 @@ import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
+import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
@@ -6846,6 +6847,7 @@ async function start() {
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   treeShape = treeShapes(inventory, shapeData);
+  if (new URLSearchParams(location.search).get("homes") !== "0") treeShape = elmwoodTrees(inventory, treeShape);
   const measured = await elevation;
   if (measured) {
     try {
