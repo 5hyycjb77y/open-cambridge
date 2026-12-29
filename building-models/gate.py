@@ -98,32 +98,57 @@ def landing(spec, parts, door, box):
     return None
 
 
+def photo_checks(d, cameras, real, why):
+    """An opening's pixel coordinates are local to the camera that read it."""
+    photos = {}
+    missing = {p["px"][0] for p in real} - cameras.keys()
+    for name in sorted(missing):
+        why.append(f"no camera for openings in {name}")
+    for name, cam in cameras.items():
+        im = cv2.imread(str(d / f"{name}.png"))
+        G, W = slope(im), im.shape[1]
+        corners = round(cam["median_px"] * 1600 / max(im.shape), 1)
+        s = outline(d, G, (W, im.shape[0]), cam)
+        B = [p["px"][1:] for p in real if p["px"][0] == name]
+        r = []
+        for u0, v0, u1, v1 in B:
+            for a, b, n in (((u0, v0), (u0, v1), (1, 0)), ((u1, v0), (u1, v1), (1, 0)), ((u0, v0), (u1, v0), (0, 1)), ((u0, v1), (u1, v1), (0, 1))):
+                t = np.linspace(0.1, 0.9, 15)[:, None]
+                r.append(rank(G, np.array(a) * (1 - t) + np.array(b) * t, np.tile(np.array(n, float), (15, 1))).mean())
+        boxes = round(float(np.mean(r)), 2) if r else None
+        photos[name] = dict(corner_px=corners, outline=s and round(s, 2), openings=len(B), boxes=boxes)
+        photo = name if len(cameras) > 1 else "the photo"
+        if corners > 20:
+            why.append(f"corners miss by {corners} px" + (f" in {name}" if len(cameras) > 1 else ""))
+        if s is not None and s < 0.58:
+            why.append(f"outline does not match {photo}")
+        if len(real) >= 3 and boxes is not None and boxes < 0.60:
+            why.append(f"window boxes do not sit on edges in {photo}")
+    return photos
+
+
 def main(d):
     d = Path(d)
     spec, facts, sol = (json.load(open(d / f)) for f in ("spec.json", "facts.json", "solved.json"))
     out, why = {}, []
     if not sol["cameras"]:
         why.append("no camera")
-    for name, cam in sol["cameras"].items():
-        im = cv2.imread(str(d / f"{name}.png"))
-        G, W = slope(im), im.shape[1]
-        out["corner_px"] = round(cam["median_px"] * 1600 / max(im.shape), 1)
-        s = outline(d, G, (W, im.shape[0]), cam)
-        out["outline"] = s and round(s, 2)
-        parts = expand(spec, facts)
-        B = [p["px"][1:] for p in parts if "px" in p and not p.get("hidden")]
-        r = []
-        for u0, v0, u1, v1 in B:
-            for a, b, n in (((u0, v0), (u0, v1), (1, 0)), ((u1, v0), (u1, v1), (1, 0)), ((u0, v0), (u1, v0), (0, 1)), ((u0, v1), (u1, v1), (0, 1))):
-                t = np.linspace(0.1, 0.9, 15)[:, None]
-                r.append(rank(G, np.array(a) * (1 - t) + np.array(b) * t, np.tile(np.array(n, float), (15, 1))).mean())
-        out["openings"], out["boxes"] = len(B), round(float(np.mean(r)), 2) if r else None
+    else:
+        real = [p for p in expand(spec, facts) if "px" in p and not p.get("hidden")]
+        photos = photo_checks(d, sol["cameras"], real, why)
+        if len(photos) > 1:
+            out["photos"] = photos
+        # Report the weakest measured result, independent of camera order.
+        out["corner_px"] = max(q["corner_px"] for q in photos.values())
+        for metric in ("outline", "boxes"):
+            out[metric] = min((q[metric] for q in photos.values() if q[metric] is not None), default=None)
+        out["openings"] = sum(q["openings"] for q in photos.values())
         kept = {p["name"]: p for p in expand(spec, facts, sol["boxes"])}
-        real = [p for p in parts if "px" in p and not p.get("hidden")]
-        lost = [p["name"] for p in real if p["name"] not in kept]
+        placed = kept.keys() & sol["boxes"].keys()
+        lost = [p["name"] for p in real if p["name"] not in placed]
         odd = []
         for p in real:
-            if p["name"] in kept and p["type"] == "window":
+            if p["name"] in placed and p["type"] == "window":
                 u0, u1, z0, z1 = sol["boxes"][p["name"]]
                 k = p.get("panes", 1)
                 w = (u1 - u0) / (k if np.ndim(k) == 0 else len(k))
@@ -133,7 +158,7 @@ def main(d):
         low = np.load(d / "points.npy")
         low = low[low[:, 3] == 2]
         for p in real:  # roof corners alone can fit a camera that is feet off at the ground: doors show it
-            if p["type"] == "door" and p["name"] in kept:
+            if p["type"] == "door" and p["name"] in placed:
                 u0, u1, z0, z1 = sol["boxes"][p["name"]]
                 axis = 0 if p["wall"] in ("front", "back") else 1
                 at = [p["at"], (u0 + u1) / 2][:: 1 if axis == 0 else -1]
@@ -148,15 +173,9 @@ def main(d):
                             support=support, gap_ft=round(z0 - kept[support]["z"][1], 2))
                     else:
                         why.append(f"a door sill {sill:.1f} ft above the ground")
-        if out["corner_px"] > 20:
-            why.append(f"corners miss by {out['corner_px']} px")
-        if s is not None and s < 0.58:
-            why.append("outline does not match the photo")
-        if len(B) < 3:
+        if out["openings"] < 3:
             why.append("almost no openings read")
-        elif out["boxes"] < 0.60:
-            why.append("window boxes do not sit on edges in the photo")
-        if len(lost) + len(odd) > max(1, 0.2 * len(B)):
+        if len(lost) + len(odd) > max(1, 0.2 * len(real)):
             why.append(f"{len(lost)} openings off the wall, {len(odd)} an odd size")
         if (d / "windows.json").exists():
             out["buried"] = [n for n, v in json.load(open(d / "windows.json"))["windows"].items() if v["buried"]]
