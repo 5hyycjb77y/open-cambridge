@@ -218,4 +218,8 @@ export const sources = {
     "Mount Auburn Hospital · Parsons Building, July 2012",
     "https://commons.wikimedia.org/wiki/File:Parsons_Building_of_Mount_Auburn_Hospital.jpg",
   ],
+  7683: [
+    "Mount Auburn Hospital · Clark Building and west garage, site plan",
+    "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/330mtauburnstreetbza1189668documents.pdf#page=7",
+  ],
 };

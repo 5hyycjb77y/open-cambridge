@@ -14,6 +14,14 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    7683: (json.loads((ROOT / "viewer/civic/clark-roof.json").read_text())["wall"],
+           {"east landing": (-78, 2, -69, 6), "east approach": (-76, 7, -71, 17),
+            "east bend": (-64, 23, -58, 27), "east foot": (-62, 42, -56, 46),
+            "east roof": (-79, 1, -68, 5.5), "center roof": (-9.9, -1.9, 0, 1.7),
+            "high walk": (-8, 2, -3, 11), "middle stair": (-8, 12, -3, 15),
+            "lot": (-8, 16, -3, 20), "crossing": (-34, 6, -27, 10),
+            "west landing": (46.5, .3, 54.5, 4), "west stair": (47, 5, 53, 8),
+            "west foot": (48, 9, 53, 14)}),
     7717: (json.loads((ROOT / "viewer/civic/parsons-roof.json").read_text())["wall"],
            {"porch lip": (-36.85, 48, -18.41, 50), "porch": (-26.8, 38, -22, 46),
             "walk head": (-30, 51, -26, 55), "first landing": (-30, 59, -26, 62),
@@ -207,6 +215,7 @@ def compare():
         6361: ("8158", 11, 3, 16, 62),
         6453: ("8164", 12, 5, 15, 7),
         7932: ("10774", 14, 4, 20, 77),
+        7683: ("9559", 12, 4, 20, 290),
     }
 
     out = csv.writer(sys.stdout)
@@ -221,6 +230,10 @@ def compare():
             for r, *holes in b[3]])
         nearby = footprint.buffer(30)
         bounds = nearby.bounds
+        if i == 7683:
+            # Walk to the north edge of the passage between parking
+            # areas. As at the pool, keep the usual ground sample.
+            bounds = footprint.buffer(52).bounds
         if i == 13067:
             # Include the pool too. Keep the ground reference local to
             # the bathhouse as for the other rows.
@@ -272,6 +285,9 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 7683:
+                from clark import check
+                check(s, t, z, roof, cls)
             if i == 7717:
                 from parsons import check
                 check(s, t, z, roof, cls)
@@ -325,6 +341,13 @@ def compare():
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i in shady_sections.SECTIONS:
                     sample = shady_sections.samples(i, name, z, base, roof)
+                if i == 7683:
+                    from clark import BASE
+                    above = z - BASE
+                    if name.endswith("roof"):
+                        sample = (cls == 6) & (s % 6 >= 2) & (above > 20) & (above < 26)
+                    else:
+                        sample = (echo == 1) & (above > 7) & (above < 14.1)
                 if i == 7717:
                     from parsons import BASE
                     above = z - BASE

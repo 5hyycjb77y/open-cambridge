@@ -3636,3 +3636,120 @@ test("Parsons retains the separate four chimneys and fits walls inside both side
     assert.deepEqual(Object.keys(fit), ["reach"]);
   }
 });
+
+test("Clark keeps the hipped eaves, opens both porches and follows the river with a fourth level", () => {
+  const { model, display, study } = rows.get(7683),
+    size = dimensions(model);
+  assert.equal(display.vertices.length, 203 * 3);
+  assert.equal(model.vertices.length, 185 * 3);
+  assert.equal(model.index.length, 321 * 3);
+  assert.notEqual(display.index, model.index);
+  const altered = { ...model, index: model.index.slice(0, -3) };
+  assert.equal(study.displayShape(altered, size), altered);
+  assert.equal(study.displayShape(model, { ...size, base: size.base + 0.306 }), model);
+  const log = trace(7683);
+  const { f, glass, column } = log.find(({ f }) => f.front);
+  for (const [i, x, z, h] of [
+    [185, 0, 0, 43.078],
+    [8, -2.324, 3.175, 43.078],
+    [187, 75.938, 0, 43.078],
+    [198, -49.029, 1.614, 38.08],
+    [195, -9.995, 1.614, 36.876],
+    [34, -21.973, 8.602, 24.005],
+    [132, 34.818, 4.833, 25.268],
+  ]) {
+    const a = display.vertices[i * 3] - f.X,
+      b = display.vertices[i * 3 + 1] - f.Y;
+    assert.ok(Math.abs(a * f.u + b * f.v - x) < 0.02, String(i));
+    assert.ok(Math.abs(a * f.v - b * f.u - z) < 0.02, String(i));
+    assert.ok(Math.abs(display.vertices[i * 3 + 2] - size.base - h) < 0.02, String(i));
+  }
+  const doors = glass.filter((g) => g[5] === 3);
+  assert.equal(doors.length, 6);
+  for (const x of [-28.811, 39.758, 96.29]) {
+    const pair = doors.filter((g) => Math.abs(g[0] - x) < 2);
+    assert.equal(pair.length, 2);
+    assert.ok(Math.abs((pair[0][0] + pair[1][0]) / 2 - x) < 0.02);
+  }
+  assert.equal(column.filter((a) => a[4] > 6).length, 4);
+  const river = log.find(({ f }) => f.w > 145);
+  for (const y of [14.056, 24.173, 34.857]) assert.equal(river.glass.filter((g) => g[1] === y).length, 16);
+  assert.equal(river.glass.filter((g) => g[1] < 9).length, 19);
+  assert.equal(river.form.filter((a) => a[0].length === 3 && a[1] === 0.897).length, 2);
+});
+
+test("Clark walks all three north approaches and the link between the two hipped entrances", () => {
+  // Translate offsets on the 2010 roof plan to the fitted wall.
+  const wall = ([x, z, ...y]) => [x + 44.703, z + 3.175, ...y];
+  checkApproaches(
+    7683,
+    [
+      [
+        [-58.747, 52],
+        [-58.747, 38.49],
+        [-59.168, 33.116],
+        [-65.414, 24.089],
+        [-72.488, 14.534],
+        [-73.514, 11.14],
+        [-73.514, 8.591],
+        [-73.514, 7.86],
+      ],
+      [
+        [-5.541, 37],
+        [-5.541, 17.911],
+        [-5.541, 8.591],
+        [-5.01, 4.45],
+      ],
+      [
+        [51.587, 31],
+        [51.587, 11.824],
+        [51.587, 3.055],
+      ],
+      [
+        [-73.514, 8.591],
+        [-23, 8.591],
+        [-5.541, 8.591],
+        [-5.541, 4.45],
+      ],
+    ].map((path) => path.map(wall)),
+    [
+      [-58.747, 54],
+      [-69, 25],
+      [-45, 15],
+      [-5.541, 37],
+      [51.587, 32],
+      [40, 12],
+    ].map(wall),
+    [
+      [-5.541, 8.591, 13.469],
+      [51.587, 3.055, 12.915],
+      [-73.514, 8.591, 12.12],
+      [-18, 8.591, 13.036],
+    ].map(wall),
+  );
+});
+
+test("the lower door at Clark has a separate cover in the river-side angle", () => {
+  for (const grade of [true, false])
+    for (const phone of [true, false]) {
+      const bay = trace(7683, 27, phone, grade).find(
+        ({ f }) => !f.base && f.w < 9 && f.bearing > 203 && f.bearing < 204,
+      );
+      const deck = bay.box.find(
+        ([x, y, z, w, h, d, tint, tilt, turn]) => Math.abs(w - 8.436) < 0.01 && turn === -Math.PI / 2,
+      );
+      assert.ok(deck);
+      assert.equal(bay.apron.length, 5);
+      const edge = bay.apron.find((g) => g[3] === "asphalt")[0];
+      assert.ok(edge.some(([x, z]) => Math.abs(x - 24.82) < 0.01 && Math.abs(z + 15.98) < 0.01));
+      assert.ok(edge.some(([x, z]) => Math.abs(x - 25.877) < 0.01 && Math.abs(z - 29.68) < 0.01));
+      assert.ok(Math.abs(deck[1] + deck[4] - 9.274) < 0.01);
+      assert.ok(Math.abs(deck[7] + 0.032) < 1e-6);
+      for (const z of [0.7, 4.231, 8.071]) {
+        const y = (bay.f.rise?.(4.801, z) ?? 0) + 0.36;
+        assert.ok(8.687 - y > 6.703);
+      }
+      assert.ok(bay.glass.some(([x, y, z, w, h, kind]) => x === 4.801 && y + h < 8.7 && kind === 3));
+      assert.ok(bay.box.some(([x, y, z, w, h]) => x === 8.193 && y < 0.082 && h > 8));
+    }
+});
