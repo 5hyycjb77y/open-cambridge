@@ -1,0 +1,1062 @@
+{
+ "address": "293 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5796,
+ "lot": "79-20",
+ "building_id": "434-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765305.8064466222,
+   2960261.0958613562
+  ],
+  "x_axis_deg": 157.61260692263198,
+  "z0_navd88_ft": 11.548533333333275
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3560.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:48:29 GMT",
+    "sha256": "2fbd731f2dd6b2c236587227ee80325ae26b2e8dbff919c3a1db1c19b8f547c3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3560",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Compostion"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "974"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 432,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.05,
+   "within_1ft": 0.993,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 432,
+   "covered": 0.991,
+   "median_ft": 0.28,
+   "bias_ft": -0.28,
+   "within_1ft": 0.974,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 660,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 47,
+   "guess": 24
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1312321650995532,
+    -1.1909036359984382,
+    1.3019119668117578,
+    -67.83833627644663,
+    3.1603471839980686,
+    7.464663787493666,
+    1784.3205170762988
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.178602806974212,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "293 Columbia St",
+  "notes": [
+   "Match: the photo shows house number 293. The City outline has the same angled bay right of the door, the front steps and the small entry roof, and the laser has the same nearly flat roof, 26.4 ft at the front.",
+   "The camera was solved from the roof corner, the bay roof edge, the entry roof and the foot of the steps, with heights from laser returns and positions from the City outline. The upper windows, siding edges and door were not used and come out at normal sizes.",
+   "The draft had a third wing on the right. It was made of returns from the neighbor and the gap, and was removed."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not visible. Their windows are guesses, and siding is assumed all round.",
+   "The basement door under the bay stands in a sunken entry that a fence and plants hide. Only its part above ground level is modeled. A second basement window on the right is mostly hidden and left out.",
+   "The gate calls the right bay window an odd size. It is seen at a steep angle, and the kit turns it onto the slanted side at a standard width of 2.6 ft.",
+   "The rear part is known only from the laser and the City outline."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.6,
+    7.5,
+    26.4
+   ],
+   "A.fr": [
+    -19.6,
+    -7.0,
+    26.4
+   ],
+   "A.bl": [
+    14.0,
+    7.5,
+    24.6
+   ],
+   "A.br": [
+    14.0,
+    -7.0,
+    24.6
+   ],
+   "B.fl": [
+    14.0,
+    7.5,
+    13.5
+   ],
+   "B.fr": [
+    14.0,
+    -7.0,
+    13.5
+   ],
+   "B.bl": [
+    22.4,
+    7.5,
+    13.0
+   ],
+   "B.br": [
+    22.4,
+    -7.0,
+    13.0
+   ],
+   "C.fl": [
+    -19.6,
+    -7.0,
+    25.9
+   ],
+   "C.fr": [
+    -19.6,
+    -9.0,
+    27.0
+   ],
+   "C.bl": [
+    12.4,
+    -7.0,
+    25.3
+   ],
+   "C.br": [
+    12.4,
+    -9.0,
+    26.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1141,
+      62,
+      -19.8,
+      -9.1,
+      26.6
+     ],
+     [
+      638,
+      490,
+      -19.9,
+      4.3,
+      14.1
+     ],
+     [
+      1092,
+      502,
+      -19.8,
+      -7.3,
+      14.1
+     ],
+     [
+      443,
+      1088,
+      -28.5,
+      8.2,
+      -0.1
+     ],
+     [
+      638,
+      1090,
+      -28.5,
+      4.1,
+      -0.1
+     ],
+     [
+      492,
+      578,
+      -21.8,
+      8.1,
+      11.7
+     ],
+     [
+      654,
+      578,
+      -21.8,
+      4.2,
+      11.7
+     ],
+     [
+      769,
+      465,
+      -22.1,
+      0.9,
+      14.3
+     ],
+     [
+      991,
+      465,
+      -22.1,
+      -4.7,
+      14.3
+     ]
+    ],
+    "edges": [
+     [
+      496,
+      148,
+      492,
+      578,
+      -19,
+      8.5
+     ],
+     [
+      1104,
+      160,
+      1104,
+      862,
+      -19,
+      -8.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19,
+     12,
+     -8.5,
+     8.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.055,
+       0,
+       25.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.3,
+     0.5,
+     0.5
+    ],
+    "note": "low roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     11.8,
+     21.8,
+     -6.8,
+     7.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.08,
+       0,
+       14.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "low rear part, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -18.5,
+      4
+     ],
+     [
+      -19,
+      4
+     ],
+     [
+      -21.4,
+      0.7
+     ],
+     [
+      -21.4,
+      -4.5
+     ],
+     [
+      -19,
+      -7
+     ],
+     [
+      -18.5,
+      -7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.65,
+       0,
+       28.5
+      ],
+      [
+       0,
+       -0.65,
+       17.0
+      ],
+      [
+       0,
+       0.65,
+       19.05
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "base": 3.5,
+    "note": "bay outline from the City, roof edge at about 14 ft from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -21.8,
+     -19,
+     4.2,
+     8.2
+    ],
+    "z": [
+     11.3,
+     11.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front fascia",
+    "area": [
+     -19.75,
+     -18.9,
+     -9,
+     9
+    ],
+    "z": [
+     25.55,
+     26.5
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -21.8,
+     -19,
+     4.2,
+     8.1
+    ],
+    "z": [
+     "ground",
+     4.6
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -21.8,
+    "z": 4.6,
+    "span": [
+     4.3,
+     8.0
+    ],
+    "count": 7,
+    "run": 1.05,
+    "material": "deck",
+    "note": "City stair outline and laser returns; seven risers from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -28,
+      8.0,
+      0.6
+     ],
+     [
+      -21.8,
+      8.0,
+      4.6
+     ]
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -28,
+      4.3,
+      0.6
+     ],
+     [
+      -21.8,
+      4.3,
+      4.6
+     ]
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "basement door",
+    "area": [
+     -19.1,
+     -18.9,
+     -3,
+     -0.7
+    ],
+    "z": [
+     -0.3,
+     3.3
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "basement door frame left",
+    "area": [
+     -19.2,
+     -18.9,
+     -0.7,
+     -0.35
+    ],
+    "z": [
+     -0.3,
+     3.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "basement door frame right",
+    "area": [
+     -19.2,
+     -18.9,
+     -3.3,
+     -3
+    ],
+    "z": [
+     -0.3,
+     3.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 1 rim top",
+    "area": [
+     -19.16,
+     -18.95,
+     4.29,
+     7.8
+    ],
+    "z": [
+     22.44,
+     22.71
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 1 rim foot",
+    "area": [
+     -19.16,
+     -18.95,
+     4.29,
+     7.8
+    ],
+    "z": [
+     16.81,
+     17.08
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 1 rim left",
+    "area": [
+     -19.16,
+     -18.95,
+     7.529999999999999,
+     7.8
+    ],
+    "z": [
+     17.08,
+     22.44
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 1 rim right",
+    "area": [
+     -19.16,
+     -18.95,
+     4.29,
+     4.5600000000000005
+    ],
+    "z": [
+     17.08,
+     22.44
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 2 rim top",
+    "area": [
+     -19.16,
+     -18.95,
+     -3.41,
+     -0.1
+    ],
+    "z": [
+     22.35,
+     22.62
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 2 rim foot",
+    "area": [
+     -19.16,
+     -18.95,
+     -3.41,
+     -0.1
+    ],
+    "z": [
+     16.52,
+     16.79
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 2 rim left",
+    "area": [
+     -19.16,
+     -18.95,
+     -0.37,
+     -0.1
+    ],
+    "z": [
+     16.79,
+     22.35
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window 2 rim right",
+    "area": [
+     -19.16,
+     -18.95,
+     -3.41,
+     -3.14
+    ],
+    "z": [
+     16.79,
+     22.35
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window rim top",
+    "area": [
+     -21.56,
+     -21.349999999999998,
+     -3.49,
+     -0.02
+    ],
+    "z": [
+     12.6,
+     12.87
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window rim foot",
+    "area": [
+     -21.56,
+     -21.349999999999998,
+     -3.49,
+     -0.02
+    ],
+    "z": [
+     6.61,
+     6.880000000000001
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window rim left",
+    "area": [
+     -21.56,
+     -21.349999999999998,
+     -0.29000000000000004,
+     -0.02
+    ],
+    "z": [
+     6.880000000000001,
+     12.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window rim right",
+    "area": [
+     -21.56,
+     -21.349999999999998,
+     -3.49,
+     -3.22
+    ],
+    "z": [
+     6.880000000000001,
+     12.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay left window rim top",
+    "area": [
+     [
+      -19.21,
+      3.54
+     ],
+     [
+      -21.02,
+      1.05
+     ],
+     [
+      -21.24,
+      1.2
+     ],
+     [
+      -19.43,
+      3.7
+     ]
+    ],
+    "z": [
+     12.5,
+     12.75
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay left window rim foot",
+    "area": [
+     [
+      -19.21,
+      3.54
+     ],
+     [
+      -21.02,
+      1.05
+     ],
+     [
+      -21.24,
+      1.2
+     ],
+     [
+      -19.43,
+      3.7
+     ]
+    ],
+    "z": [
+     6.55,
+     6.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay left window rim a",
+    "area": [
+     [
+      -19.21,
+      3.54
+     ],
+     [
+      -19.36,
+      3.33
+     ],
+     [
+      -19.58,
+      3.49
+     ],
+     [
+      -19.43,
+      3.7
+     ]
+    ],
+    "z": [
+     6.8,
+     12.5
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay left window rim b",
+    "area": [
+     [
+      -20.88,
+      1.25
+     ],
+     [
+      -21.02,
+      1.05
+     ],
+     [
+      -21.24,
+      1.2
+     ],
+     [
+      -21.1,
+      1.41
+     ]
+    ],
+    "z": [
+     6.8,
+     12.5
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay right window rim top",
+    "area": [
+     [
+      -21.2,
+      -4.57
+     ],
+     [
+      -19.06,
+      -6.79
+     ],
+     [
+      -19.26,
+      -6.98
+     ],
+     [
+      -21.39,
+      -4.75
+     ]
+    ],
+    "z": [
+     12.6,
+     12.85
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay right window rim foot",
+    "area": [
+     [
+      -21.2,
+      -4.57
+     ],
+     [
+      -19.06,
+      -6.79
+     ],
+     [
+      -19.26,
+      -6.98
+     ],
+     [
+      -21.39,
+      -4.75
+     ]
+    ],
+    "z": [
+     6.55,
+     6.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay right window rim a",
+    "area": [
+     [
+      -21.2,
+      -4.57
+     ],
+     [
+      -21.02,
+      -4.75
+     ],
+     [
+      -21.22,
+      -4.94
+     ],
+     [
+      -21.39,
+      -4.75
+     ]
+    ],
+    "z": [
+     6.8,
+     12.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay right window rim b",
+    "area": [
+     [
+      -19.24,
+      -6.61
+     ],
+     [
+      -19.06,
+      -6.79
+     ],
+     [
+      -19.26,
+      -6.98
+     ],
+     [
+      -19.43,
+      -6.8
+     ]
+    ],
+    "z": [
+     6.8,
+     12.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d9dcdc",
+   "trim": "#e3e6e8",
+   "panel": "#23262d",
+   "frame": "#cfd4d6",
+   "door": "#c9d2d8",
+   "roof": "#55585c",
+   "deck": "#6f6a66"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      538,
+      196,
+      639,
+      386
+     ],
+     [
+      822,
+      208,
+      916,
+      404
+     ]
+    ],
+    "door": [
+     [
+      501,
+      588,
+      622,
+      843
+     ]
+    ],
+    "glass_from": 0.5
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      697,
+      895,
+      753,
+      958
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      821,
+      544,
+      929,
+      763
+     ],
+     [
+      694,
+      548,
+      742,
+      763
+     ],
+     [
+      1004,
+      553,
+      1033,
+      769
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.5
+    ],
+    "color": "#6d6b68",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

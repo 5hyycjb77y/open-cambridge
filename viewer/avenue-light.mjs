@@ -3,6 +3,8 @@
 // Store the height field once per block, instead of binding the game's sun atlas.
 // This also works on a phone without float buffers or a depth pre-pass.
 import * as T from "three";
+import { trimFinish } from "./summer-roof.mjs";
+import { summerWalls } from "./summer-coating.mjs";
 import { asphalt } from "./avenue-asphalt.mjs";
 import { streetStone, sidewalkStone } from "./paving-stone.mjs";
 
@@ -172,6 +174,10 @@ export function shaded(material, field, mobile, finish = "facade") {
       s.fragmentShader =
         grit + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n" +
           (finish === "granite" ? granite : masonry));
+    }
+    if (finish === "trim") trimFinish(s);
+    if (["facade", "district", "trim", "granite"].includes(finish)) {
+      summerWalls(s, finish === "district" ? "surveyFt.y-districtBase" : "surveyFt.y", "0.");
     }
   };
   return material;

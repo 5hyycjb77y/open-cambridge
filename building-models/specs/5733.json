@@ -1,0 +1,748 @@
+{
+ "address": "93 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5733,
+ "lot": "25-40",
+ "building_id": "465-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769044.6406670425,
+   2960217.1247362457
+  ],
+  "x_axis_deg": 80.15716277604585,
+  "z0_navd88_ft": 42.45398333333314
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1292.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:53:26 GMT",
+    "sha256": "079f9152fca423eafd92846cda123c2cc2f9189515d354fd399f13ac33d6fc16"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1292",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1860"
+     ],
+     [
+      "Year Built",
+      "1846"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1150,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.976,
+   "over_3ft": 0.024,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1150,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": -0.14,
+   "within_1ft": 0.952,
+   "over_3ft": 0.047
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 807,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "photo": 47,
+   "guess": 51
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7024085523150252,
+    -1.1268153279383837,
+    1.7926045015165282,
+    -34.842052164268004,
+    23.06468490163024,
+    0.9504841086751786,
+    1390.2786167741265
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.985496793507552,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "93 Thorndike St",
+  "notes": [
+   "The assessor photo is filed under 93 Thorndike St and shared by rows 5684 and 5733. It shows this row: a two-story gabled house with a lower wing on the right that steps forward 2.4 ft. Row 5684 is a three-story flat-roofed block with three front bays.",
+   "Match: after solving from three laser roof corners and two wall edges, the door hood lands at 16.3 ft in the photo and 16.5 ft in the laser, over the same stretch of wall, and the brick chimney of the wing lands on the brick seen past the end of the main house. Neither was used in the fit.",
+   "The large paneled brick chimney at the right of the photo belongs to another building behind."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not visible. Their windows are guesses.",
+   "A retaining wall hides the ground line, the door sill and the bottoms of three ground-floor windows. Those sills are estimates. The raised yard behind the wall is a plain block from the laser; its front edge and right end are approximate, its surface is not known, and the street steps cut into it are left out.",
+   "The lower window of the right wing is cut off by the picture edge. Its width and sill copy the window above and its neighbors.",
+   "A black metal fire escape on the left end wall shows in the photo. Its depth and position along that wall cannot be measured from here, so it is left out.",
+   "Two objects on the rear roof slope, 34.2 and 31.7 ft high, are known only from the laser and are plain blocks."
+  ],
+  "corners": {
+   "A.fl": [
+    -8.1,
+    -8.9,
+    21.0
+   ],
+   "A.fr": [
+    -8.1,
+    -23.6,
+    21.0
+   ],
+   "A.bl": [
+    8.9,
+    -8.9,
+    22.4
+   ],
+   "A.br": [
+    8.9,
+    -23.6,
+    22.4
+   ],
+   "A.r0": [
+    2.3,
+    -23.6,
+    24.3
+   ],
+   "A.r1": [
+    2.3,
+    -8.9,
+    24.3
+   ],
+   "B.fl": [
+    -8.1,
+    25.4,
+    26.0
+   ],
+   "B.fr": [
+    -8.1,
+    -8.9,
+    26.0
+   ],
+   "B.bl": [
+    8.9,
+    25.4,
+    25.9
+   ],
+   "B.br": [
+    8.9,
+    -8.9,
+    25.9
+   ],
+   "B.r0": [
+    0.2,
+    -8.9,
+    31.5
+   ],
+   "B.r1": [
+    0.2,
+    25.4,
+    31.5
+   ],
+   "c1.fl": [
+    6.6,
+    20.5,
+    31.8
+   ],
+   "c1.fr": [
+    6.6,
+    17.2,
+    31.8
+   ],
+   "c1.bl": [
+    8.9,
+    20.5,
+    31.8
+   ],
+   "c1.br": [
+    8.9,
+    17.2,
+    31.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      170,
+      6,
+      -9.1,
+      25.8,
+      25.4
+     ],
+     [
+      1330,
+      417,
+      -9.1,
+      -8.7,
+      25.3
+     ],
+     [
+      1370,
+      479,
+      -11.1,
+      -7.6,
+      21.6
+     ]
+    ],
+    "edges": [
+     [
+      139,
+      197,
+      18,
+      763,
+      -7.7,
+      25
+     ],
+     [
+      1376,
+      523,
+      1435,
+      891,
+      -10,
+      -8.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -7.7,
+     8.4,
+     -8.2,
+     25
+    ],
+    "top": {
+     "planes": [
+      [
+       0.676,
+       0,
+       31.45
+      ],
+      [
+       -0.676,
+       0,
+       31.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.8,
+     0.7,
+     0.5
+    ],
+    "note": "gable, laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -3.5,
+     8.4,
+     -23.2,
+     -7.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.506,
+       0,
+       23.54
+      ],
+      [
+       -0.481,
+       0,
+       26.04
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0,
+     0.4
+    ],
+    "note": "low gable of the right wing, laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B front",
+    "area": [
+     -10,
+     -2.4,
+     -23.8,
+     -8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0723,
+       0,
+       22.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.7,
+     0.4
+    ],
+    "note": "nearly flat roof over the part that steps forward, laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right wing chimney",
+    "area": [
+     1.5,
+     4.3,
+     -22.9,
+     -20.7
+    ],
+    "z": [
+     22.5,
+     32.8
+    ],
+    "material": "brick",
+    "note": "laser; its brick side shows in the photo past the end of the main house",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     7.1,
+     9.2,
+     -4.2,
+     -1.3
+    ],
+    "z": [
+     24.5,
+     34.2
+    ],
+    "material": "roof",
+    "note": "laser only; what it is is not known",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 2",
+    "area": [
+     6.6,
+     8.8,
+     17.2,
+     20.2
+    ],
+    "z": [
+     25,
+     31.7
+    ],
+    "material": "roof",
+    "note": "laser only; what it is is not known",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "main gutter",
+    "area": [
+     -9.2,
+     -8.65,
+     -8.7,
+     25.5
+    ],
+    "z": [
+     24.9,
+     25.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing gutter",
+    "area": [
+     -11.3,
+     -10.85,
+     -24.3,
+     -7.55
+    ],
+    "z": [
+     21.1,
+     21.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing eave return",
+    "area": [
+     -10.9,
+     -7.7,
+     -7.65,
+     -7.5
+    ],
+    "z": [
+     21.15,
+     21.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspout left",
+    "at": [
+     [
+      -7.8,
+      24.4
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     4.5,
+     25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspout right",
+    "at": [
+     [
+      -7.8,
+      -7.9
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     5,
+     21.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -9,
+     -7.6,
+     3.9,
+     12.4
+    ],
+    "z": [
+     15.7,
+     16.5
+    ],
+    "material": "trim",
+    "note": "laser and photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "raised yard",
+    "area": [
+     -17,
+     -7.6,
+     -12.5,
+     25.5
+    ],
+    "z": [
+     "ground",
+     4.4
+    ],
+    "material": "concrete",
+    "note": "level yard behind the retaining wall, 4.3 to 4.6 ft in the laser, which files it as low plants instead of ground",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -11,
+     -7.6,
+     5.2,
+     11.4
+    ],
+    "z": [
+     "ground",
+     5.9
+    ],
+    "material": "concrete",
+    "note": "City deck outline, laser height",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -7.7,
+    "box": [
+     5.8,
+     8.6,
+     6.5,
+     13.4
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "transom",
+    "wall": "front",
+    "at": -7.7,
+    "box": [
+     5.8,
+     8.6,
+     13.6,
+     14.8
+    ],
+    "style": "casement",
+    "panes": 3,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door trim left",
+    "area": [
+     -7.9,
+     -7.65,
+     8.6,
+     9.2
+    ],
+    "z": [
+     6,
+     15.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door trim right",
+    "area": [
+     -7.9,
+     -7.65,
+     5.2,
+     5.8
+    ],
+    "z": [
+     6,
+     15.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door trim top",
+    "area": [
+     -7.9,
+     -7.65,
+     5.2,
+     9.2
+    ],
+    "z": [
+     14.8,
+     15.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "wing lower window",
+    "wall": "front",
+    "at": -10,
+    "box": [
+     -16.3,
+     -14.5,
+     8.6,
+     13.1
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#9a9d85",
+   "trim": "#cfcbc4",
+   "frame": "#d6d6d8",
+   "door": "#3c443c",
+   "roof": "#55524f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      308,
+      185,
+      412,
+      409
+     ],
+     [
+      578,
+      267,
+      673,
+      465
+     ],
+     [
+      832,
+      345,
+      914,
+      532
+     ],
+     [
+      1040,
+      412,
+      1120,
+      588
+     ],
+     [
+      1199,
+      468,
+      1270,
+      630
+     ],
+     [
+      246,
+      566,
+      367,
+      818
+     ],
+     [
+      550,
+      618,
+      665,
+      849
+     ],
+     [
+      1066,
+      718,
+      1140,
+      905
+     ],
+     [
+      1233,
+      748,
+      1307,
+      923
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B front",
+    "px": [
+     [
+      1521,
+      569,
+      1591,
+      714
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     5.3
+    ],
+    "color": "#77716a",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

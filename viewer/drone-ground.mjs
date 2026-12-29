@@ -4,6 +4,9 @@
 // and one of the whole city beneath it.
 import * as T from "three";
 import { runSlices } from "./slices.mjs";
+import { graphics } from "./summer-preview.mjs";
+import { aerialFinish } from "./aerial-surface.mjs";
+export { aerialFinish };
 
 const MOVE = 420;
 const LAYERS = [["parking", "#7d7f80"], ["drives", "#85868a"], ["roads", "#717477"], ["footpaths", "#a9a69c"], ["walks", "#a9a69c"], ["islands", "#a9a69c"]];
@@ -19,7 +22,7 @@ export function bounds(ring) {
   return [w, s, e, n];
 }
 
-function sheet(terrain, across, down, size, under, cell) {
+function sheet(terrain, across, down, size, under, cell, summer, buildings) {
   const canvas = document.createElement("canvas"), k = size / Math.max(across, down);
   canvas.width = Math.round(across * k);
   canvas.height = Math.round(down * k);
@@ -28,6 +31,10 @@ function sheet(terrain, across, down, size, under, cell) {
   map.anisotropy = 8;
   const geometry = new T.PlaneGeometry(across, down, Math.round(across / cell), Math.round(down / cell)).rotateX(-Math.PI / 2);
   const mesh = new T.Mesh(geometry, new T.MeshLambertMaterial({ map }));
+  if (graphics === "full") {
+    mesh.material.onBeforeCompile = shader => aerialFinish(shader);
+    mesh.material.customProgramCacheKey = () => "summer-drone-lawn";
+  }
   mesh.frustumCulled = mesh.visible = false;
   function* draw(layers, trees, x, y) {
     const X = x * 10, Y = y * 10, w = across * 5, h = down * 5;
@@ -50,12 +57,36 @@ function sheet(terrain, across, down, size, under, cell) {
         ctx.fill("evenodd");
       }
     }
-    ctx.fillStyle = "#55753c";
+    // Continue the existing street contact shade at the edges of mapped
+    // footprints, directly in the two aerial canvases. No added sampler.
+    if (graphics === "full") {
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 145; // 14.5 survey feet in tenths
+      ctx.strokeStyle = "rgba(19,27,31,.34)";
+      for (const b of buildings) {
+        const [l,s,r,n] = b.box;
+        if (b[2] !== "BLDG" || l>x+across/2 || r<x-across/2 || s>y+down/2 || n<y-down/2) continue;
+        if (++count%100===0) yield;
+        ctx.beginPath();
+        for (const poly of b[3]) for (const ring of poly) {
+          ctx.moveTo(ring[0],ring[1]);
+          for (let i=2; i<ring.length; i+=2) ctx.lineTo(ring[i],ring[i+1]);
+          ctx.closePath();
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle = summer ? "rgba(24,40,28,.41)" : "#55753c";
     for (const [a, b, r] of trees) {
       if (Math.abs(a - X) > w || Math.abs(b - Y) > h) continue;
       if (++count % 400 === 0) yield;
       ctx.beginPath();
-      ctx.arc(a, b, Math.min(24, r || 11) * 9, 0, 2 * Math.PI);
+      if (summer) {
+        // Contact shade under the three-dimensional crown. Avoid a
+        // second, opaque green circle on the pavement below it.
+        const spread = Math.min(24, Math.max(5, r || 11))*8;
+        ctx.ellipse(a,b,spread,spread*.8,(a+b)*.001,0,2*Math.PI);
+      } else ctx.arc(a, b, Math.min(24, r || 11) * 9, 0, 2 * Math.PI);
       ctx.fill();
     }
     const p = geometry.attributes.position, level = terrain.waterAt ?? terrain.elevationAt, heights = new Float32Array(p.count);
@@ -74,13 +105,13 @@ function sheet(terrain, across, down, size, under, cell) {
   return { mesh, draw };
 }
 
-export function farGround(streets, water, terrain, compact = false) {
+export function farGround(streets, water, terrain, compact = false, summer = false, buildings = []) {
   // Measure every shape once, then skip whatever is outside the picture.
   const layers = [...LAYERS.map(([key, color]) => [streets[key] ?? [], color]), [water, "#5b8599"]]
     .map(([shapes, color]) => [shapes.map((poly) => [bounds(poly[0]), poly]), color]);
   const trees = streets.trees ?? [], group = new T.Group();
   const [west, south, east, north] = [-15500, -11500, 14500, 11500];
-  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150);
+  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60, summer, buildings), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150, summer, buildings);
   group.name = "Ground from the air";
   group.add(near.mesh, all.mesh);
   let at = null, busy = false, whole = false;

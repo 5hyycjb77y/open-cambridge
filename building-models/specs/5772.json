@@ -1,0 +1,823 @@
+{
+ "address": "40 Union St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5772,
+ "lot": "79-66",
+ "building_id": "451-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765669.4519800148,
+   2960239.3148269104
+  ],
+  "x_axis_deg": -22.558013637724056,
+  "z0_navd88_ft": 11.023600000000044
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3597.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:30:22 GMT",
+    "sha256": "36e793d4faa699e70a8c836ee74ded72986fea5296b3866725e468416b1ac657"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3597",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2172"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 703,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.02,
+   "within_1ft": 0.997,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 703,
+   "covered": 1.0,
+   "median_ft": 0.54,
+   "bias_ft": -0.54,
+   "within_1ft": 0.865,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1084,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 43,
+   "guess": 100
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.5816892230685178,
+    2.3804672240277145,
+    -2.9236977642695465,
+    -53.68984822241813,
+    10.582743385547921,
+    6.487838894648068,
+    1295.600224695275
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.903178487006285,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "40 Union St",
+  "notes": [
+   "Match: the photo shows a two and a half story house, gable to the street, with a shed canopy over a door at the left. The laser has the same gable (32.7 ft ridge, 22.8 ft eaves, 9 in 12 slopes) and the same canopy at the left front, 11.7 to 13 ft up. The gutter of the wider rear wing shows past the left corner where the City footprint steps out.",
+   "The ridge is above the top of the photo. Its mark is where the two rake edges meet when extended."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not visible apart from a sliver of the left. Their windows are guesses, and the stone veneer is modeled on the front only.",
+   "The stoop, its steps and rails are partly hidden by a brick wall and gate. Their depth and step count are guesses. The street wall, fence and gate are left out.",
+   "The rear bump and the narrow roof beside it come from the laser and City outline only. The rear deck height and steps are guesses.",
+   "One small object rises about 5 ft above the right roof slope. Only the laser shows it. It is not identified, and its color is a guess.",
+   "The camera misses the left eave by about a third of a foot, and the left wall corner leans by about the same."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.7,
+    11.6,
+    23.1
+   ],
+   "A.fr": [
+    -24.7,
+    -13.9,
+    22.8
+   ],
+   "A.bl": [
+    10.3,
+    11.6,
+    23.1
+   ],
+   "A.br": [
+    10.3,
+    -13.9,
+    22.8
+   ],
+   "A.r0": [
+    -24.7,
+    -0.8,
+    32.5
+   ],
+   "A.r1": [
+    10.3,
+    -0.8,
+    32.5
+   ],
+   "B.fl": [
+    10.3,
+    12.1,
+    22.2
+   ],
+   "B.fr": [
+    10.3,
+    -2.9,
+    23.5
+   ],
+   "B.bl": [
+    28.8,
+    12.1,
+    22.2
+   ],
+   "B.br": [
+    28.8,
+    -2.9,
+    23.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      288,
+      160,
+      -25.2,
+      11.9,
+      22.8
+     ],
+     [
+      1221,
+      310,
+      -25.2,
+      -13.8,
+      22.9
+     ],
+     [
+      798,
+      -79,
+      -25.2,
+      -0.93,
+      32.75
+     ],
+     [
+      265,
+      582,
+      8.7,
+      13.1,
+      21.9
+     ],
+     [
+      299,
+      676,
+      -25.8,
+      10.9,
+      11.4
+     ],
+     [
+      649,
+      683,
+      -25.8,
+      3.45,
+      11.4
+     ]
+    ],
+    "edges": [
+     [
+      322,
+      302,
+      252,
+      1095,
+      -23.2,
+      11.3
+     ],
+     [
+      1167,
+      369,
+      1226,
+      1095,
+      -23.2,
+      -13.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.2,
+     10.5,
+     -13.1,
+     11.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.767,
+       33.46
+      ],
+      [
+       0,
+       -0.775,
+       32.03
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.9,
+     0.3,
+     0.8,
+     0.8
+    ],
+    "note": "gable roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     9.5,
+     28.6,
+     -2.8,
+     12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.104,
+       23.28
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.9,
+     0.6
+    ],
+    "note": "rear wing, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stone front",
+    "area": [
+     -23.5,
+     -22.9,
+     -13.1,
+     11.1
+    ],
+    "top": 12.2,
+    "material": "stone",
+    "roof": "stone",
+    "overhang": 0,
+    "note": "stone veneer on the lower floor",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "rear bump",
+    "area": [
+     13,
+     18,
+     -11.2,
+     -2.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.24,
+       11.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "roof plane from laser returns, outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear canopy",
+    "area": [
+     17.9,
+     27.4,
+     -5.4,
+     -2.7
+    ],
+    "base": 9.9,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       11.9
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "narrow roof along the rear wing, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     18,
+     29.3,
+     -9.9,
+     -2.8
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "note": "outline from the City deck layer, height guessed",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "rear steps",
+    "wall": "back",
+    "at": 29.3,
+    "z": 2.6,
+    "span": [
+     -6,
+     -3.2
+    ],
+    "count": 4,
+    "run": 0.8,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "entry canopy",
+    "area": [
+     -25.6,
+     -23.2,
+     3.6,
+     10.8
+    ],
+    "base": 11,
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       30.9
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0.15,
+    "note": "entry canopy, slope and front edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rooftop object",
+    "area": [
+     -7.3,
+     -5.9,
+     -8.4,
+     -6.4
+    ],
+    "z": [
+     26,
+     33.3
+    ],
+    "material": "metal",
+    "note": "seen only by the laser, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -25.0,
+     -24.7,
+     -13.7,
+     11.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.767,
+       33.38
+      ],
+      [
+       0,
+       -0.775,
+       31.95
+      ]
+     ]
+    },
+    "thick": 0.92,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "cornice return left",
+    "area": [
+     -25.0,
+     -23.2,
+     9.2,
+     11.9
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.775,
+       31.5
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "cornice return right",
+    "area": [
+     -25.0,
+     -23.2,
+     -13.8,
+     -11.1
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.767,
+       32.9
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -23.5,
+    "px": [
+     "photo-0",
+     388.9,
+     781.5,
+     529.2,
+     1113.8
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel left",
+    "area": [
+     -23.62,
+     -23.4,
+     9.2,
+     10.1
+    ],
+    "z": [
+     2.6,
+     9.4
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel right",
+    "area": [
+     -23.62,
+     -23.4,
+     4.5,
+     5.4
+    ],
+    "z": [
+     2.3,
+     9.3
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel top",
+    "area": [
+     -23.62,
+     -23.4,
+     4.5,
+     10.1
+    ],
+    "z": [
+     9.75,
+     10.35
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail",
+    "area": [
+     -23.7,
+     -23.4,
+     4.5,
+     10.1
+    ],
+    "z": [
+     9.45,
+     9.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry head",
+    "area": [
+     -23.7,
+     -23.4,
+     4.1,
+     10.6
+    ],
+    "z": [
+     10.35,
+     11.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post left",
+    "area": [
+     -23.8,
+     -23.4,
+     10.1,
+     10.6
+    ],
+    "z": [
+     2.2,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post right",
+    "area": [
+     -23.8,
+     -23.4,
+     4.05,
+     4.5
+    ],
+    "z": [
+     2.2,
+     10.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop",
+    "area": [
+     -27,
+     -23.3,
+     3.6,
+     11
+    ],
+    "z": [
+     "ground",
+     2.3
+    ],
+    "material": "concrete",
+    "note": "partly hidden by the front wall and gate",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -27,
+    "z": 2.3,
+    "span": [
+     4,
+     10.6
+    ],
+    "count": 4,
+    "run": 0.9,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail left",
+    "line": [
+     [
+      -23.4,
+      10.8,
+      2.3
+     ],
+     [
+      -26.8,
+      10.8,
+      2.3
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail right",
+    "line": [
+     [
+      -23.4,
+      3.8,
+      2.3
+     ],
+     [
+      -26.8,
+      3.8,
+      2.3
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b0b08d",
+   "stone": "#86705a",
+   "trim": "#e4e6ea",
+   "frame": "#e4e6ea",
+   "door": "#e6e8ec",
+   "shutter": "#e2e4ec",
+   "roof": "#6e6d6b",
+   "slate": "#45474b",
+   "metal": "#4a4a4c",
+   "glass": "#4d5a66",
+   "panel": "#a9b07a",
+   "concrete": "#a8a49b",
+   "deck": "#8a8378"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      731,
+      69,
+      849,
+      260
+     ],
+     [
+      420,
+      308,
+      551,
+      550
+     ],
+     [
+      751,
+      356,
+      871,
+      574
+     ],
+     [
+      1004,
+      385,
+      1118,
+      592
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front stone front",
+    "px": [
+     [
+      752,
+      750,
+      878,
+      991
+     ],
+     [
+      1024,
+      758,
+      1132,
+      983
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "stoop": false,
+  "fill": true
+ }
+}

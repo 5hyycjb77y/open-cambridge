@@ -1,0 +1,663 @@
+{
+ "address": "5 Walnut Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2446,
+ "lot": "177-19",
+ "building_id": "120-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   758311.7766711374,
+   2966277.179080012
+  ],
+  "x_axis_deg": 23.416931243816553,
+  "z0_navd88_ft": 56.594375
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/14230.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:58:45 GMT",
+    "sha256": "89d3e4d8431c522878fac11b6a2c9900fd89c5ddf4ef9db41af96e5d48197037"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/14230",
+    "exterior": [
+     [
+      "Style",
+      "VICTORIAN"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4221"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 404,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.933,
+   "over_3ft": 0.027,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 404,
+   "covered": 1.0,
+   "median_ft": 0.56,
+   "bias_ft": 0.54,
+   "within_1ft": 0.871,
+   "over_3ft": 0.04
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 923,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 24
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "5 Walnut Ave, carriage house",
+  "notes": [
+   "Carriage house at the back of the lot at 5 Walnut Ave, seen down the driveway at the left of the assessor photo. The photo shows a front gable with a long low left side, a mansard block behind it, a square cupola and a small dormer over the gable. The laser has all four in the same places.",
+   "The glazed bay, the dormer and the cupola details were measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/14230.jpg (SHA-256 89d3e4d8431c522878fac11b6a2c9900fd89c5ddf4ef9db41af96e5d48197037, date unknown). The camera was solved outside the kit from roof corners and wall edges of the main house alone. That camera placed the cupola peak within 42 px of 4000, 1.9 ft low, and the cupola and dormer edges within about 1 ft sideways. For measuring, the cupola, dormer and bay were added and the camera solved again: median miss 19 px of 4000, about 0.9 ft here. Heights read from the photo came out about 1 ft high at the rear block and nearly 2 ft high at the cupola, and were matched to the laser.",
+   "The roofs, cupola position, side porch floor and its steps come from the laser. Laser returns above 30 ft, and some lower ones at the left, are trees.",
+   "The assessor record describes the main house in front, not this building."
+  ],
+  "unresolved": [
+   "The right part of the front wall is behind a small tree and the main house. No photo shows the right, left and back walls. All are drawn plain: unseen, not known to be blank.",
+   "A parked car hides the foot of the glazed bay, so a door there would not show. Its top panes follow the slope of the roof in the photo and are drawn square here.",
+   "Only the front of the cupola was seen. It is probably glazed on all four sides. Pane divisions in the cupola and dormer are too blurred to read.",
+   "Trees cover the left edge of the rear block, so that eave rests on few laser returns. Railings on the side porch are unknown and left out.",
+   "The building is about 140 ft from the camera and in shade. Colors are approximate."
+  ],
+  "colors": {
+   "wood": "#75877a",
+   "trim": "#3f5149",
+   "frame": "#3f5149",
+   "roof": "#4a525c"
+  },
+  "blank": [],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -21.5,
+     1.0,
+     -13.4,
+     7.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.523,
+       17.27
+      ],
+      [
+       0.01,
+       0.928,
+       28.49
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0,
+     1.2,
+     1.3
+    ],
+    "note": "front wing, uneven gable facing the street",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "glazed bay",
+    "area": [
+     -22.1,
+     -21.0,
+     2.5,
+     8.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.523,
+       17.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     1.0,
+     0
+    ],
+    "note": "tall glazed bay under the low side of the front gable",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -0.8,
+     20.1,
+     -9.5,
+     13.4
+    ],
+    "top": {
+     "planes": [
+      [
+       1.8,
+       0,
+       18.2
+      ],
+      [
+       -1.8,
+       0,
+       53.1
+      ],
+      [
+       0,
+       1.8,
+       33.9
+      ],
+      [
+       0,
+       -1.8,
+       40.9
+      ]
+     ],
+     "cap": 16.7
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "rear block, walls and foot of the mansard",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -1.4,
+     20.6,
+     -9.8,
+     13.4
+    ],
+    "base": 15.8,
+    "top": {
+     "planes": [
+      [
+       2.5,
+       0,
+       20.3
+      ],
+      [
+       -3,
+       0,
+       78.5
+      ],
+      [
+       0,
+       3.4,
+       48.9
+      ],
+      [
+       0,
+       -3,
+       56.4
+      ],
+      [
+       0.389,
+       0.001,
+       21.5
+      ],
+      [
+       -0.353,
+       0,
+       29.04
+      ],
+      [
+       0.002,
+       0.336,
+       24.44
+      ],
+      [
+       0.007,
+       -0.376,
+       26.01
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep slopes and the shallow hip above",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "cupola",
+    "area": [
+     7.2,
+     11.0,
+     0.2,
+     4.0
+    ],
+    "base": 22.5,
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       25.75
+      ],
+      [
+       -0.45,
+       0,
+       33.94
+      ],
+      [
+       0,
+       0.45,
+       28.9
+      ],
+      [
+       0,
+       -0.45,
+       30.79
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "square cupola",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "cupola front window",
+    "wall": "front",
+    "at": 7.2,
+    "box": [
+     0.5,
+     3.7,
+     24.9,
+     27.8
+    ],
+    "style": "casement",
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "front dormer",
+    "wall": "front",
+    "at": -2.0,
+    "center": 2.4,
+    "width": 4.0,
+    "depth": 3.5,
+    "z0": 15.0,
+    "eave": 19.7,
+    "peak": 20.9,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer window",
+    "wall": "front",
+    "at": -2.0,
+    "box": [
+     0.8,
+     4.0,
+     17.3,
+     19.6
+    ],
+    "style": "casement",
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "glazed bay left bottom",
+    "wall": "front",
+    "at": -22.1,
+    "box": [
+     5.4,
+     7.7,
+     3.5,
+     5.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "glazed bay right bottom",
+    "wall": "front",
+    "at": -22.1,
+    "box": [
+     3.6,
+     4.7,
+     3.5,
+     5.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "glazed bay left middle",
+    "wall": "front",
+    "at": -22.1,
+    "box": [
+     5.4,
+     7.7,
+     6.9,
+     9.8
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "glazed bay right middle",
+    "wall": "front",
+    "at": -22.1,
+    "box": [
+     3.6,
+     4.7,
+     6.9,
+     9.8
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "glazed bay left top",
+    "wall": "front",
+    "at": -22.1,
+    "box": [
+     5.4,
+     7.7,
+     10.4,
+     11.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "glazed bay right top",
+    "wall": "front",
+    "at": -22.1,
+    "box": [
+     3.6,
+     4.7,
+     10.4,
+     13.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      0.1,
+      -14.1
+     ],
+     [
+      0.1,
+      -9
+     ],
+     [
+      8.7,
+      -9
+     ],
+     [
+      8.6,
+      -14.2
+     ]
+    ],
+    "z": [
+     "ground",
+     3.75
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 8.6,
+    "z": 3.75,
+    "span": [
+     -14.3,
+     -10.0
+    ],
+    "count": 9,
+    "run": 1.05,
+    "back": 0.5,
+    "from": "laser"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -21.3,
+    8.7,
+    13.0
+   ],
+   "A.fr": [
+    -21.3,
+    -10.3,
+    22.1
+   ],
+   "A.bl": [
+    -0.1,
+    8.7,
+    13.3
+   ],
+   "A.br": [
+    -0.1,
+    -10.3,
+    22.4
+   ],
+   "A.r0": [
+    -20.8,
+    -10.3,
+    22.1
+   ],
+   "A.r1": [
+    -0.1,
+    -10.1,
+    22.2
+   ],
+   "B.fl": [
+    -0.1,
+    8.7,
+    21.6
+   ],
+   "B.fr": [
+    -0.1,
+    -10.3,
+    20.9
+   ],
+   "B.bl": [
+    21.2,
+    8.7,
+    21.6
+   ],
+   "B.br": [
+    21.2,
+    -10.3,
+    20.9
+   ],
+   "B.r0": [
+    10.0,
+    2.0,
+    25.1
+   ],
+   "B.r1": [
+    11.1,
+    2.0,
+    25.1
+   ],
+   "C.fl": [
+    -1.8,
+    14.7,
+    13.8
+   ],
+   "C.fr": [
+    -1.8,
+    8.7,
+    16.2
+   ],
+   "C.bl": [
+    21.2,
+    14.7,
+    13.8
+   ],
+   "C.br": [
+    21.2,
+    8.7,
+    16.2
+   ],
+   "C.r0": [
+    1.6,
+    10.4,
+    22.9
+   ],
+   "C.r1": [
+    17.7,
+    10.4,
+    22.9
+   ],
+   "D.fl": [
+    -21.8,
+    -10.3,
+    17.8
+   ],
+   "D.fr": [
+    -21.8,
+    -14.3,
+    15.0
+   ],
+   "D.bl": [
+    0.2,
+    -10.3,
+    17.8
+   ],
+   "D.br": [
+    0.2,
+    -14.3,
+    15.0
+   ],
+   "D.r0": [
+    -21.8,
+    -10.8,
+    18.2
+   ],
+   "D.r1": [
+    0.2,
+    -10.8,
+    18.2
+   ]
+  }
+ }
+}

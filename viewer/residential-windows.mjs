@@ -2,6 +2,7 @@
 // from details.js. Work in a single bay's local coordinates, in feet.
 import * as T from "three";
 import earcut from "earcut";
+import { summerPreview } from "./summer-preview.mjs";
 import { shadeArchitecture } from "./architecture.js";
 import { detailBay } from "./details.js";
 import { deepBay } from "./depth.js";
@@ -201,9 +202,22 @@ function buildProfile(name) {
   }
   switch(name) {
     case "cap":
+      if (summerPreview) {
+        // A quirk and a narrow fillet above the crown moulding.
+        mill([[0,0],[.04,.62,.42],[.23,.67,.66],[.39,.87,.81],
+          [.43,.87,.49],[.51,1,.75],[.92,1,1.02],[1,.94,1.06],[1,0,.98]]);
+        break;
+      }
       mill([[0,0],[.04,.62,.48],[.31,.69,.66],[.47,1,.77],[.93,1,1],[1,0,.98]]);
       break;
     case "sill":
+      if (summerPreview) {
+        // Sloped top, eased nose and a shadowed drip groove underneath.
+        // All vertices stay within the same projected sill envelope.
+        mill([[0,0],[.02,.65,.52],[.13,.69,.32],[.13,.76,.5],[.025,.79,.59],
+          [.07,.97,.62],[.17,1,.79],[.71,1,1],[.8,.96,1.06],[1,0,.98]]);
+        break;
+      }
       mill([[0,0],[.03,.72,.45],[.22,.78,.55],[.27,1,.76],[.76,1,1],[1,0,.96]]);
       break;
     case "bracket":

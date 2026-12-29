@@ -17,7 +17,8 @@ function release(meshes) {
   for (const mesh of meshes) {
     mesh.removeFromParent();
     if (mesh.isInstancedMesh) mesh.dispose();
-    else mesh.geometry.dispose();
+    // High detail clones the crown and attaches per-tile attributes.
+    if (!mesh.isInstancedMesh || mesh.geometry.hasAttribute("crownRoot")) mesh.geometry.dispose();
   }
   meshes.length = 0;
 }
