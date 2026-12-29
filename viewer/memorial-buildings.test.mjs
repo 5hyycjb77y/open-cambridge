@@ -82,7 +82,7 @@ test("All corridor records match Walk rows and building IDs, including the missi
   const sites = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
   const byRow = new Map(sites.B.map((b) => [b[4], b]));
   for (const record of records) assert.equal(record[7], byRow.get(record[0])[0]);
-  assert.equal(records.filter((r) => r[4]).length, 1567);
+  assert.equal(records.filter((r) => r[4]).length, 1568);
   const peaks = new Map(records.map((r) => [r[0], Math.max(...r[5].filter((_, i) => i % 3 === 2)) / 10]));
   assert.equal(peaks.get(5275), 135.25);
   assert.equal(peaks.get(18211), 43.6);

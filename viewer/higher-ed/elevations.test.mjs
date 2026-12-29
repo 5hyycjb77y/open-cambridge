@@ -8,6 +8,7 @@ import { dimensions, fallback, wallPlanes } from "../building-geometry.mjs";
 import { districtFrames } from "../district-frames.mjs";
 import { districtSites, districtStudy, districtHeight, openPorch } from "../districts.mjs";
 import { higherEd } from "./index.mjs";
+import { drawnOnFootprint } from "../shared-peak.mjs";
 import { survey } from "./survey.mjs";
 
 const entries = higherEd.flatMap(m => Object.entries(m.studies).map(([id, s]) => [+id, s, m.draw]));
@@ -35,26 +36,26 @@ test("each exterior belongs to one exact row and all its original parcel links",
     assert.equal(districtStudy(b.with(5, [])), undefined);
     assert.equal(districtStudy(b.with(1, (b[1] ?? 0) + 1)), undefined);
     assert.equal(districtStudy(b.with(9, { completed: "new evidence" })), undefined);
-    if (b[6]) {
+    if (b[6] && !drawnOnFootprint(b, s)) {
       assert.equal(districtStudy(b.with(6, b[6].with(0, "revised"))), undefined);
       assert.equal(districtStudy(b.with(6, b[6].with(4, 999))), undefined);
       assert.equal(districtStudy(b.with(6, null)), undefined);
     }
     const flat = districtSites([b], b.box[0], b.box[1], true, hasModel, null, null, false);
     assert.equal(flat.size, 0);
-    if (!b[6]) {
+    if (!b[6] || drawnOnFootprint(b, s)) {
       assert.equal(s.sourceDate, null);
       assert.equal(s.sourcePeak, null);
       assert.equal(districtStudy(b.with(3, [])), undefined);
       assert.equal(districtStudy(b.with(6, ["new survey"])), undefined);
-      assert.equal(districtHeight(b, flat), b[1]);
+      assert.equal(districtHeight(b, flat), b[6]?.[4] ?? b[1]);
       assert.ok(s.height > 0);
     }
   }
 });
 
 function trace(row, mobile, dist) {
-  const b = rows.get(row), s = districtStudy(b), shape = modelFor(row) ?? fallback(b, s.height);
+  const b = rows.get(row), s = districtStudy(b), shape = (drawnOnFootprint(b, s) ? undefined : modelFor(row)) ?? fallback(b, s.height);
   const original = shape.vertices.slice(), outline = JSON.stringify(b.slice(0, 7));
   const roof = [], { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, t => roof.push(t));
   const frames = districtFrames(b, faces, s, streets);

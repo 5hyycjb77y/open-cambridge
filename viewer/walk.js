@@ -31,7 +31,8 @@ import { exteriorSource } from "./district-sources.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift, districtHeight } from "./districts.mjs";
-import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
+import { drawnOnFootprint } from "./shared-peak.mjs";
+import { studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
@@ -129,7 +130,7 @@ import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./l
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, courtWingHeight, localStreets } from "./memorial-layer.mjs";
-import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
+import { selectPilot, buildPilot, mountPilot, cityShapes } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
@@ -208,6 +209,7 @@ let renderer,
   P,
   B,
   byId,
+  meshed, // pilot IDs drawn from their City mesh instead
   byRow,
   pos,
   foot = null, // [east, north] after leaving the mapped centerline
@@ -1688,10 +1690,10 @@ function inBlock(b, x, y) {
   // Tall illustrated fronts on footprints without a survey mesh cost no
   // tile fetch. Keep those roofs and their openings with the skyline. A
   // taller municipal height can describe a whole multi-wing complex.
-  if (!state.plain && !b[6] && near(b.box, x, y, walkDetail.skyline)) {
-    if (state.avenue && studyFor(b)?.[3] >= 50) return true;
+  if (!state.plain && near(b.box, x, y, walkDetail.skyline)) {
+    if (state.avenue && estimatedHeight(b) >= 50) return true;
     const site = state.districts && districtStudy(b, terrain.enabled);
-    if ((site?.peak ?? site?.height) >= 50) return true;
+    if ((!b[6] || drawnOnFootprint(b, site)) && (site?.peak ?? site?.height) >= 50) return true;
   }
   // Keep the lightweight, painted wall just past the edge of its tile
   // window when the neighborhood study and the survey are both present.
@@ -1848,7 +1850,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // owner before either generator emits walls, and leave the pilot alone
   // if a building ID no longer identifies one and only one footprint.
   const studies = avenueFronts ? group.filter(studyFor) : [];
-  const omit = studies.length ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
+  // Background sites with a City mesh go to the ordinary house renderer.
+  const omit = new Set(meshed);
+  for (const b of studies) if (byId.get(b[0]) === b) omit.add(b[0]);
   // A tall pilot can have a stepped roof or a different setback from
   // its survey mesh. Keep its silhouette until it leaves the block.
   const retain = new Set();
@@ -1947,6 +1951,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     all: nearby, near: loaded ? [...loaded] : group, x, y, group: h,
     mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline,
     modelFor(row) {
+      const b = byRow.get(row);
+      if (state.districts && drawnOnFootprint(b, districtStudy(b, terrain.enabled))) return;
+      if (state.avenue && estimatedHeight(b)) return;
       const model = modelFor(row);
       if (model || !state.memorial || !bankPeaks.has(row)) return model;
       return waterfrontProfile(records, byRow.get(row));
@@ -6148,6 +6155,7 @@ async function start() {
   // footprint. The city meshes use their exact source row instead.
   byId = new Map();
   for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
+  meshed = cityShapes(byId);
   byRow = new Map(B.map((b) => [b[4], b]));
   // The same building must use the same study on both sides of the park
   // boundary. Only the row numbers ship with Walk, not the optional meshes.
