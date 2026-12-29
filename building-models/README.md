@@ -75,6 +75,10 @@ Known weak spots: recessed entries, angled footprints, facades behind trees, and
 
 To reproduce an example in a fresh work folder, run `python building-models/model.py rebuild building-models/specs/9544.json --assessor-dir building-models/work/assessor`. After the inputs and viewer libraries have been cached, use `--reuse` in place of `--assessor-dir DIR` for an offline rebuild. Rebuilding checks the snapshot, row, building ID, parcel, coordinate frame and photo references. New records include a photo checksum. Older examples only have URLs and dates, so compare the images before trusting an old reading.
 
+A camera can be saved for a photo on the City's site, or for one from a collection listed in [photo-sources.json](photo-sources.json) if the record has the photo's checksum. `rebuild` gets the photo from the collection, or from a folder with the collection's name under `--assessor-dir`, and stops if the checksum differs. The checksum shows whether the photo changed later. It does not prove where the photo came from.
+
+To propose another collection, add an entry with its web address, a credit and a short description, in its own pull request. The owner decides whether the source and its rights are acceptable.
+
 Buildings and scripts change separately. Buildings can be submitted singly or in small batches. Leave script and instruction changes to their own pull request.
 
 ### How each one was made

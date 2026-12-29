@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests on an invented house: python building-models/test_kit.py"""
 
-import json, pickle, sys, tempfile, unittest
+import hashlib, json, pickle, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -10,7 +10,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-import apply, build, check, draft, gate, gather, made, model, pack, paint, shorthand, solve, survey
+import apply, build, check, draft, gate, gather, identity, made, model, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -424,6 +424,20 @@ class Kit(unittest.TestCase):
             self.assertEqual(gather.property_file(photos[0], root), (b"local", None))
             with self.assertRaises(SystemExit):
                 gather.page("222", root)
+            request.assert_not_called()
+
+    def test_collection_photo_must_match_its_checksum(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(gather, "city") as request:
+            root = Path(t)
+            (root / "prop-images").mkdir()
+            (root / "prop-images/5995.jpg").write_bytes(b"local")
+            photo = dict(url="https://housing.crschmidt.net/prop-images/5995.jpg", sha256=hashlib.sha256(b"local").hexdigest())
+            self.assertEqual(gather.collection_file(photo, root), (b"local", None))
+            for bad in (dict(photo, sha256="0a" * 32), dict(photo, sha256=None),
+                        dict(photo, url="https://housing.crschmidt.net/prop-images/1.jpg"),
+                        dict(photo, url="https://example.com/prop-images/5995.jpg")):
+                with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                    gather.collection_file(bad, root)
             request.assert_not_called()
 
     def test_property_id_and_address_must_match_one_building(self):
