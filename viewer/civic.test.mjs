@@ -27,10 +27,12 @@ import source from "./civic/snapshot.json" with { type: "json" };
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
 const hospitalNeighbors = [];
+let fieldShed;
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
     const { B, P, streets, water } = await readCity();
+    fieldShed = B.find((b) => b[4] === 657);
     hospitalNeighbors.push(...B.filter((b) => b[4] === 1095 || b[4] === 7916));
     const rows = B.filter((b) => studies[b[4]]);
     await Promise.all(rows.filter((b) => b[6]).map((b) => ensureTiles(b.box[0], b.box[1])));
@@ -2601,5 +2603,108 @@ test("The 509 entry keeps an open corner, two steps and a diagonal ramp with a s
       [[a, 2.258, y]],
       (f) => f.walkLevel && f.bearing < 180 && f.w < 7 === east,
     );
+  }
+});
+
+test("Grade II keeps the north stairs and west ramp continuous inside their rails", () => {
+  const side = (f) => f.bearing > 340 && f.walkLevel;
+  const log = trace(6185);
+  const north = log.find((d) => side(d.f));
+  assert.equal(north.glass.filter((a) => a[5] === 3).length, 2);
+  const front = log.find((d) => d.f.front);
+  assert.ok(front.column.some(([x, y, z, d, h]) => x === -31.289 && Math.abs(y + h - 22.24) < 0.002));
+  const west = log.find(({ f }) => f.bearing > 250 && f.bearing < 260 && f.w > 7.3 && f.w < 7.5);
+  assert.equal(west.f.kind, "painted block");
+  assert.equal(west.glass.length, 2);
+  assert.equal(log.find(({ f }) => f.bearing > 250 && f.bearing < 260 && f.w > 11).f.kind, undefined);
+  checkApproaches(
+    6185,
+    [
+      [
+        [6.95, 8],
+        [6.95, 1.92],
+      ],
+      [
+        [50, -3.18],
+        [30.315, -3.18],
+        [30.315, 2.041],
+        [16.12, 2.041],
+        [16.12, -1.427],
+      ],
+    ],
+    [
+      [6, 4.55],
+      [1, 1],
+      [12, 0.954],
+      [35, 2.25],
+      [20, -4.7],
+      [22, -1],
+    ],
+    [
+      [6.62, -1.6, 2.934],
+      [13.348, -2.11, 2.934],
+      [16, 1.3, 2.934],
+    ],
+    side,
+  );
+  for (const [lo, hi, mid, top] of [
+    [17, 18, 11.98, 1.587],
+    [16, 17, 5.094, 1.772],
+    [5, 6, 2.684, 1.196],
+  ]) {
+    checkApproaches(
+      6185,
+      [
+        [
+          [mid, 10],
+          [mid, 2.491],
+        ],
+      ],
+      [
+        [mid, 4.501],
+        [0.036, 2],
+      ],
+      [[mid, 0.282, top]],
+      (f) => f.bearing > 160 && f.bearing < 175 && f.w > lo && f.w < hi,
+    );
+  }
+});
+
+test("The Grade II loop encloses the climbing frame, keeps the crossing and stops at the shed", () => {
+  const { study } = rows.get(6185);
+  assert.equal(study.crown[2], "wood");
+  for (const mobile of [false, true]) {
+    const { f, apron, box } = trace(6185, 35, mobile).find(({ f }) => f.front);
+    const loop = apron.filter(([, tint, raised, finish]) => tint === 0x1d6861 && raised && finish === "play");
+    const contains = (a, b) => loop.filter(([ring]) => insideRing(ring.flat(), a - 1.002, b - 0.787)).length;
+    for (const pt of [
+      [-71, 3],
+      [-89, 18],
+      [-89, 37],
+      [-57, 49],
+      [-16, 33],
+      [4, 7],
+    ])
+      assert.equal(contains(...pt), 1, pt.join("/"));
+    for (const pt of [
+      [-69, 22],
+      [-33, 22],
+      [-50, 34],
+      [-59, 56],
+      [0, -1],
+    ])
+      assert.equal(contains(...pt), 0, pt.join("/"));
+    const pit = apron.find(([, tone, , finish]) => tone === 0xb28759 && finish === "inlay")[0];
+    assert.ok(insideRing(pit.flat(), -9.492, 10.063));
+    for (const [path] of apron) {
+      assert.ok(path.length >= 3);
+      assert.ok(path.flat().every(Number.isFinite));
+      assert.equal(new Set(path.map((v) => v.join("/"))).size, path.length);
+    }
+    assert.ok(box.filter((a) => a[6] === 0x9abd59).length >= 32);
+    for (const [outline] of apron)
+      for (const [x, z] of outline) {
+        assert.ok(!insideRing(fieldShed[3][0][0], 10 * (f.X + f.u * x + f.v * z), 10 * (f.Y + f.v * x - f.u * z)));
+      }
   }
 });

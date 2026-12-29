@@ -56,6 +56,7 @@ import { administration } from "./shady/green.mjs";
 import { beehive } from "./shady/beehive.mjs";
 import { beginners } from "./shady/beginners.mjs";
 import { kindergarten } from "./shady/kindergarten.mjs";
+import { second } from "./shady/second.mjs";
 
 const schedule = {
   3438: plaza,
@@ -66,6 +67,7 @@ const schedule = {
   5636: annex,
   5885: oconnell,
   6089: baptist,
+  6185: second,
   6195: beehive,
   6216: seventh,
   6231: woodStudio,

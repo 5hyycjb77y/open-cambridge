@@ -187,4 +187,8 @@ export const sources = {
     "Shady Hill School · Kindergarten Building",
     "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271937.JPG",
   ],
+  6185: [
+    "City of Cambridge · Assessor photograph",
+    "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/80.jpg",
+  ],
 };

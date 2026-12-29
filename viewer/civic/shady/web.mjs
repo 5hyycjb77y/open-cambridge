@@ -10,7 +10,7 @@ const aluminum = 0xbdc0bc,
   green = 0x166451,
   joint = 0xd2d2c8;
 
-function rod(p, [x, y, z], [a, b, c], d = 0.137, t = aluminum) {
+export function rod(p, [x, y, z], [a, b, c], d = 0.137, t = aluminum) {
   const span = Math.hypot(a - x, c - z);
   p.box(
     (x + a) / 2,

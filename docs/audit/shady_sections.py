@@ -12,6 +12,13 @@ def wall(name):
 
 
 SECTIONS = {
+    6185: (wall("second"),
+           {"west stack": (-34, -33, -26, -19), "upper ridge": (15.6, -37, 16.7, -20),
+            "long ridge": (-24, -25.44, -2, -24.61), "porch": (10.5, -47.9, 14, -45),
+            "ramp head": (7, -47.7, 9, -44), "middle": (-1, -47.7, 1, -44),
+            "foot": (-11, -47.7, -9, -44), "stair top": (13, -49, 20, -48),
+            "stair toe": (13, -52, 20, -51), "path": (13, -54, 20, -53),
+            "south west": (-10, -7.92, -2, -7.21), "south east": (34, -7.92, 41, -7.21)}),
     6195: (wall("beehive"),
            {"east door": (95, -57, 104, -51), "east walk": (96, -99, 104, -84),
             "west door": (17, -56, 27, -51), "west walk": (17, -84, 27, -73),
@@ -73,12 +80,17 @@ SECTIONS = {
 
 def check(i, s, t, z, roof, base, cls):
     from shady_roofs import (sixth, seventh, eighth, flex, classroom, admissions, green,
-                             beehive, beginners, kindergarten)
-    studies = {6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
+                             beehive, beginners, kindergarten, second)
+    studies = {6185: second, 6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
                6443: classroom, 6445: sixth, 6458: kindergarten, 6592: green}
     if i == 6551:
         return admissions(s, t, z, roof, cls)
     studies[i](s, t, z, roof)
+    if i == 6185:
+        # A flue at this spot in the west view. The three high
+        # returns are vegetation class and excluded from the roof fit.
+        high = (s > -34) & (s < -26) & (t > -33) & (t < -19) & (z > 25.28)
+        assert high.sum() == 3 and (cls[high] == 5).all()
     if i == 6443:
         # Inside the planting strip west of 505. Estimate the location of
         # the lower branches independently of the 2024 crown center.
@@ -92,7 +104,14 @@ def check(i, s, t, z, roof, base, cls):
 
 def samples(i, name, z, base, roof):
     """Separate the low returns under each porch from its roof."""
-    if i == 6195:
+    if i == 6185:
+        if name == "west stack":
+            sample = z > 25.28
+        elif name.endswith("ridge"):
+            sample = roof
+        else:
+            sample = (z > 5.9) & (z < 9.16)
+    elif i == 6195:
         if name == "yard screen":
             sample = (z > 12.8) & (z < 14)
         elif name in ("service box", "duct"):

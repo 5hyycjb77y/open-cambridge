@@ -495,3 +495,33 @@ def kindergarten(s, t, height, roof, write=False):
     ])
     section(6458, FOLDER / "kindergarten-roof.json", KINDERGARTEN, old, faces, new,
             x, z, h, held, write)
+
+
+SECOND = [-6646.5952, -2479.4392, .9755, .2201]
+
+
+def second(s, t, height, roof, write=False):
+    """Locate 510 at the intersection of the two high gables."""
+    old, faces = city_mesh(6185, SECOND)
+    assert old.shape == (72, 3) and faces.shape == (140, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 5.84
+    held = (x + .721*z) % 6 < 2
+    upper = ~held & (z > -36) & (z < -29.25)
+    wings = ~held & (((x > -27) & (x < -3)) | ((x > 34) & (x < 57)))
+    left, right = [plane(x, z, h, upper & (x > lo) & (x < hi))
+                   for lo, hi in [(8, 15.5), (16.5, 23)]]
+    north, south = [plane(x, z, h, wings & (z > lo) & (z < hi))
+                    for lo, hi in [(-36, -26.54), (-23.72, -15)]]
+    axes = np.array([left - right, north - south])
+    shift = np.linalg.solve(axes[:, :2], -axes[:, 2]) - [old[0, 0], old[35, 1]]
+    assert .8 < shift[0] < 1.2 and .6 < shift[1] < 1
+    aligned = old.copy()
+    aligned[:, :2] += shift
+    # Both porch peaks meet the same valley. Leave the poorly
+    # sampled eave under the west stack at its original elevation.
+    new = tied_levels(aligned, faces, x, z, h, held, [
+        [0, 68], [1, 2, 69, 71, 70, 21], [4, 6], [45, 46, 50, 52], [35, 61, 66, 67],
+        [9, 11, 27, 33, 38, 40, 42, 44, 48, 51, 53, 56, 58, 60], [14, 16, 18, 20, 23, 25],
+    ])
+    section(6185, FOLDER / "second-roof.json", SECOND, old, faces, new,
+            x, z, h, held, write)
