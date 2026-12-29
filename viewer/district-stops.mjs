@@ -47,7 +47,7 @@ export const districtStops = [
   ["rindge", "CRLS · Broadway", 7796, -35, -1556, 31, 11],
   ["firehouse", "Inman Square Fire Station", 7377, 3121, -1540, 230, 10],
   ["coffee", "Inman · Cambridge Street", 7477, 3190, -1570, 8, 8],
-  ["atrium1035", "1035 Cambridge Street · glass atrium", 7536, 4927, -1648, 25, 7],
+  ["atrium1035", "1035 Cambridge Street · glass atrium", 7536, 4928, -1651, 22, 14],
   ["lunder", "Lunder Arts Center · Lesley", 11679, -1954, 3169, 131, 17],
   ["hotel", "Hotel 1868 · Porter Square", 11859, -1977, 3620, 277, 16],
   ["white", "White Street shops", 12213, -1920, 4105, 324, 7],
