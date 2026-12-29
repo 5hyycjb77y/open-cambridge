@@ -22,6 +22,7 @@ from fit import read, rectangle, rotation
 from grade import fit_at_grade, move_eaves
 from roof_colors import match, measure, patch
 from roof_fit import models, plane, top
+from slopes import fit_slopes
 
 TARGET = HERE / "drawings.json"
 
@@ -51,16 +52,35 @@ def ridge_bands(record, faces, base, center, angle):
     kind, x, y, length, width, height, *finish = record
     rgb = band_color(finish)
     vertices = np.unique(faces.reshape(-1, 3), axis=0)
-    # A measured gable can lean along its length. Require a single
-    # pair of high points well separated from the eave vertices.
+    # A measured gable can lean along its length. Triangulation across
+    # the plan sometimes adds vertices on the fold. Require one straight
+    # crest in three dimensions, well separated from the eave vertices.
     near_top = vertices[:, 2] >= vertices[:, 2].max() - 0.45
-    ends = np.unique(vertices[near_top, :2], axis=0)
+    crest = vertices[near_top]
+    if len(crest) > 2:
+        # A short segment of the outline can rise almost to the ridge.
+        # Keep only the vertices shared by both slopes. Allow for the
+        # last bit of rounding when cutting the edge from opposite ends.
+        normals = np.cross(faces[:, 1] - faces[:, 0], faces[:, 2] - faces[:, 0])
+        slope = np.round(normals[:, :2] / normals[:, 2:3], 5)
+        sides, index = np.unique(slope, axis=0, return_inverse=True)
+        if len(sides) != 2:
+            raise ValueError("Check the two ridge planes")
+        keep = np.ones(len(crest), bool)
+        for group in (0, 1):
+            side = faces[index == group].reshape(-1, 3)
+            keep &= (abs(crest[:, None, :] - side).max(axis=2) < 1e-6).any(axis=1)
+        crest = crest[keep]
     if (
-        len(ends) != 2
+        len(crest) < 2
         or not (~near_top).any()
         or (vertices[near_top, 2].min() - vertices[~near_top, 2].max() < 0.5)
     ):
         raise ValueError("Check the two ends of the ridge")
+    axis = np.ptp(crest[:, :2], axis=0).argmax()
+    ends = crest[[crest[:, axis].argmin(), crest[:, axis].argmax()], :2]
+    if tuple(ends[0]) > tuple(ends[1]):
+        ends = ends[::-1]
     projection = kind in ("hood", "boxcap")
     if projection and (abs(length - width) > 0.01 or min(width, height) < 0.8):
         raise ValueError("Check the base and rise of the small ridge projection")
@@ -158,9 +178,10 @@ def reviewed(b, record, frames):
         result.append(material)
     if "readings" in record:
         g = ROOFS["footprint"](b)
-        if material == "folded":
+        if material == "folded" or "slopes" in record:
             # The measured panel direction can differ from the long
-            # footprint axis, particularly over a recessed bay.
+            # footprint axis, particularly over a recessed bay or a
+            # skew outline like the one at 86 Wendell.
             angle = record["axis"]
             uv = geo.get_coordinates(g.exterior) @ rotation(angle).T
             center = (uv.min(axis=0) + uv.max(axis=0)) / 2
@@ -323,7 +344,15 @@ def drawings(cache, flights):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
         if n in graded:
-            if "profile" in review[n]:
+            if "slopes" in review[n]:
+                fit = fit_slopes(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["form"],
+                    review[n]["slopes"],
+                )
+            elif "profile" in review[n]:
                 fit = fit_facets(
                     buildings[n],
                     scan,
