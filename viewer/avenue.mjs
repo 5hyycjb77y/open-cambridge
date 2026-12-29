@@ -1,6 +1,6 @@
 import { finishNow } from "./slices.mjs";
 import { flatNormals } from "./flat-normals.mjs";
-import { splitHarvard } from "./avenue-harvard.mjs";
+import { splitFronts } from "./avenue-harvard.mjs";
 // Street-level details on real wall planes, with a hard boundary between
 // illustrations and City geometry. Nothing in this module edits a source row.
 import * as T from "three";
@@ -168,7 +168,8 @@ function fitWalls(b, faces, lines, neighbors, named, wrap) {
     if (!planes.has(face[2])) planes.set(face[2], []);
     planes.get(face[2]).push(face);
   }
-  if (named && (b[4] === 6931 || b[4] === 12181)) splitHarvard(planes);
+  if (named && (b[4] === 6931 || b[4] === 12181)) splitFronts(planes);
+  if (named && b[4] === 13270) splitFronts(planes, 89, 4);
   // At 13950 and 16838 the two triangles share a diagonal but fall into different
   // normal bins. Project onto a common basis before checking coverage.
   if (named && (b[4] === 13950 || b[4] === 16838)) {
@@ -224,10 +225,10 @@ function fitWalls(b, faces, lines, neighbors, named, wrap) {
       if (f.front && f.dist > limit)
         stepped.push(...planes.get(reg));
     // A coplanar wing can end below the main roof or break at a gap.
-    // Recover only ground-supported sections of rejected side planes.
+    // A setback can face the street too. Give its exposed, supported
+    // runs the side treatment without repeating the main storefront.
     if (stepped.length) {
       for (const { f, tris } of districtFrames(b, stepped, { minW: 12, minH: 10 })) {
-        if (f.u * best.f.u + f.v * best.f.v > .5) continue;
         f.front = false;
         for (const side of openWallRuns(b, f, neighbors)) candidates.push({ f: side, tris });
       }
