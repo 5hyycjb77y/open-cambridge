@@ -1,0 +1,297 @@
+{
+ "address": "20 Loomis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18053,
+ "lot": "267C-46",
+ "building_id": "65-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749380.2810738656,
+   2968526.3185338276
+  ],
+  "x_axis_deg": -105.86386586512563,
+  "z0_navd88_ft": 20.20993333333323
+ },
+ "checked": "2026-12-29",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/185696.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:53:20 GMT",
+    "sha256": "36de580f3c66fb75fc95172c4e4baf839fdf0fa84b4c273a9a791fd829ca4e7d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/185696",
+    "exterior": [
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1752"
+     ],
+     [
+      "Year Built",
+      "2004"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4696d4643d472e6bef46ab4b83ddc07c39a3fafc",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "unknown",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 453,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.996,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 453,
+   "covered": 1.0,
+   "median_ft": 5.75,
+   "bias_ft": 5.75,
+   "within_1ft": 0.035,
+   "over_3ft": 0.753
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 661,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 16,
+   "guess": 13
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.211311045049086,
+    -0.8741123094601373,
+    1.0197760716938693,
+    -95.12385850793322,
+    -24.70952960158401,
+    2.0536899778266187,
+    1794.267395923939
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.8355177254592996,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "20 Loomis St",
+  "notes": "Unit 3 (3rd from left) of 4-unit townhouse row at 20 Loomis St, stepped back ~5 ft between 18054 (left) and 18055 (right). Ground floor right half is occluded by a green tree.",
+  "unresolved": [],
+  "corners": {
+   "A.fl": [
+    -21.1,
+    8.3,
+    23.3
+   ],
+   "A.fr": [
+    -21.1,
+    -8.7,
+    23.3
+   ],
+   "A.bl": [
+    20.4,
+    8.3,
+    23.1
+   ],
+   "A.br": [
+    20.4,
+    -8.7,
+    23.1
+   ],
+   "A.r0": [
+    -0.4,
+    -8.7,
+    35.0
+   ],
+   "A.r1": [
+    -0.4,
+    8.3,
+    35.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      634,
+      421,
+      "A.fl"
+     ],
+     [
+      991,
+      388,
+      "A.fr"
+     ],
+     [
+      778,
+      313,
+      "A.r1"
+     ],
+     [
+      1071,
+      278,
+      "A.r0"
+     ]
+    ],
+    "edges": [
+     [
+      634,
+      431,
+      634,
+      640,
+      "A.fl"
+     ],
+     [
+      991,
+      400,
+      991,
+      634,
+      "A.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.3,
+      7.7
+     ],
+     [
+      19.9,
+      8.4
+     ],
+     [
+      19.9,
+      -8.4
+     ],
+     [
+      -20.5,
+      -8.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.573,
+       0.0,
+       35.4
+      ],
+      [
+       -0.573,
+       0.0,
+       34.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.12 ft",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#7e8a74",
+   "trim": "#e4e6e1",
+   "frame": "#2f3330",
+   "door": "#5c2123",
+   "roof": "#4f5458"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      665,
+      465,
+      716,
+      559
+     ],
+     [
+      724,
+      463,
+      775,
+      556
+     ],
+     [
+      844,
+      453,
+      901,
+      549
+     ],
+     [
+      908,
+      450,
+      965,
+      546
+     ]
+    ],
+    "door": [
+     [
+      709,
+      684,
+      756,
+      831
+     ]
+    ]
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "fill": true
+ }
+}

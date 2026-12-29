@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,141 are eligible and 3,035 emit a detail,
+December 23, 2026 snapshot, 3,137 are eligible and 3,032 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -27,7 +27,7 @@ The groups below overlap.
   records on [Brattle Circle](#brattle-circle). Two more points locate
   [52 Holworthy and 25 Homer](#holworthy-street-and-homer-avenue).
   The pointers do not assign a door to a unit.
-- 2,116 buildings have roof color estimates from paired flights or
+- 2,114 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -218,6 +218,22 @@ The two exceptions depend on the reviewed specs and parcel links.
 Models 6034 and 6630 use automatic openings because their measured trim comes
 within a foot of a neighbor. The models of 6050, 6527 and 6654 replace
 three rows in `overlap.json`.
+
+### Rows 18000–18236
+
+Of the 28 records in [#363](https://github.com/burhanazeem/open-cambridge/pull/363),
+Walk uses 27 replacement shapes and 24 sets of close details. At 1099
+Cambridge Street (18128), the proposed roof comes within 1.257 ft of
+289 Elm Street (7236), and its trim comes within 0.737 ft. Keeping the
+City footprint and existing inset roof at 18128 preserves the entrance
+and windows at 289 Elm.
+
+Three shapes use generated openings while their close details await review.
+At 127 Smith Place (18121), some panes face the inside of an adjoining
+wing. At 57 Frost Street (18131), the estimated stairs cross into the
+building beside them (18132). At 44 Gorham Street (18152), the upper
+door sits 0.89 ft above its porch. Check the shared walls, steps and
+threshold against dated views before restoring those details.
 
 ## Overlapping walls
 
