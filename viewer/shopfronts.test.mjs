@@ -279,6 +279,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     else if (row === 4588) assert.equal(nav.sample(road).name, "River St");
     else if (row === 5006) assert.equal(nav.sample(road).name, "Green St");
     else if (row === 14799) assert.equal(nav.sample(road).name, "Prospect St");
+    else if (row === 5155) assert.equal(nav.sample(road).name, "Hancock St");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
     else if (row === 14152 || row === 14155) assert.equal(nav.sample(road).name, "Main St");
@@ -1437,6 +1438,71 @@ test("126 Prospect has two supported landings, separate brick reveals and a sunk
   }
 });
 
+test("49 Hancock keeps the fan, three open landings, the gate approach and the recessed rear terrace", () => {
+  const { frames, s, shape, roof, b } = cases.get(5155);
+  const original = structuredClone(shape),
+    size = dimensions(shape);
+  const open = s.displayShape(shape, size);
+  assert.notEqual(open, shape);
+  assert.deepEqual(shape, original);
+  const moved = structuredClone(shape);
+  moved.vertices[17] -= 0.047;
+  assert.equal(s.displayShape(moved, size), moved);
+  assert.ok(useCityRoof(b, s, open));
+  // All new slopes and both recesses have shared edges, including
+  // the valleys that meet the ridge in the middle of its run.
+  for (const key of openEdges(open)) {
+    for (const k of key.split(":")) assert.ok(Math.abs(open.vertices[3 * Number(k) + 2] - size.base) < 0.001, key);
+  }
+  const front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.w - 7.956) < 0.003);
+  const at = roofAt({ ...front, roof });
+  const station = (x, y) => [-4.00842 + 0.9964765 * x - 0.08387238 * y, -7.30061 + 0.08387238 * x + 0.9964765 * y];
+  for (const [x, y, h] of [
+    [10.91, 5.5, -Infinity],
+    [8.947, 33.281, 34.525],
+    [6.26, 45.17, 23.646],
+    [13.638, 54.511, 23.646],
+    [17.74, 61.22, 36.17],
+    [9.42, 65.11, 36.21],
+    [11.53, 79.85, 36.18],
+  ]) {
+    const actual = at(...station(x, y));
+    assert.ok(actual === h || Math.abs(actual - h) < 0.087, [x, y, actual, h].join(" "));
+  }
+  const visible = frames.filter((f) => f.front || (f.bearing > 84 && f.bearing < 178 && f.w < 7));
+  for (const mode of [close, { fine: false, mobile: true, dist: 320 }]) {
+    const { boxes, panes, forms } = trace(front, s, mode);
+    assert.equal(
+      visible.reduce((n, f) => n + trace(f, s, mode).panes.length, 0),
+      24,
+    );
+    const doors = panes.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 3);
+    for (const [j, [x, y]] of doors.entries()) {
+      assert.equal(x, 5.871);
+      assert.ok(Math.abs(y - 3.547 - [2.49, 12.34, 23.147][j]) < 0.001);
+    }
+    const stair = boxes.filter((q) => q[4] === 0.095 && Math.abs(q[5] - 1.151) < 0.001);
+    assert.equal(stair.length, 5);
+    const [a, d] = station(10.913, -4.668);
+    const bottom = front.rise(a, -d) + 0.371;
+    for (const [i, [x, y, z, w, h]] of stair.entries()) {
+      assert.ok(Math.abs(y + h - (2.49 - ((2.49 - bottom) * (i + 1)) / 6)) < 0.002);
+      assert.ok(w > 4.26);
+      if (i) assert.ok(Math.abs(Math.hypot(x - stair[i - 1][0], z - stair[i - 1][2]) - 1.068) < 0.001);
+    }
+    const panesOnRoof = forms.filter(([, , col]) => [0xbbc6cb, 0x9aa9b0, 0x59646c, 0x5e686e].includes(col));
+    assert.equal(panesOnRoof.length, 6);
+    for (const [path] of panesOnRoof) for (const [x, y, d] of path) assert.ok(Math.abs(y - at(x, -d) - 0.23) < 0.05);
+  }
+  const withdrawn = trace(front, s, { ...close, roof: [] });
+  assert.ok(!withdrawn.forms.some(([, , col]) => col === 0x5e686e));
+  assert.equal(frames.filter((f) => Math.abs(f.base - 23.646) < 0.01).length, 2);
+  const narrow = frames.find((f) => f.w > 37 && Math.abs(f.bearing - 212.49) < 0.1);
+  assert.ok(trace(narrow, s, close).panes.every(([x, , , w]) => x - w / 2 > 27.5));
+});
+
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
   const { frames, b, shape, s } = cases.get(7320);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
@@ -2592,19 +2658,26 @@ test("the selected wall receives its own storefront and panes stay on the origin
           const marketLanding = row === 8058 && Math.abs(f.w - 21.47) < 0.02 && z < -7;
           const cornerLanding = ((row === 5389 || row === 7320) && f.front) || (row === 7420 && z < -1.4);
           const officeLanding = row === 14799 && (f.front || Math.abs(f.bearing - 117.54) < 0.1);
-          if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding || cornerLanding || officeLanding) {
+          // At 49 Hancock the glass is in the upper half of a panelled
+          // timber door. Match the full leaf to its own porch floor.
+          const timber = row === 5155 && f.front && Math.abs(x-5.871)<0.01;
+          if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding || cornerLanding || officeLanding || timber) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.
             // Both jambs and the first two feet outside must have a floor.
             const slab = boxes.find(([u, v, d, a, b, depth, , tilt, angle]) =>
               !tilt && !angle && b >= 0.3 && v + b > 0 && v + b < y &&
+              (!timber || (Math.abs(y-(v+b)-3.547)<0.001 && a >= 3.6)) &&
               u - a/2 <= x - half - 0.15 && u + a/2 >= x + half + 0.15 &&
               d - depth/2 <= z && d + depth/2 >= z + 2);
             assert.ok(slab, "door needs a full landing at " + row);
             support = slab[1] + slab[4];
           }
           const above = y - support;
-          assert.ok(!f.base && above > 0.58 && above < 1.18, row + " door at " + x);
+          if (timber) {
+            assert.ok(!f.base && Math.abs(above-3.547)<0.001);
+            assert.ok(boxes.some(([u,v,d,w,h]) => u===x && Math.abs(v-support-0.124)<0.001 && d<z && w>2.9 && h>6.9));
+          } else assert.ok(!f.base && above > 0.58 && above < 1.18, row + " door at " + x);
         }
         for (const [u, v, d, a, b, , , angled] of panes.slice(0, i)) {
           if (Math.abs(z - d) > 1) continue;
