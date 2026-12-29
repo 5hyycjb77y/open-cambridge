@@ -169,7 +169,7 @@ function studios(f, p, l, r, top, alternate = false) {
     const a = l + cuts[j] * w,
       b = l + cuts[j + 1] * w,
       u = (a + b) / 2;
-    p.glass(u, m + 0.135, z, b - a - 0.184, top - m - 0.27, 2, 0.46 + 0.057 * j);
+    p.glass(u, m + 0.135, z, b - a - 0.184, top - m - 0.27, 1, 0.46 + 0.057 * j);
     if (b - a < w * 0.21 && f.fine) {
       for (const q of [a + 0.171, b - 0.171]) p.box(q, m + 0.15, 0.313, 0.102, top - m - 0.3, 0.136, enamel);
       p.box(u, m + 0.186, 0.312, b - a - 0.31, 0.134, 0.114, enamel);
@@ -215,14 +215,14 @@ function vestibule(f, p) {
   }
   for (const u of [a, b]) p.box(u, -0.43, -depth / 2, 0.182, 7.29, depth + 0.41, ivory);
   p.box(x, 6.742, -0.887, b - a + 0.16, 0.219, depth + 0.446, ivory);
-  light(f, p, x, 7.13, 5.44, 2.978, { frame: ivory, kind: 2, z: 0.262, seed: 0.56 });
+  light(f, p, x, 7.13, 5.44, 2.978, { frame: ivory, kind: 1, z: 0.262, seed: 0.56 });
   p.box(x, 6.91, 0.176, b - a, 0.262, 0.26, enamel);
   p.box(x, 10.19, 0.227, b - a, 0.293, 0.25, ivory);
   p.box(x, 10.49, 0.147, b - a, 0.079, 0.31, smoke);
   for (const u of [a + 0.151, b - 0.151]) p.box(u, 7, 0.19, 0.307, 3.46, 0.343, ivory);
   end.box(x, y - 0.099, 0.218, 6.157, 6.67, 0.266, enamel);
-  end.glass(140.524, y + 0.41, 0.371, 2.19, 5.693, 3, 0.641);
-  end.glass(143.343, y + 0.29, 0.371, 2.421, 6.11, 2, 0.579);
+  end.glass(140.524, y + 0.41, 0.371, 2.19, 5.693, 3, 0.841);
+  end.glass(143.343, y + 0.29, 0.371, 2.421, 6.11, 2, 0.879);
   end.box(141.973, y + 0.033, 0.431, 0.139, 6.47, 0.27, ivory);
   end.box(x, y - 0.094, 0.428, 6.165, 0.21, 0.668, gray);
   end.box(141.661, y + 2.8, 0.511, 0.172, 0.678, 0.267, smoke);
@@ -251,7 +251,7 @@ function garage(f, p) {
   for (let i = 0; i < 6; i++) {
     const u = a + (w * (i + 0.5)) / 6;
     q.box(u, 6.763, 0.27, 2.533, 1.239, 0.23, smoke);
-    q.glass(u, 6.91, 0.431, 2.281, 0.954, 2, 0.72);
+    q.glass(u, 6.91, 0.431, 2.281, 0.954, 4, 0.72);
   }
   q.box(x, y + 0.018, 0.362, w, 0.271, 0.329, smoke);
   p.box(x, y - 0.57, -0.363, w - 0.09, 0.566, 1.02, concrete);
@@ -261,7 +261,7 @@ function garage(f, p) {
   light(f, p, t, base + 0.523, 2.65, 6.04, { kind: 3, frame: enamel, z: 0.337 });
   p.box(t, base - 0.132, 0.343, 3.827, 0.218, 0.767, gray);
   p.box(t - 1.29, base + 2.77, 0.479, 0.083, 1.37, 0.177, smoke);
-  light(f, p, 84.25, 2.15, 8.05, 5.47, { cols: 3, frame: enamel, kind: 2 });
+  light(f, p, 84.25, 2.15, 8.05, 5.47, { cols: 3, frame: enamel, kind: 1 });
   p.box(86.155, 7.665, 0.124, 12.911, 0.248, 0.436, concrete);
 }
 
@@ -470,7 +470,7 @@ function exterior(f, p) {
     p.box(f.w / 2, -1.86, 0.028, f.w, 2.91, 0.12, concrete);
     if (facing(f, 217.16, 0.12)) {
       for (const t of [14.1, 42.48, 99.06, 127.18, 155.66])
-        light(f, p, t, 6.91, 11.61, 3.77, { kind: 2, cols: 4, frame: enamel });
+        light(f, p, t, 6.91, 11.61, 3.77, { kind: 1, cols: 4, frame: enamel });
     }
   }
   return true;
