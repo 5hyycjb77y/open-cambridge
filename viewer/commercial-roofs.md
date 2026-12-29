@@ -10,6 +10,8 @@ Checked 2026-12-26. The City of Cambridge GIS [Rooftop Mechanicals](https://www.
 
 ## Matching and display
 
+At [290–294 Concord Ave](../walk.html#F_755033_2965036~row-10795), the 2021 laser returns over fan 7235 cluster at 18.86 feet above the mesh base. The [Walden corner](shopfronts/walden-shops.mjs) uses that lid height with the archived position and 16.66-foot support. The default 0.2-foot cover remains available with districts off.
+
 At [221–225 Concord Ave](../walk.html#F_755676_2964812~row-10541), the archive retains fan 7206 on the 2018 flat roof. The 2021 survey puts the new gabled house above that location. Walk omits the fan only when the [Illustrated courtyard](shopfronts/concord-court.mjs) replaces its support. With the district drawing off, the original roof still carries the fan.
 
 [The commercial index](commercial.py) checks building IDs and parcel shares against [all overlaps](../data/building-parcel-overlaps.csv). The roof builder requires the whole survey polygon inside exactly one building with a matching index entry and a City mesh. It skips known construction years after 2018. A one-part polygon must fill at least 86% of its minimum oriented rectangle. The rectangle is quantized, inset and tested again against the outline. Overlapping placements are omitted. The entire rectangle must sit on the highest intersecting mesh triangles within 0.025 feet of a common level. This excludes sloping roofs, stepped edges and courtyards.

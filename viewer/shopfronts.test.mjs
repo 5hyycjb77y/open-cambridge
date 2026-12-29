@@ -942,6 +942,66 @@ test("The Concord courtyard opens only on the measured commercial solid", () => 
   assert.ok(!noRoof.columns.some((q) => q[2] === -21.137));
 });
 
+test("Walden and Concord keep three thresholds at grade and one laser-height fan", () => {
+  const { b, s, base, ordinary, frames, shape } = cases.get(10795);
+  assert.equal(base, s.surveyBase);
+  assert.ok(Math.abs(ordinary.base - base - 3.652) < 0.01);
+  assert.equal(districtStudy(b, false), undefined);
+  const [front] = frames;
+  const corner = frames.find((f) => Math.abs(f.w - 10.615) < 0.01);
+  const walden = frames.find((f) => Math.abs(f.w - 38.759) < 0.01);
+  const at = roofAt(front);
+  for (const mode of [close, { ...close, mobile: true }, { fine: false, dist: 318, mobile: true }]) {
+    const main = trace(front, s, mode),
+      entry = trace(corner, s, mode);
+    const doors = main.panes.concat(entry.panes).filter((v) => v[5] === 3);
+    assert.equal(doors.length, 3);
+    assert.ok(doors[0][1] > doors[1][1] + 0.55 && doors[1][1] > doors[2][1] + 0.5);
+    for (const [j, [x, y, d]] of doors.entries()) {
+      const f = j === 2 ? corner : front;
+      assert.ok(Math.abs(y - 0.88 - f.rise(x, d + 0.094)) < 0.003);
+      const sidelights = (j === 2 ? entry : main).panes.filter(
+        (q) => Math.abs(q[7]) > 1.56 && Math.abs(q[0] - x) < 4,
+      );
+      assert.equal(sidelights.length, 2);
+      for (const [u, v, depth, w, h, , , angle] of sidelights) {
+        assert.ok(Math.abs(u - x) > 1.445);
+        assert.ok(depth + w / 2 < 0.001 && depth - w / 2 > d - 0.027);
+        // At 90 degrees to the street the backing is the full-height
+        // return inside the lobby. Check both ends and both levels.
+        const backed = (j === 2 ? entry : main).boxes.some(([a,b,c,width,height,thickness,,,turn]) =>
+          turn === angle && (u-a)*Math.sin(angle) > thickness/2 && Math.abs(u-a) < .25 &&
+          Math.abs(depth-c)+w/2 < width/2 && b < v && b+height > v+h);
+        assert.ok(backed);
+      }
+    }
+    assert.equal(trace(walden, s, mode).panes.length, 1);
+    for (const { forms } of [main, entry]) {
+      const tops = forms.flatMap((q) => q[0].map((pt) => pt[1]));
+      assert.ok(Math.max(...tops) > 22.39 && Math.max(...tops) < 22.562);
+    }
+    const caps = main.boxes.filter((q) => q[6] === 0x9d6c50);
+    assert.equal(caps.length, mode.fine ? 3 : 0);
+    for (const [x, y, d] of caps) assert.ok(Math.abs(y + 0.116 - at(x, -d)) < 0.002);
+  }
+  assert.ok(Math.abs(at(38.35, 19.13) - 16.66) < 0.01);
+  for (const measured of [true, false]) {
+    const group = new Group(),
+      kit = commercialRoofs(group);
+    assert.equal(kit.building(b, shape, dimensions(shape), 0, false, measured ? s.fanTops : undefined).fans, 1);
+    kit.flush();
+    const heights = [];
+    for (const mesh of group.children) {
+      const a = mesh.instanceMatrix.array;
+      for (let i = 0; i < mesh.count; i++) {
+        assert.equal(mesh.userData.rooftopFeatures[i], 7235);
+        heights.push(a[16 * i + 13] + a[16 * i + 5] / 2);
+      }
+    }
+    assert.ok(Math.abs(Math.max(...heights) - (measured ? 18.86 : 16.86)) < 0.002);
+  }
+});
+
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
   const { frames, b, shape, s } = cases.get(7320);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
@@ -2081,7 +2141,9 @@ test("the selected wall receives its own storefront and panes stay on the origin
       for (const [i, [x, y, z, w, h, kind, , turn]] of panes.entries()) {
         // Inclined returns are measured along their own plane.
         const half = (Math.abs(Math.cos(turn ?? 0)) * w) / 2;
-        if (x - half < -0.02 || x + half > f.w + 0.02 || !covers(f, x, y, half, h)) {
+        // A perpendicular return projects to a line. Test at least
+        // an inch of backing around its center to avoid zero area.
+        if (x - half < -0.02 || x + half > f.w + 0.02 || !covers(f, x, y, Math.max(half, 1/24), h)) {
           failures.push([row, f.bearing, f.w, f.h, x, y, w, h]);
         }
         // The trim and threshold are below the door glass. A shared
