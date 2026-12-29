@@ -135,6 +135,33 @@ test("a round trip releases remote buffers, keeps shared assets, and can grow th
   assert(group.children.every(mesh => mesh.visible));
 });
 
+test("High releases each crown's own instance data and preserves the shared leaf material", async () => {
+  const { args } = neighborhood();
+  const group = new Group();
+  const steps = farCitySteps({ ...args, group, summer: true });
+  assert.equal(steps.next().done, false);
+  const city = group.userData.city;
+  city.see(100, 100, 2300);
+  finishNow(steps);
+  const tree = city.tiles[0].meshes[1];
+  const leaf = tree.material;
+  const disposed = [];
+  for (const item of [tree, tree.geometry, leaf, leaf.map]) {
+    item.addEventListener("dispose", () => disposed.push(item));
+  }
+  await city.see(15700, 100, 2300);
+  assert.equal(disposed.length, 2);
+  assert(disposed.includes(tree));
+  assert(disposed.includes(tree.geometry));
+  await city.see(100, 100, 2300);
+  const back = city.tiles[0].meshes[1];
+  assert.equal(back.material, leaf);
+  assert.notEqual(back.geometry, tree.geometry);
+  for (const name of ["crownRoot", "crownType"]) {
+    assert.deepEqual(back.geometry.attributes[name].array, tree.geometry.attributes[name].array);
+  }
+});
+
 test("a finish change mid-build cannot mix old walls with new roofs and trees", () => {
   let style = false;
   const { args } = neighborhood();

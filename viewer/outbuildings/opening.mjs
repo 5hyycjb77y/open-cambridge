@@ -5,7 +5,9 @@ import { fenceClearance } from "../homes/streets.mjs";
 // against this particular solid. Never carry a wall index from another
 // version of the mesh or turn a corner when one wall is unavailable.
 export function opening(b, walls, ends, riseAt, next, lines) {
-  if (!ends || ends.length!==4 || !ends.every(Number.isSafeInteger)) return;
+  if (!ends || ![4,5].includes(ends.length) || !ends.every(Number.isSafeInteger)) return;
+  const apron=(ends[4] ?? 83)/100;
+  if (apron<.83 || apron>1.5) return;
   for (const f of walls) {
     const [l,z]=local(f,ends[0]/100,ends[1]/100);
     const [r,d]=local(f,ends[2]/100,ends[3]/100);
@@ -29,7 +31,8 @@ export function opening(b, walls, ends, riseAt, next, lines) {
     // hides the gap between a surveyed roof edge and the older wall.
     const slope=(level(width/2,.22)-level(-width/2,.22))/width;
     const pitch=level(0,.72)-level(0,-.28);
-    const offsets=at.flatMap(s=>[-.32,.22,.76].map(t=>level(s,t)-slope*s-pitch*(t-.22)));
+    const samples=apron>.83 ? [-.32,.22,.76,apron] : [-.32,.22,.76];
+    const offsets=at.flatMap(s=>samples.map(t=>level(s,t)-slope*s-pitch*(t-.22)));
     const seat=Math.max(...offsets)+.035;
     if (seat-Math.min(...offsets)>.18 || Math.abs(pitch)>.115) continue;
     // Keep an uninterrupted wall behind the entire head and trim,
@@ -37,7 +40,7 @@ export function opening(b, walls, ends, riseAt, next, lines) {
     for (const height of [7.25,7,6.75,6.5]) {
       const top=high+height;
       if (supported(f,x,width+1,Math.max(.4,high),top+.91))
-        return {f,x,l,r,width,low,high,top,seat,slope,pitch};
+        return {f,x,l,r,width,low,high,top,seat,slope,pitch,apron};
     }
   }
 }
