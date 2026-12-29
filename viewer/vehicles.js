@@ -1,3 +1,4 @@
+import { portrait, pupil } from "./portrait.mjs";
 // Illustrative street actors for Open Cambridge. Geometry uses feet.
 // Local coordinates are [right, up, forward]. North is Three.js -Z.
 // Reuse actors by ID across frames. Phase is a stride or crank rotation in cycles.
@@ -197,7 +198,14 @@ function model(axles) {
     p = c = ix = colors = null;
     return geo;
   }
-  return { face, link, cap, box, end, side, tube, profile, moving, finish, axles, count: () => p.length / 3 };
+  function features(skin, seed, detailed) {
+    const start = p.length / 3, t = rgb(skin);
+    portrait(seed, (x, y, z, light, lip) => {
+      p.push(x, y + 2.027, -z);
+      c.push(t.r * light, t.g * light * (1 - .52 * lip), t.b * light * (1 - .37 * lip));
+    }, (a, b, d) => ix.push(start + a, start + b, start + d), true, detailed);
+  }
+  return { features, face, link, cap, box, end, side, tube, profile, moving, finish, axles, count: () => p.length / 3 };
 }
 
 function wheel(g, x, y, z, r, w, s, fleet = false) {
@@ -613,7 +621,7 @@ function bicycle(g, random) {
 
 // Two-link inverse kinematics pin the sole to the moving pedal or pavement.
 // A small hip rise accompanies each step. Arms counter-swing during walking.
-function person(g, random, bike) {
+function person(g, random, bike, detailed) {
   const { box, tube, profile, moving } = g;
   const skin = choose(random, skinColors),
     hair = choose(random, hairColors),
@@ -642,20 +650,12 @@ function person(g, random, bike) {
       skin,
       6,
     );
-    profile(
-      [
-        [1.68, 0.196, 0.21, 0.076],
-        [1.86, 0.288, 0.325, 0.054],
-        [2.16, 0.293, 0.349],
-        [2.37, 0.216, 0.253],
-      ],
-      skin,
-      8,
-    );
-    box(0, 1.94, 0.393, 0.129, 0.112, 0.107, skin);
+    g.features(skin, hair ^ coat, detailed);
     for (const s of sides) {
-      box(s * 0.29, 1.97, -0.035, 0.078, 0.153, 0.112, skin);
-      box(s * 0.121, 2.052, 0.356, 0.061, 0.034, 0.034, dark);
+      tube([s * .065, 2.035, .299], [s * .145, 2.035, .29], .016, 0xb5a397);
+      const x = s * pupil.x, y = 2.027 + pupil.y;
+      tube([x, y, pupil.back], [x, y, pupil.front], .018, 0x2d2724, 8, .016, true);
+      tube([s * .054, 2.095, .334], [s * .163, 2.093, .284], .011, hair);
     }
     profile(
       [
@@ -764,7 +764,7 @@ function clamp(v, a, b) {
 }
 
 /** Construct one reusable actor. Keep the returned group until its trip ends. */
-export function createActor(kind, id = 0) {
+export function createActor(kind, id = 0, detailed = true) {
   if (kind === "pedestrian") kind = "ped";
   if (!Object.hasOwn(ACTOR_SIZE, kind)) throw new RangeError("Unknown street actor " + kind);
   const actor = new T.Group(),
@@ -773,7 +773,7 @@ export function createActor(kind, id = 0) {
   let wheels, body;
   if (kind === "ped" || kind === "bike") {
     if (kind === "bike") wheels = bicycle(g, random);
-    body = person(g, random, kind === "bike");
+    body = person(g, random, kind === "bike", detailed);
     if (kind === "ped") actor.scale.setScalar(0.915 + 0.166 * random());
   } else if (kind === "bus") bus(g, random);
   else if (kind === "car") car(g, random);

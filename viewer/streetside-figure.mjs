@@ -1,5 +1,6 @@
+import { portrait } from "./portrait.mjs";
 import { beaver, beaverHead, sweater, paw, boot } from "./mit-beaver.mjs";
-// Original street figures. Local coordinates [right, up, forward] in feet.
+// Procedural figures with CC0 portrait geometry (walk/PORTRAITS.md). Local coordinates [right, up, forward] in feet.
 // A part is a contiguous range of an indexed mesh, never a separate draw call.
 import * as T from "three";
 
@@ -90,7 +91,10 @@ function tailor(racing, distant = false) {
       const k = p.length / 3;
       for (let i = 0; i < n; i++) {
         const a = (i * tau) / n;
-        vertex(x + dx + w * cos(a), y, z + d * sin(a), dye, shade);
+        // Keep creases in rest space so they follow each articulated limb.
+        const fabric = !distant && w >= .36 && y < 1.6;
+        const fold = fabric ? .014 * sin(a * 5 + y * 4) + .008 * cos(a * 3 - y * 6) : 0;
+        vertex(x + dx + (w + fold) * cos(a), y, z + (d + fold) * sin(a), dye, shade * (1 + fold * 11));
       }
       if (k > start) join(k - n, k, n);
     }
@@ -219,7 +223,15 @@ function tailor(racing, distant = false) {
     p.length = colors.length = idx.length = 0;
     return geometry;
   }
-  return { part, drape, form, bead, stitch, finish, hoop, fabric, bib };
+  function features(seed, skin) {
+    const start = p.length / 3;
+    portrait(seed, (x, y, z, light, lip) => {
+      vertex(x, y, z, skin, light);
+      colors[colors.length - 2] *= 1 - .52 * lip;
+      colors[colors.length - 1] *= 1 - .37 * lip;
+    }, (a, b, c) => idx.push(start + a, start + b, start + c));
+  }
+  return { features, part, drape, form, bead, stitch, finish, hoop, fabric, bib };
 }
 
 function bicycle(model, frame, detail, racing) {
@@ -491,9 +503,13 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             : [[hem, 0.491 * w * shape.hip, 0.359, 0, 0.74],
               [hem + 0.119, 0.511 * w * shape.hip, 0.375],
               [still ? 0.135 : 0.281, 0.483 * w * shape.hip, 0.345, 0.01, 0.88]]),
+          ...(detail ? [[.406, .475 * w * shape.waist, .334, .026, .86],
+            [.454, .462 * w * shape.waist, .324, .024, .69],
+            [.49, .473 * w * shape.waist, .328, .03, .95]] : []),
           [0.555, 0.446 * w * shape.waist, 0.31 * shape.waist, 0.036],
           [1.137, 0.547 * w * shape.chest, 0.366, 0.026],
-          [1.405, 0.613 * w * shape.shoulder, 0.327],
+          [1.405, 0.613 * w * shape.shoulder, 0.327, 0, .91],
+          ...(detail ? [[1.515, .599 * w * shape.shoulder, .29, 0, .83]] : []),
           [1.581, 0.526 * w * shape.shoulder, 0.263],
           [1.688, 0.218, 0.183],
         ],
@@ -633,7 +649,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   });
   const head = part(() => {
     if (look === beaver) return beaverHead(model);
-    form(
+    if (detail && !distant) model.features(id, face);
+    else form(
       face,
       [
         [-0.315, 0.116, 0.125, 0.159, 0.64],
@@ -662,6 +679,15 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       ],
       n,
     );
+    if (detail && !headwear && !["shaved", "curly"].includes(style)) {
+      // Short swept locks break up the lip of the cap of hair.
+      for (let j = 0; j < 16; j++) {
+        const a = j * tau / 16, drift = .035 * sin(37 * j + id);
+        const tint = new T.Color(locks).multiplyScalar(.87 + .33 * cos(j * 19)).getHex();
+        stitch(tint, [.235 * cos(a), .354, .288 * sin(a) - .032],
+          [.289 * cos(a + .18), .126 + drift + .075 * sin(a), .337 * sin(a + .18) - .042], .048, 5, .017);
+      }
+    }
     if (style !== "shaved" && style !== "crop") bead(locks, 0, 0.089, -0.169, 0.285, 0.283, 0.234, m);
     if (longHair && !pony)
       form(
@@ -714,13 +740,16 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     }
     if (detail) {
       for (const side of both) {
-        bead(face, side * 0.286, -0.018, 0.004, 0.048, 0.092, 0.071);
         if (shades) {
           bead(black, side * 0.125, 0.014, 0.322, 0.131, 0.075, 0.042);
           stitch(black, [side * 0.224, 0.045, 0.278], [side * 0.299, 0.035, 0.005], 0.016, 4);
         } else {
-          if (look) bead(0xf2ede4, side * 0.113, 0.024, 0.318, 0.057, 0.037, 0.021, 10);
-          bead(0x332522, side * 0.113, 0.024, look ? 0.332 : 0.327, look ? 0.025 : 0.042, look ? 0.027 : 0.019, 0.014);
+          const x = side * .105;
+          bead(0xb9aca0, x, .009, .287, .048, .016, .017, 8);
+          bead(0x362920, x, .009, .301, .018, .015, .006, 8);
+          bead(0x161619, x, .009, .306, .009, .01, .003);
+          bead(0xe6e2d6, x - .005, .015, .309, .004, .004, .002, 4);
+          stitch(locks, [x - side * .045, .022, .31], [x + side * .045, .019, .292], .005, 5);
           if (look?.glasses === "glasses") {
             const [a, b, c, d] = [[0.045, 0.082, 0.362], [0.205, 0.082, 0.318], [0.195, -0.045, 0.318], [0.055, -0.045, 0.362]]
               .map(([x, y, z]) => [side * x, y, z]);
@@ -728,12 +757,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             stitch(black, b, [side * 0.299, 0.05, 0.005], 0.011, 5);
             stitch(black, a, [0, 0.07, 0.372], 0.011, 5);
           }
-          if (look) stitch(locks, [side * 0.062, 0.104, 0.347], [side * 0.172, 0.088, 0.299], 0.013, 6);
-          else stitch(locks, [side * 0.06, 0.075, 0.355], [side * 0.166, 0.08, 0.303], 0.012, 4);
+          stitch(locks, [side * .055, .067, .332], [side * .131, .076, .303], .012, 6);
+          stitch(locks, [side * .131, .076, .303], [side * .183, .06, .273], .008, 5);
         }
       }
-      bead(face, 0, -0.061, 0.345, 0.058, 0.092, 0.068);
-      bead(0x81483c, 0, -0.169, look?.beard ? 0.352 : 0.331, 0.074, 0.013, 0.012);
     }
     if (headwear) {
       const color = ride ? pale : look ? luggage : headwear === "cap" ? pants : luggage;
@@ -976,7 +1003,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         form(
           face,
           [
-            [-1.041, 0.052, 0.058],
+            [detail && !ride && !(s > 0 && (phone || coffee)) ? -.944 : -1.041, 0.052, 0.058],
             [-0.912, 0.092, 0.115],
             [-0.784, 0.089, 0.104],
             [-0.693, 0.068, 0.073],
@@ -984,6 +1011,12 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           m,
         );
       if (detail) {
+        if (!ride && !racing && !(s > 0 && (phone || coffee))) {
+          for (let j = 0; j < 4; j++) {
+            const z = .069 - j * .047;
+            stitch(face, [0, -.897, z], [-s * .026, -1.052 + .023 * Math.abs(j - 1), z - .01], .028, 6, .019);
+          }
+        }
         bead(face, -s * 0.07, -0.825, 0.074, 0.047, 0.075, 0.062);
         if (s > 0)
           form(

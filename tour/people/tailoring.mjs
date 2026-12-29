@@ -1,5 +1,5 @@
 // Shared high-resolution profiles for the foreground cast. Vertex colours model
-// diffuse occlusion in creases. All faces and garments are original geometry.
+// diffuse occlusion in creases. Head anatomy comes from viewer/portrait.mjs.
 export function tailoring(T, loft) {
   function tailored(rings, count, waves, ripple=.015) {
     const g=loft(rings,count)
@@ -19,14 +19,6 @@ export function tailoring(T, loft) {
     g.computeVertexNormals()
     return g
   }
-  const portrait=tailored([
-    [-.118,.009,.018,.056,.5],[-.109,.036,.049,.035,.65],
-    [-.094,.052,.062,.027,.87],[-.083,.058,.072,.017,.92],
-    [-.073,.063,.077,.015,.88],[-.055,.069,.085,.01,.92],
-    [-.031,.077,.092,.004],[-.019,.08,.097,.003],[-.006,.081,.092,.003,.77],
-    [.008,.081,.094,.002,.66],[.02,.082,.1,.001],[.041,.082,.099,0,.94],
-    [.072,.076,.089,-.006,.78],[.109,.046,.067,-.009,.6],[.121,.004,.011]
-  ],20,3,.005)
   const parka=tailored([
     [-.103,.004,.005,0,.43],[-.101,.201,.157,.007,.53],[-.092,.207,.161,.007,.91],
     [-.074,.209,.159,.007],[-.067,.201,.151,.007,.57],[-.052,.204,.152,.007,.88],
@@ -94,7 +86,7 @@ export function tailoring(T, loft) {
     [-.085,.005,.006,.049],[-.084,.053,.137,.047],[-.08,.056,.143,.05],
     [-.065,.057,.146,.05],[-.059,.056,.144,.05],[-.057,.003,.01,.049]
   ],18)
-  return {portrait,parka,coat,jacket,upper,lower,sleeve,boot,sole}
+  return {parka,coat,jacket,upper,lower,sleeve,boot,sole}
 }
 
 // The shopfront pair and neighbouring walkers are close enough for profile
@@ -102,22 +94,11 @@ export function tailoring(T, loft) {
 export function portraitDetail({ball,neck,skin,hair,i,style,shade}){
   const face=(...a)=>ball(neck,...a)
   const curl=style.includes('c'),long=style.includes('l'),tied=style.includes('t')&&!long
-  const shadow=shade(skin,.65)
-  face(shadow,0,-.034,.101,.012,.009,.012)
-  face(skin,0,-.009,.101,.011,.031,.009).rotation.x=-.37
-  face(skin,0,-.025,.108,.011,.011,.011)
-  face(shadow,0,-.062,.094,.024,.005,.004)
-  face(0x763729,0,-.059,.095,.019,.0019,.003)
-  face(shade(skin,.91),0,-.068,.092,.016,.004,.005)
   for(const side of [-1,1]){
-    face(skin,side*.081,-.015,-.012,.014,.026,.018)
-    face(shadow,side*.091,-.016,-.012,.005,.017,.012)
-    face(skin,side*.092,-.022,-.005,.005,.008,.007)
-    face(shadow,side*.031,.001,.087,.02,.009,.008)
-    face(0xc7baad,side*.032,.001,.091,.015,.004,.004)
-    face(0x21170f,side*.031,.001,.094,.005,.005,.003)
-    face(hair,side*.033,.014,.091,.024,.004,.005).rotation.z=-side*.14
-    face(skin,side*.05,-.024,.066,.018,.014,.009)
+    face(0xbfb2a7,side*.032,.003,.089,.015,.005,.005)
+    face(0x31231c,side*.032,.003,.094,.005,.005,.002)
+    face(0xe8e3d7,side*.032-.001,.004,.096,.001,.001,.001)
+    face(hair,side*.033,.021,.096,.023,.003,.004).rotation.y=side*.44
     if(tied||long)face(0xeac886,side*.089,-.038,-.007,.004,.009,.004)
     if(i===2){
       // Thin framed glasses, side arms and a short beard.
