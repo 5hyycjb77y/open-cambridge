@@ -3175,12 +3175,22 @@ test("10 Warren keeps both entry planes under the two upper bays on 373-14", () 
       traced.flatMap((t) => t.signs),
       [],
     );
-    const entries = traced.flatMap(({ panes, drawn, boxes }) =>
+    const entries = traced.flatMap(({ panes, drawn, boxes, aprons }) =>
       panes
         .filter((a) => a[5] === 3)
         .map(([x, y, z]) => {
           assert.equal(drawn.base, 0);
           assert.ok(drawn.recess);
+          const [[walk]] = aprons;
+          const offset = drawn.front ? 0 : frames[0].w;
+          for (const [u, d] of walk.slice(0, 2)) {
+            assert.ok(d < z && d > z - 0.31);
+            assert.ok(u < 0.03 || u > drawn.w - 0.03);
+          }
+          for (const [u, d] of walk.slice(-2)) {
+            const edge = -0.8246 - (offset + u) * 0.024425;
+            assert.ok(d > edge && d - edge < 0.05);
+          }
           assert.ok(
             boxes.some(
               ([a, b, d, w, h, depth]) =>

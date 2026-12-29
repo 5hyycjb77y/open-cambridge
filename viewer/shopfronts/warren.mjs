@@ -109,6 +109,20 @@ function canopy(f, p, left) {
   const w = f.w,
     d = left ? 1.364 : 2.411;
   f.recess = arcade(f, 10.561, [[-Infinity, Infinity, d]]);
+  // The sidewalk crosses the two bays at a slight angle. Carry the
+  // walk under each door to the corresponding depth of the recess.
+  const start = left ? -0.825 : -1.058,
+    end = left ? -1.058 : -1.276;
+  p.apron(
+    [
+      [0.024, -d - 0.026],
+      [w - 0.024, -d - 0.026],
+      [w - 0.024, end + 0.041],
+      [0.024, start + 0.041],
+    ],
+    0xd1c6b4,
+    true,
+  );
   p.box(w / 2, 10.512, -d * 0.455, w, 0.125, d * 1.091, shade);
   p.box(w / 2, 10.548, 0.19, w, 1.789, 0.407, sand);
   p.box(w / 2, 10.614, 0.38, w, 0.287, 0.236, trim);
