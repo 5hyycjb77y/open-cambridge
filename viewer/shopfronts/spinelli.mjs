@@ -529,7 +529,7 @@ function spinelliWall(f, p) {
 // 2021 returns distinguish ducts from the deck and from the taller
 // housings. The existing survey supplies the four independent units.
 function ridgePlant(f, p) {
-  if (!f.roof?.length) return;
+  if (!f.roof?.length || Math.abs(f.w - 132.35) > 0.04) return;
   const at = roofAt(f),
     alloy = 0xb1b5b5,
     curb = 0x686e70;
@@ -549,11 +549,11 @@ function ridgePlant(f, p) {
     [174.48, 126.08, 4.33, 13.29, 19.67],
   ]) {
     const bottom = at(x, y);
-    if (!Number.isFinite(bottom) || bottom > z - 0.52) continue;
+    if (!Number.isFinite(bottom) || bottom > z - 0.86) continue;
     support(x, y, w - 0.41, d - 0.39, bottom + 0.54);
     p.box(x, bottom + 0.51, -y, w, z - bottom - 0.68, d, alloy);
     p.box(x, z - 0.18, -y, w + 0.21, 0.19, d + 0.21, 0xd4d4cd);
-    if (f.fine) {
+    if (f.fine && z - bottom > 1.42) {
       p.box(x, bottom + 0.96, -y + d * 0.5, w - 0.96, Math.max(0.19, z - bottom - 1.81), 0.192, iron);
       for (let t = 1; t < d / 4; t++) p.box(x, z + 0.012, -y + d * 0.5 - 4 * t, w, 0.048, 0.065, curb);
     }

@@ -3,6 +3,7 @@
 // See commercial-roofs.md for dates, overlap checks and dimensional limits.
 import * as T from "three";
 import { shadeArchitecture } from "./architecture.js";
+import { dimensions } from "./building-geometry.mjs";
 import survey from "./commercial-roofs.json" with { type: "json" };
 
 const material = shadeArchitecture(new T.MeshLambertMaterial());
@@ -23,7 +24,7 @@ export function useCityRoof(b, design, display) {
 // most two draws, one for rectilinear pieces and one for circular fans.
 export function commercialRoofs(group) {
   const boxes = [], drums = [], tint = new T.Color();
-  function building(b, shape, size, distance, waterfront = false, fanTops, mounts) {
+  function building(b, shape, size, distance, waterfront = false, fanTops, display) {
     const host = survey[b[4]];
     if (!host || !b.business || b.sharedSite || b[2] !== "BLDG" ||
         b[0] !== host[0] || b[6]?.[3] !== host[1] || distance >= 240 ||
@@ -32,16 +33,19 @@ export function commercialRoofs(group) {
     // validated on the Memorial Drive mesh as well as the City mesh.
     const fits = waterfront ? host[3]?.map(i => host[2][i]) : host[2];
     if (!fits?.length) return null;
+    // A checked display copy can raise or lower the plane. A raised
+    // mount must still lie below the top of that particular copy.
+    const mounts = waterfront ? null : display?.commercialMounts;
+    const limit = mounts ? dimensions(display).h : size.h;
     const counts = { fans: 0, generators: 0, housings: 0, arrays: 0, modules: 0 };
     const fine = distance < ((globalThis.innerWidth ?? 1024) < 700 ? 88 : 145);
     for (const [kind, id, x, y, milliradians, length, breadth, level, rise] of fits) {
-      // A checked display mesh can lower a whole support plane. Use its
-      // matching curb and lid together, retaining the surveyed footprint.
-      const mount = kind && !waterfront ? mounts?.[id] : undefined;
+      // Match curb and lid together, retaining the surveyed footprint.
+      const mount = kind ? mounts?.[id] : undefined;
       const z = mount?.[0] ?? level/100, w = length/10, d = breadth/10;
       const top = mount?.[1] ?? (kind === 1 ? fanTops?.[id] : undefined);
       const h = top > z + .4 ? top - z : rise/10;
-      if (z > size.h + .01) continue;
+      if (z > (mount ? limit : size.h) + .01) continue;
       const a = milliradians/1000, c = Math.cos(a), s = Math.sin(a);
       // u follows the long axis, v points to the right. Let the curb
       // penetrate the surface slightly to absorb hundredth-foot rounding.

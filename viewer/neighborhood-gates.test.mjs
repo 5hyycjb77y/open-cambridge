@@ -10,7 +10,21 @@ import { studies as tech } from "./neighborhood-tech.mjs";
 import { studies as west } from "./neighborhood-west.mjs";
 import { auburnOffice } from "./shopfronts/auburn-office.mjs";
 import { hancock } from "./shopfronts/hancock.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock };
+import { brickShops } from "./shopfronts/spinelli-brick.mjs";
+const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops };
+
+test("only 30 Spinelli lifts the two complete deck rails", () => {
+  const split = gateOpenings(new Map([[12470, brickShops[12470]]]), gates);
+  const other = gateOpenings(new Map([[5155, hancock[5155]]]), gates);
+  const deck = gates.filter(g => g.row === 12470 && g.segment === 0);
+  assert.deepEqual(deck.map(g => g.id), [17915, 17916]);
+  for (const {id, path} of deck) {
+    assert.deepEqual(split(id, "FENCE", path), []);
+    assert.equal(split(id, "FENCE", path.with(5, path[5] + 1)), undefined);
+    assert.equal(split(id, "WALL", path), undefined);
+    assert.equal(other(id, "FENCE", path), undefined);
+  }
+});
 
 test("the Hancock pickets replace only the photographed front section", () => {
   const [{id, path}] = gates.filter(g => g.row === 5155);
