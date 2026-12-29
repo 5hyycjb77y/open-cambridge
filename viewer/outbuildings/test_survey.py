@@ -7,6 +7,7 @@ import shapely as geo
 from drive import Drives, fit, observed
 from facets import fit_facets, surface_masks
 from fit import read
+from folded import fit_folds
 from grade import fit_at_grade, move_eaves
 from make_drawings import check_height, panel_span, place, ridge_bands
 from slopes import fit_slopes, missed_strip
@@ -419,6 +420,65 @@ class IndependentPitches(unittest.TestCase):
                     {"axis": 0, "tilt": False},
                 )
             )
+
+
+class FoldedRoofs(unittest.TestCase):
+    @staticmethod
+    def fit(points, form="gambrel", ring=None, **reading):
+        b = building() + [1, [], None]
+        if ring is not None:
+            b[3] = [[ring]]
+        controls = {"axis": 0, "breaks": [-2, 0, 2], **reading}
+        return fit_folds(b, points, [[], (15, 15, [], []), 0], form, controls)
+
+    def test_continuous_pitches_use_only_the_fitting_cells(self):
+        points = scan(
+            lambda x, y: 12.4 - 0.22 * abs(y) - 0.46 * np.maximum(0, abs(y) - 2)
+        )
+        roof = self.fit(points)
+        self.assertEqual(len(roof.level["sections"]), 4)
+        self.assertAlmostEqual(roof.level["peak"], 12.4)
+        self.assertAlmostEqual(roof.level["eave"], 7.88)
+        np.testing.assert_allclose(roof.prediction, roof.points[:, 2], atol=0.0001)
+        hold = (points[:, 3] == 6) & (np.floor(points[:, :2] / 3).sum(axis=1) % 2 != 0)
+        points[hold, 2] += 0.08
+        self.assertEqual(self.fit(points).level, roof.level)
+        points[hold, 2] += 0.15
+        self.assertIsNone(self.fit(points))
+
+    def test_short_shallow_extension_requires_both_local_samples(self):
+        points = scan(lambda x, y: 12 - 0.6 * abs(y + 1) + 0.46 * np.maximum(0, -y - 4))
+
+        def fit(scan, breaks):
+            return self.fit(scan, "extended gable", breaks=breaks)
+
+        roof = fit(points, [-4, -1])
+        self.assertEqual(len(roof.level["sections"]), 3)
+        np.testing.assert_allclose(roof.prediction, roof.points[:, 2], atol=0.0001)
+        self.assertIsNone(fit(points, [-1, -4]))
+        self.assertIsNone(fit(points, [-1.1, -1]))
+        self.assertIsNone(fit(points, [-1]))
+        self.assertIsNone(fit(points, [-8, -1]))
+        hold = np.floor(points[:, :2] / 3).sum(axis=1) % 2 != 0
+        missing = hold & (points[:, 3] == 6) & (points[:, 1] < -4)
+        self.assertIsNone(fit(points[~missing], [-4, -1]))
+
+    def test_lower_roof_stops_at_the_footprint_return(self):
+        ring = [-120, -80, 80, -80, 120, -80, 120, 0, 80, 0, 80, 80, -120, 80]
+        points = scan(lambda x, y: np.where(x > 8, 9 - 0.26 * (x - 8), gable(x, y)))
+
+        def fit(**options):
+            return self.fit(points, "stepped", ring, breaks=[0], **options)
+
+        roof = fit(corners=[1, 4])
+        self.assertEqual(len(roof.level["sections"]), 3)
+        wing = np.array(roof.level["sections"][-1]) / 1e5
+        self.assertEqual(geo.Polygon(wing).bounds, (8, -8, 12, 0))
+        np.testing.assert_allclose(wing[:, 2], 9 - 0.26 * (wing[:, 0] - 8), atol=0.0001)
+        self.assertIsNone(fit(corners=[4, 1]))
+        self.assertIsNone(fit(corners=[1, 8]))
+        self.assertIsNone(fit(step=6))
+        self.assertIsNone(fit(corners=[1, 4], step=6, returnAt=2))
 
 
 class CoverTest(unittest.TestCase):
