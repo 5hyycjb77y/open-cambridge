@@ -2,15 +2,16 @@ import { clippedRoof } from "../residential.mjs";
 import { dimensions, fallback } from "../building-geometry.mjs";
 import { signature } from "../homes/roof-levels.mjs";
 
-// For a measured solid, keep the wall feet, plan, slopes and every
-// intermediate fold. Only the upper ring moves. A new tile, survey floor
-// or vertex between the ground and the eaves needs a fresh reading.
+// For a measured solid, keep the wall feet, plan and triangle indices.
+// Some readings move the upper ring by one offset. Others fit the
+// individual pitches. A new tile or floor needs a fresh reading.
 function atLevel(b,model,level) {
-  const {base,offset}=level;
-  if (b[2]!=="OUTBLDG" || !b[6] || !model || !Number.isInteger(offset) ||
-      Math.abs(offset)<9 || Math.abs(offset)>55 ||
+  const {base,offset,facets}=level;
+  if (b[2]!=="OUTBLDG" || !b[6] || !model ||
       !Number.isInteger(level.signature) || signature(model)!==level.signature ||
       dimensions(model).base!==base) return null;
+  if (facets!==undefined) return offset===undefined ? pitchedCopy(model,base,facets) : null;
+  if (!Number.isInteger(offset) || Math.abs(offset)<9 || Math.abs(offset)>55) return null;
   const vertices=new Float64Array(model.vertices);
   for (let i=2;i<vertices.length;i+=3) {
     const z=vertices[i]-base;
@@ -20,6 +21,31 @@ function atLevel(b,model,level) {
     vertices[i]+=offset/20;
   }
   return {shape:{...model,vertices}};
+}
+
+// Each upper vertex appears once, in tile order. Corrections are
+// thousandths of a foot in east, north and up. The ridge can slide
+// along a gable end. Eaves stay on the original wall lines.
+function pitchedCopy(model,base,facets) {
+  if (!Array.isArray(facets) || !facets.length) return null;
+  const vertices=new Float64Array(model.vertices);
+  let peak=-Infinity, count=0;
+  for (let i=2;i<vertices.length;i+=3) peak=Math.max(peak,vertices[i]);
+  for (let i=0;i<vertices.length;i+=3) {
+    const z=vertices[i+2];
+    if (z-base<=.5) continue;
+    const change=facets[count++];
+    if (!Array.isArray(change) || change.length!==4 || change[0]!==i/3 ||
+        !change.every(Number.isSafeInteger)) return null;
+    const [,x,y,h]=change;
+    if (Math.abs(h)>2750 || Math.hypot(x,y)>2200 ||
+        ((x || y) && z<peak-.01) || z-base<5) return null;
+    vertices[i]+=x/1000;
+    vertices[i+1]+=y/1000;
+    vertices[i+2]+=h/1000;
+    if (vertices[i+2]-base<4.8 || vertices[i+2]-base>21) return null;
+  }
+  return count===facets.length ? {shape:{...model,vertices}} : null;
 }
 
 // A second set of roofs has a height relative to Walk's terrain. Keep

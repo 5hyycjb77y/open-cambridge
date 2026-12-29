@@ -73,6 +73,8 @@ import { mainCherry } from "./main-cherry.mjs";
 import { mainBishop } from "./main-bishop.mjs";
 import { greenStreet } from "./green-street.mjs";
 import { pleasantRiver } from "./pleasant-river.mjs";
+import { prospectOffice } from "./prospect-office.mjs";
+import { hancock } from "./hancock.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -150,4 +152,6 @@ export const studies = studiesFor(
   mainBishop,
   greenStreet,
   pleasantRiver,
+  prospectOffice,
+  hancock,
 );

@@ -11,6 +11,11 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The parcel pin faces the side drive. Keep the post and the
+  // timber entrance in view on the narrow portrait screen.
+  5155: [775,-3629,756,-3610],
+  // The Harvard parcel label aims at the side. Face 126 on Prospect.
+  14799: [2758,-3573,2792,-3590],
   // The parcel pin opens on the back wall along Pleasant. The address
   // point on 641-1 is on River, in the recess under the long cornice.
   4588: [831,-5164,846,-5189],

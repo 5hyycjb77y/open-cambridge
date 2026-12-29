@@ -17,6 +17,7 @@ from scan_yards import HERE, ROOFS, targets
 # isort: split
 from aerial import WIDTH, address, group_by_cell
 from drive import Drives
+from facets import fit_facets
 from fit import read, rectangle, rotation
 from grade import fit_at_grade, move_eaves
 from roof_colors import match, measure, patch
@@ -46,21 +47,30 @@ def band_color(finish):
 
 
 def ridge_bands(record, faces, base, center, angle):
-    """Fold a narrow cap over a single level ridge on a City gable."""
-    _, x, y, length, width, height, *finish = record
+    """Fold a cap over the shared edge of two opposing planes."""
+    kind, x, y, length, width, height, *finish = record
     rgb = band_color(finish)
-    vertices = faces.reshape(-1, 3)
-    near_top = vertices[:, 2] >= vertices[:, 2].max() - 0.01
+    vertices = np.unique(faces.reshape(-1, 3), axis=0)
+    # A measured gable can lean along its length. Require a single
+    # pair of high points well separated from the eave vertices.
+    near_top = vertices[:, 2] >= vertices[:, 2].max() - 0.45
     ends = np.unique(vertices[near_top, :2], axis=0)
-    if len(ends) != 2:
+    if (
+        len(ends) != 2
+        or not (~near_top).any()
+        or (vertices[near_top, 2].min() - vertices[~near_top, 2].max() < 0.5)
+    ):
         raise ValueError("Check the two ends of the ridge")
+    projection = kind in ("hood", "boxcap")
+    if projection and (abs(length - width) > 0.01 or min(width, height) < 0.8):
+        raise ValueError("Check the base and rise of the small ridge projection")
     middle = ends.mean(axis=0)
     direction = ends[1] - ends[0]
     sighted = (center + [x, y]) @ rotation(angle)
-    if (
-        np.linalg.norm(sighted - middle) > 0.15
-        or np.linalg.norm(direction) < length + 0.1
-    ):
+    run = np.linalg.norm(direction)
+    along = (sighted - middle) @ direction / run if projection else 0
+    middle += along * direction / run
+    if np.linalg.norm(sighted - middle) > 0.15 or run < length + 0.1 + 2 * abs(along):
         raise ValueError("Recheck the ridge span against the observation")
     # Keep two extra decimals in tenths and milliradians. A cap aligned
     # to the footprint alone can leave a strip of bare roof at the fold.
@@ -81,7 +91,8 @@ def ridge_bands(record, faces, base, center, angle):
         fit = plane(faces, box, base)
         if not fit or fit[1] * side >= 0:
             raise ValueError("Missing the two opposing roof planes")
-        bands.append(["band", *box, *fit, 1, round(height * 100), rgb])
+        part = kind if projection else "band"
+        bands.append([part, *box, *fit, 1, round(height * 100), rgb])
     return bands
 
 
@@ -160,13 +171,13 @@ def reviewed(b, record, frames):
         details = []
         for reading in record["readings"]:
             args = (reading, q[keep], base, center, angle)
-            if reading[0] == "ridge":
+            if reading[0] in ("ridge", "hood", "boxcap"):
                 details.extend(ridge_bands(*args))
             else:
                 details.append(place(*args))
         result.append(details)
     if "tones" in record:
-        # The two weathered covers have different colors on either side
+        # A weathered cover can have different colors on either side
         # of the ridge. Require one unambiguous tone per drawn triangle.
         normals = vector[keep]
         gradient = -normals[:, :2] / normals[:, 2, None]
@@ -312,7 +323,15 @@ def drawings(cache, flights):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
         if n in graded:
-            if "mesh" in review[n]:
+            if "profile" in review[n]:
+                fit = fit_facets(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["mesh"],
+                    review[n]["profile"],
+                )
+            elif "mesh" in review[n]:
                 fit = move_eaves(buildings[n], scan, original[n], review[n]["mesh"])
             else:
                 fit = fit_at_grade(buildings[n], scan, original[n])
@@ -368,6 +387,10 @@ def drawings(cache, flights):
     drive = Drives()
     approaches = {}
     for n in fits:
+        # A narrow passage can meet the apron dimensions even when
+        # the only approach runs parallel to this wall (6 Verdun St).
+        if review.get(n, {}).get("panel") is False:
+            continue
         frames = records[n][0]
         opening = drive.opening(
             buildings[n],

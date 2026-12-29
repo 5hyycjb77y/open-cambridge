@@ -9,7 +9,18 @@ import { studies as mid } from "./neighborhood-mid.mjs";
 import { studies as tech } from "./neighborhood-tech.mjs";
 import { studies as west } from "./neighborhood-west.mjs";
 import { auburnOffice } from "./shopfronts/auburn-office.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice };
+import { hancock } from "./shopfronts/hancock.mjs";
+const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock };
+
+test("the Hancock pickets replace only the photographed front section", () => {
+  const [{id, path}] = gates.filter(g => g.row === 5155);
+  const split = gateOpenings(new Map([[5155, hancock[5155]]]), gates);
+  assert.deepEqual(split(id, "FENCE", path), [path.slice(2)]);
+  assert.equal(split(id, "FENCE", path.with(0, path[0] - 1)), undefined);
+  assert.equal(split(15118, "FENCE", path), undefined);
+  assert.equal(split(id, "WALL", path), undefined);
+  assert.equal(gateOpenings(new Map([[8198, {}]]), gates)(id, "FENCE", path), undefined);
+});
 
 test("625 Mt Auburn only replaces the two long picket runs beside the bridge", () => {
   const found = gates.filter((g) => g.row === 8198);
