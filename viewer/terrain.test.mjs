@@ -193,6 +193,8 @@ test("Windows that a hill would cut through give way to plain wall", () => {
   g.setAttribute("color", new T.Float32BufferAttribute(corners.flatMap(() => [0.7, 0.7, 0.7]), 3));
   const wall = new T.Mesh(g, new T.MeshBasicMaterial({ map: new T.Texture(), side: T.DoubleSide }));
   wall.userData.rows = new Uint32Array([7, 7]);
+  wall.material.defaultAttributeValues = { framePaint: [1, 1, 1] };
+  g.setAttribute("framePaint", new T.Float32BufferAttribute(corners.flatMap(() => [.3, .4, .5, 0]), 4));
   // Two panes in front of it, at the low and at the high end.
   const panes = new T.InstancedMesh(new T.PlaneGeometry(), new T.MeshBasicMaterial(), 2);
   panes.name = "Glazing";
@@ -205,6 +207,12 @@ test("Windows that a hill would cut through give way to plain wall", () => {
   assert.equal(panes.instanceMatrix.array[0], 3, "The pane in the open stays");
   assert.equal(panes.instanceMatrix.array[16], 0, "The pane in the hill goes");
   const plain = group.children.find((m) => m.name === "Walls cut into a hill");
+  const paint = plain.geometry.attributes.framePaint;
+  assert.equal(paint.count, plain.geometry.attributes.position.count);
+  assert.equal(paint.itemSize, 3);
+  for (let i = 0; i < paint.count; i++)
+    assert.deepEqual([paint.getX(i), paint.getY(i), paint.getZ(i)], [1, 1, 1]);
+  assert.equal(g.attributes.framePaint.getW(0), 0);
   // The shader shades by height above the building base, including the new faces.
   for (const mesh of [wall, plain, group.getObjectByName("Foundations")]) {
     const { position, wallBase } = mesh.geometry.attributes;
