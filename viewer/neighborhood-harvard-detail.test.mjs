@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { frontage } from "./district-frontage.mjs";
@@ -47,7 +48,7 @@ function survey(row) {
     xs = ring.filter((_, i) => i % 2 === 0),
     ys = ring.filter((_, i) => i % 2);
   b.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map((t) => 0.1 * t);
-  const shape = models.get(row) ?? fallback(b, s.height);
+  const shape = (drawnOnFootprint(b, s) ? undefined : models.get(row)) ?? fallback(b, s.height);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
   const frames = districtFrames(b, faces, s, streets).map(({ f }) => f);
   assert.equal(frames.filter((f) => f.front).length, 1, String(row));
@@ -87,7 +88,7 @@ test("Old Cambridge studies keep their City IDs and leave Square and Yard studie
       assert.equal(s.height, 9.85);
       assert.equal(s.dependsOn, 16767);
     } else if (row === 16771) {
-      assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 68.4);
+      assert.ok(drawnOnFootprint(b, s) && s.sourceHeight === b[1] && s.sourceHeight === 68.4);
       assert.equal(s.height, 14.2);
       assert.equal(s.peak, 38.2);
     } else assert.ok(!s.height && !s.peak && !s.soffit);

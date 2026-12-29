@@ -14,21 +14,26 @@
   "x_axis_deg": -34.821140090080995,
   "z0_navd88_ft": 12.959291666666443
  },
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
    {
     "file": "photo-0.png",
-    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_4057_146734.JPG",
-    "taken": "2019-03-21",
+    "url": "https://housing.crschmidt.net/prop-images/15144.jpg",
+    "taken": "",
     "server_date": null,
-    "sha256": "7303aa73605441cdac33587cec34976eaf11a50d42c1f51e6a7330611e16f0ad"
+    "sha256": "2be813b834c4450e27b744a2db31ccd7fb3801a01f4f3526ee49d527e57d4636"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/15144.jpg",
+    "taken": "2019-06-05",
+    "server_date": null,
+    "sha256": "d7851ecd23adad044f52183d71889520b6892045b970d4e80f674b1525513549"
    }
   ],
-  "sketches": [
-   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15144_15397.jpeg"
-  ],
+  "sketches": [],
   "assessor": [
    {
     "url": "https://www.cambridgema.gov/propertydatabase/15144",
@@ -59,70 +64,39 @@
      ],
      [
       "Living Area (sq. ft.)",
-      "2,078"
+      "2078"
      ],
      [
       "Year Built",
       "1899"
      ]
     ],
-    "areas": [
-     [
-      "BAS",
-      "First Floor",
-      763.0
-     ],
-     [
-      "DKW",
-      "Deck Wood",
-      242.0
-     ],
-     [
-      "FEP",
-      "Porch, Enclosed",
-      85.0
-     ],
-     [
-      "FUS",
-      "Upper Story, Finished",
-      763.0
-     ],
-     [
-      "TQS",
-      "Three Quarter Story",
-      736.0
-     ],
-     [
-      "UBM",
-      "Basement",
-      763.0
-     ]
-    ]
+    "areas": []
    }
   ]
  },
  "made_with": {
   "kit": {
-   "commit": "401dc4b9829ad6d734c736a663e304900309a700",
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
    "local_edits": false,
-   "fingerprint": "cc8510f9c531"
+   "fingerprint": "f97d6a04a29e"
   },
-  "built": "2026-12-27",
+  "built": "2026-12-28",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
-   "thinking": "low",
-   "date": "2026-12-27"
+   "thinking": "medium",
+   "date": "2026-12-28"
   }
  },
  "check": {
   "model": {
    "returns": 628,
    "covered": 1.0,
-   "median_ft": 0.06,
-   "bias_ft": -0.01,
-   "within_1ft": 0.994,
-   "over_3ft": 0.002,
+   "median_ft": 0.13,
+   "bias_ft": 0.02,
+   "within_1ft": 0.823,
+   "over_3ft": 0.123,
    "inset_ft": 2.5
   },
   "walk_today": {
@@ -135,29 +109,49 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 852,
-   "assessor_sqft": 763,
+   "model_sqft": 824,
+   "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 3,
-   "guess": 85
+   "laser": 10,
+   "record": 98,
+   "photo": 41
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.8138239161412911,
+    -1.3680339426807597,
+    1.661147194863862,
+    -60.33513143864234,
+    26.302234811288816,
+    5.726414545017943,
+    897.9845002866077
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.2037340002604133,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "50 Gold Star Rd",
   "notes": [
-   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+   "This shows the house after its 2022 renovation. The colors, yellow door, front steps and roof deck railing come from contributor photos. The side and back windows, back decks and 15 foot dormer come from the plans dated September 22, 2021 in the city zoning case file BZA-159954.",
+   "The front walls, front windows and main roof come from the 2019 assessor photo and the 2021 laser scan, both taken before the work.",
+   "The lattice under the entry is not drawn. The upper front door is white in the contributor photo but is drawn yellow like the door below it."
   ],
   "unresolved": [
-   "Every window and door is a guess. Reading the photo or a visit would settle them."
+   "The back and the dormer have not been seen since the work was finished. City permits 148375 and 159225 cover the renovation, with occupancy in November 2022, and the finished work may differ from the plans (City of Cambridge building permits, checked December 28, 2026).",
+   "The projection on the right side in the footprint is left out, because the plans show it removed."
   ],
   "corners": {
    "A.fl": [
@@ -211,556 +205,978 @@
     12.8
    ]
   },
-  "photos": {},
-  "parts": [
-   {
-    "type": "steps",
-    "name": "steps 2",
-    "wall": "front",
-    "at": -19.7,
-    "z": 2.6,
-    "span": [
-     2.7,
-     6.5
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      555,
+      89,
+      "A.r0"
+     ],
+     [
+      354,
+      252,
+      "A.fl"
+     ],
+     [
+      715,
+      303,
+      "A.fr"
+     ],
+     [
+      232,
+      378,
+      "A.bl"
+     ]
     ],
-    "count": 6,
-    "run": 0.98,
-    "back": 1.3000000000000007,
-    "from": "guess"
-   },
+    "edges": [
+     [
+      358,
+      268,
+      358,
+      610,
+      "A.fl"
+     ],
+     [
+      382,
+      433,
+      388,
+      618,
+      -19.1,
+      12.0
+     ]
+    ]
+   }
+  },
+  "parts": [
    {
     "type": "mass",
     "name": "A",
     "area": [
-     [
-      17.71,
-      -11.9
-     ],
-     [
-      0.6,
-      -11.69
-     ],
-     [
-      0.6,
-      -14.68
-     ],
-     [
-      -3.3,
-      -14.62
-     ],
-     [
-      -3.3,
-      -11.62
-     ],
-     [
-      -14.98,
-      -11.41
-     ],
-     [
-      -17.59,
-      -7.1
-     ],
-     [
-      -17.48,
-      -1.8
-     ],
-     [
-      -18.6,
-      -1.7
-     ],
-     [
-      -18.6,
-      6.52
-     ],
-     [
-      -18.76,
-      11.55
-     ],
-     [
-      8.27,
-      12.1
-     ],
-     [
-      13.65,
-      11.7
-     ],
-     [
-      17.94,
-      11.62
-     ]
+     -15.6,
+     18.2,
+     -12.2,
+     12.4
     ],
     "top": {
      "planes": [
       [
-       -0.0107,
-       -0.9924,
-       35.2121
+       0.0,
+       1.0,
+       35.37
       ],
       [
-       0.0126,
-       1.0004,
-       35.3839
+       0.0,
+       -1.0,
+       35.24
       ]
      ]
     },
     "material": "wood",
     "roof": "roof",
-    "overhang": 1.14,
-    "note": "roof planes from the laser",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.24 ft",
     "from": "laser"
    },
    {
-    "type": "fill",
-    "name": "A wall 1 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -5.88,
-     5.88
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -19.1,
+     -15.4,
+     -2.0,
+     12.0
     ],
-    "width": 2.9,
-    "z": [
-     5.5,
-     10.7
-    ],
-    "turn": [
-     17.83,
-     -0.14,
-     179.44
-    ],
-    "from": "guess"
+    "base": -1.0,
+    "top": 12.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
    },
    {
-    "type": "fill",
-    "name": "A wall 1 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -5.88,
-     5.88
+    "type": "mass",
+    "name": "front bay",
+    "area": [
+     [
+      -15.4,
+      0.3
+     ],
+     [
+      -18.4,
+      -2.4
+     ],
+     [
+      -18.4,
+      -9.0
+     ],
+     [
+      -15.5,
+      -12.2
+     ],
+     [
+      -15.4,
+      -12.2
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     15.24,
-     20.44
-    ],
-    "turn": [
-     17.83,
-     -0.14,
-     179.44
-    ],
-    "from": "guess"
+    "top": 23.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "from": "laser"
    },
    {
-    "type": "fill",
-    "name": "A wall 2 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "mass",
+    "name": "dormer room",
+    "area": [
+     -15.6,
+     -0.6,
+     -12.2,
+     -0.4
     ],
-    "width": 2.4,
-    "z": [
-     5.5,
-     10.7
-    ],
-    "turn": [
-     15.8,
-     11.66,
-     -91.07
-    ],
-    "from": "guess"
+    "base": 24.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.12,
+       34.67
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 2 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "roof deck rail 1",
+    "line": [
+     [
+      -18.8,
+      -1.7,
+      13.0
+     ],
+     [
+      -18.8,
+      11.7,
+      13.0
+     ]
     ],
-    "width": 2.4,
-    "z": [
-     15.23,
-     20.43
-    ],
-    "turn": [
-     15.8,
-     11.66,
-     -91.07
-    ],
-    "from": "guess"
+    "h": 2.9,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 3 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "roof deck rail 2",
+    "line": [
+     [
+      -18.8,
+      11.7,
+      13.0
+     ],
+     [
+      -15.6,
+      11.7,
+      13.0
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     5.5,
-     10.7
-    ],
-    "turn": [
-     10.96,
-     11.9,
-     -94.25
-    ],
-    "from": "guess"
+    "h": 2.9,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 3 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "column",
+    "name": "roof deck posts",
+    "at": [
+     [
+      -18.8,
+      -1.7
+     ],
+     [
+      -18.8,
+      5
+     ],
+     [
+      -18.8,
+      11.7
+     ]
     ],
-    "width": 2.9,
     "z": [
-     15.06,
-     20.26
+     12.7,
+     16.1
     ],
-    "turn": [
-     10.96,
-     11.9,
-     -94.25
-    ],
-    "from": "guess"
+    "d": 0.25,
+    "square": true,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 4 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -9.01,
-     -0.0,
-     9.01
+    "type": "block",
+    "name": "low deck",
+    "area": [
+     23.7,
+     28.3,
+     -12,
+     2.3
     ],
-    "width": 2.9,
     "z": [
-     5.5,
-     10.7
+     "ground",
+     4.2
     ],
-    "turn": [
-     -5.25,
-     11.82,
-     -88.83
-    ],
-    "from": "guess"
+    "material": "deck",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 4 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -9.01,
-     -0.0,
-     9.01
+    "type": "rail",
+    "name": "low deck rail 1",
+    "line": [
+     [
+      28.0,
+      -11.7,
+      4.2
+     ],
+     [
+      28.0,
+      2.0,
+      4.2
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     15.06,
-     20.26
-    ],
-    "turn": [
-     -5.25,
-     11.82,
-     -88.83
-    ],
-    "from": "guess"
+    "h": 2.9,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 5 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "low deck rail 2",
+    "line": [
+     [
+      23.8,
+      -11.7,
+      4.2
+     ],
+     [
+      28.0,
+      -11.7,
+      4.2
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     5.5,
-     10.7
-    ],
-    "turn": [
-     -18.68,
-     9.04,
-     1.82
-    ],
-    "from": "guess"
+    "h": 2.9,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 5 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "low deck rail 3",
+    "line": [
+     [
+      23.8,
+      2.0,
+      4.2
+     ],
+     [
+      28.0,
+      2.0,
+      4.2
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     15.48,
-     20.68
-    ],
-    "turn": [
-     -18.68,
-     9.04,
-     1.82
-    ],
-    "from": "guess"
+    "h": 2.9,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 6 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "column",
+    "name": "low deck posts",
+    "at": [
+     [
+      28.0,
+      -11.7
+     ],
+     [
+      28.0,
+      2.0
+     ]
     ],
-    "width": 2.9,
     "z": [
-     5.5,
-     10.7
+     4.0,
+     7.3
     ],
-    "turn": [
-     -18.6,
-     2.41,
-     0.0
-    ],
-    "from": "guess"
+    "d": 0.35,
+    "square": true,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 6 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "column",
+    "name": "back deck corner posts",
+    "at": [
+     [
+      23.45,
+      -11.65
+     ],
+     [
+      23.45,
+      -3.5
+     ],
+     [
+      23.45,
+      4.65
+     ]
     ],
-    "width": 2.9,
     "z": [
-     17.97,
-     23.17
+     14.5,
+     17.9
     ],
-    "turn": [
-     -18.6,
-     2.41,
-     0.0
-    ],
-    "from": "guess"
+    "d": 0.4,
+    "square": true,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 8 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "block",
+    "name": "back top balcony",
+    "area": [
+     18.099999999999998,
+     19.2,
+     -3.4,
+     3.5
     ],
-    "width": 2.9,
     "z": [
-     5.5,
-     10.7
+     24.1,
+     24.7
     ],
-    "turn": [
-     -17.54,
-     -4.45,
-     -1.19
-    ],
-    "from": "guess"
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 8 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "back top balcony rail",
+    "line": [
+     [
+      19.05,
+      -3.2,
+      24.7
+     ],
+     [
+      19.05,
+      3.3,
+      24.7
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     17.53,
-     22.73
-    ],
-    "turn": [
-     -17.54,
-     -4.45,
-     -1.19
-    ],
-    "from": "guess"
+    "h": 2.9,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 9 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "steps",
+    "name": "back steps",
+    "wall": "back",
+    "at": 23.8,
+    "z": 4.2,
+    "span": [
+     2.4,
+     5.0
     ],
-    "width": 2.9,
-    "z": [
-     5.5,
-     10.7
-    ],
-    "turn": [
-     -16.29,
-     -9.25,
-     31.2
-    ],
-    "from": "guess"
+    "count": 7,
+    "run": 0.8,
+    "material": "deck",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 9 floor 2",
+    "type": "steps",
+    "name": "front steps",
     "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "at": -19.1,
+    "z": 3.9,
+    "span": [
+     2.0,
+     7.0
     ],
-    "width": 2.9,
-    "z": [
-     15.39,
-     20.59
-    ],
-    "turn": [
-     -16.29,
-     -9.25,
-     31.2
-    ],
-    "from": "guess"
+    "count": 6,
+    "run": 0.9,
+    "material": "trim",
+    "from": "photo"
    },
    {
-    "type": "fill",
-    "name": "A wall 10 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "front steps stair rail 1",
+    "line": [
+     [
+      -19.0,
+      2.25,
+      3.9
+     ],
+     [
+      -23.45,
+      2.25,
+      0.65
+     ]
     ],
-    "width": 2.9,
-    "z": [
-     5.5,
-     10.7
-    ],
-    "turn": [
-     -9.14,
-     -11.52,
-     88.97
-    ],
-    "from": "guess"
+    "h": 2.8,
+    "material": "trim",
+    "from": "photo"
    },
    {
-    "type": "fill",
-    "name": "A wall 10 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "column",
+    "name": "front steps stair post 1",
+    "at": [
+     [
+      -23.45,
+      2.25
+     ]
     ],
-    "width": 2.9,
     "z": [
-     15.36,
-     20.56
+     -1.0,
+     3.65
     ],
-    "turn": [
-     -9.14,
-     -11.52,
-     88.97
-    ],
-    "from": "guess"
+    "d": 0.35,
+    "square": true,
+    "material": "trim",
+    "from": "photo"
    },
    {
-    "type": "fill",
-    "name": "A wall 12 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "rail",
+    "name": "front steps stair rail 2",
+    "line": [
+     [
+      -19.0,
+      6.75,
+      3.9
+     ],
+     [
+      -23.45,
+      6.75,
+      0.65
+     ]
     ],
-    "width": 2.3,
-    "z": [
-     5.5,
-     10.45
-    ],
-    "turn": [
-     -1.35,
-     -14.65,
-     89.12
-    ],
-    "from": "guess"
+    "h": 2.8,
+    "material": "trim",
+    "from": "photo"
    },
    {
-    "type": "fill",
-    "name": "A wall 12 floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "column",
+    "name": "front steps stair post 2",
+    "at": [
+     [
+      -23.45,
+      6.75
+     ]
     ],
-    "width": 2.3,
     "z": [
-     13.85,
-     18.81
+     -1.0,
+     3.65
     ],
-    "turn": [
-     -1.35,
-     -14.65,
-     89.12
-    ],
-    "from": "guess"
+    "d": 0.35,
+    "square": true,
+    "material": "trim",
+    "from": "photo"
    },
    {
-    "type": "fill",
-    "name": "A wall 14 floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     0.0
+    "type": "column",
+    "name": "back top balcony posts",
+    "at": [
+     [
+      19.05,
+      -3.2
+     ],
+     [
+      19.05,
+      3.3
+     ]
     ],
-    "width": 2.9,
     "z": [
-     5.5,
-     10.7
+     24.5,
+     27.9
     ],
-    "turn": [
-     9.16,
-     -11.79,
-     89.3
-    ],
-    "from": "guess"
+    "d": 0.2,
+    "square": true,
+    "material": "black",
+    "from": "record"
    },
    {
-    "type": "fill",
-    "name": "A wall 14 floor 2",
+    "type": "window",
+    "name": "right window 1",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     -8.21,
+     -5.53,
+     16.7,
+     21.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "right window 2",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     3.3,
+     6.04,
+     18.6,
+     21.7
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "right window 3",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     9.05,
+     11.73,
+     18.6,
+     21.7
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "right window 4",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     -8.21,
+     -5.53,
+     6.7,
+     11.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "right window 5",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     1.95,
+     4.64,
+     6.7,
+     11.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "right window 6",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     6.62,
+     9.37,
+     6.7,
+     11.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "left window 1",
+    "wall": "left",
+    "at": 12.4,
+    "box": [
+     5.85,
+     8.73,
+     16.7,
+     21.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "left window 2",
+    "wall": "left",
+    "at": 12.4,
+    "box": [
+     0.29,
+     3.17,
+     16.7,
+     21.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "left window 3",
+    "wall": "left",
+    "at": 12.4,
+    "box": [
+     -4.5,
+     -1.69,
+     16.7,
+     21.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "left window 4",
+    "wall": "left",
+    "at": 12.4,
+    "box": [
+     5.85,
+     8.73,
+     6.7,
+     11.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "left window 5",
+    "wall": "left",
+    "at": 12.4,
+    "box": [
+     0.29,
+     3.17,
+     6.7,
+     11.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "left window 6",
+    "wall": "left",
+    "at": 12.4,
+    "box": [
+     -4.5,
+     -1.69,
+     8.6,
+     11.8
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "back top slider",
+    "wall": "back",
+    "at": 18.2,
+    "box": [
+     -2.8,
+     3.0,
+     24.9,
+     31.3
+    ],
+    "from": "record",
+    "panes": 2,
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "back upper slider",
+    "wall": "back",
+    "at": 18.2,
+    "box": [
+     -2.9,
+     2.8,
+     14.9,
+     21.5
+    ],
+    "from": "record",
+    "panes": 2,
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "back lower slider",
+    "wall": "back",
+    "at": 18.2,
+    "box": [
+     -2.8,
+     2.8,
+     4.4,
+     11.6
+    ],
+    "from": "record",
+    "panes": 2,
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "back window 1",
+    "wall": "back",
+    "at": 18.2,
+    "box": [
+     5.6,
+     8.2,
+     16.8,
+     22
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "back window 2",
+    "wall": "back",
+    "at": 18.2,
+    "box": [
+     -9.5,
+     -4.7,
+     7.2,
+     11.9
+    ],
+    "from": "record",
+    "panes": 2
+   },
+   {
+    "type": "window",
+    "name": "back window 3",
+    "wall": "back",
+    "at": 18.2,
+    "box": [
+     6.9,
+     9.5,
+     8.4,
+     11.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "dormer window",
+    "wall": "right",
+    "at": -12.2,
+    "box": [
+     -13.33,
+     -2.78,
+     25.6,
+     32.0
+    ],
+    "from": "record",
+    "panes": 4
+   },
+   {
+    "type": "window",
+    "name": "porch side window",
+    "wall": "left",
+    "at": 12.0,
+    "box": [
+     -18.4,
+     -16.6,
+     6.2,
+     9.8
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "porch window 1",
+    "wall": "front",
+    "at": -19.1,
+    "box": [
+     7.2,
+     9.8,
+     5.7,
+     9.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "porch window 2",
+    "wall": "front",
+    "at": -19.1,
+    "box": [
+     -1.0,
+     1.6,
+     5.7,
+     9.9
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "bay right window 1",
     "wall": "front",
     "at": 0,
-    "centers": [
-     0.0
-    ],
-    "width": 2.9,
-    "z": [
-     15.35,
-     20.55
+    "box": [
+     -1.0,
+     1.0,
+     16.2,
+     21.4
     ],
     "turn": [
-     9.16,
-     -11.79,
-     89.3
+     -16.95,
+     -10.6,
+     -318
     ],
-    "from": "guess"
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "bay right window 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.0,
+     1.0,
+     6.1,
+     11.2
+    ],
+    "turn": [
+     -16.95,
+     -10.6,
+     -318
+    ],
+    "from": "record"
    }
   ],
   "colors": {
-   "wood": "#7c8c9c",
-   "trim": "#e4e8e8",
-   "roof": "#6a6a6a"
+   "wood": "#64717f",
+   "trim": "#eceae5",
+   "frame": "#2f3236",
+   "door": "#e3c62c",
+   "roof": "#77746e",
+   "deck": "#8a7460",
+   "black": "#26282b",
+   "white": "#eceae5"
   },
-  "fill": false
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      514,
+      179,
+      542,
+      250
+     ],
+     [
+      553,
+      179,
+      585,
+      250
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "door": [
+     [
+      465,
+      314,
+      503,
+      431
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "front front bay",
+    "px": [
+     [
+      554,
+      314,
+      591,
+      403
+     ],
+     [
+      632,
+      317,
+      676,
+      403
+     ],
+     [
+      644,
+      475,
+      680,
+      569
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front entry",
+    "door": [
+     [
+      499,
+      475,
+      542,
+      613
+     ]
+    ],
+    "glass_from": 0.72,
+    "px": []
+   }
+  ],
+  "porches": {
+   "entry deck": {
+    "area": [
+     -19.05,
+     -15.5,
+     -1.9,
+     11.95
+    ],
+    "top": 13.2,
+    "levels": [
+     3.9,
+     13.1
+    ],
+    "rail": false
+   },
+   "back deck": {
+    "area": [
+     18.099999999999998,
+     23.8,
+     -12,
+     5
+    ],
+    "top": 14.75,
+    "levels": [
+     4.2
+    ],
+    "open": [
+     "back"
+    ],
+    "deck": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#7f4238"
+   },
+   {
+    "on": "front bay",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#7f4238"
+   },
+   {
+    "on": "entry",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#eceae5"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A",
+   "left entry",
+   "right entry",
+   "right dormer room",
+   "front dormer room",
+   "back dormer room",
+   "left dormer room",
+   "right front bay",
+   "left front bay"
+  ],
+  "stoop": false,
+  "fill": true
  }
 }

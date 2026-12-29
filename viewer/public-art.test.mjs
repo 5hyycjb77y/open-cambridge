@@ -1,3 +1,6 @@
+import { drawPerimeters } from "./perimeters.js";
+import { castBronze, reliefKey } from "./valve-reliefs.mjs";
+import { studies, site, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -415,10 +418,397 @@ test("the street view fetches the layer only when it is asked for", () => {
   assert.ok(!/from "three"/.test(read("viewer/walk-public-art.js")));
 });
 
+test("all mapped valve covers have independent relief paths and two opposite key pockets", (t) => {
+  fakePage(t);
+  const plates = items.filter(i => i.record.plate);
+  assert.equal(plates.length, 14);
+  assert.equal(reliefKey("CAC.02.01s"), null);
+  assert.equal(reliefKey("CAC.99.01h"), null);
+  const drawings = new Set();
+  for (const item of plates) {
+    const key = reliefKey(item.key), paths = [], pockets = [];
+    globalThis.Path2D = class { constructor(d) { paths.push(d); } };
+    const canvas = () => {
+      const c = document.createElement("canvas"), g = c.getContext("2d");
+      return { getContext: () => new Proxy(g, { get(o,k) {
+        if (k === "ellipse") return (...args) => {
+          paths.push(args);
+          if (args[1] === -89) pockets.push(args);
+        };
+        return o[k];
+      } }) };
+    };
+    const render = () => {
+      const steps = castBronze(key,64,seeded(key),canvas);
+      let result;
+      do result = steps.next(); while (!result.done);
+      return result.value;
+    };
+    const image = render();
+    assert.equal(pockets.length,2);
+    assert.ok(paths.length > 4,item.key);
+    drawings.add(JSON.stringify(paths));
+    assert.deepEqual(image,render());
+    assert.equal(image.color.length,64*64*4);
+    assert.equal(image.normal.length,image.color.length);
+    assert.ok(new Set(image.normal.filter((_,i)=>i%4===3)).size > 5);
+  }
+  assert.equal(drawings.size,14);
+});
+
+test("detailed metal maps replace coarse maps together, then leave on a geometry change", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async () => Response.json(data));
+  const art = await walkPublicArt(T,new T.Scene(),{level:()=>0,street:()=>null,labels:labelMaterials});
+  const item = art.find("CAC.02.01h"), at = item.record.plate.at;
+  art.visible = true;
+  art.update(...at);
+  const metal = art.group.children[0].children.find(m=>m.userData.item===item).material;
+  let freed = 0;
+  const watch = () => {
+    for (const map of [metal.map,metal.normalMap]) map.addEventListener("dispose",()=>freed++);
+  };
+  watch();
+  for (let i=0;i<100 && !art.counts.fine;i++) art.update(...at);
+  assert.equal(freed,2);
+  assert.equal(metal.normalMap.image.width,512);
+  assert.equal(metal.map.image.width,512);
+  watch();
+  art.look({geometry:true});
+  assert.equal(freed,4);
+  assert.equal(metal.normalMap,null);
+  assert.equal(art.counts.panels,0);
+});
+
+test("inspection keeps a plate above the phone card and releases the camera on movement", async (t) => {
+  const make = fakePage(t);
+  t.mock.timers.enable({apis:["setTimeout"]});
+  t.mock.method(globalThis,"fetch",async () => Response.json(data));
+  for (const phone of [true,false]) {
+    const art = await walkPublicArt(T,new T.Scene(),{phone,level:()=>0,street:()=>null,labels:labelMaterials});
+    const item = art.find("CAC.02.01h"), stop = art.stop(item);
+    art.visible = true;
+    art.show(make("div"),[item]);
+    const cam = new T.PerspectiveCamera(phone?73:61,phone?390/844:1232/920,.35,1450);
+    art.inspect(cam,stop,stop,phone);
+    cam.updateMatrixWorld();
+    const [x,y] = stop.focus;
+    const center = new T.Vector3(x,.39,-y).project(cam);
+    assert.ok(phone ? center.y>.3 && center.y<.59 : center.x>.1 && center.x<.4);
+    cam.position.set(1,2,3);
+    art.inspect(cam,{x:stop.x+.1,y:stop.y},stop,phone);
+    art.inspect(cam,stop,{...stop,yaw:stop.yaw+.1},phone);
+    assert.deepEqual(cam.position.toArray(),[1,2,3]);
+  }
+});
+
+test("photo studies fit recorded inch dimensions with lecterns outside, feet on the grade", () => {
+  assert.equal(Object.keys(studies).length,7);
+  for (const key of Object.keys(studies)) {
+    const item = items.find(i=>i.key===key);
+    assert.ok(item.record.photo && !item.indoors);
+    const {x,y,u,v,stand,across,floor} = site(item);
+    assert.ok((stand[0]-x)*u-(stand[1]-y)*v > across+1);
+    const model = makeSculpture(T,item,()=>0);
+    const bounds = new T.Box3();
+    for (const {geometry} of model.children) {
+      geometry.computeBoundingBox();
+      bounds.union(geometry.boundingBox);
+      assert.ok(geometry.attributes.normal.array.every(Number.isFinite));
+    }
+    const size = bounds.getSize(new T.Vector3()).multiplyScalar(12);
+    const dims = item.record.dimensions.match(/\d+(\.\d+)?/g).map(Number);
+    const actual = [size.y,size.x,size.z];
+    dims.forEach((value,i)=>assert.ok(Math.abs(value-actual[i])<.001,key));
+    assert.equal(bounds.min.y,0);
+    releaseSculpture(model);
+    const level = ([a,b]) => 20 + .03*(a-x) - .02*(b-y);
+    const graded = makeSculpture(T,item,level);
+    graded.updateMatrixWorld();
+    let feet = 0;
+    const low = Math.min(...graded.children.map(mesh =>
+      Math.min(...mesh.geometry.attributes.inches.array.filter((_,i)=>i%3===1))));
+    for (const mesh of graded.children) {
+      const {inches,position} = mesh.geometry.attributes;
+      for (let i=0;i<position.count;i++) if (inches.getY(i)===low) {
+        const p = mesh.localToWorld(new T.Vector3().fromBufferAttribute(position,i));
+        assert.ok(Math.abs(p.y-level([p.x,-p.z])-floor)<.00001,key);
+        feet++;
+      }
+    }
+    assert.ok(feet,key);
+    releaseSculpture(graded);
+  }
+});
+
+test("Spiral visitors face the bronze from outside the granite on desktop and phone", () => {
+  const boulder = items.find(i=>i.key==="CAC.97.02.1");
+  const model = makeSculpture(T,boulder,()=>0);
+  model.updateMatrixWorld();
+  const down = new T.Vector3(0,-1,0);
+  for (const key of ["CAC.97.02.1","CAC.97.02"]) for (const phone of [false,true]) {
+    const item = items.find(i=>i.key===key);
+    const stop = approach(item,phone,()=>true);
+    const feet = new T.Raycaster(new T.Vector3(stop.x,6,-stop.y),down);
+    assert.equal(feet.intersectObject(model,true).length,0);
+    const [x,y] = stop.focus;
+    const target = new T.Raycaster(new T.Vector3(x,6,-y),down);
+    assert.ok(target.intersectObject(model,true).length);
+  }
+  releaseSculpture(model);
+});
+
+test("Quake spans an open walking route and its pick, date, and teardown follow the layer", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async () => Response.json(data));
+  let when = null;
+  const scene = new T.Scene();
+  const art = await walkPublicArt(T,scene,{level:()=>0,street:()=>null,date:()=>when,labels:labelMaterials});
+  const item = art.find("CAC.15.03"), {x,y,u,v} = site(item);
+  assert.match(cardFor(item,data).note,/3D illustration/);
+  const group = art.group.getObjectByName("Public art studies");
+  art.visible = true;
+  art.update(x,y);
+  scene.updateMatrixWorld();
+  const model = group.children[0];
+  const up = new T.Raycaster(new T.Vector3(x,1,-y),new T.Vector3(0,1,0));
+  assert.equal(art.pick(up)[0],item);
+  assert.equal(art.pick(up,()=>1),null);
+  for (const d of [-4,0,4]) {
+    const ray = new T.Raycaster(new T.Vector3(x+u*d,6,-y+v*d),new T.Vector3(0,1,0));
+    assert.ok(ray.intersectObject(model,true)[0].distance>3);
+  }
+  let freed = 0;
+  for (const m of model.children) for (const resource of [m.geometry,m.material])
+    resource.addEventListener("dispose",()=>freed++);
+  when = new Date("2014-12-01T12:00:00Z");
+  art.update(x,y);
+  assert.equal(group.children.length,0);
+  assert.equal(freed,model.children.length*2);
+  when = null;
+  for (const off of [()=>art.reground(),()=>art.update(30000,30000),()=>art.look({geometry:true}),()=>{art.visible=false;}]) {
+    art.look({});
+    art.update(x,y);
+    assert.equal(group.children.length,1);
+    off();
+    assert.equal(group.children.length,0);
+  }
+});
+
+test("cast relief packs smooth high points and rough cavities into the same normal map", (t) => {
+  fakePage(t);
+  const size=64;
+  let scan=0;
+  // Synthetic raised ridge flanked by two recesses at four blur scales.
+  const canvas=()=>({getContext:()=>new Proxy(document.createElement("canvas").getContext("2d"),{
+    get(o,key) {
+      if(key!=="getImageData") return o[key];
+      return ()=>{
+        const data=new Uint8ClampedArray(4*size*size), radius=++scan;
+        if(radius<=4) for(let i=0;i<size*size;i++) {
+          const dist=Math.abs(i%size-32);
+          data[4*i]=dist<6 ? 237-radius*18 : dist<10 ? radius*14 : 96;
+        }
+        return {data};
+      };
+    }
+  })});
+  const steps=castBronze("h",size,seeded("h"),canvas);
+  let frame;
+  do frame=steps.next(); while(!frame.done);
+  const {color,normal}=frame.value, crest=4*(32*size+32), groove=crest+28;
+  assert.ok(normal[crest+3]>=66 && normal[crest+3]<102);
+  assert.ok(normal[groove+3]>normal[crest+3]+52);
+  assert.ok(color[crest]>color[groove]);
+  assert.ok(normal[crest-20]<128 && normal[crest+20]>128);
+});
+
+test("library settings follow grade, leave room for poems and disappear with the artwork", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  let when=null;
+  const level=([x,y])=>.02*x-.015*y;
+  const art=await walkPublicArt(T,new T.Scene(),{level,street:()=>null,date:()=>when,labels:labelMaterials});
+  const group=art.group.getObjectByName("Public art surroundings");
+  art.visible=true;
+  for(const id of ["030","031","036"]) {
+    const item=poem(id), slab=item.record.slab;
+    art.update(...slab.at);
+    group.updateMatrixWorld(true);
+    const setting=group.getObjectByName("Setting "+item.key);
+    assert.ok(setting?.getObjectByName(id==="030"?"bricks":id==="031"?"lamp":"details"));
+    const down = new T.Raycaster(new T.Vector3(slab.at[0],level(slab.at)+10,-slab.at[1]),new T.Vector3(0,-1,0));
+    assert.deepEqual(down.intersectObject(setting,true),[]);
+    let released=0;
+    for(const mesh of setting.children) {
+      const {position,uv}=mesh.geometry.attributes;
+      assert.equal(uv.count,position.count);
+      assert.ok(mesh.geometry.index.array.every(i=>i<position.count));
+      if (mesh.name==="details") assert.equal(mesh.geometry.attributes.color.count,position.count);
+      for(let i=0;i<position.count;i++) {
+        const p=mesh.localToWorld(new T.Vector3().fromBufferAttribute(position,i));
+        const rise=p.y-level([p.x,-p.z])-.39;
+        assert.ok(rise>-.25 && rise<4);
+        if(id==="036") assert.ok(Math.abs(position.getX(i))>slab.size[0]/2-.43);
+      }
+      for(const r of [mesh.geometry,mesh.material]) r.addEventListener("dispose",()=>released++);
+    }
+    when=new Date("2001-01-01T12:00:00Z");
+    art.update(...slab.at);
+    assert.equal(released,setting.children.length*2);
+    assert.ok(!setting.parent);
+    when=null;
+  }
+  art.update(...poem("030").record.slab.at);
+  art.visible=false;
+  assert.equal(group.children.length,0);
+});
+
+test("transmission is local to the curved polycarbonate at close range", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  const art=await walkPublicArt(T,new T.Scene(),{level:()=>0,street:()=>null,labels:labelMaterials});
+  art.visible=true;
+  const model=art.group.getObjectByName("Public art studies");
+  for(const key of ["CAC.17.02.1","CAC.17.02.2"]) {
+    const item=art.find(key),[x,y]=item.at;
+    art.update(x,y);
+    const parts=model.children.find(m=>m.children[0].userData.item===item).children;
+    const blue=parts.map(m=>m.material).filter(m=>m.isMeshPhysicalMaterial);
+    assert.equal(blue.length,1);
+    assert.ok(blue[0].clearcoat && blue[0].transmission);
+    art.update(x+64,y);
+    assert.equal(blue[0].transmission,0);
+    art.update(x,y);
+    assert.ok(blue[0].transmission);
+  }
+  art.look({geometry:true});
+  assert.equal(art.group.getObjectByName("Public art surroundings").children.length,0);
+});
+
+test("only the four garden spans of the library fence can be hidden", () => {
+  const group=new T.Group(), mat=new T.MeshBasicMaterial();
+  const line=[73388,-26967,73193,-26938,73267,-26517,73674,-26586];
+  drawPerimeters(group,{walls:[],fences:[[164,"FENCE",0,line]]},7318,-2675,{solid:{mat}});
+  assert.equal(group.children.length,2);
+  const a=group.children.find(mesh=>mesh.userData.libraryFrontage);
+  assert.ok(a && a.count);
+  // Project the centers of the bars onto the long Sixth Street segment.
+  const length=Math.hypot(7.4,42.1), m=new T.Matrix4();
+  for(const mesh of group.children) {
+    for(let i=0;i<mesh.count;i++) {
+      mesh.getMatrixAt(i,m);
+      const x=m.elements[12]-7319.3,y=-m.elements[14]+2693.8;
+      const along=(x*7.4+y*42.1)/length;
+      const across=(x*42.1-y*7.4)/length;
+      assert.equal(mesh===a,Math.abs(across)<.01 && along>-.01 && along<length*4/6-.01);
+    }
+    mesh.geometry.dispose();
+  }
+  mat.dispose();
+});
+
+test("the library grilles follow the selected sky even if the viewer stands still", async t => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  const art=await walkPublicArt(T,new T.Scene(),{level:()=>0,street:()=>null,labels:labelMaterials});
+  const at=poem("031").record.slab.at;
+  art.visible=true;
+  art.look({light:"blueHourEmber"});
+  art.update(...at);
+  const lamp=art.group.getObjectByName("lamp").material;
+  assert.ok(art.libraryGarden);
+  assert.equal(lamp.emissiveIntensity,1);
+  assert.ok(lamp.emissive.r>lamp.emissive.g && lamp.emissive.g>lamp.emissive.b);
+  for(const light of ["springAfterRain","day","morning","autumn"]) {
+    art.look({light,night:1});
+    assert.equal(lamp.emissiveIntensity,0);
+  }
+  art.look({light:"golden"});
+  assert.ok(lamp.emissiveIntensity>0 && lamp.emissiveIntensity<.2);
+  art.look({light:"rain"});
+  assert.equal(lamp.emissiveIntensity,1);
+  for(const light of ["live","time"]) for(const night of [0,.24,.63,1]) {
+    art.look({light,night});
+    assert.equal(lamp.emissiveIntensity,night);
+  }
+  art.update(0,0);
+  assert.ok(!art.libraryGarden);
+  art.update(...at);
+  assert.ok(art.libraryGarden);
+  art.visible=false;
+  assert.ok(!art.libraryGarden);
+});
+
+test("Sacramento Field paving joins on grade, reaches both foundations and unloads", async t => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  const level=([x,y])=>.032*x-.025*y;
+  const art=await walkPublicArt(T,new T.Scene(),{level,street:()=>null,labels:labelMaterials});
+  art.visible=true;
+  art.update(...art.find("CAC.17.02.1").at);
+  art.group.updateMatrixWorld(true);
+  const seams=[];
+  let resources=0,freed=0;
+  for(const side of [-1,1]) {
+    const key="CAC.17.02."+(side===-1?1:2);
+    const group=art.group.getObjectByName("Setting "+key);
+    const mesh=group.getObjectByName("asphalt");
+    const {position}=mesh.geometry.attributes;
+    const seam=[];
+    for(let i=0;i<position.count;i++) {
+      const p=mesh.localToWorld(new T.Vector3().fromBufferAttribute(position,i));
+      assert.ok(Math.abs(p.y-level([p.x,-p.z])-site(art.find(key)).floor)<.00001);
+      if(Math.abs(position.getX(i)-side*studies[key].halfPath)<.00001) seam.push(p);
+    }
+    assert.ok(seam.length>8);
+    seams.push(seam);
+    for(const x of [-2,2]) for(const z of [-1,.5,2,6]) {
+      const from=group.localToWorld(new T.Vector3(x,3,z));
+      const hits=new T.Raycaster(from,new T.Vector3(0,-1,0)).intersectObject(group,true);
+      const ground=hits.find(hit=>hit.object.name!=="shade");
+      assert.equal(ground.object.name,z<1?"details":"asphalt");
+      assert.ok(Math.abs(ground.point.y-level([from.x,-from.z])-.39)<.00001);
+    }
+    for(const child of group.children) for(const r of [child.geometry,child.material]) {
+      resources++;
+      r.addEventListener("dispose",()=>freed++);
+    }
+  }
+  for(const p of seams[0]) assert.ok(seams[1].some(q=>q.distanceTo(p)<.00001));
+  art.visible=false;
+  assert.equal(freed,resources);
+  assert.equal(art.group.getObjectByName("Public art surroundings").children.length,0);
+});
+
+test("the gate casting crowns the opening, flares over the piers and tapers at both tips", () => {
+  const model=makeSculpture(T,items.find(i=>i.key==="CAC.03.01a"),()=>0);
+  const casting=model.children.find(m=>m.material.customProgramCacheKey()==="art-casting");
+  const {inches}=casting.geometry.attributes;
+  function section(x) {
+    const ys=[];
+    for(let i=0;i<inches.count;i++) if(Math.abs(inches.getX(i)-x)<.6) ys.push(inches.getY(i));
+    assert.ok(ys.length);
+    const top=Math.max(...ys), bottom=Math.min(...ys);
+    return {top,bottom,depth:top-bottom};
+  }
+  const center=section(0);
+  for(const side of [-1,1]) {
+    const pier=section(side*31),tip=section(side*48);
+    assert.ok(center.top>pier.top && pier.top>tip.top);
+    assert.ok(center.bottom>pier.bottom+6 && tip.bottom>pier.bottom+3);
+    assert.ok(tip.depth<.5*pier.depth && center.depth<pier.depth);
+  }
+  let freed=0;
+  for(const r of [casting.material,casting.geometry]) r.addEventListener("dispose",()=>freed++);
+  releaseSculpture(model);
+  assert.equal(freed,2);
+});
+
 test("plain copy and quiet styles", () => {
   const css = read("viewer/public-art.css");
   assert.ok(!/border-left|gradient|text-shadow|box-shadow:[^n]/.test(css));
-  for (const file of ["viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
+  for (const file of ["viewer/public-art-sites.mjs", "viewer/public-art-models.mjs", "viewer/valve-reliefs.mjs", "viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
     assert.ok(!/[\u2013\u2014\r]/.test(read(file)), file);
   // Poems and City titles are quotations. Everything written here is plain.
   const quoted = new Set([...data.poems.flatMap((p) => [p.poem_text, p.title, p.author, p.location_description]),

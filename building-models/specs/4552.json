@@ -1,0 +1,958 @@
+{
+ "address": "7 Pleasant Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4552,
+ "lot": "104-84",
+ "building_id": "642-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762107.4650838606,
+   2957689.940034889
+  ],
+  "x_axis_deg": 51.445439448783624,
+  "z0_navd88_ft": 19.258491666666682
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6307.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:12:48 GMT",
+    "sha256": "c2a5ed046a1210acd394af915a85d0faa2c3f62feca2161e585be82dcdb790c8"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6307",
+    "exterior": [
+     [
+      "Style",
+      "VICTORIAN"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1955"
+     ],
+     [
+      "Year Built",
+      "1855"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 700,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.02,
+   "within_1ft": 0.996,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 700,
+   "covered": 1.0,
+   "median_ft": 0.39,
+   "bias_ft": 0.22,
+   "within_1ft": 0.883,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 950,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 46,
+   "guess": 7
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "7 Pleasant Pl",
+  "notes": [
+   "The photo shows house number 7 on the front. It was measured in a saved copy of an assessor photo, then entered in feet: https://housing.crschmidt.net/prop-images/6307.jpg (SHA-256 c2a5ed046a1210acd394af915a85d0faa2c3f62feca2161e585be82dcdb790c8, dated 07/18/2017 in the picture).",
+   "Leaves hide every roof corner, so the camera was solved outside the kit from 161 siding lines, 11 upright edges, the left and right wall corners, the back corner and the side door hood. The siding lines miss by a median of 0.4 px of 1600. The hood, whose place comes from the City porch outline and was not measured by the laser, lands about 12 px along the wall and under 1 px at its outer edge.",
+   "Check not used in the solution: the white board under the left roof slope lands at 21.8 ft where the laser roof is 23.6 ft on top at that point, which leaves the depth of a roof edge and board.",
+   "The front roof is one gable. The draft had split it and made a chimney of its back end; those laser points lie on the roof slopes.",
+   "Laser points 3 ft above the flat rear roof form an L along its left front corner. They are drawn as a railing, not as the solid chimney in the draft."
+  ],
+  "unresolved": [
+   "No photo shows the left and back walls or the rear wings. They are drawn plain, not seen to be blank.",
+   "Positions along the right wall are read at a steep angle and could be off by 1 to 2 ft. The side door under the hood is a guess; leaves and the date stamp hide it.",
+   "The photo cuts off below about 4 ft. The sills of the ground floor windows, the bottom of the front door and the steps are estimates.",
+   "The top edges of the upper front windows and most of the attic window are behind leaves."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.4,
+    9.0,
+    19.2
+   ],
+   "A.fr": [
+    -25.4,
+    -5.0,
+    26.1
+   ],
+   "A.bl": [
+    6.4,
+    9.0,
+    19.2
+   ],
+   "A.br": [
+    6.4,
+    -5.0,
+    26.1
+   ],
+   "A.r0": [
+    -25.4,
+    -2.4,
+    27.8
+   ],
+   "A.r1": [
+    6.4,
+    -2.4,
+    27.8
+   ],
+   "B.fl": [
+    6.4,
+    9.0,
+    20.5
+   ],
+   "B.fr": [
+    6.4,
+    -5.0,
+    20.5
+   ],
+   "B.bl": [
+    27.6,
+    9.0,
+    20.5
+   ],
+   "B.br": [
+    27.6,
+    -5.0,
+    20.5
+   ],
+   "C.fl": [
+    -25.4,
+    -5.0,
+    25.3
+   ],
+   "C.fr": [
+    -25.4,
+    -13.0,
+    20.1
+   ],
+   "C.bl": [
+    7.1,
+    -5.0,
+    25.3
+   ],
+   "C.br": [
+    7.1,
+    -13.0,
+    20.1
+   ],
+   "C.r0": [
+    -25.4,
+    -5.6,
+    25.7
+   ],
+   "C.r1": [
+    7.1,
+    -5.6,
+    25.7
+   ],
+   "D.fl": [
+    13.6,
+    14.0,
+    19.1
+   ],
+   "D.fr": [
+    13.6,
+    9.0,
+    19.9
+   ],
+   "D.bl": [
+    27.6,
+    14.0,
+    19.1
+   ],
+   "D.br": [
+    27.6,
+    9.0,
+    19.9
+   ],
+   "c1.fl": [
+    6.0,
+    2.8,
+    27.5
+   ],
+   "c1.fr": [
+    6.0,
+    -3.3,
+    27.5
+   ],
+   "c1.bl": [
+    7.9,
+    2.8,
+    27.5
+   ],
+   "c1.br": [
+    7.9,
+    -3.3,
+    27.5
+   ],
+   "c2.fl": [
+    13.9,
+    12.7,
+    23.8
+   ],
+   "c2.fr": [
+    13.9,
+    9.0,
+    23.8
+   ],
+   "c2.bl": [
+    18.3,
+    12.7,
+    23.8
+   ],
+   "c2.br": [
+    18.3,
+    9.0,
+    23.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.3,
+     6.6,
+     -12.6,
+     7.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.756,
+       26.04
+      ],
+      [
+       0,
+       0.774,
+       30.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0.9,
+     1.5,
+     1.2
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "link",
+    "area": [
+     6.3,
+     14.2,
+     -4.5,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.013,
+       -0.179,
+       19.89
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0.7,
+     0.7
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     13.9,
+     27.1,
+     -4.5,
+     13.3
+    ],
+    "top": 20.55,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof rail 1",
+    "line": [
+     [
+      14.3,
+      8.8,
+      20.15
+     ],
+     [
+      14.3,
+      12.4,
+      20.15
+     ]
+    ],
+    "h": 3.55,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof rail 2",
+    "line": [
+     [
+      14.3,
+      12.4,
+      20.15
+     ],
+     [
+      18.4,
+      12.4,
+      20.15
+     ]
+    ],
+    "h": 3.55,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -24.400000000000002,
+     -23.5,
+     6.6,
+     7.6
+    ],
+    "z": [
+     "ground",
+     19.3
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -24.42,
+     -23.3,
+     -12.72,
+     -11.7
+    ],
+    "z": [
+     "ground",
+     19.6
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "gable board",
+    "area": [
+     -24.400000000000002,
+     -24.2,
+     -12.5,
+     7.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.756,
+       25.55
+      ],
+      [
+       0,
+       0.774,
+       29.62
+      ]
+     ]
+    },
+    "thick": 0.95,
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze right",
+    "area": [
+     -24.3,
+     6.55,
+     -12.72,
+     -12.5
+    ],
+    "z": [
+     18.6,
+     19.6
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window low right",
+    "wall": "front",
+    "at": -24.3,
+    "box": [
+     -7.75,
+     -3.93,
+     2.6,
+     8.95
+    ],
+    "from": "photo",
+    "note": "bottom edge is below the photo"
+   },
+   {
+    "type": "block",
+    "name": "front window low right crown",
+    "area": [
+     -25.0,
+     -24.25,
+     -8.2,
+     -3.4
+    ],
+    "z": [
+     9.3,
+     9.85
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front window low right dentils",
+    "area": [
+     -24.650000000000002,
+     -24.25,
+     -7.75,
+     -3.93
+    ],
+    "z": [
+     8.9,
+     9.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window up left",
+    "wall": "front",
+    "at": -24.3,
+    "box": [
+     0.25,
+     3.85,
+     13.8,
+     18.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window up right",
+    "wall": "front",
+    "at": -24.3,
+    "box": [
+     -7.75,
+     -3.9,
+     13.4,
+     18.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window attic",
+    "wall": "front",
+    "at": -24.3,
+    "box": [
+     -4.4,
+     -1.65,
+     20.7,
+     23.7
+    ],
+    "from": "photo",
+    "note": "mostly behind leaves"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -24.3,
+    "box": [
+     2.25,
+     4.95,
+     1.3,
+     7.95
+    ],
+    "glass_from": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround right",
+    "area": [
+     -24.42,
+     -24.25,
+     0.05,
+     1.85
+    ],
+    "z": [
+     1.0,
+     9.0
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door surround left",
+    "area": [
+     -24.42,
+     -24.25,
+     5.35,
+     6.7
+    ],
+    "z": [
+     1.0,
+     9.0
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frieze",
+    "area": [
+     -24.44,
+     -24.25,
+     0.05,
+     5.9
+    ],
+    "z": [
+     8.35,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -25.3,
+     -24.25,
+     -0.45,
+     6.2
+    ],
+    "z": [
+     9.95,
+     10.45
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door corbel left",
+    "area": [
+     -25.05,
+     -24.25,
+     0.35000000000000003,
+     0.75
+    ],
+    "z": [
+     8.9,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door corbel left foot",
+    "area": [
+     -24.7,
+     -24.25,
+     0.35000000000000003,
+     0.75
+    ],
+    "z": [
+     8.1,
+     9.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door corbel right",
+    "area": [
+     -25.05,
+     -24.25,
+     4.95,
+     5.3500000000000005
+    ],
+    "z": [
+     8.9,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door corbel right foot",
+    "area": [
+     -24.7,
+     -24.25,
+     4.95,
+     5.3500000000000005
+    ],
+    "z": [
+     8.1,
+     9.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front downpipe",
+    "area": [
+     -24.5,
+     -24.28,
+     -9.55,
+     -9.05
+    ],
+    "z": [
+     "ground",
+     21
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window low front",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     -18.0,
+     -14.2,
+     2.6,
+     9.6
+    ],
+    "from": "photo",
+    "note": "bottom edge is below the photo"
+   },
+   {
+    "type": "window",
+    "name": "right window up front",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     -17.8,
+     -14.1,
+     12.9,
+     18.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window up back",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     -2.3,
+     1.6,
+     12.9,
+     18.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window low back",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     -2.1,
+     1.7,
+     3.9,
+     9.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     -7.0,
+     -4.2,
+     1.3,
+     7.9
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side hood",
+    "area": [
+     -8.6,
+     -2.6,
+     -15.5,
+     -12.5
+    ],
+    "z": [
+     9.4,
+     10.75
+    ],
+    "material": "board",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2,
+       13.15
+      ]
+     ]
+    }
+   },
+   {
+    "type": "coping",
+    "name": "side hood roof",
+    "area": [
+     -8.75,
+     -2.45,
+     -15.65,
+     -12.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2,
+       13.33
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side hood bracket 1 post",
+    "area": [
+     -8.450000000000001,
+     -8.15,
+     -12.95,
+     -12.55
+    ],
+    "z": [
+     7.9,
+     9.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side hood bracket 1 arm",
+    "area": [
+     -8.450000000000001,
+     -8.15,
+     -14.6,
+     -12.8
+    ],
+    "z": [
+     8.7,
+     9.5
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       9.45
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "side hood bracket 2 post",
+    "area": [
+     -3.05,
+     -2.75,
+     -12.95,
+     -12.55
+    ],
+    "z": [
+     7.9,
+     9.5
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side hood bracket 2 arm",
+    "area": [
+     -3.05,
+     -2.75,
+     -14.6,
+     -12.8
+    ],
+    "z": [
+     8.7,
+     9.5
+    ],
+    "material": "trim",
+    "from": "guess",
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       9.45
+      ]
+     ]
+    }
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.3,
+    "z": 1.25,
+    "span": [
+     1.6,
+     5.6
+    ],
+    "count": 2,
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "wall": "right",
+    "at": -12.6,
+    "z": 1.25,
+    "span": [
+     -7.6,
+     -3.6
+    ],
+    "count": 2,
+    "material": "stone",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e0cb86",
+   "trim": "#8ba3dc",
+   "frame": "#e4e6ea",
+   "door": "#3a3d42",
+   "roof": "#6b6a6c",
+   "board": "#cfcfcb",
+   "stone": "#a9a6a0"
+  },
+  "blank": [
+   "left A",
+   "back A",
+   "left B",
+   "back B",
+   "right B",
+   "left link",
+   "right link"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

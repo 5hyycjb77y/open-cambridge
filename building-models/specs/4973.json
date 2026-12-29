@@ -1,0 +1,1621 @@
+{
+ "address": "98 Howard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4973,
+ "lot": "123-86",
+ "building_id": "578-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761308.873943073,
+   2958950.0406824783
+  ],
+  "x_axis_deg": 5.505941641310188,
+  "z0_navd88_ft": 7.742766666666712
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9530.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:11:38 GMT",
+    "sha256": "0157e5ed04da2ef9f0c9eaa5729b4c3f12a0537297df076f5dcc4f8edf63e001"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9530.jpg",
+    "taken": "2016-04-13",
+    "server_date": "Wed, 24 Feb 2021 17:42:37 GMT",
+    "sha256": "b851e43e343b105d12d44475118267c4a79a69f99c8e737150d3fa313d95b042"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9530",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1409"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 506,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.04,
+   "within_1ft": 0.947,
+   "over_3ft": 0.045,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 506,
+   "covered": 1.0,
+   "median_ft": 0.47,
+   "bias_ft": 0.44,
+   "within_1ft": 0.885,
+   "over_3ft": 0.045
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 662,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 73,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3139665605652513,
+    -0.7108783651849334,
+    0.8198045263237407,
+    -42.50607690970682,
+    -21.994098588380254,
+    6.173378849925126,
+    1331.246313910468
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.688900823137525,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "98 Howard St",
+  "notes": [
+   "98 Howard St: a small gabled house with unequal eaves, about 21.3 ft on the left and 18.6 ft on the right in the laser, and the photos show the same uneven gable. Both photos show it; the house number 98 is on the front. Nine points (gable tip, both front eaves, the far right eave, the bay roof and the dormer roof) land within 3 to 21 px of 1600.",
+   "The second photo (https://housing.crschmidt.net/cambma-images-2021/9530.jpg, 04/13/2016, SHA-256 b851e43e343b105d12d44475118267c4a79a69f99c8e737150d3fa313d95b042) gave a separate camera, missing by 2 to 8 px of 1024. It was used for the left side, the flue and the left half of the bay. Front windows measured in the two photos agree within about 0.4 ft.",
+   "The front wall is placed at the City outline, 0.9 ft behind the edge of the roof, since that is where the two cameras agree.",
+   "The bracketed wood trellis on the right wall is in the first photo, and laser points near 11.8 ft match it.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9530.jpg (SHA-256 0157e5ed04da2ef9f0c9eaa5729b4c3f12a0537297df076f5dcc4f8edf63e001, date unknown), corners missed by a median 5.7 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the back or the two rear wings: their shapes come from the laser and the City outline, and their windows are guesses. The right side of the rear wings is left plain because it is unseen, not known to be blank.",
+   "The low roof along the right side of the rear wings is in the laser but not on the City outline. It is modeled as an open lean-to; its posts are guesses.",
+   "The left front eave point is 21 px off. The rake boards stand a little above the roof the laser measures.",
+   "White pipes and a heat pump beside the left wall are not modeled, and the trellis arm count is approximate. A small part of the left wall behind the flue is hidden."
+  ],
+  "colors": {
+   "wood": "#7a3a40",
+   "trim": "#527884",
+   "teal": "#527884",
+   "frame": "#3a4448",
+   "door": "#3f6a78",
+   "green": "#5d7f68",
+   "roof": "#6a5a56",
+   "trellis": "#4a332e",
+   "concrete": "#8d8b88",
+   "metal": "#b9bcbe"
+  },
+  "paint": [],
+  "blank": [
+   "front main",
+   "right main",
+   "left main",
+   "front front bay",
+   "right side dormer",
+   "left side dormer",
+   "front side dormer",
+   "back side dormer",
+   "right rear wing high",
+   "right rear wing low"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      512,
+      0,
+      -19.5,
+      1.75,
+      26.0
+     ],
+     [
+      318,
+      209,
+      -19.5,
+      9.4,
+      21.5
+     ],
+     [
+      964,
+      129,
+      -19.5,
+      -11.0,
+      18.95
+     ],
+     [
+      1301,
+      457,
+      9.8,
+      -11.1,
+      18.5
+     ],
+     [
+      564,
+      567,
+      -22.2,
+      -3.0,
+      10.3
+     ],
+     [
+      373,
+      598,
+      -22.3,
+      2.7,
+      10.3
+     ],
+     [
+      767,
+      578,
+      -19.2,
+      -5.9,
+      10.5
+     ],
+     [
+      1169,
+      142,
+      -7.6,
+      -11.5,
+      23.75
+     ],
+     [
+      1247,
+      251,
+      2.2,
+      -11.5,
+      23.75
+     ]
+    ],
+    "edges": [
+     [
+      353,
+      246,
+      322,
+      985,
+      -18.6,
+      8.7
+     ],
+     [
+      932,
+      197,
+      939,
+      1058,
+      -18.6,
+      -10
+     ],
+     [
+      1266,
+      480,
+      1282,
+      812,
+      8.8,
+      -10
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "from": "laser",
+    "area": [
+     -18.6,
+     9.0,
+     -10.0,
+     8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.603,
+       26.95
+      ],
+      [
+       0,
+       0.586,
+       24.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.8,
+     1.0,
+     1.25
+    ],
+    "thick": 0.4
+   },
+   {
+    "type": "coping",
+    "name": "front rake left",
+    "from": "photo",
+    "area": [
+     -19.55,
+     -19.150000000000002,
+     1.72,
+     9.700000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.603,
+       26.7
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "teal"
+   },
+   {
+    "type": "coping",
+    "name": "front rake right",
+    "from": "photo",
+    "area": [
+     -19.55,
+     -19.150000000000002,
+     -11.15,
+     1.75
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.586,
+       24.7
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "teal"
+   },
+   {
+    "type": "mass",
+    "name": "side dormer",
+    "from": "laser",
+    "area": [
+     -6.7,
+     1.2,
+     -9.7,
+     1.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.152,
+       25.47
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     1.0,
+     -0.1,
+     1.9
+    ],
+    "base": 17.5,
+    "thick": 0.3
+   },
+   {
+    "type": "brackets",
+    "name": "side dormer rafter tails",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "span": [
+     -7.2,
+     1.7
+    ],
+    "every": 1.1,
+    "out": 1.75,
+    "width": 0.22,
+    "z": [
+     23.05,
+     23.55
+    ],
+    "material": "teal"
+   },
+   {
+    "type": "window",
+    "name": "side dormer window band",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "box": [
+     -6.1,
+     0.6,
+     20.1,
+     23.1
+    ],
+    "panes": 4,
+    "style": "casement"
+   },
+   {
+    "type": "mass",
+    "name": "front bay",
+    "from": "photo",
+    "area": [
+     [
+      -18.3,
+      4.3
+     ],
+     [
+      -18.6,
+      4.3
+     ],
+     [
+      -21,
+      2.5
+     ],
+     [
+      -21,
+      -2.4
+     ],
+     [
+      -18.6,
+      -4.7
+     ],
+     [
+      -18.3,
+      -4.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.14,
+       0,
+       13.4
+      ]
+     ]
+    },
+    "material": "teal",
+    "roof": "green",
+    "overhang": 1.0,
+    "thick": 0.45
+   },
+   {
+    "type": "block",
+    "name": "front bay sill",
+    "from": "photo",
+    "area": [
+     [
+      -18.1,
+      4.5
+     ],
+     [
+      -18.1,
+      -4.9
+     ],
+     [
+      -18.68,
+      -4.9
+     ],
+     [
+      -21.2,
+      -2.49
+     ],
+     [
+      -21.2,
+      2.6
+     ],
+     [
+      -18.67,
+      4.5
+     ]
+    ],
+    "z": [
+     2.75,
+     3.0
+    ],
+    "material": "teal"
+   },
+   {
+    "type": "window",
+    "name": "front bay window",
+    "from": "photo",
+    "wall": "front",
+    "at": -21,
+    "box": [
+     -1.65,
+     1.65,
+     3.05,
+     8.4
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.05,
+     1.05,
+     3.05,
+     8.4
+    ],
+    "turn": [
+     -19.8,
+     3.4,
+     -53.13
+    ],
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "front bay right window",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.05,
+     1.05,
+     3.05,
+     8.4
+    ],
+    "turn": [
+     -19.8,
+     -3.55,
+     -313.781
+    ],
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "front attic window",
+    "from": "photo",
+    "wall": "front",
+    "at": -18.6,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     479,
+     98,
+     566,
+     261
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front upper window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": -18.6,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     564,
+     283,
+     662,
+     465
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front upper window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": -18.6,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     764,
+     222,
+     890,
+     428
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right upper window",
+    "from": "photo",
+    "wall": "right",
+    "at": -10.0,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     1031,
+     273,
+     1086,
+     517
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right lower window",
+    "from": "photo",
+    "wall": "right",
+    "at": -10.0,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     1034,
+     657,
+     1088,
+     896
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right rear lower window",
+    "from": "photo",
+    "wall": "right",
+    "at": -10.0,
+    "box": [
+     3.5,
+     6.1,
+     3.4,
+     8.7
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "right rear upper window",
+    "from": "photo",
+    "wall": "right",
+    "at": -10.0,
+    "box": [
+     6.5,
+     8.3,
+     15.4,
+     17.5
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "both": true
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "from": "photo",
+    "wall": "right",
+    "at": -10.0,
+    "box": [
+     -7.1,
+     -4.8,
+     0.9,
+     8.0
+    ],
+    "glass_from": 0.5
+   },
+   {
+    "type": "block",
+    "name": "side door step",
+    "from": "photo",
+    "area": [
+     -8.2,
+     -3.6,
+     -12.0,
+     -9.9
+    ],
+    "z": [
+     "ground",
+     0.8
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "window",
+    "name": "left upper window",
+    "from": "photo",
+    "wall": "left",
+    "at": 8.8,
+    "box": [
+     -2.0,
+     0.5,
+     13.1,
+     18.5
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left lower window 1",
+    "from": "photo",
+    "wall": "left",
+    "at": 8.8,
+    "box": [
+     -1.0,
+     1.2,
+     4.7,
+     8.8
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left lower window 2",
+    "from": "photo",
+    "wall": "left",
+    "at": 8.8,
+    "box": [
+     2.0,
+     4.1,
+     6.7,
+     8.8
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front left corner board",
+    "from": "photo",
+    "area": [
+     -18.720000000000002,
+     -18.200000000000003,
+     8.3,
+     8.88
+    ],
+    "z": [
+     "ground",
+     20.6
+    ],
+    "material": "teal"
+   },
+   {
+    "type": "block",
+    "name": "front right corner board",
+    "from": "photo",
+    "area": [
+     -18.720000000000002,
+     -18.200000000000003,
+     -10.08,
+     -9.5
+    ],
+    "z": [
+     "ground",
+     18.6
+    ],
+    "material": "teal"
+   },
+   {
+    "type": "block",
+    "name": "rear right corner board",
+    "from": "photo",
+    "area": [
+     8.6,
+     9.08,
+     -10.08,
+     -9.6
+    ],
+    "z": [
+     "ground",
+     18.6
+    ],
+    "material": "teal"
+   },
+   {
+    "type": "block",
+    "name": "trellis post 1",
+    "from": "photo",
+    "area": [
+     -16.88,
+     -16.52,
+     -10.35,
+     -9.9
+    ],
+    "z": [
+     8.6,
+     12.4
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis arm 1",
+    "from": "photo",
+    "area": [
+     -16.849999999999998,
+     -16.55,
+     -13.0,
+     -9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       15.35
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis brace 1",
+    "from": "photo",
+    "area": [
+     -16.82,
+     -16.58,
+     -12.4,
+     -10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2,
+       -3.1
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis post 2",
+    "from": "photo",
+    "area": [
+     -13.28,
+     -12.92,
+     -10.35,
+     -9.9
+    ],
+    "z": [
+     8.6,
+     12.4
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis arm 2",
+    "from": "photo",
+    "area": [
+     -13.25,
+     -12.95,
+     -13.0,
+     -9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       15.35
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis brace 2",
+    "from": "photo",
+    "area": [
+     -13.219999999999999,
+     -12.98,
+     -12.4,
+     -10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2,
+       -3.1
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis post 3",
+    "from": "photo",
+    "area": [
+     -9.58,
+     -9.22,
+     -10.35,
+     -9.9
+    ],
+    "z": [
+     8.6,
+     12.4
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis arm 3",
+    "from": "photo",
+    "area": [
+     -9.55,
+     -9.25,
+     -13.0,
+     -9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       15.35
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis brace 3",
+    "from": "photo",
+    "area": [
+     -9.52,
+     -9.280000000000001,
+     -12.4,
+     -10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2,
+       -3.1
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis post 4",
+    "from": "photo",
+    "area": [
+     -5.88,
+     -5.5200000000000005,
+     -10.35,
+     -9.9
+    ],
+    "z": [
+     8.6,
+     12.4
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis arm 4",
+    "from": "photo",
+    "area": [
+     -5.8500000000000005,
+     -5.55,
+     -13.0,
+     -9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       15.35
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis brace 4",
+    "from": "photo",
+    "area": [
+     -5.82,
+     -5.58,
+     -12.4,
+     -10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2,
+       -3.1
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis post 5",
+    "from": "photo",
+    "area": [
+     -2.18,
+     -1.82,
+     -10.35,
+     -9.9
+    ],
+    "z": [
+     8.6,
+     12.4
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis arm 5",
+    "from": "photo",
+    "area": [
+     -2.15,
+     -1.85,
+     -13.0,
+     -9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       15.35
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "trellis"
+   },
+   {
+    "type": "coping",
+    "name": "trellis brace 5",
+    "from": "photo",
+    "area": [
+     -2.12,
+     -1.88,
+     -12.4,
+     -10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2,
+       -3.1
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis rail 1",
+    "from": "photo",
+    "area": [
+     -17.2,
+     -1.5,
+     -12.819999999999999,
+     -12.58
+    ],
+    "z": [
+     11.39,
+     11.740000000000002
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis rail 2",
+    "from": "photo",
+    "area": [
+     -17.2,
+     -1.5,
+     -11.62,
+     -11.38
+    ],
+    "z": [
+     11.75,
+     12.100000000000001
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "block",
+    "name": "trellis rail 3",
+    "from": "photo",
+    "area": [
+     -17.2,
+     -1.5,
+     -10.719999999999999,
+     -10.48
+    ],
+    "z": [
+     12.02,
+     12.370000000000001
+    ],
+    "material": "trellis"
+   },
+   {
+    "type": "column",
+    "name": "flue lower",
+    "from": "photo",
+    "at": [
+     [
+      -11.2,
+      9.05
+     ]
+    ],
+    "z": [
+     1.0,
+     20.4
+    ],
+    "d": 0.55,
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "flue elbow",
+    "from": "photo",
+    "area": [
+     -11.45,
+     -10.95,
+     8.9,
+     10.5
+    ],
+    "z": [
+     19.7,
+     20.2
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "flue upper",
+    "from": "laser",
+    "at": [
+     [
+      -11.2,
+      10.2
+     ]
+    ],
+    "z": [
+     19.8,
+     28.1
+    ],
+    "d": 0.6,
+    "material": "metal"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing high",
+    "from": "laser",
+    "area": [
+     8.6,
+     15.8,
+     -4.1,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.509,
+       0,
+       24.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.6,
+     0.6
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "rear wing low",
+    "from": "laser",
+    "area": [
+     15.5,
+     23.5,
+     -4.1,
+     7.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.52,
+       13.75
+      ],
+      [
+       0,
+       0.506,
+       14.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.7,
+     0.8,
+     0.5
+    ]
+   },
+   {
+    "type": "coping",
+    "name": "rear side lean-to roof",
+    "from": "laser",
+    "area": [
+     9.6,
+     23.0,
+     -7.8,
+     -4.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.34,
+       10.85
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof"
+   },
+   {
+    "type": "column",
+    "name": "rear side lean-to posts",
+    "from": "guess",
+    "at": [
+     [
+      10.0,
+      -7.4
+     ],
+     [
+      16.3,
+      -7.4
+     ],
+     [
+      22.6,
+      -7.4
+     ]
+    ],
+    "z": [
+     -0.5,
+     8.1
+    ],
+    "d": 0.4,
+    "square": true,
+    "material": "teal"
+   },
+   {
+    "type": "fill",
+    "name": "back main 0",
+    "wall": "back",
+    "at": 9.0,
+    "centers": [
+     -7.0
+    ],
+    "width": 3.1,
+    "z": [
+     3.6,
+     8.7
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "back main 1",
+    "wall": "back",
+    "at": 9.0,
+    "centers": [
+     -7.0
+    ],
+    "width": 3.3,
+    "z": [
+     13.3,
+     18.4
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "left rear wing high 2",
+    "wall": "left",
+    "at": 7.4,
+    "centers": [
+     12.4
+    ],
+    "width": 3.1,
+    "z": [
+     3.6,
+     8.7
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "back rear wing low 3",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     1.2
+    ],
+    "width": 3.1,
+    "z": [
+     3.6,
+     8.7
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "left rear wing low 4",
+    "wall": "left",
+    "at": 7.6,
+    "centers": [
+     18.5
+    ],
+    "width": 3.1,
+    "z": [
+     3.6,
+     8.7
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -18.7,
+    9.3,
+    21.5
+   ],
+   "A.fr": [
+    -18.7,
+    -10.7,
+    18.5
+   ],
+   "A.bl": [
+    -8.6,
+    9.3,
+    21.5
+   ],
+   "A.br": [
+    -8.6,
+    -10.7,
+    18.5
+   ],
+   "A.r0": [
+    -18.7,
+    2.1,
+    25.7
+   ],
+   "A.r1": [
+    -8.6,
+    2.1,
+    25.7
+   ],
+   "B.fl": [
+    -8.6,
+    9.3,
+    22.2
+   ],
+   "B.fr": [
+    -8.6,
+    -10.7,
+    22.8
+   ],
+   "B.bl": [
+    -1.9,
+    9.3,
+    22.2
+   ],
+   "B.br": [
+    -1.9,
+    -10.7,
+    22.8
+   ],
+   "B.r0": [
+    -5.3,
+    -3.2,
+    25.7
+   ],
+   "B.r1": [
+    -5.3,
+    0.8,
+    25.6
+   ],
+   "C.fl": [
+    -1.9,
+    9.3,
+    21.4
+   ],
+   "C.fr": [
+    -1.9,
+    -10.7,
+    19.0
+   ],
+   "C.bl": [
+    9.3,
+    9.3,
+    21.4
+   ],
+   "C.br": [
+    9.3,
+    -10.7,
+    19.0
+   ],
+   "C.r0": [
+    -1.9,
+    1.6,
+    25.8
+   ],
+   "C.r1": [
+    9.3,
+    1.6,
+    25.8
+   ],
+   "D.fl": [
+    9.3,
+    8.3,
+    19.5
+   ],
+   "D.fr": [
+    9.3,
+    -4.7,
+    19.5
+   ],
+   "D.bl": [
+    15.3,
+    8.3,
+    16.6
+   ],
+   "D.br": [
+    15.3,
+    -4.7,
+    16.6
+   ],
+   "D.r0": [
+    9.8,
+    -4.7,
+    19.7
+   ],
+   "D.r1": [
+    9.8,
+    8.3,
+    19.7
+   ],
+   "E.fl": [
+    15.3,
+    8.3,
+    9.4
+   ],
+   "E.fr": [
+    15.3,
+    -4.7,
+    11.9
+   ],
+   "E.bl": [
+    24.3,
+    8.3,
+    9.4
+   ],
+   "E.br": [
+    24.3,
+    -4.7,
+    11.9
+   ],
+   "E.r0": [
+    15.3,
+    -0.6,
+    13.8
+   ],
+   "E.r1": [
+    24.3,
+    -0.6,
+    13.8
+   ],
+   "d1.fl": [
+    -2.1,
+    -2.2,
+    25.0
+   ],
+   "d1.fr": [
+    -2.1,
+    -10.0,
+    23.9
+   ],
+   "d1.bl": [
+    1.8,
+    -2.2,
+    25.0
+   ],
+   "d1.br": [
+    1.8,
+    -10.0,
+    23.9
+   ]
+  }
+ }
+}

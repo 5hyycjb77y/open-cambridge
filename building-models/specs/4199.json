@@ -1,0 +1,826 @@
+{
+ "address": "12 Lopez St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4199,
+ "lot": "94-177",
+ "building_id": "684-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763008.4861201856,
+   2956868.221412849
+  ],
+  "x_axis_deg": -128.26160757536536,
+  "z0_navd88_ft": 8.891058333333453
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/188487.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:15:40 GMT",
+    "sha256": "1fb5fe3bfd30c2117048dbdf188b224e099052ae63924ef6a2275b7d61291b67"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/188487",
+    "exterior": [
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "990"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 304,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.03,
+   "within_1ft": 0.934,
+   "over_3ft": 0.059,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 304,
+   "covered": 1.0,
+   "median_ft": 0.6,
+   "bias_ft": 0.56,
+   "within_1ft": 0.898,
+   "over_3ft": 0.102
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1054,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 44
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "12 Lopez St",
+  "notes": [
+   "From https://housing.crschmidt.net/prop-images/188487.jpg (SHA-256 1fb5fe3bfd30c2117048dbdf188b224e099052ae63924ef6a2275b7d61291b67, date unknown). The two doors read 10 and 12, and a step reads 12A. The white house at the right of the photo is 14 Lopez St; the dark shingled house at the left is 119 Brookline St.",
+   "The camera was solved outside the kit, with lens distortion, from 41 siding lines of this house, 88 siding and shingle lines of its two neighbors, and the neighbors' corners in the City footprints and the laser. This house's siding fits to 0.2 px of 1600 and its left corner to 1 px. The neighbors' eave tips miss by up to 13 px. The stair edges, which were not used, land within half a foot of the City's stair outline.",
+   "The roof is nearly flat, falling about 2 ft from front to back. Laser returns from it are sparse, but they fit one plane within a tenth of a foot. The draft's small rear hipped roof was a raised deck and its railing."
+  ],
+  "unresolved": [
+   "The side and rear walls are unseen, not known to be blank.",
+   "The house at 14 Lopez St hides the front to the right of y = -8.5. Three openings there show only their near edge, so their widths are guesses, and more openings may be hidden.",
+   "A tree covers the left edge of door 10 and part of the windows beside it.",
+   "The foundation color and the rear decks' look are guesses. The decks' heights are from the laser."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    -1.1,
+    23.3
+   ],
+   "A.fr": [
+    -17.0,
+    -20.3,
+    23.3
+   ],
+   "A.bl": [
+    12.0,
+    -1.1,
+    22.3
+   ],
+   "A.br": [
+    12.0,
+    -20.3,
+    22.3
+   ],
+   "B.fl": [
+    -17.0,
+    18.2,
+    23.0
+   ],
+   "B.fr": [
+    -17.0,
+    -1.1,
+    23.0
+   ],
+   "B.bl": [
+    12.0,
+    18.2,
+    22.3
+   ],
+   "B.br": [
+    12.0,
+    -1.1,
+    22.3
+   ],
+   "C.fl": [
+    12.0,
+    16.7,
+    20.3
+   ],
+   "C.fr": [
+    12.0,
+    4.2,
+    20.3
+   ],
+   "C.bl": [
+    21.5,
+    16.7,
+    5.2
+   ],
+   "C.br": [
+    21.5,
+    4.2,
+    5.2
+   ],
+   "C.r0": [
+    13.4,
+    5.8,
+    23.6
+   ],
+   "C.r1": [
+    13.4,
+    15.1,
+    23.6
+   ],
+   "c1.fl": [
+    14.8,
+    6.4,
+    22.1
+   ],
+   "c1.fr": [
+    14.8,
+    4.4,
+    22.1
+   ],
+   "c1.bl": [
+    17.2,
+    6.4,
+    22.1
+   ],
+   "c1.br": [
+    17.2,
+    4.4,
+    22.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.25,
+     12.3,
+     -19.6,
+     17.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.07,
+       0,
+       23.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.2,
+     0.25,
+     0.25
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     12.0,
+     16.4,
+     -7.5,
+     5.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.09,
+       0,
+       23.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front cornice",
+    "area": [
+     -17.0,
+     -16.15,
+     -19.8,
+     17.6
+    ],
+    "z": [
+     23.0,
+     24.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board",
+    "area": [
+     -16.35,
+     -15.85,
+     16.75,
+     17.5
+    ],
+    "z": [
+     4.7,
+     23.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "ground window 1",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     12.1,
+     14.1,
+     8.2,
+     12.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "ground window 2",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     6.7,
+     8.7,
+     8.2,
+     12.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "ground window 3",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     -9.0,
+     -6.9,
+     8.2,
+     12.4
+    ],
+    "from": "photo",
+    "note": "only its near edge shows"
+   },
+   {
+    "type": "window",
+    "name": "upper window 1",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     12.1,
+     14.0,
+     17.4,
+     21.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window 2",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     6.4,
+     8.3,
+     17.4,
+     21.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window 3",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     -8.9,
+     -7.0,
+     17.4,
+     21.2
+    ],
+    "from": "photo",
+    "note": "only its near half shows"
+   },
+   {
+    "type": "window",
+    "name": "basement window",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     -9.2,
+     -7.0,
+     2.9,
+     4.4
+    ],
+    "from": "photo",
+    "note": "only its near half shows"
+   },
+   {
+    "type": "door",
+    "name": "door 10",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     -0.2,
+     2.3,
+     6.3,
+     12.7
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 12",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     -3.6,
+     -1.1,
+     6.3,
+     12.7
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door panel",
+    "area": [
+     -16.37,
+     -16.2,
+     -1.1,
+     -0.2
+    ],
+    "z": [
+     6.3,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head",
+    "area": [
+     -16.4,
+     -16.2,
+     -4.3,
+     3.0
+    ],
+    "z": [
+     13.0,
+     14.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -18.85,
+     -16.2,
+     -5.1,
+     3.7
+    ],
+    "z": [
+     14.5,
+     15.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -17.55,
+     -16.15,
+     -4.6,
+     2.9
+    ],
+    "z": [
+     "ground",
+     6.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -17.55,
+    "z": 6.1,
+    "span": [
+     -4.6,
+     2.9
+    ],
+    "count": 9,
+    "run": 0.84,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front step railing 1",
+    "line": [
+     [
+      -16.35,
+      -4.45,
+      5.75
+     ],
+     [
+      -17.65,
+      -4.45,
+      5.75
+     ]
+    ],
+    "h": 3.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front step railing 2",
+    "line": [
+     [
+      -17.65,
+      -4.45,
+      5.75
+     ],
+     [
+      -24.6,
+      -4.45,
+      -0.2
+     ]
+    ],
+    "h": 3.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window shelf left",
+    "area": [
+     -17.25,
+     -16.2,
+     5.7,
+     9.0
+    ],
+    "z": [
+     15.95,
+     16.2
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "window shelf left railing 1",
+    "line": [
+     [
+      -16.27,
+      5.75,
+      15.7
+     ],
+     [
+      -17.2,
+      5.75,
+      15.7
+     ]
+    ],
+    "h": 3.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "window shelf left railing 2",
+    "line": [
+     [
+      -17.2,
+      5.75,
+      15.7
+     ],
+     [
+      -17.2,
+      8.95,
+      15.7
+     ]
+    ],
+    "h": 3.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "window shelf left railing 3",
+    "line": [
+     [
+      -17.2,
+      8.95,
+      15.7
+     ],
+     [
+      -16.27,
+      8.95,
+      15.7
+     ]
+    ],
+    "h": 3.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window shelf right",
+    "area": [
+     -17.25,
+     -16.2,
+     -9.6,
+     -6.3
+    ],
+    "z": [
+     15.95,
+     16.2
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "window shelf right railing 1",
+    "line": [
+     [
+      -16.27,
+      -9.549999999999999,
+      15.7
+     ],
+     [
+      -17.2,
+      -9.549999999999999,
+      15.7
+     ]
+    ],
+    "h": 3.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "window shelf right railing 2",
+    "line": [
+     [
+      -17.2,
+      -9.549999999999999,
+      15.7
+     ],
+     [
+      -17.2,
+      -6.35,
+      15.7
+     ]
+    ],
+    "h": 3.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "window shelf right railing 3",
+    "line": [
+     [
+      -17.2,
+      -6.35,
+      15.7
+     ],
+     [
+      -16.27,
+      -6.35,
+      15.7
+     ]
+    ],
+    "h": 3.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     12.2,
+     21.5,
+     5.55,
+     16.9
+    ],
+    "z": [
+     "ground",
+     5.3
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck railing 1",
+    "line": [
+     [
+      12.35,
+      16.75,
+      4.85
+     ],
+     [
+      21.35,
+      16.75,
+      4.85
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck railing 2",
+    "line": [
+     [
+      21.35,
+      16.75,
+      4.85
+     ],
+     [
+      21.35,
+      4.6,
+      4.85
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck railing 3",
+    "line": [
+     [
+      21.35,
+      4.6,
+      4.85
+     ],
+     [
+      16.5,
+      4.6,
+      4.85
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck end",
+    "area": [
+     16.35,
+     21.5,
+     4.4,
+     5.6
+    ],
+    "z": [
+     "ground",
+     5.3
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "small rear deck",
+    "area": [
+     12.2,
+     16.2,
+     -12.7,
+     -7.4
+    ],
+    "z": [
+     "ground",
+     5.0
+    ],
+    "material": "deck",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#c3c7d1",
+   "trim": "#e9eaee",
+   "frame": "#eceef1",
+   "door": "#e3e5ea",
+   "roof": "#3d3f42",
+   "brown": "#5b4031",
+   "stone": "#b3aea3",
+   "deck": "#94826c"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.7
+    ],
+    "color": "#77716a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     4.7
+    ],
+    "color": "#77716a"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A",
+   "left B",
+   "right B",
+   "back B"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

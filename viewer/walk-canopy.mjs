@@ -15,6 +15,10 @@ const margin = 58;
 const refresh = 21;
 const follow = margin - 3;
 export const canopySizes = [32, 96, 448];
+// Opening the page grows only the trees around the visitor. The worker then adds the
+// rest of the near levels, and last the distant crowns. Each entry is a number of
+// levels and a reach in feet.
+const passes = [[3], [2], [2, 120]];
 const grids = new WeakMap();
 function grid(points) {
   if (grids.has(points)) return grids.get(points);
@@ -28,10 +32,10 @@ function grid(points) {
   return cells;
 }
 
-export function canopyWindow(points, x, y, ranges, live) {
+export function canopyWindow(points, x, y, ranges, live, limit = Infinity) {
   const cells = grid(points), result = new Map(), center = new T.Vector2(x, y);
-  for (let level = 0; level < canopySizes.length; level++) {
-    const radius = ranges[level][1] + margin, edge = canopySizes[level], step = edge / canopySizes[0];
+  for (let level = 0; level < ranges.length; level++) {
+    const radius = Math.min(ranges[level][1] + margin, limit), edge = canopySizes[level], step = edge / canopySizes[0];
     for (let i = Math.floor((x - radius) / edge); i <= (x + radius) / edge; i++)
       for (let j = Math.floor((y - radius) / edge); j <= (y + radius) / edge; j++) {
         const dx = Math.max(0, i * edge - x, x - (i + 1) * edge);
@@ -160,9 +164,10 @@ export function streetCanopy(points, describe, compact) {
   const ranges = compact ? [[14, 58, 32], [130, 210, 158], [555, 730]] : [[18, 78, 48], [190, 300, 235], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
-  let behind = false, settling = false;
-  function* prepare(group, x, y, terrain, renderer) {
-    const wanted = canopyWindow(points, x, y, ranges, live);
+  let behind = false, settling = false, left = 0;
+  function* prepare(group, x, y, terrain, renderer, pass) {
+    const [levels, limit] = passes[pass];
+    const wanted = canopyWindow(points, x, y, ranges.slice(0, levels), live, limit);
     const fresh = [...wanted].filter(([key]) => !live.has(key));
     const patches = fresh.map(([, { rows, level }]) => rows.map(p => {
       const tree = describe(p, level);
@@ -214,10 +219,10 @@ export function streetCanopy(points, describe, compact) {
   function attach(group) {
     for (const { meshes } of live.values()) for (const mesh of meshes) group.add(mesh);
   }
-  function* initial(group, x, y, terrain, renderer) {
+  function* initial(group, x, y, terrain, renderer, opening = false) {
     const temp = new T.Group();
     try {
-      adopt(yield* prepare(temp, x, y, terrain, renderer));
+      adopt(yield* prepare(temp, x, y, terrain, renderer, left = opening ? passes.length - 1 : 0));
       attach(group);
       center = [x, y];
       eye.set(x, -y);
@@ -228,10 +233,11 @@ export function streetCanopy(points, describe, compact) {
   }
   async function extend(x, y, terrain, renderer, current, publish) {
     pending = true;
+    const pass = Math.max(0, left - 1);
     const temp = new T.Group();
     try {
       function* refill() {
-        const patches = yield* prepare(temp, x, y, terrain, renderer);
+        const patches = yield* prepare(temp, x, y, terrain, renderer, pass);
         if (renderer) yield* uploadSteps(renderer, [temp]);
         return patches;
       }
@@ -242,6 +248,7 @@ export function streetCanopy(points, describe, compact) {
       if (jump || Math.hypot(x - eye.x, y + eye.y) <= follow) {
         const group = publish(temp);
         adopt(next);
+        left = pass;
         center = [x, y];
         if (temp.children.length) group.add(...temp.children.slice());
         return;
@@ -260,7 +267,7 @@ export function streetCanopy(points, describe, compact) {
     const step = follow - 1;
     const t = !jump && gap > step ? step / gap : 1;
     const x = eye.x + t * dx, y = -eye.y + t * dy;
-    if (Math.hypot(x - center[0], y - center[1]) >= refresh)
+    if (left || Math.hypot(x - center[0], y - center[1]) >= refresh)
       return extend(x, y, terrain, renderer, current, publish);
   }
   // Several 28 ft taps may arrive before the previous refill finishes.
@@ -303,10 +310,11 @@ export function streetCanopy(points, describe, compact) {
       const visible = bounds.distanceToPoint(here) < ranges[level][1] + 1;
       for (const mesh of meshes) mesh.visible = visible;
     }
-    if (d >= refresh && !pending) return refillAtEye(terrain, renderer, current, publish);
+    if ((left || d >= refresh) && !pending) return refillAtEye(terrain, renderer, current, publish);
   }
   return {
     points, initial, attach, move, stepTo,
+    get filling() { return left > 0; },
     get center() { return center; },
     get jumping() { return jump; },
     get settling() { return settling; },

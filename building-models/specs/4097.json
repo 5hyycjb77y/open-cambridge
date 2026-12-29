@@ -1,0 +1,879 @@
+{
+ "address": "295 Allston St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4097,
+ "lot": "101-203",
+ "building_id": "693-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761239.6416081095,
+   2956627.3646782585
+  ],
+  "x_axis_deg": 51.21548230904859,
+  "z0_navd88_ft": 8.16927500000003
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5973.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:50:33 GMT",
+    "sha256": "4bdb3516401c8db01632e78a2c06aa291fd164450b503df1f3ece71edb0ae168"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/5973.jpg",
+    "taken": "2020-07-19",
+    "server_date": "Wed, 24 Feb 2021 17:18:41 GMT",
+    "sha256": "75834b322d1076f83e7d0ac68b7c79ac3afcaf7bc05be4f6ab8b6e98cdcf563e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5973",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3092"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1334,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.0,
+   "within_1ft": 0.996,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1334,
+   "covered": 1.0,
+   "median_ft": 0.63,
+   "bias_ft": -0.51,
+   "within_1ft": 0.834,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1573,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "guess": 41,
+   "photo": 44
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.2771382706570007,
+    -0.47297933917035523,
+    0.5973566450534794,
+    -39.790396160314295,
+    -33.46051775269828,
+    5.550055858378921,
+    780.4719395520319
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 6.308672376308817,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "295 Allston St",
+  "notes": [
+   "Two-and-a-half-story shingled gable house at the corner of Allston and Kenwood Streets. The front gable, the long right side with a hooded door and brick steps, the one-story rear part and the two ridge chimneys in the second photo (stamped 08/02/2012) match the footprint and laser.",
+   "Openings were read from photo-1. Photo-0 shows the same three upper windows on the right side, the brick foundation, both chimneys and a tan roof.",
+   "The camera uses the main roof corners and three corners of the small entry hood, which the laser also measured.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/5973.jpg (SHA-256 75834b322d1076f83e7d0ac68b7c79ac3afcaf7bc05be4f6ab8b6e98cdcf563e, taken 2020-07-19), corners missed by a median 6.3 px of 1024.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the left or back walls. Their windows are guesses. The City maps steps on the left and the laser shows a small hood there, so a side door is likely but not drawn.",
+   "A hedge hides the foundation in photo-1. Its height is approximate and its brick color comes from photo-0.",
+   "Roof color comes from the 2012 photo and may have changed.",
+   "The ground-floor windows of the rear part are seen at a sharp angle, so their widths are approximate.",
+   "The front door sits back in its frame and is seen at an angle. Its width is approximate."
+  ],
+  "colors": {
+   "shingle": "#b3c2ae",
+   "trim": "#d3d2c6",
+   "frame": "#dcdcd4",
+   "door": "#8c2632",
+   "roof": "#b59a7c",
+   "brick": "#8a4f42"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.2
+    ],
+    "color": "#86584a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.2
+    ],
+    "color": "#86584a"
+   }
+  ],
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      495,
+      11,
+      -25.9,
+      -16.9,
+      22.7
+     ],
+     [
+      974,
+      288,
+      12.6,
+      -16.9,
+      22.7
+     ],
+     [
+      158,
+      295,
+      -25.9,
+      16.9,
+      22.7
+     ],
+     [
+      809,
+      409,
+      -10.1,
+      -17.7,
+      12.1
+     ],
+     [
+      881,
+      428,
+      -4.2,
+      -17.7,
+      12.1
+     ],
+     [
+      761,
+      410,
+      -10.1,
+      -15.7,
+      12.1
+     ],
+     [
+      965,
+      458,
+      12.3,
+      -15.2,
+      12.3
+     ]
+    ],
+    "edges": [
+     [
+      509,
+      88,
+      499,
+      618,
+      -25.1,
+      -15.7
+     ],
+     [
+      943,
+      314,
+      977,
+      555,
+      11.8,
+      -15.7
+     ],
+     [
+      187,
+      314,
+      160,
+      587,
+      -25.1,
+      15.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -25.1,
+     11.8,
+     -15.7,
+     15.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.637,
+       33.35
+      ],
+      [
+       0.0,
+       -0.637,
+       33.36
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     1.2,
+     1.2
+    ],
+    "note": "gable roof, mean miss 0.34 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     11.5,
+     26.0,
+     -14.6,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.045,
+       13.07
+      ],
+      [
+       0.0,
+       -0.045,
+       13.33
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     [
+      25.0,
+      -2.6
+     ],
+     [
+      25.0,
+      6.1
+     ],
+     [
+      25.9,
+      6.1
+     ],
+     [
+      25.9,
+      4.0
+     ],
+     [
+      30.4,
+      3.9
+     ],
+     [
+      30.4,
+      -0.5
+     ],
+     [
+      25.9,
+      -0.5
+     ],
+     [
+      25.9,
+      -2.6
+     ]
+    ],
+    "top": 11.7,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -16.9,
+    "z": 3.66,
+    "span": [
+     -10.22,
+     -5.12
+    ],
+    "count": 6,
+    "run": 0.97,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "left",
+    "at": 16.8,
+    "z": 2.6,
+    "span": [
+     -9.3,
+     -5.2
+    ],
+    "count": 3,
+    "run": 1.15,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -18.6,
+     -16.6,
+     -1.2,
+     0.9
+    ],
+    "z": [
+     30,
+     36.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     2.9,
+     4.9,
+     -1.2,
+     1.6
+    ],
+    "z": [
+     30,
+     36.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -10.1,
+     -4.2,
+     -17.7,
+     -15.6
+    ],
+    "z": [
+     11.6,
+     12.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left hood",
+    "area": [
+     -7.5,
+     -4.9,
+     15.6,
+     17.9
+    ],
+    "z": [
+     11.5,
+     12.0
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry hood brackets",
+    "area": [
+     -9.3,
+     -9.0,
+     -17.2,
+     -15.6
+    ],
+    "z": [
+     10.4,
+     11.6
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood brackets 2",
+    "area": [
+     -5.4,
+     -5.1,
+     -17.2,
+     -15.6
+    ],
+    "z": [
+     10.4,
+     11.6
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -25.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     336,
+     83,
+     366,
+     162
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -25.1,
+    "from": "photo",
+    "box": [
+     2.39,
+     5.49,
+     22.31,
+     27.55
+    ],
+    "px": [
+     "photo-1",
+     252,
+     164,
+     276,
+     228
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -25.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     361,
+     209,
+     399,
+     321
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -25.1,
+    "from": "photo",
+    "box": [
+     5.69,
+     8.79,
+     14.79,
+     20.08
+    ],
+    "px": [
+     "photo-1",
+     217,
+     307,
+     240,
+     384
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 5",
+    "wall": "front",
+    "at": -25.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     351,
+     421,
+     395,
+     554
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 6",
+    "wall": "front",
+    "at": -25.1,
+    "from": "photo",
+    "box": [
+     5.6,
+     8.7,
+     5.83,
+     10.82
+    ],
+    "px": [
+     "photo-1",
+     201,
+     470,
+     228,
+     564
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -15.7,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     617,
+     184,
+     673,
+     318
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -15.7,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     770,
+     254,
+     815,
+     364
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 3",
+    "wall": "right",
+    "at": -15.7,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     881,
+     311,
+     912,
+     394
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 4",
+    "wall": "right",
+    "at": -15.7,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     622,
+     408,
+     682,
+     556
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 5",
+    "wall": "right",
+    "at": -15.7,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     896,
+     469,
+     928,
+     561
+    ]
+   },
+   {
+    "type": "door",
+    "name": "right A door 1",
+    "wall": "right",
+    "at": -15.7,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     785,
+     459,
+     832,
+     614
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right B window 1",
+    "wall": "right",
+    "at": -14.6,
+    "from": "photo",
+    "box": [
+     13.38,
+     15.78,
+     5.32,
+     9.77
+    ],
+    "px": [
+     "photo-1",
+     967,
+     500,
+     985,
+     573
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right B window 2",
+    "wall": "right",
+    "at": -14.6,
+    "from": "photo",
+    "box": [
+     18.45,
+     20.85,
+     5.31,
+     9.83
+    ],
+    "px": [
+     "photo-1",
+     994,
+     503,
+     1016,
+     573
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 0",
+    "wall": "left",
+    "at": 15.7,
+    "centers": [
+     -20.1,
+     -11.1,
+     -2.1,
+     6.9
+    ],
+    "width": 3.1,
+    "z": [
+     5.9,
+     10.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 1",
+    "wall": "left",
+    "at": 15.7,
+    "centers": [
+     -20.1,
+     -11.1,
+     -2.1,
+     6.9
+    ],
+    "width": 3.1,
+    "z": [
+     15.0,
+     19.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back B 2",
+    "wall": "back",
+    "at": 26.0,
+    "centers": [
+     -10.7,
+     -4.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.9,
+     10.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back B 3",
+    "wall": "back",
+    "at": 26.0,
+    "centers": [
+     9.4
+    ],
+    "width": 2.4,
+    "z": [
+     5.9,
+     10.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left B 4",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     15.4,
+     22.1
+    ],
+    "width": 2.4,
+    "z": [
+     5.9,
+     10.7
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -25.9,
+    15.1,
+    23.7
+   ],
+   "A.fr": [
+    -25.9,
+    -15.4,
+    23.5
+   ],
+   "A.bl": [
+    15.7,
+    15.1,
+    23.7
+   ],
+   "A.br": [
+    15.7,
+    -15.4,
+    23.5
+   ],
+   "A.r0": [
+    -25.9,
+    -0.1,
+    33.3
+   ],
+   "A.r1": [
+    15.7,
+    -0.1,
+    33.3
+   ],
+   "B.fl": [
+    15.7,
+    15.1,
+    12.7
+   ],
+   "B.fr": [
+    15.7,
+    -15.4,
+    12.4
+   ],
+   "B.bl": [
+    26.1,
+    15.1,
+    12.7
+   ],
+   "B.br": [
+    26.1,
+    -15.4,
+    12.4
+   ]
+  }
+ }
+}

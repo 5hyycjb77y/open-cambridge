@@ -10,7 +10,7 @@ from urllib.request import urlopen
 HERE = Path(__file__).resolve().parent
 WALK = "https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/"
 DEMO_HASH = "992d680dbeb1f30e983c114fd18520203f1d28530d2d1390c43ea43e9a62ed52"
-CITY_HASH = "9ee66efac2ee7651f20ae783822547b0902df6a95f9d795190e2a4178ed5de92"
+CITY_HASH = "297301a840891bb4d1e5494e49fd0c3df2f9b007e5d5a72272e7dddc64d40fab"
 FIELDS = "demo_line,walk,building_id,map_lot,status,building_row,loc_id,baseline_url,demo_url".split(",")
 
 

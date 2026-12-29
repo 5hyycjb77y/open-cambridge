@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import earcut from "earcut";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { readCity } from "./context.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, hasModel, shellInputs, raiseLink } from "./houses.js";
@@ -39,6 +40,8 @@ async function fixture() {
     assert.ok(tiles.every((n) => n === 0));
     const { houses } = shellInputs(rows, 1e5, 1e5);
     const shapes = new Map(houses.map((h) => [h.row, h.model]));
+    // Illustrated keeps a drawing made for the footprint over a shared-peak model.
+    for (const [row, study] of plans) if (drawnOnFootprint(byRow.get(row), study)) shapes.delete(row);
     return { B, byRow, streets, shapes };
   } finally {
     globalThis.fetch = original;
@@ -79,7 +82,7 @@ test("every study has a unique, current, previously generic wall", () => {
         !squareBuilding(b) &&
         !atlasColor(b) &&
         !isNamedAvenueStudy(b) &&
-        (!isAvenueStudy(b) || (row === 18176 && b[0] === "74-4" && b[1] === 83 && !b[6])) &&
+        (!isAvenueStudy(b) || (row === 18176 && b[0] === "74-4" && b[1] === 83 && drawnOnFootprint(b, study))) &&
         !westHeight(b) &&
         // A study may sit beside an exterior record only by naming it.
         (!b[9] || (study.recorded && study.recorded === b[9].name)) &&
@@ -110,10 +113,10 @@ test("every study has a unique, current, previously generic wall", () => {
       assert.ok(!districtSites(block, x, y, false, hasModel, (item) => item === neighbor).has(row));
     }
     assert.equal(districtSites([b], x, y, false, hasModel, () => true).size, 0);
-    if (b[6]) assert.equal(districtSites([b], x, y, false, () => false).size, 0);
+    if (b[6]) assert.equal(districtSites([b], x, y, false, () => false).size, +drawnOnFootprint(b, study));
     if (study.height || study.soffit) {
       assert.equal(study.sourceHeight, b[1]);
-      assert.ok(!b[6] && (study.height ?? b[1]) > 0);
+      assert.ok((!b[6] || drawnOnFootprint(b, study)) && (study.height ?? b[1]) > 0);
       assert.equal(districtHeight(b, active), study.peak ?? study.height ?? b[1]);
       assert.equal(districtSites(block, x - 760, y, true, hasModel).get(row), study.dependsOn ? undefined : study);
       const corrected = b.slice(),
@@ -121,6 +124,9 @@ test("every study has a unique, current, previously generic wall", () => {
       corrected[1] = study.height;
       matched[6] = ["new geometry"];
       assert.equal(districtStudy(corrected), undefined);
+      assert.equal(districtStudy(matched), undefined);
+      // A model that agrees with the mapped peak also retires the drawing.
+      matched[6] = ["2018-04-12", 90, "id+overlap", "E-1", b[1]];
       assert.equal(districtStudy(matched), undefined);
     }
   }

@@ -12,7 +12,10 @@ The street actor pool, intersections, near parked props and parkway traffic
 can draw an electric sedan, fastback or SUV. In the citywide driving simulation
 near sedans and SUVs use two additional instanced batches. Each type has
 up to 5 close models within 72 feet on phones or 14 within 168 feet on desktop.
-The remaining cars keep the cheaper distance models. Wagons, vans and pickups
+A ridden sedan or SUV gets the first slot, followed by the nearest cars
+of that type by horizontal camera distance. Ties use trip IDs. The remaining
+cars and the rooftop view use the cheaper distance models. My commute
+draws its own detailed orange sedan in the outside driving view. Wagons, vans and pickups
 keep their existing silhouettes and gain mirrors, trim and lamp details.
 Buses, trucks, the custom race car and the existing full-resolution tour cars
 keep their own geometry.
@@ -42,7 +45,8 @@ node viewer/circuit-build.mjs
 The simplifier is an offline dependency. No extra decoder or model fetch runs
 in Walk. Serve the project locally and visit
 /walk.html?cars=weekday-1050&light=day#street=harvard. Inspect cars from
-the sidewalk, select one, then try Drive and the rooftop view. Compare
+the sidewalk, select one, then try Drive and the rooftop view. Under Views,
+open My commute and drive between two addresses in Outside view. Compare
 /central-traffic.html for the intersection actors. The original GLBs and
 their materials remain untouched.
 

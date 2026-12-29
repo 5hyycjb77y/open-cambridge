@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
-import { Group, PerspectiveCamera } from "three";
+import { Group, PerspectiveCamera, Vector2 } from "three";
 import { carTime, walkLink } from "../traffic/model.mjs";
-import { readCars, walkTraffic } from "./walk-traffic.js";
+import { bodyGeometry } from "./vehicles.js";
+import { closeCars, commuteCar, readCars, walkTraffic } from "./walk-traffic.js";
 
 test("traffic is opt-in, and map links preserve the simulation and local minute", () => {
   for (const input of [null, "", "0", "weekday", "sunday-1440", "weekday--1", "weekday-0-0", "saturday-9-x"]) {
@@ -63,4 +64,70 @@ test("Walk uses nearby cars for offers, releases the driver's car and resets sel
   cars.board(null, false);
   cars.advance(1);
   assert.ok(cars.minute < 1);
+});
+
+for (const phone of [true, false]) {
+  const device = phone ? "phone" : "desktop";
+  test(device + " keeps the closest cars and rider regardless of arrival order", () => {
+    const limit = phone ? 5 : 14, eye = { x: 830, z: 1070 };
+    const car = (id, feet, kind = "sedan") => ({ id, kind, away: 0, pose: { x: eye.x + feet, y: -eye.z } });
+    const far = Array.from({ length: limit }, (_, i) => car("trip" + i, 65 + i / 3));
+    const near = car("near", 10), hidden = { ...car("hidden", 5), away: 1 };
+    const suv = car("suv", 35, "suv"), van = car("van", 6, "van");
+    const fleet = [...far, hidden, van, suv, near];
+    const winners = closeCars(fleet, eye, phone);
+    assert.equal(winners.size, limit + 1);
+    assert.ok(winners.has(near) && winners.has(suv));
+    assert.ok(!winners.has(far.at(-1)) && !winners.has(hidden) && !winners.has(van));
+    const rider = far.at(-1);
+    const chosen = closeCars(fleet, eye, phone, rider);
+    assert.equal(chosen.size, limit + 1);
+    assert.ok(chosen.has(rider) && chosen.has(near) && !chosen.has(far.at(-2)));
+    const tied = Array.from({ length: limit + 1 }, (_, i) => car("t" + i, 45));
+    assert.deepEqual([...closeCars(tied, eye, phone)], [...closeCars([...tied].reverse(), eye, phone)]);
+    assert.equal(closeCars([car("outside", phone ? 72 : 168)], eye, phone).size, 0);
+  });
+}
+
+test("picking follows the same sedan across distance and rooftop batch changes", async t => {
+  const data = JSON.parse(readFileSync(new URL("../traffic/data.json", import.meta.url)));
+  t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => data }));
+  const scene = new Group(), camera = new PerspectiveCamera(), solids = new Group();
+  const traffic = await walkTraffic(scene, { enabled: false, elevationAt: () => 0 }, true);
+  const x = 4000, y = -5946;
+  traffic.setTime("weekday", 780);
+  camera.position.set(x, 5, -y);
+  traffic.update(x, y, 0, false, camera);
+  const batches = traffic.group.children.filter(m => m.name === "Simulated sedan")
+    .sort((a, b) => a.geometry.index.count - b.geometry.index.count);
+  const [far, near] = batches;
+  assert.ok(near.geometry.index.count > far.geometry.index.count);
+  const target = [...far.userData.cars, ...near.userData.cars].find(o =>
+    !o.away && Math.hypot(o.pose.x - x, o.pose.y - y) < 350);
+  assert.ok(target);
+  traffic.choose(target);
+  for (const [offset, roof, expected] of [[10, false, near], [85, false, far], [10, true, far], [10, false, near]]) {
+    const {x: a, y: b} = target.pose;
+    camera.position.set(a + offset, 120, -b);
+    camera.lookAt(a, 2, -b);
+    camera.updateMatrixWorld();
+    traffic.update(x, y, 0, roof, camera);
+    if (roof) assert.equal(near.count, 0);
+    assert.ok(expected.userData.cars.includes(target));
+    assert.equal(traffic.pick(new Vector2(), camera, solids), target);
+    traffic.settle();
+    assert.equal(traffic.chosen, target);
+  }
+});
+
+test("My commute uses the detailed sedan with working wheel, brake and night attributes", () => {
+  const visitor = commuteCar(), [body] = visitor.group.children;
+  const expected = bodyGeometry("sedan", true);
+  assert.equal(body.geometry.index.count, expected.index.count);
+  expected.dispose();
+  visitor.place({ at:[120, 54], heading:.6, lift:12, climb:.08 }, 156, true, .75);
+  assert.equal(body.geometry.attributes.roll.getX(0), 156);
+  assert.equal(body.geometry.attributes.roll.getY(0), 1);
+  assert.equal(body.material.userData.night.value, .75);
+  assert.ok(body.instanceMatrix.array.every(Number.isFinite));
 });

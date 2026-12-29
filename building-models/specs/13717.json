@@ -1,0 +1,476 @@
+{
+ "address": "10 Kassul Pk",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13717,
+ "lot": "187-71",
+ "building_id": "20-41",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753780.2340778891,
+   2970656.5769042373
+  ],
+  "x_axis_deg": 1.6029425701446944,
+  "z0_navd88_ft": 8.366124999999851
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_0015_134998.JPG",
+    "taken": "2019-06-17",
+    "server_date": null,
+    "sha256": "2b695bb58bfccbd5a0bfa2133a308cbfdad9820fea010513d680c7871780816c"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15372_15541.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15372",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,697"
+     ],
+     [
+      "Year Built",
+      "1931"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      754.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      754.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      84.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      754.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      754.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "8b73510e37b041bc78da4b457261da50638484b4",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 582,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.02,
+   "within_1ft": 0.988,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 582,
+   "covered": 1.0,
+   "median_ft": 0.47,
+   "bias_ft": -0.46,
+   "within_1ft": 0.997,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 847,
+   "assessor_sqft": 754,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 74
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "10 Kassul Pk",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.7,
+    14.7,
+    20.1
+   ],
+   "A.fr": [
+    -15.7,
+    -14.8,
+    20.1
+   ],
+   "A.bl": [
+    15.8,
+    14.7,
+    20.0
+   ],
+   "A.br": [
+    15.8,
+    -14.8,
+    20.0
+   ],
+   "A.r0": [
+    -8.6,
+    -0.1,
+    28.3
+   ],
+   "A.r1": [
+    0.8,
+    -0.1,
+    28.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -22.3,
+      0.4
+     ],
+     [
+      -22.3,
+      14.6
+     ],
+     [
+      -15.6,
+      14.7
+     ],
+     [
+      -15.7,
+      0.4
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.05,
+      -14.15
+     ],
+     [
+      -14.95,
+      14.05
+     ],
+     [
+      15.05,
+      14.15
+     ],
+     [
+      15.05,
+      -14.05
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0055,
+       -0.5551,
+       28.1681
+      ],
+      [
+       0.0054,
+       0.5623,
+       28.5097
+      ],
+      [
+       -0.5915,
+       -0.0106,
+       29.1829
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.69,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.03,
+     0.0,
+     10.03
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.31
+    ],
+    "turn": [
+     0.0,
+     -14.1,
+     90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.03,
+     0.0,
+     10.03
+    ],
+    "width": 2.9,
+    "z": [
+     13.71,
+     18.53
+    ],
+    "turn": [
+     0.0,
+     -14.1,
+     90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.4,
+     0.0,
+     9.4
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.17
+    ],
+    "turn": [
+     15.05,
+     0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.4,
+     0.0,
+     9.4
+    ],
+    "width": 2.9,
+    "z": [
+     13.57,
+     18.23
+    ],
+    "turn": [
+     15.05,
+     0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.0,
+     0.0,
+     10.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.17
+    ],
+    "turn": [
+     0.05,
+     14.1,
+     -89.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.0,
+     0.0,
+     10.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.57,
+     18.23
+    ],
+    "turn": [
+     0.05,
+     14.1,
+     -89.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.4,
+     9.4
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.24
+    ],
+    "turn": [
+     -15.0,
+     -0.05,
+     -0.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.4,
+     0.0,
+     9.4
+    ],
+    "width": 2.9,
+    "z": [
+     13.64,
+     18.39
+    ],
+    "turn": [
+     -15.0,
+     -0.05,
+     -0.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.0,
+    "box": [
+     -1.65,
+     1.55,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.0,
+    "z": 2.8,
+    "span": [
+     -2.35,
+     2.25
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dccc94",
+   "trim": "#f2ecd8",
+   "roof": "#6a6866"
+  },
+  "fill": false
+ }
+}

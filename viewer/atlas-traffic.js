@@ -10,9 +10,18 @@ export function trafficPeriod(params) {
 }
 
 export function clockPeriod(day, minute) {
-  const time = Math.floor(minute / 60);
-  const nearest = nearestHour(time);
+  const nearest = nearestHour(minute / 60);
   return dayNames.findIndex(name => name.toLowerCase() === day) * 4 + hours.indexOf(nearest);
+}
+
+export function atlasPlace(hash) {
+  return hash.split("&").find(part => part && (!part.includes("=") || part.startsWith("point="))) ?? "";
+}
+
+export function atlasViewHash(hash, camera, period, item) {
+  const parts = trafficHash(hash, false).split("&").filter(part => part && !/^(x|y|w|traffic)=/.test(part));
+  if (camera) parts.push(viewHash(...camera, period, item));
+  return parts.join("&");
 }
 
 export function scenarioSite(sites, params) {
@@ -32,9 +41,10 @@ export function scenarioInfo(item, period, link, alternate) {
   return `${kind} · ${dayNames[period >> 2]} ${time}${nearest}` + (note ? `. ${note}` : "");
 }
 
-export function scenarioPicker({ view, focus, change, prefix = "" }) {
+export function scenarioPicker({ view, focus, change, cameraKey, prefix = "", junctions, online = "" }) {
   const panel = document.getElementById("whatIf"), controls = panel.querySelector("div");
   const $ = id => panel.querySelector("#" + id);
+  const links = online || prefix;
   let sites, pins = [], item, period = 2, pending, loading, alternate = false;
 
   function update() {
@@ -48,45 +58,58 @@ export function scenarioPicker({ view, focus, change, prefix = "" }) {
     const play = $("playScenario"), counts = $("replayCounts");
     play.hidden = !link;
     counts.hidden = !replay;
-    if (replay) counts.href = prefix + replay;
+    if (replay) counts.href = links + replay;
     else counts.removeAttribute("href");
-    if (link) play.href = prefix + link.href;
+    if (link) play.href = links + link.href;
     else play.removeAttribute("href");
     $("scenarioInfo").textContent = link
       ? scenarioInfo(item, period, link, alternate)
       : focus ? "Choose an intersection or tap a dot on the map." : "Try a separate simulation at one intersection.";
     if (focus) {
       const page = view === "plan" ? "Cambridge.html" : "baseline.html";
-      $("otherMap").href = page + "#" + (item ? viewHash(...item.xy, 1400, period, item) : trafficHash("", true, period));
+      $("otherMap").href = links + page + "#" + (item ? viewHash(...item.xy, 1400, period, item) : trafficHash("", true, period));
     }
   }
 
-  function select(site, camera) {
+  function select(site, camera, keepView = false) {
     item = site;
     update();
-    if (camera) focus(...camera, true);
-    else if (item && focus) focus(...item.xy, 1400);
+    if (!keepView) {
+      if (camera) focus(...camera, true);
+      else if (item && focus) focus(...item.xy, 1400);
+    }
     change?.();
-    panel.scrollIntoView({ block: "nearest" });
+    if (!keepView) panel.scrollIntoView({ block: "nearest" });
+  }
+
+  function moved() {
+    return cameraKey?.() !== pending.camera;
   }
 
   function restore() {
-    const site = scenarioSite(sites, pending);
-    const camera = ["x", "y", "w"].map(key => parseFloat(pending.get(key)));
+    const site = scenarioSite(sites, pending.params);
+    const camera = ["x", "y", "w"].map(key => parseFloat(pending.params.get(key)));
+    const keepView = moved();
     pending = null;
-    select(site, camera.every(Number.isFinite) && camera[2] > 0 ? camera : null);
+    select(site, camera.every(Number.isFinite) && camera[2] > 0 ? camera : null, keepView);
   }
 
-  function ready() {
+  function ready(rows) {
     loading = false;
-    sites = globalThis.OC_TRAFFIC.junctions.filter(playKind);
+    if (!Array.isArray(rows) || !rows.length) {
+      controls.innerHTML = 'Intersections unavailable. <button type="button">Retry</button>';
+      controls.querySelector("button").onclick = load;
+      return;
+    }
+    sites = rows.filter(playKind);
     controls.innerHTML = `<select id="junctions" aria-label="Choose a what-if intersection"></select>
       ${focus ? `<select id="flowDay" aria-label="Kind of day"></select>
         <select id="flowHour" aria-label="Hour beginning in Cambridge"></select>` : ""}
       <p id="scenarioInfo" aria-live="polite"></p>
+      ${online ? "<p>Playback and other maps open on the public site and need an internet connection.</p>" : ""}
       <a id="playScenario" hidden>Play what-if in ${view === "plan" ? "2D" : "3D"} →</a>
       <a id="replayCounts" hidden>Replay Dec 16, 2026 counts →</a>
-      ${focus ? `<a id="otherMap">${view === "plan" ? "3D atlas" : "2D map"}</a> · <a href="traffic/">Simulated traffic map</a>` : ""}`;
+      ${focus ? `<a id="otherMap">${view === "plan" ? "3D atlas" : "2D map"}</a> · <a href="${links}traffic/">Simulated traffic map</a>` : ""}`;
     fillJunctions($("junctions"), sites);
     $("junctions").onchange = e => select(sites.find(site => site.id === e.target.value));
     if (focus) {
@@ -105,35 +128,46 @@ export function scenarioPicker({ view, focus, change, prefix = "" }) {
     }
   }
 
+  function load() {
+    if (junctions) return ready(junctions);
+    loading = true;
+    controls.textContent = "Loading intersections…";
+    const script = document.createElement("script");
+    script.src = prefix + "data/traffic/city.js";
+    script.onload = () => ready(globalThis.OC_TRAFFIC?.junctions);
+    script.onerror = () => ready();
+    document.head.append(script);
+  }
+
   panel.ontoggle = () => {
     if (!panel.open) {
       pending = null;
       change?.();
     } else if (sites) change?.();
-    else if (!loading) {
-      loading = true;
-      controls.textContent = "Loading intersections…";
-      const script = document.createElement("script");
-      script.src = prefix + "data/traffic/city.js";
-      script.onload = ready;
-      script.onerror = () => {
-        loading = false;
-        controls.textContent = "Intersections unavailable. Close and reopen to retry.";
-      };
-      document.head.append(script);
-    }
+    else if (!loading) load();
   };
 
   return {
     visit(params) {
       panel.open = params.get("flow") === "1" || !!params.get("traffic") && params.get("traffic") !== "0";
-      if (!panel.open) return;
-      pending = params;
+      pending = panel.open ? { params, camera: cameraKey?.() } : null;
+      if (!pending) return;
       period = trafficPeriod(params);
       if (sites) restore();
     },
-    hash(hash) {
-      if (pending) return location.hash.slice(1);
+    hash(hash, camera) {
+      if (pending && panel.open) {
+        if (camera) return hash;
+        const current = new URLSearchParams(hash);
+        const fields = ["flow", "day", "hour", "flowPick", "traffic"];
+        if (!moved()) fields.push("x", "y", "w");
+        for (const field of fields) {
+          if (pending.params.has(field)) current.set(field, pending.params.get(field));
+          else current.delete(field);
+        }
+        return current.toString();
+      }
+      if (camera) return atlasViewHash(hash, panel.open ? camera : null, period, item);
       return trafficHash(hash, panel.open, period, item);
     },
     time(day, minute) {

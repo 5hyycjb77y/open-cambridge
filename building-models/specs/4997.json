@@ -1,0 +1,862 @@
+{
+ "address": "496 Green St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4997,
+ "lot": "119-107",
+ "building_id": "558-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761900.7428808279,
+   2959045.108809355
+  ],
+  "x_axis_deg": -126.49510184520219,
+  "z0_navd88_ft": 8.366124999999851
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/8979.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:36:24 GMT",
+    "sha256": "ae6ffb2f16cb50aa02cff3ab3465e5497317ae8f5fc085d73ec4f287fe7433c0"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/8979.jpg",
+    "taken": "2016-07-26",
+    "server_date": "Wed, 24 Feb 2021 17:37:53 GMT",
+    "sha256": "ee2e9dbd0fe433097f4b0d00a395c4187bd13d7dd0620d34ef5cf388fe8c6f3b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8979",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1626"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 417,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 417,
+   "covered": 1.0,
+   "median_ft": 0.75,
+   "bias_ft": -0.75,
+   "within_1ft": 0.635,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 546,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 44,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "496 Green St",
+  "notes": [
+   "Match: this is a narrow house behind another one, seen down an alley. One photo looks up at its front gable, the other at its front door. A camera was solved from the two roof slopes and the ridge measured by the laser and the left wall corner. The back corner of the flat-roofed house in front, which was not used, then lands 3 to 17 px of 1300 from its place in the photo. Both photos put the column of windows in the same place on the wall, and both show the door hood at the left. 496 Green St is the only address data/addresses.csv gives this building.",
+   "The house was yellow in one photo and pale green with a red door in the other, which is dated 07/26/2016. The older look of the first file suggests it came earlier, so the green is used. It has no date to prove that.",
+   "Openings were measured in saved copies of assessor photos on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/8979.jpg (SHA-256 ae6ffb2f16cb50aa02cff3ab3465e5497317ae8f5fc085d73ec4f287fe7433c0, date unknown) for the two upper windows, the round window and the gable trim, and https://housing.crschmidt.net/cambma-images-2021/8979.jpg (SHA-256 ee2e9dbd0fe433097f4b0d00a395c4187bd13d7dd0620d34ef5cf388fe8c6f3b, taken 2016-07-26) for the first floor. The cameras were solved outside the kit.",
+   "The assessor lists a flat roof. The laser and the photo both show a gable."
+  ],
+  "unresolved": [
+   "The first floor heights are scaled from a 6.8 ft door on a sill about 1 ft above the ground, so they could be off by about a foot. Branches hide the top of the first-floor window.",
+   "The house in front and evergreens hide the right part of the front. More windows could be there. No photo shows the other walls. They are drawn plain, not seen to be blank.",
+   "The round window is drawn in small steps."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.4,
+    10.1,
+    26.2
+   ],
+   "A.fr": [
+    -16.4,
+    -8.9,
+    25.6
+   ],
+   "A.bl": [
+    15.1,
+    10.1,
+    26.2
+   ],
+   "A.br": [
+    15.1,
+    -8.9,
+    25.6
+   ],
+   "A.r0": [
+    -16.4,
+    1.1,
+    32.1
+   ],
+   "A.r1": [
+    15.1,
+    1.1,
+    32.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.6,
+     14.4,
+     -8.6,
+     9.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.013,
+       0.648,
+       31.42
+      ],
+      [
+       -0.013,
+       -0.66,
+       32.87
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable to the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     5.9,
+     15.4,
+     -12.0,
+     -7.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.007,
+       0.11,
+       27.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "two-story part on the right at the back, height from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake edge left",
+    "area": [
+     -16.48,
+     -16.2,
+     1.0,
+     10.45
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.013,
+       0.648,
+       31.450000000000003
+      ],
+      [
+       -0.013,
+       -0.66,
+       32.9
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake edge right",
+    "area": [
+     -16.48,
+     -16.2,
+     -9.45,
+     1.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.013,
+       0.648,
+       31.450000000000003
+      ],
+      [
+       -0.013,
+       -0.66,
+       32.9
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake frieze",
+    "area": [
+     -15.74,
+     -15.5,
+     -8.65,
+     9.65
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.013,
+       0.648,
+       30.970000000000002
+      ],
+      [
+       -0.013,
+       -0.66,
+       32.419999999999995
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -15.7,
+     -15.25,
+     9.15,
+     9.7
+    ],
+    "z": [
+     1.9,
+     25.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -15.7,
+     -15.25,
+     -8.7,
+     -8.15
+    ],
+    "z": [
+     1.9,
+     25.0
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "water table",
+    "area": [
+     -15.76,
+     -15.5,
+     -8.65,
+     9.72
+    ],
+    "z": [
+     1.3,
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     -0.6,
+     2.7,
+     20.7,
+     25.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     -0.57,
+     2.78,
+     13.45,
+     18.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first floor window",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     -0.35,
+     2.75,
+     4.15,
+     9.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "round attic window",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     0.32000000000000006,
+     1.8800000000000001,
+     27.810000000000002,
+     29.29
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 1",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.6,
+     1.6
+    ],
+    "z": [
+     27.45,
+     27.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 2",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.32,
+     1.88
+    ],
+    "z": [
+     27.65,
+     27.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 3a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.15,
+     0.78
+    ],
+    "z": [
+     27.85,
+     28.06
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 3b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.42,
+     2.05
+    ],
+    "z": [
+     27.85,
+     28.06
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 4a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.05,
+     0.55
+    ],
+    "z": [
+     28.05,
+     28.26
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 4b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.65,
+     2.15
+    ],
+    "z": [
+     28.05,
+     28.26
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 5a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     -0.0,
+     0.45
+    ],
+    "z": [
+     28.25,
+     28.46
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 5b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.75,
+     2.2
+    ],
+    "z": [
+     28.25,
+     28.46
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 6a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     -0.02,
+     0.42
+    ],
+    "z": [
+     28.45,
+     28.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 6b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.78,
+     2.22
+    ],
+    "z": [
+     28.45,
+     28.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 7a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     -0.0,
+     0.45
+    ],
+    "z": [
+     28.65,
+     28.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 7b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.75,
+     2.2
+    ],
+    "z": [
+     28.65,
+     28.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 8a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.05,
+     0.55
+    ],
+    "z": [
+     28.85,
+     29.06
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 8b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.65,
+     2.15
+    ],
+    "z": [
+     28.85,
+     29.06
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 9a",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.15,
+     0.78
+    ],
+    "z": [
+     29.05,
+     29.26
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 9b",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     1.42,
+     2.05
+    ],
+    "z": [
+     29.05,
+     29.26
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 10",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.32,
+     1.88
+    ],
+    "z": [
+     29.25,
+     29.46
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round window trim 11",
+    "area": [
+     -15.76,
+     -15.549999999999999,
+     0.6,
+     1.6
+    ],
+    "z": [
+     29.45,
+     29.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     5.75,
+     8.5,
+     2.3,
+     9.1
+    ],
+    "glass_from": 0.48,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing left",
+    "area": [
+     -15.74,
+     -15.5,
+     8.4,
+     9.65
+    ],
+    "z": [
+     1.9,
+     10.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door hood fascia",
+    "area": [
+     -17.9,
+     -15.5,
+     4.9,
+     9.65
+    ],
+    "z": [
+     9.9,
+     10.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -17.9,
+     -15.5,
+     4.9,
+     9.65
+    ],
+    "base": 10.4,
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       18.75
+      ],
+      [
+       0,
+       0.6,
+       7.75
+      ],
+      [
+       0,
+       -0.6,
+       16.5
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "hood",
+    "overhang": 0.12,
+    "thick": 0.25,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -16.15,
+     -15.549999999999999,
+     8.799999999999999,
+     9.1
+    ],
+    "z": [
+     8.9,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -16.15,
+     -15.549999999999999,
+     5.3,
+     5.6000000000000005
+    ],
+    "z": [
+     8.9,
+     10.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front step",
+    "area": [
+     -17.8,
+     -15.5,
+     4.7,
+     9.0
+    ],
+    "z": [
+     "ground",
+     1.75
+    ],
+    "material": "deck",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b3c0b0",
+   "trim": "#e2e3df",
+   "frame": "#dfe0df",
+   "door": "#c0242a",
+   "hood": "#9b8b86",
+   "deck": "#a4664c",
+   "roof": "#6f6f70",
+   "brick": "#8a5a4c"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#8a5a4c"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#8a5a4c"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

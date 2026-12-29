@@ -1,0 +1,187 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { buildPath, createSurfaces } from "./commute-path.mjs";
+import { createRouter, SPEED } from "./commute-route.mjs";
+import { createWalls } from "./roam.mjs";
+
+const SPIN = { walk: 1.3, bike: 1.1, drive: 0.9 }; // radians a second
+const modes = ["walk", "bike", "drive"];
+const leg = (points, more = {}) => ({
+  street: "A St", class: 0, footOnly: 0, edge: 0, reversed: false, oneWay: 0, points,
+  feet: points.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) : 0), 0), ...more,
+});
+const turn = (a, b) => { const d = Math.abs(b - a) % (2 * Math.PI); return Math.min(d, 2 * Math.PI - d); };
+const box = (x0, y0, x1, y1) => [[x0, y0, x1, y0, x1, y1, x0, y1].map((v) => v * 10)];
+
+// Every rule a path must keep, checked in the steps of a frame at 10x.
+function sound(path, mode, name = "") {
+  assert.ok(Number.isFinite(path.length + path.duration), name + " length");
+  const dt = 10 / 60, fastest = mode === "drive" ? Math.max(...SPEED.drive) : SPEED[mode];
+  let was = path.at(0);
+  assert.equal(was.d, 0);
+  for (let t = dt; t < path.duration + dt; t += dt) {
+    const now = path.at(t), where = `${name} ${mode} at ${t.toFixed(1)} s`;
+    assert.ok([now.x, now.y, now.heading, now.speed, now.d].every(Number.isFinite), where);
+    assert.ok(now.d >= was.d, "backward " + where);
+    assert.ok(now.speed >= 0 && now.speed <= fastest + 1e-6, "speed " + where);
+    assert.ok(Math.hypot(now.x - was.x, now.y - was.y) <= Math.max(now.speed, was.speed) * dt + 0.15, "jump " + where);
+    assert.ok(turn(was.heading, now.heading) <= SPIN[mode] * dt + 0.01, "spin " + where);
+    was = now;
+  }
+  return path;
+}
+
+test("cars and bikes keep right in both directions, and one-way streets use the middle", () => {
+  const surfaces = createSurfaces({ roads: [box(-15, -100, 15, 900), box(300, -100, 320, 900)] });
+  for (const [from, to, right] of [[0, 800, 1], [800, 0, -1]]) for (const mode of ["bike", "drive"]) {
+    const { x, heading } = buildPath({ mode, legs: [leg([[0, from], [0, to]])] }, { surfaces }).at(15);
+    assert.ok(x * right > 2.5 && x * right < 12, `${mode} at ${x}`);
+    assert.ok(turn(heading, right > 0 ? 0 : Math.PI) < 1e-6);
+    // This center line runs four feet off the middle of a one-way street.
+    const one = buildPath({ mode, legs: [leg([[306, from], [306, to]], { oneWay: right })] }, { surfaces }).at(15).x;
+    if (mode === "drive") assert.ok(Math.abs(one - 310) < 1, "middle " + one);
+    else assert.ok(one > 300 && one < 320 && (one - 306) * right > -4, "bike " + one);
+  }
+});
+
+test("everyone keeps to their side of a median, whichever side of it the center line is on", () => {
+  // Two roads with a median from 5 to 12. The mapped line is at 0, inside the left one.
+  const surfaces = createSurfaces({ roads: [box(-20, -100, 5, 900), box(12, -100, 40, 900)], walks: [box(40, -100, 48, 900), box(-28, -100, -20, 900)] });
+  const at = (mode, from, to) => sound(buildPath({ mode, legs: [leg([[0, from], [0, to]])] }, { surfaces }), mode).at(15).x;
+  for (const mode of ["bike", "drive"]) {
+    assert.ok(at(mode, 0, 800) > 15 && at(mode, 0, 800) < 37, mode + " north");
+    assert.ok(at(mode, 800, 0) > -17 && at(mode, 800, 0) < 2, mode + " south");
+  }
+  assert.ok(at("walk", 0, 800) > 40 || at("walk", 0, 800) < -20);
+});
+
+test("without outlines each mode uses a sensible offset", () => {
+  const x = (mode, more) => buildPath({ mode, legs: [leg([[0, 0], [0, 800]], more)] }).at(20).x;
+  assert.deepEqual([x("drive"), x("drive", { oneWay: 1 }), x("bike")].map(Math.round), [6, 0, 9]);
+  assert.ok(x("walk") > 12);
+  assert.ok(Math.abs(x("walk", { footOnly: 1 })) < 0.01);
+});
+
+test("walkers take the side with a sidewalk and stay on it through a turn", () => {
+  const roads = [box(-15, -20, 15, 515), box(-15, 485, 900, 515)];
+  const walks = [box(-23, 0, -15, 523), box(-23, 515, 900, 523)]; // outside of the turn only
+  const legs = [leg([[0, 0], [0, 500]]), leg([[0, 500], [800, 500]])];
+  const path = sound(buildPath({ mode: "walk", legs }, { surfaces: createSurfaces({ roads, walks }) }), "walk");
+  const surfaces = createSurfaces({ walks });
+  assert.ok(path.points.filter(([x, y]) => surfaces.walk(x, y)).length > 0.97 * path.points.length);
+  // With sidewalks everywhere, the inside of the turn crosses nothing.
+  const both = createSurfaces({ roads, walks: [...walks, box(15, 0, 23, 485), box(15, 477, 900, 485)] });
+  const inner = sound(buildPath({ mode: "walk", legs }, { surfaces: both }), "walk");
+  assert.ok(inner.points.every(([x, y]) => x > 15 && y < 485 && !both.road(x, y)));
+});
+
+test("offsets change gradually where the road widens", () => {
+  const surfaces = createSurfaces({ roads: [box(-10, -100, 10, 400), box(-32, 400, 32, 900)] });
+  for (const mode of ["bike", "drive"]) {
+    const { points } = sound(buildPath({ mode, legs: [leg([[0, 0], [0, 400]]), leg([[0, 400], [0, 800]])] }, { surfaces }), mode);
+    for (let i = 1; i < points.length; i++) assert.ok(Math.abs(points[i][0] - points[i - 1][0]) < 0.35 * Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+  }
+});
+
+test("a building on the line pushes it back toward the street", () => {
+  const inside = (x, y) => x > 12 && x < 60 && y > 200 && y < 300;
+  for (const mode of modes) {
+    const path = sound(buildPath({ mode, legs: [leg([[0, 0], [0, 600]])] }, { inside }), mode);
+    assert.ok(path.points.every((p) => !inside(...p)));
+  }
+  // A street can pass under a building. It is not blocked.
+  assert.ok(buildPath({ mode: "drive", legs: [leg([[0, 0], [0, 600]])] }, { inside: () => true }).length > 590);
+});
+
+test("trips start and end at rest, slow for corners and clamp time", () => {
+  for (const mode of modes) {
+    const legs = [leg([[0, 0], [0, 500]]), leg([[0, 500], [500, 500]], { street: "B St" })], path = sound(buildPath({ mode, legs }), mode);
+    assert.equal(path.at(0).speed, 0);
+    assert.ok(path.at(path.duration).speed < 1e-6);
+    assert.deepEqual(path.at(-5), path.at(0));
+    assert.deepEqual(path.at(1e9), path.at(path.duration));
+    assert.deepEqual([path.at(0).done, path.at(path.duration).done], [false, true]);
+    assert.equal(path.distanceAt(path.duration), path.length);
+    assert.deepEqual([path.at(1).street, path.at(path.duration - 1).street], ["A St", "B St"]);
+    const speeds = [], top = mode === "drive" ? SPEED.drive[0] : SPEED[mode];
+    for (let t = 0; t < path.duration; t += 0.25) speeds.push(path.at(t).speed);
+    assert.ok(Math.max(...speeds) > 0.99 * top);
+    const middle = speeds.slice(speeds.length * 0.3 | 0, speeds.length * 0.7 | 0);
+    assert.ok(Math.min(...middle) < 0.9 * top && Math.min(...middle) > 1, `${mode} corner ${Math.min(...middle)}`);
+  }
+});
+
+test("awkward routes have no jumps, spins or backward motion", () => {
+  const bends = {
+    "right angle": [[0, 0], [0, 300], [300, 300]],
+    hairpin: [[0, 0], [0, 300], [4, 0]],
+    "straight back": [[0, 0], [0, 300], [0, 0]],
+    "sharp right": [[0, 0], [0, 300], [60, 20]],
+    "sharp left": [[0, 0], [0, 300], [-60, 20]],
+    jog: [[0, 0], [0, 300], [9, 300], [9, 600]],
+    stub: [[0, 0], [0, 6], [300, 6], [300, 9]],
+    doubled: [[0, 0], [0, 0], [0, 200], [0, 200], [0, 200.02], [200, 200], [200, 200]],
+    staircase: Array.from({ length: 30 }, (_, i) => [12 * Math.ceil(i / 2), 12 * Math.floor(i / 2)]),
+    circle: Array.from({ length: 40 }, (_, i) => [25 * Math.sin(i / 6), 25 * Math.cos(i / 6)]),
+    tiny: [[0, 0], [0, 0.5]],
+  };
+  let seed = 5;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 150; k++) {
+    const points = [[0, 0]];
+    for (let i = 0; i < 12; i++) { const a = 7 * random(), d = random() < 0.4 ? 15 * random() : 250 * random(), p = points.at(-1); points.push([p[0] + d * Math.cos(a), p[1] + d * Math.sin(a)]); }
+    bends["random " + k] = points;
+  }
+  for (const [name, points] of Object.entries(bends)) for (const mode of modes) {
+    // Once as a single leg, and once with a leg for each piece, zero-length ones included.
+    sound(buildPath({ mode, legs: [leg(points)] }), mode, name);
+    sound(buildPath({ mode, legs: points.slice(1).map((p, i) => leg([points[i], p], { oneWay: i % 3 ? 0 : 1 })) }), mode, name + " in pieces");
+  }
+});
+
+test("a route with no length stands still", () => {
+  for (const legs of [[], [leg([[5, 6], [5, 6]])]]) {
+    const path = buildPath({ mode: "walk", legs, start: [5, 6] }), at = path.at(3);
+    assert.deepEqual([path.length, path.duration, at.x, at.y, at.done], [0, 0, 5, 6, true]);
+  }
+});
+
+const file = (name) => new URL("../walk/" + name, import.meta.url), data = (name) => JSON.parse(gunzipSync(readFileSync(file(name))));
+
+test("real routes stay on the pavement and sidewalks, and out of buildings", { skip: !existsSync(file("commute-graph.json.gz")) }, () => {
+  const streets = data("streets.json.gz"), { B } = data("sites.dat"), router = createRouter(data("commute-graph.json.gz"));
+  for (const b of B) {
+    b.box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [ring] of b[3]) for (let i = 0; i < ring.length; i++) { b.box[i % 2] = Math.min(b.box[i % 2], ring[i] / 10); b.box[2 + (i % 2)] = Math.max(b.box[2 + (i % 2)], ring[i] / 10); }
+  }
+  const walls = createWalls(B), surfaces = createSurfaces(streets), walks = createSurfaces({ walks: streets.walks });
+  surfaces.road(0, 0); surfaces.island(0, 0); surfaces.walk(0, 0);
+  const places = [];
+  for (let i = 0; i < streets.paths.length; i += 97) places.push({ x: streets.paths[i][1][0] / 10, y: streets.paths[i][1][1] / 10 });
+  for (const mode of modes) {
+    let on = 0, all = 0, routes = 0, seconds = 0, expected = 0, longest = 0;
+    for (let i = 0; i + 9 < places.length; i++) {
+      const route = router.route(places[i], places[i + 9], mode);
+      if (!route.ok) continue;
+      const began = performance.now(), path = buildPath(route, { surfaces, inside: walls.inside });
+      if (route.feet > 15000) longest = Math.max(longest, (performance.now() - began) / (route.feet / 26400));
+      sound(path, mode, "route " + i);
+      routes++; seconds += path.duration; expected += route.seconds;
+      // Some streets pass under buildings, so those places are allowed.
+      const under = route.legs.flatMap((l) => l.points.flatMap(([x, y], k) => { const [a, b] = l.points[k + 1] ?? [x, y]; return [0, 0.25, 0.5, 0.75].map((t) => [x + (a - x) * t, y + (b - y) * t]); })).filter((p) => walls.inside(...p));
+      for (const [x, y] of path.points) {
+        all++;
+        if (mode === "walk" ? walks.walk(x, y) : surfaces.road(x, y)) on++;
+        if (walls.inside(x, y)) assert.ok(under.some((p) => Math.hypot(p[0] - x, p[1] - y) < 60), `${mode} in a building at ${x | 0}, ${y | 0}`);
+      }
+    }
+    assert.ok(routes > 12, mode + " routes " + routes);
+    assert.ok(on / all > (mode === "walk" ? 0.78 : 0.98), `${mode} on its own surface ${(on / all).toFixed(3)}`);
+    // Drivers do not stop at corners here, so their trips are shorter than the router's estimate.
+    const ratio = seconds / expected;
+    assert.ok(ratio > (mode === "drive" ? 0.5 : 0.95) && ratio < 1.08, `${mode} time ${ratio.toFixed(3)}`);
+    assert.ok(longest < 400, `${mode} five miles in ${longest.toFixed(0)} ms`);
+  }
+});
