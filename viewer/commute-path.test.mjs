@@ -263,3 +263,23 @@ test("bikes ride the simulated bikes' line, in the bike lanes", () => {
   assert.ok(laned > 0.2 * all && kept / laned > 0.9, "in the lane " + (kept / laned).toFixed(3));
   assert.ok(seconds / expected > 0.95 && seconds / expected < 1.1, "time " + (seconds / expected).toFixed(3));
 });
+
+test("a tiny nonzero segment with no usable stretch stands still at its start", () => {
+  for (const mode of modes) {
+    const path = buildPath({ mode, legs: [leg([[3, -2], [3.2, -2]])] });
+    assert.deepEqual(path.points, [[3, -2]]);
+    assert.equal(path.length, 0);
+    assert.equal(path.duration, 0);
+    assert.ok(path.at(1).done);
+  }
+});
+
+test("a walk keeps the out-and-back spur between ordinary corners", () => {
+  const line = [[0, 0], [0, 100], [50, 100], [50, 185], [50, 100], [0, 100], [0, 170]];
+  const path = buildPath({ mode: "walk", legs: [leg(line, { footOnly: 1 })] });
+  const turn = path.points.findIndex(([x, y]) => x > 45 && y > 180);
+  assert.ok(turn > 0);
+  assert.ok(path.points.slice(turn).some(([x, y]) => x > 45 && y < 110));
+  assert.deepEqual(path.points.at(-1), [0, 170]);
+  assert.ok(path.at(path.duration).done);
+});

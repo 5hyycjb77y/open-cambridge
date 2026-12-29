@@ -279,15 +279,17 @@ function upTo(points, [x, y]) {
 
 // Cut out small loops, where a line set to the inside of a tight bend crosses itself, but not
 // where the route turned back in between.
-function unloop(points, turnedBack = () => false) {
+function unloop(points, turnedBack) {
   const out = [];
   for (const p of points) {
     const q = out.at(-1);
-    if (q && hypot(p[0] - q[0], p[1] - q[1]) < 0.05) continue;
-    if (q) for (let i = out.length - 3; i >= max(0, out.length - 24); i--) {
+    if (!q) { out.push(p); continue; }
+    if (hypot(p[0] - q[0], p[1] - q[1]) < 0.05) continue;
+    const x0 = min(p[0], q[0]), x1 = max(p[0], q[0]), y0 = min(p[1], q[1]), y1 = max(p[1], q[1]);
+    for (let i = out.length - 3; i >= max(0, out.length - 24); i--) {
       const a = out[i], b = out[i + 1];
-      if (turnedBack(a, p)) break;
-      if (max(a[0], b[0]) < min(p[0], q[0]) || min(a[0], b[0]) > max(p[0], q[0]) || max(a[1], b[1]) < min(p[1], q[1]) || min(a[1], b[1]) > max(p[1], q[1])) continue;
+      if (turnedBack?.(a, p)) break;
+      if (max(a[0], b[0]) < x0 || min(a[0], b[0]) > x1 || max(a[1], b[1]) < y0 || min(a[1], b[1]) > y1) continue;
       const m = meet(a, b, q, p);
       if (!m || m.t < 0 || m.t > 1 || m.s < 0 || m.s > 1) continue;
       out.length = i + 1;
@@ -324,11 +326,21 @@ function smooth(raw, at, rule) {
   }
   // The second pass eases into and out of each turn.
   const [x, y] = soften(...soften(xs, ys, rule.round), rule.round / 3);
-  // Where the line all but stops, points can fall on top of each other.
-  const keep = [0];
-  for (let i = 1; i < n; i++) if (hypot(x[i] - x[keep.at(-1)], y[i] - y[keep.at(-1)]) > 0.25) keep.push(i);
-  if (keep.length < 2) keep.push(n - 1);
-  return { x: Float64Array.from(keep, (i) => x[i]), y: Float64Array.from(keep, (i) => y[i]), where: Float64Array.from(keep, (i) => where[i]) };
+  // Remove samples that pile up at a stop. Compact in place, keeping
+  // both endpoints if the entire line fits within a quarter foot.
+  let keep = 1;
+  for (let i = 1; i < n; i++) {
+    const gap = hypot(x[i] - x[keep - 1], y[i] - y[keep - 1]);
+    if (gap > 0.25 || (keep === 1 && i === n - 1)) {
+      if (i !== keep) {
+        x[keep] = x[i];
+        y[keep] = y[i];
+        where[keep] = where[i];
+      }
+      keep++;
+    }
+  }
+  return { x: x.subarray(0, keep), y: y.subarray(0, keep), where: where.subarray(0, keep) };
 }
 
 // ---- the path
@@ -417,12 +429,17 @@ export function buildPath(route, { surfaces = null, inside = null } = {}) {
     cuts.sort((a, b) => a.d - b.d);
   } else offsets = legs.map((leg) => measure(leg, mode, surfaces, 1).spots);
 
+  // Most routes have no U-turns. Only those bends can protect a shared
+  // stretch of sidewalk when removing small loops.
+  const reversals = cuts.filter((c) => c.sharp > BACK).map((c) => c.d);
   const pieces = [];
   for (let i = 0; i <= cuts.length; i++) {
     const from = i ? cuts[i - 1].d : 0, to = cuts[i]?.d ?? total;
     if (to - from < 0.5) continue;
     pieces.push(piece(from, to, cuts[i - 1]));
   }
+
+  if (!pieces.length) return still(route);
 
   // One stretch between corners: center points, directions to the right, and eased offsets.
   function piece(from, to, cut) {
@@ -490,7 +507,7 @@ export function buildPath(route, { surfaces = null, inside = null } = {}) {
       }
       if (next) done.push(next);
     }
-    const raw = unloop(unspike(done.flatMap((d) => d.points)), turnedBack);
+    const raw = unloop(unspike(done.flatMap((d) => d.points)), reversals.length ? turnedBack : null);
     if (raw.length < 2) raw.push([raw[0][0], raw[0][1] + 0.1, raw[0][2]]);
     const at = [0];
     for (let i = 1; i < raw.length; i++) at.push(at[i - 1] + hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
@@ -499,7 +516,10 @@ export function buildPath(route, { surfaces = null, inside = null } = {}) {
 
   // Does the route turn back on itself between two points of the line? Then the way out and the way
   // back share a sidewalk, and both are kept.
-  function turnedBack(a, b) { return cuts.some((c) => c.sharp > BACK && a[2] < c.d && c.d < b[2]); }
+  function turnedBack(a, b) {
+    for (const d of reversals) if (a[2] < d && d < b[2]) return true;
+    return false;
+  }
 
   // Drop points that double back where the street itself does not.
   function unspike(points) {
