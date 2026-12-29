@@ -207,7 +207,7 @@ function threshold(f, p, a, b, depth, trim, wide) {
 
 // The City district photograph shows the transom spanning the side
 // displays. The 2022 close view adds the paired boards below the glass,
-// the projecting central post and the lamps above the sign.
+// the projecting central post and the lamps below the lettering.
 function eventSpace(f, p) {
   const oak = 0xbc8651,
     post = 0x252728;
@@ -246,14 +246,20 @@ function eventSpace(f, p) {
     }
   }
   if (f.fine) {
-    for (const u of [64.92, 77.36, 91.3]) {
-      p.box(u, 12.89, 0.281, 0.38, 0.552, 0.51, post);
-      p.box(u, 13.25, 1.04, 0.11, 0.115, 1.87, post);
-      p.box(u, 12.91, 1.87, 0.117, 0.44, 0.127, post);
-      p.column(u, 12.65, 1.87, 0.65, 0.31, 0x582e26);
-      p.column(u, 12.55, 1.87, 0.37, 0.147, 0xf7e6b5);
+    for (const u of [62.97, 78.22, 93.35]) {
+      p.box(u, 11.43, 0.469, 0.326, 0.375, 0.399, post);
+      p.box(u, 11.59, 1.473, 0.077, 0.08, 1.912, post);
+      p.box(u, 11.35, 2.39, 0.083, 0.295, 0.092, post);
+      p.column(u, 11.28, 2.39, 0.496, 0.137, post);
+      p.column(u, 11.22, 2.39, 0.318, 0.079, 0xf7e6b5);
     }
-    for (const u of [63.42, 78.19, 91.95]) p.box(u, 10.94, 1.02, 0.1, 0.12, 1.99, post);
+    for (const u of [62.97, 93.35]) {
+      p.box(u, 12.47, 1.039, 0.118, 0.113, 1.147, post);
+      p.box(u, 12.12, 1.55, 0.088, 0.39, 0.095, post);
+      p.column(u, 12.08, 1.55, 0.661, 0.113, post);
+      p.column(u, 11.69, 1.55, 0.532, 0.416, 0x722d27);
+      p.column(u, 11.54, 1.55, 0.318, 0.19, 0x98473a);
+    }
   }
 }
 

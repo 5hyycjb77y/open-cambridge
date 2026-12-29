@@ -1139,6 +1139,11 @@ test("Main and Cherry open six shades, retain the two roof records and carry the
     assert.equal(aprons.length, 2);
     assert.equal(boxes.filter((q) => q[4] === 12.18 && q[1] === 20.02).length, 2);
     assert.equal(boxes.filter((q) => q[1] < 17 && q[1] + q[4] > 25).length, 0);
+    if (mode.fine) {
+      const lights = rendered[0].columns.filter(([x, , z]) => x > 62 && z > 1.5);
+      assert.equal(lights.filter(([, , z]) => z > 2).length, 6);
+      assert.ok(lights.every(([, y, , , h]) => y + h < 12.84));
+    }
     const doors = panes.filter((q) => q[5] === 3);
     assert.equal(doors.length, 3);
     assert.ok(doors.slice(0, 2).every(([x, , z]) => x > 38 && x < 47 && z < -2.7));
