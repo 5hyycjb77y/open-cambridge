@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,761 are eligible and 3,632 emit a detail,
+December 23, 2026 snapshot, 3,634 are eligible and 3,508 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,581 buildings have roof color estimates from paired flights or
+- 2,493 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
@@ -112,6 +112,35 @@ survey predates the new dormers at 37–39 Seven Pines. Its median roof
 difference is 2.5 feet. Both records fail the automatic review, as do
 13676, 13712, 13731, 13780, 13820, 13866 and 18013. Check the individual
 model notes for the limits of the photographic evidence.
+
+[#304](https://github.com/burhanazeem/open-cambridge/pull/304) covers
+199 buildings in rows 4000–4999. Of these, 192 are new records and seven
+update previous models. Walk shows 184 shapes, including six with
+individually modeled openings and trim (4001, 4371, 4472, 4628, 4758
+and 4962). The other 178 use automatic windows and doors. Eight records
+retain City walls to support surveyed roofs. Seven more protect tight gaps and a dependent
+wing. All 128 automatic drawings that leave the list have a packed shape.
+Row 4882 rejoins the list after five parcel checks.
+
+The 157 new clearance checks cover 101 neighbors. The smallest gap is
+1.579 feet. The rear wing at 15 Chalk Street (252) crosses two modeled
+parcels. Its roof clears 4309 by 28.984 feet and 4382 by 28.128 feet.
+Both checks must pass to keep the wing. Wings 4162 and 4917 also clear
+their new neighboring models by more than ten feet.
+
+These are interpretations of assessor photos and laser data. Unseen
+sides may have estimated openings, including those at 35 William Street
+and 243 Western Avenue. Of the 199 records, 58 fail automatic review,
+including 14 without a saved camera. At 35 William (4628), the record
+stores model coordinates for the openings without the image rectangles
+needed for an automatic comparison. The notes for 35 William and
+67 Kinnaird (4962) report May 16, 2016 and September 15, 2017 respectively.
+Both saved capture-date fields are empty.
+
+Row 4371 uses the parcel address 12 Perry Street. The [City address
+table](../../data/addresses.csv) lists 14 and 16 Perry Street for
+building 676-4. The photo notes identify number 16. See the individual
+records for the source and limits of each study.
 
 [73–75 Otis Street](../../walk.html?light=day#F_769423_2960370~row-5972)
 is a separate measured drawing from [#249](https://github.com/burhanazeem/open-cambridge/pull/249).

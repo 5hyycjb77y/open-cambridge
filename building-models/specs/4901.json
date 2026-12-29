@@ -1,0 +1,1066 @@
+{
+ "address": "41-43 Kinnaird St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4901,
+ "lot": "123-2",
+ "building_id": "587-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761736.8922392227,
+   2958647.688487528
+  ],
+  "x_axis_deg": -173.15493541709225,
+  "z0_navd88_ft": 9.055099999999971
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9451.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:27:52 GMT",
+    "sha256": "698333bb8ab77e44911a930cad0fa0fea56f3d635bc5bc1908c3bf595a4cca4b"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9451.jpg",
+    "taken": "2019-07-18",
+    "server_date": "Wed, 24 Feb 2021 17:41:54 GMT",
+    "sha256": "00878b7e5180035f6b1cf5b5b2f587d894f3a09c987a82133028f0e095ed746a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9451",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1936"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 741,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.02,
+   "within_1ft": 0.988,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 741,
+   "covered": 0.995,
+   "median_ft": 0.15,
+   "bias_ft": -0.08,
+   "within_1ft": 0.988,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1052,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 68,
+   "guess": 53
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.3658207035853625,
+    2.5227195277883245,
+    -2.636045359957305,
+    -48.588166923899514,
+    21.399208994930625,
+    10.847381747181949,
+    747.5099015004374
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.189492290797311,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "41-43 Kinnaird St",
+  "notes": [
+   "Numbers 41 and 43 read at the front doors and match the record. The set-forward upper floor over the entry and the side entry on the right fall on the City outline and on 2021 laser returns.",
+   "The right side entry was placed from the laser and City outline; an earlier photo, https://housing.crschmidt.net/prop-images/9451.jpg, shows it is enclosed, with a part-glass door facing the street and steps. Its door size is an estimate.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9451.jpg (SHA-256 00878b7e5180035f6b1cf5b5b2f587d894f3a09c987a82133028f0e095ed746a, taken 2019-07-18), corners missed by a median 5.2 px of 1024.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Walls no photo shows: the rear and most of the right side. Windows there are guesses.",
+   "A bush covers the lower front window; only its right edge and top show, so its left edge is estimated.",
+   "The left front door is partly behind a porch post; its width copies the right one.",
+   "A dark low enclosure under the small windows on the left side is not modeled."
+  ],
+  "colors": {
+   "shingle": "#66605f",
+   "trim": "#e9e9e8",
+   "frame": "#e4e6e8",
+   "door": "#8fa8a0",
+   "roof": "#8d8a88",
+   "deck": "#d9d9d6",
+   "brick": "#8a4a3a",
+   "stone": "#b9b7b0"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     5.0
+    ],
+    "color": "#8a4a3a"
+   },
+   {
+    "on": "side entry",
+    "z": [
+     -5,
+     3.0
+    ],
+    "color": "#6b5a52"
+   }
+  ],
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      329,
+      96,
+      -23.0,
+      13.0,
+      23.2
+     ],
+     [
+      172,
+      307,
+      23.9,
+      13.0,
+      23.2
+     ],
+     [
+      620,
+      150,
+      -23.0,
+      0.8,
+      23.0
+     ],
+     [
+      647,
+      136,
+      -25.6,
+      0.8,
+      23.0
+     ],
+     [
+      840,
+      175,
+      -25.6,
+      -12.4,
+      23.0
+     ]
+    ],
+    "edges": [
+     [
+      347,
+      158,
+      335,
+      567,
+      -22.0,
+      12.2
+     ],
+     [
+      654,
+      193,
+      657,
+      390,
+      -24.6,
+      -0.2
+     ],
+     [
+      803,
+      201,
+      805,
+      390,
+      -24.6,
+      -11.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.0,
+     23.1,
+     -11.4,
+     12.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.06,
+       23.86
+      ],
+      [
+       0.0,
+       -0.06,
+       23.97
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.8,
+     1.0,
+     0.8
+    ],
+    "note": "gable roof, mean miss 0.20 ft",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "left side door",
+    "wall": "left",
+    "at": 12.2,
+    "box": [
+     8.2,
+     11.4,
+     5.6,
+     11.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side landing",
+    "area": [
+     7.6,
+     12.2,
+     12.1,
+     15.0
+    ],
+    "z": [
+     "ground",
+     5.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "side landing rail",
+    "line": [
+     [
+      7.8,
+      14.8,
+      5.5
+     ],
+     [
+      12.0,
+      14.8,
+      5.5
+     ]
+    ],
+    "h": 2.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side landing steps",
+    "wall": "back",
+    "at": 12.2,
+    "z": 5.5,
+    "span": [
+     12.4,
+     14.8
+    ],
+    "count": 8,
+    "run": 0.9,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "front upper part",
+    "area": [
+     -24.6,
+     -21,
+     -11.4,
+     -0.3
+    ],
+    "top": 23.0,
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser",
+    "base": 12.3,
+    "overhang": [
+     1.0,
+     0,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front eave board",
+    "area": [
+     -22.95,
+     -21.9,
+     -0.4,
+     12.95
+    ],
+    "z": [
+     22.0,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left eave board",
+    "area": [
+     -22.95,
+     23.8,
+     12.1,
+     12.95
+    ],
+    "z": [
+     22.0,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right eave board",
+    "area": [
+     -21,
+     23.8,
+     -12.35,
+     -11.3
+    ],
+    "z": [
+     22.0,
+     22.7
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back eave board",
+    "area": [
+     23.0,
+     23.8,
+     -12.35,
+     12.95
+    ],
+    "z": [
+     22.0,
+     22.7
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front upper part eave board",
+    "area": [
+     -25.55,
+     -21,
+     -12.35,
+     0.65
+    ],
+    "z": [
+     21.85,
+     22.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side entry",
+    "area": [
+     -6.3,
+     -0.1,
+     -15.3,
+     -11
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2,
+       15.3
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser",
+    "overhang": 0.4
+   },
+   {
+    "type": "door",
+    "name": "side entry door",
+    "wall": "front",
+    "at": -6.3,
+    "box": [
+     -14.9,
+     -12.3,
+     3.2,
+     10.4
+    ],
+    "from": "photo",
+    "glass_from": 0.45
+   },
+   {
+    "type": "steps",
+    "name": "side entry steps",
+    "wall": "front",
+    "at": -6.3,
+    "z": 3.2,
+    "span": [
+     -15.1,
+     -12.0
+    ],
+    "count": 4,
+    "run": 0.9,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -25.4,
+     -21.9,
+     -10.9,
+     -0.3
+    ],
+    "z": [
+     "ground",
+     4.4
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -25.4,
+    "z": 4.4,
+    "span": [
+     -10.0,
+     -1.0
+    ],
+    "count": 7,
+    "run": 0.75,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -24.3,
+      -0.65
+     ],
+     [
+      -24.3,
+      -11.0
+     ]
+    ],
+    "d": 0.7,
+    "square": true,
+    "z": [
+     4.300000000000001,
+     12.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door left",
+    "wall": "front",
+    "at": -22,
+    "box": [
+     -4.8,
+     -1.7,
+     4.4,
+     11.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door right",
+    "wall": "front",
+    "at": -22,
+    "box": [
+     -9.3,
+     -6.1,
+     4.4,
+     11.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch left rail",
+    "line": [
+     [
+      -24.3,
+      -0.6,
+      4.4
+     ],
+     [
+      -22,
+      -0.6,
+      4.4
+     ]
+    ],
+    "h": 2.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -25.2,
+      -0.9,
+      4.4
+     ],
+     [
+      -29.8,
+      -0.9,
+      0.6
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -25.2,
+      -10.1,
+      4.4
+     ],
+     [
+      -29.8,
+      -10.1,
+      0.6
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch right rail",
+    "line": [
+     [
+      -24.4,
+      -11.0,
+      4.4
+     ],
+     [
+      -24.4,
+      -9.9,
+      4.4
+     ]
+    ],
+    "h": 2.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "side landing post",
+    "at": [
+     [
+      7.9,
+      14.8
+     ],
+     [
+      11.9,
+      14.8
+     ]
+    ],
+    "d": 0.3,
+    "square": true,
+    "z": [
+     5.3,
+     8.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stair newel",
+    "at": [
+     [
+      -29.9,
+      -0.9
+     ],
+     [
+      -29.9,
+      -10.1
+     ]
+    ],
+    "d": 0.5,
+    "square": true,
+    "z": [
+     -0.2,
+     3.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stair top newel",
+    "at": [
+     [
+      -25.1,
+      -0.9
+     ],
+     [
+      -25.1,
+      -10.1
+     ]
+    ],
+    "d": 0.4,
+    "square": true,
+    "z": [
+     4.2,
+     7.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -22.0,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     465,
+     176,
+     534,
+     308
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -22.0,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     500,
+     394,
+     544,
+     528
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front front upper part window 1",
+    "wall": "front",
+    "at": -24.6,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     703,
+     200,
+     762,
+     323
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left front upper part window 1",
+    "wall": "left",
+    "at": -0.3,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     624,
+     206,
+     648,
+     315
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "panes": 2,
+    "px": [
+     "photo-1",
+     236,
+     421,
+     258,
+     458
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "panes": 2,
+    "px": [
+     "photo-1",
+     217,
+     432,
+     236,
+     447
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 3",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "box": [
+     -17.69,
+     -15.29,
+     16.41,
+     21.03
+    ],
+    "px": [
+     "photo-1",
+     300,
+     211,
+     314,
+     306
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 4",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "box": [
+     -6.61,
+     -4.21,
+     16.08,
+     20.97
+    ],
+    "px": [
+     "photo-1",
+     247,
+     264,
+     256,
+     344
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 5",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "box": [
+     0.95,
+     3.35,
+     15.96,
+     20.86
+    ],
+    "px": [
+     "photo-1",
+     223,
+     289,
+     229,
+     360
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 6",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "box": [
+     14.78,
+     17.18,
+     15.43,
+     20.68
+    ],
+    "px": [
+     "photo-1",
+     192,
+     321,
+     195,
+     384
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 7",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "box": [
+     -16.0,
+     -13.6,
+     7.54,
+     12.47
+    ],
+    "px": [
+     "photo-1",
+     293,
+     403,
+     306,
+     514
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 8",
+    "wall": "left",
+    "at": 12.2,
+    "from": "photo",
+    "box": [
+     17.9,
+     21.0,
+     6.42,
+     10.93
+    ],
+    "px": [
+     "photo-1",
+     185,
+     441,
+     191,
+     496
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 23.1,
+    "centers": [
+     -7.1,
+     0.6,
+     8.3
+    ],
+    "width": 3.1,
+    "z": [
+     6.7,
+     12.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 1",
+    "wall": "back",
+    "at": 23.1,
+    "centers": [
+     -7.1,
+     0.6,
+     8.3
+    ],
+    "width": 2.4,
+    "z": [
+     16.0,
+     21.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 2",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     -17.8,
+     -10.2
+    ],
+    "width": 1.9,
+    "z": [
+     6.7,
+     12.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 3",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     -17.8,
+     -10.2
+    ],
+    "width": 3.5,
+    "z": [
+     16.0,
+     21.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 4",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     3.8,
+     11.5,
+     19.2
+    ],
+    "width": 3.1,
+    "z": [
+     6.7,
+     12.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 5",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     3.8,
+     11.5,
+     19.2
+    ],
+    "width": 2.4,
+    "z": [
+     16.0,
+     21.0
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -22.7,
+    12.8,
+    23.2
+   ],
+   "A.fr": [
+    -22.7,
+    -12.2,
+    23.1
+   ],
+   "A.bl": [
+    23.8,
+    12.8,
+    23.2
+   ],
+   "A.br": [
+    23.8,
+    -12.2,
+    23.1
+   ]
+  }
+ }
+}

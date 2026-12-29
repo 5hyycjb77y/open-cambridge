@@ -1,0 +1,527 @@
+{
+ "address": "52-53 Pleasant St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4532,
+ "lot": "104-73",
+ "building_id": "642-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761928.0641935392,
+   2957630.3958533416
+  ],
+  "x_axis_deg": -39.94370023251327,
+  "z0_navd88_ft": 19.586575000000092
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6298.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:18:58 GMT",
+    "sha256": "891dc12bc30265e83d553a5cad814e4d2643970f7d75238dd50d3a69aa319f67"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6298",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 476,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.02,
+   "within_1ft": 0.964,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 476,
+   "covered": 0.981,
+   "median_ft": 1.62,
+   "bias_ft": 1.61,
+   "within_1ft": 0.079,
+   "over_3ft": 0.128
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 533,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 9
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "52-1/2 Pleasant St, house behind 52 Pleasant",
+  "notes": [
+   "Match: a blue gabled house with a white front porch stands behind the right side of 52 Pleasant St (row 4550) in the saved photo. The City address point for 52-1/2 Pleasant St falls on this footprint. The photo and the laser agree on the roof: seen through the solved camera the right slope runs from 25.4 ft at the ridge to 17.8 ft at the eave, against 25.0 and 17.4 ft in the laser. The left end of the porch front, which was not used to solve the camera, falls within half a foot of the corner in the City outline.",
+   "Measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6298.jpg (SHA-256 891dc12bc30265e83d553a5cad814e4d2643970f7d75238dd50d3a69aa319f67, date unknown). The camera was solved outside the kit from four roof corners and two wall edges of the front house plus the ridge end, right eave tip and porch roof corner of this one, with this house weighted more. This house's points miss by 4 to 7 px of 1600, about 0.5 ft. The front house's points miss by up to 29 px, so the camera is good for this house only. From the front house alone the camera is too loose to place this one closely.",
+   "The laser shows a gable roof with one long low-slope dormer on the right and two on the left, a chimney and a low porch roof.",
+   "The assessor record describes the house in front, not this building."
+  ],
+  "unresolved": [
+   "The front house hides the left half of the front wall. Only the right half was seen. The left half is drawn plain, not seen to be blank.",
+   "The upper front window is cut off at its left edge. Its left side and left shutter are drawn to match the right side. A flower box hides its sill.",
+   "Shrubs hide the porch below about 10 ft. It is drawn as a plain closed box. The door, any steps and any lower porch windows are not known.",
+   "No photo shows the left, right or back walls or the dormer walls. They are drawn plain, not seen to be blank. The narrow window at the right corner of the house in the photo belongs to the gray building next door.",
+   "The left end of the porch slants back in the City outline. That part is hidden in the photo.",
+   "The chimney material is a guess.",
+   "A photo from the driveway or the yard would settle the porch, the door and the other walls."
+  ],
+  "colors": {
+   "wood": "#5f7280",
+   "trim": "#d3d1cc",
+   "frame": "#c9cbca",
+   "shutter": "#1f2226",
+   "door": "#5a5a5a",
+   "roof": "#77777a",
+   "brick": "#8a5648"
+  },
+  "blank": [
+   "front main house",
+   "left main house",
+   "right main house",
+   "back main house",
+   "front right dormer",
+   "left right dormer",
+   "right right dormer",
+   "back right dormer",
+   "front left front dormer",
+   "left left front dormer",
+   "right left front dormer",
+   "back left front dormer",
+   "front left rear dormer",
+   "left left rear dormer",
+   "right left rear dormer",
+   "back left rear dormer",
+   "front front porch",
+   "left front porch",
+   "right front porch",
+   "back front porch"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main house",
+    "area": [
+     -11.4,
+     14.0,
+     -10.4,
+     10.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.685,
+       25.05
+      ],
+      [
+       0,
+       -0.7,
+       24.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.8,
+     0.8,
+     0.9
+    ],
+    "thick": 0.45,
+    "note": "gable roof, ridge front to back at about 24.7 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer",
+    "area": [
+     6.9,
+     13.7,
+     -9.9,
+     -0.6
+    ],
+    "base": 16.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.166,
+       24.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.3
+    ],
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left front dormer",
+    "area": [
+     -8.0,
+     -0.7,
+     -0.3,
+     9.1
+    ],
+    "base": 16.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.228,
+       24.34
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0.3,
+     0
+    ],
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left rear dormer",
+    "area": [
+     5.6,
+     11.6,
+     -0.3,
+     9.8
+    ],
+    "base": 16.8,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.219,
+       24.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0.3,
+     0
+    ],
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     2.4,
+     4.6,
+     0.6,
+     2.2
+    ],
+    "z": [
+     20,
+     26.4
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front porch",
+    "area": [
+     [
+      -15.1,
+      -10.0
+     ],
+     [
+      -11.3,
+      -10.0
+     ],
+     [
+      -11.3,
+      9.4
+     ],
+     [
+      -12.1,
+      9.4
+     ],
+     [
+      -15.1,
+      -0.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.17,
+       0,
+       14.95
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.4,
+    "thick": 0.35,
+    "note": "low roof rising from 12.3 ft at the front to 12.9 ft at the house",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "upper front window",
+    "wall": "front",
+    "at": -11.4,
+    "box": [
+     -1.7,
+     1.6,
+     15.5,
+     20.7
+    ],
+    "style": "hung",
+    "shutters": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch transom right",
+    "wall": "front",
+    "at": -15.1,
+    "box": [
+     -9.15,
+     -5.9,
+     10.6,
+     11.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch transom left",
+    "wall": "front",
+    "at": -15.1,
+    "box": [
+     -5.35,
+     -2.15,
+     10.6,
+     11.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right eave return",
+    "area": [
+     -12.1,
+     -11.3,
+     -11.0,
+     -7.35
+    ],
+    "z": [
+     17.0,
+     17.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -11.7,
+    11.6,
+    17.6
+   ],
+   "A.fr": [
+    -11.7,
+    -10.9,
+    17.9
+   ],
+   "A.bl": [
+    -1.2,
+    11.6,
+    17.6
+   ],
+   "A.br": [
+    -1.2,
+    -10.9,
+    17.9
+   ],
+   "A.r0": [
+    -11.7,
+    0.1,
+    24.8
+   ],
+   "A.r1": [
+    -1.2,
+    0.1,
+    24.8
+   ],
+   "B.fl": [
+    -1.2,
+    11.6,
+    16.1
+   ],
+   "B.fr": [
+    -1.2,
+    -10.9,
+    17.5
+   ],
+   "B.bl": [
+    5.8,
+    11.6,
+    16.1
+   ],
+   "B.br": [
+    5.8,
+    -10.9,
+    17.5
+   ],
+   "B.r0": [
+    -1.2,
+    -0.5,
+    24.3
+   ],
+   "B.r1": [
+    5.8,
+    -0.5,
+    24.3
+   ],
+   "C.fl": [
+    5.8,
+    11.6,
+    21.9
+   ],
+   "C.fr": [
+    5.8,
+    -10.9,
+    22.5
+   ],
+   "C.bl": [
+    13.3,
+    11.6,
+    21.9
+   ],
+   "C.br": [
+    13.3,
+    -10.9,
+    22.5
+   ],
+   "C.r0": [
+    5.8,
+    -1.3,
+    24.4
+   ],
+   "C.r1": [
+    13.3,
+    -1.3,
+    24.4
+   ],
+   "d1.fl": [
+    -7.8,
+    9.5,
+    22.3
+   ],
+   "d1.fr": [
+    -7.8,
+    2.0,
+    23.7
+   ],
+   "d1.bl": [
+    -0.1,
+    9.5,
+    22.3
+   ],
+   "d1.br": [
+    -0.1,
+    2.0,
+    23.7
+   ],
+   "d2.fl": [
+    2.2,
+    9.3,
+    24.7
+   ],
+   "d2.fr": [
+    2.2,
+    0.4,
+    27.0
+   ],
+   "d2.bl": [
+    6.2,
+    9.3,
+    21.6
+   ],
+   "d2.br": [
+    6.2,
+    0.4,
+    24.0
+   ],
+   "d2.r0": [
+    2.4,
+    0.4,
+    26.9
+   ],
+   "d2.r1": [
+    2.2,
+    1.3,
+    26.8
+   ]
+  }
+ }
+}

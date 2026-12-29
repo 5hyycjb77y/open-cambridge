@@ -1,0 +1,900 @@
+{
+ "address": "96 Howard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4964,
+ "lot": "123-66",
+ "building_id": "578-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761309.0984447021,
+   2958918.9369256245
+  ],
+  "x_axis_deg": 7.522813842699577,
+  "z0_navd88_ft": 7.873999999999925
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9515.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:30:26 GMT",
+    "sha256": "8ebe7c44ac5ab0637e835599a6ef09885a98cde2d3609ffa9b0b47ccbaa38fbc"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9515.jpg",
+    "taken": "2019-07-18",
+    "server_date": "Wed, 24 Feb 2021 17:42:27 GMT",
+    "sha256": "6921cc27071fec1385396027eb0727b16fc0e4afbf5a665c1659921191559202"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9515",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1140"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 436,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 436,
+   "covered": 1.0,
+   "median_ft": 0.2,
+   "bias_ft": -0.18,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 607,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 55,
+   "guess": 17
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.4364388023984596,
+    -0.483296981221321,
+    0.5470277071995026,
+    -53.9641742157252,
+    -70.45106458127248,
+    6.58402363534379,
+    1817.6022414218316
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.485351847378087,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "96 Howard St",
+  "notes": [
+   "96 Howard St: a two-story house with an almost flat roof. The camera comes from the second photo, dated 07/18/2019, which shows the front, the right side and the house number. The three front eave points the laser measures (right corner, the slight bend at the middle, left corner), the far right eave corner and the foot of the front right corner land within 2 to 10 px of 1024.",
+   "The two front basement windows and the left windows were measured in the first, closer photo (https://housing.crschmidt.net/prop-images/9515.jpg, date unknown, SHA-256 8ebe7c44ac5ab0637e835599a6ef09885a98cde2d3609ffa9b0b47ccbaa38fbc) with its own camera, missing by 5 to 11 px of 1600. Front windows measured in the two photos agree within about 0.4 ft.",
+   "The covered porch on the right side stands where the City maps a porch and steps, and laser points lie on its roof near 11.8 ft.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9515.jpg (SHA-256 6921cc27071fec1385396027eb0727b16fc0e4afbf5a665c1659921191559202, taken 2019-07-18), corners missed by a median 4.5 px of 1024.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the back: its windows are guesses. A tree hides the ground floor on the left, so one lower window there is a guess copied from the floor above.",
+   "A fence and a car hide the lower part of the side porch, so its floor height (about 2.9 ft) and step count are estimates, and any basement windows on the right side are unseen."
+  ],
+  "colors": {
+   "shingle": "#b5ada0",
+   "wood": "#b5ada0",
+   "trim": "#dde1e6",
+   "frame": "#e2e5e8",
+   "door": "#c9ced4",
+   "deck": "#8a8a86",
+   "brick": "#8a5a4c",
+   "roof": "#9a9a98",
+   "black": "#3a3a3e"
+  },
+  "blank": [
+   "front main",
+   "left main",
+   "right main",
+   "front side porch roof",
+   "right side porch roof",
+   "back side porch roof"
+  ],
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      320,
+      91,
+      -16.55,
+      -10.9,
+      23.4
+     ],
+     [
+      200,
+      120,
+      -16.55,
+      0,
+      24.15
+     ],
+     [
+      83,
+      174,
+      -16.55,
+      10.9,
+      23.4
+     ],
+     [
+      892,
+      204,
+      16.55,
+      -10.9,
+      23.3
+     ],
+     [
+      321,
+      692,
+      -15.7,
+      -9.7,
+      0.3
+     ]
+    ],
+    "edges": [
+     [
+      331,
+      143,
+      321,
+      687,
+      -15.7,
+      -9.7
+     ],
+     [
+      118,
+      207,
+      108,
+      590,
+      -15.7,
+      9.7
+     ],
+     [
+      855,
+      217,
+      853,
+      590,
+      15.6,
+      -9.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "from": "laser",
+    "area": [
+     -15.7,
+     15.6,
+     -9.7,
+     9.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.061,
+       23.92
+      ],
+      [
+       0,
+       -0.061,
+       23.92
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.85,
+     0.85,
+     1.15,
+     1.15
+    ]
+   },
+   {
+    "type": "block",
+    "name": "eave 1",
+    "from": "photo",
+    "area": [
+     [
+      -16.45,
+      -10.65
+     ],
+     [
+      -16.45,
+      10.65
+     ],
+     [
+      -0.72,
+      10.65
+     ],
+     [
+      -0.72,
+      9.3
+     ],
+     [
+      -15.1,
+      9.3
+     ],
+     [
+      -15.1,
+      -9.3
+     ],
+     [
+      -0.72,
+      -9.3
+     ],
+     [
+      -0.72,
+      -10.65
+     ]
+    ],
+    "z": [
+     22.15,
+     22.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "eave 2",
+    "from": "photo",
+    "area": [
+     [
+      15.0,
+      -10.65
+     ],
+     [
+      -0.72,
+      -10.65
+     ],
+     [
+      -0.72,
+      -9.3
+     ],
+     [
+      15.0,
+      -9.3
+     ],
+     [
+      15.0,
+      9.3
+     ],
+     [
+      -0.72,
+      9.3
+     ],
+     [
+      -0.72,
+      10.65
+     ],
+     [
+      15.0,
+      10.65
+     ]
+    ],
+    "z": [
+     22.15,
+     22.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "eave unseen 1",
+    "from": "guess",
+    "area": [
+     [
+      16.35,
+      10.65
+     ],
+     [
+      16.35,
+      -10.65
+     ],
+     [
+      15.0,
+      -10.65
+     ],
+     [
+      15.0,
+      10.65
+     ]
+    ],
+    "z": [
+     22.15,
+     22.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "from": "laser",
+    "area": [
+     -9.3,
+     -7.5,
+     5.9,
+     7.7
+    ],
+    "z": [
+     22.5,
+     27.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.35,
+     "out": 0.1
+    }
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "from": "laser",
+    "area": [
+     7.8,
+     9.7,
+     5.8,
+     7.9
+    ],
+    "z": [
+     22.5,
+     27.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.35,
+     "out": 0.1
+    }
+   },
+   {
+    "type": "window",
+    "name": "front upper window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.7,
+    "px": [
+     "photo-1",
+     154,
+     203,
+     185,
+     321
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front upper window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.7,
+    "px": [
+     "photo-1",
+     241,
+     178,
+     277,
+     303
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front lower window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.7,
+    "px": [
+     "photo-1",
+     147,
+     424,
+     180,
+     551
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front lower window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.7,
+    "px": [
+     "photo-1",
+     233,
+     414,
+     272,
+     553
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right upper window 1",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "px": [
+     "photo-1",
+     460,
+     175,
+     526,
+     319
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right upper window 2",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "px": [
+     "photo-1",
+     596,
+     199,
+     654,
+     331
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right upper window 3",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "px": [
+     "photo-1",
+     715,
+     217,
+     770,
+     345
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right lower window 1",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "px": [
+     "photo-1",
+     455,
+     415,
+     523,
+     564
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right lower window 2",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "box": [
+     5.8,
+     9.5,
+     5.1,
+     11.1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front basement window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.7,
+    "box": [
+     2.75,
+     6.3,
+     0.5,
+     3.35
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front basement window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.7,
+    "box": [
+     -5.1,
+     -1.6,
+     0.45,
+     2.95
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "left upper window 1",
+    "from": "photo",
+    "wall": "left",
+    "at": 9.7,
+    "box": [
+     -0.8,
+     2.0,
+     15.9,
+     20.9
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left upper window 2",
+    "from": "photo",
+    "wall": "left",
+    "at": 9.7,
+    "box": [
+     4.8,
+     7.9,
+     15.9,
+     20.9
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left lower window 1",
+    "from": "photo",
+    "wall": "left",
+    "at": 9.7,
+    "box": [
+     -0.7,
+     2.0,
+     5.3,
+     11.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left lower window 2",
+    "from": "guess",
+    "wall": "left",
+    "at": 9.7,
+    "box": [
+     4.8,
+     7.9,
+     5.3,
+     11.2
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "side porch roof",
+    "from": "laser",
+    "area": [
+     -3.7,
+     3.3,
+     -14.3,
+     -9.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.31,
+       15.594999999999999
+      ],
+      [
+       0.4,
+       0,
+       12.66
+      ],
+      [
+       -0.4,
+       0,
+       12.5
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "black",
+    "base": 10.2,
+    "overhang": [
+     0.25,
+     0.25,
+     0,
+     0.25
+    ],
+    "thick": 0.35
+   },
+   {
+    "type": "block",
+    "name": "side porch floor",
+    "from": "photo",
+    "area": [
+     -3.5,
+     2.6,
+     -14.1,
+     -9.6
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "steps",
+    "name": "side porch steps",
+    "from": "photo",
+    "wall": "front",
+    "at": -3.5,
+    "z": 2.9,
+    "span": [
+     -13.9,
+     -10.3
+    ],
+    "count": 5,
+    "run": 0.85,
+    "material": "deck"
+   },
+   {
+    "type": "column",
+    "name": "side porch posts",
+    "from": "photo",
+    "at": [
+     [
+      -3.2,
+      -13.8
+     ],
+     [
+      2.2,
+      -13.8
+     ]
+    ],
+    "z": [
+     2.9,
+     10.4
+    ],
+    "d": 0.5,
+    "square": true,
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "side porch rail",
+    "from": "photo",
+    "line": [
+     [
+      -3.2,
+      -13.8,
+      2.9
+     ],
+     [
+      2.2,
+      -13.8,
+      2.9
+     ]
+    ],
+    "h": 2.9
+   },
+   {
+    "type": "rail",
+    "name": "side porch back rail",
+    "from": "guess",
+    "line": [
+     [
+      2.3,
+      -13.8,
+      2.9
+     ],
+     [
+      2.3,
+      -9.7,
+      2.9
+     ]
+    ],
+    "h": 2.9
+   },
+   {
+    "type": "block",
+    "name": "side porch left pilaster",
+    "from": "photo",
+    "area": [
+     -2.9,
+     -1.95,
+     -9.95,
+     -9.6
+    ],
+    "z": [
+     2.8,
+     10.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side porch right pilaster",
+    "from": "photo",
+    "area": [
+     1.75,
+     2.6,
+     -9.95,
+     -9.6
+    ],
+    "z": [
+     2.8,
+     10.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "from": "photo",
+    "wall": "right",
+    "at": -9.7,
+    "box": [
+     -1.5,
+     1.3,
+     2.95,
+     9.8
+    ],
+    "glass_from": 0.25
+   },
+   {
+    "type": "block",
+    "name": "right corner downspout",
+    "from": "photo",
+    "area": [
+     15.2,
+     15.5,
+     -10.0,
+     -9.649999999999999
+    ],
+    "z": [
+     0.5,
+     22.4
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "fill",
+    "name": "back main 0",
+    "wall": "back",
+    "at": 15.6,
+    "centers": [
+     -4.6,
+     4.7
+    ],
+    "width": 3.7,
+    "z": [
+     5.4,
+     11.3
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back main 1",
+    "wall": "back",
+    "at": 15.6,
+    "centers": [
+     -4.6,
+     4.7
+    ],
+    "width": 3.7,
+    "z": [
+     15.6,
+     21.4
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -16.5,
+    10.1,
+    23.3
+   ],
+   "A.fr": [
+    -16.5,
+    -10.4,
+    23.3
+   ],
+   "A.bl": [
+    16.5,
+    10.1,
+    23.3
+   ],
+   "A.br": [
+    16.5,
+    -10.4,
+    23.3
+   ]
+  }
+ }
+}
