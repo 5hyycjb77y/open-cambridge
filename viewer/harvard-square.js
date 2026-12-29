@@ -6,6 +6,7 @@ import * as T from "three";
 import earcut from "earcut";
 import paving from "../walk/harvard-square.json" with { type: "json" };
 import { nearHarvard, squareBuilding, specHeight, dark } from "./harvard-square-data.mjs";
+import { grateRings } from "./paving-stone.mjs";
 import { finish } from "./frontage.js";
 import { storefront } from "./shop.js";
 import { createActor, poseActor } from "./vehicles.js";
@@ -368,7 +369,8 @@ function brickPaving() {
 }
 let brickMat;
 // idea: the car-free view, which shows the plaza finished. Today's crossing is temporary asphalt.
-export function paveSquare(group, x, y, idea = false) {
+// openings: leave room for the surveyed sidewalk gratings drawn with the ground below.
+export function paveSquare(group, x, y, idea = false, openings = false) {
   if (!nearHarvard(x, y)) return;
   if (!brickMat) {
     brickMat = new T.MeshLambertMaterial({ map: brickPaving(), side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
@@ -377,7 +379,8 @@ export function paveSquare(group, x, y, idea = false) {
   const xyz = [], uv = [], ix = [];
   for (const [polys, h] of [[paving.brick, 0.405], [idea ? paving.crossing : [], 0.03]]) for (const poly of polys) {
     const flat = [], holes = [], base = xyz.length / 3;
-    for (const r of poly) {
+    const cuts = openings ? grateRings.filter(r => [0, 2, 4, 6].every(i => pointIn(poly, r[i] / 10, r[i + 1] / 10))) : [];
+    for (const r of [...poly, ...cuts]) {
       if (flat.length) holes.push(flat.length / 2);
       flat.push(...r);
     }

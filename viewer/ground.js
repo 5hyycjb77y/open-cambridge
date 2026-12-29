@@ -7,7 +7,7 @@ import earcut from "earcut";
 import { nearDeck, splitFloor } from "./harvard-deck.mjs";
 import { landFloor, nearBasin } from "./river-level.mjs";
 import { reidCurbs, reidDeck, reidFinish, reidMarkings } from "./paving-reid.mjs";
-import { coverFan, roadCovers, slabAxis } from "./paving-stone.mjs";
+import { coverFan, drainPlate, roadCovers, sidewalkGrates, slabAxis, streetDrains } from "./paving-stone.mjs";
 
 const boxes = new WeakMap(),
   triangles = new WeakMap();
@@ -341,18 +341,28 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
       walk.types = [];
     }
     const iron = new T.Color(0x514841);
-    const lid = (a, b) => {
-      coverFan(a, b, (east, north, u, v) => {
-        const j = solid.point(east, north, .011, iron);
-        solid.uv[j*2] = u;
-        solid.uv[j*2+1] = v+4;
-        return j;
-      }, solid.ix);
+    // The second coordinate also picks the casting drawn in paving-stone.mjs.
+    const casting = (tag) => (east, north, u, v) => {
+      const j = solid.point(east, north, .011, iron);
+      solid.uv[j*2] = u;
+      solid.uv[j*2+1] = v+tag;
+      return j;
     };
+    const lid = (a, b) => coverFan(a, b, casting(4), solid.ix);
     roadCovers(lid, x, y);
     if (finish) for (const [a, b] of finish.lids) {
       if ((a / 10 - x) ** 2 + (b / 10 - y) ** 2 <= 350 ** 2) lid(a / 10, b / 10);
     }
+    if (finish) streetDrains((...at) => drainPlate(...at, casting(8), solid.ix), finish.drains, x, y);
+    // Just above the .39 ft sidewalk.
+    if (finish) sidewalkGrates((corners, bars) => {
+      const [a, b, c, d] = corners.map(([east, north, s, t]) => {
+        const j = solid.point(east, north, bars ? .412 : .402, iron);
+        if (bars) solid.uv.splice(j*2, 2, s, 12+t/8);
+        return j;
+      });
+      solid.ix.push(a, b, c, a, c, d);
+    }, x, y);
   }
   const radius = 690;
   // Roads, curbs and paint that run under a raised bridge stay on the ground.
