@@ -16,6 +16,13 @@ for (const [a, b, c] of [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 1
   faces.push([a, d, f], [b, e, d], [c, f, e], [d, e, f]);
 }
 const near = ball.map((p) => ball.flatMap((q, i) => (q !== p && p[0] * q[0] + p[1] * q[1] + p[2] * q[2] > 0.8 ? [i] : [])));
+// Each direction has an exact opposite on the icosphere. One dot
+// product places a spray in the forward or backward part of a pair.
+const axes = [];
+ball.forEach(([x, y, z], i) => {
+  const j = ball.findIndex(p => p[0] === -x && p[1] === -y && p[2] === -z);
+  if (i < j) axes.push({ x, y, z, forward: i, back: j });
+});
 export const coreFaces = faces;
 
 // Give each corner one of four numbers, so that no face has the same one twice. Each number
@@ -35,6 +42,30 @@ export const coreSpots = (() => {
   return spots;
 })();
 
+// The crown needs just one distance from each direction. Partition
+// around the requested rank instead of sorting every list completely.
+function at(list, share) {
+  const rank = Math.floor(list.length * share);
+  let lo = 0, hi = list.length - 1;
+  while (lo < hi) {
+    const pivot = list[(lo + hi) >> 1];
+    let i = lo, j = hi;
+    while (i <= j) {
+      while (list[i] < pivot) i++;
+      while (list[j] > pivot) j--;
+      if (i <= j) {
+        const a = list[i];
+        list[i++] = list[j];
+        list[j--] = a;
+      }
+    }
+    if (rank <= j) hi = j;
+    else if (rank >= i) lo = i;
+    else break;
+  }
+  return list[rank];
+}
+
 // Fit a core to points where leaves grow. In each direction it reaches a share of the way
 // to the outer leaves, and stays small where the crown is open.
 export function crownCore(points, share) {
@@ -43,9 +74,13 @@ export function crownCore(points, share) {
   for (const p of points) {
     const x = p[0] - center[0], y = p[1] - center[1], z = p[2] - center[2], d = Math.hypot(x, y, z) || 0.01;
     all.push(d);
-    for (let i = 0; i < ball.length; i++) if (ball[i][0] * x + ball[i][1] * y + ball[i][2] * z > 0.84 * d) lists[i].push(d);
+    const edge = 0.84 * d;
+    for (let i = 0; i < axes.length; i++) {
+      const a = axes[i], dot = a.x * x + a.y * y + a.z * z;
+      if (dot > edge) lists[a.forward].push(d);
+      else if (dot < -edge) lists[a.back].push(d);
+    }
   }
-  const at = (list, q) => list.sort((a, b) => a - b)[Math.floor(list.length * q)];
   const middling = at(all, 0.5);
   // It sits high in the crown, or it would show as a ball from the sidewalk.
   const reach = lists.map((list, i) => (ball[i][1] < -0.3 ? 0.72 : 1) * (list.length < n * 0.015 ? middling * 0.3 : at(list, 0.8)) * share);
