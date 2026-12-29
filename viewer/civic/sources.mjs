@@ -183,4 +183,8 @@ export const sources = {
     "Shady Hill School · Campus in the Spring",
     "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13269527.jpg",
   ],
+  6458: [
+    "Shady Hill School · Kindergarten Building",
+    "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271937.JPG",
+  ],
 };

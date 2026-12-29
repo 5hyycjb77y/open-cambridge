@@ -55,6 +55,7 @@ import { admissions } from "./shady/admissions.mjs";
 import { administration } from "./shady/green.mjs";
 import { beehive } from "./shady/beehive.mjs";
 import { beginners } from "./shady/beginners.mjs";
+import { kindergarten } from "./shady/kindergarten.mjs";
 
 const schedule = {
   3438: plaza,
@@ -74,6 +75,7 @@ const schedule = {
   6380: flex,
   6443: classroom,
   6445: sixth,
+  6458: kindergarten,
   6492: anthony,
   6551: admissions,
   6592: administration,

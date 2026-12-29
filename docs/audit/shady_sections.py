@@ -45,6 +45,14 @@ SECTIONS = {
             "stairs": (42, 5, 48, 6), "path": (42, 8, 48, 12),
             "west cap": (14.5, -14.5, 20.5, -13), "middle cap": (36, -14.5, 51.7, -13),
             "east cap": (67, -14.5, 72, -13)}),
+    6458: (wall("kindergarten"),
+           {"approach": (7.5, -61, 10, -58.5), "ramp foot": (10, -58.5, 12.5, -56),
+            "ramp middle": (15, -53.5, 17.5, -51), "ramp head": (20, -48.5, 22, -46),
+            "landing": (24, -48, 33, -43), "walk": (32, -51, 35, -43),
+            "west step": (.05, -41, 1.35, -37.7), "west ground": (-3, -41, -.5, -37.7),
+            "porch roof": (9, -42, 27, -41),
+            "west door": (-9, -7, -4, -5), "east door": (38, -7, 43, -5),
+            "gable": (16.75, -34, 17.95, -6), "monitor": (-21, -23.4, -2, -22.4)}),
     6592: (wall("green"),
            {"west steps": (5.5, .3, 9.2, 2.2), "assembly landing": (34, .75, 38, 3),
             "east steps": (65.8, 1, 69.1, 2.8), "lower walk": (33, 8, 38, 12.5),
@@ -64,8 +72,10 @@ SECTIONS = {
 
 
 def check(i, s, t, z, roof, base, cls):
-    from shady_roofs import sixth, seventh, eighth, flex, classroom, admissions, green, beehive, beginners
-    studies = {6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth, 6592: green}
+    from shady_roofs import (sixth, seventh, eighth, flex, classroom, admissions, green,
+                             beehive, beginners, kindergarten)
+    studies = {6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
+               6443: classroom, 6445: sixth, 6458: kindergarten, 6592: green}
     if i == 6551:
         return admissions(s, t, z, roof, cls)
     studies[i](s, t, z, roof)
@@ -112,6 +122,13 @@ def samples(i, name, z, base, roof):
         sample = roof if name == "light" else (z > 3) & (z < 10.5)
     elif i == 6443:
         sample = roof if name.endswith("cap") else (z > 8) & (z < 13)
+    elif i == 6458:
+        if name == "porch roof":
+            sample = (z > 17) & (z < 20)
+        elif name in ("gable", "monitor"):
+            sample = roof
+        else:
+            sample = (z > 6.5) & (z < 9.73)
     elif i == 6592:
         sample = roof if name.endswith("ridge") or name == "skylight" else (z > 10) & (z < 15)
     elif i == 6551:

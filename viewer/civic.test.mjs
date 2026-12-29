@@ -2520,3 +2520,86 @@ test("The playground retains the gate between the two mapped fence runs", () => 
     assert.ok(!stationWork(sites, id, k, path.slice(2)));
   }
 });
+
+test("The 509 entry keeps an open corner, two steps and a diagonal ramp with a split handrail", () => {
+  const { study, model, display } = rows.get(6458),
+    size = dimensions(model);
+  assert.equal(display.vertices.length, 390);
+  assert.deepEqual(display.index, Array.from(model.index));
+  assert.ok(display.vertices.every(Number.isFinite));
+  const peak = (i) => display.vertices[i * 3 + 2] - size.base;
+  assert.ok(Math.abs(peak(28) - 20.408) < 0.004 && Math.abs(peak(31) - peak(28)) < 0.002);
+  assert.ok(Math.abs(peak(114) - 8.732) < 0.004);
+  const changed = { ...model, vertices: Array.from(model.vertices) };
+  changed.vertices[67 * 3 + 1] += 0.087;
+  assert.equal(study.displayShape(changed, size), changed);
+  const ramp = [
+    [28.416, 21.75],
+    [23.817, 16.749],
+    [17.927, 10.334],
+    [12.036, 3.919],
+    [10.106, 2.427],
+    [9.964, 2.173],
+  ];
+  const stair = [
+    [3.554, 16.019],
+    [3.554, 12.226],
+    [3.554, 9.603],
+    [3.554, 4.638],
+    [8.101, 4.638],
+    [9.964, 2.173],
+  ];
+  checkApproaches(
+    6458,
+    [ramp, stair, ramp.toReversed(), stair.toReversed()],
+    [
+      [3.571, 12.731],
+      [9.805, 10.722],
+      [23.633, 10.478],
+      [24.585, 18.484],
+    ],
+    [
+      [3.554, 8.605, 1.906],
+      [12.036, 3.919, 1.906],
+      [9.964, 2.173, 1.906],
+    ],
+    (f) => f.walkLevel && f.bearing > 340,
+  );
+  for (const mobile of [true, false]) {
+    const parts = trace(6458, 14, mobile);
+    const hall = parts.find((d) => d.f.walkLevel && d.f.bearing > 340);
+    assert.ok(hall.f.recess);
+    assert.equal(hall.glass.filter((g) => g[2] < -4.8).length, 2);
+    const metal = hall.box.filter(([x, y, z, w, h, d, t]) => t === 0xc7c8c5 && w > 17);
+    assert.equal(metal.length, 4);
+    assert.ok(metal.every((r) => r[7] < 0 && Math.abs(r[8] + 0.828) < 0.008));
+    const signs = parts.flatMap((d) => d.sign);
+    assert.deepEqual(
+      signs.map((a) => a[5]),
+      ["Lower School Commons  →", "Grade Two  →"],
+    );
+    assert.ok(signs.every((r) => r[8] === -Math.PI / 2));
+  }
+  for (const [a, y, east] of [
+    [3.467, 0.924, true],
+    [3.542, 0.831, false],
+  ]) {
+    const path = [
+      [a, 7.12],
+      [a, 4.212],
+      [a, 2.712],
+      [a, 2.258],
+    ];
+    checkApproaches(
+      6458,
+      [path, path.toReversed()],
+      [
+        [a, 4.5],
+        [0, 2],
+        [7.075, 2],
+      ],
+      [[a, 2.258, y]],
+      (f) => f.walkLevel && f.bearing < 180 && f.w < 7 === east,
+    );
+  }
+});

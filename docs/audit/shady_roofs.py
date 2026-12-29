@@ -461,3 +461,37 @@ def beginners(s, t, height, roof, write=False):
           file=sys.stderr)
     section(6269, FOLDER / "beginners-roof.json", BEGINNERS, old, faces, new,
             x[inside], z[inside], h[inside], held[inside], write, add=add)
+
+
+KINDERGARTEN = [-6676.7549, -2349.3965, .9759, .2182]
+
+
+def kindergarten(s, t, height, roof, write=False):
+    """Recover the intersection of the central gable and classroom ridge."""
+    old, faces = city_mesh(6458, KINDERGARTEN)
+    assert old.shape == (130, 3) and faces.shape == (224, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 7.4147
+    held = (x + .721*z) % 6 < 2
+    # The cross gable is visible beyond the two low monitors at
+    # both ends. Read the long perpendicular ridge to their west.
+    ends = ~held & (((z > -35) & (z < -29)) | ((z > -12.95) & (z < -5.4)))
+    left, right = [plane(x, z, h, ends & (x > lo) & (x < hi))
+                   for lo, hi in [(10, 16.5), (17.4, 23.5)]]
+    west = ~held & (x > -16) & (x < -9)
+    north, south = [plane(x, z, h, west & (z > lo) & (z < hi))
+                    for lo, hi in [(-34, -25), (-23.1, -18)]]
+    axes = np.array([left - right, north - south])
+    shift = np.linalg.solve(axes[:, :2], -axes[:, 2]) - [old[28, 0], old[1, 1]]
+    assert (shift > 1).all() and (shift < 1.45).all()
+    aligned = old.copy()
+    aligned[:, :2] += shift
+    new = tied_levels(aligned, faces, x, z, h, held, [
+        [6, 7, 9, 11, 12, 14, 15, 16], [1, 5, 118, 20, 22, 110, 125, 126],
+        [28, 31], [30, 32, 27, 29], [3, 42, 0, 39, 18, 21, 106, 109],
+        [2, 38, 40, 119, 127, 4, 41, 123, 10, 122, 124, 8, 13, 17, 23, 19, 108, 105, 107, 128, 129],
+        [24, 26, 37, 25, 116], [33, 45, 48, 49], [50, 89, 53, 85], [36, 52],
+        [113, 114], [51, 121], [57, 117, 78, 120],
+        [56, 58, 59, 63, 65, 67, 69, 71, 73, 75, 77, 80, 82, 84, 87, 90, 91, 94, 96, 98, 100, 102, 104],
+    ])
+    section(6458, FOLDER / "kindergarten-roof.json", KINDERGARTEN, old, faces, new,
+            x, z, h, held, write)
