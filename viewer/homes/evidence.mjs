@@ -20,7 +20,11 @@ export function exteriorSource(row) {
   if (kind==="survey") return {
     label:"Historical survey",
     url:"https://cdash.cambridgema.gov/s/cdash/item/"+id,
-    note:+row===8015 ?
+    note:+row===8177 ?
+      "The front house is 52 Holworthy. Two public views show the bays and entry. The roof follows the 2021 laser survey. Hidden openings and some finishes are estimates." :
+    +row===8137 ?
+      "This drawing of 25 Homer keeps the City heights. The front follows exterior photographs and the side follows the historical survey. Hidden walls and some dimensions are estimates." :
+    +row===8015 ?
       "The illustration combines 2014 Historical Commission photographs and the 2021 laser survey. Unseen openings are estimates from PB-264, sheet A401. Geometry shows the original City solid." :
       "The front draws on a Historical Commission photograph. Later changes may be missing. Colors and unseen details are estimates.",
   };

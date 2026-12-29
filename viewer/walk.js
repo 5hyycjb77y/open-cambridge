@@ -2589,6 +2589,13 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       drapeSquareDetails(h, furnitureStart, terrain);
       added.finish();
     }
+    // Plant only the beds belonging to successfully drawn house fronts.
+    // They follow the illustrated terrain without changing the tree inventory.
+    if (homes?.shrubs.length) {
+      const beds = greenery(T, t, 0, { castShadows: true });
+      for (const shrub of homes.shrubs) beds.shrub(...shrub);
+      beds.finish();
+    }
     yield;
     yield* drapeTreeSteps(t, terrain);
     canopyLight(t);
