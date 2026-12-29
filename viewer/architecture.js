@@ -3,6 +3,9 @@
 import { Color, Vector3 } from "three";
 import { streetSkyGLSL } from "./street-sky.js";
 import { roomGLSL } from "./rooms.js";
+import { trimFinish } from "./summer-roof.mjs";
+import { summerPreview } from "./summer-preview.mjs";
+import { summerWalls, summerGlazing, summerClapboards } from "./summer-coating.mjs";
 
 // One set of uniforms for every material, written by lighting.js. `on` stays at zero until the
 // walk turns the detail on, so other pages that share these modules keep their own look.
@@ -142,11 +145,22 @@ export function shadeArchitecture(material, kind = "wall") {
           vec4 pane = vWall.y>1.5 ? vec4(0.,tall*.5,wide,tall*.96) : vec4(0.,tall*.5,wide*.46,tall*.5);
           vec3 sunIn = min(reflectedLight.directDiffuse/max(diffuseColor.rgb,vec3(.03)),vec3(1.5));
           vec3 inside = ocRoom(vec2((f.x-.5)*way*wide,f.y*tall),vec3(ocAlong,vRay.y,dot(vRay,ocN)),room,pane,ocDice(room.z),sunIn,ocLite);
-          outgoingLight = mix(outgoingLight,ocGlass(inside,ocN,-normalize(vRay),ocSun,ocHigh,ocLow),glassy);
+          vec3 ocLightThrough = ocGlass(inside,ocN,-normalize(vRay),ocSun,ocHigh,ocLow);
+          ${summerPreview ? `
+          ocLightThrough = summerPane(inside,ocLightThrough,ocN,-normalize(vRay),
+            vec3(cameraPosition.x+vRay.x,vHeight,cameraPosition.z+vRay.z),
+            vec2((f.x-.5)*way*wide,f.y*tall),pane,room,ocSun,ocHigh,ocLow,ocDay,length(vRay)*.0011);` : ""}
+          outgoingLight = mix(outgoingLight,ocLightThrough,glassy);
         }` : ""}
       }
       #include <opaque_fragment>
     `);
+    if (kind !== "ground") {
+      if (!material.map && !facade) trimFinish(shader);
+      summerWalls(shader);
+      summerClapboards(shader, material.map);
+    }
+    if (facade) summerGlazing(shader, true);
   };
   return material;
 }

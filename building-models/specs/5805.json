@@ -1,0 +1,1232 @@
+{
+ "address": "182 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5805,
+ "lot": "33-97",
+ "building_id": "472-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767868.9538091286,
+   2960252.817855111
+  ],
+  "x_axis_deg": -98.98938529056475,
+  "z0_navd88_ft": 8.464550000000134
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1684.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:42:02 GMT",
+    "sha256": "550e883839af8f9abec20eab4d259a2c99ce4acb3f2b11537097cd2a004540af"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/1685.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:06:44 GMT",
+    "sha256": "5fadab48457ec011fc7139dfd4a7747a770c9766767f9cd49fc4b4fe57e4012b"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1685.jpg",
+    "taken": "2020-06-08",
+    "server_date": "Wed, 24 Feb 2021 19:46:00 GMT",
+    "sha256": "1cab06b673bceffbb276b23f1689785c744bcd1f55908066a4ca683d9691e9ef"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1684",
+    "exterior": [
+     [
+      "Style",
+      "SEMIDETACHED"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1992"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1535,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.09,
+   "within_1ft": 0.99,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1535,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": 0.05,
+   "within_1ft": 0.989,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1968,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 96,
+   "guess": 52
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-2": {
+   "cam": [
+    1.1070427429248049,
+    -0.6943125734765093,
+    0.989734642679711,
+    -46.347531008807984,
+    -25.021688742000308,
+    3.2028616853917904,
+    798.4448026372492
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.3443444800240423,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "182 Thorndike St",
+  "notes": [
+   "Match: the photos show a pair of attached two story flat-roofed houses with doors side by side in the middle, a shared door hood and a slanted bay at each outer end. The City outline has the same two bays at the same places and the laser finds the same flat roof near 24 ft. The house numbers 182, 184 and 186 are on the doors.",
+   "The camera is solved from the 2020 photo. The left bay and the left wall are measured from the 2017 photo (1684.jpg) with a separate camera solved from the City outline and laser heights, then entered in feet.",
+   "The low slated edge along the street stands about 1 ft above the flat roof in both the photos and the laser."
+  ],
+  "unresolved": [
+   "The right wall is seen almost edge on. Its four windows a floor are placed from their sills and heads to about 1.5 ft, entered in feet, with head heights copied from the front.",
+   "No photo shows the back wall or the rear wing. Their windows are guesses.",
+   "On the left wall a tree hides most of the upper floor. One upper window sill shows. The other three upper windows are guessed above the lower ones. Positions on that wall may be 1 to 2 ft off.",
+   "Two groups of laser returns rise above the roof. One near the back of the party wall is kept as an unidentified object. The other, near the front right, is scattered like an antenna and is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.4,
+    23.3,
+    24.5
+   ],
+   "A.fr": [
+    -23.4,
+    -23.2,
+    24.5
+   ],
+   "A.bl": [
+    -14.7,
+    23.3,
+    23.9
+   ],
+   "A.br": [
+    -14.7,
+    -23.2,
+    23.9
+   ],
+   "B.fl": [
+    -14.7,
+    -9.2,
+    23.9
+   ],
+   "B.fr": [
+    -14.7,
+    -23.2,
+    23.9
+   ],
+   "B.bl": [
+    20.1,
+    -9.2,
+    23.9
+   ],
+   "B.br": [
+    20.1,
+    -23.2,
+    23.9
+   ],
+   "C.fl": [
+    -14.7,
+    23.3,
+    24.1
+   ],
+   "C.fr": [
+    -14.7,
+    -9.2,
+    24.1
+   ],
+   "C.bl": [
+    20.1,
+    23.3,
+    24.1
+   ],
+   "C.br": [
+    20.1,
+    -9.2,
+    24.1
+   ],
+   "D.fl": [
+    20.1,
+    7.8,
+    7.5
+   ],
+   "D.fr": [
+    20.1,
+    -7.7,
+    7.5
+   ],
+   "D.bl": [
+    31.1,
+    7.8,
+    7.5
+   ],
+   "D.br": [
+    31.1,
+    -7.7,
+    7.5
+   ],
+   "D.r0": [
+    25.6,
+    -5.8,
+    24.7
+   ],
+   "D.r1": [
+    25.6,
+    5.9,
+    24.7
+   ],
+   "c1.fl": [
+    -8.0,
+    -13.1,
+    26.9
+   ],
+   "c1.fr": [
+    -8.0,
+    -15.7,
+    26.9
+   ],
+   "c1.bl": [
+    -5.9,
+    -13.1,
+    26.9
+   ],
+   "c1.br": [
+    -5.9,
+    -15.7,
+    26.9
+   ],
+   "c2.fl": [
+    11.4,
+    1.2,
+    27.1
+   ],
+   "c2.fr": [
+    11.4,
+    -1.4,
+    27.1
+   ],
+   "c2.bl": [
+    14.5,
+    1.2,
+    27.1
+   ],
+   "c2.br": [
+    14.5,
+    -1.4,
+    27.1
+   ]
+  },
+  "photos": {
+   "photo-2": {
+    "marks": [
+     [
+      417,
+      54,
+      -25.9,
+      -11.3,
+      24.2
+     ],
+     [
+      397,
+      116,
+      -23.4,
+      -8.9,
+      24.2
+     ],
+     [
+      689,
+      25,
+      -23.4,
+      -21.1,
+      24.2
+     ],
+     [
+      88,
+      213,
+      -23.4,
+      8.7,
+      24.0
+     ],
+     [
+      9,
+      196,
+      -25.9,
+      11.9,
+      24.0
+     ],
+     [
+      748,
+      9,
+      -23.4,
+      -23.2,
+      24.2
+     ],
+     [
+      842,
+      386,
+      20,
+      -23.2,
+      24.0
+     ]
+    ],
+    "edges": [
+     [
+      599,
+      67,
+      603,
+      378,
+      -24.8,
+      -18.0
+     ],
+     [
+      734,
+      83,
+      758,
+      406,
+      -22.3,
+      -22.05
+     ],
+     [
+      439,
+      114,
+      413,
+      693,
+      -24.8,
+      -11.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "left house",
+    "area": [
+     -22.3,
+     19.0,
+     0,
+     22.05
+    ],
+    "top": 24.17,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.1,
+     1.1,
+     0
+    ],
+    "note": "flat roof at the median of the laser returns, walls set in about 1.1 ft from the City roof outline where the laser also finds them",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right house",
+    "area": [
+     -22.3,
+     19.0,
+     -22.05,
+     0
+    ],
+    "top": 24.17,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.1,
+     0,
+     1.1
+    ],
+    "note": "as the left house",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front roof edge",
+    "area": [
+     -22.3,
+     -21.3,
+     -22.05,
+     22.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0.9,
+       0,
+       45.4
+      ],
+      [
+       0,
+       0,
+       25.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     1.1,
+     1.1
+    ],
+    "base": 22.6,
+    "thick": 0.5,
+    "note": "low slated edge along the street, about 1 ft above the flat roof in the laser returns and seen in the photos",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -21.5,
+      9.8
+     ],
+     [
+      -22.3,
+      9.8
+     ],
+     [
+      -24.8,
+      12.3
+     ],
+     [
+      -24.8,
+      18.4
+     ],
+     [
+      -22.3,
+      20.4
+     ],
+     [
+      -21.5,
+      20.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.9,
+       0,
+       47.6
+      ],
+      [
+       0,
+       0,
+       25.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "thick": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      -21.5,
+      -20.4
+     ],
+     [
+      -22.3,
+      -20.4
+     ],
+     [
+      -24.8,
+      -18.0
+     ],
+     [
+      -24.8,
+      -11.8
+     ],
+     [
+      -22.3,
+      -9.6
+     ],
+     [
+      -21.5,
+      -9.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.9,
+       0,
+       47.6
+      ],
+      [
+       0,
+       0,
+       25.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "thick": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "area": [
+     18.8,
+     30.4,
+     -6.9,
+     7.1
+    ],
+    "top": 24.62,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "flat roof at the median of the laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     11.5,
+     14.2,
+     -0.9,
+     0.7
+    ],
+    "z": [
+     24,
+     30.1
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -25.4,
+     -22.3,
+     -7.7,
+     7.3
+    ],
+    "base": 11.4,
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       27.3
+      ],
+      [
+       0,
+       0.68,
+       17.2
+      ],
+      [
+       0,
+       -0.68,
+       17.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall under hood",
+    "area": [
+     -22.36,
+     -22.1,
+     -7.7,
+     0
+    ],
+    "z": [
+     10.4,
+     11.5
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door stoop",
+    "area": [
+     -25.2,
+     -22.3,
+     -7.4,
+     6.8
+    ],
+    "z": [
+     "ground",
+     1.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "door steps",
+    "wall": "front",
+    "at": -25.2,
+    "z": 1.9,
+    "span": [
+     -7.4,
+     6.8
+    ],
+    "count": 3,
+    "run": 1,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "right eave brackets",
+    "wall": "right",
+    "at": -22.05,
+    "span": [
+     -21.5,
+     18
+    ],
+    "every": 5.6,
+    "out": 0.9,
+    "width": 0.35,
+    "z": [
+     22.2,
+     23.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front eave brackets",
+    "wall": "front",
+    "at": -22.3,
+    "span": [
+     -8.6,
+     8.6
+    ],
+    "every": 4.3,
+    "out": 0.9,
+    "width": 0.35,
+    "z": [
+     22.2,
+     23.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "bay 2 brackets",
+    "wall": "front",
+    "at": -24.8,
+    "span": [
+     -17.6,
+     -12.2
+    ],
+    "every": 5.4,
+    "out": 0.9,
+    "width": 0.35,
+    "z": [
+     22.2,
+     23.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "bay 1 brackets",
+    "wall": "front",
+    "at": -24.8,
+    "span": [
+     12.8,
+     18
+    ],
+    "every": 5.2,
+    "out": 0.9,
+    "width": 0.35,
+    "z": [
+     22.2,
+     23.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left eave brackets",
+    "wall": "left",
+    "at": 22.05,
+    "span": [
+     -21.5,
+     18
+    ],
+    "every": 5.6,
+    "out": 0.9,
+    "width": 0.35,
+    "z": [
+     22.2,
+     23.6
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left bay upper window",
+    "wall": "front",
+    "at": -24.8,
+    "box": [
+     13.700000000000001,
+     17.1,
+     14.5,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay upper left side window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     14.5,
+     20.4
+    ],
+    "turn": [
+     -23.55,
+     19.42,
+     -45.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay upper right side window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     14.5,
+     20.4
+    ],
+    "turn": [
+     -23.55,
+     11.08,
+     -315.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall upper window 1",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     -15.4,
+     -12.6,
+     14.5,
+     20.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left wall upper window 2",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     -5.4,
+     -2.6,
+     14.5,
+     20.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left wall upper window 3",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     0.10000000000000009,
+     2.9,
+     14.5,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall upper window 4",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     9.1,
+     11.9,
+     14.5,
+     20.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left bay lower window",
+    "wall": "front",
+    "at": -24.8,
+    "box": [
+     13.700000000000001,
+     17.1,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay lower left side window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     4.6,
+     10.4
+    ],
+    "turn": [
+     -23.55,
+     19.42,
+     -45.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay lower right side window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     4.6,
+     10.4
+    ],
+    "turn": [
+     -23.55,
+     11.08,
+     -315.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall lower window 1",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     -15.4,
+     -12.6,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall lower window 2",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     -5.4,
+     -2.6,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall lower window 3",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     0.10000000000000009,
+     2.9,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall lower window 4",
+    "wall": "left",
+    "at": 22.05,
+    "box": [
+     9.1,
+     11.9,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall upper window 1",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     -14.6,
+     -11.799999999999999,
+     14.4,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall upper window 2",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     -1.5999999999999999,
+     1.2,
+     15.3,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall upper window 3",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     5.9,
+     8.7,
+     15.3,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall upper window 4",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     14.1,
+     16.9,
+     15.3,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall lower window 1",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     -14.6,
+     -11.799999999999999,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall lower window 2",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     -1.5999999999999999,
+     1.2,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall lower window 3",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     5.9,
+     8.7,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right wall lower window 4",
+    "wall": "right",
+    "at": -22.05,
+    "box": [
+     14.1,
+     16.9,
+     4.6,
+     10.4
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#2f6657",
+   "trim": "#dcdee2",
+   "frame": "#dcdee2",
+   "door": "#dcdee2",
+   "roof": "#7f7b78",
+   "metal": "#8a8886",
+   "concrete": "#8b8b8e"
+  },
+  "openings": [
+   {
+    "on": "front bay 2",
+    "px": [
+     [
+      466,
+      150,
+      561,
+      276
+     ],
+     [
+      459,
+      416,
+      562,
+      613
+     ],
+     [
+      625,
+      135,
+      688,
+      280
+     ],
+     [
+      630,
+      403,
+      701,
+      614
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front right house",
+    "px": [
+     [
+      266,
+      243,
+      319,
+      361
+     ]
+    ],
+    "door": [
+     [
+      250,
+      504,
+      282,
+      679
+     ]
+    ],
+    "glass_from": 0.45
+   },
+   {
+    "on": "front left house",
+    "px": [
+     [
+      150,
+      272,
+      185,
+      380
+     ]
+    ],
+    "door": [
+     [
+      110,
+      516,
+      130,
+      672
+     ]
+    ],
+    "glass_from": 0.5
+   }
+  ],
+  "paint": [
+   {
+    "on": "bay 2",
+    "z": [
+     10.6,
+     22.2
+    ],
+    "color": "#a8a297"
+   },
+   {
+    "on": "right house",
+    "wall": "front",
+    "z": [
+     10.6,
+     22.2
+    ],
+    "color": "#a8a297"
+   },
+   {
+    "on": "right house",
+    "wall": "right",
+    "z": [
+     -5,
+     22.2
+    ],
+    "color": "#a8a297"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8b8b8e"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8b8b8e"
+   },
+   {
+    "on": "right house",
+    "wall": "front",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8b8b8e"
+   },
+   {
+    "on": "left house",
+    "wall": "front",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8b8b8e"
+   }
+  ],
+  "blank": [
+   "left left house",
+   "right right house",
+   "left bay 1",
+   "right bay 1",
+   "front bay 1",
+   "left bay 2",
+   "right bay 2"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

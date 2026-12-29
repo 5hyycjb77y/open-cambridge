@@ -1,0 +1,968 @@
+{
+ "address": "85 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5662,
+ "lot": "25-37",
+ "building_id": "465-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769141.617567098,
+   2960149.0645553214
+  ],
+  "x_axis_deg": 80.16544373239742,
+  "z0_navd88_ft": 37.53273333333314
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1290.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:11:24 GMT",
+    "sha256": "d6a58b6df1d4bd2dd340b346e2ac0a28a3682efaf15f9221d8a8a77bb338dbd1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1290",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3100"
+     ],
+     [
+      "Year Built",
+      "1830"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2313,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.06,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2313,
+   "covered": 1.0,
+   "median_ft": 0.24,
+   "bias_ft": -0.08,
+   "within_1ft": 0.961,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1505,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 60,
+   "guess": 72
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7995856597167035,
+    -1.5144168898531227,
+    1.6736299734116546,
+    -56.9167950493127,
+    27.23169092287088,
+    5.738518699431333,
+    1338.6654414425318
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.300137841193237,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "85 Thorndike St",
+  "notes": [
+   "Match: the number 85 is on the front step in the photo. The laser and City outline show the same house with its ridge along the street and a steep gabled entry bay. Six roof corners from the laser land within 14 px of the photo."
+  ],
+  "unresolved": [
+   "The right and back walls and the flat rear block are not visible. Their windows are guesses.",
+   "The left end is seen at a steep angle. Its three windows were placed in feet, and their widths are approximate.",
+   "No window shows on the right side of the entry bay because that side is out of view.",
+   "The raised edge at the back of the flat roof is known only from the laser.",
+   "The patterned shingles in the entry gable are not modeled. A fence hides the lower steps."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.1,
+    13.6,
+    19.8
+   ],
+   "A.fr": [
+    -19.1,
+    -17.4,
+    19.8
+   ],
+   "A.bl": [
+    -1.7,
+    13.6,
+    21.1
+   ],
+   "A.br": [
+    -1.7,
+    -17.4,
+    21.1
+   ],
+   "A.r0": [
+    -9.3,
+    -17.4,
+    26.1
+   ],
+   "A.r1": [
+    -9.3,
+    13.6,
+    26.1
+   ],
+   "B.fl": [
+    -1.7,
+    13.6,
+    20.4
+   ],
+   "B.fr": [
+    -1.7,
+    -17.4,
+    21.4
+   ],
+   "B.bl": [
+    24.4,
+    13.6,
+    20.4
+   ],
+   "B.br": [
+    24.4,
+    -17.4,
+    21.4
+   ],
+   "C.fl": [
+    -19.6,
+    21.1,
+    19.4
+   ],
+   "C.fr": [
+    -19.6,
+    13.6,
+    19.4
+   ],
+   "C.bl": [
+    0.9,
+    21.1,
+    19.2
+   ],
+   "C.br": [
+    0.9,
+    13.6,
+    19.2
+   ],
+   "C.r0": [
+    -9.6,
+    13.6,
+    26.2
+   ],
+   "C.r1": [
+    -9.6,
+    21.1,
+    26.2
+   ],
+   "d1.fl": [
+    -19.3,
+    5.0,
+    22.0
+   ],
+   "d1.fr": [
+    -19.3,
+    -1.7,
+    22.3
+   ],
+   "d1.bl": [
+    -13.3,
+    5.0,
+    22.0
+   ],
+   "d1.br": [
+    -13.3,
+    -1.7,
+    22.3
+   ],
+   "d1.r0": [
+    -19.3,
+    1.5,
+    25.3
+   ],
+   "d1.r1": [
+    -13.3,
+    1.5,
+    25.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      215,
+      268,
+      -19.7,
+      21.3,
+      19.0
+     ],
+     [
+      170,
+      166,
+      -9.2,
+      21.3,
+      26.0
+     ],
+     [
+      935,
+      118,
+      -25.7,
+      1.3,
+      25.1
+     ],
+     [
+      788,
+      281,
+      -25.7,
+      7.2,
+      19.2
+     ],
+     [
+      1093,
+      341,
+      -25.7,
+      -4.6,
+      19.2
+     ],
+     [
+      1225,
+      433,
+      -19.7,
+      -18.4,
+      19.0
+     ]
+    ],
+    "edges": [
+     [
+      255,
+      314,
+      255,
+      917,
+      -18.9,
+      20.4
+     ],
+     [
+      800,
+      308,
+      800,
+      591,
+      -24.9,
+      6.3
+     ],
+     [
+      1189,
+      455,
+      1212,
+      849,
+      -18.9,
+      -17.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -18.9,
+     -1.2,
+     -17.5,
+     20.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.68,
+       0.004,
+       32.45
+      ],
+      [
+       -0.701,
+       -0.004,
+       19.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.1,
+     0.9,
+     0.9
+    ],
+    "note": "main block with its ridge along the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front pavilion",
+    "area": [
+     -24.9,
+     -10,
+     -3.7,
+     6.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.02,
+       26.55
+      ],
+      [
+       0,
+       1.02,
+       23.85
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.9,
+     0.9
+    ],
+    "note": "gabled entry bay, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -1.2,
+     24.0,
+     -17.3,
+     13.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.013,
+       -0.033,
+       20.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "nearly flat rear block, laser returns within 0.1 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back parapet",
+    "area": [
+     22.6,
+     24.0,
+     -17.3,
+     13.4
+    ],
+    "z": [
+     20,
+     21.4
+    ],
+    "material": "trim",
+    "note": "raised roof edge, laser only",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -24.9,
+    "px": [
+     "photo-0",
+     902,
+     632,
+     987,
+     859
+    ],
+    "glass_from": 0.72,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left sidelight",
+    "wall": "front",
+    "at": -24.9,
+    "box": [
+     3.3,
+     3.75,
+     5.9,
+     8.95
+    ],
+    "trim": "none",
+    "grid": [
+     0,
+     0
+    ],
+    "both": true,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right sidelight",
+    "wall": "front",
+    "at": -24.9,
+    "box": [
+     -0.75,
+     -0.25,
+     5.9,
+     8.95
+    ],
+    "trim": "none",
+    "grid": [
+     0,
+     0
+    ],
+    "both": true,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing left",
+    "area": [
+     -25.049999999999997,
+     -24.799999999999997,
+     3.75,
+     4.15
+    ],
+    "z": [
+     2.2,
+     9.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing right",
+    "area": [
+     -25.049999999999997,
+     -24.799999999999997,
+     -1.55,
+     -0.75
+    ],
+    "z": [
+     2.2,
+     9.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing top",
+    "area": [
+     -25.049999999999997,
+     -24.799999999999997,
+     -1.55,
+     4.15
+    ],
+    "z": [
+     9.3,
+     9.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left attic window",
+    "wall": "left",
+    "at": 20.4,
+    "box": [
+     -10.0,
+     -7.7,
+     20.7,
+     24.0
+    ],
+    "trim": "casing",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left upper window",
+    "wall": "left",
+    "at": 20.4,
+    "box": [
+     -10.2,
+     -6.9,
+     13.3,
+     18.8
+    ],
+    "trim": "casing",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower window",
+    "wall": "left",
+    "at": 20.4,
+    "box": [
+     -10.2,
+     -6.9,
+     4.3,
+     9.8
+    ],
+    "trim": "casing",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board main left",
+    "area": [
+     -19.02,
+     -18.349999999999998,
+     19.849999999999998,
+     20.52
+    ],
+    "z": [
+     1.6,
+     18.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board main right",
+    "area": [
+     -19.02,
+     -18.349999999999998,
+     -17.62,
+     -16.95
+    ],
+    "z": [
+     1.6,
+     18.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board pavilion left",
+    "area": [
+     -25.02,
+     -24.349999999999998,
+     5.75,
+     6.42
+    ],
+    "z": [
+     1.6,
+     18.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board pavilion right",
+    "area": [
+     -25.02,
+     -24.349999999999998,
+     -3.8200000000000003,
+     -3.1500000000000004
+    ],
+    "z": [
+     1.6,
+     18.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base board main left",
+    "area": [
+     -19.0,
+     -18.799999999999997,
+     6.3,
+     20.4
+    ],
+    "z": [
+     1.55,
+     2.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base board main right",
+    "area": [
+     -19.0,
+     -18.799999999999997,
+     -17.5,
+     -3.7
+    ],
+    "z": [
+     1.55,
+     2.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base board pavilion",
+    "area": [
+     -25.0,
+     -24.799999999999997,
+     -3.7,
+     6.3
+    ],
+    "z": [
+     1.55,
+     2.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return left",
+    "area": [
+     -25.599999999999998,
+     -24.799999999999997,
+     5.0,
+     7.0
+    ],
+    "z": [
+     18.0,
+     18.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return right",
+    "area": [
+     -25.599999999999998,
+     -24.799999999999997,
+     -4.5,
+     -2.4
+    ],
+    "z": [
+     18.0,
+     18.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop",
+    "area": [
+     -28.3,
+     -24.9,
+     -3.8,
+     4.6
+    ],
+    "z": [
+     "ground",
+     2.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -28.3,
+    "z": 2.1,
+    "span": [
+     -3.8,
+     3.7
+    ],
+    "count": 4,
+    "run": 0.95,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stoop posts",
+    "at": [
+     [
+      -28.0,
+      4.25
+     ],
+     [
+      -28.0,
+      -3.45
+     ],
+     [
+      -25.2,
+      4.25
+     ],
+     [
+      -25.2,
+      -3.45
+     ]
+    ],
+    "d": 0.55,
+    "z": [
+     2.1,
+     4.85
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail left",
+    "line": [
+     [
+      -28.0,
+      4.25,
+      2.1
+     ],
+     [
+      -25.2,
+      4.25,
+      2.1
+     ]
+    ],
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail right",
+    "line": [
+     [
+      -28.0,
+      -3.45,
+      2.1
+     ],
+     [
+      -25.2,
+      -3.45,
+      2.1
+     ]
+    ],
+    "h": 2.6,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#ded4aa",
+   "trim": "#e8e8e4",
+   "frame": "#24262a",
+   "door": "#1c1c20",
+   "roof": "#53585e"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      347,
+      324,
+      464,
+      495
+     ],
+     [
+      542,
+      353,
+      642,
+      508
+     ],
+     [
+      345,
+      622,
+      464,
+      818
+     ],
+     [
+      545,
+      628,
+      645,
+      815
+     ],
+     [
+      1087,
+      431,
+      1154,
+      558
+     ],
+     [
+      1099,
+      651,
+      1170,
+      785
+     ]
+    ],
+    "trim": "casing",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front front pavilion",
+    "px": [
+     [
+      853,
+      322,
+      1006,
+      498
+     ]
+    ],
+    "panes": 2,
+    "trim": "casing",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "left front pavilion",
+    "px": [
+     [
+      720,
+      347,
+      769,
+      505
+     ]
+    ],
+    "trim": "casing",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#59666b"
+   },
+   {
+    "on": "front pavilion",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#59666b"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right front pavilion"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

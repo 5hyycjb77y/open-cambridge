@@ -5,6 +5,8 @@ import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { drawGround } from "./ground.js";
 import { blendPaving, blockFinish, crossingView } from "./walk-paving.mjs";
+import { grateRings, sidewalkGrates, streetDrains } from "./paving-stone.mjs";
+import { paveSquare } from "./harvard-square.js";
 import { pointViewLink } from "./links.mjs";
 import { rampGrades, rampGradeSteps } from "./ramp-grades.mjs";
 import { drawTactile } from "./tactile.mjs";
@@ -15,6 +17,7 @@ import panels from "../walk/tactile.json" with { type: "json" };
 import elevation from "../data/terrain.json" with { type: "json" };
 
 const read = file => JSON.parse(gunzipSync(readFileSync(new URL("../" + file, import.meta.url))));
+const plain = file => JSON.parse(readFileSync(new URL("../" + file, import.meta.url)));
 const streets = read("walk/streets.json.gz");
 const data = read("walk/sidewalks.json.gz"), paint = read("walk/neighborhood-paint.json.gz");
 const material = new T.MeshStandardMaterial({ side: T.DoubleSide });
@@ -80,6 +83,90 @@ test("Pinned sidewalk pieces, including otherwise unknown types, retain their so
     r[0]==="manhole" && r[4].startsWith("In service.")).map(r=>[r[2],r[8][0]]));
   assert.equal(data.lids.length,6585);
   for (const [x,y,id] of data.lids) assert.deepEqual(grid.get(id),[x,y]);
+});
+
+test("Street drains keep their City catch basin and sit on the road beside the curb", () => {
+  const grid = new Map(read("grid/core.json.gz").rows.filter(r=>r[1]==="wet_catch" &&
+    r[0]==="inlet" && r[4].startsWith("In service.")).map(r=>[r[2],r]));
+  assert.equal(data.drains.length,5429);
+  const own = [plain("walk/furniture.json"), plain("walk/avenue-life.json").fixtures].flat().filter(r=>r[0]==="grate");
+  const seen = new Set();
+  for (const [x,y,id,bearing,shift] of data.drains) {
+    const row = grid.get(id);
+    assert.deepEqual(row[8][0],[x,y]);
+    assert.match(row[3],/^Drainage (catch basin|drop inlet)/);
+    assert.ok(!seen.has(id) && Number.isInteger(bearing) && Math.abs(bearing) <= 314160);
+    // Never move a drawing more than 3.3 ft from its record.
+    assert.ok(Number.isInteger(shift) && shift >= 0 && shift <= 33);
+    seen.add(id);
+  }
+  for (const [,x,y] of own) assert.ok(!data.drains.some(([a,b])=>Math.hypot(a-x,b-y)<30));
+
+  // Antrim Street, moved 0.9 ft off the curb line.
+  const [x,y,,bearing,shift] = data.drains.find(r=>r[2]===5451);
+  const at = [];
+  streetDrains((...p)=>at.push(p),data.drains,x/10,y/10,3);
+  assert.equal(at.length,1);
+  const [e,n,u,v] = at[0];
+  close(Math.hypot(e-x/10,n-y/10),shift/10);
+  close(Math.atan2(v,u),bearing/1e5);
+  let gap = Infinity;
+  for (const line of streets.curbs) for (let i=0; i+3<line.length; i+=2) {
+    const [a,b,c,d] = line.slice(i,i+4).map(k=>k/10), dx=c-a, dy=d-b;
+    const t = Math.max(0,Math.min(1,((e-a)*dx+(n-b)*dy)/(dx*dx+dy*dy || 1)));
+    gap = Math.min(gap,Math.hypot(a+t*dx-e,b+t*dy-n));
+  }
+  assert.ok(gap>=1.29 && gap<1.5,"grate center is "+gap+" ft from the curb");
+  const terrain = createTerrain(elevation);
+  for (const hilly of [false,true]) {
+    const g = block(x/10,y/10,true);
+    if (hilly) drapeGround(g,terrain,x/10,y/10);
+    const mesh = g.getObjectByName(curb), base = hilly ? terrain.elevationAt(e,n) : 0;
+    const ray = new T.Raycaster(new T.Vector3(e,500,-n),new T.Vector3(0,-1,0));
+    const hit = ray.intersectObject(mesh)[0];
+    close(hit.point.y-base,.011,.01);
+    close(hit.uv.y,8,.02);
+  }
+  const base = block(x/10,y/10,false).getObjectByName(curb).geometry.attributes.uv.array;
+  assert.ok(!base.some((tag,i)=>i%2 && tag>=6.9 && tag<=9.1));
+  assert.deepEqual(blockFinish({walks:[]},data,null,0,0,false).drains,[]);
+});
+
+test("Surveyed gratings lie on the sidewalk and show through the Harvard Square brick", () => {
+  const { grates, sources } = plain("walk/sidewalk-grates.json");
+  assert.equal(grates.length,12);
+  assert.equal(new Set(grates.map(g=>g.slice(5).join("/"))).size,12);
+  for (const s of sources) assert.match(s.archiveSHA256+s.drawingSHA256,/^[0-9a-f]{128}$/);
+  for (const [i,[x,y,length,width,bearing,id]] of grates.entries()) {
+    assert.ok(sources.some(s=>s.id===id) && length>=width && width>20 && length<250);
+    const e = x/10, n = y/10, ring = grateRings[i];
+    assert.ok(Math.abs(Math.hypot(ring[2]-ring[0],ring[3]-ring[1])-length)<1e-6);
+    const parts = [];
+    sidewalkGrates((corners,bars)=>parts.push([corners,bars]),e,n,.5);
+    assert.deepEqual(parts.map(p=>p[1]),[false,true]);
+    const g = block(e,n,true);
+    close(level(g.getObjectByName(sidewalk),e,n),.39);
+    const ray = new T.Raycaster(new T.Vector3(e,500,-n),new T.Vector3(0,-1,0));
+    const hit = ray.intersectObject(g.getObjectByName(curb))[0];
+    close(hit.point.y,.412);
+    close(hit.uv.y,12);
+    assert.ok(Math.abs(bearing)<=157080);
+  }
+  // Two gratings fall inside one brick piece of the Harvard Square study.
+  const document = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: () => ({ fillRect() {} }) }) };
+  try {
+    for (const openings of [false,true]) {
+      const g = new T.Group();
+      paveSquare(g,-1733,-1751,false,openings);
+      const covered = grates.filter(([x,y])=>level(g.children[0],x/10,y/10)!==undefined);
+      assert.equal(covered.length,openings ? 0 : 2);
+      // The brick beside a grating stays.
+      close(level(g.children[0],-1776.4,-1740),.405);
+    }
+  } finally {
+    globalThis.document = document;
+  }
 });
 
 test("a dense sidewalk can pause before replacing the mesh and resume with the same ramp", () => {

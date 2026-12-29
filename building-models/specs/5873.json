@@ -1,0 +1,2462 @@
+{
+ "address": "42 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5873,
+ "lot": "109-96",
+ "building_id": "455-14",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763930.5590064381,
+   2960298.2225013142
+  ],
+  "x_axis_deg": -27.855252443603025,
+  "z0_navd88_ft": 15.846425000000135
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/184869.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:39:15 GMT",
+    "sha256": "94b75e6c4dddd746fe433766fc31eb755086c52ea9927543c0bf5e6a7e3ba424"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/184868.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:40:12 GMT",
+    "sha256": "d7a4afd2391bd584ace9fda7e158bcd71d60d3277c85bcba9c03ca1234488b56"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/184868.jpg",
+    "taken": "2020-08-02",
+    "server_date": "Wed, 24 Feb 2021 17:28:03 GMT",
+    "sha256": "9698772ae64676e5b6e6fec71add61ef4ca17b0acf3fea6c4a885381cd58a821"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/184869",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1666"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1397,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.995,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1397,
+   "covered": 1.0,
+   "median_ft": 0.49,
+   "bias_ft": -0.47,
+   "within_1ft": 0.98,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1780,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 107,
+   "guess": 76
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-2": {
+   "cam": [
+    -3.3196388671616965,
+    2.0123214510868355,
+    -2.532850080701661,
+    -48.57306294246221,
+    -25.88932401266104,
+    4.22601864300507,
+    759.0016541350519
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.004588984673528,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "42 Amory St",
+  "notes": [
+   "Match: photo-2 shows 42 and 44 Amory St, a mirrored pair with two story bays at both ends, one shared porch and a hip roof. The laser and City outline have the same bays, porch and roof. Both photos carry the house number 44 beside the left door.",
+   "photo-2 (listed as taken 2020-08-02) was used for the camera and the colors. photo-1 is older and shows green paint. A second camera solved for photo-1 puts the two laser chimneys within about 10 pixels of the brick chimneys there, and gave a check on the doors, posts and steps.",
+   "Camera marks are laser roof corners. A joint fit missed them by a median of about 2 pixels."
+  ],
+  "unresolved": [
+   "The rear wing, the back wall and most of the left wall are not visible. Windows there are guesses.",
+   "A rear stair and deck in the City layer, on the left of the rear wing, are left out because their height is not known.",
+   "Bay side windows are read by eye and mirrored from bay to bay. The left bay is partly behind a sign and a post.",
+   "The bottom of the steps is hidden by a car, so the step count is approximate.",
+   "Window air conditioners, eave brackets, downspouts and the lattice under the porch are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.7,
+    14.3,
+    22.4
+   ],
+   "A.fr": [
+    -23.7,
+    -14.2,
+    22.4
+   ],
+   "A.bl": [
+    8.1,
+    14.3,
+    25.9
+   ],
+   "A.br": [
+    8.1,
+    -14.2,
+    25.9
+   ],
+   "A.r0": [
+    -4.6,
+    -4.2,
+    33.3
+   ],
+   "A.r1": [
+    -4.6,
+    4.3,
+    33.3
+   ],
+   "B.fl": [
+    8.1,
+    14.3,
+    23.7
+   ],
+   "B.fr": [
+    8.1,
+    -14.2,
+    23.7
+   ],
+   "B.bl": [
+    29.3,
+    14.3,
+    23.7
+   ],
+   "B.br": [
+    29.3,
+    -14.2,
+    23.7
+   ],
+   "B.r0": [
+    10.2,
+    0.1,
+    26.1
+   ],
+   "B.r1": [
+    16.0,
+    0.1,
+    26.1
+   ],
+   "C.fl": [
+    -21.7,
+    21.3,
+    23.3
+   ],
+   "C.fr": [
+    -21.7,
+    14.3,
+    23.7
+   ],
+   "C.bl": [
+    11.8,
+    21.3,
+    23.3
+   ],
+   "C.br": [
+    11.8,
+    14.3,
+    23.7
+   ],
+   "C.r0": [
+    -16.7,
+    15.3,
+    26.8
+   ],
+   "C.r1": [
+    6.8,
+    15.3,
+    26.8
+   ],
+   "D.fl": [
+    -21.2,
+    -14.2,
+    23.9
+   ],
+   "D.fr": [
+    -21.2,
+    -21.2,
+    23.5
+   ],
+   "D.bl": [
+    11.8,
+    -14.2,
+    23.9
+   ],
+   "D.br": [
+    11.8,
+    -21.2,
+    23.5
+   ],
+   "D.r0": [
+    -16.2,
+    -15.2,
+    26.9
+   ],
+   "D.r1": [
+    6.8,
+    -15.2,
+    26.9
+   ]
+  },
+  "photos": {
+   "photo-2": {
+    "marks": [
+     [
+      744,
+      61,
+      -22.2,
+      -22,
+      23.1
+     ],
+     [
+      840,
+      323,
+      12.8,
+      -22,
+      23.1
+     ],
+     [
+      581,
+      72,
+      -24.5,
+      -16.1,
+      23.2
+     ],
+     [
+      461,
+      115,
+      -24.5,
+      -10.8,
+      23.2
+     ],
+     [
+      657,
+      86,
+      -22.2,
+      -18.5,
+      23.2
+     ],
+     [
+      445,
+      157,
+      -22.2,
+      -8.6,
+      23.2
+     ],
+     [
+      139,
+      224,
+      -24.5,
+      10.4,
+      23.2
+     ],
+     [
+      74,
+      242,
+      -24.5,
+      15.8,
+      23.2
+     ],
+     [
+      331,
+      328,
+      -28,
+      -6.9,
+      13.4
+     ]
+    ],
+    "edges": [
+     [
+      717,
+      146,
+      756,
+      605,
+      -20.87,
+      -20.42
+     ],
+     [
+      821,
+      331,
+      848,
+      595,
+      11.1,
+      -20.42
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -20.87,
+     11.1,
+     -20.42,
+     20.42
+    ],
+    "top": {
+     "planes": [
+      [
+       0.59,
+       0.002,
+       36.13
+      ],
+      [
+       -0.578,
+       -0.006,
+       30.6
+      ],
+      [
+       0,
+       -0.596,
+       36.03
+      ],
+      [
+       0,
+       0.587,
+       36.02
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.35,
+     1.7,
+     1.6,
+     1.6
+    ],
+    "note": "hip roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     9,
+     28.6,
+     -13.9,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.185,
+       0,
+       29.09
+      ],
+      [
+       0,
+       -0.184,
+       26.3
+      ],
+      [
+       0,
+       0.182,
+       26.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.9,
+     1.65,
+     1.65
+    ],
+    "note": "low hip roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right bay",
+    "area": [
+     [
+      -18,
+      -9.3
+     ],
+     [
+      -20.87,
+      -9.3
+     ],
+     [
+      -22.85,
+      -11.4
+     ],
+     [
+      -22.85,
+      -15.62
+     ],
+     [
+      -20.87,
+      -17.8
+     ],
+     [
+      -18,
+      -17.8
+     ]
+    ],
+    "top": 22.8,
+    "material": "trim",
+    "note": "two story bay; corners from a camera fit, eave above from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "right bay roof",
+    "area": [
+     [
+      -24.5,
+      -16.1
+     ],
+     [
+      -22.2,
+      -18.5
+     ],
+     [
+      -11,
+      -18.5
+     ],
+     [
+      -11,
+      -8.6
+     ],
+     [
+      -22.2,
+      -8.6
+     ],
+     [
+      -24.5,
+      -10.9
+     ]
+    ],
+    "base": 22.6,
+    "top": {
+     "planes": [
+      [
+       0.55,
+       0,
+       36.68
+      ],
+      [
+       0.389,
+       0.389,
+       39.03
+      ],
+      [
+       0.389,
+       -0.389,
+       28.49
+      ],
+      [
+       0,
+       0.59,
+       36.08
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "hipped bay roof, planes checked against laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right bay cornice",
+    "area": [
+     [
+      -24.4,
+      -16.2
+     ],
+     [
+      -22.1,
+      -18.5
+     ],
+     [
+      -20.87,
+      -18.5
+     ],
+     [
+      -20.87,
+      -8.9
+     ],
+     [
+      -22,
+      -8.9
+     ],
+     [
+      -24.4,
+      -11
+     ]
+    ],
+    "base": 12.7,
+    "top": {
+     "planes": [
+      [
+       0.25,
+       0,
+       19.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.25,
+    "note": "cornice between the bay floors",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower outer window frame",
+    "area": [
+     [
+      -22.527,
+      -15.901
+     ],
+     [
+      -21.216,
+      -17.344
+     ],
+     [
+      -21.327,
+      -17.445
+     ],
+     [
+      -22.638,
+      -16.002
+     ]
+    ],
+    "z": [
+     5.95,
+     11.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower outer window glass 1",
+    "area": [
+     [
+      -22.363,
+      -16.157
+     ],
+     [
+      -21.455,
+      -17.156
+     ],
+     [
+      -21.559,
+      -17.25
+     ],
+     [
+      -22.466,
+      -16.251
+     ]
+    ],
+    "z": [
+     6.3,
+     8.8
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower outer window glass 2",
+    "area": [
+     [
+      -22.363,
+      -16.157
+     ],
+     [
+      -21.455,
+      -17.156
+     ],
+     [
+      -21.559,
+      -17.25
+     ],
+     [
+      -22.466,
+      -16.251
+     ]
+    ],
+    "z": [
+     9.0,
+     11.5
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower inner window frame",
+    "area": [
+     [
+      -22.522,
+      -11.125
+     ],
+     [
+      -21.184,
+      -9.706
+     ],
+     [
+      -21.293,
+      -9.603
+     ],
+     [
+      -22.631,
+      -11.022
+     ]
+    ],
+    "z": [
+     5.95,
+     11.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower inner window glass 1",
+    "area": [
+     [
+      -22.353,
+      -10.872
+     ],
+     [
+      -21.427,
+      -9.89
+     ],
+     [
+      -21.528,
+      -9.794
+     ],
+     [
+      -22.455,
+      -10.776
+     ]
+    ],
+    "z": [
+     6.3,
+     8.8
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower inner window glass 2",
+    "area": [
+     [
+      -22.353,
+      -10.872
+     ],
+     [
+      -21.427,
+      -9.89
+     ],
+     [
+      -21.528,
+      -9.794
+     ],
+     [
+      -22.455,
+      -10.776
+     ]
+    ],
+    "z": [
+     9.0,
+     11.5
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper outer window frame",
+    "area": [
+     [
+      -22.527,
+      -15.901
+     ],
+     [
+      -21.216,
+      -17.344
+     ],
+     [
+      -21.327,
+      -17.445
+     ],
+     [
+      -22.638,
+      -16.002
+     ]
+    ],
+    "z": [
+     16.0,
+     21.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper outer window glass 1",
+    "area": [
+     [
+      -22.363,
+      -16.157
+     ],
+     [
+      -21.455,
+      -17.156
+     ],
+     [
+      -21.559,
+      -17.25
+     ],
+     [
+      -22.466,
+      -16.251
+     ]
+    ],
+    "z": [
+     16.35,
+     18.7
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper outer window glass 2",
+    "area": [
+     [
+      -22.363,
+      -16.157
+     ],
+     [
+      -21.455,
+      -17.156
+     ],
+     [
+      -21.559,
+      -17.25
+     ],
+     [
+      -22.466,
+      -16.251
+     ]
+    ],
+    "z": [
+     18.900000000000002,
+     21.25
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper inner window frame",
+    "area": [
+     [
+      -22.522,
+      -11.125
+     ],
+     [
+      -21.184,
+      -9.706
+     ],
+     [
+      -21.293,
+      -9.603
+     ],
+     [
+      -22.631,
+      -11.022
+     ]
+    ],
+    "z": [
+     16.0,
+     21.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper inner window glass 1",
+    "area": [
+     [
+      -22.353,
+      -10.872
+     ],
+     [
+      -21.427,
+      -9.89
+     ],
+     [
+      -21.528,
+      -9.794
+     ],
+     [
+      -22.455,
+      -10.776
+     ]
+    ],
+    "z": [
+     16.35,
+     18.7
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper inner window glass 2",
+    "area": [
+     [
+      -22.353,
+      -10.872
+     ],
+     [
+      -21.427,
+      -9.89
+     ],
+     [
+      -21.528,
+      -9.794
+     ],
+     [
+      -22.455,
+      -10.776
+     ]
+    ],
+    "z": [
+     18.900000000000002,
+     21.25
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower panel 1",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -15.1,
+     -11.95
+    ],
+    "z": [
+     3.85,
+     3.99
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower panel 2",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -15.1,
+     -11.95
+    ],
+    "z": [
+     4.96,
+     5.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower panel 3",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -12.09,
+     -11.95
+    ],
+    "z": [
+     3.85,
+     5.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay lower panel 4",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -15.1,
+     -14.96
+    ],
+    "z": [
+     3.85,
+     5.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper panel 1",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -15.1,
+     -11.95
+    ],
+    "z": [
+     14.35,
+     14.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper panel 2",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -15.1,
+     -11.95
+    ],
+    "z": [
+     15.309999999999999,
+     15.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper panel 3",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -12.09,
+     -11.95
+    ],
+    "z": [
+     14.35,
+     15.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bay upper panel 4",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     -15.1,
+     -14.96
+    ],
+    "z": [
+     14.35,
+     15.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right corner board",
+    "area": [
+     -20.990000000000002,
+     -20.57,
+     -20.520000000000003,
+     -19.2
+    ],
+    "z": [
+     3.3,
+     21.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side frieze",
+    "area": [
+     -20.970000000000002,
+     11.2,
+     -20.540000000000003,
+     -20.37
+    ],
+    "z": [
+     21.4,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right chimney",
+    "area": [
+     -4.25,
+     -2.25,
+     -14.7,
+     -12.2
+    ],
+    "z": [
+     27,
+     36.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.1
+    },
+    "note": "brick chimney seen in photo-1; top and size from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "right entry door",
+    "wall": "front",
+    "at": -20.87,
+    "box": [
+     -5.1,
+     -2.2,
+     3.75,
+     10.2
+    ],
+    "trim": "none",
+    "glass_from": 0.42,
+    "note": "feet read from two photos behind the porch posts",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right transom",
+    "wall": "front",
+    "at": -20.87,
+    "box": [
+     -5.699999999999999,
+     -1.6,
+     10.55,
+     11.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right entry surround 1",
+    "area": [
+     -20.990000000000002,
+     -20.85,
+     -1.7,
+     -0.95
+    ],
+    "z": [
+     3.7,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right entry surround 2",
+    "area": [
+     -20.990000000000002,
+     -20.85,
+     -7.25,
+     -6.55
+    ],
+    "z": [
+     3.7,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right entry surround 3",
+    "area": [
+     -20.990000000000002,
+     -20.85,
+     -7.25,
+     -0.95
+    ],
+    "z": [
+     12.05,
+     12.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "left bay",
+    "area": [
+     [
+      -18,
+      9.3
+     ],
+     [
+      -20.87,
+      9.3
+     ],
+     [
+      -22.85,
+      11.4
+     ],
+     [
+      -22.85,
+      15.62
+     ],
+     [
+      -20.87,
+      17.8
+     ],
+     [
+      -18,
+      17.8
+     ]
+    ],
+    "top": 22.8,
+    "material": "trim",
+    "note": "two story bay; corners from a camera fit, eave above from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "left bay roof",
+    "area": [
+     [
+      -24.5,
+      16.1
+     ],
+     [
+      -22.2,
+      18.5
+     ],
+     [
+      -11,
+      18.5
+     ],
+     [
+      -11,
+      8.6
+     ],
+     [
+      -22.2,
+      8.6
+     ],
+     [
+      -24.5,
+      10.9
+     ]
+    ],
+    "base": 22.6,
+    "top": {
+     "planes": [
+      [
+       0.55,
+       0,
+       36.68
+      ],
+      [
+       0.389,
+       -0.389,
+       39.03
+      ],
+      [
+       0.389,
+       0.389,
+       28.49
+      ],
+      [
+       0,
+       -0.59,
+       36.08
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "hipped bay roof, planes checked against laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left bay cornice",
+    "area": [
+     [
+      -24.4,
+      16.2
+     ],
+     [
+      -22.1,
+      18.5
+     ],
+     [
+      -20.87,
+      18.5
+     ],
+     [
+      -20.87,
+      8.9
+     ],
+     [
+      -22,
+      8.9
+     ],
+     [
+      -24.4,
+      11
+     ]
+    ],
+    "base": 12.7,
+    "top": {
+     "planes": [
+      [
+       0.25,
+       0,
+       19.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.25,
+    "note": "cornice between the bay floors",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower outer window frame",
+    "area": [
+     [
+      -22.527,
+      15.901
+     ],
+     [
+      -21.216,
+      17.344
+     ],
+     [
+      -21.327,
+      17.445
+     ],
+     [
+      -22.638,
+      16.002
+     ]
+    ],
+    "z": [
+     5.95,
+     11.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower outer window glass 1",
+    "area": [
+     [
+      -22.363,
+      16.157
+     ],
+     [
+      -21.455,
+      17.156
+     ],
+     [
+      -21.559,
+      17.25
+     ],
+     [
+      -22.466,
+      16.251
+     ]
+    ],
+    "z": [
+     6.3,
+     8.8
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower outer window glass 2",
+    "area": [
+     [
+      -22.363,
+      16.157
+     ],
+     [
+      -21.455,
+      17.156
+     ],
+     [
+      -21.559,
+      17.25
+     ],
+     [
+      -22.466,
+      16.251
+     ]
+    ],
+    "z": [
+     9.0,
+     11.5
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower inner window frame",
+    "area": [
+     [
+      -22.522,
+      11.125
+     ],
+     [
+      -21.184,
+      9.706
+     ],
+     [
+      -21.293,
+      9.603
+     ],
+     [
+      -22.631,
+      11.022
+     ]
+    ],
+    "z": [
+     5.95,
+     11.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower inner window glass 1",
+    "area": [
+     [
+      -22.353,
+      10.872
+     ],
+     [
+      -21.427,
+      9.89
+     ],
+     [
+      -21.528,
+      9.794
+     ],
+     [
+      -22.455,
+      10.776
+     ]
+    ],
+    "z": [
+     6.3,
+     8.8
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower inner window glass 2",
+    "area": [
+     [
+      -22.353,
+      10.872
+     ],
+     [
+      -21.427,
+      9.89
+     ],
+     [
+      -21.528,
+      9.794
+     ],
+     [
+      -22.455,
+      10.776
+     ]
+    ],
+    "z": [
+     9.0,
+     11.5
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper outer window frame",
+    "area": [
+     [
+      -22.527,
+      15.901
+     ],
+     [
+      -21.216,
+      17.344
+     ],
+     [
+      -21.327,
+      17.445
+     ],
+     [
+      -22.638,
+      16.002
+     ]
+    ],
+    "z": [
+     16.0,
+     21.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper outer window glass 1",
+    "area": [
+     [
+      -22.363,
+      16.157
+     ],
+     [
+      -21.455,
+      17.156
+     ],
+     [
+      -21.559,
+      17.25
+     ],
+     [
+      -22.466,
+      16.251
+     ]
+    ],
+    "z": [
+     16.35,
+     18.7
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper outer window glass 2",
+    "area": [
+     [
+      -22.363,
+      16.157
+     ],
+     [
+      -21.455,
+      17.156
+     ],
+     [
+      -21.559,
+      17.25
+     ],
+     [
+      -22.466,
+      16.251
+     ]
+    ],
+    "z": [
+     18.900000000000002,
+     21.25
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper inner window frame",
+    "area": [
+     [
+      -22.522,
+      11.125
+     ],
+     [
+      -21.184,
+      9.706
+     ],
+     [
+      -21.293,
+      9.603
+     ],
+     [
+      -22.631,
+      11.022
+     ]
+    ],
+    "z": [
+     16.0,
+     21.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper inner window glass 1",
+    "area": [
+     [
+      -22.353,
+      10.872
+     ],
+     [
+      -21.427,
+      9.89
+     ],
+     [
+      -21.528,
+      9.794
+     ],
+     [
+      -22.455,
+      10.776
+     ]
+    ],
+    "z": [
+     16.35,
+     18.7
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper inner window glass 2",
+    "area": [
+     [
+      -22.353,
+      10.872
+     ],
+     [
+      -21.427,
+      9.89
+     ],
+     [
+      -21.528,
+      9.794
+     ],
+     [
+      -22.455,
+      10.776
+     ]
+    ],
+    "z": [
+     18.900000000000002,
+     21.25
+    ],
+    "material": "glass",
+    "note": "on an angled bay side, drawn as thin blocks",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower panel 1",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     11.95,
+     15.1
+    ],
+    "z": [
+     3.85,
+     3.99
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower panel 2",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     11.95,
+     15.1
+    ],
+    "z": [
+     4.96,
+     5.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower panel 3",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     11.95,
+     12.09
+    ],
+    "z": [
+     3.85,
+     5.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay lower panel 4",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     14.96,
+     15.1
+    ],
+    "z": [
+     3.85,
+     5.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper panel 1",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     11.95,
+     15.1
+    ],
+    "z": [
+     14.35,
+     14.49
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper panel 2",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     11.95,
+     15.1
+    ],
+    "z": [
+     15.309999999999999,
+     15.45
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper panel 3",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     11.95,
+     12.09
+    ],
+    "z": [
+     14.35,
+     15.45
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left bay upper panel 4",
+    "area": [
+     -22.92,
+     -22.830000000000002,
+     14.96,
+     15.1
+    ],
+    "z": [
+     14.35,
+     15.45
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left corner board",
+    "area": [
+     -20.990000000000002,
+     -20.57,
+     19.2,
+     20.520000000000003
+    ],
+    "z": [
+     3.3,
+     21.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left side frieze",
+    "area": [
+     -20.970000000000002,
+     11.2,
+     20.37,
+     20.540000000000003
+    ],
+    "z": [
+     21.4,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left chimney",
+    "area": [
+     -4.25,
+     -2.25,
+     11.9,
+     13.95
+    ],
+    "z": [
+     27,
+     35.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.1
+    },
+    "note": "brick chimney seen in photo-1; top and size from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "left entry door",
+    "wall": "front",
+    "at": -20.87,
+    "box": [
+     2.2,
+     5.1,
+     3.75,
+     10.2
+    ],
+    "trim": "none",
+    "glass_from": 0.42,
+    "note": "feet read from two photos behind the porch posts",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left transom",
+    "wall": "front",
+    "at": -20.87,
+    "box": [
+     1.6,
+     5.699999999999999,
+     10.55,
+     11.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry surround 1",
+    "area": [
+     -20.990000000000002,
+     -20.85,
+     0.45,
+     1.2
+    ],
+    "z": [
+     3.7,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry surround 2",
+    "area": [
+     -20.990000000000002,
+     -20.85,
+     6.0,
+     6.7
+    ],
+    "z": [
+     3.7,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry surround 3",
+    "area": [
+     -20.990000000000002,
+     -20.85,
+     0.45,
+     6.7
+    ],
+    "z": [
+     12.05,
+     12.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front frieze",
+    "area": [
+     -20.970000000000002,
+     -20.82,
+     -20.42,
+     20.42
+    ],
+    "z": [
+     21.6,
+     22.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave soffit",
+    "area": [
+     -22.1,
+     12.7,
+     -21.9,
+     21.9
+    ],
+    "z": [
+     22.5,
+     22.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     [
+      -28.1,
+      -7
+     ],
+     [
+      -24.4,
+      -10.8
+     ],
+     [
+      -20.87,
+      -10.8
+     ],
+     [
+      -20.87,
+      10.8
+     ],
+     [
+      -24.4,
+      10.8
+     ],
+     [
+      -28.1,
+      7
+     ]
+    ],
+    "base": 12.65,
+    "top": {
+     "planes": [
+      [
+       0.37,
+       0,
+       23.72
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.3,
+    "note": "outline and slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     [
+      -27.65,
+      -7.9
+     ],
+     [
+      -24,
+      -11.5
+     ],
+     [
+      -23.6,
+      -11.1
+     ],
+     [
+      -27.1,
+      -7.6
+     ],
+     [
+      -27.1,
+      7.6
+     ],
+     [
+      -23.6,
+      11.1
+     ],
+     [
+      -24,
+      11.5
+     ],
+     [
+      -27.65,
+      7.9
+     ]
+    ],
+    "z": [
+     11.4,
+     12.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -27.3,
+      7
+     ],
+     [
+      -27.3,
+      -0.45
+     ],
+     [
+      -27.3,
+      -7.4
+     ]
+    ],
+    "d": 0.75,
+    "square": true,
+    "order": true,
+    "z": [
+     3.7,
+     11.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     [
+      -27.7,
+      -7.9
+     ],
+     [
+      -24,
+      -11.5
+     ],
+     [
+      -20.87,
+      -11.5
+     ],
+     [
+      -20.87,
+      11.5
+     ],
+     [
+      -24,
+      11.5
+     ],
+     [
+      -27.7,
+      7.9
+     ]
+    ],
+    "z": [
+     "ground",
+     3.7
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail divider",
+    "line": [
+     [
+      -27.3,
+      -0.45,
+      3.7
+     ],
+     [
+      -20.87,
+      -0.45,
+      3.7
+     ]
+    ],
+    "h": 1.7,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      -27.3,
+      -7.4,
+      3.7
+     ],
+     [
+      -23.6,
+      -11.2,
+      3.7
+     ]
+    ],
+    "h": 1.7,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -27.3,
+      7,
+      3.7
+     ],
+     [
+      -23.6,
+      11.2,
+      3.7
+     ]
+    ],
+    "h": 1.7,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "right entry steps",
+    "wall": "front",
+    "at": -27.7,
+    "z": 3.7,
+    "span": [
+     -7,
+     -0.9
+    ],
+    "count": 6,
+    "run": 0.85,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "left entry steps",
+    "wall": "front",
+    "at": -27.7,
+    "z": 3.7,
+    "span": [
+     0,
+     6.6
+    ],
+    "count": 6,
+    "run": 0.85,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -27.7,
+      -7.2,
+      3.7
+     ],
+     [
+      -31.6,
+      -7.2,
+      0.4
+     ]
+    ],
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail middle",
+    "line": [
+     [
+      -27.7,
+      -0.45,
+      3.7
+     ],
+     [
+      -31.6,
+      -0.45,
+      0.4
+     ]
+    ],
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -27.7,
+      6.85,
+      3.7
+     ],
+     [
+      -31.6,
+      6.85,
+      0.4
+     ]
+    ],
+    "h": 2.6,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#47536b",
+   "trim": "#d6d2ca",
+   "frame": "#dfe2e4",
+   "door": "#2f3442",
+   "roof": "#77756f",
+   "brick": "#6b3a33"
+  },
+  "openings": [
+   {
+    "on": "front right bay",
+    "px": [
+     [
+      514,
+      150,
+      569,
+      272
+     ],
+     [
+      506,
+      375,
+      574,
+      531
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front left bay",
+    "px": [
+     [
+      112,
+      272,
+      135,
+      358
+     ],
+     [
+      80,
+      440,
+      101,
+      545
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front main",
+    "px": [
+     [
+      362,
+      223,
+      416,
+      321
+     ],
+     [
+      260,
+      250,
+      307,
+      336
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right main",
+    "px": [
+     [
+      743,
+      202,
+      767,
+      319
+     ],
+     [
+      762,
+      394,
+      791,
+      545
+     ],
+     [
+      802,
+      319,
+      815,
+      394
+     ],
+     [
+      816,
+      453,
+      835,
+      555
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front *": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "right main*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "right bay",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#6b3a33"
+   },
+   {
+    "on": "right bay",
+    "z": [
+     3.4,
+     5.35
+    ],
+    "color": "#47536b"
+   },
+   {
+    "on": "right bay",
+    "z": [
+     13.4,
+     15.85
+    ],
+    "color": "#47536b"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#6b3a33"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     3.4,
+     5.35
+    ],
+    "color": "#47536b"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     13.4,
+     15.85
+    ],
+    "color": "#47536b"
+   },
+   {
+    "on": "main",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#6b3a33"
+   },
+   {
+    "on": "main",
+    "z": [
+     2.9,
+     3.4
+    ],
+    "color": "#d6d2ca"
+   },
+   {
+    "on": "rear",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#6b3a33"
+   },
+   {
+    "on": "rear",
+    "z": [
+     2.9,
+     3.4
+    ],
+    "color": "#d6d2ca"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

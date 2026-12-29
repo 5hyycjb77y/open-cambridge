@@ -1,0 +1,898 @@
+{
+ "address": "74 Sciarappa St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5694,
+ "lot": "24-69",
+ "building_id": "471-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769241.106638224,
+   2960176.5681287027
+  ],
+  "x_axis_deg": -9.292367364043448,
+  "z0_navd88_ft": 39.17314999999981
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1187.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:25:24 GMT",
+    "sha256": "1b25c00f188e5739a13070c36563dce5dc09a2eaa3e084948d1d79dc52465811"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1187",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3033"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2289,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.978,
+   "over_3ft": 0.021,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2289,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": -0.14,
+   "within_1ft": 0.924,
+   "over_3ft": 0.052
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1386,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 19,
+   "photo": 45,
+   "guess": 48
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.307730385792861,
+    2.3804343416275624,
+    -2.8175632435440727,
+    -60.57486779195052,
+    28.69083602560272,
+    5.062585042647329,
+    1412.502060932457
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.924136591597321,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "74 Sciarappa St",
+  "notes": [
+   "Match: the house number 74 is over the door in the photo. The laser has the same street gable, set-back lower wing at the back left, two chimneys, entry hood and upper bay.",
+   "Checks not used to solve the camera: the hood corner lands at 12 ft high and within half a foot of its laser returns, and the back chimney top lands within about a foot of the laser height.",
+   "Both chimneys show in the photo. The laser measured the tops of the brick; the two pots on each come from the photo."
+  ],
+  "unresolved": [
+   "The photo is stamped January 2017 and shows a deck or platform with a slatted railing on the left roof slope, in front of the back chimney. The spring 2021 laser has no returns above the roof there, so it was probably removed and is left out. A later photo would settle it.",
+   "No photo shows the right and back walls or the low wings at the back and right. Their windows are guesses. The lower left wall behind the fence and cars may have more windows.",
+   "Cars hide the foot of the front wall. The door sill is read just above the car and steps, if any, are not drawn.",
+   "The hood stands on slanted side brackets in the photo. They are drawn as a flat panel."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.7,
+    3.7,
+    28.3
+   ],
+   "A.fr": [
+    -26.7,
+    -13.7,
+    22.0
+   ],
+   "A.bl": [
+    17.3,
+    3.7,
+    28.3
+   ],
+   "A.br": [
+    17.3,
+    -13.7,
+    22.0
+   ],
+   "A.r0": [
+    -26.7,
+    0.7,
+    29.9
+   ],
+   "A.r1": [
+    17.3,
+    0.7,
+    29.9
+   ],
+   "B.fl": [
+    -26.7,
+    15.3,
+    21.8
+   ],
+   "B.fr": [
+    -26.7,
+    3.7,
+    27.9
+   ],
+   "B.bl": [
+    17.3,
+    15.3,
+    21.8
+   ],
+   "B.br": [
+    17.3,
+    3.7,
+    27.9
+   ],
+   "B.r0": [
+    -26.7,
+    4.1,
+    28.0
+   ],
+   "B.r1": [
+    17.3,
+    4.1,
+    28.0
+   ],
+   "C.fl": [
+    17.3,
+    11.3,
+    23.1
+   ],
+   "C.fr": [
+    17.3,
+    -0.7,
+    21.4
+   ],
+   "C.bl": [
+    24.1,
+    11.3,
+    23.1
+   ],
+   "C.br": [
+    24.1,
+    -0.7,
+    21.4
+   ],
+   "C.r0": [
+    17.3,
+    6.7,
+    25.9
+   ],
+   "C.r1": [
+    24.1,
+    6.7,
+    25.9
+   ],
+   "D.fl": [
+    24.1,
+    11.3,
+    12.0
+   ],
+   "D.fr": [
+    24.1,
+    -0.7,
+    12.1
+   ],
+   "D.bl": [
+    30.8,
+    11.3,
+    12.0
+   ],
+   "D.br": [
+    30.8,
+    -0.7,
+    12.1
+   ],
+   "E.fl": [
+    6.3,
+    -13.7,
+    12.2
+   ],
+   "E.fr": [
+    6.3,
+    -24.7,
+    12.2
+   ],
+   "E.bl": [
+    17.3,
+    -13.7,
+    12.2
+   ],
+   "E.br": [
+    17.3,
+    -24.7,
+    12.2
+   ],
+   "c1.fl": [
+    -25.7,
+    -1.6,
+    32.1
+   ],
+   "c1.fr": [
+    -25.7,
+    -5.0,
+    32.1
+   ],
+   "c1.bl": [
+    -23.4,
+    -1.6,
+    32.1
+   ],
+   "c1.br": [
+    -23.4,
+    -5.0,
+    32.1
+   ],
+   "c2.fl": [
+    6.9,
+    -13.5,
+    22.1
+   ],
+   "c2.fr": [
+    6.9,
+    -14.9,
+    22.1
+   ],
+   "c2.bl": [
+    12.1,
+    -13.5,
+    22.1
+   ],
+   "c2.br": [
+    12.1,
+    -14.9,
+    22.1
+   ],
+   "c3.fl": [
+    7.9,
+    10.7,
+    31.4
+   ],
+   "c3.fr": [
+    7.9,
+    6.9,
+    31.4
+   ],
+   "c3.bl": [
+    10.6,
+    10.7,
+    31.4
+   ],
+   "c3.br": [
+    10.6,
+    6.9,
+    31.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      972,
+      74,
+      -26.8,
+      0.7,
+      30
+     ],
+     [
+      569,
+      225,
+      -26.8,
+      15.5,
+      21.7
+     ],
+     [
+      261,
+      514,
+      11.9,
+      15.5,
+      21.75
+     ],
+     [
+      215,
+      580,
+      25.6,
+      15.1,
+      20.8
+     ],
+     [
+      1280,
+      396,
+      -26.8,
+      -13.8,
+      21.9
+     ]
+    ],
+    "edges": [
+     [
+      572,
+      308,
+      564,
+      999,
+      -25.9,
+      14.4
+     ],
+     [
+      1249,
+      406,
+      1290,
+      935,
+      -25.9,
+      -12.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -25.7,
+     -23.4,
+     -5.0,
+     -1.6
+    ],
+    "z": [
+     24.0,
+     32.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     7.9,
+     10.6,
+     6.9,
+     10.7
+    ],
+    "z": [
+     21.6,
+     31.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -25.9,
+     11.7,
+     -12.8,
+     14.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.566,
+       30.5
+      ],
+      [
+       0.004,
+       0.558,
+       29.72
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.2,
+     1.1,
+     1
+    ],
+    "thick": 0.4,
+    "note": "gable facing the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     11.2,
+     25.1,
+     0,
+     14.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.006,
+       -0.635,
+       30.23
+      ],
+      [
+       0.003,
+       0.658,
+       21.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.9,
+     0.8
+    ],
+    "thick": 0.4,
+    "note": "back wing, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     24.5,
+     30.2,
+     -0.4,
+     10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.05,
+       12.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E",
+    "area": [
+     6.7,
+     16.7,
+     -24.1,
+     -12.4
+    ],
+    "top": 12.45,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E link",
+    "area": [
+     11.2,
+     16.7,
+     -12.8,
+     -7.5
+    ],
+    "top": 12.45,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E link slope",
+    "area": [
+     11.2,
+     16.7,
+     -7.6,
+     0.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.43,
+       15.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0,
+     0
+    ],
+    "note": "lean-to roof, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay oriel",
+    "area": [
+     [
+      -25.6,
+      11.1
+     ],
+     [
+      -25.9,
+      11.1
+     ],
+     [
+      -27.9,
+      9.8
+     ],
+     [
+      -27.9,
+      7.45
+     ],
+     [
+      -25.9,
+      5.8
+     ],
+     [
+      -25.6,
+      5.8
+     ]
+    ],
+    "base": 12.5,
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.95,
+    "thick": 0.3,
+    "note": "upper bay window over the entry; its roof height and reach match laser returns at 20.7 to 21 ft",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood",
+    "area": [
+     -28.6,
+     -25.7,
+     3.8,
+     12.4
+    ],
+    "base": 11.4,
+    "top": 12.5,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "thick": 0.25,
+    "note": "hood over the entry, height and size from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood brackets panel",
+    "area": [
+     -26.5,
+     -25.799999999999997,
+     4.1,
+     12.0
+    ],
+    "z": [
+     9.5,
+     11.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel left",
+    "area": [
+     -26.05,
+     -25.799999999999997,
+     9.75,
+     11.95
+    ],
+    "z": [
+     1.4,
+     9.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel right",
+    "area": [
+     -26.05,
+     -25.799999999999997,
+     4.1,
+     6.0
+    ],
+    "z": [
+     1.4,
+     9.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel top",
+    "area": [
+     -26.05,
+     -25.799999999999997,
+     5.9,
+     9.85
+    ],
+    "z": [
+     8.8,
+     9.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front eave return",
+    "area": [
+     -26.7,
+     -25.799999999999997,
+     -13.7,
+     15.4
+    ],
+    "z": [
+     20.7,
+     21.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "chimney 1 pots",
+    "at": [
+     [
+      -24.5,
+      -2.5
+     ],
+     [
+      -24.5,
+      -3.6
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     32,
+     34.5
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "chimney 3 pots",
+    "at": [
+     [
+      9.2,
+      10.2
+     ],
+     [
+      9.2,
+      8.6
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     31.2,
+     33.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door",
+    "wall": "front",
+    "at": -25.9,
+    "px": [
+     "photo-0",
+     729,
+     729,
+     833,
+     988
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay oriel window 1",
+    "wall": "front",
+    "at": -27.9,
+    "px": [
+     "photo-0",
+     759,
+     350,
+     827,
+     490
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d3d1cf",
+   "trim": "#4a4a4c",
+   "frame": "#d4d4d4",
+   "door": "#3a3b3d",
+   "roof": "#6d6d70",
+   "brick": "#8f625a",
+   "stone": "#8a8786"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      933,
+      182,
+      985,
+      295
+     ],
+     [
+      945,
+      708,
+      1025,
+      825
+     ],
+     [
+      1154,
+      714,
+      1223,
+      816
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      324,
+      522,
+      348,
+      608
+     ],
+     [
+      279,
+      741,
+      336,
+      831
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left C",
+    "px": [
+     [
+      255,
+      556,
+      267,
+      650
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     20.6,
+     23
+    ],
+    "color": "#4a4a4c",
+    "wall": "left"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#333436"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -3,6 +3,7 @@
 // photographs taken on December 26, 2026, and their dimensions are
 // estimates. Sources and limits are in walk/DISTRICT-RIVERSIDE.md.
 
+import { photoDetails } from "./district-riverside-photos.mjs";
 import { float, gangway } from "./riverside-landing.mjs";
 import { archedBoard, porchBoard, schoolBoards } from "./district-riverside-signs.mjs";
 
@@ -10,6 +11,7 @@ export const studies = {
   3751: {
     id: "721-2",
     name: "Riverside Boat Club",
+    photoDetails,
     // The City lists this building at 769. Its park parcel uses 719.
     address: "769 Memorial Dr",
     kind: "shingle",
@@ -542,6 +544,18 @@ function entrance(f, p) {
   }
   p.box(x + 0.32, level + 2.8, 0.3, 0.26, 0.95, 0.1, 0xe9e5d6);
   p.box(x + 0.55, level + 3.05, 0.4, 0.5, 0.12, 0.12, 0xe9e5d6);
+  // Leave the glazing, projecting handle and flutes in relief. The
+  // photographed wear stops just below the glass on each door leaf.
+  f.doorFinish?.((patch) => {
+    for (const s of [-1, 1]) {
+      const left = s < 0 ? 9 : 116;
+      patch(x + s * 1.48, level, 0.291, 2.89, 5.14, left, 9, left + 99, 188);
+      patch(x + s * 3.42, level + 0.02, 0.465, 0.87, 7.16, 475, 9, 495, 275);
+    }
+    for (let i = 1; i <= steps; i++) {
+      patch(x, level - rise * (i + 1), depth + going * i + 0.006, width, rise - 0.14, 9, 225, 199, 231);
+    }
+  });
   // Frieze, dentils and cornice.
   const y = level + 9.5;
   p.box(x, level + 7.2, 0.2, 5.95, 0.35, 0.36, white);
@@ -725,6 +739,10 @@ function wing(f, p) {
       p.box(10 + s * 3.6, 0.9, 0.22, 0.5, tall + 1, 0.4, white);
       for (const y of [2.6, 5.6, 9]) p.box(10 + s * 3.3, y, 0.3, 0.16, 0.5, 0.1, steel);
     }
+    f.doorFinish?.((patch) => {
+      patch(8.3, sill, 0.266, 3.29, tall, 234, 9, 341, 287);
+      patch(11.7, sill, 0.266, 3.29, tall, 345, 9, 454, 287);
+    });
     p.box(10, sill, 0.27, 0.07, tall, 0.04, shade);
     p.box(10, sill + tall, 0.24, 7.7, 0.5, 0.44, white);
     p.box(10, 0.75, 0.5, 7.7, 0.75, 1, 0x8b857a);

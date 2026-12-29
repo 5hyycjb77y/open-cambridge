@@ -60,3 +60,25 @@ test("boat detail budgets, quiet hours, reuse and wake counts", () => {
   assert.equal(boats.group.children[0].count,0);
   assert.ok(boats.group.children.slice(1).every(m=>!m.visible));
 });
+
+test("a lone cruiser can wake an idle river and resets its distance when out of view", () => {
+  for (const mobile of [true, false]) {
+    const boats = yachtTraffic(new T.Scene(), mobile);
+    const cam = new T.PerspectiveCamera(), start = 8 * 3600;
+    assert.equal(boats.nearest, Infinity);
+    cam.position.copy(outing(start,0).point);
+    boats.update(cam,start);
+    assert.ok(boats.nearest < 1);
+    boats.update(cam,start + 12);
+    assert.ok(boats.nearest > 1 && boats.nearest < 400);
+    cam.position.x += 10000;
+    boats.update(cam,start + 13);
+    assert.equal(boats.nearest, Infinity);
+  }
+});
+
+test("the launch toggle schedules a draw even while the motion clock is stopped", () => {
+  const walk = readFileSync(new URL("./walk.js",import.meta.url),"utf8");
+  assert.match(walk,/\$\("launches"\)\.onchange = \(\) => \{ dirty = true;/);
+  assert.match(walk,/launches\?\.group\.visible \? launches\.nearest : Infinity/);
+});

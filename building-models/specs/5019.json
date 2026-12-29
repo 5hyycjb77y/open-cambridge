@@ -1,0 +1,482 @@
+{
+ "address": "86 Kinnaird St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5019,
+ "lot": "120-1",
+ "building_id": "562-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761226.3662952111,
+   2959102.614780758
+  ],
+  "x_axis_deg": 67.02823394072942,
+  "z0_navd88_ft": 7.677150000000105
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/8994.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:22:48 GMT",
+    "sha256": "3e329535e94b73889f6bbac432ad03890b16ca957354f71fba50e9ec9916ead4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8994",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 532,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.03,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 532,
+   "covered": 1.0,
+   "median_ft": 0.46,
+   "bias_ft": 0.41,
+   "within_1ft": 0.876,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 824,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 34,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3625905775245313,
+    -0.6282391502572804,
+    0.704166474354926,
+    -30.776005184631728,
+    -32.47042227632109,
+    4.79400748818903,
+    1023.1662879689386
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.298536216600947,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "86 Kinnaird St",
+  "notes": [
+   "Match: the number 86 is on the front corner board. The nearly square two-story box with a very shallow gable facing Kinnaird St fits the City outline (30 by 30 ft) and the laser (eaves 19.6 ft, ridge 21.2 ft). The red house behind on the right stands where the City maps 30 Bay St.",
+   "The front ridge end and both front eave corners were used for the camera. The back right eave is behind branches and was left out of the fit; the back right wall corner was used in its place."
+  ],
+  "unresolved": [
+   "No photo shows the left and back walls. Their windows are guesses.",
+   "The City outline maps a stair on the right side about 4 ft nearer the street than the door in the photo. The photo shows a low brick landing by the door, which is modeled instead. Its outer edge is approximate.",
+   "Window air conditioners in the front windows are left out.",
+   "A street sign covers part of the lower right front window.",
+   "The chimney is from laser returns only."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.9,
+    15.1,
+    19.6
+   ],
+   "A.fr": [
+    -14.9,
+    -14.9,
+    19.5
+   ],
+   "A.bl": [
+    14.6,
+    15.1,
+    19.6
+   ],
+   "A.br": [
+    14.6,
+    -14.9,
+    19.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      689,
+      98,
+      -14.9,
+      -15.1,
+      19.6
+     ],
+     [
+      375,
+      228,
+      -14.9,
+      0,
+      21.2
+     ],
+     [
+      201,
+      366,
+      -14.9,
+      15.1,
+      19.6
+     ]
+    ],
+    "edges": [
+     [
+      684,
+      185,
+      681,
+      913,
+      -14.1,
+      -14.6
+     ],
+     [
+      1138,
+      425,
+      1154,
+      798,
+      14.2,
+      -14.6
+     ],
+     [
+      224,
+      391,
+      199,
+      837,
+      -14.1,
+      14.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      14.2,
+      14.5
+     ],
+     [
+      14.2,
+      -14.6
+     ],
+     [
+      -14.1,
+      -14.6
+     ],
+     [
+      -14.1,
+      14.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.104,
+       21.09
+      ],
+      [
+       0.0,
+       -0.104,
+       21.18
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.17 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner board front right",
+    "area": [
+     -14.18,
+     -13.620000000000001,
+     -14.68,
+     -14.120000000000001
+    ],
+    "z": [
+     0.1,
+     19.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front left",
+    "area": [
+     -14.18,
+     -13.620000000000001,
+     14.020000000000001,
+     14.58
+    ],
+    "z": [
+     0.1,
+     19.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board back right",
+    "area": [
+     13.72,
+     14.28,
+     -14.68,
+     -14.120000000000001
+    ],
+    "z": [
+     0.1,
+     19.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front rake board",
+    "area": [
+     -14.8,
+     -14.1,
+     -15.3,
+     15.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.104,
+       20.79
+      ],
+      [
+       0,
+       -0.104,
+       20.88
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "right eave board",
+    "area": [
+     -14.1,
+     14.9,
+     -15.3,
+     -14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.104,
+       20.79
+      ],
+      [
+       0,
+       -0.104,
+       20.88
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     3.8,
+     5.6,
+     -1.6,
+     0.4
+    ],
+    "z": [
+     20.5,
+     25
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "seven laser returns near 25 ft; the photo does not show it, so brick is a guess",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "brick landing",
+    "area": [
+     6,
+     14.2,
+     -18.4,
+     -14.6
+    ],
+    "z": [
+     "ground",
+     0.95
+    ],
+    "material": "brick",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#4d6c86",
+   "trim": "#d7dbe1",
+   "frame": "#d7dbe1",
+   "door": "#8f4038",
+   "roof": "#6f7074",
+   "brick": "#8d4d45"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      268,
+      379,
+      311,
+      500
+     ],
+     [
+      489,
+      276,
+      558,
+      433
+     ],
+     [
+      252,
+      628,
+      299,
+      759
+     ],
+     [
+      481,
+      603,
+      554,
+      782
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      807,
+      272,
+      880,
+      441
+     ],
+     [
+      975,
+      358,
+      1024,
+      484
+     ],
+     [
+      817,
+      593,
+      890,
+      770
+     ]
+    ],
+    "door": [
+     [
+      1118,
+      639,
+      1142,
+      800
+     ]
+    ]
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      991,
+      607,
+      1060,
+      718
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.2
+    ],
+    "color": "#a6a6a3",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

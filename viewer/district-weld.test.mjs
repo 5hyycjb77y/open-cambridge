@@ -47,3 +47,34 @@ test("each end gable faces away from the building", () => {
   const middle = [-2719, -3129];
   for (const { at, out } of gableEnds) assert.ok((at[0] - middle[0]) * out[0] + (at[1] - middle[1]) * out[1] > 40);
 });
+
+test("Weld shares one registered photo sheet while leaving the existing solids and picking rows intact", async () => {
+  const T = await import("three");
+  const group = new T.Group(), requests = [];
+  const sheet = new T.Texture();
+  const texture = file => { requests.push(file); return sheet; };
+  const add = f => {
+    const standard = recorder(), summer = recorder();
+    draw({...f},standard.p);
+    studies[5365].photoDetails(f,group,texture);
+    draw(f,summer.p);
+    assert.deepEqual(summer.calls,standard.calls);
+  };
+  add({...front,fine:false});
+  assert.equal(group.children.length,0);
+  add({...front});
+  const [mesh] = group.children;
+  const n = mesh.geometry.index.count;
+  add({...front,front:false,w:25.5,X:-2683.8,Y:-3079.8});
+  assert.deepEqual(requests,["weld/details.webp"]);
+  assert.equal(group.children.length,1);
+  assert.equal(mesh.material.map,sheet);
+  assert.ok(mesh.material.userData.sharedMap);
+  assert.ok(mesh.geometry.index.count>n);
+  assert.equal(mesh.userData.rows.length,mesh.geometry.index.count/3);
+  assert.ok(mesh.userData.rows.every(n=>n===5365));
+  assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
+  assert.ok(mesh.geometry.attributes.uv.array.every(c=>c>0&&c<1));
+  const atlas = readFileSync(new URL("walk/summer-photos/weld/details.webp",root));
+  assert.equal(atlas.toString("ascii",8,12),"WEBP");
+});

@@ -1,0 +1,886 @@
+{
+ "address": "4R Day St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2952,
+ "lot": "182-96",
+ "building_id": "57-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757300.9416348862,
+   2968815.557740859
+  ],
+  "x_axis_deg": -49.418146395900656,
+  "z0_navd88_ft": 27.887083333333333
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/14880.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:49:48 GMT",
+    "sha256": "21a451828da8859c73e4ef2cf7439059ce3ecbed8db94ff7e5390b8513d1bc79"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/14880.jpg",
+    "taken": "2020-04-17",
+    "server_date": "Wed, 24 Feb 2021 18:20:54 GMT",
+    "sha256": "43692ac528ba519d87cdd033e430ca03ead7635c9f7ffe5d30a503d4bd4cf137"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/14869.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:16:13 GMT",
+    "sha256": "fe2d2e30b1220ffc8e63432c082cbec701f6b8e6718eccc160ef68efc655cad9"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/14880",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1030"
+     ],
+     [
+      "Year Built",
+      "1978"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 354,
+   "covered": 0.997,
+   "median_ft": 0.25,
+   "bias_ft": 0.05,
+   "within_1ft": 0.992,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 354,
+   "covered": 0.949,
+   "median_ft": 0.8,
+   "bias_ft": 0.79,
+   "within_1ft": 0.577,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 563,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 30,
+   "guess": 16
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3101460530773836,
+    -0.9821440434180145,
+    1.0431917921352603,
+    -55.429031476755505,
+    -13.46863943013192,
+    7.791834712945545,
+    1161.1365531194344
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.843274772816459,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "4R Day St",
+  "notes": [
+   "Small shingled house with a hip roof, a square cupola, a tall brick chimney, a gabled wall dormer and a canted bay facing the drive. The drafted roof was corrected from the laser: the front feature drafted as a chimney is the dormer, the tall chimney was missing, and the low side wing has a shallow roof. The City outline runs about 3 ft past the roof at the back, where the laser finds only low points about 5 ft up, so the model follows the laser.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the right and back walls or most of the left side. Windows there are guesses.",
+   "The low side wing's far part and its wall positions come from the laser roof only.",
+   "The cupola's weathervane is not modeled. Its louvers are drawn on all four sides from the one photo."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.3,
+    11.3,
+    15.1
+   ],
+   "A.fr": [
+    -12.3,
+    -13.7,
+    15.1
+   ],
+   "A.bl": [
+    13.7,
+    11.3,
+    11.2
+   ],
+   "A.br": [
+    13.7,
+    -13.7,
+    11.2
+   ],
+   "A.r0": [
+    -1.2,
+    -3.7,
+    25.8
+   ],
+   "A.r1": [
+    -1.2,
+    1.3,
+    25.8
+   ],
+   "B.fl": [
+    -8.3,
+    16.8,
+    9.0
+   ],
+   "B.fr": [
+    -8.3,
+    11.3,
+    15.0
+   ],
+   "B.bl": [
+    1.7,
+    16.8,
+    9.0
+   ],
+   "B.br": [
+    1.7,
+    11.3,
+    15.0
+   ],
+   "B.r0": [
+    -8.3,
+    11.8,
+    15.6
+   ],
+   "B.r1": [
+    1.7,
+    11.8,
+    15.6
+   ],
+   "c1.fl": [
+    -3.0,
+    0.7,
+    30.2
+   ],
+   "c1.fr": [
+    -3.0,
+    -2.8,
+    30.2
+   ],
+   "c1.bl": [
+    1.1,
+    0.7,
+    30.2
+   ],
+   "c1.br": [
+    1.1,
+    -2.8,
+    30.2
+   ],
+   "c2.fl": [
+    -10.6,
+    2.0,
+    22.1
+   ],
+   "c2.fr": [
+    -10.6,
+    -4.3,
+    22.1
+   ],
+   "c2.bl": [
+    -6.9,
+    2.0,
+    22.1
+   ],
+   "c2.br": [
+    -6.9,
+    -4.3,
+    22.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      438,
+      464,
+      -13.4,
+      13.4,
+      14.3
+     ],
+     [
+      1168,
+      450,
+      -13.4,
+      -15.3,
+      14.4
+     ],
+     [
+      782,
+      555,
+      -14.7,
+      -1.8,
+      10.8
+     ],
+     [
+      848,
+      169,
+      -0.8,
+      -0.9,
+      30.7
+     ],
+     [
+      474,
+      822,
+      -12.1,
+      12.1,
+      0.1
+     ],
+     [
+      1121,
+      864,
+      -12.1,
+      -14.0,
+      0.0
+     ],
+     [
+      668,
+      17,
+      -9.9,
+      5.3,
+      34.0
+     ]
+    ],
+    "edges": [
+     [
+      479,
+      486,
+      473,
+      818,
+      -12.1,
+      12.1
+     ],
+     [
+      1126,
+      480,
+      1122,
+      862,
+      -12.1,
+      -14.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.1,
+     9.6,
+     -14.0,
+     12.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.985,
+       0.0,
+       27.19
+      ],
+      [
+       -0.985,
+       0.0,
+       24.66
+      ],
+      [
+       0.0,
+       0.985,
+       29.47
+      ],
+      [
+       0.0,
+       -0.985,
+       27.11
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     -0.7,
+     1.3,
+     1.3,
+     1.3
+    ],
+    "note": "hip roof, mean miss 0.48 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -7.5,
+     1.1,
+     11.5,
+     16.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.23,
+       14.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "note": "gable roof, mean miss 0.46 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side wing back",
+    "area": [
+     1.0,
+     6.3,
+     11.5,
+     14.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.23,
+       14.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "brick chimney",
+    "area": [
+     -9.9,
+     -6.4,
+     3.4,
+     5.3
+    ],
+    "z": [
+     14,
+     34.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 1.0,
+     "out": 0.15
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front bay",
+    "area": [
+     [
+      -11.8,
+      0.6
+     ],
+     [
+      -12.1,
+      0.6
+     ],
+     [
+      -14.1,
+      -1.4
+     ],
+     [
+      -14.1,
+      -9.3
+     ],
+     [
+      -12.1,
+      -11.2
+     ],
+     [
+      -11.8,
+      -11.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       17.4
+      ],
+      [
+       0,
+       -0.5,
+       11.3
+      ],
+      [
+       0,
+       0.5,
+       16.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "front dormer",
+    "wall": "front",
+    "at": -12.12,
+    "center": -0.75,
+    "width": 6.0,
+    "depth": 9,
+    "z0": 13,
+    "eave": 18.3,
+    "peak": 22.5,
+    "head": "triangle",
+    "overhang": 0.9,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cupola base",
+    "area": [
+     -2.2,
+     0.6,
+     -2.3,
+     0.5
+    ],
+    "z": [
+     22,
+     26.2
+    ],
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cupola",
+    "area": [
+     -2.2,
+     0.6,
+     -2.3,
+     0.5
+    ],
+    "z": [
+     26.2,
+     28.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "cupola roof",
+    "area": [
+     -2.6,
+     1.0,
+     -2.7,
+     0.9
+    ],
+    "base": 28.5,
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       31.3
+      ],
+      [
+       -0.8,
+       0,
+       30.0
+      ],
+      [
+       0,
+       0.8,
+       31.4
+      ],
+      [
+       0,
+       -0.8,
+       30.0
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.3,
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front eave left",
+    "area": [
+     -13.4,
+     -11.4,
+     2.3,
+     13.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.985,
+       0.0,
+       27.19
+      ],
+      [
+       -0.985,
+       0.0,
+       24.66
+      ],
+      [
+       0.0,
+       0.985,
+       29.47
+      ],
+      [
+       0.0,
+       -0.985,
+       27.11
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front eave right",
+    "area": [
+     -13.4,
+     -11.4,
+     -15.3,
+     -3.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.985,
+       0.0,
+       27.19
+      ],
+      [
+       -0.985,
+       0.0,
+       24.66
+      ],
+      [
+       0.0,
+       0.985,
+       29.47
+      ],
+      [
+       0.0,
+       -0.985,
+       27.11
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer window",
+    "wall": "front",
+    "at": -12.12,
+    "px": [
+     "photo-0",
+     726,
+     372,
+     839,
+     494
+    ],
+    "panes": 2,
+    "style": "casement",
+    "grid": [
+     2,
+     4
+    ],
+    "post": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cupola louver front",
+    "area": [
+     -2.26,
+     0.66,
+     -1.9,
+     0.1
+    ],
+    "z": [
+     26.6,
+     28.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cupola louver side",
+    "area": [
+     -1.8,
+     0.2,
+     -2.36,
+     0.56
+    ],
+    "z": [
+     26.6,
+     28.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "front",
+    "at": -7.5,
+    "px": [
+     "photo-0",
+     442,
+     601,
+     475,
+     735
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "cellar window",
+    "wall": "front",
+    "at": -12.1,
+    "px": [
+     "photo-0",
+     530,
+     784,
+     591,
+     814
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.05,
+     1.05,
+     3.0,
+     10.0
+    ],
+    "turn": [
+     -13.1,
+     -0.4,
+     -45.0
+    ],
+    "style": "casement",
+    "grid": [
+     2,
+     6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay right window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.05,
+     1.05,
+     3.0,
+     10.0
+    ],
+    "turn": [
+     -13.1,
+     -10.25,
+     46.0
+    ],
+    "style": "casement",
+    "grid": [
+     2,
+     6
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#848b98",
+   "trim": "#e4e4e0",
+   "frame": "#dfe6ec",
+   "door": "#dcdcd8",
+   "roof": "#8f8b86",
+   "brick": "#8a5a4a",
+   "metal": "#4a4c50"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      497,
+      481,
+      545,
+      561
+     ],
+     [
+      577,
+      481,
+      626,
+      561
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     2,
+     3
+    ],
+    "door": []
+   },
+   {
+    "on": "front front bay",
+    "px": [
+     [
+      791,
+      576,
+      978,
+      773
+     ]
+    ],
+    "panes": 3,
+    "style": "casement",
+    "grid": [
+     2,
+     6
+    ],
+    "post": 0.12,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#d6d9d8"
+   },
+   {
+    "on": "front bay",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#d6d9d8"
+   },
+   {
+    "on": "front dormer",
+    "z": [
+     18.3,
+     24
+    ],
+    "color": "#e4e4e0"
+   }
+  ],
+  "fill": true
+ }
+}

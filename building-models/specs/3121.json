@@ -1,0 +1,239 @@
+{
+ "address": "51 Dudley St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3121,
+ "lot": "191-51",
+ "building_id": "34-65",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755845.7882802776,
+   2969500.493842768
+  ],
+  "x_axis_deg": 92.28958302882826,
+  "z0_navd88_ft": 23.09706666666655
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/15810.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:53:11 GMT",
+    "sha256": "2671637b394d34a50260a92b599454a2d11cb0d843beb5fc4c001d9fe39157a5"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/15810.jpg",
+    "taken": "2019-05-22",
+    "server_date": "Wed, 24 Feb 2021 18:30:53 GMT",
+    "sha256": "6497bc774db47689da0a7cf4f41da2f2714afdc6581e95a6c63b7c3097eee555"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15810",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 255,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.992,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 255,
+   "covered": 1.0,
+   "median_ft": 1.54,
+   "bias_ft": -1.54,
+   "within_1ft": 0.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 500,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 4
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "51 Dudley St, garage",
+  "notes": [
+   "Low flat-roofed garage at the front right of the lot, in front of the taller green house. The photo shows the far part of its left wall behind a parked car.",
+   "The left wall was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/15810.jpg (SHA-256 6497bc774db47689da0a7cf4f41da2f2714afdc6581e95a6c63b7c3097eee555, taken 2019-05-22). The camera was solved outside the kit from City outlines and laser roof heights of the two houses on the lot. Without using this garage, it put the garage roof corner about 14 px of 1024 from where the photo shows it, about 1 ft. With the garage included, the roof corner misses by about 3 px and the air conditioner by about 6 px.",
+   "The bump on the left side of the City outline is the air conditioner on that wall. Its far edge in the photo falls within 0.1 ft of the far edge of the bump, and the laser puts its top at about 13 ft.",
+   "The laser survey labels the returns on this roof as vegetation. Returns inside the footprint that lie on smooth, even surfaces were treated as roof. The survey's own labels are kept in a separate file."
+  ],
+  "unresolved": [
+   "No photo shows the front, right and back walls. They are drawn plain, not known to be blank. The garage door is probably on one of them.",
+   "A parked car hides the left wall below about 8 ft, and the photo cuts off its near half. A door or window there would not be seen.",
+   "The wall is in deep shade in the photo, so its dark green is an estimate.",
+   "Heights and positions on the left wall could be off by about a foot."
+  ],
+  "colors": {
+   "wood": "#36403e",
+   "trim": "#c4c4c1",
+   "panel": "#aaa79e",
+   "frame": "#565656",
+   "roof": "#77777a"
+  },
+  "blank": [
+   "front A",
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -10.1,
+    12.8,
+    13.7
+   ],
+   "A.fr": [
+    -10.1,
+    -13.2,
+    13.7
+   ],
+   "A.bl": [
+    9.9,
+    12.8,
+    13.7
+   ],
+   "A.br": [
+    9.9,
+    -13.2,
+    13.7
+   ]
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9.8,
+     9.8,
+     -12.9,
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.019,
+       -0.007,
+       13.72
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left roof edge board",
+    "area": [
+     -10.1,
+     10.1,
+     12.6,
+     12.96
+    ],
+    "z": [
+     12.85,
+     13.42
+    ],
+    "material": "trim",
+    "note": "near half is outside the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left wall corner board",
+    "area": [
+     9.3,
+     9.85,
+     12.6,
+     12.68
+    ],
+    "z": [
+     "ground",
+     12.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "air conditioner",
+    "area": [
+     -2.0,
+     1.4,
+     12.6,
+     14.5
+    ],
+    "z": [
+     9.8,
+     12.95
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "air conditioner grille",
+    "area": [
+     -0.75,
+     1.05,
+     14.5,
+     14.56
+    ],
+    "z": [
+     10.85,
+     12.5
+    ],
+    "material": "frame",
+    "from": "photo"
+   }
+  ]
+ }
+}

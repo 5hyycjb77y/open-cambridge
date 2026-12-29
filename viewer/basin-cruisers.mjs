@@ -152,7 +152,9 @@ export function yachtTraffic(scene, mobile) {
   group.add(wake);
   const at = new T.Vector3(), turn = new T.Quaternion(), size = new T.Vector3(), matrix = new T.Matrix4();
   const up = new T.Vector3(0,1,0);
+  let nearest = Infinity;
   function update(camera, seconds) {
+    nearest = Infinity;
     group.visible = true;
     wake.count = 0;
     for (const model of fleet.values()) model.visible = false;
@@ -162,6 +164,7 @@ export function yachtTraffic(scene, mobile) {
       const {point,yaw,speed,bank} = trip;
       const distance = point.distanceTo(camera.position);
       if (distance > (mobile ? 2100 : 4200)) continue;
+      nearest = Math.min(nearest, distance);
       const fine = distance < (mobile ? 420 : 850), key = id + (fine ? 4 : 0);
       if (!fleet.has(key)) {
         const model = cruiser(id,fine);
@@ -182,5 +185,5 @@ export function yachtTraffic(scene, mobile) {
     }
     wake.instanceMatrix.needsUpdate = wake.geometry.attributes.mark.needsUpdate = true;
   }
-  return {group,update};
+  return {group,update,get nearest() { return nearest; }};
 }

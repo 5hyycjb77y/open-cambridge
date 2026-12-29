@@ -1,0 +1,1033 @@
+{
+ "address": "45C Hancock St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5142,
+ "lot": "120-106",
+ "building_id": "524-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761693.4221317266,
+   2959381.880974513
+  ],
+  "x_axis_deg": 146.59006276560393,
+  "z0_navd88_ft": 11.778191666666771
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9186.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:55:58 GMT",
+    "sha256": "dd138e182404b5d8226264c489e9e490014f47c922105cc283b16540175ea212"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/9187.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:56:47 GMT",
+    "sha256": "7f8170f2a206f713bac48a5623bea4132aa79ae49cbef070d1b128694974a0da"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9187.jpg",
+    "taken": "2019-03-18",
+    "server_date": "Wed, 24 Feb 2021 17:38:43 GMT",
+    "sha256": "015dd44922818db0b50034a88a81c2d1df86639e342e7b7a8f0c94c43f8e15e3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9186",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1032"
+     ],
+     [
+      "Year Built",
+      "1972"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1222,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.03,
+   "within_1ft": 0.961,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1222,
+   "covered": 1.0,
+   "median_ft": 0.39,
+   "bias_ft": 0.26,
+   "within_1ft": 0.816,
+   "over_3ft": 0.037
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1691,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 20,
+   "photo": 25,
+   "guess": 84
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.3445221795630635,
+    2.3127737772399883,
+    -2.9919513551192063,
+    -69.67250991705853,
+    18.089566855457935,
+    0.5278487439461209,
+    1476.9743026279452
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.165247044407574,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "45C Hancock St",
+  "notes": [
+   "Match: photo-1 shows three stepped wall planes at the front of the house numbered 45, with the roof climbing from the left, dropping about 5 ft and falling again to the right. The laser has the same drop at the same place, and its roof edge steps forward at the same two places. Photo-2 shows the same low right wall and the row of high windows above it.",
+   "The high windows, the right slot window and the sliding door were measured in photo-2 and entered in feet: https://housing.crschmidt.net/cambma-images-2021/9187.jpg (SHA-256 015dd44922818db0b50034a88a81c2d1df86639e342e7b7a8f0c94c43f8e15e3). Its camera was solved with the kit from two eave ends, the end of the high roof and two wall corners. Those points miss by up to 23 px of 1024, so positions could be off by about 1 ft.",
+   "The assessor record is for one of the three attached units. The photos show only the front unit."
+  ],
+  "unresolved": [
+   "The automatic check says almost no openings were read. The measured ones were entered in feet, because both photos view their walls at a steep angle.",
+   "The sills of the high windows are behind the lower roof edge and are estimates.",
+   "No photo shows the middle and rear units well. Their windows and doors are guesses, and so is the rest of the left side.",
+   "Sheds, a carport, a fence and trees hide the ground floor. The front door is not visible. The sliding door behind the fence shows only its upper half. Its sill is a guess.",
+   "The carport is a separate City outline and is not part of this model.",
+   "The stove pipe continues above the photo. Its top is a guess.",
+   "The laser marks a small raised object near the front left roof corner. It is drawn as a plain box.",
+   "The right wall is concrete block in the photo. The model shows its color only. Two air conditioners and an electric meter on it are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.5,
+    5.8,
+    26.1
+   ],
+   "A.fr": [
+    -12.5,
+    -0.5,
+    17.0
+   ],
+   "A.bl": [
+    19.0,
+    5.8,
+    26.1
+   ],
+   "A.br": [
+    19.0,
+    -0.5,
+    17.0
+   ],
+   "A.r0": [
+    -12.5,
+    4.8,
+    28.0
+   ],
+   "A.r1": [
+    19.0,
+    4.8,
+    28.0
+   ],
+   "B.fl": [
+    -12.5,
+    20.5,
+    19.0
+   ],
+   "B.fr": [
+    -12.5,
+    5.8,
+    26.9
+   ],
+   "B.bl": [
+    19.0,
+    20.5,
+    19.0
+   ],
+   "B.br": [
+    19.0,
+    5.8,
+    26.9
+   ],
+   "B.r0": [
+    -12.5,
+    6.4,
+    27.0
+   ],
+   "B.r1": [
+    19.0,
+    6.4,
+    27.0
+   ],
+   "C.fl": [
+    -36.0,
+    -9.6,
+    22.3
+   ],
+   "C.fr": [
+    -36.0,
+    -16.0,
+    18.6
+   ],
+   "C.bl": [
+    -12.5,
+    -9.6,
+    22.3
+   ],
+   "C.br": [
+    -12.5,
+    -16.0,
+    18.6
+   ],
+   "C.r0": [
+    -36.0,
+    -10.2,
+    22.6
+   ],
+   "C.r1": [
+    -12.5,
+    -10.2,
+    22.6
+   ],
+   "D.fl": [
+    -36.0,
+    5.5,
+    18.9
+   ],
+   "D.fr": [
+    -36.0,
+    -9.6,
+    26.6
+   ],
+   "D.bl": [
+    -12.5,
+    5.5,
+    18.9
+   ],
+   "D.br": [
+    -12.5,
+    -9.6,
+    26.6
+   ],
+   "D.r0": [
+    -36.0,
+    -8.8,
+    26.7
+   ],
+   "D.r1": [
+    -12.5,
+    -8.8,
+    26.7
+   ],
+   "E.fl": [
+    19.0,
+    -4.8,
+    25.6
+   ],
+   "E.fr": [
+    19.0,
+    -19.0,
+    25.6
+   ],
+   "E.bl": [
+    33.5,
+    -4.8,
+    18.2
+   ],
+   "E.br": [
+    33.5,
+    -19.0,
+    18.2
+   ],
+   "E.r0": [
+    19.7,
+    -19.0,
+    25.9
+   ],
+   "E.r1": [
+    19.7,
+    -4.8,
+    25.9
+   ],
+   "F.fl": [
+    19.0,
+    9.5,
+    23.0
+   ],
+   "F.fr": [
+    19.0,
+    -4.8,
+    23.0
+   ],
+   "F.bl": [
+    33.5,
+    9.5,
+    18.4
+   ],
+   "F.br": [
+    33.5,
+    -4.8,
+    18.4
+   ],
+   "F.r0": [
+    19.9,
+    -4.8,
+    23.2
+   ],
+   "F.r1": [
+    19.9,
+    9.5,
+    23.2
+   ],
+   "G.fl": [
+    12.5,
+    -0.5,
+    17.5
+   ],
+   "G.fr": [
+    12.5,
+    -19.0,
+    17.5
+   ],
+   "G.bl": [
+    19.0,
+    -0.5,
+    20.9
+   ],
+   "G.br": [
+    19.0,
+    -19.0,
+    20.8
+   ],
+   "G.r0": [
+    18.3,
+    -15.3,
+    26.4
+   ],
+   "G.r1": [
+    18.3,
+    -4.2,
+    26.4
+   ],
+   "H.fl": [
+    -12.5,
+    -9.8,
+    23.2
+   ],
+   "H.fr": [
+    -12.5,
+    -16.0,
+    18.8
+   ],
+   "H.bl": [
+    -6.5,
+    -9.8,
+    23.2
+   ],
+   "H.br": [
+    -6.5,
+    -16.0,
+    18.8
+   ],
+   "H.r0": [
+    -12.5,
+    -10.0,
+    23.1
+   ],
+   "H.r1": [
+    -6.5,
+    -10.0,
+    23.1
+   ],
+   "J.fl": [
+    -12.5,
+    -0.5,
+    22.2
+   ],
+   "J.fr": [
+    -12.5,
+    -9.8,
+    26.7
+   ],
+   "J.bl": [
+    -6.5,
+    -0.5,
+    22.2
+   ],
+   "J.br": [
+    -6.5,
+    -9.8,
+    26.7
+   ],
+   "J.r0": [
+    -12.5,
+    -9.2,
+    26.9
+   ],
+   "J.r1": [
+    -6.5,
+    -9.2,
+    26.9
+   ],
+   "c1.fl": [
+    17.0,
+    -3.3,
+    26.9
+   ],
+   "c1.fr": [
+    17.0,
+    -7.4,
+    26.9
+   ],
+   "c1.bl": [
+    22.0,
+    -3.3,
+    26.9
+   ],
+   "c1.br": [
+    22.0,
+    -7.4,
+    26.9
+   ],
+   "c2.fl": [
+    -34.7,
+    5.2,
+    22.5
+   ],
+   "c2.fr": [
+    -34.7,
+    3.4,
+    22.5
+   ],
+   "c2.bl": [
+    -31.9,
+    5.2,
+    22.5
+   ],
+   "c2.br": [
+    -31.9,
+    3.4,
+    22.5
+   ],
+   "c3.fl": [
+    -12.3,
+    1.3,
+    22.0
+   ],
+   "c3.fr": [
+    -12.3,
+    -0.6,
+    22.0
+   ],
+   "c3.bl": [
+    -6.5,
+    1.3,
+    22.0
+   ],
+   "c3.br": [
+    -6.5,
+    -0.6,
+    22.0
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      1097,
+      126,
+      -38,
+      -9.9,
+      27.4
+     ],
+     [
+      1329,
+      388,
+      -40.4,
+      -16.1,
+      18.9
+     ],
+     [
+      817,
+      213,
+      -38,
+      0.4,
+      21.7
+     ],
+     [
+      1153,
+      198,
+      -40.4,
+      -10,
+      22.9
+     ]
+    ],
+    "edges": [
+     [
+      818,
+      236,
+      838,
+      593,
+      -37.6,
+      0.2
+     ],
+     [
+      634,
+      373,
+      636,
+      574,
+      -35.4,
+      4.8
+     ],
+     [
+      1327,
+      390,
+      1342,
+      577,
+      -40,
+      -15.6
+     ],
+     [
+      1157,
+      223,
+      1182,
+      556,
+      -40,
+      -9.8
+     ],
+     [
+      1097,
+      143,
+      1130,
+      570,
+      -37.6,
+      -9.8
+     ],
+     [
+      785,
+      267,
+      795,
+      574,
+      -35.4,
+      0.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -34.6,
+     -32.4,
+     3.2,
+     5.0
+    ],
+    "z": [
+     16.2,
+     22.5
+    ],
+    "material": "metal",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front high",
+    "area": [
+     -37.6,
+     -7,
+     -9.8,
+     0.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.561,
+       21.9
+      ]
+     ]
+    },
+    "overhang": [
+     0.4,
+     0.6,
+     0,
+     0.4
+    ],
+    "note": "front unit, high part of the roof",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front left",
+    "area": [
+     -35.4,
+     -7,
+     0,
+     4.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.561,
+       21.9
+      ]
+     ]
+    },
+    "overhang": [
+     0.4,
+     0.5,
+     0.6,
+     0
+    ],
+    "note": "set back about 2 ft, same roof plane",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front right",
+    "area": [
+     -40,
+     -7,
+     -15.6,
+     -9.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       29.6
+      ]
+     ]
+    },
+    "overhang": [
+     0.4,
+     0.6,
+     0,
+     0.6
+    ],
+    "note": "low part of the front unit, below the window band",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle left",
+    "area": [
+     -12.2,
+     18.2,
+     5,
+     20.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.581,
+       30.85
+      ]
+     ]
+    },
+    "overhang": [
+     0.6,
+     0.6,
+     0.6,
+     1
+    ],
+    "note": "middle unit, long slope",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle right",
+    "area": [
+     -7,
+     17.6,
+     0.2,
+     5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.909,
+       19.24
+      ]
+     ]
+    },
+    "overhang": 0.5,
+    "note": "middle unit, short slope",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear front slope",
+    "area": [
+     13.4,
+     17.6,
+     -18.3,
+     1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.913,
+       0,
+       7.26
+      ]
+     ]
+    },
+    "overhang": 0.5,
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear right",
+    "area": [
+     17.6,
+     32.7,
+     -18.3,
+     -3.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.569,
+       0,
+       37.0
+      ]
+     ]
+    },
+    "overhang": 0.6,
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear left",
+    "area": [
+     17.6,
+     32.7,
+     -3.3,
+     8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.353,
+       0,
+       30.2
+      ]
+     ]
+    },
+    "overhang": 0.6,
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "slot window 1",
+    "wall": "left",
+    "at": 0.2,
+    "box": [
+     -37.2,
+     -35.7,
+     13.7,
+     21.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "slot window 2",
+    "wall": "left",
+    "at": -9.8,
+    "box": [
+     -39.3,
+     -37.95,
+     14.0,
+     22.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left side window",
+    "wall": "left",
+    "at": 4.8,
+    "box": [
+     -31.5,
+     -27.8,
+     16.7,
+     18.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high window 1",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     -35.2,
+     -30.5,
+     23.9,
+     25.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high window 2",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     -29.5,
+     -26.8,
+     23.9,
+     25.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high window 3",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     -23.1,
+     -20.9,
+     23.9,
+     25.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high window 4",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     -20.7,
+     -18.2,
+     23.9,
+     25.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high window 5",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     -16,
+     -10.9,
+     23.9,
+     25.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high window 6",
+    "wall": "right",
+    "at": -9.8,
+    "box": [
+     -10.4,
+     -7.6,
+     23.9,
+     25.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right slot window",
+    "wall": "right",
+    "at": -15.6,
+    "box": [
+     -28.5,
+     -27.5,
+     14.1,
+     18.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sliding door",
+    "wall": "front",
+    "at": -40,
+    "box": [
+     -14.4,
+     -9.9,
+     2.2,
+     9.0
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stove pipe",
+    "at": [
+     [
+      -38.1,
+      -3.0
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     8,
+     30
+    ],
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#8a7b70",
+   "trim": "#d9d9d6",
+   "frame": "#c9c9c6",
+   "door": "#5a4b42",
+   "roof": "#7d7672",
+   "concrete": "#a39c8c",
+   "metal": "#b9bcc2"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "front right",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#a39c8c",
+    "wall": "right"
+   }
+  ],
+  "blank": [
+   "front front high",
+   "front front left",
+   "front front right",
+   "left front left",
+   "left front high",
+   "left front right",
+   "right front high",
+   "right front right"
+  ],
+  "fill": true
+ }
+}
