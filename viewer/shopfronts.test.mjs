@@ -1575,6 +1575,7 @@ test("320 Charles keeps two separate approaches and seats all 22 fixtures on the
       assert.ok(wall.drawn.recess);
       const pair = doors(wall);
       assert.equal(pair.length, 2);
+      assert.ok(pair.every((q) => q[6] >= 0.75), "both leaves look into the same lobby");
       assert.ok(Math.abs((pair[0][0] + pair[1][0]) / 2 - x) < 0.002);
       for (const p of pair) assert.ok(Math.abs(p[1] - y - 0.81) < 0.002);
       assert.ok(wall.boxes.flat().every(Number.isFinite));

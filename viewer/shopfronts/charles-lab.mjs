@@ -452,7 +452,7 @@ function charles(f, p) {
       const w = [332.79, 360.94].includes(x) ? 7.93 : 3.95;
       p.box(x, x > 340 ? 3.1 : 3.31, 0.185, w + 0.18, 0.16, 0.3, iron);
     }
-    // Two dark wall packs flanking the address, each crossed diagonally.
+    // Dark wall lights flanking the address, each crossed diagonally.
     for (const x of [314.31, 354.09, 367.6]) {
       p.box(x, 8.38, 0.16, 0.81, 1.03, 0.36, iron);
       p.box(x, 8.48, 0.361, 0.61, 0.82, 0.09, porcelain);
@@ -467,6 +467,7 @@ function charles(f, p) {
       z: -0.974,
       frame: berry,
       kind: 3,
+      seed: 0.896,
       rows: 2,
       split: 0.31,
       bar: 0.14,
@@ -694,7 +695,7 @@ function sixth(f, p) {
       x = (a + b) / 2,
       door = j === 5 || j === 6;
     const y = landing + (door ? 0.81 : 0.53);
-    p.glass(x, y, z, b - a - 0.146, 11.93 - y, door ? 3 : 1, (0.22 + j * 0.42) % 1);
+    p.glass(x, y, z, b - a - 0.146, 11.93 - y, door ? 3 : 1, door ? 0.896 : (0.22 + j * 0.42) % 1);
     if (door) {
       p.box(x, landing + 0.039, z - 0.055, b - a, 0.79, 0.18, iron);
       p.box(x, landing + 0.054, z + 0.051, b - a - 0.18, 0.283, 0.081, stainless);
