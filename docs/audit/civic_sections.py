@@ -34,6 +34,11 @@ SECTIONS = {
             "upper tread": (282, -29.4, 285, -28.2), "lower tread": (282, -13.8, 285, -12.2),
             "above upper stair": (282, -28.4, 285, -22.4),
             "above lower stair": (282, -22.4, 285, -15.4)}),
+    8160: (json.loads((ROOT / "viewer/civic/macht-roof.json").read_text())["wall"],
+           {"portico": (17, 2, 30, 8), "floor": (21, 3, 27, 7), "approach": (21, 11, 27, 15),
+            "east ramp": (12, 2, 16, 5), "turn": (1, 2, 5, 5), "end ramp": (1, 18, 5, 22),
+            "ridge": (22, -42, 25, -1), "south parapet": (-75, -3.7, -3, 0),
+            "north parapet": (51, -3.7, 122, 0)}),
     6865: ((696.548, -1981.1055, -.885, .4656),
            {"upper roof": (18.66, -31.3, 60.39, -11.45), "lower roof": (2.11, -37.15, 11.42, -4.2),
             "corner landing": (75.16, -3.88, 78.13, 1.12), "Broadway walk": (65.17, 7.47, 77, 11.11),
@@ -219,6 +224,9 @@ def compare():
                 check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
+            if i == 8160:
+                from macht_roof import check
+                check(s, t, z, roof)
             if i == 7221:
                 from bbn_north import check
                 check(s, t, z, roof)
@@ -244,6 +252,15 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 8160:
+                    # Separate the covered landing from its roof. The
+                    # parapet strip excludes the white deck just below.
+                    if name == "portico":
+                        sample = (z > 41) & (z < 49)
+                    elif name.endswith("parapet"):
+                        sample = (z > 75) & (z < 81)
+                    else:
+                        sample = roof if name == "ridge" else z < 36
                 if i == 7221:
                     sample = roof if name in ("entry roof", "gable") else cls == 2
                 if i == 6283:

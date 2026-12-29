@@ -45,6 +45,7 @@ import { nicholas } from "./nicholas.mjs";
 import { woodStudio } from "./wood-studio.mjs";
 import { upperSchool } from "./upper-school.mjs";
 import { northCampus } from "./north-campus.mjs";
+import { macht } from "./macht.mjs";
 
 const schedule = {
   3438: plaza,
@@ -62,6 +63,7 @@ const schedule = {
   7047: nicholas,
   7221: northCampus,
   7296: simoni,
+  8160: macht,
   8517: collins,
   8998: haggerty,
   9581: lexington,

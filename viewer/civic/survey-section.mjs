@@ -1,5 +1,5 @@
 // Only a dated, pinned City mesh may use a fitted section. Keep the
-// original plan coordinates unless the corresponding ridge point moved.
+// original plan coordinates except for explicitly fitted roof features.
 export function sectionShell(shape, { base }, section, counts, pins) {
   const { vertices: old, index: faces } = shape;
   if (old.length !== counts[0] * 3 || faces.length !== counts[1] * 3) return shape;

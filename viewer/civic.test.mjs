@@ -10,7 +10,7 @@ import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
 import { districtSeats, districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
 import { createWalls } from "./roam.mjs";
-import { districtFrames } from "./district-frames.mjs";
+import { districtFrames, insideRing } from "./district-frames.mjs";
 import { drawnOnFootprint } from "./shared-peak.mjs";
 import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
@@ -26,10 +26,12 @@ import source from "./civic/snapshot.json" with { type: "json" };
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
+const hospitalNeighbors = [];
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
     const { B, P, streets, water } = await readCity();
+    hospitalNeighbors.push(...B.filter((b) => b[4] === 1095 || b[4] === 7916));
     const rows = B.filter((b) => studies[b[4]]);
     await Promise.all(rows.filter((b) => b[6]).map((b) => ensureTiles(b.box[0], b.box[1])));
     const { houses } = shellInputs(rows, 1e5, 1e5);
@@ -958,7 +960,7 @@ test("Moses keeps the western wall returns and the Harvard fence jog specific to
 });
 
 function checkApproaches(row, paths, outside, landings) {
-  const walls = createWalls([...rows.values()].map(({ b }) => b));
+  const walls = createWalls([...rows.values()].map(({ b }) => b).concat(row === 8160 ? hospitalNeighbors : []));
   for (const grade of [false, true])
     for (const mobile of [true, false]) {
       const { f } = trace(row, 35, mobile, grade).find((d) => d.f.walkLevel);
@@ -1741,5 +1743,122 @@ test("the small north building keeps its plan, shallow ridge and open garage-sid
       const garage = all.find(({ f }) => Math.abs(f.w - 24.54) < 0.01);
       assert.equal(garage.glass.length, 11);
       assert.equal(garage.box.filter((b) => b[3] === 8.49).length, 5);
+    }
+});
+
+test("Macht keeps its gable and plan, with separate decks below the wing parapets", () => {
+  const { study, model, display } = rows.get(8160);
+  const size = dimensions(model);
+  assert.equal(model.vertices.length, 420);
+  assert.deepEqual(display.index, Array.from(model.index));
+  assert.equal(dimensions(display).h, size.h);
+  const changes = [];
+  for (let i = 0; i < model.vertices.length; i += 3) {
+    const y = model.vertices[i + 2] - size.base;
+    const q = display.vertices[i + 2] - size.base;
+    const move = Math.hypot(
+      display.vertices[i] - model.vertices[i],
+      display.vertices[i + 1] - model.vertices[i + 1],
+    );
+    if (Math.abs(y - 53.736) < 0.001) {
+      assert.ok(Math.abs(q - 49.599) < 0.001);
+      changes.push(i / 3);
+    }
+    if (i / 3 >= 12 && i / 3 < 64) assert.ok(move > 1 && move < 1.6);
+    else assert.equal(move, 0);
+    if (y < 49 || y > 61) assert.equal(q, y);
+  }
+  assert.equal(changes.length, 36);
+  for (const i of [12, 22, 38, 54, 107, 115]) {
+    const vertices = Array.from(model.vertices);
+    vertices[i * 3 + 2] += 0.1;
+    const edited = { ...model, vertices };
+    assert.equal(study.displayShape(edited, size), edited);
+  }
+  const all = trace(8160),
+    [entry] = all;
+  assert.equal(entry.f.front, true);
+  const fronts = all.filter(({ f }) => f.w > 70 && f.bearing < 180);
+  assert.equal(fronts.length, 2);
+  for (const wing of fronts) {
+    assert.ok(Math.abs(wing.f.h - 49.599) < 0.001);
+    assert.equal(wing.glass.filter((g) => g[5] === screenedGlass).length, 36);
+    assert.equal(wing.glass.filter((g) => g[5] === 4).length, 4);
+    assert.ok(Math.abs(upperExtent(wing) - 53.56) < 0.01);
+  }
+  assert.equal(entry.glass.filter((g) => g[5] === 3).length, 2);
+  assert.equal(entry.glass.filter((g) => g[3] < 1 && g[5] === screenedGlass).length, 6);
+  assert.equal(entry.column.filter((q) => q[3] === 0.793).length, 6);
+  assert.equal(entry.apron.length, 2);
+  const panels = entry.form.filter(([, , color]) => color === 0x44555a);
+  assert.equal(panels.length, 2);
+  assert.ok(
+    panels.every(([points, , , plane]) => plane === "plan" && points.filter(([, h]) => h > 65.4).length === 2),
+  );
+  const [[path]] = entry.apron;
+  // The old straight segment across the canopy clipped the corner of
+  // the outbuilding. Sample both edges against the actual local rings.
+  const { X, Y, u, v } = entry.f;
+  for (const b of hospitalNeighbors)
+    for (const [ring] of b[3])
+      for (const [i, [x, z]] of path.entries()) {
+        const [a, d] = path[(i + 1) % path.length],
+          n = Math.ceil(4 * Math.hypot(a - x, d - z));
+        for (let j = 0; j < n; j++) {
+          const s = x + ((a - x) * j) / n,
+            t = z + ((d - z) * j) / n;
+          assert.ok(!insideRing(ring, 10 * (X + u * s + v * t), 10 * (Y + v * s - u * t)), b[0] + " at " + [s, t]);
+        }
+      }
+});
+
+test("Macht's bending ramp and front stair meet beneath the portico", () => {
+  assert.equal(hospitalNeighbors.length, 2);
+  const path = [
+    [-30.49, 128.6],
+    [-27.63, 120.06],
+    [-25.21, 114.46],
+    [-13.22, 97.64],
+    [-0.89, 74.56],
+    [11.68, 40.93],
+    [2.76, 33],
+    [2.76, 29],
+  ];
+  const ramp = [
+    [2.76, 29],
+    [2.76, 4.09],
+    [23.96, 4.09],
+  ];
+  const stairs = [
+    [23.96, 28],
+    [23.96, 4.09],
+  ];
+  checkApproaches(
+    8160,
+    [path, [...path].reverse(), ramp, [...ramp].reverse(), stairs, [...stairs].reverse()],
+    [
+      [-0.7, 4],
+      [8, 9],
+      [21, 13],
+      [32, 3],
+      [2.7, 21],
+    ],
+    [],
+  );
+  for (const grade of [false, true])
+    for (const mobile of [false, true]) {
+      const [entry] = trace(8160, 22, mobile, grade);
+      const floor = entry.f.walkLevel(23.96, 4.09);
+      // Walk preserves the full surveyed footprint. Check clearance
+      // through the columns as well as against that wall.
+      for (const [x, , z, width] of entry.column.filter((q) => q[3] === 0.793)) {
+        assert.ok(Math.abs(x - 23.96) - width / 2 > 2.9);
+        assert.ok(Math.abs(z - 4.09) - width / 2 > 1.4);
+      }
+      assert.equal(floor, grade ? 7.111 : 2.16);
+      assert.equal(entry.f.walkLevel(23.96, 7.5), floor);
+      assert.equal(entry.f.walkLevel(15.3, 4.09), floor);
+      assert.equal(entry.f.walkLevel(2.76, 4), grade ? 6.39 : 1.447);
+      assert.ok(entry.glass.filter((g) => g[5] === 3).every((g) => Math.abs(g[1] - floor - 0.39) < 0.001));
     }
 });

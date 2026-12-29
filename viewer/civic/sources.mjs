@@ -154,4 +154,9 @@ export const sources = {
   ],
   6283: property(22167),
   7221: property(22167),
+  8160: [
+    "Macht Building · Cambridge Health Alliance",
+    "https://cha.harvard.edu/locations/cambridge/cha-macht-building",
+    "16 Camelia Ave",
+  ],
 };
