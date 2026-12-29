@@ -1,0 +1,462 @@
+{
+ "address": "63 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6668,
+ "lot": "21-113",
+ "building_id": "400-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769500.1934016359,
+   2960884.974174273
+  ],
+  "x_axis_deg": 80.63161092626785,
+  "z0_navd88_ft": 21.226991666666756
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/42/18.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "5e0a438a960c989dc8b1c202fb7178f966e9c3dab4a408b030b849b6f7e31b63"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_926_10785.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/926",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,624"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      812.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      812.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      812.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ed71bbacf6ab3ee3339484ef3bb857ee97a803cb",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 462,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 0.998,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 462,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": 0.12,
+   "within_1ft": 0.985,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 774,
+   "assessor_sqft": 812,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 50
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "63 Gore St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.3,
+    15.0,
+    18.5
+   ],
+   "A.fr": [
+    -14.3,
+    -15.0,
+    20.0
+   ],
+   "A.bl": [
+    14.2,
+    15.0,
+    18.5
+   ],
+   "A.br": [
+    14.2,
+    -15.0,
+    20.0
+   ],
+   "c1.fl": [
+    6.1,
+    2.5,
+    21.9
+   ],
+   "c1.fr": [
+    6.1,
+    -0.7,
+    21.9
+   ],
+   "c1.bl": [
+    8.9,
+    2.5,
+    21.9
+   ],
+   "c1.br": [
+    8.9,
+    -0.7,
+    21.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -14.3,
+    "z": 2.6,
+    "span": [
+     -9.2,
+     -5.3
+    ],
+    "count": 6,
+    "run": 0.94,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      13.54,
+      -14.06
+     ],
+     [
+      14.24,
+      -14.06
+     ],
+     [
+      14.24,
+      -14.24
+     ],
+     [
+      -14.05,
+      -14.24
+     ],
+     [
+      -13.85,
+      -13.31
+     ],
+     [
+      -13.54,
+      -9.23
+     ],
+     [
+      -13.54,
+      14.24
+     ],
+     [
+      13.54,
+      14.34
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0035,
+       -0.0498,
+       19.2231
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     6.1,
+     8.9,
+     -0.6,
+     2.5
+    ],
+    "z": [
+     17.6,
+     21.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.47,
+     -0.0,
+     9.47
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.54,
+     0.14,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.03,
+     0.0,
+     9.03
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     14.29,
+     -89.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.54,
+     2.5,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.92
+    ],
+    "turn": [
+     -13.7,
+     -11.27,
+     -4.35
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     13.32,
+     17.74
+    ],
+    "turn": [
+     -13.7,
+     -11.27,
+     -4.35
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.43,
+     0.0,
+     9.43
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.04
+    ],
+    "turn": [
+     0.09,
+     -14.24,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.43,
+     0.0,
+     9.43
+    ],
+    "width": 2.9,
+    "z": [
+     13.44,
+     17.98
+    ],
+    "turn": [
+     0.09,
+     -14.24,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -13.54,
+    "box": [
+     6.77,
+     9.97,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -13.54,
+    "z": 2.8,
+    "span": [
+     6.07,
+     10.67
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#a8dcc0",
+   "trim": "#e4f2ea",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
