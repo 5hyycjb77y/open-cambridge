@@ -137,6 +137,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
+import { houseSeats } from "./house-details.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
@@ -2593,7 +2594,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const mine = squareFronts ? addHarvardSquare(h, remaining, x, y, nextMats, finished, avenueFronts ? isAvenueStudy : null) : remaining;
   if (squareFronts) drapeSquareDetails(h, squareStart, terrain);
   yield;
-  const seats = terrain.enabled && districtSeats(frontages, distantSites, byRow,
+  let seats = terrain.enabled && districtSeats(frontages, distantSites, byRow,
     b => buildingSite(b, terrain, streets));
   const riseAt = terrain.enabled ? (b, east, north) => {
     const seat = seats?.get(b);
@@ -2618,6 +2619,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const keepFallback = !force && solids?.userData.fallbackHouses;
   const houseDetail = keepFallback ? { ...walkDetail, keepFallback } : walkDetail;
   yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, houseDetail, appearances, distantSites, homes, solids);
+  if (terrain.enabled && !state.plain) {
+    seats = houseSeats(byRow, b => appearances.has(b) && hasHouse(b, h), terrain,
+      b => buildingSite(b, terrain, streets), seats);
+  }
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y, stride);
