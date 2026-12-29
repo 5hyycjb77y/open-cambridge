@@ -34,6 +34,9 @@ SECTIONS = {
             "upper tread": (282, -29.4, 285, -28.2), "lower tread": (282, -13.8, 285, -12.2),
             "above upper stair": (282, -28.4, 285, -22.4),
             "above lower stair": (282, -22.4, 285, -15.4)}),
+    6361: (json.loads((ROOT / "viewer/civic/shady/eighth-roof.json").read_text())["wall"],
+           {"canopy": (1, .25, 16, 4.1), "deck": (1, 4.5, 16, 7), "lip": (2, 13, 16, 15),
+            "court": (2, 18, 16, 25), "stack": (36.48, -24.4, 40.83, -19.85)}),
     6445: (json.loads((ROOT / "viewer/civic/shady/sixth-roof.json").read_text())["wall"],
            {"hood": (1, -2, 15, 1), "door": (3, 3, 14, 8), "deck": (17, -53, 28, -49),
             "well": (24, -11, 38, 0), "stairs": (39, -55, 45, -49)}),
@@ -227,6 +230,9 @@ def compare():
                 check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
+            if i == 6361:
+                from shady_roofs import eighth
+                eighth(s, t, z, roof)
             if i == 6445:
                 from shady_roofs import sixth
                 sixth(s, t, z, roof)
@@ -258,6 +264,13 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 6361:
+                    if name == "canopy":
+                        sample = (z > 18) & (z < 21)
+                    elif name == "stack":
+                        sample = roof
+                    else:
+                        sample = (z > 7) & (z < 10.5)
                 if i == 6445:
                     # Keep the ground returns below the overhangs. The
                     # walk behind this wing meets the floor above.

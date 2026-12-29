@@ -23,6 +23,7 @@ export const sixth = {
   peak: 27.869,
   surveyBase: 5.767,
   terrace: true,
+  brickAxis: [0.9735, 0.2288],
   displayShape: (shape, size) =>
     sectionShell(
       shape,

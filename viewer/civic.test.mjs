@@ -1931,3 +1931,69 @@ test("Shady Hill VI reaches the door from the return stair and leaves the court 
       );
     }
 });
+
+test("Shady Hill VIII keeps the roof outline and separate porch and upper wall planes", () => {
+  const { study, model, display } = rows.get(6361);
+  assert.equal(model.vertices.length, 267);
+  assert.equal(display.vertices.length, 267);
+  assert.deepEqual(Array.from(display.index), Array.from(model.index));
+  for (const [i, value] of model.vertices.entries()) if (i % 3 !== 2) assert.equal(display.vertices[i], value);
+  const vertices = Array.from(model.vertices);
+  vertices[39 * 3 + 1] += 0.08;
+  const next = { ...model, vertices };
+  assert.equal(study.displayShape(next, dimensions(model)), next);
+  assert.ok(Math.abs(dimensions(display).h - 35.813) < 0.002);
+  assert.equal(study.surveyBase, 4.8531);
+  for (const grade of [true, false])
+    for (const mobile of [true, false]) {
+      const all = trace(6361, 20, mobile, grade),
+        [front] = all;
+      assert.equal(front.f.recess, 1.879);
+      assert.ok(front.f.base > 0 && front.f.base < 0.5);
+      assert.equal(front.glass.filter((a) => a[5] === 3).length, 4);
+      assert.equal(front.form.filter((a) => a[2] === 0x33484e).length, 4);
+      const deep = all.find(({ f }) => f.base > 15 && Math.abs(f.w - 13.76) < 0.03);
+      assert.ok(deep);
+      assert.equal(deep.glass.length, 10);
+      assert.ok(front.glass.every((a) => a[2] < -1));
+      assert.deepEqual(
+        front.apron.map((a) => a[3]),
+        ["brick", "bed"],
+      );
+    }
+});
+
+test("Shady Hill VIII slopes toward the court and joins the other half of the brickwork", () => {
+  const paths = [];
+  for (const x of [1.75, 8.36, 16.37]) {
+    const path = [
+      [x, 28.1],
+      [x, 15.93],
+      [x, 7.08],
+      [x, 6.39],
+    ];
+    paths.push(path, [...path].reverse());
+  }
+  checkApproaches(
+    6361,
+    paths,
+    [
+      [-1.55, 5.1],
+      [19.08, 6.41],
+      [9.33, 17.3],
+    ],
+    [],
+  );
+  const [a] = trace(6445),
+    [b] = trace(6361);
+  assert.deepEqual(rows.get(6445).study.brickAxis, rows.get(6361).study.brickAxis);
+  function edge({ f, apron }) {
+    return apron
+      .find((p) => p[3] === "brick")[0]
+      .map(([x, z]) => [f.X + f.u * x + f.v * z, f.Y + f.v * x - f.u * z]);
+  }
+  const common = edge(a).filter(([x, y]) => edge(b).some(([u, v]) => Math.hypot(u - x, v - y) < 0.01));
+  assert.equal(common.length, 3);
+  assert.ok(Math.abs(b.f.walkLevel(9.29, 6.39) + 4.8531 - 9.611) < 0.01);
+  assert.ok(b.f.walkLevel(9.29, 15) < b.f.walkLevel(9.29, 9));
+});

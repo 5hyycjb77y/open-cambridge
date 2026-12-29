@@ -163,4 +163,5 @@ export const sources = {
     "Grade VI · Eck MacNeely Architects",
     "https://eckmacneelyarchitects.com/portfolio-item/sixth-grade-building-shady-hill-school/",
   ],
+  6361: ["Middle School Courtyard · Shady Hill School", "https://www.shs.org/about/our-campus"],
 };

@@ -47,6 +47,7 @@ import { upperSchool } from "./upper-school.mjs";
 import { northCampus } from "./north-campus.mjs";
 import { macht } from "./macht.mjs";
 import { sixth } from "./shady/sixth.mjs";
+import { eighth } from "./shady/eighth.mjs";
 
 const schedule = {
   3438: plaza,
@@ -59,6 +60,7 @@ const schedule = {
   6089: baptist,
   6231: woodStudio,
   6283: upperSchool,
+  6361: eighth,
   6445: sixth,
   6492: anthony,
   6865: swiss,
