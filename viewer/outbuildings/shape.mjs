@@ -1,6 +1,7 @@
 import { clippedRoof } from "../residential.mjs";
 import { dimensions, fallback } from "../building-geometry.mjs";
 import { signature } from "../homes/roof-levels.mjs";
+import { sections } from "./sections.mjs";
 
 // For a measured solid, keep the wall feet, plan and triangle indices.
 // Some readings move the upper ring by one offset. Others fit the
@@ -54,7 +55,7 @@ export function surveyedRoof(b,form,angle,drop,level,model) {
   if (form==="mesh") return level && !angle && !drop ? atLevel(b,model,level) : null;
   if (!level) return drop ? {shape:pitchedOutbuilding(b,form,angle,drop)} : null;
   if (b[2]!=="OUTBLDG" || b[6] || b[3].length!==1 || b[3][0].length!==1) return null;
-  if (level.planes) return !model && angle===0 ? slopes(b,form,drop,level) : null;
+  if (level.planes || level.sections) return !model && angle===0 ? slopes(b,form,drop,level) : null;
   if (!Array.isArray(level) || level.length!==3 || !level.every(Number.isSafeInteger)) return null;
   const [original,top,shift]=level;
   if (original/20!==b[1] || Math.abs(top-original)>55 || top<96 || top>420 ||
@@ -73,11 +74,10 @@ export function pitchedOutbuilding(b,form,angle,drop) {
 
 // Fit independent inclinations to an exact City outline. The origin is
 // the center of its east/north bounds, not a point on the original roof.
-function slopes(b,form,drop,{original,ring,peak,eave,planes}) {
-  const count=form==="hip" ? 4 : form==="gable" ? 2 : form==="shed" ? 1 : 0;
+function slopes(b,form,drop,level) {
+  const {original,ring,peak,eave,planes}=level;
   const source=b[3][0][0];
-  if (!count || !Array.isArray(planes) || planes.length!==count ||
-      original!==b[1] || !Array.isArray(ring) || ring.length!==source.length ||
+  if (original!==b[1] || !Array.isArray(ring) || ring.length!==source.length ||
       ring.length<6 || ring.length%2 ||
       !ring.every((v,i)=>Number.isSafeInteger(v) && v===source[i]) ||
       !Number.isFinite(peak) || !Number.isFinite(eave) || eave<4.8 || peak>21 ||
@@ -92,6 +92,13 @@ function slopes(b,form,drop,{original,ring,peak,eave,planes}) {
   }
   area=Math.abs(area)/200;
   if (area<32 || area>1480) return null;
+  if (level.sections) {
+    if (planes!==undefined || form!==level.profile ||
+        !["gambrel","extended gable","stepped"].includes(form)) return null;
+    return sections(points,area,level);
+  }
+  const count=form==="hip" ? 4 : form==="gable" ? 2 : form==="shed" ? 1 : 0;
+  if (!count || !Array.isArray(planes) || planes.length!==count) return null;
   function mid(k) {
     const xs=points.map(p=>p[k]);
     return (Math.min(...xs)+Math.max(...xs))/2;

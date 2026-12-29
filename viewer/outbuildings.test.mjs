@@ -83,7 +83,7 @@ test("only detached, unclaimed residential rows with an independent main buildin
     assert.ok(outbuilding(b,P,model));
     assert.equal(!!model,form==="mesh");
     assert.ok(Number.isInteger(angle) && Number.isInteger(drop));
-    assert.equal(!!drop,["gable","hip","shed"].includes(form));
+    assert.equal(!!drop,["gable","hip","shed","gambrel","extended gable","stepped"].includes(form));
     if (color) {
       assert.match(color[0],/^[0-9a-f]{6}$/);
       assert.ok([0,1].includes(color[1]));
@@ -155,7 +155,7 @@ test("a roof drawn on a footprint covers it once and meets its recorded or fitte
     assert.ok(low>=4.8-.0001);
     assert.ok(v.every(Number.isFinite));
   }
-  assert.deepEqual([...forms].sort(),["gable","hip","shed"]);
+  assert.deepEqual([...forms].sort(),["extended gable","gable","gambrel","hip","shed","stepped"]);
 });
 
 test("individual pitches require every face, the original height and the exact City ring",()=>{
@@ -191,6 +191,63 @@ test("individual pitches require every face, the original height and the exact C
     assert.equal(surveyedShape(b,form,angle,drop,level,fallback(b)),null);
   }
   assert.deepEqual([...seen].sort(),["gable","hip","shed"]);
+});
+
+test("folds follow the footprint and close only the exposed height between roof sections",()=>{
+  for (const [n,count] of [[303,3],[1329,4],[1385,5],[1756,3],[2322,3]]) {
+    const [,,,form,angle,drop,cover,,fit]=drawings[n];
+    const {b,shape:{vertices:v,index:t}}=inspect(n);
+    const {sections,ring,peak,eave}=fit;
+    const {source,rake}=outbuilding(b,P);
+    assert.equal(sections.length,count);
+    assert.match(source.note,/joins are estimated/);
+    assert.deepEqual(b[3][0][0],ring);
+    assert.equal(cover[3].length,n===303?1:n===1329||n===1385?2:4);
+    if (n===2322) assert.deepEqual(cover[3].slice(0,2).map(r=>r.slice(-2)),[[7,262],[7,262]]);
+    const finish=(change,a=angle)=>surveyedShape(b,form,a,drop,{...fit,...change});
+    assert.equal(finish({},1),null);
+    const corner=sections[0][0];
+    const move=p=>sections.with(0,sections[0].with(0,p));
+    for (const change of [
+      {ring:ring.with(2,ring[2]-1)},{original:b[1]+.1},{peak:peak+.01},
+      {eave:eave+.01},{profile:"flat"},{planes:[]},
+      {sections:sections.slice(1)},{sections:sections.concat([sections[0]])},
+      {sections:move(corner.with(2,NaN))},{sections:move(corner.with(2,corner[2]+2000))},
+      {sections:move(corner.with(0,corner[0]+30))},
+      {sections:sections.with(0,[corner,...sections[0]])}
+    ]) assert.equal(finish(change),null,String(n));
+    assert.equal(surveyedShape(b,form,angle,drop,fit,fallback(b)),null);
+    let steps=0;
+    const at=i=>v.slice(3*i,3*i+3);
+    for (let j=0;j<t.length;j+=3) {
+      const [p,q,r]=t.slice(j,j+3).map(at);
+      const span=(q[0]-p[0])*(r[1]-p[1])-(r[0]-p[0])*(q[1]-p[1]);
+      if (Math.abs(span)>1e-8) {
+        assert.ok(span>0);
+        continue;
+      }
+      const low=Math.min(p[2],q[2],r[2]);
+      if (low>0) {
+        assert.ok(low>=eave);
+        steps++;
+      }
+      // An inside edge never gets a wall down to the foundation.
+      for (const [x,y,h] of [p,q,r]) {
+        if (h) {
+          assert.ok(rake.at([Math.fround(x),Math.fround(y)])>=h-.001);
+          continue;
+        }
+        assert.ok(ring.some((a,i)=>{
+          if (i%2) return false;
+          const k=(i+2)%ring.length, u=ring[k]-a, w=ring[k+1]-ring[i+1];
+          const l=10*x-a,m=10*y-ring[i+1],d=Math.hypot(u,w);
+          const s=(l*u+m*w)/d;
+          return s>=-.0001 && s<=d+.0001 && Math.abs(l*w-m*u)<.0001*d;
+        }));
+      }
+    }
+    assert.equal(steps>0,form==="stepped");
+  }
 });
 
 test("an offset gable joins both rakes at its measured ridge and leaves the source alone",()=>{
@@ -418,6 +475,7 @@ test("the individually fitted yard crowns clear their respective roofs and doors
     assert.deepEqual(source.row,original);
     const expected=original.with(2,height);
     if (lower.length) expected.splice(11,2,...lower);
+    if (key==="15018") expected.splice(6,3,8,6,7);
     assert.deepEqual(crown.row,expected);
     const x=points[i][0]/10,y=points[i][1]/10;
     const item=toItem(x,-y,crown);
@@ -428,15 +486,17 @@ test("the individually fitted yard crowns clear their respective roofs and doors
     const targets=[inspect(n)];
     if (n===1506) targets.push(inspect(1495));
     if (key==="11762") targets.push(inspect(2691));
+    // A distant spray at Lawn also passes above the neighboring gambrel.
+    if (key==="1857") targets.push(inspect(1329));
     // The original door studies checked the close view. Check the
     // measured roof studies at every level, including the distant crown.
-    const survey=evidence[n]?.slopes || evidence[n]?.profile;
+    const survey=evidence[n]?.slopes || evidence[n]?.profile || evidence[n]?.folds;
     for (const detail of survey || targets.length>1 ? [0,1,2] : [0]) {
       const leaves=buffer(), wood=buffer();
       addTree(wood,leaves,item,detail);
       for (const {b,shape,size} of targets) {
         const base=riseAt(b,x,y);
-        const gap=evidence[n]?.slopes && roofGap(shape,size.base);
+        const gap=(evidence[b[4]]?.slopes || evidence[b[4]]?.folds) && roofGap(shape,size.base);
         for (const part of [leaves,wood]) {
           const pos=new Float32Array(part.pos);
           if (gap) {
@@ -444,9 +504,16 @@ test("the individually fitted yard crowns clear their respective roofs and doors
             for (let j=0;j<part.ix.length;j+=3) {
               const tri=[at(part.ix[j]),at(part.ix[j+1]),at(part.ix[j+2])];
               if (tri.every(p=>p[2]>size.h+1)) continue;
-              assert.ok(gap(tri)>.2,"tree "+key+" crosses roof "+n+" at "+detail);
-              if (!ends) continue;
+              assert.ok(gap(tri)>.2,"tree "+key+" crosses roof "+b[4]+" at "+detail);
+              if (!ends || b[4]!==n) continue;
               let p=tri.map(([X,Y,z])=>[(X-l)*u+(Y-s)*v,(X-l)*v-(Y-s)*u,z]);
+              if (evidence[n]?.folds) {
+                let frame=clip(p,0,-.8,1);
+                if (frame.length) frame=clip(frame,0,w+.8,-1);
+                if (frame.length) frame=clip(frame,1,-.7,1);
+                if (frame.length) frame=clip(frame,1,.7,-1);
+                assert.ok(frame.every(q=>q[2]>=size.h+.5),"branch over frame "+n);
+              }
               p=clip(p,0,-.12,1);
               if (p.length) p=clip(p,0,w+.12,-1);
               if (p.length) p=clip(p,1,-.12,1);
@@ -564,6 +631,12 @@ test("each piece clears the adjacent solids in both detail ranges, with no fake 
     for (const fine of [true,false]) {
       const batch=houseBatch();
       const {door,shell,roofParts}=finishOutbuilding(b,faces,yard,batch,fine,riseAt,next,lines);
+      if (n===303 || n===1756) {
+        const height=yard.rake.at(point(door.f,door.x));
+        assert.ok(height>door.top+.9);
+        if (n===303) assert.ok(height<door.top+1.74,"the lower addition takes horizontal panels");
+        else assert.ok(height>door.top+3.1,"paired leaves fit under the gable");
+      }
       if (n===3172) assert.equal(roofParts,fine ? 18 : 0);
       if (n===501) assert.equal(roofParts,fine ? 160 : 0);
       if (n===1631) assert.equal(roofParts,fine ? 18 : 0);
@@ -650,7 +723,7 @@ test("City roofs use the corrected elevations at both ranges and the old heights
   }
 });
 
-for (const row of [121,747,1114,1293,2010,2105,2158,2640]) test("row "+row+" keeps its slope through worker handoff and its original Geometry",()=>{
+for (const row of [121,303,747,1114,1293,1329,1385,1756,2010,2105,2158,2322,2640]) test("row "+row+" keeps its slope through worker handoff and its original Geometry",()=>{
   const {b}=inspect(row), base=JSON.stringify([...b]);
   const mats=Object.fromEntries(["boards","brick","solid","glass","shingle"]
     .map(n=>[n,{mat:new MeshLambertMaterial()}]));
@@ -692,7 +765,10 @@ for (const row of [121,747,1114,1293,2010,2105,2158,2640]) test("row "+row+" kee
       let sloping=0;
       for (let i=0;i<position.count;i++) {
         const h=wallInfo.getX(i);
-        near(h,rake.at([position.getX(i),-position.getZ(i)]),.001);
+        const tri=[0,1,2].map(j=>[position.getX(i-i%3+j),-position.getZ(i-i%3+j)]);
+        near(h,rake.at(tri[i%3],i%3,tri),.001);
+        if (level.sections && position.getY(i)>8.5)
+          assert.ok(h+.001>=position.getY(i),"the eave clears the wall over the cut");
         near(uv.getY(i),(position.getY(i)-.52)/rake.band,.001);
         if (i%3 && Math.abs(h-wallInfo.getX(i-1))>.1) sloping++;
       }

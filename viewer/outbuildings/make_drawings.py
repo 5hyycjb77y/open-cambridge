@@ -19,6 +19,7 @@ from aerial import WIDTH, address, group_by_cell
 from drive import Drives
 from facets import fit_facets
 from fit import read, rectangle, rotation
+from folded import fit_folds
 from grade import fit_at_grade, move_eaves
 from roof_colors import match, measure, patch
 from roof_fit import models, plane, top
@@ -165,10 +166,10 @@ def reviewed(b, record, frames):
     flat = material in ("flat", "pyramid", "rim", "folded")
     mixed = material in ("rim", "pyramid")
     if material == "folded":
-        # A barrel crown and a raised shed each have shallow upper
-        # panels and steep sides made of the same sheet material.
-        if not record.get("mesh") or not 0.08 < low < 0.92:
-            raise ValueError("Check the observed folds on the City solid")
+        # The barrel crown, raised shed and stepped addition each combine
+        # shallow and steeper panels under the same finish.
+        if not (record.get("mesh") or record.get("folds")) or not 0.08 < low < 0.92:
+            raise ValueError("Check the observed folds against the displayed roof")
     elif mixed and not 0.8 < low < 0.98:
         raise ValueError("Missing the known change in roof pitch")
     elif not mixed and abs(low - int(flat)) > 0.08:
@@ -178,7 +179,7 @@ def reviewed(b, record, frames):
         result.append(material)
     if "readings" in record:
         g = ROOFS["footprint"](b)
-        if material == "folded" or "slopes" in record:
+        if material == "folded" or "slopes" in record or "folds" in record:
             # The measured panel direction can differ from the long
             # footprint axis, particularly over a recessed bay or a
             # skew outline like the one at 86 Wendell.
@@ -344,7 +345,15 @@ def drawings(cache, flights):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
         if n in graded:
-            if "slopes" in review[n]:
+            if "folds" in review[n]:
+                fit = fit_folds(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["form"],
+                    review[n]["folds"],
+                )
+            elif "slopes" in review[n]:
                 fit = fit_slopes(
                     buildings[n],
                     scan,
