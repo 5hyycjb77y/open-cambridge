@@ -36,7 +36,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   // The rear wing at 15 Chalk crosses two other modeled parcels.
   assert.deepEqual(reviewed[252].slice(1).map(([n]) => n), [4309, 4382]);
   assert.ok(reviewed[252].slice(1).every(([, gap]) => gap >= 8));
-  for (const n of [252, 368, 548, 1295, 3924, 4162, 4413, 4917, 5062, 5442, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571]) {
+  for (const n of [252, 368, 548, 1295, 3924, 4162, 4413, 4917, 5062, 5153, 5584, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish.wing && !finish.spec);
   }

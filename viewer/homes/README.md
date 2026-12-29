@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,634 are eligible and 3,508 emit a detail,
+December 23, 2026 snapshot, 3,448 are eligible and 3,330 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,13 +23,13 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,493 buildings have roof color estimates from paired flights or
+- 2,346 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
-- 22 upper roofs have a measured height correction in Illustrated.
+- 21 upper roofs have a measured height correction in Illustrated.
   `roof-levels.json` identifies the exact mesh, parcel links, original
   height cutoff, seated base and change in feet. Geometry keeps the
   source triangles. See [Roof heights](#roof-heights) below.
@@ -152,6 +152,18 @@ its own measured model, so the two fallback checks for its previous City
 walls have been retired. The other 122 reviewed pairs remain. See the
 street study for the limits of the front, side and rear measurements.
 
+For rows 5000–5999 in [#243](https://github.com/burhanazeem/open-cambridge/issues/243),
+Walk uses 264 of 276 additional models read from saved assessor photos.
+Eight keep City walls in `city-walls.json` because their surveyed solar
+panels or rooftop shapes use those roof planes. Three more in
+`neighbor-walls.json` protect neighbors closer than 1.5 feet, and 5039
+fails the deck check. 215 clearance checks cover 153 neighbors, with a
+smallest gap of 1.578 feet. Two doorless wings, 5571 and 15735, lose their
+automatic details because they stand less than eight feet from a model.
+Outbuilding 15738 loses its drawing, because a wing on its lot is within a
+foot of model 5305. Model 5633 keeps Walk's own openings, because its
+measured trim comes within a foot of 557.
+
 ## Overlapping walls
 
 Some solids have almost coincident exterior faces. At 6 Holden St, two
@@ -240,7 +252,7 @@ The entrance canopy at 329 Harvard has its own returns. Its clearance
 also has a lower bound when the terrain is level.
 
 `roof_levels.py` uses alternate five-foot grid cells to fit and check
-the offset. For these 22 selected roofs the median of the per-roof
+the offset. For the 22 roofs first selected, the median of the per-roof
 median absolute errors fell from 2.18 to 0.22 ft on 32,909 held-out
 returns. This checks the vertical correction on these sites only.
 Selection included visual review of the surveys. It does not validate

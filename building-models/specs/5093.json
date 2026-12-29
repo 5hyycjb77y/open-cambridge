@@ -1,0 +1,852 @@
+{
+ "address": "3 Franklin Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5093,
+ "lot": "120-39",
+ "building_id": "545-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761517.1334139787,
+   2959305.764621922
+  ],
+  "x_axis_deg": 54.359763968085275,
+  "z0_navd88_ft": 8.694208333333258
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0308_143765.JPG",
+    "taken": "2022-06-30",
+    "server_date": "Fri, 01 Jul 2022 01:17:00 GMT",
+    "sha256": "b66c3b1c5dbf08fa190cd6c51b0491bfef3dff19a14c9d7452de5020d94a01ef"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0309_143766.JPG",
+    "taken": "2022-06-30",
+    "server_date": "Fri, 01 Jul 2022 01:17:08 GMT",
+    "sha256": "1cb68ec1bd7a35f92b990b6996b7a5c93a5f0dcc25d4f0f95b811649b63b2b45"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9021",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1408"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 197,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.99,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 197,
+   "covered": 1.0,
+   "median_ft": 2.17,
+   "bias_ft": -2.16,
+   "within_1ft": 0.081,
+   "over_3ft": 0.02
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 351,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 19,
+   "photo": 29,
+   "guess": 45
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.7533598445734586,
+    2.212352176140366,
+    -3.061080950144928,
+    -21.424923691057373,
+    6.520817418141675,
+    5.474705979745415,
+    1109.7507319937802
+   ],
+   "size": [
+    1600,
+    1067
+   ],
+   "median_px": 3.862553636590346,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "3 Franklin Pl",
+  "notes": [
+   "Read from photo-1, taken June 30, 2022, after the 2021 laser scan.",
+   "Match: number 2 is on the upper door, and data/addresses.csv gives 1 and 2 Franklin Pl to this building (545-17). The City outline and the laser have the same landing, hood and stair going down to the left along this wall. The corner of 3 Franklin Pl (row 5086) stands in front on the right, as on the City outline.",
+   "The camera was solved from the hood and eave heights in the laser, the left wall corner, and the corner and tall window edge of row 5086. The eave point is a point on a line: its height is from the laser, its place along the wall is where the line passes behind the corner of row 5086. A fit without the window edge of row 5086 still put that edge within 1 pixel."
+  ],
+  "unresolved": [
+   "The landing was left out of the camera fit. Its corners in the photo fall up to about 0.8 ft from the laser returns. The wood looks new, so it may have been rebuilt after the scan. The model keeps the laser position.",
+   "If the check says the outline does not match, that is because the landing sits slightly off the photo, the corner of row 5086 covers the right end, and the photo shows only one corner of this building.",
+   "The photo is a close view. It cuts off the top left window and the foot of both lower doors, and the corner of row 5086 hides the right end of the front.",
+   "The right, left and back walls are not visible. Their windows are guesses.",
+   "The chimney is from laser returns and is not in the photo. Electric meters and lights are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -7.6,
+    12.8,
+    20.8
+   ],
+   "A.fr": [
+    -7.6,
+    -12.7,
+    20.8
+   ],
+   "A.bl": [
+    7.4,
+    12.8,
+    21.0
+   ],
+   "A.br": [
+    7.4,
+    -12.7,
+    21.0
+   ],
+   "A.r0": [
+    0.1,
+    -12.7,
+    26.5
+   ],
+   "A.r1": [
+    0.1,
+    12.8,
+    26.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      907,
+      24,
+      -9.4,
+      2.1,
+      17.1
+     ],
+     [
+      1162,
+      72,
+      -9.4,
+      -2.0,
+      17.1
+     ],
+     [
+      1339,
+      12,
+      -8.2,
+      -6.6,
+      20.5
+     ]
+    ],
+    "edges": [
+     [
+      212,
+      0,
+      20,
+      880,
+      -6.9,
+      11.6
+     ],
+     [
+      1339,
+      0,
+      1445,
+      660,
+      -14.62,
+      -0.27
+     ],
+     [
+      1455,
+      0,
+      1585,
+      660,
+      -15.73,
+      -0.27
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -6.9,
+     7.3,
+     -12.6,
+     12.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.755,
+       0,
+       26.57
+      ],
+      [
+       -0.774,
+       0,
+       26.65
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.8,
+     0.4,
+     0.5
+    ],
+    "note": "gable roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -1.1,
+     1.6,
+     -1.8,
+     1.1
+    ],
+    "z": [
+     25,
+     29.7
+    ],
+    "material": "brick",
+    "note": "from nine laser returns; not in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood",
+    "area": [
+     -9.4,
+     -6.9,
+     -2,
+     2.1
+    ],
+    "z": [
+     16.5,
+     17.1
+    ],
+    "material": "trim",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "hood roof",
+    "area": [
+     -9.4,
+     -6.9,
+     -2,
+     2.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       21.05
+      ]
+     ]
+    },
+    "thick": 0.25,
+    "material": "roof",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -8.3,
+     -6.9,
+     1.45,
+     1.8
+    ],
+    "z": [
+     14.9,
+     16.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -8.3,
+     -6.9,
+     -1.85,
+     -1.5
+    ],
+    "z": [
+     14.9,
+     16.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -10.6,
+     -6.9,
+     -2.1,
+     2.2
+    ],
+    "z": [
+     8.2,
+     8.9
+    ],
+    "material": "deck",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -7.0,
+     -6.9,
+     -12.6,
+     12.2
+    ],
+    "z": [
+     20.3,
+     21.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -7.0,
+     -6.9,
+     11.6,
+     12.2
+    ],
+    "z": [
+     0.8,
+     20.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "landing posts",
+    "at": [
+     [
+      -10.45,
+      2.05
+     ],
+     [
+      -10.45,
+      -1.95
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     -0.2,
+     11.7
+    ],
+    "material": "deck",
+    "square": true,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 1",
+    "area": [
+     -10.6,
+     -7.1,
+     2.15,
+     3.0
+    ],
+    "z": [
+     8.08,
+     8.23
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 2",
+    "area": [
+     -10.6,
+     -7.1,
+     2.95,
+     3.8
+    ],
+    "z": [
+     7.41,
+     7.56
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 3",
+    "area": [
+     -10.6,
+     -7.1,
+     3.75,
+     4.6
+    ],
+    "z": [
+     6.74,
+     6.89
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 4",
+    "area": [
+     -10.6,
+     -7.1,
+     4.55,
+     5.4
+    ],
+    "z": [
+     6.07,
+     6.22
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 5",
+    "area": [
+     -10.6,
+     -7.1,
+     5.35,
+     6.2
+    ],
+    "z": [
+     5.4,
+     5.55
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 6",
+    "area": [
+     -10.6,
+     -7.1,
+     6.15,
+     7.0
+    ],
+    "z": [
+     4.73,
+     4.88
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 7",
+    "area": [
+     -10.6,
+     -7.1,
+     6.95,
+     7.8
+    ],
+    "z": [
+     4.07,
+     4.22
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 8",
+    "area": [
+     -10.6,
+     -7.1,
+     7.75,
+     8.6
+    ],
+    "z": [
+     3.4,
+     3.55
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 9",
+    "area": [
+     -10.6,
+     -7.1,
+     8.55,
+     9.4
+    ],
+    "z": [
+     2.73,
+     2.88
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 10",
+    "area": [
+     -10.6,
+     -7.1,
+     9.35,
+     10.2
+    ],
+    "z": [
+     2.06,
+     2.21
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 11",
+    "area": [
+     -10.6,
+     -7.1,
+     10.15,
+     11.0
+    ],
+    "z": [
+     1.39,
+     1.54
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stair tread 12",
+    "area": [
+     -10.6,
+     -7.1,
+     10.95,
+     11.8
+    ],
+    "z": [
+     0.72,
+     0.87
+    ],
+    "material": "deck",
+    "note": "slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "stair stringer 1",
+    "area": [
+     -10.65,
+     -10.5,
+     2.15,
+     11.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8365384615384615,
+       10.74
+      ]
+     ]
+    },
+    "thick": 1.1,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "stair stringer 2",
+    "area": [
+     -7.15,
+     -7.0,
+     2.15,
+     11.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8365384615384615,
+       10.74
+      ]
+     ]
+    },
+    "thick": 1.1,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "rail 1",
+    "line": [
+     [
+      -10.5,
+      2.05,
+      8.9
+     ],
+     [
+      -10.5,
+      -1.95,
+      8.9
+     ]
+    ],
+    "h": 2.85,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "rail 2",
+    "line": [
+     [
+      -10.5,
+      -1.95,
+      8.9
+     ],
+     [
+      -6.9,
+      -1.95,
+      8.9
+     ]
+    ],
+    "h": 2.85,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "rail 3",
+    "line": [
+     [
+      -10.5,
+      2.2,
+      8.9
+     ],
+     [
+      -10.5,
+      11.8,
+      0.87
+     ]
+    ],
+    "h": 2.85,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "upper door",
+    "wall": "front",
+    "at": -6.9,
+    "box": [
+     -1.4,
+     1.1,
+     8.95,
+     16.3
+    ],
+    "glass_from": 0.3,
+    "note": "set in feet because the landing hides its foot",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door",
+    "wall": "front",
+    "at": -6.9,
+    "box": [
+     -1.3,
+     1.5,
+     0.7,
+     8.0
+    ],
+    "glass_from": 0.35,
+    "note": "its foot is below the photo",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right door",
+    "wall": "front",
+    "at": -6.9,
+    "box": [
+     -7.2,
+     -4.7,
+     1.2,
+     8.7
+    ],
+    "glass_from": 0.35,
+    "note": "its foot is below the photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper left window",
+    "wall": "front",
+    "at": -6.9,
+    "box": [
+     4.3,
+     7.2,
+     17.9,
+     20.9
+    ],
+    "note": "its foot is seen, its top is above the photo",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#6b4a3a",
+   "trim": "#e3e5e6",
+   "frame": "#e3e5e6",
+   "door": "#e6e8ea",
+   "roof": "#5b5654",
+   "deck": "#c09a66"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      514,
+      118,
+      700,
+      368
+     ],
+     [
+      1198,
+      226,
+      1386,
+      440
+     ],
+     [
+      1180,
+      10,
+      1322,
+      170
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window*": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   }
+  },
+  "stoop": false,
+  "fill": true
+ }
+}

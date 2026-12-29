@@ -16,9 +16,10 @@ export function residentialShell(b) {
 // These existing doorless wings sit at least eight feet from a model
 // on their own parcel. select.mjs checks the exact neighbouring specs.
 const wings = new Map([
-  [252,[4309,4382]], [368,[4895]], [1295,[8576]], [4162,[4147]],
-  [4917,[4924]], [5062,[5055]], [5442,[15879]], [8527,[8525]],
-  [9490,[9499]], [11193,[11256]], [14495,[14520]], [14571,[14555]],
+  [252,[4309,4382]], [368,[4895]], [548,[5618]], [1295,[8576]],
+  [4162,[4147]], [4917,[4924]], [5062,[5055]], [5153,[5130]],
+  [5584,[5683]], [8527,[8525]], [9490,[9499]], [11193,[11256]],
+  [14495,[14520]], [14571,[14555]], [15726,[5678]], [16624,[5462,5627]],
 ]);
 export function separateWing(b,main) {
   return !!main && !!wings.get(b[4])?.includes(main[4]);

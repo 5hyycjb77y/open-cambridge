@@ -1,0 +1,897 @@
+{
+ "address": "352 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5867,
+ "lot": "116-2",
+ "building_id": "453-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761362.7300128551,
+   2960304.4310927545
+  ],
+  "x_axis_deg": -115.96284209448014,
+  "z0_navd88_ft": 43.53665833333327
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/8037.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:38:18 GMT",
+    "sha256": "60179d35f364e53d1b00571522bf9defd09e4249a5095837bef9b73a19a74d0d"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/8037.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 17:35:07 GMT",
+    "sha256": "60e375f1335a64aa12818c0d89207043fb4526dcb423719e3a6723aca0f395b0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8037",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 288,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.01,
+   "within_1ft": 0.99,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 288,
+   "covered": 0.993,
+   "median_ft": 1.05,
+   "bias_ft": 1.05,
+   "within_1ft": 0.374,
+   "over_3ft": 0.01
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 665,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 33,
+   "guess": 24
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.284501310150419,
+    -0.8765081152430846,
+    0.9362482005974105,
+    -39.08020818167488,
+    -15.137738609149318,
+    5.6294969797353405,
+    802.7574676126217
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.147125521212148,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "352 Harvard St",
+  "notes": [
+   "Match: photo-1 (dated 08/30/2017) shows a low building with its long eave side to the yard and a lower wing set back at the left. The laser has the same 20.6 ft ridge, 14 ft eave, side wing with its slope to the left, and a skylight in the same place on the front roof, where returns pass through the glass. The camera also places the corner of the porch roof on the building in front. photo-0 shows a different, taller house with its gable to the street and was not used.",
+   "The camera was solved from the front left eave tip, four skylight corners, the neighbor porch roof corner, two wall corners and their ground points. The wall corners came from a joint fit that also used the ridge and eave lines, so they are not fully independent. That fit put the camera 28 ft from the front wall."
+  ],
+  "unresolved": [
+   "No photo shows the right, back and left walls. Windows there are guesses.",
+   "The gate flags the outline: tree leaves cover the left half of the roof edge, glare washes out the ridge and a trunk hides the right end. The visible ridge, eave and skylight line up within about 5 pixels.",
+   "The right end of the roof is hidden by a tree trunk in the photo. Its overhang comes from the laser.",
+   "The side wing has laser returns about 8 ft up, below its roof, so it may have skylights or a glass roof. None are modeled.",
+   "Two back skylights are placed only from laser returns that pass through the roof.",
+   "A small raised box on the back roof comes from a few laser returns. What it is is unknown.",
+   "The side wing end wall is placed from the photo, about 1 ft beyond the City outline, because the wing window would not fit otherwise. The laser roof reaches the same place.",
+   "The half-round window is drawn with a stepped edge. Downspouts, gutter, wall lamp and door kick plate are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -11.6,
+    10.8,
+    14.5
+   ],
+   "A.fr": [
+    -11.6,
+    -15.7,
+    14.5
+   ],
+   "A.bl": [
+    11.9,
+    10.8,
+    14.5
+   ],
+   "A.br": [
+    11.9,
+    -15.7,
+    14.5
+   ],
+   "A.r0": [
+    0.2,
+    -15.7,
+    20.6
+   ],
+   "A.r1": [
+    0.2,
+    10.8,
+    20.6
+   ],
+   "B.fl": [
+    -7.1,
+    17.8,
+    11.1
+   ],
+   "B.fr": [
+    -7.1,
+    10.8,
+    20.1
+   ],
+   "B.bl": [
+    7.4,
+    17.8,
+    8.8
+   ],
+   "B.br": [
+    7.4,
+    10.8,
+    17.8
+   ],
+   "B.r0": [
+    -7.1,
+    10.9,
+    20.0
+   ],
+   "B.r1": [
+    -5.6,
+    10.8,
+    19.9
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      152,
+      272,
+      -12.5,
+      12.9,
+      13.95
+     ],
+     [
+      206,
+      587,
+      -10.85,
+      11.4,
+      0.2
+     ],
+     [
+      818,
+      622,
+      -10.85,
+      -14.3,
+      -0.2
+     ],
+     [
+      540,
+      198,
+      -8.7,
+      -3.9,
+      16.2
+     ],
+     [
+      593,
+      191,
+      -8.7,
+      -6.1,
+      16.2
+     ],
+     [
+      610,
+      179,
+      -6.1,
+      -6.1,
+      17.6
+     ],
+     [
+      553,
+      188,
+      -6.1,
+      -3.9,
+      17.6
+     ],
+     [
+      108,
+      222,
+      -28.8,
+      -3.2,
+      9.9
+     ]
+    ],
+    "edges": [
+     [
+      202,
+      323,
+      205,
+      587,
+      -10.85,
+      11.4
+     ],
+     [
+      810,
+      276,
+      819,
+      622,
+      -10.85,
+      -14.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.85,
+     11.4,
+     -14.3,
+     11.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.511,
+       -0.011,
+       20.4
+      ],
+      [
+       -0.531,
+       -0.006,
+       20.72
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.65,
+     1.5,
+     1.5,
+     1.9
+    ],
+    "note": "gable with the ridge along the street side, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -7.5,
+     7.4,
+     11.4,
+     18.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.65,
+       23.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.1,
+     0.4,
+     0.3,
+     0
+    ],
+    "note": "lower side wing, roof slope and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front skylight",
+    "area": [
+     -8.7,
+     -6.1,
+     -6.1,
+     -3.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.511,
+       -0.011,
+       20.65
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "glass",
+    "note": "laser returns pass through the glass here; the photo shows the skylight",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "back skylight 1",
+    "area": [
+     1.9,
+     3.1,
+     -7.8,
+     -6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.531,
+       -0.006,
+       20.97
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "glass",
+    "note": "laser returns pass through the roof here",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "back skylight 2",
+    "area": [
+     7.4,
+     9.1,
+     -8.1,
+     -6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.531,
+       -0.006,
+       20.97
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "glass",
+    "note": "laser returns pass through the roof here",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "small roof box",
+    "area": [
+     8.8,
+     10.5,
+     -3.8,
+     -2.2
+    ],
+    "z": [
+     14.5,
+     17.4
+    ],
+    "material": "metal",
+    "note": "compact raised object in the laser, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -10.85,
+    "px": [
+     "photo-1",
+     500,
+     417,
+     574,
+     597
+    ],
+    "trim": "none",
+    "glass_from": 0.915,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left corner board",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     10.5,
+     11.450000000000001
+    ],
+    "z": [
+     "ground",
+     11.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right corner board",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -14.350000000000001,
+     -12.8
+    ],
+    "z": [
+     "ground",
+     11.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right capital",
+    "area": [
+     -11.1,
+     -10.799999999999999,
+     -14.450000000000001,
+     -12.65
+    ],
+    "z": [
+     10.5,
+     11.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze left",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.05,
+     11.450000000000001
+    ],
+    "z": [
+     11.8,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze right",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -14.350000000000001,
+     -7.81
+    ],
+    "z": [
+     11.8,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze middle",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -3.05
+    ],
+    "z": [
+     12.36,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel lower",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -8.28,
+     -2.48
+    ],
+    "z": [
+     8.5,
+     10.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel left",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.05,
+     -2.48
+    ],
+    "z": [
+     10.36,
+     11.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel right",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -8.28,
+     -7.81
+    ],
+    "z": [
+     10.36,
+     11.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window sill",
+    "area": [
+     -11.1,
+     -10.799999999999999,
+     -8.01,
+     -2.8499999999999996
+    ],
+    "z": [
+     10.16,
+     10.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 1",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.054652985877642,
+     -3.05
+    ],
+    "z": [
+     10.36,
+     10.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 1",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -7.805347014122358
+    ],
+    "z": [
+     10.36,
+     10.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 2",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.09221024523162,
+     -3.05
+    ],
+    "z": [
+     10.61,
+     10.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 2",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -7.76778975476838
+    ],
+    "z": [
+     10.61,
+     10.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 3",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.1691957321563637,
+     -3.05
+    ],
+    "z": [
+     10.86,
+     11.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 3",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -7.690804267843635
+    ],
+    "z": [
+     10.86,
+     11.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 4",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.2898601827216987,
+     -3.05
+    ],
+    "z": [
+     11.11,
+     11.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 4",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -7.570139817278301
+    ],
+    "z": [
+     11.11,
+     11.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 5",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.4622224623957107,
+     -3.05
+    ],
+    "z": [
+     11.36,
+     11.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 5",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -7.397777537604289
+    ],
+    "z": [
+     11.36,
+     11.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 6",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -3.7016811817549398,
+     -3.05
+    ],
+    "z": [
+     11.61,
+     11.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 6",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -7.15831881824506
+    ],
+    "z": [
+     11.61,
+     11.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 7",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -4.042552365853038,
+     -3.05
+    ],
+    "z": [
+     11.86,
+     12.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 7",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -6.817447634146961
+    ],
+    "z": [
+     11.86,
+     12.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch left 8",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -4.601795051029034,
+     -3.05
+    ],
+    "z": [
+     12.11,
+     12.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch right 8",
+    "area": [
+     -10.969999999999999,
+     -10.799999999999999,
+     -7.81,
+     -6.258204948970965
+    ],
+    "z": [
+     12.11,
+     12.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#5c3437",
+   "trim": "#d9d5d8",
+   "frame": "#d9d5d8",
+   "door": "#3f3a3c",
+   "roof": "#8f8c80"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      498,
+      275,
+      618,
+      332
+     ]
+    ],
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "post": 0.4,
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      146,
+      432,
+      187,
+      558
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

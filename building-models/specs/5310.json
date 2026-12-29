@@ -1,0 +1,695 @@
+{
+ "address": "Coolidge Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5310,
+ "lot": "243-1",
+ "building_id": "387-34",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753310.9736289751,
+   2959829.5739170113
+  ],
+  "x_axis_deg": -20.283267774669458,
+  "z0_navd88_ft": 18.241433333333156
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/20313.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:53:19 GMT",
+    "sha256": "11f4e101e8ec402b8e30649dad041ed084131658af5204b0aceaf32c431a7da1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20313",
+    "exterior": [
+     [
+      "Style",
+      "GEN-OFFICE"
+     ],
+     [
+      "Occupancy",
+      "Improved City"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "SLATE-CLAY"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1072"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1121,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.03,
+   "within_1ft": 0.991,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1121,
+   "covered": 1.0,
+   "median_ft": 0.26,
+   "bias_ft": 0.15,
+   "within_1ft": 0.981,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1341,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 18,
+   "photo": 14,
+   "guess": 45
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo",
+   "0 openings off the wall, 2 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -0.33550192148529445,
+    2.3814625437143895,
+    -2.274600424513476,
+    -10.386867802325556,
+    56.46668517426521,
+    9.787368121979862,
+    1077.9700793149295
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.422335543225518,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "Coolidge Ave",
+  "notes": [
+   "Match: three buildings share this assessor photo. It shows a one-story brick office with a parapet gable at one end of the long roof edge, a low roof over the entry beside it and a small pyramid on the main roof. In the laser only this building has all three in those places. The pyramid top, 23 ft behind the gable, fits one camera together with the gable, within 12 pixels for every mark. Row 5186 has a nearly flat 14 ft roof and row 5254 a 24 ft main roof.",
+   "The photo looks at the side called left here, not at the side facing Coolidge Ave. The number 54 in the picture is on an emergency call post, not on the building.",
+   "All roof planes, the parapet and the pyramid are from laser returns."
+  ],
+  "unresolved": [
+   "The check flags the window boxes because the openings are in deep shade with weak edges, and two windows as an odd size because they are real narrow slits. Both flags are kept.",
+   "Only the entry side is in the photo, in deep shade. The right part of that side is behind a tree and is left plain because it is unseen, not known to be blank. Windows on the other three sides are guesses.",
+   "The door sits in a dark recess. The whole opening is modeled as one door, and the leaf, the glass and the steps are approximate.",
+   "The area under the three gable windows is modeled as a panel, but a sign and shade cover much of it.",
+   "The window hood reads about 1 ft wider in the photo than the City draws it. Small roofs on the front and back sides come from the laser and the City outline alone."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.6,
+    19.5,
+    11.6
+   ],
+   "A.fr": [
+    -16.6,
+    -22.0,
+    11.6
+   ],
+   "A.bl": [
+    16.9,
+    19.5,
+    11.6
+   ],
+   "A.br": [
+    16.9,
+    -22.0,
+    11.6
+   ],
+   "A.r0": [
+    0.1,
+    -13.7,
+    18.1
+   ],
+   "A.r1": [
+    0.1,
+    11.2,
+    18.1
+   ],
+   "d1.fl": [
+    -1.4,
+    0.2,
+    21.2
+   ],
+   "d1.fr": [
+    -1.4,
+    -5.8,
+    21.2
+   ],
+   "d1.bl": [
+    5.1,
+    0.2,
+    21.2
+   ],
+   "d1.br": [
+    5.1,
+    -5.8,
+    21.2
+   ],
+   "d2.fl": [
+    -12.1,
+    19.8,
+    12.8
+   ],
+   "d2.fr": [
+    -12.1,
+    12.6,
+    17.2
+   ],
+   "d2.bl": [
+    12.5,
+    19.8,
+    14.6
+   ],
+   "d2.br": [
+    12.5,
+    12.6,
+    18.9
+   ],
+   "d2.r0": [
+    9.4,
+    12.6,
+    18.7
+   ],
+   "d2.r1": [
+    12.5,
+    12.8,
+    18.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      552,
+      223,
+      8.6,
+      21.1,
+      20.8
+     ],
+     [
+      752,
+      405,
+      1,
+      21.2,
+      14.9
+     ],
+     [
+      864,
+      321,
+      2,
+      -2.4,
+      22.3
+     ],
+     [
+      630,
+      510,
+      4.3,
+      23.4,
+      10.8
+     ],
+     [
+      358,
+      413,
+      16.6,
+      21.2,
+      14.9
+     ]
+    ],
+    "edges": [
+     [
+      742,
+      500,
+      742,
+      750,
+      1.2,
+      21.1
+     ],
+     [
+      362,
+      430,
+      361,
+      600,
+      16.4,
+      21.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -16.2,
+     16,
+     -21.3,
+     20.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       24.9
+      ],
+      [
+       -0.81,
+       0,
+       25.1
+      ],
+      [
+       0,
+       0.82,
+       29.2
+      ],
+      [
+       0,
+       -0.75,
+       27.8
+      ]
+     ],
+     "cap": 18.3
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0.4,
+     0.8
+    ],
+    "note": "hip roof with a flat top, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable wing",
+    "area": [
+     1.6,
+     16,
+     8,
+     20.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.75,
+       0,
+       12
+      ],
+      [
+       -0.9,
+       0,
+       26
+      ]
+     ],
+     "cap": 18.1
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof behind the parapet, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable wall",
+    "area": [
+     1.2,
+     16.4,
+     20,
+     21.1
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       12.2
+      ],
+      [
+       -0.95,
+       0,
+       28.9
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "stone",
+    "overhang": 0,
+    "thick": 0.35,
+    "note": "parapet gable, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "shoulder 1",
+    "area": [
+     1,
+     2.7,
+     19.9,
+     21.2
+    ],
+    "z": [
+     11,
+     14.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.35,
+     "out": 0.1,
+     "material": "stone"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "shoulder 2",
+    "area": [
+     14.9,
+     16.6,
+     19.9,
+     21.2
+    ],
+    "z": [
+     11,
+     14.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.35,
+     "out": 0.1,
+     "material": "stone"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "window hood",
+    "area": [
+     4.3,
+     13.3,
+     21,
+     23.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8,
+       29.6
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "entry roof",
+    "area": [
+     -10.8,
+     -3,
+     19.4,
+     23.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5,
+       22.3
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "cupola",
+    "area": [
+     -0.9,
+     4.9,
+     -5.4,
+     0.7
+    ],
+    "base": 18,
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       21.75
+      ],
+      [
+       -0.3,
+       0,
+       22.95
+      ],
+      [
+       0,
+       0.3,
+       23.05
+      ],
+      [
+       0,
+       -0.3,
+       21.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "low pyramid top from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back bump",
+    "area": [
+     15.9,
+     18.2,
+     -13.9,
+     -8.5
+    ],
+    "z": [
+     "ground",
+     10.8
+    ],
+    "material": "brick",
+    "top": 10.8,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "left eave",
+    "area": [
+     -17,
+     1.1,
+     20.5,
+     21.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       24.9
+      ],
+      [
+       0,
+       -0.75,
+       27.8
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front hood",
+    "area": [
+     -18.1,
+     -16,
+     10.9,
+     19
+    ],
+    "z": [
+     10.2,
+     10.7
+    ],
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "panel under windows",
+    "area": [
+     5.6,
+     13.8,
+     21.05,
+     21.2
+    ],
+    "z": [
+     4.5,
+     7.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "left",
+    "at": 20.3,
+    "z": 2.4,
+    "span": [
+     -9.6,
+     -4.2
+    ],
+    "count": 4,
+    "run": 1.1,
+    "back": 0,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#7d6055",
+   "trim": "#6d6b63",
+   "stone": "#a39d92",
+   "frame": "#5c6660",
+   "door": "#4a423c",
+   "roof": "#8d9095"
+  },
+  "openings": [
+   {
+    "on": "left gable wall",
+    "px": [
+     [
+      420,
+      522,
+      625,
+      608
+     ]
+    ],
+    "panes": 3,
+    "grid": [
+     3,
+     3
+    ],
+    "door": []
+   },
+   {
+    "on": "left gable wall",
+    "px": [
+     [
+      537,
+      350,
+      561,
+      436
+     ]
+    ],
+    "trim": "sill",
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left main",
+    "px": [
+     [
+      888,
+      533,
+      905,
+      645
+     ]
+    ],
+    "trim": "none",
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left main",
+    "px": [],
+    "door": [
+     [
+      920,
+      545,
+      1065,
+      783
+     ]
+    ],
+    "glass_from": 0.4
+   }
+  ],
+  "blank": [
+   "left gable wing",
+   "front gable wall",
+   "back gable wall",
+   "front back bump",
+   "right back bump",
+   "left back bump",
+   "back back bump"
+  ],
+  "fill": true
+ }
+}

@@ -1,7 +1,7 @@
 # Detached buildings in Walk
 
 On the December 23, 2026 Cambridge snapshot, Illustrated adds detail
-to 330 existing outbuildings on 323 residential parcels. Switch to
+to 329 existing outbuildings on 322 residential parcels. Switch to
 Geometry to see the City's model or its flat footprint extrusion.
 The two views use the same building rows, addresses and collision data.
 
