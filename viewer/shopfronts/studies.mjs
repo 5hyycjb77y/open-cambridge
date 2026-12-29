@@ -11,6 +11,11 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // Stay on Cambridge, clear of the club's street tree and the
+  // residential end of the long shop at Norfolk.
+  7140: [4245,-1738,4221,-1771],
+  7282: [4263,-1741,4249,-1704],
+  7290: [4359,-1758,4372,-1723],
   // The default camera centers neighboring shops on these narrow lots.
   6990: [5559,-1962,5556,-1927],
   16715: [6309,-2090,6313,-2054],
