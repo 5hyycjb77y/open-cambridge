@@ -350,6 +350,41 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("The salon awning turns across eight narrow faces and leaves both porch doors clear", () => {
+  const { frames, s } = cases.get(7420);
+  assert.equal(survey[7420][2].length, 2);
+  for (const mode of [close, { fine: false, mobile: true, dist: 336 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const porch = walls.filter((w) => w.drawn.recess);
+    assert.equal(porch.length, 1);
+    const doors = porch[0].panes.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 2);
+    assert.ok(doors.every(([x, y, z]) => x > 1 && x < 9 && z < -1.4 && y > 3.5));
+    const panels = walls.filter((w) => w.forms.some((q) => q[2] === 0x242327));
+    assert.equal(panels.length, 10);
+    assert.equal(panels.filter((w) => w.drawn.w < 3).length, 8);
+    // Match every projection at the two ends of each segment in City feet.
+    const left = [],
+      right = [];
+    function end(f, [x, y, z]) {
+      return [f.X + x * f.u + z * f.v, f.Y + x * f.v - z * f.u, y];
+    }
+    for (const { drawn, forms, panes } of panels) {
+      assert.ok(panes.some((q) => q[5] === 6));
+      for (const [path, , color, axis] of forms) {
+        if (color !== 0x242327 || axis === "side") continue;
+        left.push(end(drawn, path[3]));
+        right.push(end(drawn, path[2]));
+      }
+    }
+    const unmatched = right.filter(
+      ([x, y, h]) => !left.some(([u, v, z]) => z === h && Math.hypot(x - u, y - v) < 0.004),
+    );
+    assert.equal(unmatched.length, 5);
+    assert.equal(new Set(unmatched.map((p) => p[2])).size, 5);
+  }
+});
+
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
   const { frames, b, shape, s } = cases.get(7320);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
@@ -1500,7 +1535,7 @@ test("the selected wall receives its own storefront and panes stay on the origin
           const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
           const auburnLanding = row === 8198 && (f.front || f.h > 44 || (f.h > 24 && f.h < 25));
           const marketLanding = row === 8058 && Math.abs(f.w - 21.47) < 0.02 && z < -7;
-          const cornerLanding = (row === 5389 || row === 7320) && f.front;
+          const cornerLanding = ((row === 5389 || row === 7320) && f.front) || (row === 7420 && z < -1.4);
           if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding || cornerLanding) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.

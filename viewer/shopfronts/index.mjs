@@ -51,6 +51,7 @@ import { idealView } from "./ideal-view.mjs";
 import { cambridgeCorner } from "./cambridge-corner.mjs";
 import { mills } from "./mills.mjs";
 import { tremont } from "./tremont.mjs";
+import { turretSalon } from "./turret-salon.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -106,4 +107,5 @@ export const studies = studiesFor(
   cambridgeCorner,
   mills,
   tremont,
+  turretSalon,
 );
