@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,685 are eligible and 3,562 emit a detail,
+December 23, 2026 snapshot, 3,697 are eligible and 3,574 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,9 +23,9 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,533 buildings have roof color estimates from paired flights or
-  reviewed exceptions. 185 roofs have panels. The 2018 survey provides
-  outlines for 372 banks. On 19 roofs, 716 panel positions are
+- 2,543 buildings have roof color estimates from paired flights or
+  reviewed exceptions. 186 roofs have panels. The 2018 survey provides
+  outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
@@ -123,13 +123,18 @@ its own measured model, so the two fallback checks for its previous City
 walls have been retired. The other 122 reviewed pairs remain. See the
 street study for the limits of the front, side and rear measurements.
 
-The 104 measured models in rows 3 to 3994 replace 71 of these drawings.
-Another 46 entries, for 39 houses and seven outbuildings, keep their drawings
-beside the models. The smallest gap is 1.63 feet, at outbuilding 16554. Five
-neighbors lose theirs. The models come within 1.31 feet of 6068, 0.83 of
-7483 and 0.39 of 16556. The doorless wings 3811 and 3860 stand less than
-eight feet from the model on their lot. Model 3880 keeps Walk's own
-openings, because its measured trim comes within a foot of 16554.
+Of the 104 measured models in rows 3 to 3994, 97 appear in Walk and replace
+64 of these drawings. Another 42 entries, for 37 houses and five
+outbuildings, keep their drawings beside the models. The smallest gap is
+1.63 feet, at outbuilding 16554. Model 3880 keeps Walk's own openings,
+because its measured trim comes within a foot of 16554.
+
+The other seven keep City walls. `city-walls.json` holds 256 Pearl (3808)
+for its two 2018 solar banks and 251 Pearl (3843) for a projected roof
+feature. `neighbor-walls.json` holds 684, 985 and 2607, which come within
+1.31 feet of 6068, 0.83 of 7483 and 0.39 of 16556. It also holds 3817 and
+3857, which stand just under eight feet from the doorless wings 3811 and
+3860. All five neighbors keep their details.
 
 ## Overlapping walls
 

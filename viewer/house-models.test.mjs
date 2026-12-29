@@ -128,10 +128,11 @@ test("A model never replaces a protected drawing", async () => {
     assert.ok(custom.has(+row), "City walls " + row);
     assert.ok(ordinary.includes(+row), "Keep the residential frontage available on row " + row);
   }
-  // The three Seven Pines studies depend on City roof planes. Packing
-  // a mass here would hide two 2018 surveys and the newer 36-panel array.
+  // These studies depend on City roof planes. Packing a mass at Seven Pines
+  // would hide two 2018 surveys and the newer 36-panel array. At 256 and
+  // 251 Pearl it would hide two solar banks and a projected roof feature.
   const homeRoofs = JSON.parse(readFileSync(new URL("viewer/homes/roofs.json", root)));
-  for (const [row, banks] of [[13696, 2], [13716, 1], [13753, 11]]) {
+  for (const [row, banks] of [[13696, 2], [13716, 1], [13753, 11], [3808, 2], [3843, 1]]) {
     const [id, , racks] = homeRoofs[row];
     assert.equal(cityWalls[row], id);
     assert.equal(racks.length, banks);
