@@ -42,7 +42,7 @@ The [parcel overlaps](../../data/building-parcel-overlaps.csv) and [City address
 
 Three photographs add a [Longfellow House drawing](../../walk/longfellow-house.md) to row 8639, which already had an exterior note. City address ID 223 matches 105 Brattle St, building 288-1 on 217-11.
 
-The ledger now identifies 166 [commercial drawings](../../walk/SHOPFRONTS.md) as `shopfront` and 120 [residential elevations](../../viewer/homes/README.md) as `residential-front`. 50 of the commercial buildings already had another study. These drawings add 236 distinct rows. The exterior work does not expand the online research or the 47 aerial inspections described above.
+The ledger now identifies 169 [commercial drawings](../../walk/SHOPFRONTS.md) as `shopfront` and 120 [residential elevations](../../viewer/homes/README.md) as `residential-front`. 53 of the commercial buildings already had another study. These drawings add 236 distinct rows. The exterior work does not expand the online research or the 47 aerial inspections described above.
 
 The [civic drawings](../../walk/CIVIC.md) cover 40 rows, including the O’Connell Branch on row 5885, which already had a profile. The other 39 are new to this ledger. The [laser sections](civic_sections.py) cover 28 rows. The fit checks use 2021 returns and cannot verify later construction. Row 12179 has a spatial match only. Its school parcel also contains the larger building on Sherman Street.
 
@@ -169,7 +169,7 @@ Six permit images were compared directly with their earlier public renderings. T
 
 ## Reproduce the review
 
-The [ledger](landmarks.csv) includes 1,848 distinct rows across [architecture](../../walk/DISTRICTS.md), Mass Ave, the pilot, Harvard Square, campus, Circuit, individual waterfront studies, [shopfronts](../../walk/SHOPFRONTS.md) and [home drawings](../../viewer/homes/README.md). The 16 [house models](landmarks-houses.csv) and six [river shelters](../../walk/river-basin.md) bring that to 1,870. The drawing schedules include 286 district, 576 neighborhood, 166 shopfront and 120 residential front rows.
+The [ledger](landmarks.csv) includes 1,849 distinct rows across [architecture](../../walk/DISTRICTS.md), Mass Ave, the pilot, Harvard Square, campus, Circuit, individual waterfront studies, [shopfronts](../../walk/SHOPFRONTS.md) and [home drawings](../../viewer/homes/README.md). The 16 [house models](landmarks-houses.csv) and six [river shelters](../../walk/river-basin.md) bring that to 1,871. The drawing schedules include 286 district, 576 neighborhood, 169 shopfront and 120 residential front rows.
 
 **Check the scope of each study.** A roof, deck or street elevation can have its own entry. A side or rear wall may still need inspection. The 97 [MIT and Kendall](../../viewer/campus/EAST.md) and 45 [West Campus](../../viewer/campus/WEST.md) entries include both individual designs and repeated window patterns. The table records every applicable schedule. [Walk chooses one drawing](../../viewer/campus/walk-priority.mjs) where these overlap earlier district work. Campus display heights stay in their own schedules.
 
