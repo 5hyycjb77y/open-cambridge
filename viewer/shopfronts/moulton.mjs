@@ -21,15 +21,15 @@ export const moulton = {
     ...wall,
     bearing: 7.74,
     frontWidth: 40.07,
-    courtView: [-10050, 4809, -10024, 4764],
-    kind: "stone",
+    courtView: [-10052, 4807, -10022, 4764],
+    kind: "painted block",
     tone: 0xbebbb2,
     roof: 0x505455,
     floors: 1,
     displayShape: workshop,
     paint: fiftyOne,
     exteriorNote:
-      "The City photograph shows four pairs of panes, a canopy at 51 and a raised loading door around the corner. The stair outline, 2021 scan and later aerials guide the switchback ramp and the roof. The tall exhaust stands well behind the ladder. Small fittings, rail details and hidden walls are estimates.",
+      "The City photograph shows four pairs of panes, a canopy at 51 and a raised loading door around the corner. The stair outline, 2021 scan and later aerials guide the switchback ramp and the roof. The tall exhaust stands well behind the ladder. The court lamp, rail details and hidden walls are estimates.",
   },
   12450: {
     ...wall,
@@ -81,8 +81,8 @@ function fiftyOne(f, p) {
     // A dark sidelight fits between the aluminum leaf and the bell.
     p.box(8.01, top, 0.143, 4.85, 7.99, 0.193, iron);
     p.box(7.5, top + 0.044, 0.239, 3.51, 7.813, 0.168, white);
-    light(f, p, 7.58, 3.62, 2.18, 6.091, { kind: 3, seed: 0.624, frame: iron, z: 0.417 });
-    light(f, p, 9.72, 3.21, 0.839, 6.931, { kind: 2, seed: 0.624, frame: dark, z: 0.311 });
+    light(f, p, 7.58, 3.62, 2.18, 6.091, { kind: 3, seed: 0.881, frame: iron, z: 0.417 });
+    light(f, p, 9.72, 3.21, 0.839, 6.931, { kind: 4, seed: 0.881, frame: dark, z: 0.311 });
     p.box(7.99, top, 0.31, 4.679, 0.145, 0.4, silver);
     if (f.fine) {
       p.box(8.996, 5.39, 0.618, 0.119, 1.183, 0.131, iron);
@@ -114,7 +114,7 @@ function fiftyOne(f, p) {
       [16.916, 6.06, 6.95, 3.08],
       [29.99, 6.05, 6.91, 3.12],
     ])
-      light(f, p, x, y, w, h, { cols: 2, frame: dark, kind: 2, seed: 0.718, bar: 0.231 });
+      light(f, p, x, y, w, h, { cols: 2, frame: dark, kind: 4, seed: 0.718, bar: 0.231 });
     // A concrete walk runs across both flights. Turn down the short
     // leg to the lot, leaving the planting bed around the yard tree.
     p.apron(
@@ -122,9 +122,11 @@ function fiftyOne(f, p) {
         [-10.58, 8.78],
         [3.31, 8.78],
         [3.31, 0.04],
-        [40.027, 0.04],
-        [39.87, 23.3],
-        [34.54, 21.38],
+        [40.216, 0.04],
+        [40.039, 24.614],
+        [38.689, 26.931],
+        [36.452, 27.742],
+        [34.54, 27.532],
         [34.54, 15.36],
         [-4.7, 15.36],
         [-10.58, 13.51],
@@ -139,6 +141,8 @@ function fiftyOne(f, p) {
         [-6.62, 8.76],
       ],
       0x7a624e,
+      false,
+      "bed",
     );
     planting(f, p, -5.79, 2.57, [1.99, 1.75, 1.37, 1.69], ground(f, 1.64, 4.16) - 0.17, 4.16, 1.02);
     if (f.fine)
@@ -158,13 +162,14 @@ function fiftyOne(f, p) {
         );
       }
     switchback(f, p, top);
+    courtLamp(f, p);
     plantRoom(f, p);
   } else if (face(f, 278.08, 30.63)) {
     for (const [x, w, y] of [
       [8.95, 5.71, 6.79],
       [25.87, 5.6, 6.92],
     ])
-      light(f, p, x, y, w, 3.21, { cols: 2, frame: dark, kind: 2, seed: 0.725, bar: 0.24 });
+      light(f, p, x, y, w, 3.21, { cols: 2, frame: dark, kind: 4, seed: 0.725, bar: 0.24 });
   } else if (face(f, 7.73, 17.84)) {
     p.box(f.w / 2, -0.26, 0.034, f.w - 0.07, 2.96, 0.123, concrete);
     shutter(f, p, 10.13, 9.52, 2.62, 12.29, curb, zinc);
@@ -178,22 +183,123 @@ function fiftyOne(f, p) {
         [17.75, 23.44],
         [12.31, 23.44],
         [12.31, 36.28],
-        [0.03, 36.28],
+        [-0.019, 36.28],
       ],
       0xb7afa3,
     );
     p.apron(
       [
-        [0.05, 36.29],
-        [12.31, 36.29],
-        [0.037, 45.27],
+        [-0.019, 36.286],
+        [12.31, 36.286],
+        [1.78, 46.21],
+        [-0.019, 46.63],
       ],
       0x716f6d,
+      false,
+      "asphalt",
     );
   }
   return true;
 }
 
+// The dark round head is visible above the planting strip in the
+// aerials. The stem and flared supports follow the oblique view.
+// Its depth is less certain than the door and ramp along the wall.
+function courtLamp(f, p) {
+  const x = 26.83,
+    d = 19.21,
+    h = ground(f, x, d);
+  p.apron(
+    [
+      [17.58, 15.38],
+      [34.52, 15.38],
+      [34.52, 27.486],
+      [23.49, 19.511],
+      [18.61, 25.467],
+    ],
+    0x765a42,
+    false,
+    "bed",
+  );
+  p.column(x, h - 0.446, d, 2.16, 1.1, concrete);
+  p.column(x, h + 0.638, d, 0.991, 0.459, iron);
+  p.column(x, h + 1.018, d, 0.349, 12.875, dark);
+  p.column(x, h + 13.84, d, 0.441, 0.498, iron);
+  p.column(x, h + 15.86, d, 1.779, 0.248, dark);
+  p.column(x, h + 15.821, d, 1.48, 0.055, 0xc3cdc4);
+  for (const angle of [0, (2 * Math.PI) / 3, (-2 * Math.PI) / 3]) {
+    const q = pivot(p, x, d, angle);
+    rail(q, 0.084, h + 14.212, 0.57, h + 14.97, 0, 0.118, 0.121, dark);
+    rail(q, 0.57, h + 14.97, 0.75, h + 15.963, 0, 0.118, 0.121, dark);
+  }
+  // Short clumps beyond the concrete walk. Leave the lawn tree to
+  // Walk and leave the flared corner open to the loading court.
+  if (f.dist < 181)
+    for (const [u, b, w, r] of [
+      [22.4, 17.317, 4.76, 0.77],
+      [28.74, 17.452, 3.98, 0.89],
+      [31.844, 20.139, 2.958, 0.963],
+    ]) {
+      planting(f, p, u - w / 2, u + w / 2, [1.17, 1.531, 1.28], ground(f, u, b) - 0.117, b, r);
+    }
+  // The island turns alongside a short striped area. These are
+  // paint strokes visible in the 2023 aerial, not an access route.
+  if (f.dist < 212) {
+    function paint(a, b, u, v) {
+      const len = Math.hypot(u - a, v - b);
+      const x = ((v - b) * 0.157) / len,
+        y = ((a - u) * 0.157) / len;
+      p.apron(
+        [
+          [a + x, b + y],
+          [a - x, b - y],
+          [u - x, v - y],
+          [u + x, v + y],
+        ],
+        0xdbd8c6,
+        true,
+        "stripe",
+      );
+    }
+    const a = [13.771, 32.28],
+      b = [26.983, 43.53],
+      c = [32.789, 36.918],
+      e = [17.992, 26.906];
+    paint(...a, ...b);
+    paint(...b, ...c);
+    paint(...c, ...e);
+    paint(7.22, 38.21, 21.74, 21.94);
+    // Clip the hatching to the two oblique white stripes.
+    for (let x = 17.111; x < 31.12; x += 2.184) {
+      const y0 =
+        x < e[0]
+          ? a[1] + ((x - a[0]) * (e[1] - a[1])) / (e[0] - a[0])
+          : e[1] + ((x - e[0]) * (c[1] - e[1])) / (c[0] - e[0]);
+      const x1 = x + 0.61;
+      const y1 =
+        x1 < b[0]
+          ? a[1] + ((x1 - a[0]) * (b[1] - a[1])) / (b[0] - a[0])
+          : b[1] + ((x1 - b[0]) * (c[1] - b[1])) / (c[0] - b[0]);
+      paint(x, y0, x1, y1);
+    }
+    for (const [a, b, x, y] of [
+      [18.598, 25.53, 23.47, 19.67],
+      [23.47, 19.67, 34.67, 27.63],
+      [34.67, 27.63, 36.404, 27.862],
+      [36.404, 27.862, 38.789, 26.94],
+      [38.789, 26.94, 40.109, 24.59],
+    ]) {
+      const strip = pivot(p, a, b, -Math.atan2(y - b, x - a));
+      const len = Math.hypot(y - b, x - a);
+      strip.box(len / 2, ground(f, (x + a) / 2, (b + y) / 2) - 0.154, 0, len + 0.061, 0.343, 0.363, concrete);
+    }
+  }
+  const q = pivot(p, 40.145, 0, -Math.PI / 2);
+  for (let j = 0; j < 4; j++) {
+    const a = j * 5.786 + 0.072;
+    q.box(a + 2.894, ground(f, 40.145, a + 2.894) - 0.225, 0, 5.759, 0.372, 0.373, concrete);
+  }
+}
 // In section, returns in the first 4.6 feet out from the wall
 // descend toward the loading court. Those farther out descend back
 // toward the foot of the stairs. Leave the far turn clear all the way.
@@ -440,7 +546,13 @@ function sixtyOne(f, p) {
     if (Math.abs(f.w - 86.76) > 0.079) return true;
     const umber = 0x583d36;
     function pair(x, y, w, h) {
-      light(f, p, x, y, w, h, { kind: 2, seed: 0.558, frame: umber, cols: w > 5 ? 4 : 2, bar: 0.186 });
+      light(f, p, x, y, w, h, {
+        kind: y > 18 ? 1 : 4,
+        seed: (x * 0.0574 + y * 0.77) % 1,
+        frame: umber,
+        cols: w > 5 ? 4 : 2,
+        bar: 0.186,
+      });
       p.box(x, y + h + 0.043, 0.108, w + 0.58, 0.591, 0.227, 0x743f32);
       p.box(x, y - 0.162, 0.213, w + 0.41, 0.15, 0.425, umber);
       if (f.fine) {
@@ -481,8 +593,9 @@ function sixtyOne(f, p) {
     eastPlant(f, p);
   } else if (face(f, 177.46, 40.36)) {
     for (const x of [7.18, 14.32, 21.23, 28.17, 35.05]) {
-      light(f, p, x, 13.13, 3.18, 2.84, { cols: 2, frame: dark, kind: 2, seed: 0.511 });
-      if (x === 7.18 || x === 21.23) light(f, p, x, 5.58, 3.29, 3.81, { frame: dark, kind: 2, seed: 0.62 });
+      light(f, p, x, 13.13, 3.18, 2.84, { cols: 2, frame: dark, kind: 4, seed: (x * 0.704) % 1 });
+      if (x === 7.18 || x === 21.23)
+        light(f, p, x, 5.58, 3.29, 3.81, { frame: dark, kind: 4, seed: (x * 0.621) % 1 });
     }
     sideWalk(f, p);
   } else if (face(f, 357.63, 27.2)) {
@@ -525,9 +638,9 @@ function entrance(f, p) {
     x = 55.27;
   p.box(x, top, 0.038, 7.804, 14.131 - top, 0.207, silver);
   p.box(x, top + 0.086, 0.178, 5.94, 7.62, 0.207, white);
-  light(f, p, 55.319, 3.83, 2.178, 5.49, { frame: iron, z: 0.379, kind: 3, seed: 0.584 });
+  light(f, p, 55.319, 3.83, 2.178, 5.49, { frame: iron, z: 0.379, kind: 3, seed: 0.847 });
   for (const u of [52.92, 57.83])
-    light(f, p, u, top + 0.27, 1.029, 6.59, { frame: iron, z: 0.391, kind: 2, seed: 0.584 });
+    light(f, p, u, top + 0.27, 1.029, 6.59, { frame: iron, z: 0.391, kind: 4, seed: 0.847 });
   p.box(x, top, 0.392, 3.694, 0.168, 0.344, zinc);
   p.box(56.672, 5.63, 0.586, 0.093, 1.113, 0.114, iron);
   for (const z of [5.68, 6.69]) p.box(56.672, z, 0.476, 0.089, 0.095, 0.246, silver);
@@ -562,9 +675,13 @@ function entrance(f, p) {
     right = 59.25,
     tip = 76.914,
     foot = 46.31;
-  const low = ground(f, tip, 5.4) + 0.014,
+  const low = ground(f, tip, 6.1) + 0.022,
     grade = ground(f, foot, 5.38) - 0.03;
-  const edge = 8.17;
+  // Runs 9056 and 9057 diverge by over a foot. Follow both at
+  // their surveyed bearings. Carry the outer run past the landing.
+  const inner = (x) => 4.021 - ((x - 59.292) * 0.478) / 17.741;
+  const outer = (x) => 7.851 + ((x - 46.901) * 0.759) / 29.296;
+  const edge = outer(right) + 0.16;
   p.box((left + right) / 2, 0.18, edge / 2, right - left, top - 0.186, edge, concrete);
   const rise = (top - grade) / 4,
     run = (left - foot) / 3;
@@ -575,40 +692,51 @@ function entrance(f, p) {
     p.box(u - 0.038, z - 0.127, 5.418, run + 0.081, 0.135, 5.17, curb);
   }
   const path = p.object ?? p.form;
+  const near = inner(right) - 0.187,
+    far = inner(tip) - 0.187,
+    end = outer(tip) + 0.16;
   path(
     [
-      [right, top, 2.896],
+      [right, top, near],
       [right, top, edge],
-      [tip, low, edge],
-      [tip, low, 2.896],
+      [tip, low, end],
+      [tip, low, far],
     ],
     0,
     concrete,
     "plan",
   );
-  for (const d of [2.896, edge]) {
+  for (const [a, b] of [
+    [near, far],
+    [edge, end],
+  ]) {
     path(
       [
-        [right, top, d],
-        [tip, low, d],
-        [tip, 0.159, d],
-        [right, 0.159, d],
+        [right, top, a],
+        [tip, low, b],
+        [tip, 0.159, b],
+        [right, 0.159, a],
       ],
       0,
       0x96938e,
     );
-    const u = d === edge ? 8.04 : 3.07;
-    const bar = (a, s, b, t, count) => {
-      for (const h of [1.473, 2.991]) rail(p, a, s + h, b, t + h, u, 0.113, 0.125, iron);
-      for (let j = 0; j <= count; j++) {
-        const q = j / count;
-        p.box(a + (b - a) * q, s + q * (t - s) - 0.283, u, 0.119, 3.332, 0.128, iron);
-      }
-    };
-    bar(foot + 0.12, grade + rise, left - 0.101, top, 1);
-    if (d === edge) bar(left + 0.071, top, right - 0.104, top, 2);
-    bar(right + 0.077, top, tip - 0.146, low, 4);
   }
+  function bar(a, s, b, t, line, count) {
+    const d = line(a),
+      z = line(b),
+      L = Math.hypot(b - a, z - d);
+    const q = pivot(p, a, d, -Math.atan2(z - d, b - a));
+    for (const h of [1.473, 2.991]) rail(q, 0, s + h, L, t + h, 0, 0.113, 0.125, iron);
+    for (let j = 0; j <= count; j++) {
+      const r = j / count;
+      q.box(L * r, s + r * (t - s) - 0.283, 0, 0.119, 3.332, 0.128, iron);
+    }
+  }
+  bar(foot + 0.12, grade + rise, left - 0.101, top, () => 3.07, 1);
+  bar(46.901, grade + rise, left - 0.101, top, outer, 1);
+  bar(left + 0.071, top, right - 0.104, top, outer, 2);
+  bar(59.292, top, 77.033, low, inner, 4);
+  bar(right + 0.077, top, 76.197, low, outer, 4);
 }
 
 function landing(f, p, x, y, width, run, depth, count, deck = width) {

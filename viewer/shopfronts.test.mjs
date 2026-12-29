@@ -11,6 +11,7 @@ import survey from "./commercial-roofs.json" with { type: "json" };
 import { buildingSite, createTerrain } from "./terrain.js";
 import { readCity } from "./context.js";
 import { createNavigator } from "./navigation.mjs";
+import { createWalls, rejoin } from "./roam.mjs";
 import { ensureTiles, hasModel, shellInputs } from "./houses.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { districtFrames } from "./district-frames.mjs";
@@ -102,6 +103,7 @@ async function fixture(plain = false, onlyRow) {
         neighbors,
         perimeters: streets.perimeters,
         parking: streets.parking,
+        courtWalls: s.courtView ? createWalls(B) : null,
         ordinary: standard(b),
         base: site.base,
         notes: await recordsFor(b, lot),
@@ -1688,14 +1690,19 @@ test("11 Hurley wraps the lobby and keeps the two surveyed units separate from t
 });
 
 test("51 Moulton faces its paved court and connects the stair and ramp at the same landing", () => {
-  const { nav, frames, s, shape, parking } = cases.get(12324);
+  const { nav, frames, s, shape, parking, courtWalls } = cases.get(12324);
   const fitted = checkLabFixtures(12324, 2, 1);
   assert.deepEqual(openEdges(fitted), openEdges(shape));
   assert.deepEqual([...cases].filter(([, c]) => c.s.courtView).map(([id]) => id), [12324]);
   const [x, y, e, n] = s.courtView;
   for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3])
     assert.ok(parking.some((rings) => insidePolygon(rings, 10 * (x + dx), 10 * (y + dy))));
-  assert.ok(nav.nearest(x, y));
+  const road = nav.sample(nav.nearest(x, y, { dx: e - x, dy: n - y }));
+  assert.equal(road.name, "Wilson Rd");
+  assert.equal(courtWalls.inside(x, y), false);
+  const back = rejoin(courtWalls, [x, y], road, 300);
+  assert.equal(back.foot, null);
+  assert.ok(back.feet > 10 && back.feet < 30);
   const [front, dock, side] = frames;
   const at = roofAt(front);
   const height = (a, b) => at((a - front.X) * front.u + (b - front.Y) * front.v,
@@ -1703,8 +1710,11 @@ test("51 Moulton faces its paved court and connects the stair and ramp at the sa
   assert.ok(!Number.isFinite(height(x, y)));
   assert.ok(Math.abs(height(e, n) - 14.93) < 0.01);
   for (const mode of [close, { fine: false, mobile: true, dist: 88 }]) {
-    const { boxes, panes, signs, columns } = trace(front, s, mode);
+    const { boxes, panes, signs, columns, aprons } = trace(front, s, mode);
     assert.deepEqual(signs.map((t) => t[5]), ["51"]);
+    assert.equal(aprons.filter((a) => a[3] === "bed").length, 2);
+    assert.equal(aprons.filter((a) => a[3] === "stripe").length, 11);
+    assert.ok(columns.some(([x, , d, , h]) => x === 26.83 && d === 19.21 && h > 12));
     assert.equal(panes.length, 4);
     assert.equal(trace(side, s, mode).panes.length, 2);
     assert.equal(trace(dock, s, mode).aprons.length, 2);
@@ -1739,7 +1749,9 @@ test("59 Moulton leaves the numbered entrance open and carries two six-fan banks
     assert.equal(trace(side, s, mode).panes.length, 7);
     assert.deepEqual(panes.slice(-3).map(([u]) => u), [55.319, 52.92, 57.83]);
     const ramp = forms.find(([, , , kind]) => kind === "plan");
-    const low = front.rise(76.914, 5.4) + 0.404;
+    const low = front.rise(76.914, 6.1) + 0.412;
+    const near = ramp[0][0][2], far = ramp[0][3][2];
+    assert.ok(near - far > 0.45 && ramp[0][2][2] - ramp[0][1][2] > 0.44);
     assert.deepEqual(ramp[0].map(([u, h]) => [u, +h.toFixed(4)]),
       [[59.25, 2.86], [59.25, 2.86], [76.914, +low.toFixed(4)], [76.914, +low.toFixed(4)]]);
     const banks = columns.filter(([, , , d]) => d === 3.11);
