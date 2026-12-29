@@ -85,8 +85,9 @@ can have unequal runs with both eaves at the same height. The original
 footprints stay fixed. A change to a recorded peak invalidates its fit.
 
 The fitted planes also set the height of the shadow under each roof
-edge. Five of the new gables keep the original peak height and take
-their lower eaves from the scan. At 91 Garden St (2105) the gable
+edge. Seven of the new gables keep the original peak height and take
+their lower eaves from the scan. Two of those seven (800 and 2865)
+have an offset ridge. At 91 Garden St (2105) the gable
 crosses three short wall runs.
 They share one spacing for the clapboards. The shading follows the
 two slopes to the peak instead of stopping at a different horizontal

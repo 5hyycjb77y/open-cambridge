@@ -14,7 +14,8 @@ export function clearYardDoors(inventory, shapes, yards) {
     const i=first+Number(key), record=inventory.records[i], tree=record?.[6];
     if (!tree?.yard || record[0]!==x || record[1]!==y ||
         shapes.rows[i]!==tree.row || tree.row.join()!==expected.join()) continue;
-    const row=tree.row.with(2,base);
+    const row=tree.row.slice();
+    row[2]=base;
     if (lower.length) row.splice(11,2,...lower);
     shapes.rows[i]=row;
   }
