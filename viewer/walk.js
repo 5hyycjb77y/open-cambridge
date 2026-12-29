@@ -2152,7 +2152,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
   const finished = !!plaza?.service_lanes;
   if (harvard) {
-    paveSquare(g, x, y, finished);
+    paveSquare(g, x, y, finished, !!finish);
     squareLamps(g, streets.lights);
   }
   if (plaza) pavePlaza(g, plaza, nextMats);
