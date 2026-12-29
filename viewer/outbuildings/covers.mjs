@@ -22,18 +22,31 @@ export function roofColor({sample},tint) {
 export function coverDetails(row,sample,batch,fine) {
   if (!sample?.[3]) return;
   const folded=new Color("#"+sample[0]).multiplyScalar(.56).getHex();
-  for (const [kind,e,n,az,width,depth,gx,gz,level,count,amount] of sample[3]) {
+  for (const [kind,e,n,az,width,depth,gx,gz,level,count,amount,rgb] of sample[3]) {
     const u=Math.sin(az/1000), v=-Math.cos(az/1000);
-    const {box}=batch.at(row,{X:e/10,Y:n/10,u,v});
+    const {box,shaft}=batch.at(row,{X:e/10,Y:n/10,u,v});
     const w=width/10, d=depth/10, z=level/100, a=gx/10000, c=gz/10000;
     const h=amount/100;
-    if (kind==="ribs") {
+    if (kind==="ribs" || kind==="seams") {
       if (!fine) continue;
       for (let i=0;i<count;i++) {
         const x=(i-(count-1)/2)*h;
-        box(x,z+a*x-.072,0,.097,.18,d,folded,a,c);
-        box(x,z+a*x+.105,0,.059,.025,d,0xabafa9,a,c,true);
+        if (kind==="seams") {
+          // The muted lines at 114 Reed have no bright raised cap.
+          // One low fold keeps them readable across both pitches.
+          box(x,z+a*x-.052,0,.166,.105,d,folded,a,c,true);
+        } else {
+          box(x,z+a*x-.072,0,.097,.18,d,folded,a,c);
+          box(x,z+a*x+.105,0,.059,.025,d,0xabafa9,a,c,true);
+        }
       }
+    } else if (kind==="band") {
+      // Read the two sides of a ridge independently. A single flat
+      // strip through their intersection would sink into the roof.
+      box(0,z-.04,0,w,h+.04,d,parseInt(rgb,16),a,c,true);
+    } else if (kind==="spot") {
+      // A round mark on a level roof. No inferred opening or light.
+      shaft(0,z-.045,0,w,h+.045,0x343432);
     } else if (kind==="coping") {
       box(0,z-.086,0,w,h+.086,d,0xb9b3a4,a,c);
     } else if (kind==="stack") {
