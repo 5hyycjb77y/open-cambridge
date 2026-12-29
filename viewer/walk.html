@@ -1393,8 +1393,24 @@
       #meet summary {white-space:nowrap;gap:7px;padding-inline:12px}
       #meet.connected summary {background:var(--pine);color:white}
       body.embed #meet {display:none}
-      @media(min-width:791px) and (max-width:1340px){#searchbox {flex-shrink:1;min-width:145px}}
-      @media(min-width:791px) and (max-width:1190px){#style {position:absolute;right:0;top:60px}}
+      #search {text-overflow:ellipsis}
+      @media(min-width:791px) and (max-width:1340px){
+        header,#toolbar {gap:6px}
+        #searchbox {flex-shrink:1;width:262px;min-width:145px}
+        #search {font-size:14px}
+        #meet summary:after {display:none}
+      }
+      @media(min-width:791px) and (max-width:1270px){#style {position:absolute;right:0;top:60px}}
+      @media(min-width:791px) and (max-width:940px){
+        #searchbox #atlas {font-size:0;padding-inline:9px}
+        #atlas:before {content:"←";font-size:16px}
+        #lightPicker #light {width:122px}
+        #lightPicker #light:after {display:none}
+      }
+      @media(min-width:791px) and (max-width:860px){
+        #search {font-size:13px;padding-inline:6px 2px}
+        header summary,#level button {padding-inline:6px}
+      }
       @media(max-width:790px){
         #meet {position:static;grid-column:1/5;grid-row:2;justify-self:center}
         #meet summary {font-size:13px;padding:0 10px}

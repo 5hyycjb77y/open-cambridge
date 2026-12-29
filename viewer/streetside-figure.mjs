@@ -208,6 +208,30 @@ function tailor(racing, distant = false) {
       }
     };
   }
+  // Cloth whose whole shape moves. `at` places each point from the waistband
+  // (ring 0) to the hem and once around the body. The normals follow it.
+  function cloth(col, rings, n) {
+    const start = p.length / 3;
+    for (let i = 0; i <= rings; i++) {
+      for (let j = 0; j < n; j++) vertex(0, 0, 0, col, i === rings ? 0.72 : 1);
+      if (i) join(start + i * n, start + (i - 1) * n, n);
+    }
+    return (at) => {
+      const pos = geometry.attributes.position.array, nor = geometry.attributes.normal.array;
+      const spot = (i, j) => 3 * (start + Math.min(rings, Math.max(0, i)) * n + ((j + n) % n));
+      for (let i = 0; i <= rings; i++) for (let j = 0; j < n; j++) {
+        const [x, y, z] = at(i, (tau * j) / n);
+        pos.set([x, y, -z], spot(i, j));
+      }
+      for (let i = 0; i <= rings; i++) for (let j = 0; j < n; j++) {
+        const [a, b, c, d] = [spot(i - 1, j), spot(i + 1, j), spot(i, j - 1), spot(i, j + 1)];
+        const [ux, uy, uz, vx, vy, vz] = [0, 1, 2].map((k) => pos[b + k] - pos[a + k])
+          .concat([0, 1, 2].map((k) => pos[d + k] - pos[c + k]));
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, size = Math.hypot(nx, ny, nz) || 1;
+        nor.set([nx / size, ny / size, nz / size], spot(i, j));
+      }
+    };
+  }
   function finish() {
     geometry.setAttribute("position", new T.Float32BufferAttribute(p, 3));
     geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
@@ -219,10 +243,10 @@ function tailor(racing, distant = false) {
     p.length = colors.length = idx.length = 0;
     return geometry;
   }
-  return { part, drape, form, bead, stitch, finish, hoop, fabric, bib };
+  return { part, drape, cloth, form, bead, stitch, finish, hoop, fabric, bib };
 }
 
-function bicycle(model, frame, detail, racing) {
+function bicycle(model, frame, detail, racing, fitted = false) {
   const { stitch, part, bead, hoop } = model;
   const radius = 1.103,
     wheels = [];
@@ -276,7 +300,11 @@ function bicycle(model, frame, detail, racing) {
   stitch(frame, axle, stem, 0.084);
   stitch(frame, [0, 2.28, 1.31], [0, 2.91, 1.15], 0.075);
   stitch(metal, seat, [0, 3.078, -0.61], 0.052);
-  bead(black, 0, 3.05, -0.56, 0.24, 0.109, 0.414, 8);
+  if (fitted) {
+    // A wide pad under the hips and a narrow nose between the thighs.
+    bead(black, 0, 3.075, -0.605, 0.235, 0.088, 0.235, 12);
+    stitch(black, [0, 3.078, -0.6], [0, 3.062, -0.09], 0.084, 9, 0.047);
+  } else bead(black, 0, 3.05, -0.56, 0.24, 0.109, 0.414, 8);
   for (const side of both) {
     const aft = [0.136 * side, radius, -1.84];
     stitch(frame, seat, aft, 0.038);
@@ -359,6 +387,40 @@ function bicycle(model, frame, detail, racing) {
   };
 }
 
+// A point on a skirt worn on the saddle, as [right, up, forward] from the hips.
+// Thighs only swing fore and aft, 0.346 ft either side of the frame. The front
+// is stretched over both of them, clear of their 0.2 ft radius. The sides hang
+// outside their widest point, and the back falls behind the saddle.
+function seatedSkirt(ring, around, [left, right], lean, waist) {
+  const side = cos(around), fore = sin(around), leg = 0.346, long = 1.1;
+  const mix = (a, b, t) => a + (b - a) * t, clamp = (t) => Math.min(1, Math.max(0, t));
+  // The trunk's own lean keeps the waistband inside the shirt.
+  const band = (y, wide, deep) => [wide * side, y * cos(lean) + deep * fore * sin(lean), -y * sin(lean) + deep * fore * cos(lean)];
+  if (!ring) return band(0.2, 0.9 * waist, 0.28);
+  const u = (ring - 1) / 9, t = u * long, flare = clamp(t / 0.22);
+  const r = mix(waist - leg, 0.255, flare * flare * (3 - 2 * flare)) + 0.035 * u;
+  // A point along each thigh and square to it, blended across the lap.
+  const thigh = (x, along, off) => {
+    const share = clamp(x * 2 + 0.5);
+    return [left, right].reduce(([y, f], a, i) => {
+      const k = i ? share : 1 - share;
+      return [y + k * (off * sin(a) - along * cos(a)), f + k * (along * sin(a) + off * cos(a))];
+    }, [0, 0]);
+  };
+  if (fore > -1e-6) {
+    const x = (leg + r) * side, out = Math.max(0, Math.abs(x) - leg);
+    return [x, ...thigh(x, t, Math.sqrt(Math.max(0, r * r - out * out)))];
+  }
+  // The hem runs from the knee, under the thigh, to a corner behind the saddle.
+  const back = Math.asin(-fore) / (Math.PI / 2), s = Math.sign(side) || 1;
+  const knee = thigh(s, long, 0), under = thigh(s, long - 0.05, -0.25), corner = [-0.53, -0.35], tail = [-0.6, -0.42];
+  const run = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+  const hem = back < 1 / 6 ? run(knee, under, back * 6) : back < 2 / 3 ? run(under, corner, back * 2 - 1 / 3) : run(corner, tail, back * 3 - 2);
+  const wide = back < 2 / 3 ? mix(leg + r, 0.43, back * 1.5) : 0.43 * cos((back - 2 / 3) * 1.5 * Math.PI);
+  const [x, y, f] = band(0.1, waist, 0.34);
+  return [mix(x, s * wide, clamp(u * (5 - 3.5 * back))), mix(y, hem[0], u), mix(f, hem[1], u) - 0.05 * back * sin(Math.PI * u)];
+}
+
 // `look` dresses one figure by choice (walker.mjs) in place of the seeded wardrobe.
 export function streetFigure(role, id, detail = true, distant = false, look = null) {
   const rng = sequence(id),
@@ -423,7 +485,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   const n = racing ? 22 : look ? 18 : detail ? 10 : 6,
     m = racing || look ? 12 : detail ? 7 : 4;
   const wheels = ride
-    ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing)
+    ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing, !!look)
     : null;
   const w = build * (jog ? 0.95 : 1),
     armX = look === beaver ? .64 : (ride ? 0.558 : 0.532) * w * shape.shoulder;
@@ -772,7 +834,9 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         }
     }
   });
-  const skirted = skirt
+  // On a bicycle the skirt lies over both thighs and falls behind the saddle.
+  const lap = skirt && ride ? model.cloth(pants, 10, 24) : null;
+  const skirted = skirt && !ride
     ? model.drape(() => form(pants, [
         [-1.12, 0.6 * w * shape.hip, 0.47, 0, 0.72],
         [-1.05, 0.605 * w * shape.hip, 0.475],
@@ -801,6 +865,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             m,
           ),
         );
+      else if (lap)
+        return form(face, [[-1.518, 0.143, 0.154, 0, 0.9], [-0.9, 0.183, 0.2], [-0.3, 0.19, 0.2], [-0.08, 0.13, 0.14], [0.05, 0.08, 0.09]], m);
       else
         form(
           skirt ? face : pants,
@@ -1147,6 +1213,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
     }
     skirted?.(hipY, hipF, Math.max(...thighs) + 0.04, Math.min(...thighs) - 0.04, twist);
+    lap?.((ring, around) => {
+      const [x, y, f] = seatedSkirt(ring, around, thighs, lean, 0.49 * w * shape.hip);
+      return [x, hipY + y, hipF + f];
+    });
     wheels?.(a, roll);
   }
   pose(0);

@@ -102,6 +102,32 @@ function contactShadow(T, group, bike) {
   return plane;
 }
 
+// The drone model already carries small red and green lamps. Give each a soft
+// glow that keeps a few pixels across at any range, in place of a larger bulb.
+const lamps = [[.894, -.02, -.806], [-.894, -.02, -.806], [.832, .05, .874], [-.832, .05, .874]];
+function beacons(T, parent) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext("2d"), glow = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  for (const [at, opacity] of [[0, 1], [.12, .85], [.3, .26], [.62, .07], [1, 0]]) glow.addColorStop(at, "rgba(255,255,255," + opacity + ")");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 64, 64);
+  const map = new T.CanvasTexture(canvas), plane = new T.PlaneGeometry(1, 1), spot = new T.Vector3();
+  const halos = lamps.map(([, , z]) => {
+    const halo = new T.Mesh(plane, new T.MeshBasicMaterial({ map, color: z < 0 ? 0xff5a46 : 0x5dff9a, fog: false,
+      transparent: true, depthWrite: false, toneMapped: false }));
+    parent.add(halo);
+    return halo;
+  });
+  return (craft, far, cam) => halos.forEach((halo, i) => {
+    halo.position.set(...lamps[i]).applyQuaternion(craft.quaternion).add(craft.position);
+    // Face the viewer, just ahead of the arm that carries the lamp.
+    halo.position.add(spot.copy(cam.position).sub(halo.position).setLength(.1));
+    halo.quaternion.copy(cam.quaternion);
+    halo.scale.setScalar(Math.max(.3, far * .011));
+  });
+}
+
 function avatar(T, city, p, ghost, standingHeight) {
   const group = new T.Group(), tag = document.createElement("span");
   tag.className = "meetTag";
@@ -111,14 +137,10 @@ function avatar(T, city, p, ghost, standingHeight) {
   if (p.mode === "drone") {
     const drone = T.droneModel(), normal = new T.Vector3(0, 1, 0);
     group.add(drone.group);
-    const lights = [-1, 1].map(() => mesh(T, group, new T.SphereGeometry(.22, 8, 6), gold));
-    pose = (q, time, far) => {
+    const shine = beacons(T, group), craft = drone.group.children[0];
+    pose = (q, time, far, dt, cam) => {
       drone.pose({ ...q, spin: time * 54 }, { floor: q.z - 200, normal, seat: false, night: .5 });
-      lights.forEach((lamp, i) => {
-        const offset = (i ? 1 : -1) * 1.05;
-        lamp.position.set(q.x + offset * Math.cos(q.yaw), q.z + .2, -q.y + offset * Math.sin(q.yaw));
-        lamp.scale.setScalar(Math.max(1, Math.min(7, far / 100)));
-      });
+      shine(craft, far, cam);
     };
   } else if (p.mode === "drive") {
     const car = T.commuteCar();
@@ -158,15 +180,15 @@ function avatar(T, city, p, ghost, standingHeight) {
   });
   return {
     key: p.mode + p.look, tag,
-    update(q, dt, now, far, ding, cityCamera) {
+    update(q, dt, now, far, ding, cam) {
       const height = p.mode === "drone" ? 0 : p.mode === "row" ? 2 : 4;
-      const clearance = Math.hypot(cityCamera.x - q.x, cityCamera.y - q.z - height, cityCamera.z + q.y);
+      const clearance = Math.hypot(cam.position.x - q.x, cam.position.y - q.z - height, cam.position.z + q.y);
       group.visible = far < 1400 && clearance > 2;
       tag.hidden = true;
       if (!group.visible) return;
       travelled += dt * Math.abs(q.speed);
       cycle = (cycle + dt * q.speed / strideLength(q.speed)) % 1;
-      pose(q, now / 1000, far, dt);
+      pose(q, now / 1000, far, dt, cam);
       const age = now - q.bellAt;
       if (!ghost && q.mode === "bike" && age >= 0 && age < 1100 && far < 240) {
         if (lastBell !== q.bellAt && q.bellAt - lastBell > 320) {
@@ -217,7 +239,7 @@ export function sceneLayer(T, { city, cam, standingHeight }, ding) {
       if (far > 1400 && !models.has(id)) continue;
       if (!models.has(id)) models.set(id, avatar(T, city, p, id === "ghost", standingHeight));
       const model = models.get(id);
-      model.update(p, dt, now, far, ding, cam.position);
+      model.update(p, dt, now, far, ding, cam);
       if (p.mode === "row" && far < 1400) boats.push({
         id: boats.length, type: "4x", x: p.x, y: p.y, level: p.z, heading: p.yaw, phase: (now / 2700) % 1,
         club: { blade: "riverside", kit: 0x23379b, legs: 0x1a2140, hull: 0xf3f3ef },

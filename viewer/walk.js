@@ -16,7 +16,7 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
 import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
-import { RANGE, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
+import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
 import { createFooting } from "./walker-footing.mjs";
@@ -37,7 +37,7 @@ import { studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, farDensity, farReach } from "./walk-visibility.mjs";
+import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, ridingReach, aimAhead, farDensity, farReach } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
@@ -103,7 +103,7 @@ import {
   stepBike,
   treadPath,
 } from "./bike.mjs";
-import { finishNow, runSlices } from "./slices.mjs";
+import { finishNow, resumeSoon, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { riverBank, nearBasin } from "./river-level.mjs";
@@ -549,25 +549,29 @@ const meetModule = "../viewer/walk-multiplayer.js?v=20261229";
 const invite = new URLSearchParams(location.search);
 let meetup, meetLoading;
 function loadMeetup() {
-  const { Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, SphereGeometry, TorusGeometry, MeshBasicMaterial, MeshLambertMaterial, Vector3, DoubleSide } = T;
+  const { Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, TorusGeometry, MeshBasicMaterial, MeshLambertMaterial, Vector3, DoubleSide } = T;
   meetLoading ??= import(meetModule).then(m => {
-    meetup = m.walkMultiplayer({ Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, SphereGeometry, TorusGeometry,
+    meetup = m.walkMultiplayer({ Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, TorusGeometry,
       MeshBasicMaterial,
       MeshLambertMaterial, Vector3, DoubleSide, streetFigure, droneModel, commuteCar, crewFleet, beaver },
     { city, cam, invite, notice, standingHeight, read: () => ({ ...at(), state, ride, bike, walker, motion, costumed,
       input: bikeInput(held), lift: chasing() ? footing.lift : 0 }),
       go({ x, y, z, mode, yaw }) {
+        // A forced rebuild can freeze the page for 20 seconds and drop it from the
+        // room. Load in slices, as riding does, and keep a block already here.
+        const reload = !!localView || state.roof || !!network.mode || !!utilities.mode || building || cleared >= 0;
         getOut();
         toStreet(false);
         setBike(false, false);
         setWalkerView("third", false);
-        const ready = goPoint(x, y, { stop: { focus: [x, y], yaw, tilt: .06 } });
+        const ready = goPoint(x, y, { reload, stop: { focus: [x, y], yaw, tilt: .06 } });
         if (mode === "bike") setBike(true, false);
         state.yaw = yaw;
         if (mode === "drone") {
           flyOff(false);
           Object.assign(ride.craft, { x, y, z, rise: null, home: [x, y] });
           ride.pose.at = [x, y];
+          advanceDrone(0);
         }
         canvas.focus({ preventScroll: true });
         dirty = true;
@@ -1939,10 +1943,17 @@ function blockTrees(x, y) {
   return ordered;
 }
 // A commute loads the road ahead of it. Everything else loads around the camera.
-const loadCenter = () => (ride?.trip && ride.center) || blockCenter(at());
+let buildSeconds = 8; // how long the last block took while the visitor kept moving
+const riding = () => bikeActive() || !!ride?.drone;
+function loadCenter() {
+  const s = at(), d = ride?.craft;
+  if (ride?.trip && ride.center) return ride.center;
+  if (!riding()) return blockCenter(s);
+  return aimAhead([s.x, s.y], d ? [d.vx, d.vy] : [bike.speed * Math.sin(state.yaw), bike.speed * Math.cos(state.yaw)], buildSeconds);
+}
 async function loadBlock(force = false) {
   const center = loadCenter();
-  if (!force && !needsBlock(center, anchor, pendingCenter)) return;
+  if (!force && !needsBlock(center, anchor, pendingCenter, riding() ? ridingReach : undefined)) return;
   retiring.flush();
   pendingCenter = center;
   const [x, y] = center;
@@ -2046,8 +2057,10 @@ async function buildBlock(seq, x, y, force) {
   const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group() };
   const steps = assembleBlockSteps(seq, x, y, force, bank, records === carleton, missing, records, stage, standing);
   try {
+    const began = performance.now();
     if (force) finishNow(steps);
-    else await runSlices(steps, () => seq === stamp);
+    else await runSlices(steps, () => seq === stamp, riding() ? resumeSoon : undefined, riding() ? 8 : undefined);
+    if (!force && seq === stamp) buildSeconds = Math.min(20, (performance.now() - began) / 1000);
   } finally {
     if (stage.g !== ground) {
       stage.district?.dispose();
@@ -2132,7 +2145,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const [e, n] = mitWorld(u, v);
     if (Math.hypot(e - x, n - y) < 1050) points.push([e, -n, h]);
   });
-  const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap([x, y], canopy.center);
+  // Trees follow the visitor. A block aimed ahead of a rider must not move them.
+  const crowns = riding() ? blockCenter(at()) : [x, y];
+  const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap(crowns, canopy.center);
   const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700);
   if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y, stride);
   courtPlantings(frontages, {
@@ -2397,7 +2412,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     // Keep Harvard Plaza independent of the supplemental campus trees.
     // The measured inventory has its own overlapping cells.
     for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
-    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer, !canopy);
+    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, ...crowns, terrain, force ? null : renderer, !canopy);
     yield;
     if (along) {
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
@@ -3446,6 +3461,7 @@ function refreshHUD(s) {
   lastUI = now;
   pendingHUD = null;
 }
+let drawnAt;
 function draw() {
   const orbit = domeOrbit() && !localView;
   if (!state.roof || state.plain || focusB !== domeStop.focus) exhibit = null;
@@ -3472,8 +3488,11 @@ function draw() {
     return;
   }
   // A ride, a trip change, or a return to the sidewalk can jump miles.
-  // Never render the new camera against the previous neighborhood.
-  if (pendingCenter && ground && outsideOverlap(blockCenter(at()), anchor)) return;
+  // Never render the new camera against the previous neighborhood. Someone who
+  // rides past the edge has not jumped, so their picture keeps moving.
+  const here = blockCenter(at()), jumped = outsideOverlap(here, anchor) && outsideOverlap(here, drawnAt ?? anchor);
+  if (pendingCenter && ground && jumped) return;
+  if (!jumped) drawnAt = here;
   if (utilities.mode&&!utilities.valid(at())) setUnderground("");
   const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
@@ -3762,6 +3781,7 @@ const thirdPerson = () => walker.view === "third" && onFoot();
 const cycling = () => bikeActive() && !embedded && !utilities?.mode && !network?.mode;
 const cameraReach = (...line) => Math.min(walls.reach(...line), state.plain ? 1 : trunks(...line));
 const chasing = () => walker.view === "third" && (onFoot() || cycling());
+let shoulder = SHOULDER;
 function followWalker(s) {
   const trip = ride?.trip, front = trip ? ride.pose.heading : state.yaw;
   motion = stepMotion(motion, { ...s, yaw: front, dt: 0 });
@@ -3773,13 +3793,17 @@ function followWalker(s) {
   const sheet = wardrobe && innerWidth < 791;
   if (trip) motion = { ...motion, px: s.x, py: s.y }; // sped up, a trailing camera would fall behind
   motion = trail(motion, { height: base + lift, inside: walls.inside, dt: walkerDt });
+  // Gates and the race line are centered, so the rider is too. Ease across.
+  const side = document.body.dataset.racing ? 0 : SHOULDER, off = (shoulder - side) * Math.exp(-4 * walkerDt);
+  shoulder = Math.abs(off) < .01 ? side : side + off;
   const view = followCamera(motion, {
+    side: shoulder,
     x: motion.px, y: motion.py, yaw, tilt: trip ? clamp(5 * rad - ride.elevation, -1.05, 1.32) : state.tilt, reach: cameraReach, dt: walkerDt,
     range: wardrobe ? (sheet ? 11 : 8.5) : RANGE * (trip ? ride.zoom : walkerZoom) * (riding ? 1.2 : 1),
   });
   walkerDt = 0;
   motion = { ...motion, range: view.range };
-  cameraSettling = view.settling || motion.trailing || footing.settling;
+  cameraSettling = view.settling || motion.trailing || footing.settling || shoulder !== side;
   const eye = Math.max(motion.eye + view.height, standingHeight(view.x, view.y) + 1.4);
   cam.position.set(view.x, eye, -view.y);
   cam.lookAt(view.x + Math.sin(yaw), eye + Math.tan(view.tilt), -view.y - Math.cos(yaw));
@@ -4460,6 +4484,7 @@ function frame() {
   tickCars(dt);
   tickQuad(dt);
   if (!ride?.drone || !meetup?.waiting) advanceRide(dt);
+  if (riding() && needsBlock(loadCenter(), anchor, pendingCenter, ridingReach)) loadBlock().catch(error);
   if (bikes?.visible && !localView) {
     const s = at();
     if (bikes.update(s.x, s.y)) {
@@ -4725,7 +4750,7 @@ function approach(x, y, street) {
   if (nav.sample(pos2).name === q.name) pos = pos2;
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
-async function goPoint(x, y, { address = "", building, riverbend = false, stop, transitStop = false } = {}) {
+async function goPoint(x, y, { address = "", building, riverbend = false, stop, transitStop = false, reload = true } = {}) {
   getOut();
   if (!transitStop) trips?.close();
   else {
@@ -4779,7 +4804,7 @@ async function goPoint(x, y, { address = "", building, riverbend = false, stop, 
   showMode();
   if (stop === domeStop && timeMachine.active) timeMachine.collapse();
   if (!riverbend && !stop) history.replaceState(null, "", viewLink(point, state));
-  await loadBlock(true);
+  await loadBlock(reload);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
   if (!riverbend && !stop && !transitStop) {

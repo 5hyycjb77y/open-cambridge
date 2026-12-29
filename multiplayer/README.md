@@ -56,14 +56,16 @@ has a course, id, creation time, absolute start (zero while staging), and
 ordered elapsed splits in milliseconds. Departures send a leave flag. Peers
 expire from the view after eight seconds without a pose.
 
-Each room allows 24 participants. Each sender is limited to 30 messages per
-rolling second and 512 bytes per update. No free text, accounts, recorded
-routes or persistent room records go to the server. Poses include the chosen
-nickname, appearance, in-game location, gestures and race progress. The relay
-does not log them. As with any WebSocket endpoint the host can see connection
-metadata and payloads. Treat the slug as shareable. Anyone with it and the
-endpoint can join, see positions and initiate a race. Times are client
-reported. The relay provides no anti-cheat or private access control.
+Each room allows 24 participants. The relay forwards at most 30 messages per
+rolling second from each sender and skips the rest, so a stalled connection can
+catch up. It disconnects anyone who keeps flooding or sends over 512 bytes. No
+free text, accounts, recorded routes or persistent room records go to the
+server. Poses include the chosen nickname, appearance, in-game location,
+gestures and race progress. The relay does not log them. As with any WebSocket
+endpoint the host can see connection metadata and payloads. Treat the slug as
+shareable. Anyone with it and the endpoint can join, see positions and initiate
+a race. Times are client reported. The relay provides no anti-cheat or private
+access control.
 
 The caps are per room and socket. Before promoting a public endpoint, consider
 origin restrictions, abuse controls and a usage budget. A full room at

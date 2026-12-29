@@ -82,13 +82,17 @@ export function interpolate(a, b, t) {
 }
 
 export class Peers extends Map {
+  gone = new Set();
   prune(now) {
     for (const [id, peer] of this) if (now - peer.at >= STALE) this.delete(id);
   }
   receive(raw, now) {
     const p = decode(raw, now);
     if (!p) return;
-    if (p.leave) return this.delete(p.id);
+    if (p.leave) {
+      if (this.delete(p.id)) this.gone.add(p.id);
+      return;
+    }
     let peer = this.get(p.id);
     if (!peer && this.size >= LIMIT - 1) return;
     peer ??= { times: [], samples: [] };
@@ -98,6 +102,11 @@ export class Peers extends Map {
     peer.samples.push({ at: now, p });
     if (peer.samples.length > 6) peer.samples.shift();
     this.set(p.id, peer);
+  }
+  // A page can freeze past its expiry while it loads the course. Hold the
+  // start for every guest who was here, unless they left the room.
+  ready(guests, race) {
+    return [...guests, ...this.keys()].every(id => this.gone.has(id) || this.get(id)?.latest.race?.id === race);
   }
   sample(id, now) {
     const history = this.get(id).samples, target = now - 80;
@@ -140,9 +149,8 @@ function localRoom(room, receive, status) {
   };
 }
 
-function socketRoom(url, room, id, receive, status, clock) {
-  url.search = new URLSearchParams({ room, id });
-  let socket, closed = false, retry, delay = 1000, local;
+function socketRoom(url, room, identity, receive, status, clock) {
+  let socket, closed = false, retry, delay = 1000, local, joined = false;
   function reconnect() {
     if (closed) return;
     local ??= localRoom(room, receive, (s, failed) => status(failed ? s : "Local only. Retrying relay", failed));
@@ -151,6 +159,7 @@ function socketRoom(url, room, id, receive, status, clock) {
   }
   function connect() {
     const sent = Date.now();
+    url.search = new URLSearchParams({ room, id: identity() });
     try { socket = new WebSocket(url); } catch { return reconnect(); }
     const timer = setTimeout(() => socket.close(), 7000);
     socket.onopen = () => clearTimeout(timer);
@@ -163,13 +172,17 @@ function socketRoom(url, room, id, receive, status, clock) {
         local?.close();
         local = null;
         delay = 1000;
+        joined = true;
         status("Connected to " + url.host);
       } else receive(e.data);
     };
     socket.onclose = e => {
       clearTimeout(timer);
       if (closed) return;
-      if (e.code === 4001 || e.code === 1008) return status("Room full or connection refused", true);
+      // After a network change the relay can still hold the old connection.
+      // Take a new seat and let the old one expire.
+      if (e.code === 4001 && joined) identity(true);
+      else if (e.code === 4001 || e.code === 1008) return status("Room full or connection refused", true);
       reconnect();
     };
   }
@@ -189,9 +202,16 @@ export function join({ room, relay, read, status, id = newId() }) {
   let offset = 0, closed = false;
   const now = () => Date.now() + offset;
   const receive = raw => { if (!closed) peers.receive(raw, now()); };
+  function identity(renew) {
+    if (renew) {
+      link.send(JSON.stringify({ id, leave: true }));
+      id = newId();
+    }
+    return id;
+  }
   const url = relay && relayURL(relay);
   if (relay && !url) throw Error("Check relay address");
-  const link = url ? socketRoom(url, room, id, receive, status, n => { offset = n; })
+  const link = url ? socketRoom(url, room, identity, receive, status, n => { offset = n; })
     : localRoom(room, receive, status);
   const timer = setInterval(() => {
     peers.prune(now());
@@ -199,7 +219,8 @@ export function join({ room, relay, read, status, id = newId() }) {
     if (p) link.send(encode({ ...p, id }));
   }, STEP);
   return {
-    peers, id, now,
+    peers, now,
+    get id() { return id; },
     close() {
       if (closed) return;
       closed = true;

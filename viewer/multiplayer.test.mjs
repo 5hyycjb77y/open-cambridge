@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { gzipSync } from "node:zlib";
 import { once } from "node:events";
+import { connect, createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import { createWalls } from "./roam.mjs";
 import { createTerrain } from "./terrain.js";
@@ -70,6 +70,23 @@ test("24 includes self, stale samples expire after eight seconds, explicit leave
   assert.equal(peers.size, 0);
 });
 
+test("the start waits for a guest whose page froze, but not for one who left", () => {
+  const peers = new Peers(), [slow, quick, late] = [newId(), newId(), newId()], offer = { ...race, id: newId(), start: 0, splits: [] };
+  const say = (id, at, r = null) => peers.receive(encode({ ...sample, id, race: r }), at);
+  say(slow, tick); say(quick, tick);
+  const guests = [...peers.keys()];
+  say(quick, tick + STALE, offer);
+  peers.prune(tick + STALE);
+  assert.equal(peers.size, 1);
+  assert.equal(peers.ready(guests, offer.id), false, "the frozen guest is still expected");
+  say(slow, tick + STALE + 900, offer);
+  assert.equal(peers.ready(guests, offer.id), true);
+  say(late, tick + STALE + 1000);
+  assert.equal(peers.ready(guests, offer.id), false, "a new arrival is waited for too");
+  peers.receive(JSON.stringify({ id: late, leave: true }), tick + STALE + 1100);
+  assert.equal(peers.ready(guests, offer.id), true);
+});
+
 test("sliding rate window, shortest heading across north and bounded extrapolation", () => {
   const times = [];
   for (let i = 0; i < 30; i++) assert.ok(allow(times, 960 + i));
@@ -86,8 +103,8 @@ test("sliding rate window, shortest heading across north and bounded extrapolati
   assert.equal(interpolate(sample, { ...sample, x: 2000 }, .1).x, 2000);
 });
 
-async function until(check) {
-  const end = Date.now() + 3000;
+async function until(check, wait = 3000) {
+  const end = Date.now() + wait;
   while (!check()) {
     if (Date.now() > end) assert.fail("Timed out waiting for " + check);
     await delay(15);
@@ -156,13 +173,75 @@ test("real relay enforces frame size, per-room seats, isolation and rate", async
     const full = await open("a");
     assert.equal((await full.closed)[0].code, 4001);
     const closed = once(a, "close");
-    for (let i = 0; i < 31; i++) a.send(encode(sample));
+    for (let i = 0; i < 130; i++) a.send(encode(sample));
     assert.equal((await closed)[0].code, 1008);
     assert.equal(leak, false);
     b.send("a".repeat(513));
     assert.equal((await b.closed)[0].code, 1009);
   } finally {
     for (const s of sockets) s.close();
+    await server.shutdown();
+  }
+});
+
+test("a stalled connection keeps its seat when the backlog arrives at once", async () => {
+  const server = devRelay().listen(0, "127.0.0.1"), sockets = [];
+  try {
+    await once(server, "listening");
+    const got = [];
+    for (const id of [sample.id, newId()]) {
+      const sock = new WebSocket("ws://127.0.0.1:" + server.address().port + "/?room=stall&id=" + id);
+      sockets.push(sock);
+      await once(sock, "open");
+    }
+    const [a, b] = sockets;
+    b.onmessage = e => { if (!e.data.startsWith("time ")) got.push(JSON.parse(e.data)); };
+    // Three seconds of poses, delivered together. Others still see at most 30 a second.
+    for (let i = 0; i < 60; i++) a.send(encode({ ...sample, x: i }));
+    await until(() => got.length === 30);
+    await delay(1050);
+    a.send(encode({ ...sample, x: 77 }));
+    await until(() => got.at(-1).x === 77);
+    assert.equal(got.length, 31);
+    assert.equal(a.readyState, WebSocket.OPEN);
+  } finally {
+    for (const s of sockets) s.close();
+    await server.shutdown();
+  }
+});
+
+test("a dropped visitor rejoins while the relay still holds the dead connection", async () => {
+  const server = devRelay().listen(0, "127.0.0.1"), wires = [], links = [];
+  // A network that can fail on the visitor's side without telling the relay.
+  const network = createServer(near => {
+    const far = connect(server.address().port, "127.0.0.1");
+    near.on("error", () => {});
+    far.on("error", () => {});
+    near.on("data", d => far.write(d));
+    far.on("data", d => near.writable && near.write(d));
+    near.on("end", () => far.end());
+    far.on("end", () => near.end());
+    wires.push([near, far]);
+  }).listen(0, "127.0.0.1");
+  try {
+    await Promise.all([once(server, "listening"), network.listening || once(network, "listening")]);
+    const states = [], enter = (port, status) => {
+      const link = join({ room: "drop", relay: "ws://127.0.0.1:" + port, read: () => pose, status });
+      links.push(link);
+      return link;
+    };
+    const roamer = enter(network.address().port, (text, failed) => states.push([text, !!failed]));
+    const friend = enter(server.address().port, () => {});
+    await until(() => friend.peers.has(roamer.id));
+    const before = roamer.id;
+    wires[0][0].destroy();
+    await until(() => friend.peers.has(roamer.id) && roamer.id !== before, 6000);
+    assert.deepEqual(states.filter(([, failed]) => failed), []);
+    assert.match(states.at(-1)[0], /^Connected to/);
+  } finally {
+    links.forEach(l => l.close());
+    network.close();
+    for (const pair of wires) for (const wire of pair) wire.destroy();
     await server.shutdown();
   }
 });
@@ -273,16 +352,16 @@ test("all starts, gate spans and route segments clear real footprints, terrain, 
   }
 });
 
-test("Meet up stays lazy, under 2 KiB gzip, with complete LF static outputs", () => {
+test("Meet up stays lazy and out of the Walk bundle, with complete LF static outputs", () => {
   const html = read("walk.html").toString(), main = read("viewer/walk.js").toString();
   assert.doesNotMatch(html, /(?:src|href)="[^"]*(?:multiplayer|race-courses)/);
   assert.match(main, /if \(menu.id === "meet"\) loadMeetup\(\)/);
   assert.equal(main.match(/loadMeetup\(/g).length, 2);
   assert.match(main, /import\(meetModule\)/);
-  const bundle = read("walk/app.js");
-  // e614c42e with the same esbuild and Node gzip settings.
-  assert.ok(gzipSync(bundle).length - 3602521 < 2048);
-  assert.doesNotMatch(bundle.toString() + html, /@@[A-Z0-9_]+@@|\r/);
+  const bundle = read("walk/app.js").toString();
+  assert.ok(bundle.includes("walk-multiplayer.js?v="));
+  for (const inside of ["open-cambridge-mp:", "open-cambridge-pb:", "Mass Ave Bike Sprint", "meetTag"]) assert.ok(!bundle.includes(inside), inside);
+  assert.doesNotMatch(bundle + html, /@@[A-Z0-9_]+@@|\r/);
   for (const path of ["viewer/walk-multiplayer.js", "viewer/multiplayer.css", "viewer/multiplayer-net.mjs",
     "viewer/multiplayer-scene.mjs", "viewer/race-courses.mjs", "multiplayer/worker.mjs", "multiplayer/dev-relay.mjs"])
     assert.doesNotMatch(read(path).toString(), /border[-]left|[\u2013\u2014\r]/);

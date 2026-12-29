@@ -81,8 +81,8 @@ export function devRelay() {
     });
     const consume = receive(socket, raw => {
       const data = message(user, raw);
-      if (!data) return close(1008);
-      broadcast(data);
+      if (data === null) return close(1008);
+      if (data) broadcast(data);
     }, close);
     socket.on("data", consume);
     consume(head);

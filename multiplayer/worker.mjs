@@ -4,11 +4,15 @@ import { allow, decode, LIMIT, roomName, validId } from "../viewer/multiplayer-n
 export function member(url) {
   const { searchParams } = new URL(url);
   const room = searchParams.get("room"), id = searchParams.get("id");
-  return room && roomName(room) === room && validId(id) ? { room, id, times: [] } : null;
+  return room && roomName(room) === room && validId(id) ? { room, id, times: [], dropped: 0 } : null;
 }
 
+// Returns the frame to forward, "" to skip it, or null to refuse the sender.
+// A stalled connection delivers its backlog all at once. Skip what is over the
+// limit and only refuse someone who keeps flooding.
 export function message(user, raw, now = Date.now()) {
-  if (!allow(user.times, now)) return null;
+  if (!allow(user.times, now)) return ++user.dropped > 90 ? null : "";
+  user.dropped = 0;
   const frame = decode(raw, now);
   if (!frame || frame.id !== user.id) return null;
   return JSON.stringify(frame);
@@ -50,9 +54,9 @@ export class Room {
   webSocketMessage(socket, raw) {
     const user = socket.deserializeAttachment();
     const data = message(user, raw);
-    if (!data) return socket.close(1008, "Invalid update");
+    if (data === null) return socket.close(1008, "Invalid update");
     socket.serializeAttachment(user);
-    this.sendOthers(socket, data);
+    if (data) this.sendOthers(socket, data);
   }
   webSocketClose(socket) {
     const { id } = socket.deserializeAttachment();

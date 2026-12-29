@@ -162,10 +162,13 @@ export function walkMultiplayer(T, api) {
         if (!p) return;
         stop();
         meet.open = false;
-        // Approach from behind so the friend is visible immediately.
-        const go = { ...p, x: p.x - 12 * Math.sin(p.yaw), y: p.y - 12 * Math.cos(p.yaw) };
+        // Arrive behind and a step to the side, so your own body does not hide the friend.
+        const dx = Math.sin(p.yaw), dy = Math.cos(p.yaw);
+        const go = { ...p, x: p.x - 12 * dx - 4 * dy, y: p.y - 12 * dy + 4 * dx };
         if (p.mode === "row") Object.assign(go, { mode: "drone", z: p.z + 24 });
-        api.go(go).catch(() => notice("Could not reach this location."));
+        // The old street stays on screen until the new one is built.
+        notice("Going to " + p.name, 30000);
+        api.go(go).then(() => notice("You are with " + p.name, 1500)).catch(() => notice("Could not reach this location."));
       }));
       rows.append(row);
     }
@@ -231,6 +234,7 @@ export function walkMultiplayer(T, api) {
   function stop() {
     run = null;
     layer.clear();
+    delete document.body.dataset.racing;
     dirty = true;
     $("meetHud").hidden = $("meetCount").hidden = $("meetFinish").hidden = true;
     if (!link && audio) { audio.close().catch(() => {}); audio = null; }
@@ -242,15 +246,19 @@ export function walkMultiplayer(T, api) {
     soundOn();
     meet.open = false;
     const race = offered ? { ...offered, splits: [] } : { id: newId(), course: c.id, created: now(), start: 0, splits: [] };
-    const current = run = { c, race, solo, host: !offered, best: loadBest(c), ready: false, frames: [], entrants: new Map() };
+    const current = run = { c, race, solo, host: !offered, best: loadBest(c), ready: false, frames: [], entrants: new Map(),
+      guests: [...link?.peers.keys() ?? []] };
     ignored.add(race.id);
     $("notice").hidden = true;
+    // Phones clear everything but the race line and the controls.
+    document.body.dataset.racing = c.mode;
     $("meetHud").hidden = false;
+    $("meetHud").className = "";
     put("meetGate", c.title);
     for (const id of ["meetClock", "meetHeight", "meetPlace", "meetSplit"]) put(id, "");
     $("meetArrow").hidden = true;
     const start = solo ? c.start : gridStart(c, [link.id, ...link.peers.keys()], link.id);
-    api.go(start).then(() => {
+    api.go(start).then(steady).then(() => {
       if (run !== current) return;
       current.ready = true;
       current.prev = here();
@@ -259,6 +267,21 @@ export function walkMultiplayer(T, api) {
       if (run === current) { stop(); notice("Could not load the course."); }
     });
   }
+
+  // A new place can stall for seconds as it first draws. Count down only once
+  // frames are steady, so nobody loses the start. A hidden tab stops waiting.
+  const steady = () => new Promise(done => {
+    let last = performance.now(), calm = 0;
+    const limit = setTimeout(done, 8000);
+    requestAnimationFrame(function check() {
+      const t = performance.now();
+      calm = t - last < 250 ? calm + 1 : 0;
+      last = t;
+      if (calm < 6) return requestAnimationFrame(check);
+      clearTimeout(limit);
+      done();
+    });
+  });
 
   // The host waits for loaded scenes, then publishes one absolute start.
   // Repeat it in every pose, so missed updates never lose the countdown.
@@ -274,10 +297,10 @@ export function walkMultiplayer(T, api) {
       begin(courseById(r.course), false, r);
     }
     if (!run || run.done) return;
-    const { race, ready, host, solo } = run;
+    const { race, ready, host, solo, guests } = run;
     if (!race.start && ready) {
       if (host) {
-        if (solo || t - race.created > 15000 || peers.every(p => p.race?.id === race.id)) race.start = t + 3200;
+        if (solo || t - race.created > 30000 || link.peers.ready(guests, race.id)) race.start = t + 3200;
       } else {
         const start = peers.find(p => p.race?.id === race.id && p.race.start)?.race.start;
         if (start) race.start = start;
@@ -318,6 +341,7 @@ export function walkMultiplayer(T, api) {
     if (!run.done) {
       run.done = true;
       layer.showGate(null);
+      delete document.body.dataset.racing;
       $("meetHud").hidden = $("meetCount").hidden = true;
       $("meetFinish").hidden = false;
       put("meetTitle", c.title);
@@ -325,8 +349,12 @@ export function walkMultiplayer(T, api) {
       put("meetBest", saved === null ? "Could not save this run." : saved ? "New personal best" :
         "Personal best " + time(loadBest(c)?.splits.at(-1) ?? race.splits.at(-1)));
     }
-    const lines = ranked.map(p => p.name + " · " + (p.race.splits.length === c.gates.length
-      ? time(p.race.splits.at(-1)) : p.race.splits.length + "/" + c.gates.length + " gates"));
+    const first = ranked[0].race.splits.at(-1);
+    const lines = ranked.map((p, i) => {
+      const { splits } = p.race, end = splits.at(-1);
+      if (splits.length < c.gates.length) return p.name + " · " + splits.length + "/" + c.gates.length + " gates";
+      return p.name + " · " + time(end) + (i ? " · " + delta(end - first) : "");
+    });
     if (run.board !== lines.join("|")) {
       run.board = lines.join("|");
       $("meetBoard").replaceChildren(...lines.map(line => make("li", line)));
@@ -345,8 +373,11 @@ export function walkMultiplayer(T, api) {
       stop();
       return notice("Race ended. Return to the start to try again.");
     }
-    if (elapsed < 850) {
+    // Time Go! from the first frame after the start, so a slow one still shows it.
+    if (elapsed >= 0) run.went ??= t;
+    if (!run.went || t - run.went < 650) {
       $("meetCount").hidden = false;
+      $("meetCount").classList.toggle("go", elapsed >= 0);
       put("meetCount", elapsed < 0 ? String(Math.min(3, Math.ceil(-elapsed / 1000))) : "Go!");
     } else $("meetCount").hidden = true;
     if (elapsed >= 0) {
@@ -365,10 +396,11 @@ export function walkMultiplayer(T, api) {
     order(p);
     const i = splits.length, gate = c.gates[i];
     layer.showGate(c, i);
+    $("meetHud").className = solo && !best ? "live" : "live rivals";
     put("meetGate", "Gate " + (i + 1) + "/" + c.gates.length);
     put("meetClock", time(Math.max(0, elapsed)));
     const height = gate.z - p.z;
-    put("meetHeight", Math.abs(height) > 8 ? (height > 0 ? "+" : "") + Math.round(height) + " ft" : "");
+    put("meetHeight", c.mode === "drone" ? (height > 0 ? "+" : "") + Math.round(height) + " ft" : "");
     $("meetArrow").hidden = false;
     $("meetArrow").style.transform = "rotate(" + (Math.atan2(gate.x - p.x, gate.y - p.y) - p.yaw) + "rad)";
     $("meetArrow").title = Math.round(distance(p, gate)) + " ft";

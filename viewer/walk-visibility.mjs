@@ -100,11 +100,20 @@ export function streetShadows(group) {
 // The active block covers a full stride plus overlap. A distant transit
 // report can land well outside it. Hold the last frame while assembling
 // that destination, but do not restart the job for every small GPS change.
-export function outsideOverlap([x, y], center) {
-  return Math.hypot(x - center[0], y - center[1]) > 2 * stride;
+export function outsideOverlap([x, y], center, reach = 2 * stride) {
+  return Math.hypot(x - center[0], y - center[1]) > reach;
 }
-export function needsBlock(point, anchor, pending) {
-  if (pending) return outsideOverlap(point, pending);
+// A sprinting bike or a drone outruns a block while it builds. Finish that one
+// and then catch up. Starting again each time would never publish any.
+export const ridingReach = 8 * stride;
+// Aim the next block where they will be when it is ready, within the detail
+// that the current one already shows.
+export function aimAhead([x, y], [vx, vy], seconds) {
+  const pace = Math.hypot(vx, vy), lead = Math.min(2 * stride, pace * seconds);
+  return pace ? [x + vx / pace * lead, y + vy / pace * lead] : [x, y];
+}
+export function needsBlock(point, anchor, pending, reach) {
+  if (pending) return outsideOverlap(point, pending, reach);
   return Math.hypot(point[0] - anchor[0], point[1] - anchor[1]) >= stride;
 }
 
