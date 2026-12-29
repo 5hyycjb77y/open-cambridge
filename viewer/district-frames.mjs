@@ -1,24 +1,16 @@
 // Fit an illustration to vertical faces of one existing Walk solid. Local east,
 // north, height and drawing dimensions are all in US survey feet.
 import { streetDirection } from "./entry.js";
+import { insidePolygon } from "./footprint.mjs";
 
-export function insideRing(r, x, y) {
-  let hit = false;
-  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
-    if (r[i + 1] > y !== r[j + 1] > y && x < r[i] + ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]))
-      hit = !hit;
-  }
-  return hit;
-}
+export { insideRing } from "./footprint.mjs";
 
 export function wallDirection(b, X, Y, nx, ny, w, inset) {
   if (!b[3]?.length) return;
-  const test = (s, t) =>
-    b[3].some((poly) => {
-      const x = (X + nx * t + ny * s) * 10,
-        y = (Y + ny * t - nx * s) * 10;
-      return insideRing(poly[0], x, y) && !poly.slice(1).some((r) => insideRing(r, x, y));
-    });
+  const test = (s, t) => {
+    const x = (X + nx * t + ny * s) * 10, y = (Y + ny * t - nx * s) * 10;
+    return b[3].some(poly => insidePolygon(poly, x, y));
+  };
   // Footprints and roof models can be from different years. A centre sample
   // alone can land inside a porch. Never guess which side of an interior
   // partition to draw on when none of the samples identifies an outside.
@@ -49,13 +41,7 @@ export function openWallRuns(b, f, near) {
   }
   function blocked(d, offset) {
     const x = 10 * (X + u * d + v * offset), y = 10 * (Y + v * d - u * offset);
-    for (const polygon of polygons) {
-      if (!insideRing(polygon[0], x, y)) continue;
-      let hole = false;
-      for (let j = 1; j < polygon.length; j++)
-        if (insideRing(polygon[j], x, y)) { hole = true; break; }
-      if (!hole) return true;
-    }
+    for (const polygon of polygons) if (insidePolygon(polygon, x, y)) return true;
     return false;
   }
   const parts = [], n = Math.ceil(w), step = w / n;

@@ -6,6 +6,7 @@
 import * as T from 'three';
 import { shadeArchitecture } from './architecture.js';
 import { paneRooms } from './rooms.js';
+import { insidePolygon } from './footprint.mjs';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const pi=Math.PI,half=pi/2,cos=Math.cos,sin=Math.sin;
 let seed=7809;
@@ -104,6 +105,24 @@ export function selectPilot(x,y,radius=450,omit,retain){
 // has a registered City mesh, leave the building to the ordinary renderer.
 export function cityShapes(byId){
  return new Set(sites.filter(b=>!b.main&&!b.faces.length&&byId.get(b.id)?.[6]).map(b=>b.id))
+}
+
+// Walk can reach the backs of the original street studies. On an outline
+// without a City mesh, keep the pilot height and draw the usual frames on
+// every open side. Send only the touching shapes, in the same local feet
+// and tenths of feet already used by Walk. Keep the site inventory intact.
+export function walkPilot(site, building, nearby) {
+  if (site.main || site.faces.length || site.h < 12 ||
+      building?.[2] !== "BLDG" || building[0] !== site.id || building[6]) return site;
+  const [west, south, east, north] = building.box;
+  const adjacent = [];
+  for (const other of nearby) {
+    if (other === building) continue;
+    const [w, s, e, n] = other.box;
+    if (w > east + 1 || s > north + 1 || e < west - 1 || n < south - 1) continue;
+    adjacent.push({ shape: other[3], top: other[6]?.[4] ?? other[1] });
+  }
+  return { ...site, allSides: true, adjacent };
 }
 
 export function pilotTransfers(batches){
@@ -376,8 +395,8 @@ export function buildPilot(selected){
   const returns=(x,y,X,Y)=>apt&&(i!==303||Math.min(x,X)>-21)&&Math.min(y,Y)<(i===303?-36:i===296?-30:-32);
   const lowerY=(x,y)=>Math.max(y,i===296?(-28.7-.006*x):i===299?(-30.26+.006*x):(-35.46-.0049*x));
   const view=([x,y,z])=>[x,z<2.7?Math.min(z,-.14):z,-y];
-  const rear=(!main&&Math.abs(b.x)-b.d/2>80);
-  const simple=i<0||!main;
+  const backdrop=(i<0||!main)&&!b.allSides;
+  const rear=backdrop&&!main&&Math.abs(b.x)-b.d/2>80;
   // Ordered projected wall segments have their exterior on the right.
   if(useMesh){
     const v=r.xyz.map(view);
@@ -451,10 +470,20 @@ export function buildPilot(selected){
   for(let e of edgeRows){
     const {x,y,X,Y,w,theta,nx,nz,ax,az,low,high,peak}=e;
     if(low>14&&peak-low>14&&w>20&&main&&W<75)continue;
-    if(high-low<3||w<.52||low>massTop+3||nz<-.65&&simple)continue;
+    if(high-low<3||w<.52||low>massTop+3||nz<-.65&&backdrop)continue;
     const front=nz>.42&&-az<F+Math.min(D*.52,24),close=front&&main,corner=Math.abs(nx)>.88&&r?.corner;
     const start=Math.max(base,low+.1);
     const trans=(u,v,d)=>[ax+nz*u+nx*d,v,az-nx*u+nz*d];
+    // Check six tenths of a foot out from the wall, past the projecting trim.
+    // A low wing can cover the ground floor but leave upper windows free.
+    function covered(offset,sill){
+      const [east,,south]=point(...trans(offset,0,.6));
+      for(const {shape,top} of b.adjacent){
+        if(top<=sill)continue;
+        for(const polygon of shape)if(insidePolygon(polygon,east*10,-south*10))return true
+      }
+      return false
+    }
     const rect=(u,v,d,W,H,color,tex='solid')=>panel(...trans(u,v,d),W,H,color,tex,theta);
     const solid=(u,v,d,W,H,depth,color,tex='solid')=>box(...trans(u,v,d),W,H,depth,color,tex,theta,true);
     let nearBay=front&&-az<F+2.9&&w<10.85&&(Math.abs(nx)>.09||w>3);
@@ -462,7 +491,7 @@ export function buildPilot(selected){
     const own=entries.filter(a=>a.e===e);
     const projecting=returns(x,y,X,Y),isBay=projecting||(apt&&nearBay&&i===303&&ax<-22);
     const inlet=front&&-az<F+12;
-    if(simple&&Math.abs(b.x)>125)continue;
+    if(backdrop&&Math.abs(b.x)>125)continue;
     if(!projecting&&low<2&&high>base){
       rect(0,base*.5-.06,.035,w,base+.12,brick?'#99826c':skirt,brick?'solid':'brick');
       if(main)solid(0,base-.09,.06,w+.08,.29,.26,brick?'#d3bca1':tr)
@@ -500,7 +529,6 @@ export function buildPilot(selected){
     floorCount=Math.min(floorCount,10);
     const pitch=(high-start-.72)/Math.max(1,floorCount);
     if(pitch<5)floorCount=0;
-    let plain=modern||simple;
     let topTrim=apt?red:(brick?'#d8c3a0':trim);
     if(main&&high>base+4&&w>1.28&&peak-high<3){
      solid(0,high-.24,.14,w+.44,.51,.64,topTrim);
@@ -538,7 +566,7 @@ export function buildPilot(selected){
     if(i===303&&w<2.65&&front&&ax<-25&&ax>-33.6){
       for(let j=1;j<4;j++)if(w>1.63)fenestration(...trans(0,base+(j+.5)*rise,.09),Math.max(1,w-.6),rise*.45,tr,theta)
     }
-    if(w<2.65||nz<-.6&&!main)continue;
+    if(w<2.65||nz<-.6&&backdrop&&!main)continue;
     for(let j=0;j<floorCount;j++){
      const h=start+(j+.49)*pitch;
      let slots=Math.max(1,Math.round(w/(front?7.2:brick?9.5:10)));
@@ -563,8 +591,14 @@ export function buildPilot(selected){
       if(i===236&&h>13&&w>30&&a===2)continue;
       let pair=modern&&span>8.9&&w>11.5&&![249,250,247].includes(i);
       let ww=pair?2.87:Math.min(w-.78,span-.73,nearBay?3:modern?3.47:2.97);
+      // Include both jambs in the available bay.
+      if(b.allSides)ww=Math.min(ww,span-1);
       const wh=clamp(pitch*(modern?.455:.531),2.1,6.53);
       if(ww<1.72)continue;
+      if(b.adjacent?.length){
+       const sill=h-wh/2;
+       if(covered(dx,sill)||covered(dx-ww/2,sill)||covered(dx+ww/2,sill))continue
+      }
       if(i===246&&front&&w>49&&!j&&dx>0)continue;
       if(i===268&&front&&!j&&ax<-1)continue;
       if(i===249&&front&&!j&&ax>6)continue;
@@ -576,10 +610,10 @@ export function buildPilot(selected){
       if((i===303&&j===0&&nx<-.78&&w>=4)||(i===204&&j===0&&w>=4&&close)||(i===22&&j===0&&w>10&&close)){
        rect(dx,5.7,.15,span-.61,7.8,'#c3b699','glass');solid(dx,10.2,.47,span+.03,1.44,1.3,'#514434');continue
       }
-      if(simple){rect(dx,h,.076,ww,wh,white,'glass');continue}
+      if(backdrop){rect(dx,h,.076,ww,wh,white,'glass');continue}
       let color=(isBay&&j===0)?'#eeead2':trim;
       for(let off of pair?[-1.62,1.62]:[0]){
-       let rich=(close||corner)&&w>3.55;
+       let rich=main&&(close||corner)&&w>3.55;
        let shutters=[301,6,15,53,193,196,199].includes(i)&&span>6.7;
        fenestration(...trans(dx+off,h,.067),ww,wh,color,theta,shutters,rich);
       }
