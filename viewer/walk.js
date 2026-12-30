@@ -71,7 +71,7 @@ import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, buildingAddressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, onLot, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
@@ -5948,6 +5948,10 @@ async function jump(i, initial = false, targetRow, address) {
   $("atlas").href = atlasLink("#" + p[2]);
   showMode();
   if (!initial) updateLink();
+  // An address can name the rear house on a shared permit lot. Walking
+  // clears this focus and another selection replaces it, even on this lot.
+  const searched = address && onLot(targetRow, i) ? targetRow : null;
+  const arrivalFocus = focusB;
   await loadBlock(true);
   if (selected !== i || !trees) return;
   trees.visible = !state.roof;
@@ -5959,8 +5963,9 @@ async function jump(i, initial = false, targetRow, address) {
   // must not select the main building and rewrite that link first.
   if (!initial || !targetRow) loadPermits().then((all) => {
     if (selected !== i || matched !== (targetRow || null) || localView || !$("detail").hidden ||
-        !permitsFor(all, p[2]).length) return;
-    if (p.main?.[5][0]?.[0] === i) describe(p.main);
+        (searched && focusB !== arrivalFocus) || !permitsFor(all, p[2]).length) return;
+    if (searched) describe(searched);
+    else if (p.main?.[5][0]?.[0] === i) describe(p.main);
     else describeLot(i);
     $("detail").classList.add("arrival");
   }, (e) => console.warn("Building permits unavailable", e));
