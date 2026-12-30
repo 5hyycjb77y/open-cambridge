@@ -3,6 +3,13 @@
 import { clockText } from "../traffic/model.mjs";
 import { cambridgeTime, carDay, DAYS, MONTHS } from "./walk-riders.js";
 
+// Resolve saved links before either network request. An explicit car time
+// takes priority, but turning cars on by default must not reset a bike link.
+export function linkedTrafficTime(car, bike) {
+  if (!car.on || car.day || !(bike.month >= 0)) return car;
+  return { ...car, day: carDay(bike.day), minute: bike.minute };
+}
+
 export function together({ day, minute }, mine) {
   return {
     day: carDay(mine) === day ? mine : day === "saturday" ? 5 : day === "sunday" ? 6 : 1,

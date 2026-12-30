@@ -23,7 +23,7 @@ import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
 import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
-import { skid } from "./street-physics.mjs";
+import { skid, movingInTraffic } from "./street-physics.mjs";
 import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { dogFor, dogs } from "./walk-dogs.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
@@ -149,7 +149,7 @@ import { vehicleKey, closestVehicle } from "./vehicle-key.mjs";
 import { DAY_NAMES, readCars } from "./cars-link.mjs";
 import { trafficPanel, linkedTrafficTime } from "./traffic-panel.mjs";
 import { ridersPanel } from "./riders-panel.mjs";
-import { bikeCity, walkRiders } from "./walk-riders.js";
+import { bikeCity, readRiders, walkRiders } from "./walk-riders.js";
 import { lanes } from "../bikes/ride.mjs";
 import { bikeGraph, createRouter } from "./commute-route.mjs";
 import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
@@ -401,7 +401,7 @@ const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars
 const riders = ridersPanel({
   $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches, travelSurfaces.road), notice: (...words) => notice(...words), changed: () => { dirty = true; },
   scene: () => ({
-    ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip,
+    ...at(), above: state.roof, clockRequested: trafficRequested(), still: reducedMotion.matches && !ride?.car && !ride?.trip,
     trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
     available: !localView && !state.plain && !utilities.mode && !network.mode && !carScenario(),
     sky: state.light === "time" && !ride?.car ? timeMachine : null, cars: $("cars").checked || ride?.trip ? cars : null, carsShown: carsShown(),
@@ -409,13 +409,19 @@ const riders = ridersPanel({
   opened: () => { showTrainCard(null); closeDetails(); cars?.choose(null); trafficUI.open("bike"); },
   getOn: (o) => getOn(o), leave: () => { if (ride?.rider) getOut(); },
 });
+// Both tabs belong to the same panel. On an ordinary visit the two
+// simulations run quietly until someone asks for a clock or a vehicle.
+function trafficRequested() {
+  return carsAsked || riders.requested || !!cars?.chosen || rideInCar() || !!ride?.rider || !$("carOffers").hidden;
+}
 const trafficUI = trafficPanel({
   $,
   read() {
     const machine = state.light === "time" && !ride?.car;
+    const show = trafficRequested() && !ride?.trip && !localView && !state.plain && !utilities.mode && !network.mode && !carScenario();
     return {
-      cars: $("carPanel").hidden ? null : cars,
-      bikes: $("riderPanel").hidden || ride?.trip ? null : riders.time,
+      cars: show && $("cars").checked ? cars : null,
+      bikes: show ? riders.time : null,
       ride: ride?.rider ? "bike" : rideInCar() ? "car" : null,
       machine, paused: machine && timeMachine.fastForwarding,
     };
@@ -910,12 +916,12 @@ function tickCars(dt) {
   const panel = $("carPanel");
   const available = $("cars").checked && !localView && !state.plain && !utilities.mode && !network.mode && !carScenario();
   // Traffic starts on, so keep the street clear until someone asks for the clock, a car or a ride.
-  const open = available && (carsAsked || !!cars.chosen || rideInCar() || !$("carOffers").hidden);
+  const open = available && trafficRequested();
   if (panel.hidden === open) {
     panel.hidden = !open;
     carsUI = 0;
   }
-  $("carsClock").setAttribute("aria-pressed", String(carsAsked));
+  $("carsClock").setAttribute("aria-pressed", String(open && trafficUI.expanded && $("trafficPanel").dataset.kind === "car"));
   if (!available && !carsShown()) return;
   const still = reducedMotion.matches && !ride?.car, machine = state.light === "time" && !ride?.car;
   // Accelerated sky playback can skip hours in one frame. Rebuild the
@@ -4796,7 +4802,7 @@ function visitorPhysics(dt) {
     motion.skid = push.delay || Math.hypot(push.vx, push.vy) > .1 ? push : null;
   }
   const to = at(), base = standingHeight(to.x, to.y) + (chasing() ? footing.to : 0);
-  const hit = free && carsShown() && cars.contact(motion, to, dt, {
+  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to) && cars.contact(motion, to, dt, {
     bike: riding, yaw: state.yaw, feet: motion.feet ?? base,
     still: reducedMotion.matches || state.light === "time",
   });
@@ -7459,7 +7465,7 @@ function controls(locate) {
       control.onchange({ target: control, quiet: !params.has(name) && !location.hash.startsWith("#art=") });
     }
     const value = layerValue(params, "cars");
-    const asked = readCars(value);
+    const asked = linkedTrafficTime(readCars(value), readRiders(layerValue(params, "riders")));
     if ($("cars").checked !== asked.on || (asked.on && value !== carsURL)) {
       $("cars").checked = asked.on;
       $("cars").onchange({ target: $("cars"), asked, quiet: !params.has("cars") });

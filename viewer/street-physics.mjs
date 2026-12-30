@@ -52,6 +52,13 @@ export function rollHeight(body, ground, dt) {
   body.vz = slopeSpeed;
 }
 
+export function movingInTraffic(from, to) {
+  // Cars run on first visit. A parked camera or a jump to another address
+  // must never start a collision at the new viewpoint.
+  const travel = Math.hypot(to.x - from.x, to.y - from.y);
+  return travel > 0.001 && travel <= 12;
+}
+
 // A swept visitor against the visible vehicle hulls. Transform both
 // displacements into the car's frame to handle hits from either side even
 // between slow frames. The visitor is light relative to a scripted vehicle,

@@ -1,8 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { trafficPanel, together } from "./traffic-panel.mjs";
+import { trafficPanel, together, linkedTrafficTime } from "./traffic-panel.mjs";
 import { carDay } from "./walk-riders.js";
+
+test("an explicit bike link supplies the shared time unless cars have a time or are off", () => {
+  const ride = { on: true, month: 8, day: 6, minute: 495 };
+  const seeded = { on: true, day: "weekday", minute: 1050, seed: 91 };
+  assert.deepEqual(linkedTrafficTime({ on: true }, ride), { on: true, day: "sunday", minute: 495 });
+  assert.equal(linkedTrafficTime(seeded, ride), seeded);
+  assert.deepEqual(linkedTrafficTime({ on: false }, ride), { on: false });
+  assert.deepEqual(linkedTrafficTime({ on: true }, { on: true }), { on: true });
+});
 
 const markup = readFileSync(new URL("walk.html", import.meta.url), "utf8");
 

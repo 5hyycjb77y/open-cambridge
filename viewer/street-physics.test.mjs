@@ -128,3 +128,11 @@ test("a late cut-in at Central Square lets approaching traffic hit a stationary 
   }
   assert.ok(car.bumped && car.speed > 6 && car.damage.rear > 0);
 });
+
+test("default traffic leaves an idle viewpoint and address jumps alone", async () => {
+  const { movingInTraffic } = await import("./street-physics.mjs");
+  const here = point(10, 5);
+  assert.equal(movingInTraffic(here, here), false);
+  assert.equal(movingInTraffic(here, point(11, 6)), true);
+  assert.equal(movingInTraffic(here, point(80, 5)), false);
+});

@@ -71,9 +71,9 @@ export function ridersPanel({ $, load, camera, solids, scene, notice, changed, o
     const at = scene(), { cars, sky, trip } = at, on = $("riders").checked, panel = $("riderPanel");
     const available = on && at.available, paused = !trip && !!sky?.fastForwarding;
     // The street stays clear until someone asks for the clock, a bike or a ride.
-    const open = available && (wanted || !!bikes.chosen || !!at.riding);
+    const open = available && (wanted || !!bikes.chosen || !!at.riding || !!at.clockRequested);
     if (panel.hidden === open) { panel.hidden = !open; told = 0; }
-    $("ridersClock").setAttribute("aria-pressed", String(wanted));
+    $("ridersClock").setAttribute("aria-pressed", String(open && !$("trafficBody").hidden && $("trafficPanel").dataset.kind === "bike"));
     const show = available && !paused && bikes.covers(at.x, at.y);
     if (show !== shown()) {
       bikes.group.visible = show;
@@ -176,7 +176,8 @@ export function ridersPanel({ $, load, camera, solids, scene, notice, changed, o
   return {
     show, tick,
     // Open or close the clock without touching the bikes on the street.
-    clock() { changed(); return (wanted = !wanted); },
+    clock(on = !wanted) { changed(); return (wanted = on); },
+    get requested() { return wanted || !!bikes?.chosen; },
     get time() { return $("riders").checked ? bikes?.time : null; },
     setTime(time, now) {
       setTime(time, !now);
