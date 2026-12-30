@@ -111,6 +111,22 @@ The lower decks, upper roof and two light objects are visible in the [2021](http
 
 I compared both roof surfaces at 244 building returns in a systematic spatial sample at least 1.25 ft inside the City outline. The median absolute difference fell from 0.97 to 0.07 ft and the 95th percentile from 7.94 to 1.33 ft. This comparison helped locate the deck edges. Returns near those edges can still land on the other level, with a maximum error of 9.72 ft.
 
+## Brickworks garden and glass block
+
+### 2811 / 59-49 · [312 Rindge Avenue](../walk.html?light=day#F_754230_2968134~row-2811)
+
+Checked December 30, 2026. [Address point 31334](../data/addresses.csv) identifies the low brick building between 310 and 314. All three units at 312 share this footprint on lot 268A-40. The parcel label is 324 Rindge. The roll and block map are linked under 310 below.
+
+The [view from the drive](https://www.ddglistings.com/312-rindge-avenue) shows four slim posts, a square 312 plaque, a white door with two lights and greenish glass blocks in four columns and nine rows on each side. The [garden view](https://www.donaldsonrg.com/312rindgeave1) shows the lower roofs, white doors, a sash and downpipes beside the paths. Neither listing dates its photograph. The [City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) and [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer/export?bbox=754186,2968134,754422,2968370&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026 aerials](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=754186,2968134,754422,2968370&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) help place the long wings and chimney. [The illustration](../viewer/neighborhood-east-brickworks.mjs) estimates the hidden windows, lower chimney profile, door panels, plantings, colors and trim depths.
+
+| Check | Result |
+| --- | --- |
+| Openings | Projecting the drawn glass back onto the two fitting views gives a mean intersection over union of 0.91 over the two lights, both glass-block panels and one garden sash. This checks those five rectangles only. The largest anchor misses are about 64 px in the 2,048 px drive view and 24 px in the 1,448 px garden view. |
+| Entrance | 52 [2021 laser returns](https://www.fisheries.noaa.gov/inport/item/69417) inform the fall of the canopy from 9.62 to 8.66 ft above the Walk base. Four posts meet the landing. Three separate approaches join walk 1357. |
+| Roof | Withholding one in three 3 ft squares and checking 1,132 building returns at least 1.25 ft inside the outline, the median absolute miss falls from 0.39 to 0.32 ft and the 95th percentile from 0.89 to 0.84 ft. The largest miss rises from 7.00 to 7.26 ft. |
+| Shared corner | The garden return follows the exposed edges of two overlapping City walls. All triangles against the 1.71 ft diagonal joint with 314 stay fixed. New trim clears 314 by at least 3.49 ft and 310 by 7.73 ft. |
+| Planting | Four estimated crowns reach less far toward the walls and two start higher over the rear roof. All retain their roots, heights and seeds. Checked against the roof, chimney and porch at all three detail levels. |
+
 ## The north gable on the Brickworks drive
 
 ### 2823 / 59-32 · [310 Rindge Avenue](../walk.html?light=day#F_754230_2968134~row-2823)

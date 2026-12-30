@@ -2,6 +2,27 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // 312 Rindge. Clipped planting in the two beds beside the gable
+  // and around the lower wing, between the two paved approaches.
+  // The extra crown marks the second of two clusters in the 2021 scan.
+  [2811, {
+    trees: [
+      [-6688.057, 5217.871, 3.7, { seed: 281101, scientific: "",
+        row: [37, 12.7, 1.9, 8, 8, 5, 4, 4, 8, 8, 9, 16, 19, 20, 20, 18, 14] }],
+    ],
+    shrubs: [
+      [-6693.425, 5219.010, 2.86, 3.175], [-6689.918, 5213.668, 3.1, 2.72],
+      [-6687.869, 5211.363, 2.61, 2.29], [-6685.734, 5209.155, 2.82, 2.33],
+      [-6701.880, 5226.790, 3.18, 3.425], [-6704.507, 5231.238, 3.431, 4.922],
+      [-6707.839, 5229.832, 3.86, 2.53], [-6711.524, 5231.175, 3.44, 2.601],
+      [-6714.119, 5232.019, 2.71, 2.45], [-6720.235, 5259.912, 2.874, 3.624],
+      [-6733.769, 5247.660, 4.21, 2.74], [-6733.658, 5251.013, 3.08, 2.667],
+      [-6734.975, 5254.325, 4.18, 4.1], [-6736.570, 5258.171, 3.68, 4.46],
+      [-6738.965, 5260.247, 3.91, 4.05], [-6740.117, 5265.087, 3.93, 4.072],
+      [-6729.391, 5259.342, 3.64, 4.1], [-6735.672, 5264.859, 4.39, 4.04],
+      [-6738.242, 5269.145, 3.67, 4.003], [-6717.155, 5248.959, 2.731, 3.275],
+    ],
+  }],
   // 4 Mason Street. A short hedge east of the steps and a low bed
   // below the shutters between the front wall and the angled fence.
   [1169, {
