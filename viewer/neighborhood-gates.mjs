@@ -4,6 +4,11 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // The horizontal boards at 229 Elm follow the long front run only.
+  {
+    row: 6727, id: 198, segment: 2, from: 0, to: 1, horizontalBoards: true,
+    path: [43359, -21129, 43365, -21115, 43433, -21148, 43535, -20907, 43510, -20897],
+  },
   // At 147 Webster the gate swings in from the long diagonal.
   {
     row: 5693, id: 14284, segment: 0, from: .165, to: .589,
@@ -201,11 +206,14 @@ export function gateOpenings(sites, gates) {
         path[i - 1] + t * (path[i + 1] - path[i - 1]),
       ];
       let end = 0;
-      for (const { from, to } of gaps) {
+      for (const { from, to, horizontalBoards } of gaps) {
         // Decline overlapping cuts instead of producing a backward segment.
         if (!(end <= from && from < to && to <= 1)) return;
         if (from > end) run.push(...at(from));
         if (run.length > 2) parts.push(run);
+        // A change of material still occupies this interval. Only mark
+        // the new segment, never the cached City path or the returns.
+        if (horizontalBoards) parts.push(Object.assign([...at(from), ...at(to)], { horizontalBoards }));
         run = at(to);
         end = to;
       }
