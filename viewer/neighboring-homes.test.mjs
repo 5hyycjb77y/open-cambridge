@@ -5,6 +5,7 @@ import test from "node:test";
 import { localCity, separateBuildings } from "./homes/select.mjs";
 import { match } from "./homes/index.mjs";
 import reviewed from "./homes/evidence/neighbors.json" with { type: "json" };
+import shared from "./homes/evidence/shared-walls.json" with { type: "json" };
 import rows from "./homes/rows.json" with { type: "json" };
 
 test("Independent roof and frontage checks apply only to the reviewed pair", async () => {
@@ -225,4 +226,30 @@ test("Smith, Frost and Gorham keep fitted roofs while their close details await 
   }
   assert.ok(!details[18128]);
   assert.equal(details[18160].id, models[18160][0]);
+});
+
+test("An attached house keeps its drawing only beside the exact models checked against its wall", () => {
+  const b = { 0: "1-1", 4: 1 }, digest = n => "spec " + n;
+  const clear = (walls, other = [2, 3], hash = digest, parts = {}, house = b) =>
+    separateBuildings(house, new Set(other), hash, parts, { 1: ["1-1", ...walls] });
+  const walls = [[2, 0, "spec 2"], [3, .3, "spec 3"]];
+  assert.ok(clear(walls));
+  assert.ok(!clear([]));
+  assert.ok(!clear(walls.slice(1)));
+  assert.ok(!clear([walls[0], [3, .31, "spec 3"]]));
+  assert.ok(!clear(walls, [2, 3, 4]));
+  assert.ok(!clear(walls, [1, 2]));
+  assert.ok(!clear(walls, []));
+  assert.ok(!clear(walls, [2, 3], n => n === 3 ? "changed" : digest(n)));
+  assert.ok(!clear(walls, [2, 3], digest, { 3: [{ type: "dormer" }] }));
+  assert.ok(!clear(walls, [2, 3], digest, {}, { 0: "1-1a", 4: 1 }));
+
+  const spec = n => createHash("sha256").update(readFileSync("building-models/specs/" + n + ".json")).digest("hex");
+  const selected = new Set(rows);
+  for (const [key, [id, ...pairs]] of Object.entries(shared)) {
+    const gaps = (reviewed[key] ?? [id]).slice(1), other = new Set([...pairs, ...gaps].map(([n]) => n));
+    assert.equal(other.size, pairs.length + gaps.length, "Row " + key + " lists a model twice");
+    assert.ok(selected.has(+key), "Check selection of row " + key);
+    assert.ok(separateBuildings({ 0: id, 4: +key }, other, spec, {}), "Recheck the shared wall of row " + key);
+  }
 });
