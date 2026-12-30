@@ -50,6 +50,12 @@ const courtHouses = new Map([
       "The 2021 scan reaches the ground under the mapped south projection.",
     estimates: "The drawing stops the roof short there. The landing and window sizes are estimates. The drive entrance is unclear.",
   }],
+  [1295, {
+    id: "283-17", spec: "eaa53cd69cb8", lot: "250-170", loc: "F_752493_2962616", address: "4 Meadow Way",
+    note: "The carriage house faces Meadow Way. Permit 152447 describes existing living space above the garage. " +
+      "The parcel photos mainly show the larger house on Larchwood Drive.",
+    estimates: "City views guide the two brown doors and upper windows. Their sizes are estimates. The pedestrian entrance is unclear.",
+  }],
   [3887, {
     id: "711-13", spec: "855b39d3c972", lot: "102-45", loc: "F_761488_2956084", address: "462 Putnam Ave",
     note: "The house behind 460 has two three-story bays facing the drive. The 2021 scan measures the overhangs at several heights. " +

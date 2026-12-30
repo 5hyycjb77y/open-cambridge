@@ -18,6 +18,14 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     createHash("sha256")
       .update(readFileSync("building-models/specs/" + n + ".json"))
       .digest("hex");
+  // These former automatic rows now have individual drawings. Retain
+  // their original City clearances to the other houses on each lot.
+  const courts = new Map([
+    [655, [5975, 32.666]],
+    [820, [808, 22.081]],
+    [1295, [8576, 15.453]],
+    [3887, [3869, 26.716]],
+  ]);
   for (const [key, [id, ...pairs]] of Object.entries(reviewed)) {
     const b = byRow.get(+key),
       other = new Set(pairs.map(([n]) => n));
@@ -51,13 +59,16 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.equal(details[key].spec, +key === 782 ? "1657db3b92c7" : "84bfc8f324be");
       assert.ok(!selected.has(+key) && !match(b, P));
     }
-    // Retain the old clearance to the street house even after a
-    // court house receives its first individual drawing.
-    const court = +key === 655 || +key === 3887 || +key === 820;
+    const court = courts.get(+key);
     if (court) {
-      const [street, gap] = +key === 655 ? [5975, 32.666] : +key === 820 ? [808, 22.081] : [3869, 26.716];
+      const [street, gap] = court;
       assert.deepEqual(pairs, [[street, gap, digest(street)]]);
       assert.ok(!selected.has(+key) && !match(b, P));
+      if (+key === 1295) {
+        assert.equal(models[street][0], "283-18");
+        assert.equal(details[key].id, id);
+        assert.equal(details[key].spec, "eaa53cd69cb8");
+      }
       if (+key === 820) {
         assert.equal(models[key][2], "#46474a");
         assert.equal(details[key].spec, "200ae16fe464");
@@ -106,7 +117,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.ok(!selected.has(rear) && details[rear]);
     assert.deepEqual(reviewed[wing].slice(1).map(([n]) => n), [rear]);
   }
-  for (const n of [1295, 3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  for (const n of [3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
