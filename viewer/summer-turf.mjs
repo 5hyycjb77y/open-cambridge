@@ -51,16 +51,18 @@ function lattice(x, z, compact) {
 // Ground and verges includes the whole-city floor. Only the +0.31 ft lawn
 // layer from ground.js is eligible. Interpolate each final draped face, so
 // even a root at the terrain lattice diagonal sits on the visible grass.
-function* project(geometry, field, land, soil) {
+function project(geometry, field, land, soil) {
+  return projectTriangles(geometry.attributes.position.array, geometry.index?.array, field, land, soil);
+}
+
+function* projectTriangles(p, ix, field, land, soil) {
   const { period, step, tile, size, west, south, heights, columns, rows } = field;
-  const position = geometry.attributes.position;
-  const p = position.array, ix = geometry.index?.array;
   const inset = soil ? 0 : margin;
   let made = 0, work = 0;
   function onLawn(i) {
     return Math.abs(p[i+1] - land.elevationAt(p[i], -p[i+2]) - .31) < .012;
   }
-  for (let i = 0; i < (ix?.length ?? position.count); i += 3) {
+  for (let i = 0; i < (ix?.length ?? p.length / 3); i += 3) {
     if (i && i % 12288 === 0) yield;
     const a = (ix ? ix[i] : i) * 3;
     const b = (ix ? ix[i+1] : i+1) * 3;
@@ -225,7 +227,7 @@ function finish(geometry, field) {
   return mat;
 }
 
-export function* summerTurfSteps(group, terrain, x, y, compact = false) {
+export function* summerTurfSteps(group, terrain, x, y, compact = false, paving) {
   if (group.children.some(mesh => mesh.name === name)) return;
   const surface = group.children.find(mesh => mesh.name === lawn);
   if (!surface) return;
@@ -236,6 +238,7 @@ export function* summerTurfSteps(group, terrain, x, y, compact = false) {
     yield;
     yield* project(mesh.geometry, field, land, false);
   }
+  if (paving) yield* projectTriangles(paving, null, field, land, false);
   if (!field.heights.some(h => h !== empty)) return;
   const geometry = blades(compact,field);
   const mesh = new T.Mesh(geometry, finish(geometry,field));

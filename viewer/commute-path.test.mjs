@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { read } from "../bikes/model.mjs";
-import { lanes } from "../bikes/ride.mjs";
+import { lanes, offCurb } from "../bikes/ride.mjs";
 import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { bikeGraph, createRouter, SPEED } from "./commute-route.mjs";
 import { createWalls } from "./roam.mjs";
@@ -224,10 +224,35 @@ test("bike lane offsets clear the courts and avoid weaving between adjacent buil
   assert.ok(angle < Math.PI && path.duration < 30, "Cogswell turns " + angle + " in " + path.duration + " s");
 });
 
+test("bikes go straight past the mouth of a side street", () => {
+  const model = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../bikes/" + name, import.meta.url))));
+  const { roads, islands } = data("streets.json.gz"), { road } = createSurfaces({ roads, islands });
+  const bikes = read(model("data.json.gz")), paths = lanes(bikes, model("lanes.json.gz"), road), router = createRouter(bikeGraph(bikes));
+  const street = "Massachusetts Ave";
+  // Northbound at State Street, where riders used to follow the curb around the corner and over the sidewalk.
+  const route = router.route({ x: 3823, y: -5807, street }, { x: 3384, y: -5458, street }, "bike");
+  const { points } = sound(bikePath(route, bikes, paths), "bike", "State St"), near = points.filter(([x, y]) => Math.hypot(x - 3555, y + 5560) < 75);
+  assert.ok(near.length > 20 && near.every(([x, y]) => road(x, y)));
+  const [a, b] = [near[0], near.at(-1)], length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  for (const [x, y] of near) assert.ok(Math.abs((x - a[0]) * (b[1] - a[1]) - (y - a[1]) * (b[0] - a[0])) / length < 4, "swerves");
+  // All the way to Main Street, the sidewalk corners included.
+  const on = sound(bikePath(router.route({ x: 4700, y: -6450, street }, { x: 2400, y: -4690, street }, "bike"), bikes, paths), "bike", "Mass Ave").points;
+  assert.ok(on.filter(([x, y]) => !road(x, y)).length < 0.02 * on.length);
+});
+
+test("a line that cuts a corner is moved back onto the road", () => {
+  const road = (x, y) => x < 0 || y > 0, line = (up) => Array.from({ length: 81 }, (_, i) => [i - 37, i - 43, up]);
+  const moved = offCurb(line(0), road);
+  assert.ok(moved.every(([x, y]) => road(x, y)));
+  assert.deepEqual(moved[0], line(0)[0]);
+  assert.deepEqual(offCurb(line(0.38), road), line(0.38), "a lane at sidewalk level stays");
+  assert.deepEqual(offCurb(line(0), () => false), line(0), "so does a lane where no road is mapped");
+});
+
 test("bikes ride the simulated bikes' line, in the bike lanes", () => {
   const model = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../bikes/" + name, import.meta.url))));
-  const bikes = read(model("data.json.gz")), paths = lanes(bikes, model("lanes.json.gz")), router = createRouter(bikeGraph(bikes));
-  const { roads, islands, walks, footpaths } = data("streets.json.gz"), paved = createSurfaces({ roads: [...roads, ...walks, ...footpaths], islands });
+  const { roads, islands, walks, footpaths } = data("streets.json.gz"), { road } = createSurfaces({ roads, islands }), paved = createSurfaces({ roads: [...roads, ...walks, ...footpaths], islands });
+  const bikes = read(model("data.json.gz")), paths = lanes(bikes, model("lanes.json.gz"), road), router = createRouter(bikeGraph(bikes));
   const walls = cityWalls();
   // The lanes near a spot that go the same way, from the line that simulated bikes follow.
   const lanesBy = new Map(), cell = (x, y) => Math.floor(x / 40) + "," + Math.floor(y / 40);
@@ -262,4 +287,24 @@ test("bikes ride the simulated bikes' line, in the bike lanes", () => {
   assert.ok(on / all > 0.95, "on the pavement " + (on / all).toFixed(3));
   assert.ok(laned > 0.2 * all && kept / laned > 0.9, "in the lane " + (kept / laned).toFixed(3));
   assert.ok(seconds / expected > 0.95 && seconds / expected < 1.1, "time " + (seconds / expected).toFixed(3));
+});
+
+test("a tiny nonzero segment with no usable stretch stands still at its start", () => {
+  for (const mode of modes) {
+    const path = buildPath({ mode, legs: [leg([[3, -2], [3.2, -2]])] });
+    assert.deepEqual(path.points, [[3, -2]]);
+    assert.equal(path.length, 0);
+    assert.equal(path.duration, 0);
+    assert.ok(path.at(1).done);
+  }
+});
+
+test("a walk keeps the out-and-back spur between ordinary corners", () => {
+  const line = [[0, 0], [0, 100], [50, 100], [50, 185], [50, 100], [0, 100], [0, 170]];
+  const path = buildPath({ mode: "walk", legs: [leg(line, { footOnly: 1 })] });
+  const turn = path.points.findIndex(([x, y]) => x > 45 && y > 180);
+  assert.ok(turn > 0);
+  assert.ok(path.points.slice(turn).some(([x, y]) => x > 45 && y < 110));
+  assert.deepEqual(path.points.at(-1), [0, 170]);
+  assert.ok(path.at(path.duration).done);
 });

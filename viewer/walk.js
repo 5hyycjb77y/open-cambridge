@@ -47,6 +47,7 @@ import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
+import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -137,6 +138,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
+import { courtPaving, courtTree, houseSeats } from "./house-details.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
@@ -155,7 +157,8 @@ import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorial
 import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
-import { frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide } from "./ride-camera.js";
+import { crownSize } from "./distant-trees.mjs";
+import { createCrowns, frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide, setRiderView } from "./ride-camera.js";
 import { Held, rideControls } from "./ride-controls.js";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
@@ -189,7 +192,7 @@ import { bikeGraph, createRouter } from "./commute-route.mjs";
 import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
 import { createTripMap, drawRoute } from "./commute-map.mjs";
-import { createDailyLife, travelPath, localSeconds } from "./daily-life.mjs";
+import { dailyLifeSteps, travelPath, localSeconds } from "./daily-life.mjs";
 import { createDailyPanel } from "./daily-panel.mjs";
 import { dailyBus } from "./daily-bus.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
@@ -408,7 +411,7 @@ const rideInCar = () => !!ride?.car && !ride.boat && !ride.trip && !ride.rider; 
 const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars ?? [] : [];
 // Simulated bikes (viewer/walk-riders.js). The panel keeps their clock, which cars share when both are on.
 const riders = ridersPanel({
-  $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches), notice: (...words) => notice(...words), changed: () => { dirty = true; },
+  $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches, travelSurfaces.road), notice: (...words) => notice(...words), changed: () => { dirty = true; },
   scene: () => ({
     ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip,
     trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
@@ -954,7 +957,7 @@ function carPanel(machine, paused = false) {
   const card = cars.card();
   $("carDetail").hidden = !card;
   if (!card) return;
-  put("carStatus", card.status);
+  put("carStatus", ride?.wheel && ride.drivingStatus || card.status);
   $("carRide").hidden = !!ride?.car || cars.ended();
   const rows = card.rows.flat().join("|");
   if ($("carRows").dataset.rows === rows) return;
@@ -1069,7 +1072,7 @@ function takeTheWheel() {
   if (!ride?.car || ride.wheel || !cars.takeOver()) return;
   held.clear();
   ride.wheel = true;
-  ride.orbit = ride.elevation = 0;
+  seatView(false);
   document.body.dataset.driving = "";
   canvas.focus({ preventScroll: true });
   carsUI = 0;
@@ -1105,6 +1108,12 @@ function showThumbs() {
   thumbs.update(wheel ? { mode: "car", name: ride.target.route, mph: ride.pose.mph, waiting: ride.waiting }
     : bikeActive() && $("carOffers").hidden ? { mode: "bike", name: lastStreet, mph: speedMph(bike.speed) } : null);
 }
+// Pavement affects traction only. Leave mapped roadways open through
+// building overhangs and across decks, even outside the traffic network.
+function carBlocked(x, y) {
+  if (travelSurfaces.road(x, y)) return false;
+  return !cars.covers(x, y) || walls.inside(x, y) || recovery.open(x, y, false);
+}
 function steerCar(dt) {
   if (!ride?.wheel || !carsShown()) return;
   const has = (...keys) => keys.some((k) => held.has(k)), brake = has("s", "ArrowDown"), push = has(" ");
@@ -1122,8 +1131,16 @@ function steerCar(dt) {
     Object.assign(input, { boost: false, pace: push ? PUSH : PACE, gas: !brake && !ride.waiting });
     if (thumbs.paused) Object.assign(input, { gas: false, brake: !still });
   }
-  const w = cars.steer(input, dt);
+  const w = cars.steer(input, dt, carBlocked);
   ride.steer = w.steer;
+  const mph = Math.round(Math.abs(w.speed) / 1.467);
+  const damage = Math.round(100 * Math.max(...Object.values(w.damage)));
+  ride.drivingStatus = (w.speed < -.7 ? "R · " : "") + mph + " mph" +
+    (w.offroad ? " · Off road" : "") + (damage ? " · Worst dent " + damage + "%" : "");
+  if (w.bumped) {
+    carsUI = 0;
+    if (ride.seat) notice("Impact. Switch to Outside view to see the damage.", 2000);
+  }
   $("carBoost").setAttribute("width", (166 * w.charge).toFixed(1));
 }
 function seatView(seat) {
@@ -1274,22 +1291,20 @@ function getOn(o) {
   offerCars(false);
   if (cars) cars.choose(null);
   if (!riders.board(o)) { riders.board(null); return notice("That bike has gone. Choose another."); }
-  ride = { car: true, rider: { mode: "bike" }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, seat: true, orbit: 0, elevation: 0, zoom: 1, bike: createBikeState() };
+  ride = { car: true, rider: { mode: "bike" }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, zoom: 1, bike: createBikeState() };
   document.body.dataset.riding = "rider";
   motion = createMotion();
   clearBike();
-  riderSeat(true);
+  riderSeat();
   advanceRider(0);
   if (!ride?.rider) return;
   lastUI = 0;
   $("riderOut").focus({ preventScroll: true });
-  notice("This simulated ride runs in real time. Drag to look around. Press Esc or Get off to walk from here.", 5000);
+  notice("Drag to look around. Choose Rider’s view or press V to switch cameras. Press Esc or Get off to walk from here.", 5000);
 }
 function riderSeat(seat) {
-  ride.seat = seat;
-  ride.orbit = ride.elevation = 0;
-  cam.clearViewOffset();
-  $("riderView").textContent = seat ? "Outside view" : "Rider's view";
+  setRiderView(cam, ride, seat);
+  $("riderView").textContent = ride.seat ? "Outside view" : "Rider's view";
   dirty = true;
 }
 function advanceRider(dt) {
@@ -1343,12 +1358,19 @@ function getOff(message, dropOff) {
 let commute = null, commuteTools = {}, planned = null, ownCar = null,
   tripSky = null; // the moment a commute lights the scene for, in place of the visitor's sky
 const tripPaths = new WeakMap();
-let daily, dailyLoading, dailyPanel, coach;
+let daily, dailyLoading, dailyPanel, coach, dailyRequested = false;
 function loadDaily() {
-  dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(data => {
-    daily = createDailyLife(data, (x, y) => nav.sample(nav.nearest(x, y)).name);
+  // Street life and the panel share one request. After a failure, opening the
+  // panel can retry without the render loop asking again on every frame.
+  dailyRequested = true;
+  dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(async data => {
+    const steps = dailyLifeSteps(data, (x, y) => nav.sample(nav.nearest(x, y)).name);
+    daily = await runSlices(steps, () => true, resumeSoon);
     dirty = true;
     return daily;
+  }).catch(err => {
+    dailyLoading = null;
+    throw err;
   });
   return dailyLoading;
 }
@@ -1377,14 +1399,13 @@ function showDaily(hit) {
   if (network.mode) setNetwork("");
   if (utilities.mode) setUnderground("");
   $("views").open = false;
-  if (!daily) dailyLoading = null;
   dailyPanel.open(hit);
 }
 
 // Bikes take the simulated bikes' streets and lanes. Everyone else takes the City's street lines.
 const TRIP_TOOLS = {
   bike: async () => {
-    const { city: bikes, lanes: spots } = await bikeCity(), paths = lanes(bikes, spots);
+    const { city: bikes, lanes: spots } = await bikeCity(), paths = lanes(bikes, spots, travelSurfaces.road);
     return { router: createRouter(bikeGraph(bikes)), follow: (route) => bikePath(route, bikes, paths, walls) };
   },
   street: async () => {
@@ -2531,7 +2552,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const showHomes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0";
   const districtGates = gateOpenings(frontages, gates);
-  const openings = showHomes ? houseOpenings(group, P, hasModel, frontages, districtGates) : districtGates;
+  const openings = showHomes ? houseOpenings(group, P, modelFor, frontages, districtGates) : districtGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
@@ -2639,7 +2660,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const mine = squareFronts ? addHarvardSquare(h, remaining, x, y, nextMats, finished, avenueFronts ? isAvenueStudy : null) : remaining;
   if (squareFronts) drapeSquareDetails(h, squareStart, terrain);
   yield;
-  const seats = terrain.enabled && districtSeats(frontages, distantSites, byRow,
+  let seats = terrain.enabled && districtSeats(frontages, distantSites, byRow,
     b => buildingSite(b, terrain, streets));
   const riseAt = terrain.enabled ? (b, east, north) => {
     const seat = seats?.get(b);
@@ -2664,6 +2685,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const keepFallback = !force && solids?.userData.fallbackHouses;
   const houseDetail = keepFallback ? { ...walkDetail, keepFallback } : walkDetail;
   yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, houseDetail, appearances, distantSites, homes, solids);
+  if (terrain.enabled && !state.plain) {
+    seats = houseSeats(byRow, b => appearances.has(b) && hasHouse(b, h), terrain,
+      b => buildingSite(b, terrain, streets), seats);
+  }
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y, stride);
@@ -2756,7 +2781,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   const warmGround = !force && innerWidth < 700 ? renderer : null;
   if (draping) yield* draping.finish();
-  if (summerPreview && detail && illustratedStreet && summerBudget.tier > 0) yield* summerTurfSteps(g, terrain, x, y, pocket.matches);
+  if (summerPreview && detail && illustratedStreet && summerBudget.tier > 0)
+    yield* summerTurfSteps(g, terrain, x, y, pocket.matches, courtPaving(h));
   if (summerPreview && detail && illustratedStreet && !pocket.matches && summerBudget.tier > 0) summerBank(g,terrain,x,y,bank ? (stage.river ?? river) : null, water);
   if (summerPreview && finish) yield* summerPlantingSteps(g, local.trees, x, y, innerWidth < 700);
   const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
@@ -4070,7 +4096,7 @@ function draw() {
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
   const moving = !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
-  if (moving && !dailyLoading) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
+  if (moving && !dailyRequested) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
   streetMotion = !!(longView || daily) && moving;
   const dog = onFoot() && !kaiju && !fall && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
   if (dog || streetMotion) {
@@ -5452,6 +5478,8 @@ async function jump(i, initial = false, targetRow, address) {
   const base = target ? buildingSite(target, terrain, streets).base : terrain.elevationAt(x, y),
     rise = base - terrain.elevationAt(s.x, s.y);
   state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5 + rise, dist), 0.04, 0.42);
+  // A low booth can sit below the usual skyline framing. Aim in feet above the site base.
+  if (street && Number.isFinite(view[4])) state.tilt = clamp(Math.atan2(view[4] + rise - WALK_EYE_HEIGHT, dist), -0.42, 0.42);
   if (isFoundry(target) && !state.roof) state.tilt = Math.atan2(14, dist);
   if (i === home && state.light === "rain" && !state.plain && !state.roof) {
     // Frame the pavement as well as the roofs in the evening opening view.
@@ -7187,12 +7215,14 @@ async function start() {
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
   if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
+  fitCivicCrowns(inventory, shapeData, yards, streets.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
-  crownReach = createTrunks([...streets.trees, ...parkTrees], (inches) => clamp(5 + inches * 0.4, 7, 14));
   const surveyed = treeShapes(inventory, shapeData);
-  const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed : elmwoodTrees(inventory, surveyed);
+  const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed :
+    courtTree(inventory, yards, elmwoodTrees(inventory, surveyed));
   treeShape = i => state.plain ? surveyed(i) : illustrated(i);
+  crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));
   const measured = await elevation;
   if (measured) {
     try {

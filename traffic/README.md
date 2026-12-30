@@ -42,7 +42,9 @@ Many sets of trips could explain the same traffic. These are plausible, not obse
 
 ## Where cars park
 
-Cars use simulated curb spaces based on the central estimate in the [parking study](../parking/). `lanes.py` distributes them along each curb and filters out spots too near a corner or too far from the street. The study estimates capacity at some point during a typical week. These locations cannot establish availability or permission to park.
+Cars use simulated curb spaces based on the central estimate in the [parking study](../parking/). `lanes.py` distributes them along each curb and filters out spots too near a corner or too far from the street. A car within 20 feet of a free metered space on the City's map takes that space. The study estimates capacity at some point during a typical week. These locations cannot establish availability or permission to park.
+
+Where paint or a raised curb shows a bike lane at the curb, [`parking/spots.py`](../parking/spots.py) puts the car outside it: in the painted bay if there is one, or centered 4 feet from the edge of the lane and its buffer. About 750 spaces are left out. A car there would leave less than 10 feet for a one-way street or 18 feet for a two-way street, or would sit over a curb, on bike paint, in the mouth of a side street or against another car. Where the City maps neither, a car can still stand in a bike lane.
 
 If a car's block has no modeled space, it drives on to the nearest one that does, up to 1,300 feet of driving. `spaceMap` in `model.mjs` works outward from every space at once and records the way to the nearest one from each block, so any car can follow it. This is the "[Dijkstra map](https://web.archive.org/web/20260413011018/https://www.roguebasin.com/index.php/The_Incredible_Power_of_Dijkstra_Maps)" described by the author of the game Brogue. A car with no space in reach uses a lot, garage or driveway. The map page does not track whether a block is full.
 
@@ -82,7 +84,9 @@ Cars come in six plain shapes with no badges or plates. While the simulation is 
 
 **Drive**, beside Walk and Bike, lists nearby cars by model and destination. Pick one to sit in the driver's seat, or select a car on the street and choose **Ride along**. The car keeps to its own trip. Drag to look around, switch to the outside view, or get out anywhere. You also get out if the car leaves the map or turns into a lot.
 
-**Take the wheel** hands the car to you. `viewer/take-wheel.mjs` runs the Charles Circuit's own driving code for gas, brakes, boost and steering, and adds open streets, reverse, curbs and other cars. Top speed is 40 mph, or 60 with boost, so the city can load ahead of you. The car then leaves the simulation. Others stop behind it, and get stuck there if you do not move. Curbs come from the City's road outlines, or from lane widths where a bridge has none. It is a toy, not a driving simulator, and ignores one-way streets and signals.
+**Take the wheel** starts behind the car. Use Driver's seat to switch views. Steer across lanes, reverse, travel against traffic or leave the pavement. Road outlines and lane widths affect grip. A missing street segment won't stop you. The Charles Circuit controls provide gas, brakes and boost, with a 40 mph cruising limit and 60 mph under boost. Building footprints, open water and the edge of the simulation limit off-road travel.
+
+Impacts can push and spin simulated cars, dent body panels, scrape paint, break lights and crack glass. The meter shows the most damaged panel. Damage is cosmetic and the collision shape stays the same. Struck cars keep their positions and damage until they leave the local simulation or you get out. Decorative parked cars stay fixed.
 
 ## Where the estimate is weakest
 

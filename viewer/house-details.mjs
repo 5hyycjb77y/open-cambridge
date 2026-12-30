@@ -5,6 +5,7 @@ import index from "../walk/house-details/index.json" with { type: "json" };
 import { finishNow } from "./slices.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
+import { current } from "./homes/identity.mjs";
 
 const loaded = new Map(), waiting = new Map();
 // The building ID must still match, as for the plain shapes.
@@ -14,6 +15,54 @@ const entryFor = (b) => {
 };
 export const isMeasured = (b) => !!entryFor(b);
 export const detailFor = (b) => entryFor(b) && loaded.get(b[4]);
+
+// Centre of the foot of each measured flight in Walk feet, and the grade
+// there in the model's local Z. The laser and Walk's smoother terrain can
+// disagree by several feet. Tie both levels of detail to the same stair,
+// including when the detailed mesh has not streamed in yet.
+// The four approaches on Corporal Burns Road share one brick walk on
+// the mapped lawn (+.31 ft in ground.js).
+const court = [18199, "66a67e887d38", [[-7014.684, 2928.611, 2.090], [-7022.906, 2933.547, 2.090],
+  [-7016.673, 2942.180, 2.090], [-7011.676, 2950.505, 2.090]], .31];
+const courtCurrent = () => current && index.rows[court[0]]?.file === court[0] + ".bin?v=" + court[1];
+const stairGrades = [
+  [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
+  [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
+  [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
+  [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
+  court,
+  [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
+];
+
+export function houseSeats(byRow, active, terrain, site, seats) {
+  for (const [row, version, grades, surface = 0] of stairGrades) {
+    const b = byRow.get(row);
+    if (!b || b[2] !== "BLDG" || seats?.has(b) || entryFor(b)?.file !== row + ".bin?v=" + version || !active(b)) continue;
+    // A shared landing stays level. Split the small residual across the flights.
+    const base = surface + grades.reduce((sum, [x, y, z]) => sum + terrain.elevationAt(x, y) - z, 0) / grades.length;
+    const ordinary = site(b);
+    (seats ??= new Map()).set(b, { ...ordinary, base, bottom: Math.min(ordinary.bottom, base) });
+  }
+  return seats;
+}
+
+// The supplemental crown beside 15 fills the entry and the gable.
+// Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
+// the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
+// Keep the trunk, total height and survey. The lean, clear stem and
+// limits on the sprays are an illustration of that open approach.
+export function courtTree(inventory, yards, shape) {
+  const i = 39981, record = inventory?.records?.[i];
+  if (!courtCurrent() || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123" ||
+      !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
+  const source = shape(i);
+  if (source?.near || source?.lean || source?.row?.join() !== "215,44,7,58,50,63,54,33,56,60,65,20,16,13,12,10,10") return shape;
+  const row = source.row.slice();
+  row[2] = 13; // illustrated base height, feet
+  row[11] = 13; // lowest band, twentieths of the full width
+  const fitted = { ...source, row, lean: [4.2, -.9, 12], near: [52,50,52,44,17,24,52,52,0,0,0,0,0,0,0,0] };
+  return j => j === i ? fitted : shape(j);
+}
 
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
@@ -86,6 +135,13 @@ const flatUV = (tri) => tri.map(([x, y]) => [x / 8, y / 8]);
 // Keep the expanded arrays with the block. A walk past more houses
 // should leave only their compact source in the download cache.
 const prepared = new WeakMap();
+// On this version the only brick is the curved path. Reuse its triangles
+// to mask the lawn, and only in blocks that actually draw this detail.
+export function courtPaving(group) {
+  if (!courtCurrent()) return;
+  return prepared.get(group)?.get(loaded.get(court[0]))?.lists.get("brick")?.xyz;
+}
+
 function* prepare(detail, { surfaces, linear, group = detail, previous }) {
   const key = Object.values(surfaces).map(({ batch, tint }) => batch.mat.uuid + (tint ?? "")).join();
   if (!prepared.has(group)) prepared.set(group, new Map());

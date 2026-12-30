@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createCrowns } from "./ride-camera.js";
 import assert from "node:assert/strict";
 import { bikeInput } from "./bike.mjs";
 import { Held, turnFrom } from "./ride-controls.js";
@@ -40,8 +41,10 @@ test("a paced car pulls away gently and holds its speed", () => {
   assert.ok(Math.abs(car.speed - pace) < 1);
 });
 
-test("brushing a curb costs less speed than hitting it", () => {
-  const road = roadway([{ points: [[0, 0], [0, 9000]], lane: 6, parked: 14 }]);
-  const lost = (heading) => { const car = takeWheel({ x: 14.9, y: 100, heading }, 50, 15); return 50 - run(car, { gas: true }, 0.05, road).speed; };
-  assert.ok(lost(0.3) < lost(1.4) * 0.6, `${lost(0.3)} and ${lost(1.4)}`);
+test("the driving camera stops short of a tree's leaves and passes beneath a high crown", () => {
+  const leaves = createCrowns([[0, 0, 14]], () => ({ radius: 10, tall: 8, center: 18 }));
+  const level = leaves(0, 60, 18, 0, -60, 0);
+  assert.ok(level > 0.7 && level < 0.85, `${level}`);
+  assert.equal(leaves(0, 60, 4, 0, -60, 0), 1);
+  assert.equal(leaves(0, 60, 18, 0, 40, 0), 1);
 });

@@ -26,7 +26,7 @@ const shoes = [["Cream", 0xe6e3d9], ["Black", 0x1e2228], ["Leather", 0x7e5946], 
   ["Red", 0xb5433a], ["Green", 0x3f7f62], ["Tan leather", 0x9c6136]];
 
 export const dogOptions = [["none","No dog"],["lab","Black Lab"],["golden","Golden retriever"],
-  ["doodle","Goldendoodle"],["corgi","Corgi"]];
+  ["doodle","Goldendoodle"],["corgi","Corgi"],["pitbull","Pit bull · Badger"]];
 
 const outfit = [
   { key: "body", label: "Gender", options: [["woman", "Woman"], ["man", "Man"], ["nonbinary", "Nonbinary"]] },
@@ -254,13 +254,12 @@ export function followCamera(m, { x, y, yaw, tilt, reach, range = RANGE, side = 
 
 // How far a camera line runs before a tree trunk, from 0 to 1. Trees are
 // [east x10, north x10, trunk inches].
-// radius gives the room to keep clear of, in feet, from a trunk's width in inches.
-export function createTrunks(trees, radius = (inches) => clamp(inches / 24, 0.25, 1.7) + 0.45) {
+export function createTrunks(trees) {
   const size = 40, cells = new Map(), key = (x, y) => Math.floor(x / size) + "/" + Math.floor(y / size);
   for (const [x, y, inches] of trees) {
     const k = key(x / 10, y / 10);
     if (!cells.has(k)) cells.set(k, []);
-    cells.get(k).push([x / 10, y / 10, radius(inches || 14)]);
+    cells.get(k).push([x / 10, y / 10, clamp((inches || 14) / 24, 0.25, 1.7) + 0.45]);
   }
   return (x, y, dx, dy) => {
     const length = Math.hypot(dx, dy) || 1;

@@ -20,6 +20,7 @@ REACH = 48  # ft to look for paint and curbs on each side
 WIDTH = 5.5  # a usual bike lane, where only its left line is painted
 APART = 2.3  # each direction's distance from the middle of a two-way track or path
 ASIDE = 24  # ft to look beside a path's line for the path itself
+MOUTH, SWING = 90, 5  # ft from the end of a block where a side street can open, and a change that shows it
 PARKED = 3.4  # half the width of a parked car, with its mirror
 RAISED = 6.0  # behind the curb, for lanes at sidewalk level. Usual where symbols show them
 LANES = {"separated", "lane"}
@@ -109,11 +110,15 @@ class Streets:
         self.cars = parked_cars()
         self.car_tree = STRtree([Point(p) for p in self.cars])
         self.roads, self.foot = roads()
-        # Give each symbol to the nearest street piece.
+        # Give each symbol to the nearest street piece. In an intersection, that is the nearest with a bike lane.
         self.seen = collections.defaultdict(list)
         for p in self.symbols:
             at = Point(p)
-            near = min(((self.shapes[j].distance(at), int(j)) for j in self.tree.query(at.buffer(60))), default=None)
+            pieces = [(self.shapes[j].distance(at), int(j)) for j in self.tree.query(at.buffer(60))]
+            laned = [(far, j) for far, j in pieces if self.kinds[j] in LANES and far < 45 and 2 < self.shapes[j].project(at) < self.shapes[j].length - 2]
+            near = min(pieces, default=None)
+            if near and self.kinds[near[1]] not in LANES:
+                near = min(laned, default=near)
             if near:
                 d = self.shapes[near[1]].project(at)
                 self.seen[near[1]].append((d, turned(p, *self.axis(near[1], d))))
@@ -239,6 +244,11 @@ class Streets:
         base = [(d, *self.plain(j, d, face)) for d in at]
         # One odd reading should not swerve a rider.
         spots = [statistics.median(o for _, o, _ in base[max(0, min(i - 1, len(base) - 3)):][:3]) for i in range(len(base))]
+        # At the mouth of a side street the curb swings away. Ride straight on instead of following it.
+        middle = len(at) // 2
+        for i, inner in [(i, i - 1) for i in range(middle + 1, len(at))] + [(i, i + 1) for i in range(middle - 1, -1, -1)]:
+            if base[i][2] in ("curb", "parking") and min(at[i], self.shapes[j].length - at[i]) < MOUTH and abs(spots[i] - spots[inner]) > SWING:
+                spots[i] = spots[inner]
         turn = -1 if left else 1
         near = lambda d: spots[min(range(len(at)), key=lambda i: abs(at[i] - d))]
         # Symbols on the other side are for the other direction, and none belong far past the curb.
@@ -250,7 +260,7 @@ class Streets:
                 before, after = found[max(0, k - 1)], found[min(len(found) - 1, k)]
                 part = 0 if before[0] == after[0] else min(1, max(0, (d - before[0]) / (after[0] - before[0])))
                 o, basis = o + before[1] + (after[1] - before[1]) * part, "symbol"
-            out.append((d, self.clear(j, d, way, o * turn), basis))
+            out.append((d, self.clear(j, d, way, o * turn, basis), basis))
         return out
 
     def path(self, j, at):
@@ -291,15 +301,28 @@ class Streets:
         middles = [statistics.median([m for _, m, *_ in out[max(0, min(i - 1, len(out) - 3)):][:3]]) for i in range(len(out))]
         return [(d, m, wide, why) for (d, _, wide, why), m in zip(out, middles)]
 
-    def clear(self, j, d, way, o):
-        """Move a spot that falls on an island to the nearest road beside it, the right side first."""
+    def sidewalk(self, j, d):
+        """Whether the City shows the bike lane at sidewalk level here."""
+        if j in self.raised or j in self.track:
+            return True
+        for at, o in self.seen[j]:
+            if abs(at - d) < 40:
+                (a, b), p = self.axis(j, at), self.shapes[j].interpolate(at).coords[0]
+                size = math.dist(a, b) or 1
+                if not self.on_road(p[0] + (b[1] - a[1]) / size * o, p[1] - (b[0] - a[0]) / size * o):
+                    return True
+        return False
+
+    def clear(self, j, d, way, o, basis):
+        """Move a spot that falls on an island or a sidewalk to the nearest road beside it, the right side first."""
         from shapely import Point
         a, b = self.axis(j, d)
         size, p = math.dist(a, b) or 1, self.shapes[j].interpolate(d).coords[0]
         at = lambda by: (p[0] + way * (b[1] - a[1]) / size * by, p[1] - way * (b[0] - a[0]) / size * by)
         _, _, islands, holes = self.roads
         spot = Point(at(o))
-        if not any(islands[i].distance(spot) < 1.5 for i in holes.query(spot.buffer(1.5))):
+        island = any(islands[i].distance(spot) < 1.5 for i in holes.query(spot.buffer(1.5)))
+        if not island and (basis == "nothing" or self.on_road(*at(o)) or self.sidewalk(j, d)):
             return o
         for by in range(1, 16):
             for side in (by, -by):

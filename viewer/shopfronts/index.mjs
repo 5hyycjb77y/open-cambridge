@@ -80,6 +80,15 @@ import { hurleyLab } from "./hurley-lab.mjs";
 import { spinelli } from "./spinelli.mjs";
 import { brickShops } from "./spinelli-brick.mjs";
 import { moulton } from "./moulton.mjs";
+import { webster } from "./webster.mjs";
+import { carriage } from "./carriage.mjs";
+import { warren } from "./warren.mjs";
+import { norfolkDock } from "./norfolk-dock.mjs";
+import { kiosk } from "./kiosk.mjs";
+import { lincoln } from "./lincoln.mjs";
+import { batchOffice } from "./batch-office.mjs";
+import { stackShed } from "./stack-shed.mjs";
+import { gravelTower } from "./gravel-tower.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -164,4 +173,13 @@ export const studies = studiesFor(
   spinelli,
   brickShops,
   moulton,
+  webster,
+  carriage,
+  warren,
+  norfolkDock,
+  kiosk,
+  lincoln,
+  batchOffice,
+  stackShed,
+  gravelTower,
 );

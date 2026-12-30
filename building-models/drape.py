@@ -53,7 +53,7 @@ def drape(K, photo, cam, seen, view, size):
 def main(d):
     d = Path(d)
     K = pickle.load(open(d / "parts.pkl", "rb"))
-    rows = []
+    views = []
     for name, cam in json.load(open(d / "solved.json"))["cameras"].items():
         full = d / f"{name}-full.jpg"
         photo = cv2.imread(str(full if full.exists() else d / f"{name}.png"))
@@ -73,12 +73,22 @@ def main(d):
             c = drape(K, photo, cam, seen, (tuple(e), tuple(mid), 1000), (900, H))
             cv2.putText(c, label, (10, 28), 0, 0.8, (40, 40, 40), 2, cv2.LINE_AA)
             cells.append(c)
-        w = max(c.shape[1] for c in cells)
-        cells = [np.hstack([c, np.full((H, w - c.shape[1], 3), 255, np.uint8)]) for c in cells]
-        rows += [np.hstack(cells[:2]), np.hstack(cells[2:])]
-    if rows:
-        cv2.imwrite(str(d / "drape.png"), np.vstack(rows))
+        views.extend(cells)
+    if views:
+        cv2.imwrite(str(d / "drape.png"), sheet(views))
         print("drape.png: the photo painted on the model, from other viewpoints")
+
+
+def sheet(cells):
+    # Photos can have different aspect ratios. Use one column width so the
+    # pairs line up without cropping a reference or stretching its geometry.
+    width = max(c.shape[1] for c in cells)
+    height = cells[0].shape[0]
+    out = np.full((height * (len(cells) // 2), 2 * width, 3), 255, np.uint8)
+    for i, cell in enumerate(cells):
+        x, y = width * (i % 2), height * (i // 2)
+        out[y : y + height, x : x + cell.shape[1]] = cell
+    return out
 
 
 if __name__ == "__main__":

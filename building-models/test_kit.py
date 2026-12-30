@@ -10,7 +10,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-import apply, build, check, draft, gate, gather, identity, made, model, pack, paint, shorthand, solve, survey
+import apply, build, check, draft, drape, gate, gather, identity, made, model, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -329,6 +329,26 @@ class Kit(unittest.TestCase):
                 self.assertGreater(glass, recess + 0.01)
                 self.assertLess(glass, front - 0.01)
 
+    def test_walk_packs_the_exposed_face_of_recessed_court_glass(self):
+        import walk_details
+        spec = dict(parts=[
+            dict(name="end", type="door", wall="right"),
+            dict(name="pair", type="windows", wall="front", centers=[5, 9]),
+            dict(name="bay", type="window", wall="left", turn=[0, 0, -90]),
+            dict(name="light", type="block", material="glass"),
+        ])
+        normals = walk_details.opening_normals(spec, dict(x_axis_deg=90))
+        self.assertEqual(set(normals), {"end glass", "pair 1 glass", "pair 2 glass", "bay glass"})
+        for name, expected in [("end glass", [1, 0]), ("pair 2 glass", [0, -1]), ("bay glass", [0, 1])]:
+            np.testing.assert_allclose(normals[name], expected, atol=1e-12)
+        # The outside lies at x=-3, nearer the origin than the back of the pane.
+        face = np.array([[-3, 1, 4], [-3, 1, 8], [-3, 6, 8], [-3, 6, 4]], float)
+        v = np.vstack((face, face - [.2, 0, 0]))
+        f = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]])
+        for faces in (f, f[::-1]):
+            pane = walk_details.pane(v, faces, np.zeros(2), normals["end glass"])
+            np.testing.assert_allclose(pane, [-3, 3.5, 4, 1, 0, 5, 4])
+
     def test_walk_packs_a_model_with_or_without_glass(self):
         import walk_details
         square = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9]], float)
@@ -406,6 +426,80 @@ class Kit(unittest.TestCase):
         self.assertTrue(gate.roof_issues(None))
         self.assertTrue(gate.roof_issues(dict(scores, covered=1, median_ft=np.nan)))
         self.assertFalse(gate.roof_issues(dict(scores, covered=.95)))
+
+    def test_gate_reads_each_opening_on_its_own_photo(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(gate, "outline", return_value=.8):
+            d = Path(t)
+            house(d)
+            blank = np.zeros((320, 640, 3), np.uint8)
+            parts, boxes, cameras = [], {}, {}
+            for name, starts in (("front", [40, 230]), ("side", [440])):
+                image = blank.copy()
+                cameras[name] = dict(median_px=4 if name == "front" else 2)
+                for x in starts:
+                    key = name + str(x)
+                    cv2.rectangle(image, (x, 80), (x + 100, 240), (255, 255, 255), -1)
+                    parts.append(dict(name=key, type="window", wall="front", at=-20,
+                                      px=[name, x, 80, x + 100, 240]))
+                    boxes[key] = [-2, 2, 4, 9]
+                cv2.imwrite(str(d / f"{name}.png"), image)
+            (d / "spec.json").write_text(json.dumps(dict(parts=parts)))
+            (d / "check.json").write_text(json.dumps(dict(model=dict(returns=400, covered=1, median_ft=.1))))
+
+            def result():
+                (d / "solved.json").write_text(json.dumps(dict(cameras=cameras, boxes=boxes)))
+                gate.main(d)
+                return json.loads((d / "gate.json").read_text())
+
+            read = result()
+            self.assertTrue(read["pass"], read["why"])
+            self.assertEqual(read["openings"], 3)
+            self.assertEqual(read["corner_px"], 10)
+            self.assertEqual([v["openings"] for v in read["photos"].values()], [2, 1])
+            self.assertGreater(read["boxes"], .9)
+            cameras = dict(reversed(list(cameras.items())))
+            self.assertEqual(result(), read)
+
+            # A third photo with only corner controls has no box score. A
+            # building-level defect must still be reported exactly once.
+            cv2.imwrite(str(d / "roof.png"), blank)
+            cameras["roof"] = dict(median_px=5)
+            self.assertTrue(result()["pass"])
+            (d / "windows.json").write_text(json.dumps(dict(windows={name: dict(buried=True) for name in ["front40", "front230"]})))
+            buried = result()
+            self.assertIsNone(buried["photos"]["roof"]["boxes"])
+            self.assertEqual(buried["boxes"], read["boxes"])
+            self.assertEqual(buried["why"], ["2 windows buried in a wall"])
+            (d / "windows.json").unlink()
+            del cameras["roof"]
+
+            cv2.imwrite(str(d / "side.png"), blank)
+            bad = result()
+            self.assertEqual(bad["boxes"], 0)
+            self.assertEqual(bad["photos"]["front"], read["photos"]["front"])
+            self.assertEqual(bad["why"], ["window boxes do not sit on edges in side"])
+            del cameras["side"], boxes["side440"]
+            missing = result()
+            self.assertIn("no camera for openings in side", missing["why"])
+            self.assertIn("almost no openings read", missing["why"])
+            self.assertEqual(missing["off_the_wall"], ["side440"])
+
+            # Keep the original single-photo escalation for sparse readings.
+            (d / "spec.json").write_text(json.dumps(dict(parts=parts[:2])))
+            cv2.imwrite(str(d / "front.png"), blank)
+            sparse = result()
+            self.assertNotIn("photos", sparse)
+            self.assertEqual(sparse["why"], ["almost no openings read"])
+
+    def test_drape_keeps_every_pixel_at_different_photo_aspects(self):
+        widths = [96, 90, 90, 90, 97, 90, 90, 90]
+        cells = [np.full((72, w, 3), i, np.uint8) for i, w in enumerate(widths)]
+        sheet = drape.sheet(cells)
+        self.assertEqual(sheet.shape, (288, 194, 3))
+        for i, cell in enumerate(cells):
+            x, y = 97 * (i % 2), 72 * (i // 2)
+            np.testing.assert_array_equal(sheet[y:y+72, x:x+widths[i]], cell)
+            self.assertTrue(np.all(sheet[y:y+72, x+widths[i]:x+97] == 255))
 
     def test_local_assessor_files_never_trigger_a_property_request(self):
         with tempfile.TemporaryDirectory() as t, patch.object(gather, "city") as request:

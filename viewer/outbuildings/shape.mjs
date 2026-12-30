@@ -3,7 +3,7 @@ import { dimensions, fallback } from "../building-geometry.mjs";
 import { signature } from "../homes/roof-levels.mjs";
 import { sections } from "./sections.mjs";
 
-// For a measured solid, keep the wall feet, plan and triangle indices.
+// For a measured solid, keep the wall feet and plan.
 // Some readings move the upper ring by one offset. Others fit the
 // individual pitches. A new tile or floor needs a fresh reading.
 function atLevel(b,model,level) {
@@ -11,6 +11,8 @@ function atLevel(b,model,level) {
   if (b[2]!=="OUTBLDG" || !b[6] || !model ||
       !Number.isInteger(level.signature) || signature(model)!==level.signature ||
       dimensions(model).base!==base) return null;
+  if (level.feet!==undefined || level.planes!==undefined)
+    return offset===undefined && facets===undefined ? newRidge(model,level) : null;
   if (facets!==undefined) return offset===undefined ? pitchedCopy(model,base,facets) : null;
   if (!Number.isInteger(offset) || Math.abs(offset)<9 || Math.abs(offset)>55) return null;
   const vertices=new Float64Array(model.vertices);
@@ -83,7 +85,7 @@ function slopes(b,form,drop,level) {
       !Number.isFinite(peak) || !Number.isFinite(eave) || eave<4.8 || peak>21 ||
       Math.abs(original-peak)>2.75 || peak-eave<.5 || !Number.isInteger(drop) ||
       Math.abs(drop/20-(peak-eave))>.0251) return null;
-  const points=[], f=[];
+  const points=[];
   let area=0;
   for (let i=0;i<ring.length;i+=2) {
     const j=(i+2)%ring.length;
@@ -97,6 +99,50 @@ function slopes(b,form,drop,level) {
         !["gambrel","extended gable","stepped"].includes(form)) return null;
     return sections(points,area,level);
   }
+  return planeRoof(points,area,form,level);
+}
+
+// A few City solids have the right walls but the wrong ridge. Build
+// on their exact lower loop, which can differ from the footprint layer.
+// Require a single level base and verify every edge in the source walls.
+function newRidge(model,level) {
+  const {feet,base,form,peak,eave}=level;
+  const {vertices:v,index:t}=model;
+  if (!Array.isArray(feet) || feet.length<3 || feet.length>16 ||
+      new Set(feet).size!==feet.length || !feet.every(i=>Number.isInteger(i) && i>=0 && i*3+2<v.length) ||
+      !Number.isFinite(peak) || !Number.isFinite(eave) || eave<4.8 || peak>21 ||
+      peak-eave<.5 || Math.abs(peak-dimensions(model).h)>2.75) return null;
+  const z=v[feet[0]*3+2];
+  if (!feet.every(i=>Math.abs(v[i*3+2]-z)<=.0001 && v[i*3+2]<=base+.5)) return null;
+  const points=feet.map(i=>[v[i*3],v[i*3+1]]);
+  let area=0;
+  for (let i=0;i<feet.length;i++) {
+    const [x,y]=points[i], [a,b]=points[(i+1)%feet.length];
+    area+=(a*y-b*x)/2;
+  }
+  if (area<32 || area>1480) return null;
+  const edges=new Set();
+  for (let i=0;i<t.length;i+=3) {
+    const bottom=[t[i],t[i+1],t[i+2]].filter(j=>v[j*3+2]<=base+.5);
+    if (bottom.some(j=>!feet.includes(j))) return null;
+    if (bottom.length!==2) continue;
+    const a=feet.indexOf(bottom[0]), b=feet.indexOf(bottom[1]);
+    if ((a+1)%feet.length===b) edges.add(a);
+    else if ((b+1)%feet.length===a) edges.add(b);
+    else return null;
+  }
+  if (edges.size!==feet.length) return null;
+  const result=planeRoof(points,area,form,level);
+  if (!result) return null;
+  const {shape}=result;
+  shape.floor=model.floor;
+  for (let i=2;i<shape.vertices.length;i+=3)
+    shape.vertices[i]=shape.vertices[i]===0 ? z : shape.vertices[i]+base;
+  return result;
+}
+
+function planeRoof(points,area,form,{planes,peak,eave}) {
+  const f=[];
   const count=form==="hip" ? 4 : form==="gable" ? 2 : form==="shed" ? 1 : 0;
   if (!count || !Array.isArray(planes) || planes.length!==count) return null;
   function mid(k) {

@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { gunzipSync } from "node:zlib";
+import { Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { detailFor, detailsNear, drawDetail, drawDetailSteps, isMeasured, readDetail } from "./house-details.mjs";
+import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, houseSeats, isMeasured, readDetail } from "./house-details.mjs";
+import { addExtraTrees, yardTrees } from "./tree-records.mjs";
+import { treeShapes } from "./tree-mesh.mjs";
+import { generateTrees } from "./green.js";
+import { clip } from "./homes/neighbors.mjs";
+import extra from "../tree-models/extra-trees.json" with { type: "json" };
+import { createTerrain } from "./terrain.js";
 import { wallTone } from "./building-geometry.mjs";
 import { modelNote } from "./house-models.mjs";
 
@@ -46,6 +54,60 @@ test("Every measured house is complete and sits on its packed shape", () => {
     }
   }
   assert.throws(() => readDetail(sample.data.slice(4), sample.entry), /Incomplete/);
+});
+
+test("The ten stair mouths meet Walk's grade at both ends of the bottom tread", () => {
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const targets = [18042, 18107, 18112, 18185, 18199, 18226];
+  const byRow = new Map(targets.map(r => [r, [index.rows[r].id, , "BLDG", , r]]));
+  const ordinary = Object.freeze({ base: 30, bottom: 28 });
+  const seats = houseSeats(byRow, () => true, terrain, () => ordinary);
+  assert.equal(seats.size, targets.length);
+  let flights = 0;
+  for (const [row, b] of byRow) {
+    const { base, bottom } = seats.get(b);
+    assert.equal(bottom, Math.min(base, ordinary.bottom));
+    const detail = readDetail(bytes(row), index.rows[row]);
+    const vertices = detail.groups.flatMap(g => g.faces.flat());
+    const { spec, frame } = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    for (const flight of spec.parts.filter(p => p.type === "steps")) {
+      flights++;
+      const reach = flight.run * (flight.count - 1);
+      for (const end of flight.span) {
+        const step = flight.at + (["front", "right"].includes(flight.wall) ? -reach : reach);
+        const [x, y] = ["front", "back"].includes(flight.wall) ? [step, end] : [end, step];
+        const X = detail.X + x * c - y * s, Y = detail.Y + x * s + y * c;
+        const edge = vertices.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
+        const top = Math.max(...edge.map(p => p[2]));
+        const rise = base + top - terrain.elevationAt(X, Y) - (row === 18199 ? .31 : 0);
+        const expected = (flight.z - top) / (flight.count - 1);
+        assert.ok(rise > .25 && rise < .8 && Math.abs(rise - expected) < .22, row + " bottom rise " + rise);
+      }
+    }
+  }
+  assert.equal(flights, 10);
+});
+
+test("Stair placement skips a fallback, a changed building or mesh, and a district seat", () => {
+  const row = 18226, entry = index.rows[row], b = [entry.id, , "BLDG", , row];
+  const byRow = new Map([[row, b]]);
+  const unexpected = () => assert.fail("should not sample the site");
+  const place = (active, seats) => houseSeats(byRow, () => active, {}, unexpected, seats);
+  assert.equal(place(false), undefined);
+  const prior = new Map([[b, { base: 15 }]]);
+  assert.equal(place(true, prior), prior);
+  assert.equal(prior.get(b).base, 15);
+  byRow.set(row, ["other", , "BLDG", , row]);
+  assert.equal(place(true), undefined);
+  byRow.set(row, b);
+  try {
+    index.rows[row] = { ...entry, file: "18226.bin?v=another" };
+    assert.equal(place(true), undefined);
+  } finally {
+    index.rows[row] = entry;
+  }
 });
 
 test("Drawing keeps every triangle and pane, and reuses the prepared house", () => {
@@ -96,6 +158,87 @@ test("Another building ID or a failed request keeps Walk's own openings, then re
   assert.equal(detailFor(b).panes.length, entry.panes);
   assert.equal(detailFor(["another", , , , +row]), undefined);
   assert.equal(detailsNear(x + 5000, y).length, 0);
+});
+
+test("Corporal Burns glass faces the court and the brick walk belongs only to its drawn block", async (t) => {
+  const row = 18199, entry = index.rows[row], b = [entry.id, , "BLDG", , row];
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = async path => new Response(bytes(Number(path.match(/\/(\d+)\.bin/)[1])));
+  await Promise.all(detailsNear(...entry.origin, 0));
+  const detail = detailFor(b);
+  const { frame } = JSON.parse(readFileSync(new URL("building-models/specs/18199.json", root)));
+  const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  let right = 0, front = 0;
+  for (const { u, v } of detail.panes) {
+    if (s * u - c * v > .999) right++;
+    if (-c * u - s * v > .999) front++;
+  }
+  assert.deepEqual([right, front, detail.panes.length], [6, 8, 14]);
+  const group = {}, batch = { mat: { uuid: "court" }, extend() {} };
+  const surfaces = Object.fromEntries(["wall", "roof", "brick", "paint"].map(k => [k, { batch, tint: [1, 1, 1] }]));
+  assert.equal(courtPaving(group), undefined);
+  drawDetail(detail, row, { group, surfaces, linear: () => [1, 1, 1], pane() {} });
+  const path = courtPaving(group);
+  assert.ok(path.length && !courtPaving({}));
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  const { base } = houseSeats(new Map([[row, b]]), () => true, terrain, () => ({ bottom: 0 })).get(b);
+  const top = Math.max(...path.filter((_, i) => i % 3 === 1));
+  for (let i = 0; i < path.length; i += 3) {
+    if (path[i + 1] !== top) continue;
+    const above = base + top - terrain.elevationAt(path[i], -path[i + 2]) - .31;
+    assert.ok(above > .02 && above < .14, "step onto brick " + above);
+  }
+});
+
+test("Only the one supplemental crown changes, clearing 15 and its approach even at a distance", () => {
+  const read = name => JSON.parse(gunzipSync(readFileSync(new URL("walk/" + name + ".json.gz", root))));
+  const inv = read("tree-inventory"), shapes = read("tree-shapes"), yards = read("yard-trees");
+  const points = inv.records.map(r => r.slice(0, 3));
+  addExtraTrees(points, inv, shapes, [...extra.trees, ...yardTrees(yards)]);
+  const i = 39981, shape = treeShapes(inv, shapes), old = structuredClone(shape(i));
+  const fitted = courtTree(inv, yards, shape);
+  assert.deepEqual(shape(i), old);
+  assert.equal(courtTree(inv, { ...yards, sha256: "changed" }, shape), shape);
+  const changed = [];
+  for (let j = 0; j < points.length; j++) if (shape(j)?.row !== fitted(j)?.row) changed.push(j);
+  assert.deepEqual(changed, [i]);
+  const [east, north] = points[i].map(x => x / 10);
+  const row = 18199, entry = index.rows[row], b = [entry.id, , "BLDG", , row];
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  const { base } = houseSeats(new Map([[row, b]]), () => true, terrain, () => ({ bottom: 0 })).get(b);
+  const grade = terrain.elevationAt(east, north) - base;
+  const { frame } = JSON.parse(readFileSync(new URL("building-models/specs/18199.json", root)));
+  const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  // Clip the full triangles. A wide leaf can cut through both roof pitches
+  // even when none of its corners land inside the building.
+  function inside(poly, x0, x1, y0, y1) {
+    for (const [axis, edge, sign] of [[0,x0,1], [0,x1,-1], [1,y0,1], [1,y1,-1]]) {
+      if (!poly.length) break;
+      poly = clip(poly, axis, edge, sign);
+    }
+    return poly;
+  }
+  for (const level of [0, 1, 2]) {
+    const { wood, leaves } = generateTrees({ Vector3 }, [[east, -north, 11, level === 2, "", i, fitted(i), level]], 0, true, true);
+    for (const { pos, ix } of [wood, leaves]) {
+      const local = [];
+      for (let j = 0; j < pos.length; j += 3) {
+        const x = pos[j] - entry.origin[0], y = -pos[j + 2] - entry.origin[1];
+        local.push([x*c+y*s, y*c-x*s, pos[j+1]+grade]);
+      }
+      for (let j = 0; j < ix.length; j += 3) {
+        const face = [local[ix[j]], local[ix[j+1]], local[ix[j+2]]];
+        assert.ok(inside(face, -12.8, -3.5, -27.59, -20.74).every(p => p[2] > 12.85));
+        const gable = inside(face, -4.31, 29.65, -39.7, -19.48);
+        if (!gable.length) continue;
+        for (const side of [-1, 1]) {
+          const half = clip(gable, 1, -28.79, side);
+          assert.ok(half.every(([x,y,z]) => z > (side < 0 ? 51.25 - .001*x + .82*y : 4.95 + .001*x - .788*y)));
+        }
+      }
+    }
+  }
 });
 
 test("The building panel separates measured openings from Walk's estimates", () => {

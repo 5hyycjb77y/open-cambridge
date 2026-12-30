@@ -213,10 +213,14 @@ export function stationWork(sites, id, kind, path) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind?.endsWith("WALL") && sites?.get(5866) === civic.studies[5866] && civic.prisonWall(id, kind, path))
+    return true;
   if (kind === "WALL" && civic.courtWalls.has(id) && sites?.get(17483) === civic.studies[17483]) {
     const wall = civic.courtWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind === "WALL" && id === 5965 && sites?.get(6445) === civic.studies[6445])
+    return path.length === civic.sixthWall.length && civic.sixthWall.every((x, i) => path[i] === x);
   if (kind === "WALL" && id === 6052 && sites?.get(14885) === civic.studies[14885])
     return path.length === civic.mosesWall.length && civic.mosesWall.every((x, i) => path[i] === x);
   if (kind === "WALL" && id === 4805 && sites?.get(18016) === civic.studies[18016])
@@ -227,6 +231,12 @@ export function stationWork(sites, id, kind, path) {
   }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 16655 && sites.get(6195) === civic.studies[6195]) fence = civic.beehiveFence;
+  if (civic.beginnersRails.has(id) && sites.get(6269) === civic.studies[6269]) fence = civic.beginnersRails.get(id);
+  if (civic.courtRails.has(id) && sites.get(6300) === civic.studies[6300]) fence = civic.courtRails.get(id);
+  if (id === 11501 && sites.get(6421) === civic.studies[6421]) fence = civic.fifthRail;
+  if (civic.fourthRails.has(id) && sites.get(6489) === civic.studies[6489]) fence = civic.fourthRails.get(id);
+  if (civic.admissionRails.has(id) && sites.get(6551) === civic.studies[6551]) fence = civic.admissionRails.get(id);
   if (id === 15994 && sites.get(13067) === civic.studies[13067]) fence = civic.poolFence;
   if (id === 18041 && sites.get(14885) === civic.studies[14885]) fence = civic.mosesFence;
   if (id === 2394 && sites.get(14585) === civic.studies[14585]) fence = civic.schoolFence;
@@ -341,7 +351,7 @@ export function districtLayer({
   const gravel = ground && gravelLayer();
   const photographs = summerPreview && textured;
   const material = districtWall(field, mobile, photographs);
-  let painted = false;
+  let painted = false, screens, courtPaving;
   return {
     affected,
     terraces,
@@ -407,6 +417,15 @@ export function districtLayer({
           this.poolTime = pool.userData.clock;
         }
         pen.form = details.writer(f);
+        if (study.screenFinish && f.front) {
+          // Screen paths include their own continuous footing. The
+          // terrain pass must not add another skirt to the same faces.
+          screens ??= ornaments(group, true, material);
+          pen.screen = screens.writer(f, art.uv[0]);
+          courtPaving ??= ornaments(group, true, material);
+          pen.pavement = courtPaving.writer(f, art.uv[0]);
+          f.screenWalls = streets?.perimeters?.walls;
+        }
         if (summerPreview && textured && study.photoDetails && ground && sky) study.photoDetails(f, group);
         pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false, finish) => {
@@ -485,6 +504,8 @@ export function districtLayer({
       this.lettering = yield* pens.finishSteps();
       yield;
       details.finish();
+      screens?.finish();
+      courtPaving?.finish({ pavement: true });
       yield;
       loose.finish();
       if (!painted) material.dispose();
