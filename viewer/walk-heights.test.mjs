@@ -45,6 +45,21 @@ test("the distant view respects the layer switches and keeps roofs missing from 
   assert.equal(distantHeight(city.get(16730), { ...illustrated, avenue: false }, peaks, true), 43);
 });
 
+test("Geometry keeps the original distant roofs at both public facilities", () => {
+  // A drone can show distant buildings while Geometry is active and the
+  // districts setting is still on. Central Square has no City peak.
+  for (const [row, original, fitted] of [[1037, 8.6, 8.825], [18011, 0, 8.76]]) {
+    const b = city.get(row);
+    for (const terrain of [false, true]) {
+      assert.equal(distantHeight(b, illustrated, peaks, terrain), fitted);
+      for (const districts of [false, true]) {
+        assert.equal(distantHeight(b, { ...illustrated, plain: true, districts }, peaks, terrain), original);
+      }
+      assert.equal(distantHeight(b, { ...illustrated, districts: false }, peaks, terrain), original);
+    }
+  }
+});
+
 test("changing the illustration also replaces cached distant roofs on level ground", () => {
   for (const grade of [false, true]) {
     const style = skylineStyle(illustrated, grade);

@@ -43,7 +43,7 @@ function fixed(state, input, dt) {
     if (!i) {
       gas = input.gas;
       brake = input.brake;
-      steer = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+      steer = (input.right ? 1 : 0) - (input.left ? 1 : 0) || input.steer || 0;
       state.drafting =
         p.speed > 60 &&
         racers.some((q) => q !== p && q.d - p.d > 16 && q.d - p.d < 100 && Math.abs(q.offset - p.offset) < 5);

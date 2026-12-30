@@ -182,7 +182,7 @@ export function* farCitySteps({
     const repeat = (offset) => { indices[countIndex++] = used - offset; };
     for (const { b, ring } of parts) {
       if (++count % 24 === 0) yield;
-      const height = heightOf(b) || (summer && fittedPeak(b)) || 12, wall = color.set(colorOf(b, height)), row = b[4];
+      const height = heightOf(b) || (summer && fittedPeak(b, true)) || 12, wall = color.set(colorOf(b, height)), row = b[4];
       const flat = flats[row % 4], pitched = pitches[row % 4];
       const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
       drawRing(ring, height, (x, y, z, normal, part, u, v) => {
