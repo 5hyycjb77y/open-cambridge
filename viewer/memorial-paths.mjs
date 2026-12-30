@@ -114,7 +114,7 @@ export function* addPathsSteps(scene, route, grain = noise(), flat = false, deck
   for (const [concrete, holes, points] of paths.paving) {
     const batch = cell(points[0] / 10, points[1] / 10);
     if (!concrete) {
-      // Match the GIS paving height to avoid a second edge at grazing angles.
+      // Keep the gravel surface at its original grade. Walk recesses the base beneath it.
       gravel(batch, points, holes, edges.get(points), vertex, flat ? 0.365 : 0.32);
       continue;
     }

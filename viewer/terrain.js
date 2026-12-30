@@ -311,7 +311,7 @@ export function drapeGeometry(...args) {
   return finishNow(drapeGeometrySteps(...args));
 }
 
-export function* drapeGeometrySteps(geometry, terrain, center) {
+export function* drapeGeometrySteps(geometry, terrain, center, name) {
   if (!terrain.enabled) return geometry;
   if (!geometry.attributes.normal) geometry.computeVertexNormals();
   const names = Object.keys(geometry.attributes), { west, north } = terrain.data.grid;
@@ -370,7 +370,34 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
     }
     return [below, above];
   }
-  function emit(poly) {
+  // Bank profiles are steeper and more detailed than the 25 ft DEM.
+  // Drape the grass and the several paving triangulations over identical
+  // smaller triangles there. Otherwise one layer can cut across a slope
+  // while another has a vertex on its crest.
+  const banks = terrain.raised && terrain.refineBank && ["Ground and verges", "Sidewalks and footpaths",
+    "Paths below bridges", "Charles River paths"].includes(name);
+  const cells = banks && new Map(), heights = banks && new Map(), pieces = 5;
+  const sampleHeight = name === "Charles River paths" && terrain.pathElevationAt
+    ? terrain.pathElevationAt : (x, y) => terrain.elevationAt(x, y);
+  function refine(i, j, floor) {
+    if (!banks) return false;
+    const key = (i * 65536 + j) * 2 + Number(floor);
+    if (!cells.has(key)) cells.set(key, terrain.refineBank(west + (i + .5) * LATTICE, north - (j + .5) * LATTICE, floor));
+    return cells.get(key);
+  }
+  function height(i, j) {
+    const key = i * 65536 + j;
+    if (!heights.has(key))
+      heights.set(key, sampleHeight(west + i * LATTICE / pieces, north - j * LATTICE / pieces));
+    return heights.get(key);
+  }
+  function grade(p) {
+    const u = p[0] * pieces, v = p[1] * pieces, i = Math.floor(u), j = Math.floor(v);
+    const s = u - i, t = v - j;
+    return (1 - Math.max(s, t)) * height(i, j) + Math.min(s, t) * height(i + 1, j + 1)
+      + Math.abs(s - t) * (s > t ? height(i + 1, j) : height(i, j + 1));
+  }
+  function emit(poly, fine = false) {
     const n = poly.length;
     if (n < 3) return;
     if (made + n > room) {
@@ -387,7 +414,7 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       terrain.slopeAt(x, y, slope);
       out[0][at] = x;
       out[0][at + 1] = terrain.floorAt && Math.abs(p[3] + 4.65) < .004
-        ? terrain.floorAt(x, y) : p[3] + levelFor(terrain, p[3], x, y);
+        ? terrain.floorAt(x, y) : p[3] + (fine ? grade(p) : levelFor(terrain, p[3], x, y));
       out[0][at + 2] = p[4];
       // Shear the normal with the surface: vertical curb faces stay vertical.
       const a = p[5] - slope[0] * p[6], b = p[6], c = p[7] + slope[1] * p[6], len = Math.sqrt(a * a + b * b + c * c) || 1;
@@ -405,17 +432,18 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
     }
   }
   // Walk the lattice bands that a polygon covers along one axis.
-  function bands(poly, axis, visit) {
+  function bands(poly, axis, visit, scale = 1) {
     let min = Infinity, max = -Infinity;
     for (const p of poly) {
-      min = Math.min(min, p[axis]);
-      max = Math.max(max, p[axis]);
+      min = Math.min(min, p[axis] * scale);
+      max = Math.max(max, p[axis] * scale);
     }
-    if (max <= lo[axis] || min >= hi[axis]) return;
-    const a = 1 - axis, b = axis;
+    const lower = lo[axis] * scale, upper = hi[axis] * scale;
+    if (max <= lower || min >= upper) return;
+    const a = (1 - axis) * scale, b = axis * scale;
     let rest = poly, k = Math.floor(min + 1e-7);
-    if (k < lo[axis]) rest = split(rest, a, b, (k = lo[axis]))[1];
-    const end = Math.min(hi[axis], Math.max(k + 1, Math.ceil(max - 1e-7)));
+    if (k < lower) rest = split(rest, a, b, (k = lower))[1];
+    const end = Math.min(upper, Math.max(k + 1, Math.ceil(max - 1e-7)));
     for (; k < end && rest.length > 2; k++) {
       if (max <= k + 1 + 1e-7) return visit(rest, k);
       const [part, more] = split(rest, a, b, k + 1);
@@ -425,6 +453,15 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       used = mark;
       rest = more;
     }
+  }
+  function cell(poly, i, j, fine = false) {
+    if (!fine && poly.length > 2 && refine(i, j, poly[0][3] < 0)) {
+      bands(poly, 0, (strip, x) => bands(strip, 1, (part, y) => cell(part, x, y, true), pieces), pieces);
+      return;
+    }
+    const [low, high] = split(poly, fine ? pieces : 1, fine ? -pieces : -1, i - j);
+    emit(low, fine);
+    emit(high, fine);
   }
   const corner = [0, 1, 2].map(() => new Float64Array(S + 2));
   for (let f = 0; f < count; f += 3) {
@@ -447,16 +484,12 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       if (i < lo[0] || i >= hi[0] || j < lo[1] || j >= hi[1]) continue;
       const side = (p) => p[0] - p[1] >= i - j;
       if (side(tri[0]) === side(tri[1]) && side(tri[1]) === side(tri[2])) {
-        emit(tri);
+        if (refine(i, j, tri[0][3] < 0)) cell(tri, i, j);
+        else emit(tri);
         continue;
       }
     }
-    bands(tri, 0, (strip, i) =>
-      bands(strip, 1, (cell, j) => {
-        const [low, high] = split(cell, 1, -1, i - j);
-        emit(low);
-        emit(high);
-      }));
+    bands(tri, 0, (strip, i) => bands(strip, 1, (part, j) => cell(part, i, j)));
   }
   const g = new T.BufferGeometry();
   names.forEach((name, k) => g.setAttribute(name, new T.BufferAttribute(out[k].slice(0, made * sizes[k]), sizes[k])));
@@ -497,7 +530,7 @@ export function* drapeGroundSteps(group, terrain, x, y) {
     else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
     else {
       const surface = (belowDeck(mesh.name) && terrain.land) || terrain;
-      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, surface, [x, y]);
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, surface, [x, y], mesh.name);
     }
   }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
@@ -564,7 +597,7 @@ export function* drapeDetailsSteps(group, terrain) {
     // between samples and expose alternating wedges of gravel and asphalt.
     if (mesh.isMesh && (mesh.name === "Charles River paths" || /paint|symbols/i.test(mesh.name)) &&
         matrix.equals(identity)) {
-      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain);
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, undefined, mesh.name);
       continue;
     }
     const p = mesh.geometry.attributes.position, river = mesh.name === "Charles River" && terrain.waterAt;

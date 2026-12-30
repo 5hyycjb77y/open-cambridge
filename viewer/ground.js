@@ -416,10 +416,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
+  // Walk's waterfront adds gravel at .365 ft over the City footpath. Keep
+  // the base above the .31 ft lawn and below that finish, even at eye level.
+  const pathHeight = river && streets.riverWater && !circuit ? .35 : .365;
   // A path that runs under a raised bridge stays with the bank below it.
   nearby(streets.footpaths, "poly", x, y, radius, (poly) => {
-    if (streets.passesBelow?.(poly)) under.get(walk).plane(poly, 0.365, white);
-    else divide(poly, walk, "area", (p, to) => to.plane(p, 0.365, white));
+    if (streets.passesBelow?.(poly)) under.get(walk).plane(poly, pathHeight, white);
+    else divide(poly, walk, "area", (p, to) => to.plane(p, pathHeight, white));
   });
   yield;
   // Separate survey polygons can leave fractions of an inch between
