@@ -5,7 +5,7 @@ import { districtPhotos } from "./summer-photos.mjs";
 import * as T from "three";
 import { shaded } from "./avenue-light.mjs";
 
-export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block", "exposed aggregate", "painted brick"];
+export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block", "exposed aggregate", "painted brick", "plywood"];
 
 const finish = `
   vec3 grid = cameraPosition - vViewPosition * mat3(viewMatrix);
@@ -65,6 +65,23 @@ const finish = `
     float lap=fract(q);
     float rib=1.-smoothstep(.04,.14+px*.83,min(lap,1.-lap));
     color*=1.+course*(.105*(lap-.5)-rib*.39)+fine*(pore*.076+streak*.086);
+  } else if(abs(kind-${finishes.indexOf("plywood")}.0)<.5) {
+    // Full-height sheets at XS House. The long cut through each veneer
+    // opens into broad arches. Resolve the fine grain only at close range.
+    float sheet=floor(ft.x*.25);
+    float seed=aveGrain(vec2(sheet,vUv.y));
+    float x=ft.x-4.*sheet;
+    float y=ft.y+seed*13.;
+    float bend=.107*sin(y*.72+seed*5.)+.043*sin(y*1.23+x*2.);
+    float cut=length(vec2(x-1.-seed*2.+bend,1.95*sin(y*.174+seed*2.)));
+    float wave=cut*17.+1.34*sin(cut*5.+y*.41)+.51*sin(5.*x-y);
+    float ring=sin(wave)*.072-.09*smoothstep(.54,1.,sin(wave*1.68));
+    float fiber=aveGrain(vec2(floor((ft.x+bend)*39.),sheet))-.5;
+    float across=fwidth(ft.x);
+    float seam=(1.-smoothstep(.004,.019+across*.49,min(x,4.-x)))
+        *(1.-smoothstep(.058,.24,across));
+    color*=1.+.235*(seed-.5)*relief-.55*seam+course*ring
+        +fine*(.135*fiber+.072*pore+.038*streak);
   } else if(kind>11.5) {
     // Exposed aggregate at Prison Point. Break the rows of fine chips
     // across the casting streaks, fading them before they start to alias.

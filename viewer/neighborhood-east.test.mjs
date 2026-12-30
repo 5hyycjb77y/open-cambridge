@@ -14,7 +14,9 @@ import { auburnTree } from "./neighborhood-east-crowns.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
 import { addTree, treeShapes, toItem, shapeSize } from "./tree-mesh.mjs";
 import { addExtraTrees, yardTrees } from "./tree-records.mjs";
-import { createWalls } from "./roam.mjs";
+import { courtFoot, createWalls, rejoin } from "./roam.mjs";
+import { createNavigator } from "./navigation.mjs";
+import { insidePolygon } from "./footprint.mjs";
 import { buildingSite, createTerrain } from "./terrain.js";
 import { drawnOnFootprint } from "./shared-peak.mjs";
 import { readCity } from "./context.js";
@@ -29,7 +31,7 @@ async function snapshot() {
   const saved = globalThis.fetch;
   globalThis.fetch = async (path) => new Response(readFileSync(new URL("../" + path, import.meta.url)));
   try {
-    const { B, streets } = await readCity();
+    const { B, P, streets } = await readCity();
     const rows = B.filter((b) => studies[b[4]]);
     await Promise.all(rows.filter((b) => b[6]).map((b) => ensureTiles(b.box[0], b.box[1])));
     const { houses } = shellInputs(rows, 1e5, 1e5);
@@ -48,12 +50,12 @@ async function snapshot() {
       if (study.seams) Object.assign(frames[0], { roof, walls: faces });
       sites.set(row, { b, frames, study, roof, shape, size, display, faces });
     }
-    return { B, sites, streets };
+    return { B, P, sites, streets };
   } finally {
     globalThis.fetch = saved;
   }
 }
-const { B, sites, streets } = await snapshot();
+const { B, P, sites, streets } = await snapshot();
 
 function trace(row, dist = 35, mobile = false, grade) {
   const { frames, study } = sites.get(row);
@@ -73,6 +75,7 @@ test("Illustrated court buildings use independent copies of the surveyed shells"
   for (const [n, id, w] of [
     [4256, "665-18", 19.45], [4290, "665-10", 24.31], [4299, "665-9", 22.92],
     [1169, "307-1", 18.157],
+    [2979, "52-57", 22],
     [5577, "462-20", 55.26], [5536, "462-23", 43.468], [5600, "462-16", 81.319],
     [5634, "466-4", 28.019],
     [4132, "684-8", 11.851], [4152, "684-14", 20.28], [4172, "684-25", 15.218],
@@ -136,6 +139,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [4340, sites.get(4340).study.streetView],
     [5693, sites.get(5693).study.streetView], [4917, sites.get(4917).study.courtView],
     [4316, sites.get(4316).study.courtView],
+    [2979, sites.get(2979).study.courtView],
     [3841, sites.get(3841).study.courtView], [6279, sites.get(6279).study.courtView],
     [993, sites.get(993).study.courtView], [3049, sites.get(3049).study.courtView],
     [1169, sites.get(1169).study.streetView],
@@ -212,6 +216,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [4405, [53670, 53673], 0], [5452, [54811, 54815, 54819], 0],
     [5753, [55894], 2], [5903, [54493], 1],
     [1169, [47394], 0],
+    [2979, [41372, 41379], 0],
     [2811, [40755, 40756, 40760, 40761, 40763, 40764], 0],
     [2823, [40770, 40771], 0],
     [5654, [54484, 54488, 54489], 0],
@@ -346,7 +351,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
-      const fitName = { 6609: "amory-court", 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
+      const fitName = { 2979: "clifton", 6609: "amory-court", 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
       if (fitName) {
         const { variant, facade, ...retained } = fitted;
         assert.equal(variant, fitName);
@@ -550,6 +555,113 @@ function closedShell(display) {
   }
   for (const e of edges) assert.ok(edges.has(e.split("/").reverse().join("/")));
 }
+
+test("Clifton turns three equal boxes around one center and lights the eight exposed corners", () => {
+  const { study, frames, shape, display, faces, roof } = sites.get(2979);
+  assert.equal(study.address, "19 Clifton Street");
+  assert.equal(study.keepAutomatic, true);
+  assert.ok(!sites.has(13025) && !sites.has(13002));
+  assert.equal(display.index, shape.index);
+  assert.equal(frames.length, 12);
+  const xy = (f, x, d) => [f.X + x * f.u + d * f.v, f.Y + x * f.v - d * f.u];
+  const tops = [10.73, 19.81, 29.86];
+  for (const [i, top] of tops.entries()) {
+    const side = frames.filter(f => Math.abs(f.base + f.h - top) < .001);
+    assert.deepEqual(side.map(f => Math.round(f.w)).sort(), [16,16,22,22]);
+    for (const f of side) {
+      const [x,y] = xy(f, f.w / 2, f.w > 20 ? -8 : -11);
+      assert.ok(Math.hypot(x + 6494.602, y - 5915.352) < .001);
+      const a = (f.bearing - 254.25 - 15 * i) / 90;
+      assert.ok(Math.abs(a - Math.round(a)) < .001);
+    }
+  }
+  for (const near of [trace(2979), trace(2979, 196, true)]) {
+    assert.equal(near.glass.length, 4);
+    assert.equal(near.clearGlass.length, 2);
+    checkBacking(2979, { glass: [...near.glass, ...near.clearGlass] }, faces);
+    const panes = near.form.filter(({ args }) => args[2] === 0x6b858e);
+    assert.equal(panes.length, 8);
+    assert.equal(new Set(panes.map(e => e.f)).size, 8);
+    const lids = near.form.filter(({ args }) => args[2] === 0x859aa2);
+    assert.equal(lids.length, 1);
+    for (const { f, args: [path, offset, , plane] } of [...panes, ...lids]) {
+      assert.equal(plane, "plan");
+      for (const [u, h, d] of path) {
+        const [x, y] = xy(f, u, d + offset);
+        // A third-floor corner can overhang the first-floor light a
+        // storey above it. Only the next box could seal the light shut.
+        const adjacent = roof.map(t => roofHeight(x, y, t)).filter(z => z <= f.base + f.h + 11);
+        const below = Math.max(...adjacent);
+        assert.ok(Math.abs(below - f.base - f.h) < .001);
+        assert.ok(h + f.base > below && h + f.base < below + 1);
+      }
+    }
+  }
+});
+
+test("Clifton entrance and high sash meet the eight marked corners in the 2021 view", () => {
+  // Pinhole projection of the 1024 x 768 image. The independent controls
+  // are the corners and vertical edges of the three boxes, not the frames.
+  function pixel(f, x, h, d) {
+    const a = f.X + 6494.822 + x * f.u + d * f.v, b = f.Y - 5915.052 + x * f.v - d * f.u;
+    const z = f.base + h;
+    const depth = .6822982 * a + .68785463 * b + .2476392 * z + 39.8940674;
+    return [(1015.87615 * a - 295.185313 * b + 88.492105 * z + 19794.6664) / depth,
+      (395.971669 * a + 455.328934 * b - 805.086064 * z + 30255.8796) / depth];
+  }
+  const { box } = trace(2979);
+  for (const [bearing, points] of [
+    [254.25, [[492,510], [569,502], [582,712], [499,711]]],
+    [284.25, [[363,68], [392,28], [393,145], [364,178]]],
+  ]) {
+    const { f, args: [x, y, z, w, h, d] } = box.find(({ f, args }) =>
+      Math.abs(f.bearing - bearing) < .01 && args[4] > 4 && args[3] > 3);
+    for (const [i, [u, v]] of points.entries()) {
+      const [p, q] = pixel(f, x + (i === 0 || i === 3 ? -w : w) / 2, y + (i < 2 ? h : 0), z + d / 2);
+      assert.ok(Math.hypot(u - p, v - q) < 2.5, [bearing, i, p, q].join());
+    }
+  }
+});
+
+test("The Clifton view and both approaches stay on the lot and the walker can return to Clifton Street", () => {
+  const { b, study } = sites.get(2979);
+  const lot = P[b[5][0][0]];
+  assert.equal(lot[1], "193-220");
+  const withinLot = (x, y) => lot[8].some(ring => insidePolygon(ring, 10 * x, 10 * y));
+  const [x, y, a, c] = study.courtView;
+  assert.ok(withinLot(x, y));
+  const walls = createWalls(B), nav = createNavigator(streets.paths);
+  const street = nav.sample(nav.nearest(x, y, { dx: a - x, dy: c - y }));
+  assert.equal(street.name, "Clifton St");
+  const distance = Math.hypot(street.x - x, street.y - y);
+  assert.equal(rejoin(walls, courtFoot(study.courtView), street, distance).foot, null);
+  for (const { f, args: [path] } of trace(2979).apron) {
+    for (const [u, d] of path) {
+      assert.ok(withinLot(f.X + f.u * u + f.v * d, f.Y + f.v * u - f.u * d));
+    }
+  }
+});
+
+test("Clifton boardwalk reaches the steps and both flights meet their finished surfaces", () => {
+  const { b } = sites.get(2979);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const grade = (x, y) => terrain.elevationAt(x, y) - base;
+  const { box, apron, clearGlass } = trace(2979, 32, false, grade);
+  for (const { f, args: [x] } of clearGlass) {
+    const d = f.front ? 6.04 : 5.32;
+    const pad = apron.find(p => p.f === f && inside(x, d, p.args[0]));
+    assert.ok(pad);
+    assert.equal(pad.args[3], f.front ? "inlay" : undefined);
+    const foot = grade(f.X + x * f.u + d * f.v, f.Y + x * f.v - d * f.u) + (f.front ? .403 : .357);
+    const treads = box.filter(t => t.f === f && t.args[4] === .091).reverse();
+    assert.equal(treads.length, 3);
+    const rise = ((f.front ? 2.49 : 2.57) - foot) / 4;
+    assert.ok(rise > .3 && rise < .7);
+    for (const [i, { args }] of treads.entries())
+      assert.ok(Math.abs(args[1] + args[4] + f.base - foot - rise * (i + 1)) < .001);
+  }
+});
 
 test("The rear houses at Allston and Elm keep their separate bays, entrances and end walls", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
