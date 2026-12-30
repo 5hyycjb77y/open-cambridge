@@ -1100,6 +1100,20 @@ class Kit(unittest.TestCase):
             gate.main(d)
             self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
 
+    def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
+        from walk_details import laurel_grade
+
+        # The landing and the three treads of the estimated flight.
+        steps = np.arange(4)
+        edges = np.column_stack([np.full(4, 24.3), -5.2 - .97 * steps, 2.6 - steps * (2.6 - .199) / 4])
+        original = edges.copy()
+        drawn = laurel_grade("steps 1", edges)
+        np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+        np.testing.assert_allclose(drawn[:, 2], np.linspace(2.6, -.186, 5)[:-1])
+        np.testing.assert_array_equal(edges, original)
+        for name in ("entry step lower", "entry step upper", "entry door"):
+            self.assertIs(laurel_grade(name, edges), edges)
+
     def test_putnam_garden_flight_keeps_the_landing_and_run(self):
         from walk_details import putnam_grade
 

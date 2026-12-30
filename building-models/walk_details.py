@@ -217,6 +217,22 @@ def montgomery_grade(name, vertices):
     return v
 
 
+def fit_flight(vertices, landing, measured, lawn):
+    """Fit the risers between two levels without moving the landing or changing the run."""
+    v = np.array(vertices, float)
+    v[:, 2] = landing + (v[:, 2] - landing) * ((landing - lawn) / (landing - measured))
+    return v
+
+
+def laurel_grade(name, vertices):
+    # At 15 Laurel the porch sets the base at 18.864 ft. The lawn
+    # below the estimated side stair is at 18.368 + .31 ft in Walk,
+    # or -.186 ft from that base. The survey gives +.199 ft.
+    if name != "steps 1":
+        return vertices
+    return fit_flight(vertices, 2.60, .199, -.186)
+
+
 def putnam_grade(name, vertices):
     """Keep the street steps and back landing fixed at 543 Putnam."""
     # At the illustrated porch grade, the lawn at the garden foot
@@ -224,10 +240,7 @@ def putnam_grade(name, vertices):
     # The scan has .82 ft here. Spread the difference over five rises.
     if name != "garden flight":
         return vertices
-    landing, measured, lawn = 3.66, .82, .30
-    v = np.array(vertices, float)
-    v[:, 2] = landing + (v[:, 2] - landing) * ((landing - lawn) / (landing - measured))
-    return v
+    return fit_flight(vertices, 3.66, .82, .30)
 
 
 def deltas(values):
@@ -547,6 +560,7 @@ def pack(row, compact=False, fit_grid=False):
     jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
     montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
     putnam = row == 3658 and saved["building_id"] == "731-12" and digest == "dc09c532b834"
+    laurel = row == 4499 and saved["building_id"] == "654-4" and digest == "626df828d27e"
     otis = row == 6247 and saved["building_id"] == "423-18" and digest == "e6238d149696"
     amory = row == 6273 and saved["building_id"] == "394-25" and digest == "99970dfe1b74"
     winter = row == 6973 and saved["building_id"] == "393-6" and digest == "542f99077425"
@@ -573,6 +587,8 @@ def pack(row, compact=False, fit_grid=False):
             v = montgomery_grade(name, v)
         elif putnam:
             v = putnam_grade(name, v)
+        elif laurel:
+            v = laurel_grade(name, v)
         elif otis and material == "shutter":
             for panel, faces in otis_panels(name, v):
                 groups.setdefault(("paint", "#e8e0ce"), []).append((turn(panel, saved["frame"]), faces))
