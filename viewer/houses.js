@@ -527,6 +527,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       if (finished.materials?.has("cedar")) surfaces.cedar = { batch: batch(cedarShingles()) };
       if (finished.materials?.has("scallop") && homes?.fishScaleShingles)
         surfaces.scallop = { batch: batch(homes.fishScaleShingles()) };
+      if (finished.materials?.has("ashlar"))
+        surfaces.ashlar = { batch: batch(yield* wallMaterialSteps("stone", variant, true)) };
       // The pale masonry on Seventh has little contrast between bricks.
       if (finished.materials?.has("buffBrick"))
         surfaces.buffBrick = { batch: batch(yield* wallMaterialSteps("brick", 3, true)) };

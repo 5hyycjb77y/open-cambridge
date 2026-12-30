@@ -10,6 +10,7 @@ import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
 import { hubbardCourt } from "./homes/hubbard.mjs";
+import { valentine, decaturPair, valentineDrive, valentineCourts } from "./homes/valentine.mjs";
 import { sixthCourt, sixthVersion } from "./homes/sixth.mjs";
 import { amoryDrive, amoryYard, galleryCourt, latticeCourt } from "./homes/amory.mjs";
 import { pathHeight } from "./homes/grade.mjs";
@@ -108,6 +109,8 @@ const pearl = [3811, "9f8717c4eaee", [[853.237, -7080.837, -.371], [855.768, -70
 const farrell = [655, "002b2bdb41bb", [[2507.926, -2575.712, -.02], [2504.751, -2581.974, -.02]], .33, true];
 const putnam = [3887, "3d07b8961b32", [[509.995, -6909.714, 1.056], [501.896, -6903.326, 1.056]], .33, true];
 const ellery = [5644, "2d460972469f", [[241.218, -2862.752, -.362], [243.740, -2857.389, -.362]], .34, true];
+// 15-R Maple. Split the cross slope across the broad yard steps.
+const mapleRear = [820, "dd6a7b0d353a", [[1760.098, -2099.51, .266], [1746.181, -2091.384, .266]], .31, true];
 // 61 A/B Sixth. The two lower flights turn in opposite directions
 // from a shared landing. Sample both sides of each bottom tread.
 const sixth = [5571, sixthVersion, [[7160.702, -2916.699, .064], [7160.068, -2920.098, .064],
@@ -124,6 +127,9 @@ const stairGrades = [
   farrell,
   putnam,
   ellery,
+  ...valentine,
+  decaturPair,
+  mapleRear,
   sixth,
   [...amoryYard, pathHeight, true],
   [...amoryDrive, .33, true],
@@ -230,6 +236,7 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  ...valentineCourts,
   // A1 places the walls inside Walk's old garage outline. A2 shows
   // the asphalt meeting the sill. Join both exposed edges of the
   // drive under the eaves, stopping before the garden.
@@ -608,6 +615,16 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // The view from the parcel centre puts the walker behind the
+  // street pole. Frame all three doors from the Windsor Street line.
+  ["5555.bin?v=9a624fbb3fcb", [[4774.163, -2949.628, 4741.387, -2939.503, 11.1],
+    streets => streets.walks?.[460]?.[0]?.slice(26, 30).join() === "47436,-29677,47547,-29271"]],
+  // The two street ends of 94-38. Look at 15-1 and 15-2 from
+  // Valentine, and 16 and 18 from the far side of Decatur.
+  ["4105.bin?v=" + valentine[0][1], [[1667.762, -6410.896, 1679.289, -6364.203, 16.3],
+    streets => streets.walks?.[2896]?.[0]?.slice(0, 4).join() === "15628,-63023,16238,-63510"]],
+  ["4150.bin?v=" + decaturPair[1], [[1844.190, -6180.144, 1845.762, -6231.404, 16.5],
+    streets => streets.walks?.[2897]?.[0]?.slice(0, 4).join() === "16183,-60246,16208,-60231"]],
   // 510 Putnam. The trailing camera looks down to keep the walker in
   // frame. In first person, aim lower to see the entrance below the leaves.
   ["3767.bin?v=00fa908f1ecc", [[821.4, -7280.383, 822.6, -7228, 17.2, 10],
@@ -743,6 +760,16 @@ export function fitCogswellBed(inventory, shapes, yards, streets, buildings) {
 // The parcel addresses face other buildings. These courts give a
 // clear view of the rear house and a straight walk out to the road.
 const rearViews = new Map([
+  // The two middle pairs on 94-38 share a through drive. Return west to
+  // Valentine from the first, east to Decatur from the second.
+  [valentine[1][0], [valentine[1][1], "drives", 349, valentineDrive,
+    [1725.868, -6336.839, 1725.889, -6307.633, 1665.522, -6408.973]]],
+  [valentine[2][0], [valentine[2][1], "drives", 349, valentineDrive,
+    [1767.117, -6276.711, 1760.720, -6260.307, 1841.694, -6183.979]]],
+  // The gable at 15-R Maple looks onto the parking court off Highland.
+  [mapleRear[0], [mapleRear[1], "parking", 548,
+    "17550,-20502,17360,-20821,17032,-21309,15763,-20588,15866,-20414,15930,-20429,16050,-20496,16026,-20537,16281,-20689,16275,-20700,16431,-20793,16437,-20782,16775,-20985,17098,-20455,16650,-20188,16626,-20229,16547,-20182,16572,-20141,16176,-19904,16262,-19757,16881,-20107",
+    [1725.589, -2040.427, 1747.497, -2065.378, 1608.357, -1975.453]]],
   [farrell[0], [farrell[1], "drives", 1744,
     "25246,-25650,25220,-25638,25203,-25672,25239,-25688,25251,-25662,25344,-25712,25315,-25766,25803,-26028,25748,-26134,25261,-25877,25170,-26056,25151,-26046,25146,-26056,24993,-25978,25069,-25830,25047,-25819,25093,-25729,25064,-25714,25102,-25640,25125,-25495,25162,-25499,25291,-25561",
     [2525.973, -2583.048, 2500.011, -2575.663, 2592.203, -2615.396]]],
@@ -820,6 +847,10 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // The white basement frames at Seventh descend below the survey
     // origin. Extend only the footing and the two recessed stairs.
     if (row === 6736) seat.skirtLimit = -.71;
+    // Keep the Windsor cellar casings and low greenhouse frames at
+    // Madison free. Only their supporting walls extend to the ground.
+    if (row === 5555) seat.skirtLimit = -.84;
+    if (row === 1949) seat.skirtLimit = -.03;
     // The recessed bottom panels otherwise cast two gray foundation
     // strips down the door. Only the stone and wall reach the ground.
     if (cogswell.some(([n]) => n === row)) seat.skirtLimit = .14;
@@ -920,8 +951,15 @@ function cogswellTree(fit) {
 // .46 ft to 9.38 ft above the model datum. Estimate the clear space
 // by shortening sprays towards the walls and stair.
 function decaturTrees(fit) {
-  fit(53641, 17284, -62437, "127,36,9,30,33,29,35,34,26,35,29,20,18,17,16,15,13",
+  const stair = fit(53641, 17284, -62437, "127,36,9,30,33,29,35,34,26,35,29,20,18,17,16,15,13",
     [30,30,16,14,32,26,35,29]);
+  // The opposite side overhangs the 15-5 garden screen. Keep the
+  // Decatur limits above, releasing this side first over the railing
+  // and again above the polygonal stair tower.
+  if (stair && index.rows[4144]?.file === "4144.bin?v=" + valentine[2][1]) {
+    stair.facade = [[.780313, -.625390, 6.96, 11.6], [.780313, -.625390, 11.23, 25]];
+    stair.variant = "decatur-valentine";
+  }
   const garden = fit(53642, 16746, -62401, "237,52,7,49,72,36,39,49,47,57,49,20,15,11,11,10,9",
     [49,72,36,39,49,47,57,49]);
   if (garden) {
@@ -1088,6 +1126,39 @@ function elleryTree(fit) {
   if (garden) garden.facade = [[-.311760, -.950161, 9.62, 22.4]];
 }
 
+// The 2021 scan places the tower roofs below the upper rooms.
+// Leave the upper branches free above each setback. Two trees
+// spread into both adjacent gardens, so use both sets of faces.
+function valentineTrees(fit) {
+  const corner = fit(53631, 16403, -63592, "194,51,7,31,47,36,37,42,52,28,49,18,18,20,17,16,13");
+  if (corner) corner.facade = [[.987390, .158306, 11.68, 31]];
+  const eave = fit(53634, 16569, -63346, "140,53,7,14,16,30,18,25,14,20,30,16,15,12,15,20,18");
+  if (eave) eave.facade = [[.783263, -.621691, 5.66, 11.6], [.783263, -.621691, 10.12, 25.4]];
+  const first = fit(53636, 16723, -63152, "189,54,7,29,47,34,41,26,32,48,26,19,18,15,15,14,20");
+  if (first) first.facade = [[.334050, -.942555, 6.79, 9], [.760414, -.649439, 10.25, 29],
+    [.990164, .139910, 17.72, 29]];
+  const second = fit(53639, 16994, -62712, "164,37,8,60,53,51,24,35,69,29,25,16,20,16,13,12,9");
+  if (second) second.facade = [[.787071, -.616862, 11.91, 11], [.781262, -.624203, 16.62, 26],
+    [.991672, .128792, 28.35, 26]];
+  const entry = fit(53640, 17805, -62539, "57,27,7,11,14,10,11,11,14,11,10,20,18,17,16,15,13");
+  if (entry) entry.facade = [[-.787765, .615976, 2.37, 6], [-.780313, .625390, 5.39, 26]];
+  const end = fit(53646, 17587, -62107, "182,49,9,23,48,42,37,26,50,36,21,20,19,18,15,13,10");
+  if (end) end.facade = [[.030378, -.999538, 17.01, 30]];
+}
+
+// The western roof edge at 15-R is only 1.55 ft from the tree.
+// The others graze the low eave, the parking gable and its return.
+function carriageTrees(fit) {
+  const hip = fit(53881, 17738, -20867, "196,53,17,44,44,45,40,31,36,47,38,20,18,15,19,17,16");
+  if (hip) hip.facade = [[-.863577, .504217, 1.4, 17]];
+  const eave = fit(53882, 17868, -20555, "190,55,20,48,27,39,27,36,25,26,42,18,14,17,20,20,19");
+  if (eave) eave.facade = [[-.504217, -.863577, 11.33, 22]];
+  const gable = fit(53884, 17486, -20463, "166,54,20,18,33,24,18,33,35,35,19,14,20,19,18,11,10");
+  if (gable) gable.facade = [[.727431, -.686181, 8.24, 22]];
+  const end = fit(53885, 17661, -20455, "161,62,15,23,27,24,17,18,27,26,15,20,19,15,14,18,9");
+  if (end) end.facade = [[-.353760, -.935336, 9.91, 22]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -1116,7 +1187,9 @@ export function courtTree(inventory, yards, surveyed) {
   const withAmory = fitCourt(inventory, withYard, [amoryDrive], "amory-drive", galleryTree);
   const withFarrell = fitCourt(inventory, withAmory, [farrell], "farrell", farrellTree);
   const withPutnam = fitCourt(inventory, withFarrell, [putnam], "putnam", putnamTrees);
-  const shape = fitCourt(inventory, withPutnam, [ellery], "ellery", elleryTree);
+  const withEllery = fitCourt(inventory, withPutnam, [ellery], "ellery", elleryTree);
+  const withValentine = fitCourt(inventory, withEllery, valentine, "valentine", valentineTrees);
+  const shape = fitCourt(inventory, withValentine, [mapleRear], "maple-rear", carriageTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
@@ -1132,6 +1205,14 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // The lighter ashlar at the Spring Street entrance ends below the
+  // clapboards. Keep the stone courses independent of the upper wall.
+  ["5312.bin?v=c2c3ababfe03", ["507-6", { "#ac9986": "ashlar" }]],
+  // Clapboards continue across the differently painted Webster bays.
+  ["5420.bin?v=ba2f968f7b3f", ["503-5", { "#8a4a3c": "boards", "#935346": "boards", "#e2dfd6": "boards" }]],
+  // Shaped shingles on the gambrels and in the belts over both bays.
+  // Cambridge Historical Commission, 2025 Preservation Awards, pp. 130–134.
+  ["8192.bin?v=0cc9fb7f2481", ["296-39", { "#416570": "scallop" }]],
   // 46 Pleasant. Scalloped slate below the crown, red brick below the bays.
   ["4593.bin?v=5900e256ed8b", ["642-2", { "#62697c": "scallop", "#6f463c": "brick" }]],
   // Square gray shingles in both views at 184–186 Otis.
@@ -1279,7 +1360,7 @@ export function readDetail(data, entry, scale = index.scale) {
       kind, paint, indices,
       finish,
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
-      stripStone,
+      stripStone: stripStone || finish === "ashlar",
       steepest: steep?.[0] === entry.id && steep?.[1] === paint ? steep[2] : .23,
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard[1] === paint ? mansard : undefined,
       get faces() {
@@ -1298,6 +1379,17 @@ export function readDetail(data, entry, scale = index.scale) {
   if (current && entry.id === "400-16" && entry.file === "6860.bin?v=60f7bbebbdb5") {
     const screen = panes.find(p => Math.hypot(p.X - 8455.296, p.Y + 1976.002, p.low - 5.762) < .01);
     if (screen) screen.exterior = true;
+  }
+  // 9½ Madison. The two greenhouse walls, garden door and end light
+  // are outside the dwelling. Keep the room shader on the house itself.
+  if (current && entry.id === "205-12" && entry.file === "1949.bin?v=ba87be5c3173") {
+    for (const [x, y, bottom] of [
+      [-4774.322, 1481.917, .14], [-4770.93, 1486.92, .21],
+      [-4777.269, 1480.698, .535], [-4778.853, 1482.061, .18],
+    ]) {
+      const screen = panes.find(p => Math.hypot(p.X - x, p.Y - y, p.low - bottom) < .01);
+      if (screen) screen.exterior = true;
+    }
   }
   // The two flared bays at 199 Hamilton have a scalloped skirt
   // below square shingles, all in the same yellow as the clapboards.
@@ -1424,7 +1516,7 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       } else if (kind === "roof" && level > group.steepest) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
-      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "stucco")) {
+      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "ashlar" || kind === "stucco")) {
         // On Seventh about fourteen narrow courses span one window.
         // Four courses per repeat in the gray ashlar texture.
         const uv = group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);

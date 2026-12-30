@@ -107,6 +107,8 @@ Each line of JSON identifies a row and returns `inspect`, `hold` or `error`. The
 
 A window cut can stop inside a solid wall and leave no visible window. The command holds a model when more than half the volume of a glass piece is inside a sealed cavity in a wall. `preview.sealed` gives the wall, the pane name in the rebuilt model and the enclosed fraction. Check the wall position and orientation against the source. An open recess facing another building can pass this check even when the window is hard to see from the street.
 
+The packed drawing can also hide a pane behind a separate board or surround. `preview.screened` lists zero-based pane numbers and the fraction covered when looking straight at the pane. It flags coverage over 90% by faces between 0.007 and 0.68 ft in front of the glass. This calls for a closer look. An opaque door can intentionally cover the kit opening. Compare the photo, nearby trim and an oblique Walk view before changing the drawing. This check alone does not hold a model.
+
 An `inspect` row still needs [the visual checks](WORKFLOW.md), especially unmatched windows, secondary photos, basement lights, rear access and guesses on visible walls. Compare the actual Walk drawing before and after, including neighbors, step heights, fences, phone views, selection and Geometry. No command here adds a building to Walk or reserves a row.
 
 ### How each one was made
