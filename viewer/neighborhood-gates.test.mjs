@@ -19,7 +19,8 @@ import { mason } from "./neighborhood-east-mason.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
-const studies = { ...otisDormers, ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
+const studies = { ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
 
 test("The steps at 64 Otis reach the sidewalk between two retained runs of fence", () => {
   const [{ id, path }] = gates.filter(g => g.row === 5764);
