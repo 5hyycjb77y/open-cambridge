@@ -17,7 +17,7 @@ import json, pickle, struct, sys
 from pathlib import Path
 import numpy as np
 import identity, made
-from build import COLORS
+from build import COLORS, SIDE
 from walk import MASONRY, ORIGIN, ROOT
 
 HERE = Path(__file__).resolve().parent
@@ -37,7 +37,26 @@ def turn(v, frame):
     return out
 
 
-def pane(v, f, middle):
+def opening_normals(spec, frame):
+    """The outside of a courtyard window can face the building's own origin."""
+    normals = {}
+    for p in spec["parts"]:
+        if p["type"] not in ("window", "door", "windows", "fill"):
+            continue
+        axis, sign = SIDE[p["wall"]]
+        angle = frame["x_axis_deg"] + (p["turn"][2] if "turn" in p and p["type"] != "door" else 0)
+        a = np.radians(angle + 90 * axis)
+        outward = sign * np.array([np.cos(a), np.sin(a)])
+        # Match the individual glass parts made by Building.window, windows and door.
+        if p["type"] in ("windows", "fill"):
+            for i in range(len(p["centers"])):
+                normals[f"{p['name']} {i + 1} glass"] = outward
+        else:
+            normals[p["name"] + " glass"] = outward
+    return normals
+
+
+def pane(v, f, middle, outward=None):
     """A flat box of glass as one rectangle on its outer face. None if it leans, as a skylight does."""
     t = v[f]
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
@@ -47,7 +66,7 @@ def pane(v, f, middle):
         return None
     n = n[:2] / np.linalg.norm(n[:2])
     c = (v.min(0) + v.max(0)) / 2
-    if n @ (c[:2] - middle) < 0:
+    if n @ (outward if outward is not None else c[:2] - middle) < 0:
         n = -n
     along, out = v[:, :2] @ np.array([-n[1], n[0]]), v[:, :2] @ n
     u, d = (along.min() + along.max()) / 2, out.max()
@@ -64,12 +83,13 @@ def pack(row):
         sys.exit(f"Walk does not draw row {row} from a saved model. Run walk.py first.")
     color = COLORS | built["colors"]
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
+    normals = opening_normals(saved["spec"], saved["frame"])
     groups, panes = {}, []
     for name, material, _, v, f in built["parts"]:
         if material == "ground":
             continue
         v, f = turn(v, saved["frame"]), np.asarray(f)
-        if material == "glass" and (flat := pane(v, f, middle)):
+        if material == "glass" and (flat := pane(v, f, middle, normals.get(name))):
             panes.append(flat)
             continue
         paint = color.get(material, color["wall"])
