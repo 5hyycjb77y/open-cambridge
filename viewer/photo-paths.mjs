@@ -19,6 +19,9 @@ export const photoPaths = [
   }],
   // The stone flight at 71 Tremont ends just short of the walk.
   [6854, {
+    // Face the shuttered windows from Tremont. At the parcel-centre
+    // angle a pedestrian can stay in front of the door in reduced motion.
+    street: [3925.690, -1983.297, 3897.5, -1980.5, 15],
     onCourt: edge("walks", 2252, 46, [38842, -20263, 39338, -19179]),
     axis: [-0.91419, 0.40528],
     pavers: [],

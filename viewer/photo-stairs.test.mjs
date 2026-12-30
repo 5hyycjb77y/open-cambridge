@@ -35,7 +35,7 @@ test("the photo links face the intended building from the mapped street", () => 
     [5746, "Webster Ave", "walks"], [5788, "Inman St", "walks"],
     [6183, "Tremont St", "trees"], [6247, "Otis St", "walks"],
     [6273, "Amory St", "drives"], [6442, "Windsor St", "walks"],
-    [6764, "Amory St", "walks"], [6873, "Fifth St", "trees"],
+    [6764, "Amory St", "walks"], [6854, "Tremont St", "walks"], [6873, "Fifth St", "trees"],
     [6973, "Winter St", "walks"],
   ]) {
     const b = B.find(h => h[4] === row);
@@ -56,7 +56,7 @@ test("the 179 Prospect link looks past the street tree toward the porch", () => 
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
     [5191, 5215, 5303, 5538, 5565, 5619, 5642, 5665, 5694, 5746, 5788, 5907,
-      6086, 6183, 6247, 6271, 6273, 6395, 6442, 6578, 6764, 6873, 6973, 18071]);
+      6086, 6183, 6247, 6271, 6273, 6395, 6442, 6578, 6764, 6854, 6873, 6973, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);
