@@ -1275,6 +1275,56 @@ class Kit(unittest.TestCase):
             self.assertIs(rounded_lights(key, "rear", door, None)[0], door)
             self.assertIs(rounded_lights((*key[:2], "old"), name, door, None)[0], door)
 
+    def test_kenwood_rail_and_river_arch_returns(self):
+        import walk_details as w
+
+        deck = (4087, "693-23", "7f852033abd2")
+        river = (4617, "628-21", "8e03bc49c3c5")
+        for key in (deck, river, (4560, "642-15", "7078f79eaa5f")):
+            for bad in ((-1, *key[1:]), (key[0], "other", key[2]), (*key[:2], "old")):
+                self.assertEqual(list(w.entrance_edges(bad)), [])
+            for _, item in w.entrance_edges(key):
+                self.assertGreater(item.volume(), 0)
+        rail = [item.to_mesh().vert_properties for _, item in w.entrance_edges(deck)]
+        self.assertEqual(len(rail), 11)
+        # One sloping rail and seven uprights between the two posts.
+        points = np.vstack(rail)
+        self.assertLess(points[:, 0].max(), -18.43)
+        self.assertLess(points[:, 2].min(), .64)
+        self.assertLess(rail[2][:, 1].max(), -15.9)
+        self.assertGreater(rail[2][:, 1].max(), -16.3)
+        for picket in rail[4:]:
+            t = (picket[:, 1].mean() + 20.22) / 4.07
+            self.assertAlmostEqual(picket[:, 2].max(), 3.45 + 2.94 * t, places=4)
+        arches = [edge.to_mesh().vert_properties for _, edge in w.entrance_edges(river)][:12:4]
+        self.assertEqual(len(arches), 3)
+        for i, arch in enumerate(arches):
+            # Spring at the columns, touch the beam and leave the arch open.
+            center = 4.55 if not i else -27.4
+            half = 3.1 if not i else 1.65
+            span = arch[:, 1 if not i else 0] - center
+            self.assertGreater(span.max(), half)
+            self.assertLess(span.min(), -half)
+            self.assertGreater(arch[:, 2].max(), 14.2)
+            self.assertGreater(arch[np.abs(span) < .4, 2].min(), 13.93)
+
+    def test_pleasant_place_screen_reveals_only_the_existing_pane(self):
+        import walk_details as w
+
+        key = (4560, "642-15", "7078f79eaa5f")
+        name = "front entry surround door 1"
+        door = np.array([[-26.9, 4.02, .21], [-26.68, 7.29, 7.49]])
+        points, faces = w.rounded_lights(key, name, door, None)
+        self.assertEqual(len(points), 16)
+        self.assertEqual(len(faces), 32)
+        inner = points[(points[:, 1] > 4.03) & (points[:, 1] < 7.28)]
+        np.testing.assert_allclose(inner.min(axis=0), [-26.9, 4.52, .92], atol=1e-5)
+        np.testing.assert_allclose(inner.max(axis=0), [-26.68, 6.79, 6.99], atol=1e-5)
+        self.assertTrue(np.all(inner[:, 1:] > [4.42, .71]))
+        self.assertTrue(np.all(inner[:, 1:] < [6.89, 7.09]))
+        self.assertIs(w.rounded_lights(key, "rear", door, None)[0], door)
+        self.assertIs(w.rounded_lights((*key[:2], "old"), name, door, None)[0], door)
+
     def test_paired_porch_and_william_returns_are_versioned(self):
         import walk_details as w
 
