@@ -167,8 +167,9 @@ For an oblique window wall, `"turn": [x, y, degrees]` rotates the window counter
 
 `openings` find their own wall position. A part with its own `at` keeps the position you gave it.
 
-Three things earlier models ran into:
+Four things earlier models ran into:
 
+- A mass whose name starts with `bay` gets windows on its slanted sides by itself. If you list those windows too, they are drawn twice. Give the mass another name, such as `street bay`.
 - With `"shutters": true`, each shutter is 0.42 of the window's width. For other widths, use thin blocks.
 - A `column` needs two numbers for `z`. `"ground"` works for blocks only.
 - Near a raised door, `steps` marked `guess` get their `count` from the door's height, whatever you wrote. To keep your own, use plain blocks and `"stoop": false`.

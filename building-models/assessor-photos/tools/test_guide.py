@@ -144,6 +144,37 @@ class Guide(unittest.TestCase):
         self.assertEqual(scan.verdict({**m, "share": 1, "past_sqft": 0}, "2024"), "CHANGED?")
         self.assertEqual(scan.verdict({**m, "returns": 5}, ""), "NO ROOF")
 
+    def test_build_reports_changed_openings_and_bare_laser_roofs(self):
+        import pickle
+        from unittest import mock
+
+        import apply_row
+        import numpy as np
+        import shorthand
+        import solve
+
+        window = {"type": "window", "name": "w", "wall": "front", "at": 0, "px": ["photo-0", 0, 0, 5, 4]}
+        solved = {"cameras": {"photo-0": {"cam": [], "size": [9, 9]}}, "boxes": {"w": [0, 3, 0, 4]}}
+        xs, ys = (v.ravel() for v in np.meshgrid(np.arange(0.5, 10), np.arange(0.5, 10)))
+        roof = lambda x: np.c_[xs + x, ys, np.full(len(xs), 10.0), np.full(len(xs), 6), np.ones(len(xs))]  # noqa: E731
+        square = np.array([[0, 0, 10], [10, 0, 10], [10, 10, 10], [0, 10, 10]], float)
+        parts = {"parts": [("roof", "roof", "laser", square, np.array([[0, 1, 2], [0, 2, 3]]))]}
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "spec.json").write_text("{}")
+            (d / "facts.json").write_text(json.dumps({"footprint": [[[0, 0], [10, 0], [10, 10], [0, 10]]], "around": {"neighbors": []}}))
+            (d / "parts.pkl").write_bytes(pickle.dumps(parts))
+            with mock.patch.object(shorthand, "expand", lambda *_: [window]), mock.patch.object(solve, "back", lambda cam, uv, *_: np.array([0, *uv], float)):
+                self.assertEqual(list(apply_row.moved(d, solved)), [("w", [5.0, 4.0, 3.0, 4.0])])
+                solved["boxes"]["w"] = [0, 5.1, 0, 4]
+                self.assertEqual(list(apply_row.moved(d, solved)), [])
+            np.save(d / "points.npy", roof(0))
+            self.assertEqual(apply_row.unmodeled(d), [])
+            np.save(d / "points.npy", np.r_[roof(0), roof(10)])
+            found = apply_row.unmodeled(d)
+            self.assertEqual(len(found), 1)
+            self.assertGreater(found[0][:, 0].min(), 10)
+
     def test_clean_keeps_what_it_says(self):
         import contextlib
         import io

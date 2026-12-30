@@ -33,6 +33,17 @@ If it says there is no back door, check whether the City map shows steps or a de
 
 Stop when the differences left are smaller than a window frame.
 
+## Before you call it done
+
+In one batch, all 26 first reviews sent the model back. The building, camera and roof were nearly always right. The same six slips caused almost all of it, so look for them yourself first.
+
+1. **Parts you typed in feet.** This was the most common one: chimneys, posts, columns, hoods, rails, cornices, gutters and bays that were 0.5 to 1 ft off, or twice too thick. The gate doesn't check them. Look at each with `photo.py DIR zoom "NAME*"`, and correct both its edges and its thickness.
+2. **Windows and doors.** Act on each `LOOK: the kit changed ...` line. Does the box hold the whole frame, both sashes and any arch? Does a door box hold the whole leaf? Do windows that stack in the photo stack in the model?
+3. **The right wall.** Next to a corner, a bay or a recess, check in `views.png` that a window sits on the wall you see it on, with nothing drawn twice.
+4. **What the laser saw.** Act on each `LOOK: the laser has ...` line. Run `laser.py DIR score` for roofs that are off, and `laser.py DIR box` along the front steps and yard: the laser often has the real landing, slope and ground.
+5. **Broken geometry.** In all four views, look for posts that come through a roof, windows cut off by an eave, stubs with nothing under them, upright fins between roofs, and floating doors or trim.
+6. **Your list from the photo.** Go through everything you can see, also color bands, panels, trim, brick bases and set-back floors. Model it, or name it in `unresolved`. Also say there which windows, steps and railings are guesses.
+
 ## Get a fresh review
 
 The person or assistant who made a model tends to see what they meant to make. So once you have nothing more to fix, have someone else check it with [agents/reviewer.md](agents/reviewer.md). Give them the row, not your opinion.
@@ -73,6 +84,7 @@ Do these in order.
 
 4. **Keep your own camera.** The kit adjusts the camera to edges in the photo. The summary shows the corners before and after. **A better outline score can come with a worse camera**, so compare the roof ridge and both ends of the building. If your marks are right and the overlay got worse, add `"align": false` to the reading.
 5. **Keep a window box.** The kit moves boxes to nearby edges. If it moved a good one, add `"snap": false` to that entry in `openings`. The gate may then stop with `window boxes do not sit on edges in the photo`, above all where glare or shadow hides the trim. If the glass lines up in `compare.png`, keep your box and give the reason in `unresolved`.
+   **On a wall seen at a steep angle, the kit also limits each window to 2.4 to 3.1 ft wide**, and `"snap": false` doesn't stop that. For a wider or narrower one, list it under `parts` instead, with its own `at`: `{"type": "window", "name": "side window 1", "wall": "right", "at": -12.1, "px": ["photo-0", 837, 158, 915, 367], "snap": false, "from": "photo"}`.
 6. **Check both ends of each wall edge.** The gate can pass with a wall corner right at the bottom and a foot off at the top. If they disagree, the eave is probably deeper than you assumed. Compare the outline with where the laser roof ends.
 
 Don't change a mark only to clear a warning, and don't use positions from your own earlier result as new marks.

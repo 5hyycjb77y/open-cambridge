@@ -107,7 +107,7 @@ const out = await pipeline(
   ({ row, note }) =>
     agent(`${setup('modeler.md', `row ${row}, ${who}`)}
 Scratch folder: ${scratch}/model-${row}.
-Leave out step 7 of the brief. Don't save: the lead saves after the review.
+Leave out step 8 of the brief. Don't save: the lead saves after the review.
 A matcher already compared the photos and said: ${note || 'nothing'}. Check that yourself.`,
       { label: `model ${row}`, phase: 'Model', schema: MODELED }),
   async (made, { row }) => {

@@ -7,6 +7,7 @@
 Run it again after every change to the reading. No network.
 """
 import json
+import pickle
 import subprocess
 import sys
 import tempfile
@@ -41,6 +42,55 @@ def twice(d, solved):
                 yield p["name"], q["name"]
 
 
+def moved(d, solved, least=0.35):
+    """Openings that ended up in another place than their mark, in feet along the wall. The kit moves sides to
+    nearby edges, which can be a reflection or a sash, and limits windows on steep walls to 2.4 to 3.1 ft wide."""
+    from shorthand import expand
+    from solve import WALL, back, wall_camera
+
+    spec, facts = (json.loads((d / n).read_text()) for n in ("spec.json", "facts.json"))
+    for p in expand(spec, facts, solved["boxes"]):
+        cam, now = solved["cameras"].get(p["px"][0]) if "px" in p else None, solved["boxes"].get(p["name"])
+        if not cam or not now or p.get("hidden") or "turn" in p or len(p["px"]) != 5:
+            continue
+        fx, run = WALL[p["wall"]]
+        (a, b) = (back(wall_camera(cam["cam"], p), uv, fx, p["at"], cam["size"]) for uv in (p["px"][1:3], p["px"][3:5]))
+        mark = [min(a[run], b[run]), max(a[run], b[run]), min(a[2], b[2]), max(a[2], b[2])]
+        if max(abs(n - m) for n, m in zip(now, mark)) >= least:
+            yield p["name"], [round(float(v), 1) for v in (mark[1] - mark[0], mark[3] - mark[2], now[1] - now[0], now[3] - now[2])]
+
+
+def unmodeled(d, least=12):
+    """Patches of laser roof with no model under them: decks, ells and porches, or a part torn down since."""
+    import numpy as np
+    import shapely
+    from check import top
+    from shapely.geometry import Polygon
+
+    facts, P = json.loads((d / "facts.json").read_text()), np.load(d / "points.npy")
+    parts = [p for p in pickle.loads((d / "parts.pkl").read_bytes())["parts"] if p[1] != "ground"]
+    here, beside = (shapely.union_all([Polygon(r).buffer(0) for r in rings] or [Polygon()]) for rings in (facts["footprint"], facts["around"]["neighbors"]))
+    near = shapely.contains_xy(here.buffer(8).difference(beside.buffer(1.5)), P[:, 0], P[:, 1])
+    P = P[near & (P[:, 3] == 6) & (P[:, 4] == 1) & (P[:, 2] > 6)]
+    for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):  # an eave a foot short is not a missing part
+        if len(P):
+            P = P[~np.isfinite(np.max([top(V, F, P[:, :2] + [dx, dy]) for *_, V, F in parts], axis=0))]
+    cells = {}
+    for i, c in enumerate(np.floor(P[:, :2] / 2).astype(int)):
+        cells.setdefault((int(c[0]), int(c[1])), []).append(i)
+    found = []
+    while cells:
+        todo, group = [next(iter(cells))], []
+        while todo:
+            x, y = todo.pop()
+            if (x, y) in cells:
+                group += cells.pop((x, y))
+                todo += [(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+        if len(group) >= least:
+            found.append(P[group])
+    return sorted(found, key=len, reverse=True)[:4]
+
+
 def main(row, *flags):
     from sheet import shown
 
@@ -72,6 +122,11 @@ def main(row, *flags):
     solved, facts = (json.loads((d / n).read_text()) for n in ("solved.json", "facts.json"))
     for a, b in twice(d, solved):
         print(f"LOOK: {a} and {b} are the same place, seen in two photos. Keep the one that shows it best")
+    for name, (w, h, w1, h1) in moved(d, solved):
+        print(f"LOOK: the kit changed {name}. Your mark is {w} by {h} ft, the model has {w1} by {h1} ft, or it sits elsewhere. Compare openings.png with the whole frame. See 'Keep a window box' in review.md")
+    for q in unmodeled(d):
+        (x0, y0), (x1, y1) = q[:, :2].min(0), q[:, :2].max(0)
+        print(f"LOOK: the laser has {len(q)} roof points at about {sorted(q[:, 2])[len(q) // 2]:.0f} ft with no model under them, x {x0:.0f} to {x1:.0f}, y {y0:.0f} to {y1:.0f}. Model that part, or say in unresolved why not")
     sizes = {p["file"][:-4]: p["size"] for p in facts["photos"]}
     if not solved["cameras"]:
         print("LOOK: no camera was solved. Add marks or edges")
