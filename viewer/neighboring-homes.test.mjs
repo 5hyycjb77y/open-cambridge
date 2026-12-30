@@ -36,14 +36,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 2550));
       assert.deepEqual([...other], [6079, 6125]);
     }
-    // 50 Porter Rd (18099) touches shed lot 1129 (row 2562). Its gap to the
-    // modeled NE end unit (18103) keeps that detached drawing eligible.
-    const porter = +key === 18099 && b[0] === "100-12";
-    if (porter) {
-      assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 1129));
-      assert.deepEqual([...other], [18103]);
-    }
-    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || porter) && separateBuildings(b, other, digest, parts));
+    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring || otis) && separateBuildings(b, other, digest, parts));
     assert.ok(!separateBuildings(b, other, () => "changed", parts));
     assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
     assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));
@@ -69,6 +62,21 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
   for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
+});
+
+test("The new Porter end model leaves the Regent houses and shed clear", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const drawings = JSON.parse(readFileSync("viewer/outbuildings/drawings.json"));
+  // Row 18099 clips 178-114 and 178-132. It now has a model of its own,
+  // replacing its earlier clearance check against the far end at 18103.
+  assert.equal(models[18099][0], "100-12");
+  assert.equal(models[18103][0], "100-22");
+  assert.equal(reviewed[18099], undefined);
+  for (const row of [12039, 12060, 12087, 2562]) {
+    assert.equal(rows.includes(row), row !== 2562);
+    assert.deepEqual(reviewed[row].slice(1).map(([n]) => n), [18099]);
+  }
+  assert.deepEqual(drawings[2562].slice(0, 3), ["999-2497", 1129, 12087]);
 });
 
 test("289 Elm keeps its openings while the neighboring model fails clearance", () => {

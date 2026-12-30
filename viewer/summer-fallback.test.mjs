@@ -77,7 +77,8 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   }
   // Four of the five courtyard and street models replace estimated gables.
   // The split house on Mt Pleasant (18185) also has a City solid.
-  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912,18042,18107,18112,18185,18226]) {
+  // The joined Porter gables replace three estimates and the flat end.
+  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912,18042,18099,18100,18101,18102,18107,18112,18185,18226]) {
     const b = B.find(candidate => candidate[4] === row);
     assert.ok(houseLook(b), "loaded model for " + row);
     assert.equal(cityFallback(b, districtStudy(b)), null);
@@ -95,5 +96,5 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:584, inset:531, study:65, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:581, inset:530, study:65, mansard:4, shed:1, gambrel:2});
 });

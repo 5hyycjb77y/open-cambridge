@@ -420,8 +420,10 @@ class Kit(unittest.TestCase):
             look = ["1-1", "wood", build.COLORS["wood"]]
             (root / "walk/house-models/index.json").write_text(json.dumps(dict(rows={"1": look})))
 
+            plaster = "#eadcb9"
+
             def packed(*parts):
-                (root / "work/1/parts.pkl").write_bytes(pickle.dumps(dict(colors={}, parts=parts)))
+                (root / "work/1/parts.pkl").write_bytes(pickle.dumps(dict(colors={"stucco": plaster}, parts=parts)))
                 with patch.multiple(walk_details, HERE=root, ROOT=root):
                     data, entry = walk_details.pack(1)
                 corners = 12 * sum(g[2] for g in entry["groups"])
@@ -434,6 +436,20 @@ class Kit(unittest.TestCase):
             self.assertEqual((none["panes"], one["panes"]), (0, 1))
             self.assertEqual(none["groups"], [["wall", build.COLORS["wood"], 2]])
             self.assertEqual((blank, none["groups"]), (data[:-28], one["groups"]))
+            self.assertNotIn("siding", one)
+            # A larger stucco base can carry the same clapboards as the
+            # next house. Only the explicitly retained boards get courses.
+            base = ("base", "stucco", None, square, faces)
+            lower = ["1-1", "stucco", plaster, "", "", "", 1, .09]
+            index = root / "walk/house-models/index.json"
+            index.write_text(json.dumps(dict(rows={"1": lower})))
+            self.assertNotIn("siding", packed(base, wall)[1])
+            lower.append([["wood", build.COLORS["wood"], 2]])
+            index.write_text(json.dumps(dict(rows={"1": lower})))
+            upper = packed(base, wall)[1]
+            self.assertEqual(upper["siding"], build.COLORS["wood"])
+            self.assertEqual(upper["groups"], [["paint", plaster, 2], ["wall", build.COLORS["wood"], 2]])
+            index.write_text(json.dumps(dict(rows={"1": look})))
             # Leaning glass is kept as triangles, not as an upright pane.
             _, sloped = packed(wall, leaning)
             self.assertEqual((sloped["panes"], sum(g[2] for g in sloped["groups"])), (0, 4))
