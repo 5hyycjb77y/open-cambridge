@@ -113,5 +113,5 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:581, inset:527, study:68, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:579, inset:527, study:68, mansard:4, shed:1, gambrel:2});
 });

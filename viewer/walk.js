@@ -139,7 +139,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
-import { courtPaving, courtTree, houseSeats } from "./house-details.mjs";
+import { courtPaving, courtTree, houseCourt, houseSeats } from "./house-details.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
@@ -5446,10 +5446,11 @@ async function jump(i, initial = false, targetRow, address) {
   // Only a direct link to a drawn exterior needs this sight line.
   // Searches still approach from the named street. Keep the lot's
   // original focus for roof mode and the existing Geometry camera.
-  const exterior = initial && targetRow && !address && !state.envelope && !state.roof &&
-    !state.plain && state.districts && !hasHouse(targetRow) && districtStudy(targetRow);
+  const direct = initial && targetRow && !address && !state.envelope && !state.roof && !state.plain && state.districts;
+  const house = direct && hasHouse(targetRow);
+  const exterior = direct && !house && districtStudy(targetRow);
   const view = exterior?.streetView;
-  const court = terrain.enabled && exterior?.courtView;
+  const court = terrain.enabled && (house ? houseCourt(targetRow, streets) : exterior?.courtView);
   const street = view && nav.nearest(view[0], view[1], {
     dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,
   });
@@ -5468,11 +5469,12 @@ async function jump(i, initial = false, targetRow, address) {
     x = view[2];
     y = view[3];
   } else if (court && !walls.inside(court[0], court[1])) {
-    // 51 Moulton faces a parking court over 300 feet from the road.
-    // Keep the nearest path for returning to street navigation.
+    // Some doors face a parking court well back from the road.
+    // At Pemberton the nearest point would lead back through a house.
     x = court[2];
     y = court[3];
-    pos = nav.nearest(court[0], court[1], { dx: x - court[0], dy: y - court[1] });
+    const [sx, sy] = house ? court.slice(4) : court;
+    pos = nav.nearest(sx, sy, { dx: x - court[0], dy: y - court[1] });
     foot = court.slice(0, 2);
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.
