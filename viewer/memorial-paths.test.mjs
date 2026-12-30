@@ -124,7 +124,7 @@ test("All bike segments clear bridge decks, guardrails, fences and low park geom
   assert.deepEqual([...hits], []);
 });
 
-test("Gravel edges preserve the mapped area and sit flush with Walk's footpaths", () => {
+test("Gravel edges preserve the mapped area and surface height in Walk", () => {
   // Compute the source area independently, with inner rings subtracted.
   let source = 0;
   for (const [concrete, holes, points] of data.paving) {

@@ -13,7 +13,7 @@ self.onmessage = ({ data: { id, input, setup } }) => {
   terrain.raised = input.raised;
   const transfer = [];
   const output = input.meshes.map(source => {
-    const g = drapeGeometry(groundGeometry(source), source.low ? terrain.land : terrain, input.center);
+    const g = drapeGeometry(groundGeometry(source), source.low ? terrain.land : terrain, input.center, source.name);
     // Keep the final scan of every pavement vertex off the render thread.
     g.computeBoundingSphere();
     const result = serializeGround(g);

@@ -3,6 +3,7 @@
 // toward Cambridge Boat Club. Deck heights and edges follow 2021 USGS lidar.
 // Brickwork, arches, lamps and tablets follow photographs taken on
 // December 27, 2026. See walk/ELIOT-BRIDGE.md.
+import { addBarrier } from "./bridge-barriers.mjs";
 import * as T from "three";
 import { summerPreview } from "./summer-preview.mjs";
 import { photoTexture } from "./summer-photos.mjs";
@@ -290,6 +291,7 @@ function draw(kit) {
     run(solid, g, from, to, o - out * 0.7, 0, 2.5, 1.4, brick);
     run(solid, g, from, to, o - out * 0.7, 2.5, 3.5, 1.9, cap, 8);
     // Weathered timber rail bracketed over the coping.
+    addBarrier(kit.group, [[from, o - out * 0.8], [to, o - out * 0.8]], 2.4, 4.34, g);
     run(solid, g, from + 6, to - 6, o - out * 1.75, 3.35, 3.75, 0.45, timber, 12);
     for (let s = from + 6; s < to - 6; s += 9) {
       const h = g(s);

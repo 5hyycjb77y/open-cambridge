@@ -111,14 +111,16 @@ import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.mjs";
 import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
+import { bridgeBarriers } from "./bridge-barriers.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverDistance, lakeDistance, nearMemorial, memorialDistance, memorialRecords, courtBuildings } from "./memorial-bounds.mjs";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { crownSize } from "./distant-trees.mjs";
-import { createCrowns, frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide, setRiderView } from "./ride-camera.js";
+import { createCrowns, frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide, setRiderView, tripSeat } from "./ride-camera.js";
 import { Held, rideControls } from "./ride-controls.js";
+import { screenshotMode } from "./screenshot-mode.mjs";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
@@ -232,7 +234,7 @@ let renderer,
   byRow,
   pos,
   foot = null, // [east, north] after leaving the mapped centerline
-  walls,
+  walls, barriers,
   ground,
   solids,
   trees,
@@ -1328,8 +1330,11 @@ function advanceRider(dt) {
 function steerMyself() {
   if (!ride?.rider) return;
   const { speed } = ride.bike;
+  const view = ride.seat ? "first" : "third";
   riders.release();
   getOut();
+  // Keep the ride camera without overwriting the walking preference.
+  setWalkerView(view, false);
   setBike(true);
   bike = { ...bike, speed };
   updateBikeUI();
@@ -1451,7 +1456,7 @@ async function startTrip({ route, mode, day, minute }) {
   held.clear();
   const trip = createCommute(path, { mode, day, minute });
   ride = {
-    car: true, trip, route, target: { route: "" }, resident: route.resident, seat: !route.resident && walker.view === "first", orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
+    car: true, trip, route, target: { route: "" }, resident: route.resident, seat: tripSeat(mode, walker.view, route.resident), orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
     turn: 0, rolled: 0, still: 0, wait: 0, bike: createBikeState(), dawn: tripInstant(Date.now(), day, minute),
     before: { light: state.light, cars: cars && { day: cars.day, minute: cars.minute, seed: cars.seed } },
     self: { x: 0, y: 0, size: mode === "drive" ? 15.5 : mode === "bike" ? 6 : 2 }, cars: true, failed: false,
@@ -1819,8 +1824,8 @@ function flyOff(illustrate = true) {
   $("droneView").textContent = "Drone's camera";
   updateBikeUI();
   canvas.focus({ preventScroll: true });
-  notice(touchSticks() ? "Left stick: up, down and turn. Right stick: fly. Drag the view to look around."
-    : "W/S up and down · A/D turn · Arrow keys fly · Shift for sport mode · V for the drone's camera", 8000);
+  // The keyboard legend stays on the flight panel. Touch replaces it with sticks.
+  if (touchSticks()) notice("Left stick to climb, descend and turn. Right stick to fly. Drag to look around.", 8000);
   dirty = true;
 }
 function droneView() {
@@ -2375,7 +2380,7 @@ async function buildBlock(seq, x, y, force) {
   const waterfrontNear = !state.plain && (distanceToWater(x, y, parkRange) < parkRange || courtInView(x, y));
   const bank = !state.plain && state.memorial && (nearMemorial(x, y, parkRange) || nearBridge(x, y, parkRange) || distanceToWater(x, y, parkRange) < parkRange ||
     nearNewell(x, y, parkRange) || riverCrossings.some(([span]) => span.near(x, y, parkRange)));
-  const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
+  const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial, !state.plain);
   // Walk uses the district facades instead of the park's simplified boat bays.
   // Rebuild the cached landings when the user switches those facades on or off.
   if (river && (changed || river.userData.boathouses !== state.districts)) {
@@ -2561,7 +2566,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const deck = !state.plain && state.avenue && nearDeck(x, y);
   const drawnWater = illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater,
     summerPreview ? null : nextMats.solid.mat, terrain) : water;
-  const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
+  const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled, state.plain ? null : water);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -2909,6 +2914,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
+  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null);
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
@@ -3048,6 +3054,7 @@ function updateMap(s) {
   shownMap = s;
 }
 function updateHUD(s) {
+  $("jumpRail").hidden = !onFoot() || !!kaiju || !!fall || motion.feet !== null || !railAhead(s);
   syncPlaces(s);
   updateMap(s);
   if (s.name !== lastStreet) {
@@ -4395,6 +4402,16 @@ function checkWater(dt) {
 // Walk with WASD, run with Shift and jump with Space, in either view.
 function controlWalker(dir, dt) {
   if (kaiju) return controlKaiju(dir, dt);
+  if (motion.vault && motion.feet !== null) {
+    // Keep the push directed across the rail only until the body clears it.
+    // Every step still has to pass both the wall and rail collision tests.
+    const { dir: normal, distance } = motion.vault, before = at();
+    roam(normal, Math.min(distance, Math.max(10, motion.drive) * dt));
+    const after = at();
+    const left = distance - (after.x - before.x) * normal[0] - (after.y - before.y) * normal[1];
+    motion.vault = left > 0.001 ? { dir: normal, distance: left } : null;
+    return;
+  }
   const third = thirdPerson();
   const speed = footSpeed(state.pace, held.has("Shift"));
   if (dir) stepsAhead = 0;
@@ -4494,12 +4511,20 @@ function moveKaiju(dt) {
   if (!kaiju.tick(dt, { ...s, heading: facing, speed: motion.speed, yaw: state.yaw })) return endKaiju();
   dirty = true;
 }
+function railAhead({ x, y }, dir = [Math.sin(state.yaw), Math.cos(state.yaw)]) {
+  return !state.plain && barriers?.vault(x, y, standingHeight(x, y), dir);
+}
 function jumpWalker() {
   if (kaiju) return inkBlast();
-  if (fall) return;
+  if (fall || motion.feet !== null) return;
   if (motion.x === null) motion = { ...stepMotion(motion, { ...at(), yaw: state.yaw, dt: 0 }) };
   const { x, y } = at();
-  motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0));
+  const vault = railAhead({ x, y }, bearing(held, state.yaw) ?? undefined);
+  if (vault) {
+    setWalk(false);
+    clearTurn();
+  }
+  motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0), vault);
   motion.arriving = false;
   dirty = true;
 }
@@ -4655,6 +4680,7 @@ function setBike(on, announce = true) {
     setWalk(false);
     if (!state.bike && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(thumbs.wants() ? 0.2 : 1.1)) turnToPath();
   }
+  if (!on && state.bike && walker.view !== preferredView) setWalkerView(preferredView, false);
   state.bike = on;
   orbit = 0;
   clearBike();
@@ -4736,7 +4762,7 @@ function step(feet) {
     if (result.blocked) {
       setWalk(false);
       pauseRide();
-      notice("Building in the way. Use WASD to go around it or tap the map to return to the street.");
+      notice("Path blocked. Use WASD to go around, jump a rail with Space or tap the map to return to the street.");
       return;
     }
     foot = result.foot;
@@ -6039,6 +6065,7 @@ function pick(x, y) {
   closeDetails();
 }
 function controls(locate) {
+  const screenshot = screenshotMode($);
   const tripKeys = ["departures", "trip", "vehicle", "route", "tripColors"];
   let restoring = false;
   trips = createTrips({
@@ -6407,6 +6434,10 @@ function controls(locate) {
     capturing = false;
     pointer = null;
     $("crosshair").hidden = !captured();
+    if (screenshot.active) {
+      if (captured()) document.exitPointerLock();
+      return;
+    }
     if (!captured()) $("mouseLook").checked = false;
     if (captured())
       notice(
@@ -6447,6 +6478,7 @@ function controls(locate) {
   canvas.onpointerdown = (e) => {
     aimed = null;
     if (captured()) {
+      if (screenshot.active) return;
       if (e.button === 0) {
         immediate();
         setWalk(false);
@@ -6470,9 +6502,9 @@ function controls(locate) {
       ride.dragging = true;
       return;
     }
-    if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
+    if (!screenshot.active && !utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     // A bike rides on while the button is down, so note which one was under the pointer first.
-    aimed = riderAt(e.clientX, e.clientY, e.pointerType === "touch");
+    if (!screenshot.active) aimed = riderAt(e.clientX, e.clientY, e.pointerType === "touch");
     pointer = [e.clientX, e.clientY, state.yaw, domeOrbit() ? domePose.angle : state.roof ? state.angle : state.tilt];
     // In third person a drag circles the rider. A finger steers while the bike is moving.
     if (cycling() && chasing() && (e.pointerType === "mouse" || bike.speed < 1)) {
@@ -6486,6 +6518,7 @@ function controls(locate) {
   let hoverWait = 0, riderWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
+      if (screenshot.active) return;
       if (e.pointerType === "mouse" && performance.now() - riderWait > 80) {
         riderWait = performance.now();
         canvas.classList.toggle("onRider", !!riderAt(e.clientX, e.clientY));
@@ -6522,7 +6555,8 @@ function controls(locate) {
     dirty = true;
   };
   canvas.onpointerup = (e) => {
-    if (pointer && !ride?.car && !ride?.drone && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
+    // Framing a shot must not open a hidden panel or stop a ride on a tap.
+    if (!screenshot.active && pointer && !ride?.car && !ride?.drone && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
       immediate();
       pauseRide();
@@ -6721,6 +6755,9 @@ function controls(locate) {
   }
   compact.addEventListener("change", fitDisplay);
   fitDisplay();
+  $("jumpRail").onclick = () => {
+    if (onFoot() && railAhead(at())) jumpWalker();
+  };
   $("walk").onclick = () => {
     if (ride?.drone || ride?.trip || ride?.rider) return getOut("Back on foot.");
     if (ride) trips.stopFollowing();
@@ -7416,8 +7453,11 @@ async function start() {
     inside: (x, y) => cityWalls.inside(x, y) || (!state.plain && annex.inside(x, y)),
     reach: (...line) => state.plain ? cityWalls.reach(...line) : Math.min(cityWalls.reach(...line), annex.reach(...line)),
     move(x, y, dx, dy) {
-      const end = cityWalls.move(x, y, dx, dy);
-      return state.plain || !westNear(x, y) ? end : annex.move(x, y, end[0] - x, end[1] - y);
+      let end = cityWalls.move(x, y, dx, dy);
+      if (state.plain) return end;
+      if (westNear(x, y)) end = annex.move(x, y, end[0] - x, end[1] - y);
+      if (!barriers || kaiju || !(onFoot() || cycling())) return end;
+      return barriers.move(x, y, end, motion.feet ?? standingHeight(x, y));
     },
   };
   travelSurfaces = createSurfaces(streets);

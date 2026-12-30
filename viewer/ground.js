@@ -2,6 +2,7 @@
 // local feet, east / up / negative north. Cache bounds and tessellations on
 // the source arrays so moving the camera only requires new nearby geometry.
 import * as T from "three";
+import { nearFreshPond } from "./fresh-pond.mjs";
 import { finishNow } from "./slices.mjs";
 import earcut from "earcut";
 import { nearDeck, splitFloor } from "./harvard-deck.mjs";
@@ -325,7 +326,7 @@ export function drawGround(...args) {
   return finishNow(drawGroundSteps(...args));
 }
 
-export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null, drape = false) {
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null, drape = false, ponds = null) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -403,6 +404,19 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     if (floor.length) grass.plane(floor, -0.27, white);
   }
   surface(streets.lawns, grass, 0.31);
+  // The path now sits above open water. Close the exposed edges of the
+  // existing lawns down to the low floor, in the same batch as curbs.
+  // The summer finish may already have taken the water out of this batch.
+  if (drape && ponds && nearFreshPond(x, y, radius)) {
+    const earth = new T.Color(0x766549);
+    nearby(ponds, "poly", x, y, radius, ([ring]) => {
+      for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+        const a = ring[j] / 10, b = ring[j + 1] / 10, e = ring[i] / 10, n = ring[i + 1] / 10;
+        if (!nearFreshPond(e, n) || Math.abs(e - x) > 925 || Math.abs(n - y) > 925) continue;
+        solid.quad([a, b, floor], [e, n, floor], [e, n, .31], [a, b, .31], earth);
+      }
+    });
+  }
   const blue = new T.Color(0x517f93);
   if (river && streets.riverWater) {
     const wet = new Batch({ mat: streets.riverWater(), w: 1, h: 1 });
@@ -416,10 +430,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
+  // Walk's waterfront adds gravel at .365 ft over the City footpath. Keep
+  // the base above the .31 ft lawn and below that finish, even at eye level.
+  const pathHeight = river && streets.riverWater && !circuit ? .35 : .365;
   // A path that runs under a raised bridge stays with the bank below it.
   nearby(streets.footpaths, "poly", x, y, radius, (poly) => {
-    if (streets.passesBelow?.(poly)) under.get(walk).plane(poly, 0.365, white);
-    else divide(poly, walk, "area", (p, to) => to.plane(p, 0.365, white));
+    if (streets.passesBelow?.(poly)) under.get(walk).plane(poly, pathHeight, white);
+    else divide(poly, walk, "area", (p, to) => to.plane(p, pathHeight, white));
   });
   yield;
   // Separate survey polygons can leave fractions of an inch between

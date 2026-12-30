@@ -3,6 +3,7 @@
 // downstream. Deck heights, piers, towers, turrets and rails follow 2021 USGS
 // lidar. The stonework, ironwork and lamps follow photographs taken from the
 // river path in December 2026. See walk/LONGFELLOW-BRIDGE.md.
+import { addBarrier } from "./bridge-barriers.mjs";
 import * as T from "three";
 import { kit as solids } from "./bu-bridge.mjs";
 import { crossing, floor, run, wall } from "./river-spans.mjs";
@@ -623,6 +624,7 @@ function draw(kit) {
       const a = stops[i - 1][1],
         b = stops[i][0];
       panels.push([a, b, o]);
+      addBarrier(group, [[a, o], [b, o]], 0.8, 4.3, g);
       run(metal, g, a, b, o, 3.9, 4.3, 0.75, olive, 14);
       run(metal, g, a, b, o, 0, 0.4, 0.8, olive, 14);
       for (let k = 1, n = Math.round((b - a) / 9); k < n; k++) {
@@ -646,6 +648,7 @@ function draw(kit) {
     solid.block(s, 0, -1.2, 4, width + 4, 2 * HALF, graniteDark);
     solid.block(s, 0, 4, top, width, 2 * HALF - 2, granite);
     for (const out of [-1, 1]) {
+      addBarrier(group, [[s - width / 2, out * HALF], [s + width / 2, out * HALF]], 2.2, 4.2, g);
       if (towered(spec)) {
         shipPier(kit, s, out);
         tower(kit, s, out * 65.5);
@@ -657,6 +660,7 @@ function draw(kit) {
   }
   // Abutments, with a block at each end of the parapet.
   for (const [a, b] of abutments) {
+    for (const o of [-HALF, HALF]) addBarrier(group, [[a, o], [b, o]], 2, 4.2, g);
     for (const o of [-HALF - 3, HALF + 3]) wall(skin, g, a, b, o, () => -4, granite, 0);
     for (const s of [a, b]) skin.quad([s, -4, -HALF - 3], [s, g(s) - 0.4, -HALF - 3], [s, g(s) - 0.4, HALF + 3], [s, -4, HALF + 3], granite);
     for (const out of [-1, 1]) {
@@ -670,6 +674,7 @@ function draw(kit) {
   for (const [s, o] of turrets) turret(kit, s, o);
   // Where Main Street begins, stone walls line the rising approach.
   for (const out of [-1, 1]) {
+    addBarrier(group, [[from + 20, out * (HALF + 0.6)], [-53, out * HALF]], 2.1, 3.4, g);
     run(solid, g, from + 20, -57, out * (HALF + 0.6), -1, 2.9, 1.5, granite, 12);
     run(solid, g, from + 20, -57, out * (HALF + 0.6), 2.9, 3.4, 2.1, graniteLight, 12);
     solid.block(-57, out * HALF, g(-57) - 1, g(-57) + 4.2, 7, 3.4, granite);
@@ -684,12 +689,14 @@ function draw(kit) {
 
   // Low walls and rails keep traffic from the trains and the sidewalks.
   for (const o of [-12.9, 12.9]) {
+    addBarrier(group, [[from, o], [end, o]], 0.9, 2.95, g);
     run(solid, g, from, end, o, 0, 1.7, 0.9, 0x9d988f, 18);
     run(metal, g, from, end, o, 2.75, 2.95, 0.22, iron, 18);
     run(metal, g, from, end, o, 2.2, 2.34, 0.14, iron, 18);
     for (let s = from; s <= end; s += 9) metal.block(s, o, g(s) + 1.6, g(s) + 2.95, 0.22, 0.22, iron);
   }
   for (const o of [-43, 38]) {
+    addBarrier(group, [[start, o], [end, o]], 0.4, 2.18, g);
     for (const h of [1.05, 2]) run(metal, g, start, end, o, h - 0.18, h + 0.18, 0.4, 0x4a4b48, 18);
     for (let s = start; s <= end; s += 9) metal.block(s, o, g(s), g(s) + 2.1, 0.35, 0.35, 0x4a4b48);
   }

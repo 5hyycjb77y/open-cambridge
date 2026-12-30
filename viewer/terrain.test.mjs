@@ -711,6 +711,7 @@ test("the bundled pavement worker preserves the full lattice at bridges, map edg
   for (const [x, y, avenue, memorial] of [
     [2109.2, -4444.1, true, true], [437, -9000, true, true], [5375, -7875, true, false],
     [-13500, 9750, false, false], [12250, -9970, false, true], [5200, -8000, true, true],
+    [-9660, 1645, true, false], [-8348, 1750, true, true],
     ...riverCrossings.flatMap(([span]) => [
       [...span.place((span.from + span.to) / 2, 0), true, true],
       [...span.place(span.to + 25, 0), true, true],
@@ -722,7 +723,7 @@ test("the bundled pavement worker preserves the full lattice at bridges, map edg
     group.add(pavement(x, y, "Ground and verges", 0), pavement(x, y, "Roads, parking and driveways", .1),
       pavement(x + 925, y, "Sidewalks and footpaths", .3), pavement(x - 925, y, "Curbs, paint and water", -.13),
       pavement(x, y, "Paths below bridges", .365), pavement(x, y, "Charles River", -4.5),
-      pavement(x, y, "Ground and verges", -4.65),
+      pavement(x, y, "Ground and verges", -4.65), pavement(x, y, "Ground and verges", -.27),
       pavement(x, y, "Street lights", 1));
     const expected = group.clone();
     for (const mesh of expected.children) mesh.geometry = mesh.geometry.clone();

@@ -17,6 +17,8 @@ import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
 import { raisedAt, station, streetLevel } from "./harvard-deck.mjs";
 import pathGrade from "./greenway-grades.json" with { type: "json" };
+import pondGrade from "./fresh-pond-grades.json" with { type: "json" };
+import { nearFreshPond } from "./fresh-pond.mjs";
 import { EAST, WEST, basinLevels } from "./river-level.mjs";
 
 const LATTICE = 25;         // ft between draped vertices
@@ -140,28 +142,32 @@ export function createTerrain(data, water = []) {
     for (let i = 0; i < cols; i++) z[j * cols + i] = sampleGrid(data, west + i * LATTICE, north - j * LATTICE);
   const waterMask = levelWater(z, cols, rows, west, north, water);
 
-  // Both illustrated corridors share one lattice. Keep the measured grid
+  // All illustrated corridors share one lattice. Keep the measured grid
   // for water and Geometry, and rebuild only when the chosen layers change.
   const basin = water.length ? basinLevels(water, (x, y) => sampleGrid(data, x, y)) : null;
-  const field = { west, north, cols, rows, width: cols, start: 0, waterMask, z, street: z, avenue: false, memorial: false };
+  const field = { west, north, cols, rows, width: cols, start: 0, waterMask, z, street: z, avenue: false, memorial: false, pond: false };
   const sample = (x, y) => surface(field, x, y, z);
-  function setRoutes(avenue, memorial) {
-    if (field.avenue === avenue && field.memorial === memorial) return false;
+  function setRoutes(avenue, memorial, pond = avenue || memorial) {
+    if (field.avenue === avenue && field.memorial === memorial && field.pond === pond) return false;
+    field.pond = pond;
     field.avenue = avenue;
     field.memorial = memorial;
-    if (!basin || (!avenue && !memorial)) {
+    if (!basin || (!avenue && !memorial && !pond)) {
       field.street = z;
       field.paved = field.natural;
       return true;
     }
     const street = field.street = z.slice();
-    // Only apply the offline greenway fit on its original lattice.
-    // Keep z intact for water, the bed and the unillustrated view.
-    if (memorial && LATTICE === pathGrade.step && west === pathGrade.west && north === pathGrade.north &&
-        cols === pathGrade.cols && rows - padding === pathGrade.rows) {
-      for (const run of pathGrade.runs)
+    // Apply each offline path fit only on its own lattice. Preserve z
+    // for the water, the bed and the unillustrated view.
+    function apply(fit) {
+      if (LATTICE !== fit.step || west !== fit.west || north !== fit.north ||
+          cols !== fit.cols || rows - padding !== fit.rows) return;
+      for (const run of fit.runs)
         for (let n = 1; n < run.length; n++) street[run[0] + n - 1] = run[n] / 100;
     }
+    if (memorial) apply(pathGrade);
+    if (pond) apply(pondGrade);
     for (let j = 0; j < rows; j++) {
       const y = north - j * LATTICE;
       if (y > -7000 || y < -10300) continue;
@@ -230,7 +236,7 @@ function terrainWindow(field, x, y) {
   return { west, north, cols, rows, width, start: top * width + left,
     waterMask: field.waterMask && copy(field.waterMask, 1),
     z: ground, natural: slope, street: street === z ? ground : copy(street, 1),
-    paved: paved === natural ? slope : copy(paved, 2), avenue: field.avenue, memorial: field.memorial };
+    paved: paved === natural ? slope : copy(paved, 2), avenue: field.avenue, memorial: field.memorial, pond: field.pond };
 }
 
 // The drawn surface. It matches the bilinear grid at every lattice point. Inside a cell it follows
@@ -249,6 +255,7 @@ export function terrainSurface(field, basin) {
   const { west, north, cols, rows, width, start, z, natural } = field;
   function levels(x, y) {
     if (field.street === z) return z;
+    if (field.pond && nearFreshPond(x, y)) return field.street;
     // The basin wall and Harvard Bridge have their own land / water
     // boundaries. Elsewhere only the greenway changes the street grid.
     if (field.memorial) {
@@ -270,7 +277,14 @@ export function terrainSurface(field, basin) {
     floorAt(x, y) {
       const cover = field.waterMask ? surface(field, x, y, field.waterMask) : 0;
       const base = surface(field, x, y, z) - .27 - (4.65 - .27) * cover;
-      return field.memorial && cover < 1 ? Math.min(base, surface(field, x, y, field.street) - .27) : base;
+      const fitted = field.memorial || (field.pond && nearFreshPond(x, y));
+      return fitted && cover < 1 ? Math.min(base, surface(field, x, y, field.street) - .27) : base;
+    },
+    // With no river deck this floor is only 0.14 ft below open water.
+    // Keep the gap-filling plane below the reservoir and below the paths.
+    shallowAt(x, y) {
+      if (!field.pond || !nearFreshPond(x, y)) return this.elevationAt(x, y);
+      return Math.min(surface(field, x, y, z), surface(field, x, y, field.street));
     },
     // The river itself, which runs on under the bridge.
     waterAt(x, y) {
@@ -303,7 +317,11 @@ export function terrainSurface(field, basin) {
 // Heights that ground.js gives to open water and to the plane under it. These
 // follow the river, even where a bridge or a river wall stands above.
 const wet = (h) => Math.abs(h + 0.13) < 0.004 || Math.abs(h + 4.5) < 0.004 || Math.abs(h + 4.65) < 0.004;
-const levelFor = (terrain, h, x, y) => (terrain.waterAt && wet(h) ? terrain.waterAt(x, y) : terrain.elevationAt(x, y));
+function levelFor(terrain, h, x, y) {
+  if (terrain.waterAt && wet(h)) return terrain.waterAt(x, y);
+  if (terrain.shallowAt && Math.abs(h + .27) < .004) return terrain.shallowAt(x, y);
+  return terrain.elevationAt(x, y);
+}
 
 // Cut every triangle along the lattice and its diagonals, then lift the pieces. All attributes are
 // interpolated. With a center, ground outside the window around it is dropped.
@@ -311,7 +329,7 @@ export function drapeGeometry(...args) {
   return finishNow(drapeGeometrySteps(...args));
 }
 
-export function* drapeGeometrySteps(geometry, terrain, center) {
+export function* drapeGeometrySteps(geometry, terrain, center, name) {
   if (!terrain.enabled) return geometry;
   if (!geometry.attributes.normal) geometry.computeVertexNormals();
   const names = Object.keys(geometry.attributes), { west, north } = terrain.data.grid;
@@ -370,7 +388,34 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
     }
     return [below, above];
   }
-  function emit(poly) {
+  // Bank profiles are steeper and more detailed than the 25 ft DEM.
+  // Drape the grass and the several paving triangulations over identical
+  // smaller triangles there. Otherwise one layer can cut across a slope
+  // while another has a vertex on its crest.
+  const banks = terrain.raised && terrain.refineBank && ["Ground and verges", "Sidewalks and footpaths",
+    "Paths below bridges", "Charles River paths"].includes(name);
+  const cells = banks && new Map(), heights = banks && new Map(), pieces = 5;
+  const sampleHeight = name === "Charles River paths" && terrain.pathElevationAt
+    ? terrain.pathElevationAt : (x, y) => terrain.elevationAt(x, y);
+  function refine(i, j, floor) {
+    if (!banks) return false;
+    const key = (i * 65536 + j) * 2 + Number(floor);
+    if (!cells.has(key)) cells.set(key, terrain.refineBank(west + (i + .5) * LATTICE, north - (j + .5) * LATTICE, floor));
+    return cells.get(key);
+  }
+  function height(i, j) {
+    const key = i * 65536 + j;
+    if (!heights.has(key))
+      heights.set(key, sampleHeight(west + i * LATTICE / pieces, north - j * LATTICE / pieces));
+    return heights.get(key);
+  }
+  function grade(p) {
+    const u = p[0] * pieces, v = p[1] * pieces, i = Math.floor(u), j = Math.floor(v);
+    const s = u - i, t = v - j;
+    return (1 - Math.max(s, t)) * height(i, j) + Math.min(s, t) * height(i + 1, j + 1)
+      + Math.abs(s - t) * (s > t ? height(i + 1, j) : height(i, j + 1));
+  }
+  function emit(poly, fine = false) {
     const n = poly.length;
     if (n < 3) return;
     if (made + n > room) {
@@ -387,7 +432,7 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       terrain.slopeAt(x, y, slope);
       out[0][at] = x;
       out[0][at + 1] = terrain.floorAt && Math.abs(p[3] + 4.65) < .004
-        ? terrain.floorAt(x, y) : p[3] + levelFor(terrain, p[3], x, y);
+        ? terrain.floorAt(x, y) : p[3] + (fine ? grade(p) : levelFor(terrain, p[3], x, y));
       out[0][at + 2] = p[4];
       // Shear the normal with the surface: vertical curb faces stay vertical.
       const a = p[5] - slope[0] * p[6], b = p[6], c = p[7] + slope[1] * p[6], len = Math.sqrt(a * a + b * b + c * c) || 1;
@@ -405,17 +450,18 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
     }
   }
   // Walk the lattice bands that a polygon covers along one axis.
-  function bands(poly, axis, visit) {
+  function bands(poly, axis, visit, scale = 1) {
     let min = Infinity, max = -Infinity;
     for (const p of poly) {
-      min = Math.min(min, p[axis]);
-      max = Math.max(max, p[axis]);
+      min = Math.min(min, p[axis] * scale);
+      max = Math.max(max, p[axis] * scale);
     }
-    if (max <= lo[axis] || min >= hi[axis]) return;
-    const a = 1 - axis, b = axis;
+    const lower = lo[axis] * scale, upper = hi[axis] * scale;
+    if (max <= lower || min >= upper) return;
+    const a = (1 - axis) * scale, b = axis * scale;
     let rest = poly, k = Math.floor(min + 1e-7);
-    if (k < lo[axis]) rest = split(rest, a, b, (k = lo[axis]))[1];
-    const end = Math.min(hi[axis], Math.max(k + 1, Math.ceil(max - 1e-7)));
+    if (k < lower) rest = split(rest, a, b, (k = lower))[1];
+    const end = Math.min(upper, Math.max(k + 1, Math.ceil(max - 1e-7)));
     for (; k < end && rest.length > 2; k++) {
       if (max <= k + 1 + 1e-7) return visit(rest, k);
       const [part, more] = split(rest, a, b, k + 1);
@@ -425,6 +471,15 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       used = mark;
       rest = more;
     }
+  }
+  function cell(poly, i, j, fine = false) {
+    if (!fine && poly.length > 2 && refine(i, j, poly[0][3] < 0)) {
+      bands(poly, 0, (strip, x) => bands(strip, 1, (part, y) => cell(part, x, y, true), pieces), pieces);
+      return;
+    }
+    const [low, high] = split(poly, fine ? pieces : 1, fine ? -pieces : -1, i - j);
+    emit(low, fine);
+    emit(high, fine);
   }
   const corner = [0, 1, 2].map(() => new Float64Array(S + 2));
   for (let f = 0; f < count; f += 3) {
@@ -447,16 +502,12 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       if (i < lo[0] || i >= hi[0] || j < lo[1] || j >= hi[1]) continue;
       const side = (p) => p[0] - p[1] >= i - j;
       if (side(tri[0]) === side(tri[1]) && side(tri[1]) === side(tri[2])) {
-        emit(tri);
+        if (refine(i, j, tri[0][3] < 0)) cell(tri, i, j);
+        else emit(tri);
         continue;
       }
     }
-    bands(tri, 0, (strip, i) =>
-      bands(strip, 1, (cell, j) => {
-        const [low, high] = split(cell, 1, -1, i - j);
-        emit(low);
-        emit(high);
-      }));
+    bands(tri, 0, (strip, i) => bands(strip, 1, (part, j) => cell(part, i, j)));
   }
   const g = new T.BufferGeometry();
   names.forEach((name, k) => g.setAttribute(name, new T.BufferAttribute(out[k].slice(0, made * sizes[k]), sizes[k])));
@@ -497,7 +548,7 @@ export function* drapeGroundSteps(group, terrain, x, y) {
     else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
     else {
       const surface = (belowDeck(mesh.name) && terrain.land) || terrain;
-      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, surface, [x, y]);
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, surface, [x, y], mesh.name);
     }
   }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
@@ -564,7 +615,7 @@ export function* drapeDetailsSteps(group, terrain) {
     // between samples and expose alternating wedges of gravel and asphalt.
     if (mesh.isMesh && (mesh.name === "Charles River paths" || /paint|symbols/i.test(mesh.name)) &&
         matrix.equals(identity)) {
-      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain);
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, undefined, mesh.name);
       continue;
     }
     const p = mesh.geometry.attributes.position, river = mesh.name === "Charles River" && terrain.waterAt;

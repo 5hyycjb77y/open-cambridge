@@ -8,11 +8,11 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script type="module" src="walk/app.js?v=0b3f8343a5" fetchpriority="high"></script>
+    <script type="module" src="walk/app.js?v=9d4c8a72bd" fetchpriority="high"></script>
     <!-- Start the first view's scripts and models too. Geometry skips the illustration. -->
     <script>
       {
-        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=66bdc12e2af3","walk/packs/models.js?v=b51bcc83250e","walk/packs/drawings-models.js?v=19fd878cc739","walk/packs/drawings-models-riverside.js?v=e0538649b617","walk/packs/drawings-models-sources.js?v=1e88fa0a5788","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/summer-roofs.json?v=770c45d159f8","walk/house-details/index.json?v=da441fe0a599","walk/house-models/index.json?v=d0f966774fff"],"illustrated":["walk/packs/drawings.js?v=f5874c3f6a0a","walk/packs/drawings-riverside.js?v=63728edee17d","walk/packs/drawings-place.js?v=8e5f72847728","walk/packs/drawings-extras.js?v=954c3ab842a3","walk/packs/drawings-extras-riverside.js?v=d02ad0a2eb2d","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=45cdaebc4171","viewer/homes/roofs.json?v=0b1e76d0fd33","viewer/homes/rows.json?v=1892b3c9128c","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=4cdd0ca2b73d","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
+        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=35646afbb53a","walk/packs/models.js?v=fc6e4e592917","walk/packs/drawings-models.js?v=b1ce8fde5f13","walk/packs/drawings-models-riverside.js?v=47ccd96c9c6e","walk/packs/drawings-models-sources.js?v=9873dc30112d","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/summer-roofs.json?v=770c45d159f8","walk/house-details/index.json?v=da441fe0a599","walk/house-models/index.json?v=d0f966774fff"],"illustrated":["walk/packs/drawings.js?v=7c2970986e89","walk/packs/drawings-riverside.js?v=8cefd123e99c","walk/packs/drawings-place.js?v=7f59c04d7088","walk/packs/drawings-extras.js?v=650a3dcb0be4","walk/packs/drawings-extras-riverside.js?v=aa655513cd85","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=45cdaebc4171","viewer/homes/roofs.json?v=0b1e76d0fd33","viewer/homes/rows.json?v=1892b3c9128c","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=4cdd0ca2b73d","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
         for (const href of plain ? files.geometry : [...files.geometry, ...files.illustrated]) {
           const code = /\.js\?/.test(href), link = document.createElement("link");
           link.rel = code ? "modulepreload" : "preload";
@@ -94,6 +94,22 @@
       }
       button:active {
         transform: translateY(1px);
+      }
+      /* Preserve each camera's framing and the SVG filter used for film contrast.
+         Include new overlays and their children, even those with visibility:visible. */
+      body.screenshot > :not(#scene,#sceneFilters,#screenshotExit),
+      body.screenshot > :not(#scene,#sceneFilters,#screenshotExit) * {visibility:hidden !important}
+      #screenshotEnter {background:#dfe9db;color:var(--pine);min-height:44px;gap:9px}
+      #screenshotEnter:hover {background:#cfe2d8}
+      #screenshotEnter kbd {margin-left:auto;padding:1px 6px;border:1px solid #176e7b59;border-radius:5px;font:inherit;font-size:12px}
+      #screenshotExit {position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+        z-index:10;min-height:36px;padding:7px 13px;gap:7px;border-radius:24px;
+        color:white;background:#182a3edb;border:1px solid #ffffff50;box-shadow:0 1px 6px #0a232833;font-size:12px}
+      #screenshotExit:hover {background:#182a3e}
+      #screenshotExit:focus-visible {outline:3px solid var(--warm);outline-offset:2px}
+      @media (pointer:coarse) {
+        #screenshotEnter kbd {display:none}
+        #screenshotExit {min-height:44px}
       }
       #scene {
         position: fixed;
@@ -524,7 +540,7 @@
       #nav #flyDrone:hover {background:#d2e4dc}
       #nav #flyDrone.on {background:var(--pine);color:white}
       body[data-riding=drone] :is(#squareBar,#crosshair,#carPanel) {display:none}
-      #droneBar {position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:9px 14px;max-width:min(560px,calc(100vw - 20px))}
+      #droneBar {anchor-name:--flight;position:fixed;width:max-content;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:12px 16px;max-width:min(560px,calc(100vw - 20px))}
       #droneBar[hidden] {display:none}
       #droneBar dl {display:flex;gap:16px;margin:0}
       #droneBar dl div {min-width:58px}
@@ -534,7 +550,31 @@
       #droneBar b {font-size:19px}
       #droneBar p {flex-basis:100%;margin:0;text-align:center;font-size:12px;color:#5b6675}
       #droneBar kbd {display:inline-block;min-width:18px;margin-left:3px;padding:1px 4px;border:1px solid var(--edge);border-radius:5px;background:white;color:var(--ink);font:600 11px system-ui;text-align:center}
-      #droneBar .droneActions {display:flex;gap:6px}
+      #droneBar .droneActions {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+      #droneBar .droneActions a {padding:6px;font-size:12px;white-space:nowrap}
+      /* Keep the centre of the view and the landing area clear. Leave
+         race telemetry and touch sticks in their compact layouts. */
+      @media (min-width:791px) and (not (any-pointer:coarse)) {
+        body:not([data-racing]) #droneBar {
+          top:92px;right:20px;left:auto;bottom:auto;transform:none;
+          width:352px;padding:12px 14px;gap:10px;
+        }
+        body:not([data-racing]) #droneBar dl {width:100%;justify-content:space-between;gap:7px}
+        body:not([data-racing]) #droneBar dl div {min-width:0}
+        body:not([data-racing]) #droneBar dd b {font-size:17px}
+        body:not([data-racing]) #droneBar button {font-size:12px;padding:7px 9px;min-height:32px}
+        body:not([data-racing]) #droneBar .droneActions {width:100%;gap:4px}
+        body:not([data-racing]) #droneBar .droneActions a {font-size:11px;padding:4px}
+        body:not([data-racing]) #droneBar p {display:flex;flex-wrap:wrap;justify-content:center;gap:5px 10px}
+        #droneBar p span {white-space:nowrap}
+        body[data-riding=drone]:not([data-racing]) #notice {
+          top:283px;top:calc(anchor(--flight bottom, 271px) + 12px);
+          bottom:auto;left:auto;right:20px;width:352px;transform:none;
+        }
+      }
+      @media (min-width:791px) and (max-width:1000px) {
+        body:not([data-racing]) #droneBar {top:123px}
+      }
       #droneBar button {padding:8px 12px;min-height:36px;font-size:13px;background:#dfe9db;color:var(--pine);border-radius:9px;white-space:nowrap}
       #droneBar #spotFlight[hidden] {display:none}
       #droneBar #spotFlight[aria-pressed=true] {background:var(--pine);color:white}
@@ -544,6 +584,10 @@
       @media (any-pointer:coarse), (max-width:790px) {
         #droneBar {bottom:auto;top:112px;gap:6px 12px;padding:7px 10px;width:max-content}
         #droneBar p {display:none}
+        body[data-riding=drone] #notice {
+          bottom:auto;top:274px;
+          top:calc(anchor(--flight bottom, 262px) + 12px);
+        }
         #droneBar dl {gap:10px}
         body[data-riding=drone] #map {display:none}
         body[data-riding=drone] #dronePads {display:flex;justify-content:space-between;position:fixed;left:18px;right:18px;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;pointer-events:none}
@@ -660,6 +704,7 @@
         max-width: min(255px, 30vw);
         z-index: 3;
       }
+      #jumpRail { min-height: 44px; min-width: 90px; touch-action: manipulation; }
       #nextTurn {
         color: var(--paper);
         background: var(--pine);
@@ -1754,7 +1799,7 @@
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <svg id="sceneFilters" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
       <defs>
         <filter id="filmCurve" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="linearRGB">
           <feColorMatrix type="matrix" values="
@@ -1775,6 +1820,10 @@
       tabindex="0"
       aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a tree or building to inspect its sources."
     ></canvas>
+    <button type="button" id="screenshotExit" aria-keyshortcuts="Escape" title="Exit screenshot mode (Esc)" hidden>
+      <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M3 13L13 3"/></svg>
+      Exit screenshot mode
+    </button>
     <div id="crosshair" aria-hidden="true" hidden></div>
     <div id="treeTip" role="status" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
@@ -1854,6 +1903,12 @@
         <details id="placeSettings">
           <summary>Display</summary>
           <div id="placeOptions" class="card">
+            <button type="button" id="screenshotEnter" aria-keyshortcuts="H" title="Hide the controls until you exit or press Esc">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>
+              </svg>
+              Screenshot mode <kbd aria-hidden="true">H</kbd>
+            </button>
             <label>Graphics <select id="walkGraphics">
               <option value="full">High</option>
               <option value="auto">Auto</option>
@@ -2236,7 +2291,7 @@
     <section id="droneBar" class="card" aria-label="Drone" hidden>
       <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div></dl>
       <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button></div>
-      <p><kbd>W</kbd><kbd>S</kbd> up, down <kbd>A</kbd><kbd>D</kbd> turn <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly <kbd>Shift</kbd> fast</p>
+      <p><span><kbd>W</kbd><kbd>S</kbd> up, down</span><span><kbd>A</kbd><kbd>D</kbd> turn</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly</span><span><kbd>Shift</kbd> sport</span><span><kbd>V</kbd> camera</span></p>
     </section>
     <div id="dronePads" role="group" aria-label="Fly the drone">
       <div data-stick="left" role="img" aria-label="Left stick: up, down and turn"><i></i><small>Up · turn</small></div><div data-stick="right" role="img" aria-label="Right stick: fly"><i></i><small>Fly</small></div>
@@ -2375,6 +2430,7 @@
       <small data-saved>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">
+      <button id="jumpRail" class="pine" type="button" title="Jump over the railing (Space)" hidden>Jump rail</button>
       <div id="walkerCard" class="card" role="group" aria-label="Your character" hidden>
         <button id="walkerLook" type="button" aria-expanded="false" aria-controls="walkerPanel" title="Choose clothes, hair and accessories">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M4.5 21c0-4.5 3.2-7.5 7.5-7.5s7.5 3 7.5 7.5" /></svg>Character</button
