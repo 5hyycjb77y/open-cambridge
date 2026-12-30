@@ -8,6 +8,7 @@ import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
+import { putnamCourt } from "./neighborhood-east-putnam.mjs";
 import { prince } from "./neighborhood-east-prince.mjs";
 import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
 import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
@@ -160,6 +161,11 @@ const clearances = new Map([
   // glazing. Limit only the diagonal toward that corner.
   [54024, [4172, "20214,-61757,7.6", "76,28,8,20,13,15,23,14,16,19,23,20,13,11,0,0,0",
     [[-.88943028, -.45707088, 3.88, 29]]]],
+  // Only the two crowns reaching Putnam's west eave and back screens.
+  [52079, [3778, "8735,-71621,28.6", "286,70,21,47,54,53,37,45,66,48,38,20,19,18,16,16,13",
+    [[.7694677, -.6386857, 16.64, 30]]]],
+  [52686, [3778, "9391,-71542,27.5", "275,66,25,49,52,47,53,48,51,50,49,18,18,20,18,17,12",
+    [[-.6386857, -.7694677, 12.465, 26.8]]]],
   // Hamilton's front corner, long porch, court canopy and blank return.
   [12108, [3870, "13746,-69494,26.4", "264,43,10,59,37,49,45,38,30,47,64,20,9,16,15,14,11",
     [[0.99684596, 0.07936071, 16.53, 25.4]], 17022, "Quercus palustris", "59,37,49,45,38,29,47,64,0,0,0,0,64,64,0,0"]],
@@ -194,9 +200,9 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  const study = putnamCourt[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  const variant = prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
+  const variant = putnamCourt[row] ? "putnam-bay" : prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
   return { ...shape, facade, variant };
 }

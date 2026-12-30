@@ -2,6 +2,19 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Putnam. The taller shrub sits below the window unit, beside the stair.
+  [3778, {
+    trees: [],
+    shrubs: [
+      [874.937, -7193.089, 3.55, 1.728],
+      [877.197, -7195.167, 3.57, 2.126],
+      [879.403, -7196.653, 5.326, 4.893],
+      [880.350, -7198.970, 3.28, 2.663],
+      [882.098, -7200.563, 2.7, 1.609],
+      [884.770, -7202.923, 2.72, 1.81],
+      [886.434, -7204.091, 2.76, 2.865],
+    ],
+  }],
   // Hamilton. A low hedge under the picture window, taller at the porch.
   [3870, {
     trees: [],

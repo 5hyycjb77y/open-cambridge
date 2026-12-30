@@ -75,6 +75,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     [5577, "462-20", 55.26], [5536, "462-23", 43.468], [5600, "462-16", 81.319],
     [5634, "466-4", 28.019],
     [4132, "684-8", 11.851], [4152, "684-14", 20.28], [4172, "684-25", 15.218],
+    [3778, "719-17", 13.13],
     [3870, "710-16", 19.55], [5764, "471-11", 25.36], [4340, "675-13", 14.939],
     [4078, "697-7", 14.165], [4089, "693-22", 40.54], [4106, "692-18", 20.26],
     [4579, "630-11", 23.954],
@@ -132,6 +133,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [5600, sites.get(5600).study.courtView],
     [4132, sites.get(4132).study.courtView],
     [4152, sites.get(4152).study.courtView], [4172, sites.get(4172).study.courtView],
+    [3778, sites.get(3778).study.courtView],
     [4078, sites.get(4078).study.courtView],
     [4089, sites.get(4089).study.courtView],
     [4106, sites.get(4106).study.courtView],
@@ -200,6 +202,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [5577, [9403,55376], 0],
     [5536, [760, 55554], 0],
     [5600, [55369, 55370, 55371, 55378, 55561], 0],
+    [3778, [52079, 52686], 0],
     [4172, [54024], 0],
     [4078, [52126, 52733], 0], [4089, [51534, 51536], 0],
     [3870, [12108, 53168, 53171, 53172], 0], [5764, [1482], 0], [4340, [3340, 54044], 0],
@@ -221,6 +224,9 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       // The bay projects into the court beside the paired doors.
       [-14.95, -1.81, -3.62, 1.23, 37.91], [-.94, 8.61, -5.65, 0, 14.5],
       [30.88, 32.86, 21.28, 40.57, 37.81],
+    ] : row === 3778 ? [
+      // The west cap slopes toward two floors of rear screens.
+      [-15.21, -14.29, -.27, 42.87, 25.92], [-14.49, 13.18, 50.44, 51.17, 22.49],
     ] : row === 3870 ? [
       // Front flight, cornice, rear porch and its landing.
       [19.68, 24.12, -3, 0.1, 3.1], [0, 19.55, -.39, 0, 21.1], [16.31, 22.33, 45.86, 54.62, 11.88],
@@ -295,7 +301,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
-      const fitName = { 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
+      const fitName = { 3778: "putnam-bay", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
       if (fitName) {
         const { variant, facade, ...retained } = fitted;
         assert.equal(variant, fitName);
@@ -319,7 +325,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
             const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
             // A distant leaf can span an entire porch even with every
             // corner clear. Check the triangles as the cards shrink.
-            if (level === 2 && leafFade && [3870, 5764, 4340].includes(row)) {
+            if (level === 2 && leafFade && [3778, 3870, 5764, 4340].includes(row)) {
               const bounds = additions.map(([l, r, s, t, h]) => new Box3(new Vector3(l, s, 0), new Vector3(r, t, h)));
               const leaf = new Triangle();
               for (const fraction of [0, .25, .5, .75, 1]) {
@@ -496,6 +502,46 @@ test("Three separate Brookline buildings support the glazing, stairs and terrace
       assert.equal(z(32), -Infinity);
     }
   }
+});
+
+test("The two Putnam addresses share a porch and one flight behind 510", () => {
+  const row = 3778, { b, frames, study, display, faces } = sites.get(row);
+  assert.equal(study.address, "512 and 514 Putnam Avenue");
+  assert.match(exteriorSource(row, study).url, /item\/117338$/);
+  assert.ok(!sites.has(3767) && !sites.has(3770));
+  assert.equal(study.keepAutomatic, true);
+  closedShell(display);
+  const near = trace(row);
+  assert.equal(near.glass.length, 38);
+  assert.equal(near.clearGlass.length, 10);
+  checkBacking(row, { glass: [...near.glass, ...near.clearGlass] }, faces);
+  assert.deepEqual(near.glass.filter(g => g.f.front).map(g => g.args[0]), [5.62, 8.874]);
+  // Keep a single address range on the lintel. No door-to-unit assignment.
+  assert.deepEqual(near.sign.map(g => g.args[5]), ["512–514"]);
+  assert.equal(near.apron.length, 1);
+  for (const dist of [70, 319]) {
+    const view = trace(row, dist, true);
+    assert.deepEqual(view.glass.map(g => g.args), near.glass.map(g => g.args));
+    assert.equal(view.clearGlass.length, dist < 248 ? 10 : 0);
+  }
+
+  assert.equal(b.entryFeatures.steps.length, 1);
+  const { X, Y, u, v } = frames[0], path = b.entryFeatures.steps[0];
+  const outline = Array.from({ length: path.length / 2 }, (_, i) => {
+    const a = path[2*i] / 10 - X, b = path[2*i+1] / 10 - Y;
+    return [u*a + v*b, v*a - u*b];
+  });
+  for (const terrain of [-.16, .375]) {
+    const treads = trace(row, 35, false, () => terrain).box.filter(({ args }) => args[3] > 4 && args[4] === .101);
+    assert.equal(treads.length, 4);
+    const foot = terrain + .39;
+    for (const [i, { args: [x, y, d, width, h] }] of treads.entries()) {
+      assert.ok(Math.abs(y + h - (foot + (2.705 - foot) * (4 - i) / 5)) < 1e-5);
+      // The setback and taper follow the City stair, with a projecting nosing.
+      for (const sign of [-1, 1]) assert.ok(inside(x + sign * (width / 2 - .39), d, outline));
+    }
+  }
+  assert.equal(courts.get(row).shrubs.length, 7);
 });
 
 test("Hamilton, Otis and Lopez keep every opening on its own wall at both ranges", () => {
