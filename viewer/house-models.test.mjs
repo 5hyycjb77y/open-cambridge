@@ -103,6 +103,21 @@ test("Extra wall finishes split the triangles of a building in order", () => {
   }
 });
 
+test("Rear house cards identify the dwelling and distinguish the parcel photos from its sources", () => {
+  for (const [row, id, address] of [[368, "578-22", "56½ Howard Street"],
+    [5153, "515-25", "529 Franklin Street"], [3924, "710-14", "147 Hamilton Street"]]) {
+    for (const measured of [false, true]) {
+      const note = modelNote([id, , , , row], measured);
+      assert.ok(note.startsWith(address));
+      assert.match(note, /parcel photos show a different building/);
+      assert.doesNotMatch(note, /photo measurements/);
+      assert.equal(note.includes("95 scan points"), row === 3924);
+      assert.equal(note.includes("estimates the openings"), !measured);
+      assert.equal(modelNote(["wrong", , , , row], measured), "");
+    }
+  }
+});
+
 test("An uncertain roof stays flagged even when a shape is available", () => {
   for (const [row, [id]] of Object.entries(index.rows)) {
     const b = [id, , , , +row], note = modelNote(b);
