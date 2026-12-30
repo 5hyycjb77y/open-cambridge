@@ -44,6 +44,22 @@ The [illustration](../viewer/neighborhood-east-antrim.mjs) follows the two slope
 
 The City supplies a footprint and height for this building without a matched model. Geometry retains that extrusion. Switching the drawings off restores Walk’s earlier estimated gable.
 
+## The cottage on Mason Street
+
+### 1169 / 307-1 · [4 Mason Street](../walk.html?light=day#F_757760_2962252~row-1169)
+
+Checked December 30, 2026. [Point 10586](../data/addresses.csv) places the entrance at the north gable of the small house on the [85 Brattle lot](https://gis.cambridgema.gov/blockmaps/Block_170.pdf). Across the driveway and the rear yard, 8210 and 8155 keep their own drawings. The northeast corner of the cottage sits about half a foot from 8245 at 12 Mason.
+
+The [Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/192065) shows an off-center door, two shuttered windows and a straight flight to the street. The [City views from 2023 and 2024](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) still show the shutters and the long dormer. The [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=757674,2962163,757910,2962399&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026 aerials](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=757674,2962163,757910,2962399&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) help place the capped chimney.
+
+[The drawing](../viewer/neighborhood-east-mason.mjs) keeps all four surveyed corners. The two pitches meet a little out of square. Above the drive, the upper roof projects beyond the dormer windows. A narrow strip of the lower roof continues beneath it. The concealed rear and lower side openings, trim, stair, materials and planting are estimates. The number is a wayfinding cue.
+
+| Check | Result |
+| --- | --- |
+| Roof | Fitted the two slopes and dormer to 65, 133 and 79 [2021 laser returns](https://www.fisheries.noaa.gov/inport/item/69417). Kept one in three 3 ft grid squares out of the plane fit. For 150 building returns in those squares at least 1.25 ft inside the solid, median absolute error fell from 1.31 ft to 0.05 ft and the 95th percentile from 2.22 to 0.41 ft. Reviewing those points helped identify the overhang. Two low returns below 6 ft differ by over 14 ft from the top surface. |
+| Front | Mapped the gable and the bottom of the siding onto the lower right street photograph in the inventory. Projecting the door panel and both glass outlines back into the same view gave areas of overlap divided by union of 0.88, 0.98 and 0.96. These are checks against a fitting image. |
+| Approach | The path follows walk 3851. Five risers meet local grade. The opening at the turn of fence 17759 leaves both existing gaps at 12 Mason intact. The east wall stays bare. Shortening branches on one illustrated yard tree (47394) clears the rear gable at all three detail levels. Geometry retains the survey. |
+
 ## The low roof behind 102–104 Inman Street
 
 ### 778 / 374-49 · [102-R Inman Street](../walk.html?light=day#F_763913_2960806~row-778)

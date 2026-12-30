@@ -2,6 +2,17 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // 4 Mason Street. A short hedge east of the steps and a low bed
+  // below the shutters between the front wall and the angled fence.
+  [1169, {
+    trees: [],
+    shrubs: [
+      [-3200.139, -700.198, 1.48, 3.22], [-3200.131, -699.068, 1.43, 2.93],
+      [-3200.191, -697.866, 1.24, 2.1], [-3206.206, -701.586, 1.91, 1.8],
+      [-3207.552, -701.382, 2.17, 2.51], [-3209.511, -701.332, 2.04, 2.08],
+      [-3211.25, -701.649, 1.64, 1.62], [-3212.952, -701.716, 1.46, 1.69],
+    ],
+  }],
   // 102-R Inman. Low clusters between the two west windows,
   // below the court light and beside the sunken rear steps.
   [778, {

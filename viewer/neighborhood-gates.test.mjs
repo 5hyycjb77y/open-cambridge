@@ -15,7 +15,28 @@ import { brickShops } from "./shopfronts/spinelli-brick.mjs";
 import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
-const studies = { ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { mason } from "./neighborhood-east-mason.mjs";
+const studies = { ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("The path at 4 Mason crosses the bend without widening either opening at 12", () => {
+  const [{ id, path }] = gates.filter(g => g.row === 1169);
+  const apply = (...rows) => gateOpenings(new Set(rows), gates)(id, "FENCE", path);
+  const pair = apply(8245), single = apply(1169), all = apply(8245, 1169);
+  assert.equal(id, 17759);
+  assert.equal(pair.length, 3);
+  assert.equal(single.length, 2);
+  assert.equal(all.length, 4);
+  assert.deepEqual(all.slice(2), pair.slice(1));
+  assert.deepEqual(all[0], single[0]);
+  assert.deepEqual(all[1].slice(0, 2), single[1].slice(0, 2));
+  assert.deepEqual(all[1].slice(-2), pair[0].slice(-2));
+  const along = ([x, y]) => (x / 10 + 3199.382) * -0.99968 + (y / 10 + 703.088) * 0.02522;
+  assert.ok(along(single[0].slice(-2)) > 5.8 && along(single[1]) < 1.1);
+  const split = gateOpenings(new Set([1169]), gates);
+  assert.equal(split(id, "FENCE", path.with(-1, 0)), undefined);
+  assert.equal(split(id, "HEDGE", path), undefined);
+  assert.equal(apply(777), undefined);
+});
 
 test("the wall at 186 ends beside the kiosk door only when the study is present", () => {
   const [{id, path}] = gates.filter(g => g.row === 777);
