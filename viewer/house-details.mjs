@@ -575,6 +575,9 @@ const frontageViews = new Map([
   // Both doors under the common hood at 10–12 Pleasant meet walk 254.
   ["4863.bin?v=a83d967080b4", [[1610.765, -4431.03, 1624.527, -4462.656, 12.5],
     streets => streets.walks?.[254]?.[0]?.slice(180, 184).join() === "16199,-44360,16197,-44311"]],
+  // 10 Gilmore. Look under the tree towards the recessed porch.
+  ["4659.bin?v=d86dba5d61ba", [[164.568, -4988.319, 194.285, -4985.056, 12],
+    streets => streets.walks?.[2647]?.[0]?.slice(102, 106).join() === "1849,-49833,1869,-49953"]],
   // Look past the street trees on Pleasant and William, and across
   // the sidewalks toward the River and Auburn entrances.
   ["4544.bin?v=bd0db133ed4d", [[793.018, -5373.688, 776.015, -5354.374, 12],
@@ -1008,6 +1011,8 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // 46 Pleasant. Scalloped slate below the crown, red brick below the bays.
+  ["4593.bin?v=5900e256ed8b", ["642-2", { "#62697c": "scallop", "#6f463c": "brick" }]],
   // Square shingles across the red bays on Kelly and the yellow
   // mansard and lower front at 59 and 59½ Pleasant.
   ["4435.bin?v=e5ea33b6db8a", ["656-28", { "#7a3a38": "cedar" }]],
