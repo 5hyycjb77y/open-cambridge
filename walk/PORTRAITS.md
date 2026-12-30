@@ -6,8 +6,8 @@ the [MakeHuman base mesh](https://github.com/makehumancommunity/makehuman/blob/a
 Its header explicitly dedicates the asset to CC0 in September 2020 and
 credits Data Collection AB, Joel Palmius and Jonas Hauquier. See the
 [asset license](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.ASSETS.md).
-Checked December 28, 2026. No MakeHuman application code, skin photographs
-or real people's likenesses are included.
+Checked December 28, 2026. The build contains no MakeHuman application code,
+source photographs or person-specific scan data.
 
 The head was cut from the body group, triangulated, simplified and fitted
 to the existing neck and hat pivots. The two JSON meshes store signed
@@ -28,6 +28,31 @@ applied at build time for each character. The new detail stays in the
 existing rig and uses no per-frame face solver. Eyes and hair are separate
 illustrations and may intersect at some viewing angles.
 
+## Dressing and walking
+
+In **Character**, choose a build, face shape, hairstyle and outfit.
+**Close-up** frames the face in the same street light. Drag to turn, then use **Full outfit** to see the shoes.
+**Randomize** changes the face, build and wardrobe while keeping the dog.
+**Undo changes** restores the look from when the panel opened. The browser
+saves changes locally. Opening a character link also saves that outfit.
+
+The first number in the existing 13-field outfit is the body index plus
+three times the build index plus twelve times the face index. The original
+values 0, 1 and 2 still select the classic face and regular build. Smile
+uses bit 5 of the accessory flags. The optional final companion field
+stays local in a room. Older viewers show their default body for a newer
+build or face they do not recognize.
+
+The sleeve, knees and waist blend the transforms of neighboring bones.
+Blinking moves the eyelid and iris vertices before posing the head.
+Nearby walkers use distance along their route to place each step. Jogging
+draws on the existing averages of Fukuchi, Fukuchi and Duarte's
+[2017 running data](https://doi.org/10.6084/m9.figshare.4543435)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), interpolated
+and adapted to Walk's limb lengths and ground contacts. The crowd keeps
+one indexed draw and one shadow pass. Detailed figures yield to compact
+ones as the camera recedes or a crowded sidewalk fills the vertex buffer.
+
 ## Review
 
 Serve the project and open /walk.html#street=harvard. Use Character to
@@ -40,7 +65,7 @@ are illustrative and the city records are unchanged.
 Rebuild with the normal street_build.py workflow, python3 tour/build.py
 --site, python3 memorial_build.py and node viewer/circuit-build.mjs.
 
-## Matched render
+## Earlier portrait comparison
 
 ![Original on the left and updated people on the right](people-comparison.jpg)
 

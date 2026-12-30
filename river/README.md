@@ -19,6 +19,7 @@ To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-
 - Before each outing the crew shoves off: everyone leans to starboard, puts a hand on the float and pushes. The motion is drawn by eye, not from a study.
 - `timetable.mjs` fills a day so that no two boats come close, and writes `timetable.json`. Run `node river/timetable.mjs` after changing an outing, lane or dock. The number of crews at each hour is an estimate. The same timetable is used all year, though real crews leave the river in deep winter.
 - `../viewer/rowing-stroke.mjs` works out each body from the oar: legs, then back, then arms on the drive, and the reverse on the way forward.
+- In `../viewer/rowing-crews.mjs` the same portrait landmarks serve rowers and coxswains. Each crew member keeps a build, face and hair variation for the outing. Each knee and elbow has one continuous surface. A ring halfway through the bend follows the joint, and the hands turn with the handles. Sculling, sweep rowing and the push from the dock share the same 72 frames per movement at both detail levels.
 - Blade colors are simple new drawings from written descriptions. No club's badge or artwork is used. Corrections and photographs are welcome.
 
 ## Row it yourself
@@ -34,7 +35,7 @@ Open `walk.html#district=riverside`, or pick Riverside Boat Club from the tour l
 | F | Step out, when the boat is at Riverside's float |
 | Esc | Finish anywhere and return to the float |
 
-Phones show buttons for the same actions. `sculling.mjs` moves the boat: it surges on the drive, runs between strokes, slows with drag and turns wide, as a 44-foot hull does. `../viewer/quad-outing.mjs` stops it at the banks, floats and bridge piers. Other crews are not stopped by it, so it slides clear of them. The forces are tuned by feel to match ordinary speeds, not taken from a measured boat. A character's hat, glasses and bag are not shown in the boat.
+Phones show buttons for the same actions. `sculling.mjs` moves the boat: it surges on the drive, runs between strokes, slows with drag and turns wide, as a 44-foot hull does. `../viewer/quad-outing.mjs` stops it at the banks, floats and bridge piers. Other crews are not stopped by it, so it slides clear of them. The forces are tuned by feel to match ordinary speeds, not taken from a measured boat. The bow seat uses the visitor’s colors, build, face shape and a simplified hairstyle. Long hair is tied back. Hats, glasses and bags stay ashore.
 
 ## Sailing
 

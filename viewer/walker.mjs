@@ -42,7 +42,7 @@ const outfit = [
   { key: "hat", label: "Hat", options: [["none", "None"], ["cap", "Cap"], ["beanie", "Beanie"]] },
   { key: "glasses", label: "Glasses", options: [["none", "None"], ["glasses", "Glasses"], ["sunglasses", "Sunglasses"]] },
   { key: "extras", label: "Extras", toggles: [["backpack", "Backpack"], ["scarf", "Scarf"],
-    ["headphones", "Headphones"], ["beard", "Beard"], ["belt", "Belt"]] },
+    ["headphones", "Headphones"], ["beard", "Beard"], ["belt", "Belt"], ["smile", "Smile"]] },
   { key: "extraColor", label: "Accessory color", colors: cloth },
 ];
 
@@ -51,18 +51,28 @@ export const choices = [
   { key: "dog", label: "Walk with a dog", options: dogOptions },
 ];
 
+// The first link field combines these with the original three body
+// choices. Keep each list in this order for saved looks and room messages.
+const builds = { key: "build", label: "Build", options: [
+  ["regular", "Regular"], ["slim", "Slim"], ["broad", "Broad"], ["full", "Full"],
+] };
+const faces = { key: "face", label: "Face shape", options: [
+  ["classic", "Classic"], ["oval", "Oval"], ["round", "Round"], ["square", "Square"],
+] };
+export const wardrobeChoices = [choices[0], builds, faces, ...choices.slice(1)];
+
 export const defaultLook = Object.freeze({
-  body: "nonbinary", skin: 0xc78961, hair: "short", hairColor: 0x382621,
+  body: "nonbinary", build: "regular", face: "classic", skin: 0xc78961, hair: "short", hairColor: 0x382621,
   top: "hoodie", topColor: 0x2f6b57, bottom: "trousers", bottomColor: 0x263752, shoes: 0xe6e3d9,
   hat: "none", glasses: "none", extraColor: 0xe0a63a,
-  dog: "none", backpack: true, scarf: false, headphones: false, beard: false, belt: false,
+  dog: "none", backpack: true, scarf: false, headphones: false, beard: false, belt: false, smile: false,
 });
 
 // Saved settings can be old or edited by hand. Keep only choices that exist.
 export function readLook(saved) {
   const look = { ...defaultLook };
   if (!saved || typeof saved !== "object") return look;
-  for (const { key, options, colors, toggles } of choices) {
+  for (const { key, options, colors, toggles } of wardrobeChoices) {
     if (toggles) {
       for (const [name] of toggles) if (typeof saved[name] === "boolean") look[name] = saved[name];
     } else if (options ? options.some(([v]) => v === saved[key]) : colors.some(([, c]) => c === saved[key]))
@@ -73,9 +83,19 @@ export function readLook(saved) {
 
 export function randomLook(random = Math.random) {
   const pick = (list) => list[Math.floor(random() * list.length)], look = {};
-  for (const { key, options, colors, toggles } of choices) {
+  for (const { key, options, colors, toggles } of wardrobeChoices) {
     if (toggles) for (const [name] of toggles) look[name] = random() < 0.3;
     else look[key] = options ? pick(options)[0] : pick(colors)[1];
+  }
+  // Leave room for a bright layer, with mostly neutral shoes and trousers.
+  if (random() < .75) look.hairColor = pick(hairColors.slice(0, 5))[1];
+  if (random() < 0.75) look.bottomColor = pick([0x263752, 0x33383d, 0x3f5c7e, 0xbfae8c, 0x545a46]);
+  if (random() < 0.7) look.shoes = pick([0xe6e3d9, 0x1e2228, 0x7e5946, 0x9c6136]);
+  if (random() < 0.65) look.hat = "none";
+  if (random() < 0.60) look.glasses = "none";
+  if (look.top === "polo") {
+    look.scarf = false;
+    look.belt = true;
   }
   look.dog = "none"; // Adopting a companion is an explicit choice.
   if (look.body === "woman") look.beard = false;
@@ -87,15 +107,26 @@ export function randomLook(random = Math.random) {
 // Keep the original 13 fields for rooms and for links without a dog.
 export function writeCharacter(look, { includeDog = true } = {}) {
   const fields = includeDog && look.dog && look.dog !== "none" ? choices : outfit;
-  return fields.map(({ key, options, colors, toggles }) => toggles
+  // Values 0..2 retain their old meaning. Even a custom profile fits
+  // in the room protocol's existing two decimal digits.
+  const index = field => Math.max(0, field.options.findIndex(([v]) => v === look[field.key]));
+  const body = index(outfit[0]) + 3 * index(builds) + 12 * index(faces);
+  return fields.map(({ key, options, colors, toggles }) => key === "body" ? body : toggles
     ? toggles.reduce((n, [name], i) => n + (look[name] ? 2 ** i : 0), 0)
     : options ? options.findIndex(([v]) => v === look[key]) : colors.findIndex(([, c]) => c === look[key])).join(".");
 }
 export function readCharacter(text) {
-  const n = /^\d+(\.\d+)*$/.test(text ?? "") ? text.split(".").map(Number) : [];
+  if (typeof text !== "string" || !/^\d+(\.\d+)*$/.test(text)) return null;
+  const n = text.split(".").map(Number);
+  if (!n.every(Number.isSafeInteger)) return null;
   if (n.length === outfit.length) n.push(0); // Links predating the companion field.
   if (n.length !== choices.length) return null;
   const look = {};
+  if (n[0] < 48) {
+    look.build = builds.options[Math.floor(n[0] / 3) % 4][0];
+    look.face = faces.options[Math.floor(n[0] / 12)][0];
+    n[0] %= 3;
+  }
   choices.forEach(({ key, options, colors, toggles }, i) => {
     if (toggles) toggles.forEach(([name], bit) => (look[name] = Math.floor(n[i] / 2 ** bit) % 2 === 1));
     else look[key] = options ? options[n[i]]?.[0] : colors[n[i]]?.[1];

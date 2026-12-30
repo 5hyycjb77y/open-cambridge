@@ -7,11 +7,17 @@ import compact from "./portrait-small.json" with { type: "json" };
 // across both head resolutions and the whole range of width variants.
 export const pupil = { x: .105, y: .008, back: .296, front: .315 };
 
-export function portrait(seed, point, triangle, reflected = true, detailed = true) {
-  const data = detailed ? base : compact;
+// The face and its close-up details must use identical landmarks.
+export function portraitShape(seed) {
   const width = 1 + .045 * Math.sin(seed * 13.2);
   const jaw = .12 * Math.cos(seed * 5.35);
   const depth = .018 * Math.sin(seed * 4.7);
+  return { width, jaw, depth };
+}
+
+export function portrait(seed, point, triangle, reflected = true, detailed = true) {
+  const data = detailed ? base : compact;
+  const { width, jaw, depth } = portraitShape(seed);
   for (let k = 0; k < data.xyz.length; k += 3) {
     const x = data.xyz[k] / 1000, y = data.xyz[k + 1] / 1000, z = data.xyz[k + 2] / 1000;
     const cheek = Math.min(1, Math.max(0, (-y - .08) * 5));
