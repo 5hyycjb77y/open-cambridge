@@ -9,7 +9,13 @@ import { gateOpenings } from "./neighborhood-gates.mjs";
 // The City's continuous run crosses the two short metal gates. Estimate
 // their clear spans at the feet of the photographed entrance flights.
 const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421, -20575, 74351, -20393];
+// The short perpendicular return and the first part of the run at
+// 71 Tremont cross the edge of the stone steps. Estimate the end post
+// beside the bottom tread. Photo-0 shows the fence ending to its left.
+const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
 const cuts = [
+  { row: 6854, id: 14188, path: tremont, segment: 0, from: 0, to: 1 },
+  { row: 6854, id: 14188, path: tremont, segment: 1, from: 0, to: .025 },
   // At 134–136 Hancock the stair points along the fence. Allow a turn
   // onto the brick sidewalk at its foot, keeping the corner return.
   { row: 5498, id: 17860, path: [13428, -29841, 13397, -29816, 13623, -29538, 13761, -29387,

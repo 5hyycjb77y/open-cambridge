@@ -91,6 +91,12 @@ const stairGrades = [
   // The passage through the Putnam Avenue arch is level. The bottom of
   // the door is at .10 ft. Leave a small lip above the concrete.
   ...(current ? [[3731, "0aa35d1c1ee4", [[932.596, -7322.597, .075]], pathHeight, true]] : []),
+  // Sciarappa and Winter open directly onto paving. Match the bottoms
+  // of the two illustrated doors (1.95 and -.05 ft) with a small lip.
+  ...(current ? [
+    [5694, "7b6e32c6db20", [[8217.093, -2811.285, 1.84]], pathHeight, true],
+    [6973, "7ddb9da50efe", [[7943.362, -1872.812, -.12]], pathHeight, true],
+  ] : []),
   // Both ends of each bottom tread in Walk feet. Z is a riser below
   // its top in model feet. The last number is the mapped surface lift.
   // These grades are for the actual treads in the close model. Leave
@@ -340,9 +346,32 @@ function approachFor(b) {
   if (entryFor(b)?.file === row + ".bin?v=" + version) return study;
 }
 
+// On these narrow frontages the lot centre is behind foliage or faces
+// the next entrance. Tie each sight line to its model and street feature.
+const frontageViews = new Map([
+  ["5215.bin?v=f4c3c33c7afb", [[88.769, -3388.164, 78.7, -3416.6, 12],
+    streets => streets.trees?.[6927]?.join() === "970,-34076,34.1"]],
+  ["5619.bin?v=c3128524288d", [[8330.163, -2945.355, 8317.389, -2905.109, 13],
+    streets => streets.trees?.[1489]?.join() === "83114,-29240,16.1"]],
+  ["5665.bin?v=493110e7f935", [[7445.348, -2797.711, 7453.32, -2827.392, 15],
+    streets => streets.trees?.[1420]?.join() === "74587,-28172,12.3"]],
+  ["6183.bin?v=7b8a3c6e24d1", [[3693.061, -2478.196, 3663.283, -2453.171, 12],
+    streets => streets.trees?.[9001]?.join() === "36861,-24563,19"]],
+  ["6764.bin?v=aa8e2824eada", [[3213.327, -2053.974, 3182.346, -2051.831, 16],
+    streets => streets.walks?.[5672]?.[0]?.slice(0, 4).join() === "31797,-20946,31675,-21171"]],
+  ["6873.bin?v=1a92df3adb19", [[7880.594, -1944.011, 7906.049, -1950.57, 12],
+    streets => streets.trees?.[816]?.join() === "78979,-19562,7.7"]],
+]);
+
 // Direct links only. Centre an entrance or bay from the mapped street
 // when the lot points at the next house or a tree hides the doorway.
 export function houseStreetView(b, streets) {
+  if (current && b[2] === "BLDG") {
+    const view = frontageViews.get(entryFor(b)?.file);
+    if (view?.[1](streets)) return view[0];
+    const approach = approachFor(b);
+    if (approach?.street && approach.onCourt(streets)) return approach.street;
+  }
   // The lot approach for 82–84 Willow points into the next bay at 6614.
   if (b[4] === 6578 && approachFor(b)?.onCourt(streets))
     return [5359.887, -2194.661, 5330, -2179, 16];
@@ -592,6 +621,15 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // The scalloped bands stop at the corners of the projecting Webster bay.
+  ["5746.bin?v=d9bfcae92c2c", ["463-5", { "#cbc5b8": "scallop" }]],
+  // Brick behind the Thorndike porch and below the clapboards on Winter.
+  ["5619.bin?v=c3128524288d", ["471-16", { "#7b4b3e": "brick" }]],
+  ["6973.bin?v=7ddb9da50efe", ["393-6", { "#7a4a42": "brick" }]],
+  // Brick at the Windsor steps and under both Amory facades.
+  ["6273.bin?v=f37761020145", ["394-25", { "#75504a": "brick" }]],
+  ["6442.bin?v=d3f4fc963095", ["418-7", { "#6e5c55": "brick" }]],
+  ["6764.bin?v=aa8e2824eada", ["374-38", { "#5b3630": "brick" }]],
   // Course the red foundation and the scalloped green dormer separately
   // from the square shingle below it at 134–136 Hancock.
   ["5498.bin?v=8fa3ceb09845", ["490-5", { "#96504a": "brick", "#587058": "scallop" }]],
