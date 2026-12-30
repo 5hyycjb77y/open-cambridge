@@ -11,6 +11,10 @@ export function openAir(density, height, across, compact, wet) {
   const up = t*t*(3-2*t);
   const near = wet ? .0004 : compact ? .00015 : .000105;
   const high = wet ? .00024 : compact ? .000068 : .000042;
-  const surface = density + (Math.min(density, near) - density) * across;
+  // On a flight away from the Charles the street fog used to persist well
+  // above rooftop height. Clear that local layer during the initial climb.
+  const lift = wet ? 0 : Math.min(1, Math.max(0, height / 95));
+  const exposed = Math.max(across, lift*lift*(3-2*lift));
+  const surface = density + (Math.min(density, near) - density) * exposed;
   return surface + (Math.min(surface, high) - surface) * up;
 }

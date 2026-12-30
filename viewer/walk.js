@@ -155,7 +155,7 @@ import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
-import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, localStreets } from "./memorial-layer.mjs";
+import { riverParkSteps, riverDistance, lakeDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
@@ -2318,7 +2318,7 @@ const carleton = new Map((typeof OC_CARLETON === "undefined" ? [] : OC_CARLETON)
 // its existing five-row ownership checks without loading the whole river.
 const courtOnly = new Map();
 const bankPeaks = new Map(typeof OC_BANK_PEAKS === "undefined" ? [] : OC_BANK_PEAKS);
-let waterfrontBuildings, distanceToWater;
+let waterfrontBuildings, distanceToWater, distanceToLake;
 // Tall, stepped roofs are especially visible when a single-height skyline
 // extrusion takes over. Keep them on the existing 1,050 ft tile budget.
 function inBlock(b, x, y) {
@@ -4064,7 +4064,8 @@ function draw() {
   const airy = nearRiver && (CLEAR_AIR.has(state.light) || state.light === "time") && !poorVisibility;
   const height = ride?.drone ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0;
   const openWater = airy ? (boston?.on(cx, cy) ? 1 : 1 - Math.min(700, distanceToWater(cx, cy, 700)) / 700) : 0;
-  city.fog.density = openAir(city.fog.density, height, openWater, innerWidth < 700, poorVisibility);
+  const lake = farther && !poorVisibility ? corridorWeight(distanceToLake(cx, cy, 1500) * .2) : 0;
+  city.fog.density = openAir(city.fog.density, height, Math.max(openWater, lake), innerWidth < 700, poorVisibility);
   if (kaiju) city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * kaiju.size;
   if (overRiver) boston.update(city.fog.density, airy);
   neighbors.update({
@@ -7216,6 +7217,7 @@ async function start() {
   ({ P, B, water, streets } = cityData);
   onCampus = campusGate(P);
   distanceToWater = riverDistance(water);
+  distanceToLake = lakeDistance(water);
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
   if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
