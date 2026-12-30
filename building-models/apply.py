@@ -5,11 +5,11 @@
 
 readings.json: {"9544": {"material": "brick", "colors": {...}, "marks": [[u, v, "A.fl"], ...], ...}}
 
-Pixels are read off read.png. Keys: material, roof (material names), colors, photo, marks, edges, openings, windows, paint, porches, bays, dormers, blank, notes, unresolved,
-drop (part names to remove), set ({part: {field: value}}), parts (extra parts). SPEC.md explains them.
+Pixels are read off read.png. Keys: material, roof (material names), colors, photo, marks, edges, align, eye_ft, openings, windows, paint, porches, bays, dormers, blank, notes, unresolved,
+more (the same building in other photos, each with its own marks and openings), drop (part names to remove), set ({part: {field: value}}), parts (extra parts). SPEC.md explains them.
 """
 
-import json, sys
+import copy, json, sys
 from pathlib import Path
 import draft, identity, made
 from sheet import shown
@@ -31,6 +31,27 @@ def to_photo(r, k):
     return r
 
 
+def add_photos(spec, r, facts):
+    """Other photos of the building, under "more". Each has its own camera, and its openings are measured from it."""
+    used = {r.get("photo", "photo-0")}
+    for m in r.get("more", []):
+        name = m.get("photo")
+        photo = next((p for p in facts["photos"] if p["file"] == f"{name}.png"), None)
+        if not photo or name in used:
+            sys.exit(f"more: {name!r} is not another photo of this building. Name each photo once.")
+        if odd := set(m) - {"photo", "marks", "edges", "align", "eye_ft", "openings", "bays", "dormers"}:
+            sys.exit(f"more, {name}: {', '.join(sorted(odd))} cannot go here. Put it in the main reading.")
+        if not r.get("marks") or not m.get("marks"):
+            sys.exit(f"more, {name}: the main photo and this one each need marks.")
+        used.add(name)
+        m = to_photo(copy.deepcopy(m), 1 / shown(*photo["size"]))
+        spec["photos"][name] = {k: m[k] for k in ("marks", "edges", "align", "eye_ft") if m.get(k) is not None}
+        for k in ("openings", "bays", "dormers"):
+            if m.get(k):
+                spec[k] = spec.get(k, []) + [dict(o, photo=name) for o in m[k]]
+    return spec
+
+
 def apply(spec, r):
     spec["parts"] = [p for p in spec["parts"] if p["name"] not in r.get("drop", [])]
     for p in spec["parts"]:
@@ -41,6 +62,10 @@ def apply(spec, r):
     spec["parts"] = [p for p in spec["parts"] if p["name"] not in have] + r.get("parts", [])
     if r.get("marks"):
         spec["photos"] = {r.get("photo", "photo-0"): dict(marks=r["marks"], edges=r.get("edges", []))}
+        if r.get("eye_ft") is not None:  # taken from a drone or an upper window
+            spec["photos"][r.get("photo", "photo-0")]["eye_ft"] = r["eye_ft"]
+        if r.get("align") is False:  # keep the camera the marks give
+            spec["photos"][r.get("photo", "photo-0")]["align"] = False
     for k in ("colors", "openings", "porches", "bays", "dormers", "windows", "paint", "blank", "stoop", "notes", "unresolved"):
         if k in r:
             spec[k] = r[k]
@@ -62,7 +87,7 @@ def apply_reading(d, reading, who):
     fresh = draft.main(d, write=False)
     if current != fresh and (reader.get("spec") != made.spec_digest(d) or reader.get("edits")):
         sys.exit(f"{f} has local edits. Keep the work folder and apply corrections by hand.")
-    updated = apply(fresh, to_photo(reading, 1 / shown(*photo["size"])))
+    updated = add_photos(apply(fresh, to_photo(reading, 1 / shown(*photo["size"]))), reading, facts)
     # An earlier reading, even one with no hand edits, is worth keeping.
     if reader and current != updated:
         backup = d / "readings"

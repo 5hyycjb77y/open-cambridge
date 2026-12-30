@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests on an invented house: python building-models/test_kit.py"""
 
-import hashlib, json, pickle, sys, tempfile, unittest
+import contextlib, hashlib, io, json, pickle, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -492,6 +492,26 @@ class Kit(unittest.TestCase):
         sides = shorthand.beside({}, parts, boxes)
         self.assertEqual(len(sides), 2)  # one on each slanted side
         self.assertEqual([p.get("hidden", False) for p in parts[1:]], [False, True])
+
+    def test_a_solid_door_has_no_glass(self):
+        def made(**o):
+            b = object.__new__(build.Building)
+            b.boxes, b.holes, b.out = {}, [], []
+            b.add = lambda name, material, src, m: b.out.append((name, material, m.volume()))
+            b.door(dict(name="d", type="door", wall="front", at=-10, box=[0, 3, 1, 8], **{"from": "photo"}, **o))
+            return {n: (m, v) for n, m, v in b.out}
+
+        solid, glazed = made(glass=False), made()
+        self.assertIn("d glass", glazed)
+        self.assertEqual({m for m, _ in solid.values()}, {"door", "trim"})
+        self.assertAlmostEqual(solid["d"][1], 3 * 7 * 0.22, 3)
+        self.assertLess(glazed["d"][1], solid["d"][1])
+        self.assertEqual(made(glass=True), glazed)
+        with self.assertRaises(SystemExit):
+            made(glass=0.5)
+        spec = dict(corners={}, photos={"photo-0": {}}, parts=[dict(type="mass", name="A", area=[-10, 10, -8, 8], top=20)],
+                    openings=[dict(on="front A", door=[[1, 1, 5, 9]], glass=False)], fill=False)
+        self.assertIs(next(p for p in shorthand.expand(spec, {}) if p["type"] == "door")["glass"], False)
 
     def test_door_glass_does_not_share_a_plane_with_the_door(self):
         """Two faces in one plane flicker. The pane belongs between the recessed face and the front of the door."""
@@ -1330,6 +1350,105 @@ class Kit(unittest.TestCase):
             (d / "solved.json").write_text(json.dumps(dict(cameras={"photo-0": dict(median_px=4)}, boxes=boxes, snapped_px=snapped)))
             gate.main(d)
             self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
+
+    def test_camera_height_is_measured_from_the_ground_beneath_it(self):
+        hill = np.array([[-60 + i % 5, i // 5, 9.0] for i in range(25)])
+        self.assertEqual(solve.eye_ground(hill, [0, 0, 0, -58, 2, 15], 0), 9)
+        self.assertEqual(solve.eye_ground(hill, [0, 0, 0, 80, 2, 15], 2), 2)  # too far from any return
+        self.assertEqual(solve.eye_ground(np.empty((0, 3)), [0, 0, 0, 0, 0, 5], 1), 1)
+        self.assertEqual([solve.eye_miss(h) for h in (-1, 1, 5.5, 12, 22)], [2, 0, 0, 0, 10])
+
+    def test_gate_stops_at_an_unlikely_camera_height(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(gate, "outline", return_value=0.8):
+            d = Path(t)
+            cv2.imwrite(str(d / "photo-0.png"), np.zeros((320, 640, 3), np.uint8))
+            for height, stops in ((5.5, False), (22.0, True), (-1.5, True)):
+                why = []
+                cams = {"photo-0": dict(median_px=4, eye_ft=height)}
+                entry = gate.photo_checks(d, cams, [], why)["photo-0"]
+                self.assertEqual(entry["eye_ft"], height)
+                self.assertEqual(any("above the ground" in w for w in why), stops)
+
+    def test_a_photo_can_say_how_high_it_was_taken(self):
+        self.assertIsNone(solve.eye_range("photo-0", {}))
+        self.assertEqual(solve.eye_range("photo-0", dict(eye_ft=[60, 100])), [60, 100])
+        for bad in (80, [80], [100, 60], [60, "100"], [60, float("nan")], []):
+            with self.assertRaises(SystemExit):
+                solve.eye_range("photo-0", dict(eye_ft=bad))
+        self.assertEqual([solve.eye_miss(h, [60, 100]) for h in (5.5, 80, 130)], [54.5, 0, 30])
+
+        X = np.array([[-20, 12, 18], [-20, -12, 18], [20, -12, 18], [-20, 0, 30], [20, 0, 30], [-20, -12, 0], [-20, 12, 0]], float)
+        C = np.array([-90.0, -45, 80])
+        z = (X.mean(0) - C) / np.linalg.norm(X.mean(0) - C)
+        x = np.cross(z, [0, 0, 1]) / np.linalg.norm(np.cross(z, [0, 0, 1]))
+        cam = np.r_[cv2.Rodrigues(np.array([x, np.cross(z, x), z]))[0][:, 0], C, 1200.0]
+        uv = solve.project(cam, X, (1600, 1200))[0]
+        got = solve.camera(np.c_[uv, X].tolist(), [], 1200.0, (1600, 1200), 0.0, use_k1=False, eye=[60, 100])[0]
+        self.assertAlmostEqual(got[5], 80, delta=0.5)
+
+        reading = dict(marks=[[1, 2, "A.fl"]], eye_ft=[60, 100])
+        self.assertEqual(apply.apply(dict(parts=[]), reading)["photos"]["photo-0"]["eye_ft"], [60, 100])
+        with tempfile.TemporaryDirectory() as t, patch.object(gate, "outline", return_value=0.8):
+            cv2.imwrite(str(Path(t) / "photo-0.png"), np.zeros((320, 640, 3), np.uint8))
+            for height, stops in ((80, False), (5.5, True), (130, True)):
+                why = []
+                gate.photo_checks(Path(t), {"photo-0": dict(median_px=4, eye_ft=height, eye_range=[60, 100])}, [], why)
+                self.assertEqual(any("not 60 to 100" in w for w in why), stops)
+
+    def test_a_reading_can_use_other_photos(self):
+        facts = dict(photos=[dict(file="photo-0.png", size=[1600, 1200]), dict(file="photo-1.png", size=[1024, 768])])
+        main = dict(marks=[[1, 2, "A.fl"]], openings=[dict(on="front A", px=[[2, 2, 8, 9]])])
+        other = dict(photo="photo-1", marks=[[130, 260, "A.fr"]], align=False, openings=[dict(on="right A", px=[[130, 130, 260, 260]])])
+        reading = dict(main, more=[other])
+        spec = apply.add_photos(apply.apply(dict(parts=[]), reading), reading, facts)
+        self.assertEqual(list(spec["photos"]), ["photo-0", "photo-1"])
+        k = 1024 / 1300  # the second sheet has its own scale
+        self.assertEqual(spec["photos"]["photo-1"]["marks"], [[round(130 * k), round(260 * k), "A.fr"]])
+        self.assertIs(spec["photos"]["photo-1"]["align"], False)
+        self.assertEqual(spec["openings"][1]["photo"], "photo-1")
+        self.assertEqual(spec["openings"][1]["px"], [[round(v * k) for v in (130, 130, 260, 260)]])
+        self.assertEqual(other["marks"], [[130, 260, "A.fr"]])  # the reading itself is left alone
+        self.assertEqual(reading["openings"], main["openings"])
+        drawn = dict(spec, fill=False, corners={}, parts=[dict(type="mass", name="A", area=[-10, 10, -8, 8], top=20)])
+        self.assertEqual({p["name"]: p["px"][0] for p in shorthand.expand(drawn, {}) if "px" in p},
+                         {"front A window 1": "photo-0", "right A window 1": "photo-1"})
+        for bad in ([dict(other, photo="photo-0")], [other, other], [dict(other, photo="photo-7")], [dict(other, paint=[])], [dict(other, marks=[])]):
+            r = dict(main, more=bad)
+            with self.assertRaises(SystemExit):
+                apply.add_photos(apply.apply(dict(parts=[]), r), r, facts)
+
+    def test_a_reader_can_hold_a_box_or_a_camera(self):
+        held = [dict(type="window", name="held", wall="front", at=-20, px=["photo-0", 2, 2, 8, 9], snap=False)]
+        boxes, pixels, stats = solve.snap_opening_boxes(held, {"held": [1, 3, 2, 5]}, {}, {}, {})
+        self.assertEqual((boxes, pixels, stats["total"]), ({"held": [1, 3, 2, 5]}, {}, 0))
+        spec = dict(corners={}, parts=[dict(type="mass", name="A", area=[-10, 10, -8, 8], top=20)],
+                    openings=[dict(on="front A", px=[[2, 2, 8, 9], [12, 2, 18, 9]])],
+                    windows={"front A window 2": dict(snap=False)})
+        self.assertEqual([p.get("snap") for p in shorthand.expand(spec, {}) if p["type"] == "window"], [None, False])
+        spec["openings"][0]["snap"] = False
+        self.assertEqual([p.get("snap") for p in shorthand.expand(spec, {}) if p["type"] == "window"], [False, False])
+
+        reading = dict(photo="photo-1", marks=[[1, 2, "A.fl"]])
+        self.assertNotIn("align", apply.apply(dict(parts=[]), reading)["photos"]["photo-1"])
+        self.assertIs(apply.apply(dict(parts=[]), dict(reading, align=False))["photos"]["photo-1"]["align"], False)
+
+        cam = np.array([0, 0, 0, -60, 0, 6, 900], float)
+        marks = [[10 * i, 20, -10, i, 15] for i in range(4)]
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            cv2.imwrite(str(d / "photo-0.png"), np.zeros((120, 160, 3), np.uint8))
+            (d / "facts.json").write_text(json.dumps(dict(photos=[dict(file="photo-0.png", size=[160, 120])])))
+            (d / "survey.json").write_text(json.dumps(dict(ground={"front left": 0})))
+            for align in (True, False):
+                photo = dict(marks=marks, **({} if align else dict(align=False)))
+                (d / "spec.json").write_text(json.dumps(dict(corners={}, parts=[], photos={"photo-0": photo})))
+                with (patch.object(solve, "camera", return_value=(cam, np.zeros(4), 0.0)),
+                      patch.object(solve, "_build_coarse_shell", return_value=([], [])),
+                      patch.object(solve, "refine_camera_edges", return_value=(cam, {})) as refine,
+                      contextlib.redirect_stdout(io.StringIO())):
+                    solve.main(d, solve.AlignConfig.from_mode("all"))
+                self.assertEqual(refine.called, align)  # a cached aligned camera is never reused for a held one
+                self.assertEqual(json.loads((d / "solved.json").read_text())["cameras"]["photo-0"]["eye_ft"], 6)
 
     def test_door_lights_fit_the_original_glass(self):
         from walk_details import rounded_lights

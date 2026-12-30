@@ -59,7 +59,16 @@ def main(d, quick=False):
     print(f"  roof labeled building: {m['median_ft']} ft off at the median, {m['within_1ft']:.1%} within 1 ft, {m['over_3ft']:.1%} over 3 ft, {m['covered']:.0%} covered")
     print(f"  first floor: model {a['model_sqft']} sq ft, assessor {a['assessor_sqft']} (enclosed porches are extra)")
     for name, c in solved.get("cameras", {}).items():
-        print(f"  {name}: corners {c['median_px']:.1f} px off, eye at x {c['cam'][3]:.0f}, y {c['cam'][4]:.0f}, z {c['cam'][5]:.1f}")
+        a = c.get("align") or {}
+        eye = f", {c['eye_ft']:g} ft above the ground there" if c.get("eye_ft") is not None else ""
+        print(f"  {name}: corners {c['median_px']:.1f} px off, eye at x {c['cam'][3]:.0f}, y {c['cam'][4]:.0f}, z {c['cam'][5]:.1f}{eye}")
+        if a.get("refined"):
+            print(
+                f"    alignment moved it: outline {a['outline_before']} to {a['outline_after']}, corners {a['mark_median_before']:.1f} to"
+                f" {a['mark_median_after']:.1f} px. If the overlay got worse, fix the marks, or set \"align\": false"
+            )
+        elif a.get("reason") == "camera_height":
+            print("    alignment refused: it would put the camera at an unlikely height. Check the marks")
     print(
         "  gate: "
         + ("pass" if gate["pass"] else "STOP, " + "; ".join(gate["why"]))

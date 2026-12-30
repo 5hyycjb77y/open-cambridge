@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Keep this folder correct: links, commands and copied reference text. Offline.
+
+  python building-models/assessor-photos/tools/test_guide.py
+"""
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+from common import CITY, HERE, KIT, REPO, accounts, buildings, lots, photos_for
+
+DOCS = sorted(HERE.rglob("*.md"))
+
+
+class Guide(unittest.TestCase):
+    def test_links_stay_inside_the_folder(self):
+        for f in DOCS:
+            for link in re.findall(r"\]\(([^)]+)\)", f.read_text()):
+                if link in (CITY, "https://www.cambridgema.gov/robots.txt"):
+                    continue  # the only outside pages this guide points to
+                with self.subTest(file=f.name, link=link):
+                    path, _, anchor = link.partition("#")
+                    target = (f.parent / path).resolve() if path else f
+                    self.assertTrue(target.is_relative_to(HERE), "points outside this folder")
+                    self.assertTrue(target.exists(), "missing file")
+                    if anchor:
+                        heads = [re.sub(r"[^\w -]", "", h).strip().lower().replace(" ", "-") for h in re.findall(r"^#+ (.+)$", target.read_text(), re.M)]
+                        self.assertIn(anchor, heads)
+
+    def test_json_examples_are_valid(self):
+        for f in DOCS:
+            for block in re.findall(r"^```json\n(.*?)^```", f.read_text(), re.S | re.M):
+                if "..." in block or block.count("\n{") or block.startswith('"'):
+                    continue  # fragments and several objects in one block
+                with self.subTest(file=f.name, block=block[:50]):
+                    json.loads(block)
+
+    def test_scripts_named_here_exist(self):
+        for f in DOCS:
+            for name in set(re.findall(r"building-models/[\w./-]+\.(?:py|md|json|txt)\b", f.read_text())):
+                if "/work/" in name or "/specs/" in name:
+                    continue
+                with self.subTest(file=f.name, script=name):
+                    self.assertTrue((REPO / name).exists())
+
+    def test_reference_pages_match_the_kit(self):
+        """If this fails, someone changed READING.md or SPEC.md. Copy the changed lines here."""
+        for theirs, ours in (("READING.md", "reading.md"), ("SPEC.md", "parts.md")):
+            have = (HERE / ours).read_text().splitlines()
+            for line in (KIT / theirs).read_text().splitlines()[1:]:
+                line = line.replace("[READING.md](READING.md)", "[reading.md](reading.md)")
+                self.assertTrue(line in have, f"{ours} is behind {theirs}: {line[:80]}")
+
+    def test_every_reading_key_is_explained(self):
+        source = (KIT / "apply.py").read_text().split("def to_photo")[1].split("def apply_reading")[0]
+        text = (HERE / "reading.md").read_text() + (HERE / "parts.md").read_text()
+        for key in set(re.findall(r'r\.get\("(\w+)"', source)):
+            self.assertTrue(f"`{key}`" in text, f"{key} is not explained")
+
+    def test_photo_index(self):
+        by_lot = accounts()
+        rows = {r["property_id"]: r for group in by_lot.values() for r in group}
+        self.assertEqual(len(rows), 12903)
+        for r in rows.values():
+            self.assertIn("1", (r["photo_2019"], r["photo_2021"]))
+        self.assertFalse([k for k in rows["20625"] if re.search("owner|name|address|sale|value", k)])
+        self.assertEqual([p["property_id"] for p in photos_for(18127, lots(), by_lot)], ["20625"])
+        self.assertIn(18127, buildings())
+
+    def test_city_photo_is_checked_and_never_requested(self):
+        import prepare
+        from PIL import Image
+
+        at = "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0123/a%20b.jpg"
+        with tempfile.TemporaryDirectory() as t:
+            photo, page = Path(t) / "house.jpg", Path(t) / "page.jpg"
+            Image.new("RGB", (40, 30)).save(photo)
+            page.write_text("<html>")
+            self.assertEqual(prepare.city_photo(photo, at.replace("www.cambridgema.gov/Assess", "WWW.cambridgema.gov/assess") + "?x=1"), (photo, at))
+            for file, address in ((page, at), (photo, "https://www.cambridgema.gov/propertydatabase/123"), (Path(t) / "none.jpg", at)):
+                with self.subTest(file=file.name, address=address), self.assertRaises(SystemExit):
+                    prepare.city_photo(file, address)
+
+    def test_city_page_gives_only_its_photos(self):
+        import io
+        from unittest import mock
+
+        import gather
+        import prepare
+        from PIL import Image
+
+        page = """<p>Owner PRIVATE PERSON</p><h2>Building Information</h2><table><tr><td>Style</td><td>COLONIAL</td></tr>
+            <tr><td>Owner</td><td>PRIVATE PERSON</td></tr></table>""" + "".join(
+            f'<a href="/Assess/PropertyDatabase/Photos/0123/{n}.jpg">x</a>' for n in "abcd")
+        raw = io.BytesIO()
+        Image.new("RGB", (40, 30)).save(raw, "JPEG")
+        asked = []
+
+        def city(path):
+            asked.append(path)
+            return (page.encode(), None) if path.startswith("/propertydatabase/") else (raw.getvalue(), "Sat, 25 May 2019 12:25:16 GMT")
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(prepare, "PHOTOS", Path(t)), mock.patch.object(gather, "city", city):
+            with mock.patch.object(gather, "records", lambda lot: [{"pid": "5", "stateclasscode": "101"}]):
+                got = prepare.fetch_city(1, "1-1", None, {})
+                self.assertEqual(asked, ["/propertydatabase/5"] + [f"/Assess/PropertyDatabase/Photos/0123/{n}.jpg" for n in "abc"])
+                self.assertNotIn("PRIVATE", str(got))
+                self.assertEqual([f.suffix for f in Path(t).rglob("*") if f.is_file()], [".jpg"] * 3)
+                prepare.fetch_city(1, "1-1", "5", {})
+                self.assertEqual(len(asked), 5, "photos already here are not asked for again")
+                with self.assertRaises(SystemExit):
+                    prepare.fetch_city(1, "1-1", "6", {})
+            with mock.patch.object(gather, "records", lambda lot: [{"pid": "5"}, {"pid": "6"}]), self.assertRaises(SystemExit):
+                prepare.fetch_city(1, "1-1", None, {})
+            self.assertEqual(len(asked), 5)
+
+    def test_clean_keeps_what_it_says(self):
+        import contextlib
+        import io
+        from unittest import mock
+
+        import clean
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(clean, "WORK", Path(t) / "work"), mock.patch.object(clean, "SPECS", Path(t) / "specs"), mock.patch.object(clean, "rebuild_trouble", lambda r: r.get("trouble")):
+            d, saved = Path(t) / "work/5", Path(t) / "specs/5.json"
+            outside = Path(t) / "outside"
+            for folder in (d / "rounds", saved.parent, outside, Path(t) / "work/photos"):
+                folder.mkdir(parents=True)
+            kept = {"review.png", "views.png", "reading.json", "spec.json"}
+            for name in kept | {"photo-0.png", "points.npy", "notes.py", "rounds/reading.json", "../photos/a.jpg"}:
+                (d / name).write_text("{}")
+            (d / "big.json").write_text(" " * (clean.SMALL + 1))
+            (outside / "mine.txt").write_text("x")
+            (d / "link").symlink_to(outside)
+            before = sorted(d.rglob("*"))
+
+            def run(reviewed):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    return clean.clean(5, reviewed), out.getvalue()
+
+            for record in (None, {"spec": {}}, {"spec": {"changed": 1}, "build": {"a": 1}}, {"spec": {}, "build": {"a": 1}, "trouble": "deck"}):
+                if record:
+                    saved.write_text(json.dumps(record))
+                with self.subTest(record=record):
+                    self.assertFalse(run(True)[0])
+                    self.assertEqual(sorted(d.rglob("*")), before)
+            saved.write_text(json.dumps({"spec": {}, "build": {"a": 1}}))
+            ok, said = run(False)
+            self.assertTrue(ok)
+            self.assertIn("photo-0.png", said)
+            self.assertEqual(sorted(d.rglob("*")), before, "without --reviewed nothing goes")
+            self.assertTrue(run(True)[0])
+            self.assertEqual({f.name for f in d.iterdir()}, kept)
+            self.assertTrue((outside / "mine.txt").exists() and (d / "../photos/a.jpg").exists())
+            self.assertIn("already clean", run(True)[1])
+
+    def test_practice_reading(self):
+        r = json.loads((HERE / "examples/practice-18127.json").read_text())
+        self.assertGreaterEqual(2 * len(r["marks"]) + len(r["edges"]), 8)
+        self.assertIsInstance(r["notes"], list)
+
+
+if __name__ == "__main__":
+    unittest.main()

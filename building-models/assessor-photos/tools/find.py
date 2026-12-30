@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Find a building and see if it has a saved photo. No network.
+
+  python find.py "55 Fayerweather St"     every building at an address
+  python find.py 9544                     one building row
+  python find.py --street "Chalk St"      every building on a street
+  python find.py --open --street "Chalk St"   only those with a photo and no saved model
+"""
+import argparse
+import re
+
+from common import CITY, KIT, accounts, buildings, lots, photos_for
+
+
+def plain(s):
+    return re.sub(r"\W+", " ", s).lower().strip()
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("target", nargs="?", help="row number or address")
+    a.add_argument("--street")
+    a.add_argument("--open", action="store_true", help="has a photo and no saved model")
+    a.add_argument("--limit", type=int, default=40)
+    a = a.parse_args()
+    if not (a.target or a.street or a.open):
+        raise SystemExit(__doc__)
+    all_rows, by_row, by_lot = buildings(), lots(), accounts()
+    on_lot = {}
+    for row in all_rows:
+        for lot in by_row.get(row, [])[:1]:
+            on_lot.setdefault(lot, []).append(row)
+    if a.target and a.target.isdigit():
+        rows = [int(a.target)] if int(a.target) in all_rows else []
+    else:
+        key, street = plain(a.target or ""), plain(a.street or "")
+        rows = [r for r, d in all_rows.items() if (not key or plain(d["address"]) == key) and (not street or plain(d["street"]) == street)]
+        if not rows and key:
+            near = [f"{r} {d['address']}" for r, d in all_rows.items() if key in plain(d["address"])][:8]
+            raise SystemExit("No exact address. Close: " + ("; ".join(near) or "none"))
+    shown = 0
+    for row in rows:
+        made = (KIT / f"specs/{row}.json").exists()
+        found = photos_for(row, by_row, by_lot)
+        if a.open and (made or not found):
+            continue
+        shown += 1
+        if shown > a.limit:
+            print(f"Stopped at {a.limit}. Use --limit for more.")
+            break
+        lot = (by_row.get(row) or ["none"])[0]
+        others = [r for r in on_lot.get(lot, []) if r != row]
+        print(f"row {row}  {all_rows[row]['address'] or 'no address'}  lot {lot}  {'already modeled' if made else 'no saved model'}")
+        if others:
+            print(f"   {len(others)} other building(s) on this lot: {', '.join(map(str, others[:8]))}. The photo may show one of them")
+        for p in found:
+            years = " and ".join(k[-4:] for k in ("photo_2019", "photo_2021") if p[k] == "1")
+            facts = ", ".join(v for v in (p["style"], p["stories"] and p["stories"] + " stories", p["wall"], p["year_built"] and "built " + p["year_built"]) if v)
+            print(f"   photo saved {years}, account {p['property_id']}: {facts or 'no description'}")
+        if not found:
+            print("   no saved photo")
+        if a.target:
+            pages = [f"{CITY}/{p['property_id']}" for p in found[:3]]
+            print(f"   no usable photo? See city-photos.md. City page: {' or '.join(pages) or CITY + ' and search for the address'}")
+    if not shown:
+        print("Nothing found.")
+
+
+if __name__ == "__main__":
+    main()
