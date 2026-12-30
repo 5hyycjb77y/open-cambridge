@@ -198,8 +198,9 @@ export function circleWalk(streets, parcel, lines, {frame,stair}, next) {
   return strips;
 }
 
-export function paths(streets, lots, ground, walk, x, y, range) {
+export function paths(streets, lots, ground, walk, x, y, range, grass) {
   const paving = new Batch(walk);
+  let lawn;
   paving.alignSlabs = true;
   let court, turnaround, cottage, loose;
   let lines;
@@ -213,6 +214,10 @@ export function paths(streets, lots, ground, walk, x, y, range) {
     add(b, faces, site, study, next) {
       if (study?.pavers) {
         if (!study.onCourt(streets)) return false;
+        // The older drive at 37-A Hubbard extends under the garden.
+        // Keep the grass between the drive at .33 and the stepping stones.
+        if (study.lawn && grass)
+          (lawn ??= new Batch(grass)).plane([study.lawn.flat().map(v => v*10)], .343);
         paving.types ??= new Array(paving.pos.length/3).fill(0);
         paving.kind = study.asphalt ? 3 : 2;
         const finish = new Color(study.asphalt ? 0x66625f : 0xc58e74);
@@ -283,6 +288,10 @@ export function paths(streets, lots, ground, walk, x, y, range) {
       }
     },
     finish() {
+      if (lawn?.ix.length) {
+        lawn.mount(ground, "Illustrated house lawn");
+        this.lawn = ground.children.at(-1);
+      }
       if (loose) this.gravel = loose.mount(ground);
       if (turnaround && cottage?.p===turnaround) {
         const {study,p,next}=cottage;
