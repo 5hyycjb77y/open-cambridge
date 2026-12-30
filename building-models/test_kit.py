@@ -754,12 +754,16 @@ class Kit(unittest.TestCase):
 
     def test_preserve_measured_boxes_outside_the_straight_wall_frame(self):
         parts = [dict(type="window", name="gable", px=["front", 2, 2, 8, 9], turn=[0, 0, 80], measure_turn=True),
-                 dict(type="window", name="light", px=["front", 1, 2, 5, 6], style="round")]
-        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8]}
+                 dict(type="window", name="light", px=["front", 1, 2, 5, 6], style="round"),
+                 dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched")]
+        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14]}
         fitted, pixels, stats = solve.snap_opening_boxes(parts, boxes, {}, {}, {})
         self.assertEqual(fitted, boxes)
         self.assertEqual(pixels, {})
         self.assertEqual(stats["total"], 0)
+        cam = {"cam": [0, 0, 0, -10, 0, 5, 800], "size": [600, 800]}
+        with patch("panes.corners", side_effect=AssertionError("requires straight edges")):
+            self.assertIsNone(gate._true_sides_score(None, cam, "front", parts, boxes))
 
     def test_gate_scores_snapped_px(self):
         with tempfile.TemporaryDirectory() as t, patch.object(gate, "outline", return_value=0.8):
