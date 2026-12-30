@@ -7,7 +7,7 @@ This is a simulation, not directions. Do not navigate with it.
 ## Controls
 
 - Before you start, drag the blue line on the small map to send the route down other streets. Each drag leaves a white dot that the route must pass. Drag a dot to move it, click it to remove it, or press **Undo changes**. A new address clears the dots.
-- Pause, restart, change the view or end the trip from the panel. Drag to look around. V changes the view, Space pauses and Escape ends the trip.
+- Pause, restart, change the view or end the trip from the panel. Drag to look around. Bike trips start in third person behind the cyclist, even if you walk in first person. V changes the view, Space pauses and Escape ends the trip.
 - Walking and biking play at 1x, 2x, 5x or 10x. Driving stops at 5x so the city can load in time. If loading falls behind, the trip waits briefly and says so.
 - Ending a trip leaves you on foot at that spot and restores your earlier light and traffic settings.
 

@@ -11,9 +11,14 @@ export function rideHeading(yaw, heading, dt) {
   return Math.abs(turn) < 0.001 ? yaw : yaw + turn * (1 - Math.exp(-5 * dt));
 }
 
-// Begin each simulated bike ride behind the rider, independent of the
-// visitor's walking camera. Changing views recenters the camera.
-export function setRiderView(cam, ride, seat = false) {
+// Both kinds of automatic bike ride start behind the rider. A walking
+// preference still applies on foot or in a car, except when following a resident.
+export function tripSeat(mode, view, resident) {
+  return mode !== "bike" && !resident && view === "first";
+}
+
+// Changing views recenters the camera.
+export function setRiderView(cam, ride, seat = tripSeat("bike")) {
   ride.seat = seat;
   ride.orbit = ride.elevation = 0;
   cam.clearViewOffset();
