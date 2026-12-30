@@ -86,6 +86,9 @@ import { warren } from "./warren.mjs";
 import { norfolkDock } from "./norfolk-dock.mjs";
 import { kiosk } from "./kiosk.mjs";
 import { lincoln } from "./lincoln.mjs";
+import { batchOffice } from "./batch-office.mjs";
+import { stackShed } from "./stack-shed.mjs";
+import { gravelTower } from "./gravel-tower.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -176,4 +179,7 @@ export const studies = studiesFor(
   norfolkDock,
   kiosk,
   lincoln,
+  batchOffice,
+  stackShed,
+  gravelTower,
 );
