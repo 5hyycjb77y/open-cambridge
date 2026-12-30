@@ -270,7 +270,17 @@ export function sidewalkStone(shader) {
       if(pvKind>2.5) {
         vec4 grit = texture2D(pvBed,pAve.xz*.092);
         vec4 dust = texture2D(pvBed,pAve.xz*.017);
-        if(pvKind>3.5) {
+        if(pvKind>4.5) {
+          // Granular playground surfaces have no expansion joints.
+          // The path, loose fill and colored inlays share a material.
+          vec4 bits=texture2D(pvBed,pAve.xz*.182);
+          vec3 pigment=diffuseColor.rgb;
+          #ifdef USE_COLOR
+            pigment=vColor.rgb;
+          #endif
+          float grain=.31+.36*grit.g+.71*bits.r+.19*dust.b;
+          diffuseColor.rgb=pigment*grain*(1.-.31*bits.a);
+        } else if(pvKind>3.5) {
           // Open planting beds sit just above the grass infill.
           vec3 earth=mix(vec3(.061,.032,.017),vec3(.18,.108,.052),dust.b);
           diffuseColor.rgb=pvDebris(earth*(.24+grit.r+grit.g*.64),pAve.xz,1.,length(fwidth(pAve.xz)));

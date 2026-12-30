@@ -30,6 +30,11 @@ class Panels {
     for (let i = 0; i < count; i++) {
       const { X, Y, u, v, row, x, y, z, w, h, tag, uv, roll } = this.quads[i];
       const c = Math.cos(roll), s = Math.sin(roll);
+      // Most windows are vertical. On a raked pane the offset is measured
+      // out from the sill, in the local frame after any plan rotation.
+      const lean = tag?.[4] ?? 0;
+      const length = lean ? Math.hypot(h, lean) : h;
+      const horizontal = lean ? h / length : 1;
       const first = i * 4;
       for (let j = 0; j < 4; j++) {
         const right = j === 1 || j === 2, top = j >= 2;
@@ -42,16 +47,18 @@ class Panels {
           e = y + h / 2 + across * s + up * c;
         }
         const k = first + j;
-        position[3 * k] = X + d * u + z * v;
+        const depth = top ? z + lean : z;
+        position[3 * k] = X + d * u + depth * v;
         position[3 * k + 1] = e;
-        position[3 * k + 2] = -Y - d * v + z * u;
-        normal[3 * k] = v;
-        normal[3 * k + 2] = u;
+        position[3 * k + 2] = -Y - d * v + depth * u;
+        normal[3 * k] = v * horizontal;
+        if (lean) normal[3 * k + 1] = -lean / length;
+        normal[3 * k + 2] = u * horizontal;
         tex[2 * k] = uv[right ? 2 : 0];
         tex[2 * k + 1] = uv[top ? 3 : 1];
         if (room) {
           room[4 * k] = tag[0];
-          room[4 * k + 1] = tag[1];
+          room[4 * k + 1] = length;
           room[4 * k + 2] = tag[2];
           room[4 * k + 3] = tag[3];
         }
@@ -233,12 +240,13 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       }
       batch.add(face, x, y + base, z, w, h, tag, uv, roll);
     }
-    function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0) {
+    function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0, lean = 0) {
       if (w < 0.25 || h < 0.25) return;
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
       if (kind === glassBlock) finishes.BLOCK_GLASS = 1;
       if (kind === screenedGlass || kind === smokedBlinds) finishes.SCREENED_GLASS = 1;
-      panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
+      if (lean) finishes.RAKED_GLASS = 1;
+      panel(panes, x, y, z, w, h, lean ? [w, h, id, kind, lean] : [w, h, id, kind], turn);
     }
     // Passing a roll, even zero, selects the serif face.
     function sign(x, y, z, w, h, text, bg, fg, turn = 0, oval = false, roll = null) {
@@ -260,10 +268,10 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     }
     // Keep transparency off the ordinary, opaque window batch. One
     // optional draw holds all the clear panes with their picking rows.
-    function clearGlass(x, y, z, w, h) {
+    function clearGlass(x, y, z, w, h, turn = 0) {
       if (w < 0.25 || h < 0.25) return;
       atrium ??= new Panels();
-      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], 0);
+      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], turn);
     }
     return { box, column, glass, sign, clearGlass, detailBox: trimEnd ? detailBox : box };
   }

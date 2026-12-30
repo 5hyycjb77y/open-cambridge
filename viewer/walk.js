@@ -47,6 +47,7 @@ import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
+import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -5409,6 +5410,8 @@ async function jump(i, initial = false, targetRow, address) {
   const base = target ? buildingSite(target, terrain, streets).base : terrain.elevationAt(x, y),
     rise = base - terrain.elevationAt(s.x, s.y);
   state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5 + rise, dist), 0.04, 0.42);
+  // A low booth can sit below the usual skyline framing. Aim in feet above the site base.
+  if (street && Number.isFinite(view[4])) state.tilt = clamp(Math.atan2(view[4] + rise - WALK_EYE_HEIGHT, dist), -0.42, 0.42);
   if (isFoundry(target) && !state.roof) state.tilt = Math.atan2(14, dist);
   if (i === home && state.light === "rain" && !state.plain && !state.roof) {
     // Frame the pavement as well as the roofs in the evening opening view.
@@ -7144,6 +7147,7 @@ async function start() {
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
   if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
+  fitCivicCrowns(inventory, shapeData, yards, streets.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   const surveyed = treeShapes(inventory, shapeData);
