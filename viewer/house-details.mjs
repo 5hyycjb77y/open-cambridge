@@ -372,6 +372,11 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // 292 Prospect. The lot view points at 6753. Face the three-sided
+  // bay above the straight run of the picket fence.
+  ["6779.bin?v=7a294beacd8c", [[3569.559, -2012.642, 3599.192, -2028.049, 15],
+    streets => streets.perimeters?.fences?.find(([id]) => id === 695)?.[3]?.join() ===
+      "35989,-20119,35836,-20406,35855,-20415"]],
   ["5215.bin?v=f4c3c33c7afb", [[88.769, -3388.164, 78.7, -3416.6, 12],
     streets => streets.trees?.[6927]?.join() === "970,-34076,34.1"]],
   ["5619.bin?v=c3128524288d", [[8330.163, -2945.355, 8317.389, -2905.109, 13],
@@ -673,6 +678,16 @@ const photoFinishes = new Map([
   ["6273.bin?v=f37761020145", ["394-25", { "#75504a": "brick" }]],
   ["6442.bin?v=d3f4fc963095", ["418-7", { "#6e5c55": "brick" }]],
   ["6764.bin?v=aa8e2824eada", ["374-38", { "#5b3630": "brick" }]],
+  // At 35 West the painted brick returns beside the arcade. Only
+  // the outside wall is visible. Other gray faces stay plain.
+  ["5722.bin?v=c56a8bab2b3a", ["464-7", { "#a3a6ac": "buffBrick" }]],
+  // The stone at 103 Seventh stops at the eaves. The dormer cheeks
+  // show light siding. The two low cheeks by the steps are brick.
+  ["5749.bin?v=965282ad465b", ["474-4", { "#8a8a87": "stripStone", "#c6ccd6": "boards" }]],
+  // Course the blue siding below the belt at 292 Prospect, leaving the
+  // inset panels of the bay smooth. At 77 Tremont only the base is brick.
+  ["6779.bin?v=7a294beacd8c", ["403-7", { "#44616c": "wall" }]],
+  ["6974.bin?v=5a94de6d381f", ["377-21", { "#7a3b35": "brick" }]],
   // Course the red foundation and the scalloped green dormer separately
   // from the square shingle below it at 134–136 Hancock.
   ["5498.bin?v=8fa3ceb09845", ["490-5", { "#96504a": "brick", "#587058": "scallop" }]],
@@ -754,6 +769,8 @@ export function readDetail(data, entry, scale = index.scale) {
     return {
       kind, paint, indices,
       finish: kind === "paint" || (kind === "wall" && swatch === "stucco") ? swatch : undefined,
+      westReturn: swatch === "buffBrick" && entry.id === "464-7",
+      stripStone: kind === "wall" && swatch === "stripStone",
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard?.[1] === paint,
       get faces() {
         return Array.from({ length: count }, (_, i) =>
@@ -800,6 +817,12 @@ function normal([p, q, r]) {
 function wallUV(tri, [nx, ny], width = 8.3, height = 9) {
   const len = Math.hypot(nx, ny) || 1;
   return tri.map(([x, y, z]) => [(x * ny - y * nx) / len / width, (z - .52) / height]);
+}
+// The outside face at 35 West starts 48.3 ft to the right of the
+// survey origin. Keep the window reveals, coping and court in flat paint.
+function onWestReturn(tri, [nx, ny], X, Y) {
+  const out = (x, y) => x * .900921 - y * .433984;
+  return out(nx, ny) > .99 && tri.every(([x, y]) => out(x - X, y - Y) > 48.28);
 }
 const flatUV = (tri) => tri.map(([x, y]) => [x / 8, y / 8]);
 
@@ -877,10 +900,13 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
       } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "stucco")) {
-        put(kind, tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), wallUV(tri, n));
+        // On Seventh about fourteen narrow courses span one window.
+        // Four courses per repeat in the gray ashlar texture.
+        const uv = group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);
+        put(kind, tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), uv);
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
-      } else if (kind === "buffBrick") {
+      } else if (kind === "buffBrick" && (!group.westReturn || onWestReturn(tri, n, X, Y))) {
         const uv = level < .5 ? wallUV(tri, n, FACADE_SIZE.feetWide, FACADE_SIZE.feetHigh) : flatUV(tri);
         put(kind, tri, [tint, tint, tint], uv);
       } else {

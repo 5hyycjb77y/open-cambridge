@@ -14,7 +14,7 @@
   "x_axis_deg": 64.27936699733989,
   "z0_navd88_ft": 24.540633333333393
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -37,35 +37,43 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "3bc851c6b5933a8a097c09dabeaf9ad8870987be",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
-   "returns": 9442,
+   "returns": 9100,
    "covered": 0.998,
    "median_ft": 0.17,
    "bias_ft": 0.03,
-   "within_1ft": 0.786,
-   "over_3ft": 0.116,
+   "within_1ft": 0.794,
+   "over_3ft": 0.106,
    "inset_ft": 2.5
   },
   "walk_today": {
-   "returns": 9442,
+   "returns": 9100,
    "covered": 1.0,
-   "median_ft": 0.66,
+   "median_ft": 0.65,
    "bias_ft": 0.4,
-   "within_1ft": 0.693,
-   "over_3ft": 0.102
+   "within_1ft": 0.696,
+   "over_3ft": 0.094
   },
   "walk_is_box": false,
   "first_floor": {
@@ -75,32 +83,39 @@
   },
   "parts_by_source": {
    "laser": 67,
-   "photo": 74
+   "photo": 283,
+   "guess": 47
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "almost no openings read"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.4320316128538093,
-    -0.5132964664260794,
-    0.562716597256383,
-    -77.26519110205513,
-    -66.9490517873882,
-    6.3760334742910265,
-    1252.195729044059
+    1.4320379283564915,
+    -0.5135078204124967,
+    0.5625629304689391,
+    -77.26682483413063,
+    -66.9456567231176,
+    6.380342802386767,
+    1252.0779198894847
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 4.687743340491279,
-   "renamed": {}
+   "median_px": 4.607507516087622,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.791,
+    "outline_after": 0.792,
+    "wire_before": 0.591,
+    "wire_after": 0.601
+   }
   }
  },
  "spec": {
@@ -108,16 +123,20 @@
   "notes": [
    "Match: the sign on the front wall reads 35 West Park. The photo shows a brick arcade with six arches; the laser has the front wall top at 20.1 ft along the same line, and the gray fence, deck and low side roof in the photo fit laser heights of 25.3, 19.2 and 16.7 ft.",
    "The laser survey had filed parts of the roof as vegetation. 493 returns were relabeled as building. 346 of them lie at roof height on flat patches that match the building returns beside them, chiefly the 27 ft block at the right, the low roof behind it and the narrow roof strips around the front courts. The other 147 are not used as roof here: 69 are tree tops above 30 ft at the left side, 75 lie 7 to 14 ft up over the open front courts, and 3 are low returns at the outer walls.",
-   "The arches are measured in the photo and drawn as mirrored pairs 10, 25 and 40 ft from the middle."
+   "The arches are measured in the photo and drawn as mirrored pairs 10, 25 and 40 ft from the middle.",
+   "The right-hand wall has three separately framed pairs beneath a strip of ribbed metal. Read the outside edges of each pair and keep the wider three-pane unit above. The rail returns to the deck and the two downpipes meet the projecting roof edge.",
+   "The nearest arch shows the tips of the black bars at about 7.4 ft. The stone keys reach to the narrow brick course. Use a repeated projecting brick below the coping at about 1.5 ft intervals observed on the right.",
+   "The outer course of each arch comes down to the vertical pier above the iron railing. Use a shallow projecting eight-segment curve and leave a brick face between that band and the opening."
   ],
   "unresolved": [
    "The left and rear walls and the walls inside the courts are not visible. They are drawn plain, which does not mean they have no openings.",
    "The depth of the covered passage behind the arches is a guess.",
-   "The arch curves are drawn with straight pieces. The iron fences and climbing vines are left out.",
+   "The arch curves use straight segments. Bar spacing and lengths and the count of projecting bricks are estimated. The three openings to the left are in shadow. Their ironwork repeats the visible group. The sign and vines are omitted.",
    "Trees rise above the roof near the left front. There may be another open court there, but the laser does not show its floor.",
    "What stands 7 to 14 ft up in the right front court is not known and is left out.",
-   "The gate says almost no openings were read. The arches are open wall and cannot be entered as windows, so only the two window groups on the right wall count.",
-   "The right rear block has few laser returns, so its edges are approximate."
+   "The open brick arches have no glazing. The spacing of the high deck rail posts and the depth of the side grilles and paired sashes are estimates.",
+   "The right rear block has few laser returns, so its edges are approximate.",
+   "The exterior arch bands and the six keystones share the visible proportions at the near end of the arcade. Perspective obscures individual brick joints along the far end."
   ],
   "corners": {
    "A.fl": [
@@ -1438,8 +1457,8 @@
      -39.6
     ],
     "z": [
-     13.9,
-     15.600000000000001
+     15.39,
+     16.97
     ],
     "material": "stone",
     "from": "photo"
@@ -1602,8 +1621,8 @@
      -24.6
     ],
     "z": [
-     15.6,
-     17.3
+     15.39,
+     16.97
     ],
     "material": "stone",
     "from": "photo"
@@ -1782,8 +1801,8 @@
      -9.6
     ],
     "z": [
-     13.9,
-     15.600000000000001
+     15.39,
+     16.97
     ],
     "material": "stone",
     "from": "photo"
@@ -1962,8 +1981,8 @@
      10.4
     ],
     "z": [
-     13.9,
-     15.600000000000001
+     15.39,
+     16.97
     ],
     "material": "stone",
     "from": "photo"
@@ -2126,8 +2145,8 @@
      25.4
     ],
     "z": [
-     15.6,
-     17.3
+     15.39,
+     16.97
     ],
     "material": "stone",
     "from": "photo"
@@ -2306,8 +2325,8 @@
      40.4
     ],
     "z": [
-     13.9,
-     15.600000000000001
+     15.39,
+     16.97
     ],
     "material": "stone",
     "from": "photo"
@@ -2386,19 +2405,2217 @@
     "at": [
      [
       -54.7,
-      -49.15
+      -49.085
      ],
      [
       -53.4,
-      -49.15
+      -49.085
      ]
     ],
     "d": 0.5,
     "z": [
-     0.8,
-     15.8
+     0.74,
+     16.36
     ],
     "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "grille ledge",
+    "type": "block",
+    "area": [
+     -34.35,
+     -20.25,
+     -48.99,
+     -48.55
+    ],
+    "z": [
+     9.03,
+     9.38
+    ],
+    "material": "hood",
+    "from": "photo"
+   },
+   {
+    "name": "grille shadow",
+    "type": "block",
+    "area": [
+     -34.24,
+     -20.42,
+     -48.68,
+     -48.54
+    ],
+    "z": [
+     9.32,
+     11.49
+    ],
+    "material": "grate",
+    "from": "photo"
+   },
+   {
+    "name": "upper ledge",
+    "type": "block",
+    "area": [
+     -34.31,
+     -20.38,
+     -48.99,
+     -48.54
+    ],
+    "z": [
+     11.45,
+     11.83
+    ],
+    "material": "hood",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "grille ribs",
+    "at": [
+     [
+      -34.12,
+      -48.718
+     ],
+     [
+      -33.58,
+      -48.718
+     ],
+     [
+      -33.04,
+      -48.718
+     ],
+     [
+      -32.5,
+      -48.718
+     ],
+     [
+      -31.96,
+      -48.718
+     ],
+     [
+      -31.42,
+      -48.718
+     ],
+     [
+      -30.88,
+      -48.718
+     ],
+     [
+      -30.34,
+      -48.718
+     ],
+     [
+      -29.8,
+      -48.718
+     ],
+     [
+      -29.26,
+      -48.718
+     ],
+     [
+      -28.72,
+      -48.718
+     ],
+     [
+      -28.18,
+      -48.718
+     ],
+     [
+      -27.64,
+      -48.718
+     ],
+     [
+      -27.1,
+      -48.718
+     ],
+     [
+      -26.56,
+      -48.718
+     ],
+     [
+      -26.02,
+      -48.718
+     ],
+     [
+      -25.48,
+      -48.718
+     ],
+     [
+      -24.94,
+      -48.718
+     ],
+     [
+      -24.4,
+      -48.718
+     ],
+     [
+      -23.86,
+      -48.718
+     ],
+     [
+      -23.32,
+      -48.718
+     ],
+     [
+      -22.78,
+      -48.718
+     ],
+     [
+      -22.24,
+      -48.718
+     ],
+     [
+      -21.7,
+      -48.718
+     ],
+     [
+      -21.16,
+      -48.718
+     ],
+     [
+      -20.62,
+      -48.718
+     ]
+    ],
+    "square": true,
+    "d": 0.09,
+    "z": [
+     9.36,
+     11.51
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "name": "grille centre",
+    "type": "block",
+    "area": [
+     -27.39,
+     -27.2,
+     -48.81,
+     -48.59
+    ],
+    "z": [
+     9.29,
+     11.55
+    ],
+    "material": "hood",
+    "from": "photo"
+   },
+   {
+    "name": "lower ledge",
+    "type": "block",
+    "area": [
+     -34.25,
+     -20.25,
+     -48.93,
+     -48.51
+    ],
+    "z": [
+     3.82,
+     4.1
+    ],
+    "material": "hood",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "deck rail uprights",
+    "d": 0.16,
+    "square": true,
+    "at": [
+     [
+      -36,
+      -48.4
+     ],
+     [
+      -29,
+      -48.4
+     ],
+     [
+      -22,
+      -48.4
+     ],
+     [
+      -15,
+      -48.4
+     ],
+     [
+      -8,
+      -48.4
+     ],
+     [
+      -1,
+      -48.4
+     ],
+     [
+      6,
+      -48.4
+     ],
+     [
+      13,
+      -48.4
+     ],
+     [
+      20,
+      -48.4
+     ]
+    ],
+    "z": [
+     18.98,
+     22.44
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "projecting brick",
+    "d": 0.81,
+    "square": true,
+    "at": [
+     [
+      -57.211,
+      -48.32
+     ],
+     [
+      -57.211,
+      -46.81
+     ],
+     [
+      -57.211,
+      -45.3
+     ],
+     [
+      -57.211,
+      -43.79
+     ],
+     [
+      -57.211,
+      -42.28
+     ],
+     [
+      -57.211,
+      -40.77
+     ],
+     [
+      -57.211,
+      -39.26
+     ],
+     [
+      -57.211,
+      -37.75
+     ],
+     [
+      -57.211,
+      -36.24
+     ],
+     [
+      -57.211,
+      -34.73
+     ],
+     [
+      -57.211,
+      -33.22
+     ],
+     [
+      -57.211,
+      -31.71
+     ],
+     [
+      -57.211,
+      -30.2
+     ],
+     [
+      -57.211,
+      -28.69
+     ],
+     [
+      -57.211,
+      -27.18
+     ],
+     [
+      -57.211,
+      -25.67
+     ],
+     [
+      -57.211,
+      -24.16
+     ],
+     [
+      -57.211,
+      -22.65
+     ],
+     [
+      -57.211,
+      -21.14
+     ],
+     [
+      -57.211,
+      -19.63
+     ],
+     [
+      -57.211,
+      -18.12
+     ],
+     [
+      -57.211,
+      -16.61
+     ],
+     [
+      -57.211,
+      -15.1
+     ],
+     [
+      -57.211,
+      -13.59
+     ],
+     [
+      -57.211,
+      -12.08
+     ],
+     [
+      -57.211,
+      -10.57
+     ],
+     [
+      -57.211,
+      -9.06
+     ],
+     [
+      -57.211,
+      -7.55
+     ],
+     [
+      -57.211,
+      -6.04
+     ],
+     [
+      -57.211,
+      -4.53
+     ],
+     [
+      -57.211,
+      -3.02
+     ],
+     [
+      -57.211,
+      -1.51
+     ],
+     [
+      -57.211,
+      0.0
+     ],
+     [
+      -57.211,
+      1.51
+     ],
+     [
+      -57.211,
+      3.02
+     ],
+     [
+      -57.211,
+      4.53
+     ],
+     [
+      -57.211,
+      6.04
+     ],
+     [
+      -57.211,
+      7.55
+     ],
+     [
+      -57.211,
+      9.06
+     ],
+     [
+      -57.211,
+      10.57
+     ],
+     [
+      -57.211,
+      12.08
+     ],
+     [
+      -57.211,
+      13.59
+     ],
+     [
+      -57.211,
+      15.1
+     ],
+     [
+      -57.211,
+      16.61
+     ],
+     [
+      -57.211,
+      18.12
+     ],
+     [
+      -57.211,
+      19.63
+     ],
+     [
+      -57.211,
+      21.14
+     ],
+     [
+      -57.211,
+      22.65
+     ],
+     [
+      -57.211,
+      24.16
+     ],
+     [
+      -57.211,
+      25.67
+     ],
+     [
+      -57.211,
+      27.18
+     ],
+     [
+      -57.211,
+      28.69
+     ],
+     [
+      -57.211,
+      30.2
+     ],
+     [
+      -57.211,
+      31.71
+     ],
+     [
+      -57.211,
+      33.22
+     ],
+     [
+      -57.211,
+      34.73
+     ],
+     [
+      -57.211,
+      36.24
+     ],
+     [
+      -57.211,
+      37.75
+     ],
+     [
+      -57.211,
+      39.26
+     ],
+     [
+      -57.211,
+      40.77
+     ],
+     [
+      -57.211,
+      42.28
+     ],
+     [
+      -57.211,
+      43.79
+     ],
+     [
+      -57.211,
+      45.3
+     ],
+     [
+      -57.211,
+      46.81
+     ],
+     [
+      -57.211,
+      48.32
+     ]
+    ],
+    "z": [
+     17.28,
+     18.17
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "name": "brick course",
+    "type": "block",
+    "area": [
+     -57.48,
+     -57.21,
+     -49.24,
+     49.39
+    ],
+    "z": [
+     16.93,
+     17.09
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "arch 1 iron pickets",
+    "d": 0.071,
+    "square": true,
+    "at": [
+     [
+      -56.825,
+      -42.88
+     ],
+     [
+      -56.825,
+      -42.3564
+     ],
+     [
+      -56.825,
+      -41.8327
+     ],
+     [
+      -56.825,
+      -41.3091
+     ],
+     [
+      -56.825,
+      -40.7855
+     ],
+     [
+      -56.825,
+      -40.2618
+     ],
+     [
+      -56.825,
+      -39.7382
+     ],
+     [
+      -56.825,
+      -39.2145
+     ],
+     [
+      -56.825,
+      -38.6909
+     ],
+     [
+      -56.825,
+      -38.1673
+     ],
+     [
+      -56.825,
+      -37.6436
+     ],
+     [
+      -56.825,
+      -37.12
+     ]
+    ],
+    "z": [
+     2.2399999999999998,
+     7.32
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "arch 1 iron bar 0",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     -43.13,
+     -36.87
+    ],
+    "z": [
+     5.24,
+     5.3500000000000005
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "arch 1 iron bar 1",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     -43.13,
+     -36.87
+    ],
+    "z": [
+     6.92,
+     7.03
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "arch 2 iron pickets",
+    "d": 0.071,
+    "square": true,
+    "at": [
+     [
+      -56.825,
+      -28.93
+     ],
+     [
+      -56.825,
+      -28.4388
+     ],
+     [
+      -56.825,
+      -27.9475
+     ],
+     [
+      -56.825,
+      -27.4562
+     ],
+     [
+      -56.825,
+      -26.965
+     ],
+     [
+      -56.825,
+      -26.4738
+     ],
+     [
+      -56.825,
+      -25.9825
+     ],
+     [
+      -56.825,
+      -25.4912
+     ],
+     [
+      -56.825,
+      -25.0
+     ],
+     [
+      -56.825,
+      -24.5088
+     ],
+     [
+      -56.825,
+      -24.0175
+     ],
+     [
+      -56.825,
+      -23.5262
+     ],
+     [
+      -56.825,
+      -23.035
+     ],
+     [
+      -56.825,
+      -22.5438
+     ],
+     [
+      -56.825,
+      -22.0525
+     ],
+     [
+      -56.825,
+      -21.5612
+     ],
+     [
+      -56.825,
+      -21.07
+     ]
+    ],
+    "z": [
+     1.24,
+     7.32
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "arch 2 iron bar 0",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     -29.18,
+     -20.82
+    ],
+    "z": [
+     5.24,
+     5.3500000000000005
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "arch 2 iron bar 1",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     -29.18,
+     -20.82
+    ],
+    "z": [
+     6.92,
+     7.03
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "arch 3 iron pickets",
+    "d": 0.071,
+    "square": true,
+    "at": [
+     [
+      -56.825,
+      -12.83
+     ],
+     [
+      -56.825,
+      -12.3155
+     ],
+     [
+      -56.825,
+      -11.8009
+     ],
+     [
+      -56.825,
+      -11.2864
+     ],
+     [
+      -56.825,
+      -10.7718
+     ],
+     [
+      -56.825,
+      -10.2573
+     ],
+     [
+      -56.825,
+      -9.7427
+     ],
+     [
+      -56.825,
+      -9.2282
+     ],
+     [
+      -56.825,
+      -8.7136
+     ],
+     [
+      -56.825,
+      -8.1991
+     ],
+     [
+      -56.825,
+      -7.6845
+     ],
+     [
+      -56.825,
+      -7.17
+     ]
+    ],
+    "z": [
+     1.24,
+     7.32
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "arch 3 iron bar 0",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     -13.08,
+     -6.92
+    ],
+    "z": [
+     5.24,
+     5.3500000000000005
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "arch 3 iron bar 1",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     -13.08,
+     -6.92
+    ],
+    "z": [
+     6.92,
+     7.03
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "arch 4 iron pickets",
+    "d": 0.071,
+    "square": true,
+    "at": [
+     [
+      -56.825,
+      7.17
+     ],
+     [
+      -56.825,
+      7.6845
+     ],
+     [
+      -56.825,
+      8.1991
+     ],
+     [
+      -56.825,
+      8.7136
+     ],
+     [
+      -56.825,
+      9.2282
+     ],
+     [
+      -56.825,
+      9.7427
+     ],
+     [
+      -56.825,
+      10.2573
+     ],
+     [
+      -56.825,
+      10.7718
+     ],
+     [
+      -56.825,
+      11.2864
+     ],
+     [
+      -56.825,
+      11.8009
+     ],
+     [
+      -56.825,
+      12.3155
+     ],
+     [
+      -56.825,
+      12.83
+     ]
+    ],
+    "z": [
+     1.24,
+     7.32
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "name": "arch 4 iron bar 0",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     6.92,
+     13.08
+    ],
+    "z": [
+     5.24,
+     5.3500000000000005
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "name": "arch 4 iron bar 1",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     6.92,
+     13.08
+    ],
+    "z": [
+     6.92,
+     7.03
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "arch 5 iron pickets",
+    "d": 0.071,
+    "square": true,
+    "at": [
+     [
+      -56.825,
+      21.07
+     ],
+     [
+      -56.825,
+      21.5612
+     ],
+     [
+      -56.825,
+      22.0525
+     ],
+     [
+      -56.825,
+      22.5438
+     ],
+     [
+      -56.825,
+      23.035
+     ],
+     [
+      -56.825,
+      23.5262
+     ],
+     [
+      -56.825,
+      24.0175
+     ],
+     [
+      -56.825,
+      24.5088
+     ],
+     [
+      -56.825,
+      25.0
+     ],
+     [
+      -56.825,
+      25.4912
+     ],
+     [
+      -56.825,
+      25.9825
+     ],
+     [
+      -56.825,
+      26.4738
+     ],
+     [
+      -56.825,
+      26.965
+     ],
+     [
+      -56.825,
+      27.4562
+     ],
+     [
+      -56.825,
+      27.9475
+     ],
+     [
+      -56.825,
+      28.4388
+     ],
+     [
+      -56.825,
+      28.93
+     ]
+    ],
+    "z": [
+     1.24,
+     7.32
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "name": "arch 5 iron bar 0",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     20.82,
+     29.18
+    ],
+    "z": [
+     5.24,
+     5.3500000000000005
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "name": "arch 5 iron bar 1",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     20.82,
+     29.18
+    ],
+    "z": [
+     6.92,
+     7.03
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "arch 6 iron pickets",
+    "d": 0.071,
+    "square": true,
+    "at": [
+     [
+      -56.825,
+      37.12
+     ],
+     [
+      -56.825,
+      37.6436
+     ],
+     [
+      -56.825,
+      38.1673
+     ],
+     [
+      -56.825,
+      38.6909
+     ],
+     [
+      -56.825,
+      39.2145
+     ],
+     [
+      -56.825,
+      39.7382
+     ],
+     [
+      -56.825,
+      40.2618
+     ],
+     [
+      -56.825,
+      40.7855
+     ],
+     [
+      -56.825,
+      41.3091
+     ],
+     [
+      -56.825,
+      41.8327
+     ],
+     [
+      -56.825,
+      42.3564
+     ],
+     [
+      -56.825,
+      42.88
+     ]
+    ],
+    "z": [
+     2.2399999999999998,
+     7.32
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "name": "arch 6 iron bar 0",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     36.87,
+     43.13
+    ],
+    "z": [
+     5.24,
+     5.3500000000000005
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "name": "arch 6 iron bar 1",
+    "type": "block",
+    "area": [
+     -56.907,
+     -56.79,
+     36.87,
+     43.13
+    ],
+    "z": [
+     6.92,
+     7.03
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 0",
+    "area": [
+     -57.486,
+     -57.223,
+     -35.57462,
+     -35.21
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.0273395,
+       -166.184624
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 1",
+    "area": [
+     -57.486,
+     -57.223,
+     -36.61296,
+     -35.57462
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.4966058,
+       -40.580123
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 2",
+    "area": [
+     -57.486,
+     -57.223,
+     -38.16695,
+     -36.61296
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6681786,
+       -10.248955
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 3",
+    "area": [
+     -57.486,
+     -57.223,
+     -40.0,
+     -38.16695
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1989124,
+       7.661505
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 4",
+    "area": [
+     -57.486,
+     -57.223,
+     -41.83305,
+     -40.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1989124,
+       23.574495
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 5",
+    "area": [
+     -57.486,
+     -57.223,
+     -43.38704,
+     -41.83305
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6681786,
+       43.205336
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 6",
+    "area": [
+     -57.486,
+     -57.223,
+     -44.42538,
+     -43.38704
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.4966058,
+       79.148338
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 1 brick ring 7",
+    "area": [
+     -57.486,
+     -57.223,
+     -44.79,
+     -44.42538
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.0273395,
+       236.002536
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 0",
+    "area": [
+     -57.486,
+     -57.223,
+     -19.60454,
+     -19.16
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.0273395,
+       -84.844825
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 1",
+    "area": [
+     -57.486,
+     -57.223,
+     -20.8705,
+     -19.60454
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.4966058,
+       -15.626402
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 2",
+    "area": [
+     -57.486,
+     -57.223,
+     -22.76513,
+     -20.8705
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6681786,
+       1.663284
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 3",
+    "area": [
+     -57.486,
+     -57.223,
+     -25.0,
+     -22.76513
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1989124,
+       12.346191
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 4",
+    "area": [
+     -57.486,
+     -57.223,
+     -27.23487,
+     -25.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1989124,
+       22.291809
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 5",
+    "area": [
+     -57.486,
+     -57.223,
+     -29.1295,
+     -27.23487
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6681786,
+       35.072216
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 6",
+    "area": [
+     -57.486,
+     -57.223,
+     -30.39546,
+     -29.1295
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.4966058,
+       59.203887
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 2 brick ring 7",
+    "area": [
+     -57.486,
+     -57.223,
+     -30.84,
+     -30.39546
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.0273395,
+       166.52215
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 0",
+    "area": [
+     -57.486,
+     -57.223,
+     -5.62081,
+     -5.26
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.0273395,
+       -15.564806
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 1",
+    "area": [
+     -57.486,
+     -57.223,
+     -6.64831,
+     -5.62081
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.4966058,
+       4.280781
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 2",
+    "area": [
+     -57.486,
+     -57.223,
+     -8.18608,
+     -6.64831
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6681786,
+       9.788425
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 3",
+    "area": [
+     -57.486,
+     -57.223,
+     -10.0,
+     -8.18608
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1989124,
+       13.629876
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 4",
+    "area": [
+     -57.486,
+     -57.223,
+     -11.81392,
+     -10.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1989124,
+       17.608124
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 5",
+    "area": [
+     -57.486,
+     -57.223,
+     -13.35169,
+     -11.81392
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6681786,
+       23.151998
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 6",
+    "area": [
+     -57.486,
+     -57.223,
+     -14.37919,
+     -13.35169
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.4966058,
+       34.212897
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 3 brick ring 7",
+    "area": [
+     -57.486,
+     -57.223,
+     -14.74,
+     -14.37919
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.0273395,
+       84.981984
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 0",
+    "area": [
+     -57.486,
+     -57.223,
+     14.37919,
+     14.74
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.0273395,
+       84.983984
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 1",
+    "area": [
+     -57.486,
+     -57.223,
+     13.35169,
+     14.37919
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.4966058,
+       34.214897
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 2",
+    "area": [
+     -57.486,
+     -57.223,
+     11.81392,
+     13.35169
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6681786,
+       23.153998
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 3",
+    "area": [
+     -57.486,
+     -57.223,
+     10.0,
+     11.81392
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1989124,
+       17.610124
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 4",
+    "area": [
+     -57.486,
+     -57.223,
+     8.18608,
+     10.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1989124,
+       13.631876
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 5",
+    "area": [
+     -57.486,
+     -57.223,
+     6.64831,
+     8.18608
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6681786,
+       9.790425
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 6",
+    "area": [
+     -57.486,
+     -57.223,
+     5.62081,
+     6.64831
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.4966058,
+       4.282781
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 4 brick ring 7",
+    "area": [
+     -57.486,
+     -57.223,
+     5.26,
+     5.62081
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.0273395,
+       -15.562806
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 0",
+    "area": [
+     -57.486,
+     -57.223,
+     30.39546,
+     30.84
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.0273395,
+       166.52415
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 1",
+    "area": [
+     -57.486,
+     -57.223,
+     29.1295,
+     30.39546
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.4966058,
+       59.205887
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 2",
+    "area": [
+     -57.486,
+     -57.223,
+     27.23487,
+     29.1295
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6681786,
+       35.074216
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 3",
+    "area": [
+     -57.486,
+     -57.223,
+     25.0,
+     27.23487
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1989124,
+       22.293809
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 4",
+    "area": [
+     -57.486,
+     -57.223,
+     22.76513,
+     25.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1989124,
+       12.348191
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 5",
+    "area": [
+     -57.486,
+     -57.223,
+     20.8705,
+     22.76513
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6681786,
+       1.665284
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 6",
+    "area": [
+     -57.486,
+     -57.223,
+     19.60454,
+     20.8705
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.4966058,
+       -15.624402
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 5 brick ring 7",
+    "area": [
+     -57.486,
+     -57.223,
+     19.16,
+     19.60454
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.0273395,
+       -84.842825
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 0",
+    "area": [
+     -57.486,
+     -57.223,
+     44.42538,
+     44.79
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.0273395,
+       236.006536
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 1",
+    "area": [
+     -57.486,
+     -57.223,
+     43.38704,
+     44.42538
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.4966058,
+       79.152338
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 2",
+    "area": [
+     -57.486,
+     -57.223,
+     41.83305,
+     43.38704
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6681786,
+       43.209336
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 3",
+    "area": [
+     -57.486,
+     -57.223,
+     40.0,
+     41.83305
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1989124,
+       23.578495
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 4",
+    "area": [
+     -57.486,
+     -57.223,
+     38.16695,
+     40.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1989124,
+       7.665505
+      ]
+     ]
+    },
+    "thick": 0.22431,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 5",
+    "area": [
+     -57.486,
+     -57.223,
+     36.61296,
+     38.16695
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6681786,
+       -10.244955
+      ]
+     ]
+    },
+    "thick": 0.26459,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 6",
+    "area": [
+     -57.486,
+     -57.223,
+     35.57462,
+     36.61296
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.4966058,
+       -40.576123
+      ]
+     ]
+    },
+    "thick": 0.39599,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "arch 6 brick ring 7",
+    "area": [
+     -57.486,
+     -57.223,
+     35.21,
+     35.57462
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.0273395,
+       -166.180624
+      ]
+     ]
+    },
+    "thick": 1.12768,
+    "material": "brick",
     "from": "photo"
    }
   ],
@@ -2410,7 +4627,12 @@
    "trim": "#e2e0da",
    "frame": "#e6e6e8",
    "stone": "#b3aea2",
-   "metal": "#33363a"
+   "metal": "#33363a",
+   "iron": "#353439",
+   "reveal": "#616572",
+   "hood": "#91939a",
+   "grate": "#414550",
+   "rib": "#979ba5"
   },
   "openings": [
    {
@@ -2435,13 +4657,25 @@
     "on": "right deck right",
     "px": [
      [
-      1445,
-      640,
-      1595,
-      761
+      1447,
+      641,
+      1499,
+      759
+     ],
+     [
+      1502,
+      645,
+      1554,
+      755
+     ],
+     [
+      1556,
+      648,
+      1592,
+      750
      ]
     ],
-    "panes": 3,
+    "panes": 2,
     "style": "casement",
     "door": []
    }
