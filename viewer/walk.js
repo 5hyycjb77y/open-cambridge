@@ -139,7 +139,7 @@ import { jfkPark, nearPark } from "./jfk-park.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { modelNote } from "./house-models.mjs";
+import { houseLook, modelNote } from "./house-models.mjs";
 import { courtPaving, courtTree, houseCourt, houseSeats } from "./house-details.mjs";
 import { photoGates } from "./photo-gates.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, hasCloseDetail, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
@@ -5456,10 +5456,13 @@ async function jump(i, initial = false, targetRow, address) {
   // Searches still approach from the named street. Keep the lot's
   // original focus for roof mode and the existing Geometry camera.
   const direct = initial && targetRow && !address && !state.envelope && !state.roof && !state.plain && state.districts;
-  const house = direct && hasHouse(targetRow);
-  const exterior = direct && !house && districtStudy(targetRow);
+  // The street can face a different building on a shared lot. Pick the
+  // driveway from the ID-checked index and mapped paving, even if the
+  // shape tile is still in flight. Drawing still requires the loaded mesh.
+  const driveway = direct && terrain.enabled && houseLook(targetRow) && houseCourt(targetRow, streets);
+  const exterior = direct && !driveway && !hasHouse(targetRow) && districtStudy(targetRow);
   const view = exterior?.streetView;
-  const court = terrain.enabled && (house ? houseCourt(targetRow, streets) : exterior?.courtView);
+  const court = driveway || (terrain.enabled && exterior?.courtView);
   const street = view && nav.nearest(view[0], view[1], {
     dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,
   });
@@ -5482,7 +5485,7 @@ async function jump(i, initial = false, targetRow, address) {
     // At Pemberton the nearest point would lead back through a house.
     x = court[2];
     y = court[3];
-    const [sx, sy] = house ? court.slice(4) : court;
+    const [sx, sy] = driveway ? court.slice(4) : court;
     pos = nav.nearest(sx, sy, { dx: x - court[0], dy: y - court[1] });
     foot = court.slice(0, 2);
   } else {
