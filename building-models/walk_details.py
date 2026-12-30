@@ -903,7 +903,7 @@ def pack(row, compact=False, fit_grid=False):
     }
     howard = row == 368 and saved["building_id"] == "578-22" and digest == "c445f5464e26"
     side_steps = (row, saved["building_id"], digest) in {
-        (4162, "693-4", "b9bff8c9ed38"),
+        (4162, "693-4", "a061468ce771"),
         (4439, "660-14", "eb7948101c1b"),
     }
     norfolk = row == 6423 and saved["building_id"] == "385-1" and digest == "01e1d9c3428e"
