@@ -14,7 +14,7 @@
   "x_axis_deg": -128.51736394288855,
   "z0_navd88_ft": 9.219141666666488
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -44,11 +44,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "8b19567e653365eb095b179f1287dae10a1a3f4f",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -67,6 +67,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -96,33 +102,70 @@
   },
   "parts_by_source": {
    "laser": 16,
-   "photo": 232,
-   "guess": 207
+   "photo": 243,
+   "guess": 245
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "almost no openings read"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.179902840228343,
-    -0.4933958676867959,
-    0.7376265608121391,
-    -67.07972675125161,
-    -47.19885250953123,
-    10.018011531867044,
-    1222.2841890363966
+    1.1676783522842575,
+    -0.49227629335608986,
+    0.7427383888735632,
+    -67.50303315291444,
+    -47.256205150744734,
+    9.260547391242092,
+    1241.1842878723023
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 4.159935554836709,
-   "renamed": {}
+   "median_px": 6.537863553016072,
+   "renamed": {},
+   "eye_ft": 8.6,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.774,
+    "outline_after": 0.774,
+    "wire_before": 0.601,
+    "wire_after": 0.601
+   }
+  },
+  "photo-1": {
+   "cam": [
+    1.0436048253658772,
+    -0.6700255768107278,
+    0.8436247082032892,
+    -68.88655145327778,
+    -38.489835701116235,
+    6.785649525138369,
+    1167.2089524405392,
+    -0.011723165382964746
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 7.671019015347202,
+   "renamed": {},
+   "eye_ft": 6.1,
+   "align": {
+    "refined": true,
+    "outline_before": 0.515,
+    "outline_after": 0.732,
+    "wire_before": 0.546,
+    "wire_after": 0.673,
+    "matched_edges": 1053,
+    "edge_median_px": 3.63,
+    "mark_median_before": 4.2,
+    "mark_median_after": 7.67
+   }
   }
  },
  "spec": {
@@ -130,17 +173,17 @@
   "notes": [
    "Four-story brick apartment house, 12 Prince Street. The photos show two corner bays, a deep cornice that turns the corner and stops a few feet along the side, and a smaller bay farther back on the right. All of these match the City footprint, and the flat roof at 46 ft matches the laser.",
    "The laser also hit window sills on the right side at about 6.3, 16.3, 26.1 and 36.1 ft and at the same places along the wall as the windows in both photos. That gives a second, independent match.",
-   "Two cameras were solved, one for each photo, from the cornice corners and those sills. The median miss was about 4 px of 1600 for photo-0 (stamped 04/30/2016) and 3.3 px of 1024 for photo-1 (date unknown). Window positions were read through them, then evened out by floor and column in feet, so a single window can be off by about half a foot.",
    "The City footprint follows the cornice. The front walls were set 2.1 ft behind it, where the sills on the front line up with the laser sills on the side.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/5866.jpg (SHA-256 8b068e77bf260dc90a155b1d78a09725d3911e40972df510faff536a7e11b596, date unknown), corners missed by a median 4.2 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The 30 April 2016 stamp in photo-0 identifies the street view. Photo-1, undated, looks along the right brick return from closer to the corner. The two pairs of projecting window sills, the wraparound belts and the return lights distinguish these views of the same building.",
+   "The exposed sills along the right brick return follow laser heights at 16.1 to 16.3, 26.1 to 26.2 and 35.8 to 36 feet. The second image is oblique. Width and depth there are less precise than the front. The two globe fixtures are visible in the 2016 photograph. The profiles and bracket spacing are estimates.",
+   "Additional visual checks at this footprint used the City of Cambridge GIS 2023 and 2024 comparison on 30 December 2026 (Bluesky Geospatial and Esri ArcGIS Reality). Oblique views give approximate appearance only. The saved photographs and survey control the fit. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
    "No photo shows the left side, the left face of the left corner bay or the back. Windows there are guesses, mostly copied from the right side. Leaves hide the third floor of the left bay.",
    "Behind the front block on the right, laser sills and photo-1 show windows, but at too sharp an angle to measure. Their widths and heights are guesses. A few smaller stair windows there are left out.",
-   "Shrubs hide the front steps and the foot of the door. The entry shows as a dark opening about 6 ft wide with a grille or glass above; its details, floor height and steps are approximate.",
-   "The cornice brackets, stone joints and rougher brick of the side wall are simplified.",
-   "The photo check flags that almost no openings were read. That is expected: the windows were entered in feet, because the check cannot combine two photos of different sizes. They were compared with photo-0 in the overlay."
+   "The garden hides the lower stair. Estimate the treads and side rail heights. The flanking lamps and shallow pilasters are visible. The panel divisions and recess inside the dark entrance are uncertain.",
+   "The cornice ornament is simplified. The blank parts of the rear elevations and the areas behind the adjacent house are uncertain."
   ],
   "colors": {
    "brick": "#7f4d45",
@@ -149,7 +192,9 @@
    "trim": "#45423f",
    "frame": "#45423f",
    "door": "#3c3533",
-   "roof": "#8b8a86"
+   "roof": "#8b8a86",
+   "iron": "#353133",
+   "globe": "#fff6df"
   },
   "paint": [
    {
@@ -264,6 +309,34 @@
       -28.4,
       -24.6,
       19.4
+     ],
+     [
+      209,
+      920,
+      -35.1,
+      26.68,
+      14.8
+     ],
+     [
+      798,
+      856,
+      -37.6,
+      -20.0,
+      14.8
+     ],
+     [
+      678,
+      870,
+      -37.6,
+      -14,
+      14.8
+     ],
+     [
+      959,
+      851,
+      -35.1,
+      -24.38,
+      14.8
      ]
     ],
     "edges": [
@@ -274,6 +347,196 @@
       1182,
       -34.7,
       -24.3
+     ]
+    ]
+   },
+   "photo-1": {
+    "marks": [
+     [
+      502,
+      514,
+      -37.35,
+      -19.975,
+      16.5
+     ],
+     [
+      374,
+      542,
+      -37.35,
+      -14.125,
+      16.5
+     ],
+     [
+      664,
+      502,
+      -34.85,
+      -24.38,
+      16.5
+     ],
+     [
+      482,
+      250,
+      -37.35,
+      -19.975,
+      26.2
+     ],
+     [
+      364,
+      286,
+      -37.35,
+      -14.125,
+      26.2
+     ],
+     [
+      627,
+      238,
+      -34.85,
+      -24.38,
+      26.2
+     ],
+     [
+      461,
+      26,
+      -37.35,
+      -19.975,
+      36
+     ],
+     [
+      594,
+      17,
+      -34.85,
+      -24.38,
+      36
+     ],
+     [
+      267,
+      365,
+      -34.8,
+      -7.9,
+      26.2
+     ],
+     [
+      172,
+      403,
+      -34.8,
+      -2.2,
+      26.2
+     ],
+     [
+      85,
+      436,
+      -34.8,
+      3.7,
+      26.2
+     ],
+     [
+      270,
+      599,
+      -34.85,
+      -7.9,
+      16.5
+     ],
+     [
+      167,
+      620,
+      -34.85,
+      -2.2,
+      16.5
+     ],
+     [
+      799,
+      570,
+      -19.7,
+      -24.45,
+      16.2
+     ],
+     [
+      844,
+      590,
+      -14.2,
+      -24.45,
+      16.2
+     ],
+     [
+      878,
+      607,
+      -7.65,
+      -24.45,
+      16.2
+     ],
+     [
+      769,
+      360,
+      -19.7,
+      -24.45,
+      26.1
+     ],
+     [
+      806,
+      395,
+      -14.2,
+      -24.45,
+      26.1
+     ],
+     [
+      848,
+      427,
+      -7.65,
+      -24.45,
+      26.1
+     ],
+     [
+      735,
+      176,
+      -19.7,
+      -24.45,
+      36
+     ],
+     [
+      777,
+      227,
+      -14.2,
+      -24.45,
+      36
+     ],
+     [
+      817,
+      271,
+      -7.65,
+      -24.45,
+      35.8
+     ],
+     [
+      729,
+      467,
+      -28,
+      -24.45,
+      19.4
+     ],
+     [
+      689,
+      237,
+      -28,
+      -24.45,
+      29.2
+     ]
+    ],
+    "edges": [
+     [
+      595,
+      21,
+      703,
+      767,
+      -34.7,
+      -24.3
+     ],
+     [
+      457,
+      3,
+      528,
+      709,
+      -37.2,
+      -19.9
      ]
     ]
    }
@@ -1010,26 +1273,30 @@
     "name": "front 4F window 1",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -9.5,
-     -6.3,
-     36.0,
-     42.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     644,
+     317,
+     679,
+     407
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
     "name": "front 3F window 1",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -9.5,
-     -6.3,
-     26.2,
-     32.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     625,
+     506,
+     662,
+     610
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1037,24 +1304,24 @@
     "area": [
      [
       -34.5,
-      -5.95
+      -5.74
      ],
      [
       -34.5,
-      -9.85
+      -9.5
      ],
      [
       -34.82,
-      -9.85
+      -9.5
      ],
      [
       -34.82,
-      -5.95
+      -5.74
      ]
     ],
     "z": [
-     32.0,
-     33.1
+     31.82,
+     32.92
     ],
     "material": "stone",
     "from": "photo"
@@ -1065,24 +1332,24 @@
     "area": [
      [
       -34.5,
-      -5.75
+      -5.54
      ],
      [
       -34.5,
-      -10.05
+      -9.7
      ],
      [
       -35.05,
-      -10.05
+      -9.7
      ],
      [
       -35.05,
-      -5.75
+      -5.54
      ]
     ],
     "z": [
-     33.1,
-     33.5
+     32.92,
+     33.32
     ],
     "material": "stone",
     "from": "photo"
@@ -1092,13 +1359,15 @@
     "name": "front 2F window 1",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -9.5,
-     -6.3,
-     16.5,
-     22.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     607,
+     714,
+     647,
+     837
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1106,24 +1375,24 @@
     "area": [
      [
       -34.5,
-      -5.95
+      -5.67
      ],
      [
       -34.5,
-      -9.85
+      -9.53
      ],
      [
       -34.82,
-      -9.85
+      -9.53
      ],
      [
       -34.82,
-      -5.95
+      -5.67
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     22.1,
+     23.2
     ],
     "material": "stone",
     "from": "photo"
@@ -1134,24 +1403,24 @@
     "area": [
      [
       -34.5,
-      -5.75
+      -5.47
      ],
      [
       -34.5,
-      -10.05
+      -9.73
      ],
      [
       -35.05,
-      -10.05
+      -9.73
      ],
      [
       -35.05,
-      -5.75
+      -5.47
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     23.2,
+     23.6
     ],
     "material": "stone",
     "from": "photo"
@@ -1161,26 +1430,30 @@
     "name": "front 4F window 2",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -3.8,
-     -0.6,
-     36.0,
-     42.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     569,
+     356,
+     597,
+     440
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
     "name": "front 3F window 2",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -3.8,
-     -0.6,
-     26.2,
-     32.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     548,
+     539,
+     577,
+     637
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1188,24 +1461,24 @@
     "area": [
      [
       -34.5,
-      -0.25
+      -0.05
      ],
      [
       -34.5,
-      -4.15
+      -3.76
      ],
      [
       -34.82,
-      -4.15
+      -3.76
      ],
      [
       -34.82,
-      -0.25
+      -0.05
      ]
     ],
     "z": [
-     32.0,
-     33.1
+     31.64,
+     32.74
     ],
     "material": "stone",
     "from": "photo"
@@ -1216,24 +1489,24 @@
     "area": [
      [
       -34.5,
-      -0.05
+      0.15
      ],
      [
       -34.5,
-      -4.35
+      -3.96
      ],
      [
       -35.05,
-      -4.35
+      -3.96
      ],
      [
       -35.05,
-      -0.05
+      0.15
      ]
     ],
     "z": [
-     33.1,
-     33.5
+     32.74,
+     33.14
     ],
     "material": "stone",
     "from": "photo"
@@ -1243,13 +1516,15 @@
     "name": "front 2F window 2",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -3.8,
-     -0.6,
-     16.5,
-     22.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     526,
+     733,
+     558,
+     849
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1257,24 +1532,24 @@
     "area": [
      [
       -34.5,
-      -0.25
+      0.12
      ],
      [
       -34.5,
-      -4.15
+      -3.79
      ],
      [
       -34.82,
-      -4.15
+      -3.79
      ],
      [
       -34.82,
-      -0.25
+      0.12
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     22.06,
+     23.16
     ],
     "material": "stone",
     "from": "photo"
@@ -1285,24 +1560,24 @@
     "area": [
      [
       -34.5,
-      -0.05
+      0.32
      ],
      [
       -34.5,
-      -4.35
+      -3.99
      ],
      [
       -35.05,
-      -4.35
+      -3.99
      ],
      [
       -35.05,
-      -0.05
+      0.32
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     23.16,
+     23.56
     ],
     "material": "stone",
     "from": "photo"
@@ -1312,26 +1587,30 @@
     "name": "front 4F window 3",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     2.1,
-     5.3,
-     36.0,
-     42.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     500,
+     392,
+     525,
+     474
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
     "name": "front 3F window 3",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     2.1,
-     5.3,
-     26.2,
-     32.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     476,
+     568,
+     502,
+     660
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1339,24 +1618,24 @@
     "area": [
      [
       -34.5,
-      5.65
+      5.99
      ],
      [
       -34.5,
-      1.75
+      2.01
      ],
      [
       -34.82,
-      1.75
+      2.01
      ],
      [
       -34.82,
-      5.65
+      5.99
      ]
     ],
     "z": [
-     32.0,
-     33.1
+     31.55,
+     32.65
     ],
     "material": "stone",
     "from": "photo"
@@ -1367,24 +1646,24 @@
     "area": [
      [
       -34.5,
-      5.85
+      6.19
      ],
      [
       -34.5,
-      1.55
+      1.81
      ],
      [
       -35.05,
-      1.55
+      1.81
      ],
      [
       -35.05,
-      5.85
+      6.19
      ]
     ],
     "z": [
-     33.1,
-     33.5
+     32.65,
+     33.05
     ],
     "material": "stone",
     "from": "photo"
@@ -1394,13 +1673,15 @@
     "name": "front 2F window 3",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     2.1,
-     5.3,
-     16.5,
-     22.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     452,
+     751,
+     479,
+     858
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1408,24 +1689,24 @@
     "area": [
      [
       -34.5,
-      5.65
+      6.14
      ],
      [
       -34.5,
-      1.75
+      2.08
      ],
      [
       -34.82,
-      1.75
+      2.08
      ],
      [
       -34.82,
-      5.65
+      6.14
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     21.98,
+     23.08
     ],
     "material": "stone",
     "from": "photo"
@@ -1436,24 +1717,24 @@
     "area": [
      [
       -34.5,
-      5.85
+      6.34
      ],
      [
       -34.5,
-      1.55
+      1.88
      ],
      [
       -35.05,
-      1.55
+      1.88
      ],
      [
       -35.05,
-      5.85
+      6.34
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     23.08,
+     23.48
     ],
     "material": "stone",
     "from": "photo"
@@ -1463,26 +1744,30 @@
     "name": "front 4F window 4",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     8.0,
-     11.2,
-     36.0,
-     42.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     440,
+     425,
+     460,
+     502
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
     "name": "front 3F window 4",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     8.0,
-     11.2,
-     26.2,
-     32.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     416,
+     597,
+     434,
+     681
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1490,24 +1775,24 @@
     "area": [
      [
       -34.5,
-      11.55
+      11.58
      ],
      [
       -34.5,
-      7.65
+      7.93
      ],
      [
       -34.82,
-      7.65
+      7.93
      ],
      [
       -34.82,
-      11.55
+      11.58
      ]
     ],
     "z": [
-     32.0,
-     33.1
+     31.34,
+     32.44
     ],
     "material": "stone",
     "from": "photo"
@@ -1518,24 +1803,24 @@
     "area": [
      [
       -34.5,
-      11.75
+      11.78
      ],
      [
       -34.5,
-      7.45
+      7.73
      ],
      [
       -35.05,
-      7.45
+      7.73
      ],
      [
       -35.05,
-      11.75
+      11.78
      ]
     ],
     "z": [
-     33.1,
-     33.5
+     32.44,
+     32.84
     ],
     "material": "stone",
     "from": "photo"
@@ -1545,13 +1830,15 @@
     "name": "front 2F window 4",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     8.0,
-     11.2,
-     16.5,
-     22.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     389,
+     767,
+     410,
+     870
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1559,24 +1846,24 @@
     "area": [
      [
       -34.5,
-      11.55
+      11.93
      ],
      [
       -34.5,
-      7.65
+      7.88
      ],
      [
       -34.82,
-      7.65
+      7.88
      ],
      [
       -34.82,
-      11.55
+      11.93
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     21.87,
+     22.97
     ],
     "material": "stone",
     "from": "photo"
@@ -1587,24 +1874,24 @@
     "area": [
      [
       -34.5,
-      11.75
+      12.13
      ],
      [
       -34.5,
-      7.45
+      7.68
      ],
      [
       -35.05,
-      7.45
+      7.68
      ],
      [
       -35.05,
-      11.75
+      12.13
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     22.97,
+     23.37
     ],
     "material": "stone",
     "from": "photo"
@@ -1614,26 +1901,30 @@
     "name": "front 1F window 1",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     -9.4,
-     -6.2,
-     7.2,
-     12.9
+    "from": "photo",
+    "px": [
+     "photo-0",
+     584,
+     936,
+     621,
+     1085
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
     "name": "front 1F window 2",
     "wall": "front",
     "at": -34.7,
-    "box": [
-     8.1,
-     11.3,
-     7.2,
-     12.9
+    "from": "photo",
+    "px": [
+     "photo-0",
+     361,
+     952,
+     375,
+     1076
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "door",
@@ -1647,7 +1938,7 @@
      12.8
     ],
     "glass_from": 0.55,
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "steps",
@@ -1669,13 +1960,15 @@
     "name": "right bay 4F center",
     "wall": "front",
     "at": -37.2,
-    "box": [
-     -18.85,
-     -15.55,
-     36.0,
-     42.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     743,
+     209,
+     792,
+     300
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
@@ -1700,31 +1993,36 @@
     "name": "right bay 4F side 2",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.45,
-     1.45,
-     36.0,
-     42.0
-    ],
     "from": "photo",
     "turn": [
      -35.95,
      -21.9,
      -327.99
-    ]
+    ],
+    "px": [
+     "photo-0",
+     844,
+     168,
+     909,
+     285
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 4
    },
    {
     "type": "window",
     "name": "right bay 3F center",
     "wall": "front",
     "at": -37.2,
-    "box": [
-     -18.85,
-     -15.55,
-     26.2,
-     32.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     730,
+     425,
+     783,
+     535
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1732,24 +2030,24 @@
     "area": [
      [
       -37.0,
-      -15.2
+      -15.02
      ],
      [
       -37.0,
-      -19.2
+      -18.81
      ],
      [
       -37.32,
-      -19.2
+      -18.81
      ],
      [
       -37.32,
-      -15.2
+      -15.02
      ]
     ],
     "z": [
-     32.0,
-     33.1
+     32.02,
+     33.12
     ],
     "material": "stone",
     "from": "photo"
@@ -1760,24 +2058,24 @@
     "area": [
      [
       -37.0,
-      -15.0
+      -14.82
      ],
      [
       -37.0,
-      -19.4
+      -19.01
      ],
      [
       -37.55,
-      -19.4
+      -19.01
      ],
      [
       -37.55,
-      -15.0
+      -14.82
      ]
     ],
     "z": [
-     33.1,
-     33.5
+     33.12,
+     33.52
     ],
     "material": "stone",
     "from": "photo"
@@ -1861,43 +2159,46 @@
     "name": "right bay 3F side 2",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.45,
-     1.45,
-     26.2,
-     32.0
-    ],
     "from": "photo",
     "turn": [
      -35.95,
      -21.9,
      -327.99
-    ]
+    ],
+    "px": [
+     "photo-0",
+     839,
+     389,
+     909,
+     526
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 4
    },
    {
     "type": "block",
     "name": "right bay 3F side 2 lintel",
     "area": [
      [
-      -36.73,
-      -20.27
+      -36.762,
+      -20.219
      ],
      [
-      -34.83,
-      -23.32
+      -35.031,
+      -22.998
      ],
      [
-      -35.1,
-      -23.49
+      -35.301,
+      -23.168
      ],
      [
-      -37.01,
-      -20.44
+      -37.042,
+      -20.389
      ]
     ],
     "z": [
-     32.0,
-     33.1
+     31.85,
+     32.95
     ],
     "material": "stone",
     "from": "photo"
@@ -1907,25 +2208,25 @@
     "name": "right bay 3F side 2 lintel cap",
     "area": [
      [
-      -36.84,
-      -20.1
+      -36.872,
+      -20.049
      ],
      [
-      -34.72,
-      -23.49
+      -34.921,
+      -23.168
      ],
      [
-      -35.19,
-      -23.78
+      -35.391,
+      -23.458
      ],
      [
-      -37.31,
-      -20.39
+      -37.342,
+      -20.339
      ]
     ],
     "z": [
-     33.1,
-     33.5
+     32.95,
+     33.35
     ],
     "material": "stone",
     "from": "photo"
@@ -1935,13 +2236,15 @@
     "name": "right bay 2F center",
     "wall": "front",
     "at": -37.2,
-    "box": [
-     -18.85,
-     -15.55,
-     16.5,
-     22.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     718,
+     654,
+     773,
+     795
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "block",
@@ -1949,24 +2252,24 @@
     "area": [
      [
       -37.0,
-      -15.2
+      -15.01
      ],
      [
       -37.0,
-      -19.2
+      -18.76
      ],
      [
       -37.32,
-      -19.2
+      -18.76
      ],
      [
       -37.32,
-      -15.2
+      -15.01
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     22.48,
+     23.58
     ],
     "material": "stone",
     "from": "photo"
@@ -1977,24 +2280,24 @@
     "area": [
      [
       -37.0,
-      -15.0
+      -14.81
      ],
      [
       -37.0,
-      -19.4
+      -18.96
      ],
      [
       -37.55,
-      -19.4
+      -18.96
      ],
      [
       -37.55,
-      -15.0
+      -14.81
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     23.58,
+     23.98
     ],
     "material": "stone",
     "from": "photo"
@@ -2078,43 +2381,46 @@
     "name": "right bay 2F side 2",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.45,
-     1.45,
-     16.5,
-     22.3
-    ],
     "from": "photo",
     "turn": [
      -35.95,
      -21.9,
      -327.99
-    ]
+    ],
+    "px": [
+     "photo-0",
+     833,
+     634,
+     909,
+     793
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 4
    },
    {
     "type": "block",
     "name": "right bay 2F side 2 lintel",
     "area": [
      [
-      -36.73,
-      -20.27
+      -36.783,
+      -20.185
      ],
      [
-      -34.83,
-      -23.32
+      -35.037,
+      -22.989
      ],
      [
-      -35.1,
-      -23.49
+      -35.307,
+      -23.159
      ],
      [
-      -37.01,
-      -20.44
+      -37.063,
+      -20.355
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     22.35,
+     23.45
     ],
     "material": "stone",
     "from": "photo"
@@ -2124,25 +2430,25 @@
     "name": "right bay 2F side 2 lintel cap",
     "area": [
      [
-      -36.84,
-      -20.1
+      -36.893,
+      -20.015
      ],
      [
-      -34.72,
-      -23.49
+      -34.927,
+      -23.159
      ],
      [
-      -35.19,
-      -23.78
+      -35.397,
+      -23.449
      ],
      [
-      -37.31,
-      -20.39
+      -37.363,
+      -20.305
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     23.45,
+     23.85
     ],
     "material": "stone",
     "from": "photo"
@@ -2152,13 +2458,15 @@
     "name": "right bay 1F center",
     "wall": "front",
     "at": -37.2,
-    "box": [
-     -18.85,
-     -15.55,
-     7.2,
-     12.9
+    "from": "photo",
+    "px": [
+     "photo-0",
+     698,
+     914,
+     755,
+     1085
     ],
-    "from": "photo"
+    "snap_limit_px": 4
    },
    {
     "type": "window",
@@ -2183,18 +2491,21 @@
     "name": "right bay 1F side 2",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.45,
-     1.45,
-     7.2,
-     12.9
-    ],
     "from": "photo",
     "turn": [
      -35.95,
      -21.9,
      -327.99
-    ]
+    ],
+    "px": [
+     "photo-0",
+     827,
+     906,
+     906,
+     1090
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 4
    },
    {
     "type": "window",
@@ -2536,43 +2847,46 @@
     "name": "left bay 2F side 1",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.45,
-     1.45,
-     16.5,
-     22.3
-    ],
     "from": "photo",
     "turn": [
      -35.95,
      14.85,
      -322.85
-    ]
+    ],
+    "px": [
+     "photo-0",
+     305,
+     772,
+     338,
+     878
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 4
    },
    {
     "type": "block",
     "name": "left bay 2F side 1 lintel",
     "area": [
      [
-      -36.88,
-      16.41
+      -36.995,
+      16.561
      ],
      [
-      -34.7,
-      13.54
+      -34.948,
+      13.867
      ],
      [
-      -34.96,
-      13.34
+      -35.208,
+      13.667
      ],
      [
-      -37.13,
-      16.21
+      -37.245,
+      16.361
      ]
     ],
     "z": [
-     22.3,
-     23.400000000000002
+     21.76,
+     22.86
     ],
     "material": "stone",
     "from": "photo"
@@ -2582,25 +2896,25 @@
     "name": "left bay 2F side 1 lintel cap",
     "area": [
      [
-      -37.0,
-      16.56
+      -37.115,
+      16.711
      ],
      [
-      -34.58,
-      13.38
+      -34.828,
+      13.707
      ],
      [
-      -35.02,
-      13.04
+      -35.268,
+      13.367
      ],
      [
-      -37.44,
-      16.23
+      -37.555,
+      16.381
      ]
     ],
     "z": [
-     23.400000000000002,
-     23.8
+     22.86,
+     23.26
     ],
     "material": "stone",
     "from": "photo"
@@ -2697,18 +3011,21 @@
     "name": "left bay 1F side 1",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.45,
-     1.45,
-     7.2,
-     12.9
-    ],
     "from": "photo",
     "turn": [
      -35.95,
      14.85,
      -322.85
-    ]
+    ],
+    "px": [
+     "photo-0",
+     277,
+     950,
+     306,
+     1073
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 4
    },
    {
     "type": "window",
@@ -2787,38 +3104,41 @@
     "name": "right side 4F window 2",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -20.85,
-     -18.35,
-     36.6,
-     41.9
+    "from": "photo",
+    "px": [
+     "photo-1",
+     712,
+     75,
+     744,
+     184
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 4F window 2 lintel",
     "area": [
      [
-      -21.15,
+      -21.56,
       -24.1
      ],
      [
-      -18.05,
+      -18.63,
       -24.1
      ],
      [
-      -18.05,
+      -18.63,
       -24.36
      ],
      [
-      -21.15,
+      -21.56,
       -24.36
      ]
     ],
     "z": [
-     41.9,
-     42.8
+     41.18,
+     42.08
     ],
     "material": "stone",
     "from": "photo"
@@ -2841,38 +3161,41 @@
     "name": "right side 4F window 3",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -14.85,
-     -12.35,
-     36.6,
-     41.9
+    "from": "photo",
+    "px": [
+     "photo-1",
+     754,
+     126,
+     790,
+     233
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 4F window 3 lintel",
     "area": [
      [
-      -15.15,
+      -15.52,
       -24.1
      ],
      [
-      -12.05,
+      -11.68,
       -24.1
      ],
      [
-      -12.05,
+      -11.68,
       -24.36
      ],
      [
-      -15.15,
+      -15.52,
       -24.36
      ]
     ],
     "z": [
-     41.9,
-     42.8
+     41.4,
+     42.3
     ],
     "material": "stone",
     "from": "photo"
@@ -2895,38 +3218,41 @@
     "name": "right side 4F window 4",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -8.65,
-     -6.15,
-     36.6,
-     41.9
+    "from": "photo",
+    "px": [
+     "photo-1",
+     792,
+     178,
+     823,
+     271
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 4F window 4 lintel",
     "area": [
      [
-      -8.95,
+      -9.37,
       -24.1
      ],
      [
-      -5.85,
+      -5.74,
       -24.1
      ],
      [
-      -5.85,
+      -5.74,
       -24.36
      ],
      [
-      -8.95,
+      -9.37,
       -24.36
      ]
     ],
     "z": [
-     41.9,
-     42.8
+     41.23,
+     42.13
     ],
     "material": "stone",
     "from": "photo"
@@ -3076,38 +3402,41 @@
     "name": "right side 3F window 1",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -29.45,
-     -26.55,
-     29.2,
-     31.9
+    "from": "photo",
+    "px": [
+     "photo-1",
+     665,
+     165,
+     704,
+     246
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 3F window 1 lintel",
     "area": [
      [
-      -29.75,
+      -30.35,
       -24.1
      ],
      [
-      -26.25,
+      -26.17,
       -24.1
      ],
      [
-      -26.25,
+      -26.17,
       -24.36
      ],
      [
-      -29.75,
+      -30.35,
       -24.36
      ]
     ],
     "z": [
-     31.9,
-     32.8
+     31.75,
+     32.65
     ],
     "material": "stone",
     "from": "photo"
@@ -3130,38 +3459,41 @@
     "name": "right side 3F window 2",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -20.85,
-     -18.35,
-     26.6,
-     32.2
+    "from": "photo",
+    "px": [
+     "photo-1",
+     745,
+     243,
+     780,
+     360
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 3F window 2 lintel",
     "area": [
      [
-      -21.15,
+      -21.01,
       -24.1
      ],
      [
-      -18.05,
+      -18.13,
       -24.1
      ],
      [
-      -18.05,
+      -18.13,
       -24.36
      ],
      [
-      -21.15,
+      -21.01,
       -24.36
      ]
     ],
     "z": [
-     32.2,
-     33.1
+     31.99,
+     32.89
     ],
     "material": "stone",
     "from": "photo"
@@ -3184,38 +3516,41 @@
     "name": "right side 3F window 3",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -14.85,
-     -12.35,
-     26.6,
-     32.2
+    "from": "photo",
+    "px": [
+     "photo-1",
+     787,
+     286,
+     822,
+     398
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 3F window 3 lintel",
     "area": [
      [
-      -15.15,
+      -14.97,
       -24.1
      ],
      [
-      -12.05,
+      -11.71,
       -24.1
      ],
      [
-      -12.05,
+      -11.71,
       -24.36
      ],
      [
-      -15.15,
+      -14.97,
       -24.36
      ]
     ],
     "z": [
-     32.2,
-     33.1
+     32.0,
+     32.9
     ],
     "material": "stone",
     "from": "photo"
@@ -3238,38 +3573,41 @@
     "name": "right side 3F window 4",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -8.65,
-     -6.15,
-     26.6,
-     32.2
+    "from": "photo",
+    "px": [
+     "photo-1",
+     824,
+     330,
+     856,
+     432
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 3F window 4 lintel",
     "area": [
      [
-      -8.95,
+      -8.97,
       -24.1
      ],
      [
-      -5.85,
+      -5.3,
       -24.1
      ],
      [
-      -5.85,
+      -5.3,
       -24.36
      ],
      [
-      -8.95,
+      -8.97,
       -24.36
      ]
     ],
     "z": [
-     32.2,
-     33.1
+     31.66,
+     32.56
     ],
     "material": "stone",
     "from": "photo"
@@ -3473,38 +3811,41 @@
     "name": "right side 2F window 2",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -20.85,
-     -18.35,
-     16.6,
-     22.4
+    "from": "photo",
+    "px": [
+     "photo-1",
+     783,
+     445,
+     819,
+     572
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 2F window 2 lintel",
     "area": [
      [
-      -21.15,
+      -20.71,
       -24.1
      ],
      [
-      -18.05,
+      -18.14,
       -24.1
      ],
      [
-      -18.05,
+      -18.14,
       -24.36
      ],
      [
-      -21.15,
+      -20.71,
       -24.36
      ]
     ],
     "z": [
-     22.4,
-     23.299999999999997
+     22.14,
+     23.04
     ],
     "material": "stone",
     "from": "photo"
@@ -3527,38 +3868,41 @@
     "name": "right side 2F window 3",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -14.85,
-     -12.35,
-     16.6,
-     22.4
+    "from": "photo",
+    "px": [
+     "photo-1",
+     820,
+     470,
+     859,
+     593
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 2F window 3 lintel",
     "area": [
      [
-      -15.15,
+      -15.36,
       -24.1
      ],
      [
-      -12.05,
+      -11.97,
       -24.1
      ],
      [
-      -12.05,
+      -11.97,
       -24.36
      ],
      [
-      -15.15,
+      -15.36,
       -24.36
      ]
     ],
     "z": [
-     22.4,
-     23.299999999999997
+     22.03,
+     22.93
     ],
     "material": "stone",
     "from": "photo"
@@ -3581,38 +3925,41 @@
     "name": "right side 2F window 4",
     "wall": "right",
     "at": -24.3,
-    "box": [
-     -8.65,
-     -6.15,
-     16.6,
-     22.4
+    "from": "photo",
+    "px": [
+     "photo-1",
+     858,
+     498,
+     894,
+     611
     ],
-    "from": "photo"
+    "snap_limit_px": 3,
+    "trim": "sill"
    },
    {
     "type": "block",
     "name": "right side 2F window 4 lintel",
     "area": [
      [
-      -8.95,
+      -8.93,
       -24.1
      ],
      [
-      -5.85,
+      -5.47,
       -24.1
      ],
      [
-      -5.85,
+      -5.47,
       -24.36
      ],
      [
-      -8.95,
+      -8.93,
       -24.36
      ]
     ],
     "z": [
-     22.4,
-     23.299999999999997
+     21.89,
+     22.79
     ],
     "material": "stone",
     "from": "photo"
@@ -4098,6 +4445,1106 @@
      6.3,
      12.4
     ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch pier0",
+    "area": [
+     -35.19,
+     -34.52,
+     -3.15,
+     -2.47
+    ],
+    "z": [
+     4.05,
+     13.52
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch cap0",
+    "area": [
+     -35.33,
+     -34.52,
+     -3.3,
+     -2.32
+    ],
+    "z": [
+     12.76,
+     13.26
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch capital0",
+    "area": [
+     -35.37,
+     -34.52,
+     -3.345,
+     -2.275
+    ],
+    "z": [
+     13.44,
+     13.83
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch foot0",
+    "area": [
+     -35.31,
+     -34.52,
+     -3.275,
+     -2.345
+    ],
+    "z": [
+     4.1,
+     5.12
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sconce foot 0",
+    "area": [
+     -35.42,
+     -35.1,
+     -2.96,
+     -2.66
+    ],
+    "z": [
+     9.6,
+     10.22
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sconce arm 0",
+    "area": [
+     -36.11,
+     -35.22,
+     -2.9,
+     -2.72
+    ],
+    "z": [
+     9.83,
+     10.04
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "globe 0 tier 0",
+    "at": [
+     [
+      -35.98,
+      -2.81
+     ]
+    ],
+    "z": [
+     9.99,
+     10.12
+    ],
+    "d": 0.46,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 0 tier 1",
+    "at": [
+     [
+      -35.98,
+      -2.81
+     ]
+    ],
+    "z": [
+     10.08,
+     10.22
+    ],
+    "d": 0.64,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 0 tier 2",
+    "at": [
+     [
+      -35.98,
+      -2.81
+     ]
+    ],
+    "z": [
+     10.2,
+     10.51
+    ],
+    "d": 0.74,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 0 tier 3",
+    "at": [
+     [
+      -35.98,
+      -2.81
+     ]
+    ],
+    "z": [
+     10.5,
+     10.67
+    ],
+    "d": 0.64,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 0 tier 4",
+    "at": [
+     [
+      -35.98,
+      -2.81
+     ]
+    ],
+    "z": [
+     10.65,
+     10.74
+    ],
+    "d": 0.46,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "front handrail 0",
+    "line": [
+     [
+      -35,
+      -2.6,
+      4.43
+     ],
+     [
+      -39.35,
+      -2.6,
+      0.83
+     ]
+    ],
+    "h": 2.5,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch pier1",
+    "area": [
+     -35.19,
+     -34.52,
+     4.07,
+     4.75
+    ],
+    "z": [
+     4.05,
+     13.52
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch cap1",
+    "area": [
+     -35.33,
+     -34.52,
+     3.92,
+     4.9
+    ],
+    "z": [
+     12.76,
+     13.26
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch capital1",
+    "area": [
+     -35.37,
+     -34.52,
+     3.875,
+     4.945
+    ],
+    "z": [
+     13.44,
+     13.83
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch foot1",
+    "area": [
+     -35.31,
+     -34.52,
+     3.945,
+     4.875
+    ],
+    "z": [
+     4.1,
+     5.12
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sconce foot 1",
+    "area": [
+     -35.42,
+     -35.1,
+     4.26,
+     4.56
+    ],
+    "z": [
+     9.6,
+     10.22
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sconce arm 1",
+    "area": [
+     -36.11,
+     -35.22,
+     4.32,
+     4.5
+    ],
+    "z": [
+     9.83,
+     10.04
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "globe 1 tier 0",
+    "at": [
+     [
+      -35.98,
+      4.41
+     ]
+    ],
+    "z": [
+     9.99,
+     10.12
+    ],
+    "d": 0.46,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 1 tier 1",
+    "at": [
+     [
+      -35.98,
+      4.41
+     ]
+    ],
+    "z": [
+     10.08,
+     10.22
+    ],
+    "d": 0.64,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 1 tier 2",
+    "at": [
+     [
+      -35.98,
+      4.41
+     ]
+    ],
+    "z": [
+     10.2,
+     10.51
+    ],
+    "d": 0.74,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 1 tier 3",
+    "at": [
+     [
+      -35.98,
+      4.41
+     ]
+    ],
+    "z": [
+     10.5,
+     10.67
+    ],
+    "d": 0.64,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "globe 1 tier 4",
+    "at": [
+     [
+      -35.98,
+      4.41
+     ]
+    ],
+    "z": [
+     10.65,
+     10.74
+    ],
+    "d": 0.46,
+    "material": "globe",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "front handrail 1",
+    "line": [
+     [
+      -35,
+      4.2,
+      4.43
+     ],
+     [
+      -39.35,
+      4.2,
+      0.83
+     ]
+    ],
+    "h": 2.5,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 2 0",
+    "area": [
+     [
+      -36.236,
+      -23.102
+     ],
+     [
+      -36.446,
+      -22.81
+     ],
+     [
+      -37.136,
+      -23.306
+     ],
+     [
+      -36.926,
+      -23.598
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 2 1",
+    "area": [
+     [
+      -37.486,
+      -21.362
+     ],
+     [
+      -37.696,
+      -21.07
+     ],
+     [
+      -38.386,
+      -21.566
+     ],
+     [
+      -38.176,
+      -21.858
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 3 0",
+    "area": [
+     [
+      -38.15,
+      -19.563
+     ],
+     [
+      -38.15,
+      -19.203
+     ],
+     [
+      -39.0,
+      -19.203
+     ],
+     [
+      -39.0,
+      -19.563
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 3 1",
+    "area": [
+     [
+      -38.15,
+      -17.23
+     ],
+     [
+      -38.15,
+      -16.87
+     ],
+     [
+      -39.0,
+      -16.87
+     ],
+     [
+      -39.0,
+      -17.23
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 3 2",
+    "area": [
+     [
+      -38.15,
+      -14.897
+     ],
+     [
+      -38.15,
+      -14.537
+     ],
+     [
+      -39.0,
+      -14.537
+     ],
+     [
+      -39.0,
+      -14.897
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 4 0",
+    "area": [
+     [
+      -37.705,
+      -13.08
+     ],
+     [
+      -37.487,
+      -12.793
+     ],
+     [
+      -38.165,
+      -12.28
+     ],
+     [
+      -38.382,
+      -12.567
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 4 1",
+    "area": [
+     [
+      -36.455,
+      -11.43
+     ],
+     [
+      -36.237,
+      -11.143
+     ],
+     [
+      -36.915,
+      -10.63
+     ],
+     [
+      -37.132,
+      -10.917
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 0",
+    "area": [
+     [
+      -35.65,
+      -9.394
+     ],
+     [
+      -35.65,
+      -9.034
+     ],
+     [
+      -36.5,
+      -9.034
+     ],
+     [
+      -36.5,
+      -9.394
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 1",
+    "area": [
+     [
+      -35.65,
+      -7.321
+     ],
+     [
+      -35.65,
+      -6.961
+     ],
+     [
+      -36.5,
+      -6.961
+     ],
+     [
+      -36.5,
+      -7.321
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 2",
+    "area": [
+     [
+      -35.65,
+      -5.248
+     ],
+     [
+      -35.65,
+      -4.888
+     ],
+     [
+      -36.5,
+      -4.888
+     ],
+     [
+      -36.5,
+      -5.248
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 3",
+    "area": [
+     [
+      -35.65,
+      -3.175
+     ],
+     [
+      -35.65,
+      -2.815
+     ],
+     [
+      -36.5,
+      -2.815
+     ],
+     [
+      -36.5,
+      -3.175
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 4",
+    "area": [
+     [
+      -35.65,
+      -1.103
+     ],
+     [
+      -35.65,
+      -0.743
+     ],
+     [
+      -36.5,
+      -0.743
+     ],
+     [
+      -36.5,
+      -1.103
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 5",
+    "area": [
+     [
+      -35.65,
+      0.97
+     ],
+     [
+      -35.65,
+      1.33
+     ],
+     [
+      -36.5,
+      1.33
+     ],
+     [
+      -36.5,
+      0.97
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 6",
+    "area": [
+     [
+      -35.65,
+      3.043
+     ],
+     [
+      -35.65,
+      3.403
+     ],
+     [
+      -36.5,
+      3.403
+     ],
+     [
+      -36.5,
+      3.043
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 7",
+    "area": [
+     [
+      -35.65,
+      5.115
+     ],
+     [
+      -35.65,
+      5.475
+     ],
+     [
+      -36.5,
+      5.475
+     ],
+     [
+      -36.5,
+      5.115
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 8",
+    "area": [
+     [
+      -35.65,
+      7.188
+     ],
+     [
+      -35.65,
+      7.548
+     ],
+     [
+      -36.5,
+      7.548
+     ],
+     [
+      -36.5,
+      7.188
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 9",
+    "area": [
+     [
+      -35.65,
+      9.261
+     ],
+     [
+      -35.65,
+      9.621
+     ],
+     [
+      -36.5,
+      9.621
+     ],
+     [
+      -36.5,
+      9.261
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5 10",
+    "area": [
+     [
+      -35.65,
+      11.334
+     ],
+     [
+      -35.65,
+      11.694
+     ],
+     [
+      -36.5,
+      11.694
+     ],
+     [
+      -36.5,
+      11.334
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 6 0",
+    "area": [
+     [
+      -36.237,
+      13.443
+     ],
+     [
+      -36.455,
+      13.73
+     ],
+     [
+      -37.132,
+      13.217
+     ],
+     [
+      -36.915,
+      12.93
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 6 1",
+    "area": [
+     [
+      -37.487,
+      15.093
+     ],
+     [
+      -37.705,
+      15.38
+     ],
+     [
+      -38.382,
+      14.867
+     ],
+     [
+      -38.165,
+      14.58
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 7 0",
+    "area": [
+     [
+      -38.15,
+      16.887
+     ],
+     [
+      -38.15,
+      17.247
+     ],
+     [
+      -39.0,
+      17.247
+     ],
+     [
+      -39.0,
+      16.887
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 7 1",
+    "area": [
+     [
+      -38.15,
+      19.32
+     ],
+     [
+      -38.15,
+      19.68
+     ],
+     [
+      -39.0,
+      19.68
+     ],
+     [
+      -39.0,
+      19.32
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 7 2",
+    "area": [
+     [
+      -38.15,
+      21.753
+     ],
+     [
+      -38.15,
+      22.113
+     ],
+     [
+      -39.0,
+      22.113
+     ],
+     [
+      -39.0,
+      21.753
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 8 0",
+    "area": [
+     [
+      -37.711,
+      23.587
+     ],
+     [
+      -37.489,
+      23.87
+     ],
+     [
+      -38.157,
+      24.396
+     ],
+     [
+      -38.379,
+      24.113
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 8 1",
+    "area": [
+     [
+      -36.461,
+      25.177
+     ],
+     [
+      -36.239,
+      25.46
+     ],
+     [
+      -36.907,
+      25.986
+     ],
+     [
+      -37.129,
+      25.703
+     ]
+    ],
+    "z": [
+     43.72,
+     44.84
+    ],
+    "material": "concrete",
     "from": "guess"
    }
   ],

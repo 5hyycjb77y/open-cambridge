@@ -14,7 +14,7 @@
   "x_axis_deg": 126.25702817704763,
   "z0_navd88_ft": 16.535399999999882
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -37,11 +37,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "8b19567e653365eb095b179f1287dae10a1a3f4f",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -66,6 +66,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -74,7 +80,7 @@
    "returns": 1203,
    "covered": 1.0,
    "median_ft": 0.12,
-   "bias_ft": 0.09,
+   "bias_ft": 0.11,
    "within_1ft": 0.993,
    "over_3ft": 0.001,
    "inset_ft": 2.5
@@ -89,39 +95,46 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1448,
+   "model_sqft": 1443,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 18,
-   "photo": 72,
-   "guess": 65
+   "photo": 73,
+   "guess": 105
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "almost no openings read"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    -0.8276179836530299,
-    2.284515742944692,
-    -2.77219925653504,
-    -31.610071406500584,
-    33.469632667856516,
-    7.1314106584821255,
-    1295.6447212512205
+    0.5831247562268915,
+    -1.6092699868917621,
+    1.9528510681907945,
+    -31.61447477393473,
+    33.469988188388896,
+    7.130538836787912,
+    1295.8650472861593
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 2.4053991024074444,
-   "renamed": {}
+   "median_px": 2.3905845725598516,
+   "renamed": {},
+   "eye_ft": 7.1,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.652,
+    "outline_after": 0.652,
+    "wire_before": 0.543,
+    "wire_after": 0.543
+   }
   }
  },
  "spec": {
@@ -129,14 +142,14 @@
   "notes": [
    "Match: 103 reads twice in the photo, on the front corner and beside the side entry, and data/addresses.csv gives 103, 103-A, 103-B and 103-C River St to this building alone. The photo is taken from the front left. It shows a deep front section, a narrower rear wing set back about 4 ft on the left, and a trellis along the front. The City outline has the same step, and the laser shows the trellis at 9 ft and the rear eave at 26.6 ft.",
    "The camera was found from the far rear eave, two ground corners, three wall corners and the trellis. Window heads and sills on walls 4 to 50 ft from the camera then come out level with each other to about 0.3 ft, which was not part of the fit.",
-   "Openings were typed in feet after measuring them in the photo, so the gate reports almost no openings read.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9791.jpg (SHA-256 5f066cb85e6c5a11aea83fde6104063159666a35da90d686ac786e4269b9e8b4, date unknown), corners missed by a median 2.4 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9791.jpg (SHA-256 5f066cb85e6c5a11aea83fde6104063159666a35da90d686ac786e4269b9e8b4, date unknown).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The City oblique from above shows a large pair of lights on the inward pitch, one either side of the gable and two smaller squares on the garage wing. The laser also rises above the roof at the large pair. The smaller outlines and all curb depths are estimated. The lower edge of the broad nearest sash is out of frame. The near trellis post, read at two heights, falls just beyond the small sash. Foliage and trellis members obscure several corners.",
+   "Additional visual checks at this footprint used the City of Cambridge GIS 2023 and 2024 comparison on 30 December 2026 (Bluesky Geospatial and Esri ArcGIS Reality). Oblique views give approximate appearance only. The saved photographs and survey control the fit. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "Leaves hide the top of the front section. Its roof and front gable come from the laser alone, and any attic windows are not known and not drawn on the walls in view.",
    "The front is seen at a steep angle and partly behind the trellis. The four windows at its left are read from the photo to about 1 ft, the right half is mostly hidden and one window there is a guess.",
-   "No photo shows the right side or the back. Windows there are guesses. The depth of the open garage, the door inside the side entry and three of the trellis posts are guesses."
+   "The extra pair beside each garage row is hidden by the front corner in the photograph. Its location and the paired lights in the back gable use the 2023 and 2024 obliques, with inferred spacing and grille profiles. The trellis frame is visible above the front windows. Its joinery, the depth of the garage, entry in the side recess and the right wall openings are estimates. The tree hides the front gable face. No window there was assumed."
   ],
   "colors": {
    "wood": "#567385",
@@ -145,7 +158,11 @@
    "door": "#3c4a55",
    "roof": "#6c6a69",
    "deck": "#5c4a3c",
-   "concrete": "#8f8c84"
+   "concrete": "#8f8c84",
+   "curb": "#a6acaf",
+   "reflect": "#70858e",
+   "cap": "#bdc4c5",
+   "metal": "#615950"
   },
   "paint": [
    {
@@ -530,17 +547,19 @@
     "from": "photo",
     "wall": "left",
     "at": 16.6,
-    "box": [
-     -8.2,
-     -4.6,
-     1.7,
-     8.55
-    ],
     "grid": [
      3,
      6
     ],
-    "both": true
+    "both": true,
+    "px": [
+     "photo-0",
+     383,
+     791,
+     463,
+     1130
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -567,18 +586,20 @@
     "from": "photo",
     "wall": "left",
     "at": 16.6,
-    "box": [
-     -8.4,
-     -1.4,
-     12.4,
-     19.0
-    ],
     "panes": 2,
     "grid": [
      3,
      6
     ],
-    "both": true
+    "both": true,
+    "px": [
+     "photo-0",
+     337,
+     399,
+     490,
+     609
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -605,18 +626,20 @@
     "from": "photo",
     "wall": "left",
     "at": 12.3,
-    "box": [
-     19.3,
-     26.5,
-     9.9,
-     16.7
-    ],
     "panes": 2,
     "grid": [
      3,
      6
     ],
-    "both": true
+    "both": true,
+    "px": [
+     "photo-0",
+     73,
+     626,
+     134,
+     785
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -624,18 +647,20 @@
     "from": "photo",
     "wall": "left",
     "at": 12.3,
-    "box": [
-     10.6,
-     17.6,
-     9.9,
-     16.7
-    ],
     "panes": 2,
     "grid": [
      3,
      6
     ],
-    "both": true
+    "both": true,
+    "px": [
+     "photo-0",
+     168,
+     600,
+     246,
+     775
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -643,18 +668,20 @@
     "from": "photo",
     "wall": "left",
     "at": 12.3,
-    "box": [
-     18.8,
-     25.9,
-     20.9,
-     25.5
-    ],
     "panes": 2,
     "grid": [
      3,
      6
     ],
-    "both": true
+    "both": true,
+    "px": [
+     "photo-0",
+     99,
+     427,
+     164,
+     501
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -662,18 +689,20 @@
     "from": "photo",
     "wall": "left",
     "at": 12.3,
-    "box": [
-     10.3,
-     17.2,
-     20.9,
-     25.5
-    ],
     "panes": 2,
     "grid": [
      3,
      6
     ],
-    "both": true
+    "both": true,
+    "px": [
+     "photo-0",
+     193,
+     379,
+     276,
+     457
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -695,12 +724,14 @@
     "from": "photo",
     "wall": "front",
     "at": -23.7,
-    "box": [
-     2.6,
-     6.2,
-     2.0,
-     8.2
-    ]
+    "px": [
+     "photo-0",
+     1391,
+     800,
+     1474,
+     1098
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -708,12 +739,14 @@
     "from": "photo",
     "wall": "front",
     "at": -23.7,
-    "box": [
-     -1.2,
-     1.7,
-     2.0,
-     8.2
-    ]
+    "px": [
+     "photo-0",
+     1451,
+     807,
+     1516,
+     1075
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -721,13 +754,15 @@
     "from": "photo",
     "wall": "front",
     "at": -23.7,
-    "box": [
-     -11.5,
-     -5.5,
-     2.0,
-     8.4
+    "panes": 2,
+    "px": [
+     "photo-0",
+     1527,
+     804,
+     1594,
+     1032
     ],
-    "panes": 2
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -1069,8 +1104,8 @@
     "name": "front trellis post 1",
     "from": "photo",
     "area": [
-     -27.45,
-     -26.95,
+     -27.87,
+     -27.41,
      14.15,
      14.65
     ],
@@ -1085,8 +1120,8 @@
     "name": "front trellis post 2",
     "from": "guess",
     "area": [
-     -27.45,
-     -26.95,
+     -27.87,
+     -27.41,
      4.35,
      4.85
     ],
@@ -1101,8 +1136,8 @@
     "name": "front trellis post 3",
     "from": "guess",
     "area": [
-     -27.45,
-     -26.95,
+     -27.87,
+     -27.41,
      -5.65,
      -5.15
     ],
@@ -1117,8 +1152,8 @@
     "name": "front trellis post 4",
     "from": "guess",
     "area": [
-     -27.45,
-     -26.95,
+     -27.87,
+     -27.41,
      -15.65,
      -15.15
     ],
@@ -1133,8 +1168,8 @@
     "name": "front trellis beam",
     "from": "laser",
     "area": [
+     -27.88,
      -27.4,
-     -27.0,
      -16.2,
      15.2
     ],
@@ -1149,14 +1184,14 @@
     "name": "front trellis tie",
     "from": "photo",
     "area": [
-     -27.2,
+     -27.64,
      -23.599999999999998,
      14.25,
      14.55
     ],
     "z": [
-     7.7,
-     8.2
+     7.67,
+     8.27
     ],
     "material": "deck"
    },
@@ -1165,7 +1200,7 @@
     "name": "front trellis rafter 1",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      14.3,
      14.5
@@ -1173,13 +1208,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1187,7 +1222,7 @@
     "name": "front trellis rafter 2",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      11.591000000000001,
      11.791
@@ -1195,13 +1230,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1209,7 +1244,7 @@
     "name": "front trellis rafter 3",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      8.882,
      9.081999999999999
@@ -1217,13 +1252,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1231,7 +1266,7 @@
     "name": "front trellis rafter 4",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      6.173,
      6.372999999999999
@@ -1239,13 +1274,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1253,7 +1288,7 @@
     "name": "front trellis rafter 5",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      3.464,
      3.664
@@ -1261,13 +1296,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1275,7 +1310,7 @@
     "name": "front trellis rafter 6",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      0.7550000000000004,
      0.9550000000000004
@@ -1283,13 +1318,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1297,7 +1332,7 @@
     "name": "front trellis rafter 7",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      -1.954000000000001,
      -1.754000000000001
@@ -1305,13 +1340,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1319,7 +1354,7 @@
     "name": "front trellis rafter 8",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      -4.663,
      -4.463000000000001
@@ -1327,13 +1362,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1341,7 +1376,7 @@
     "name": "front trellis rafter 9",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      -7.372,
      -7.172000000000001
@@ -1349,13 +1384,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1363,7 +1398,7 @@
     "name": "front trellis rafter 10",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      -10.081,
      -9.881
@@ -1371,13 +1406,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1385,7 +1420,7 @@
     "name": "front trellis rafter 11",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      -12.79,
      -12.59
@@ -1393,13 +1428,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1407,7 +1442,7 @@
     "name": "front trellis rafter 12",
     "from": "guess",
     "area": [
-     -27.9,
+     -28.58,
      -23.599999999999998,
      -15.498999999999999,
      -15.299
@@ -1415,13 +1450,13 @@
     "top": {
      "planes": [
       [
-       0.5,
+       0.48,
        0,
-       22.9
+       22.42
       ]
      ]
     },
-    "thick": 0.5,
+    "thick": 0.56,
     "material": "deck"
    },
    {
@@ -1445,38 +1480,6 @@
     "at": -16.4,
     "centers": [
      -20.7
-    ],
-    "width": 2.8,
-    "z": [
-     14.5,
-     19.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back rear wing 2",
-    "wall": "back",
-    "at": 26.9,
-    "centers": [
-     -8.1,
-     -0.1,
-     7.9
-    ],
-    "width": 2.8,
-    "z": [
-     5.0,
-     9.6
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back rear wing 3",
-    "wall": "back",
-    "at": 26.9,
-    "centers": [
-     -8.1,
-     -0.1,
-     7.9
     ],
     "width": 2.8,
     "z": [
@@ -1515,6 +1518,818 @@
      14.5,
      19.1
     ]
+   },
+   {
+    "type": "coping",
+    "name": "upper roof light 0 frame",
+    "area": [
+     -5.8,
+     -1.9,
+     4.82,
+     8.78
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.22,
+       0,
+       32.03
+      ]
+     ]
+    },
+    "thick": 0.43,
+    "material": "curb",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "upper roof light 0 pane",
+    "area": [
+     -5.63,
+     -2.07,
+     4.99,
+     8.61
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.22,
+       0,
+       32.081
+      ]
+     ]
+    },
+    "thick": 0.137,
+    "material": "reflect",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "upper roof light 0 cap",
+    "area": [
+     -5.787,
+     -5.587,
+     4.82,
+     8.78
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.22,
+       0,
+       32.139
+      ]
+     ]
+    },
+    "thick": 0.174,
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "upper roof light 1 frame",
+    "area": [
+     -5.8,
+     -1.9,
+     -4.18,
+     -0.22
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.22,
+       0,
+       32.03
+      ]
+     ]
+    },
+    "thick": 0.43,
+    "material": "curb",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "upper roof light 1 pane",
+    "area": [
+     -5.63,
+     -2.07,
+     -4.01,
+     -0.39
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.22,
+       0,
+       32.081
+      ]
+     ]
+    },
+    "thick": 0.137,
+    "material": "reflect",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "upper roof light 1 cap",
+    "area": [
+     -5.787,
+     -5.587,
+     -4.18,
+     -0.22
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.22,
+       0,
+       32.139
+      ]
+     ]
+    },
+    "thick": 0.174,
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "street pitch light 0 frame",
+    "area": [
+     -21.595,
+     -18.845,
+     10.59,
+     14.27
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       43.73
+      ]
+     ]
+    },
+    "thick": 0.43,
+    "material": "curb",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "street pitch light 0 pane",
+    "area": [
+     -21.425,
+     -19.015,
+     10.76,
+     14.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       43.781
+      ]
+     ]
+    },
+    "thick": 0.137,
+    "material": "reflect",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "street pitch light 0 cap",
+    "area": [
+     -19.058,
+     -18.858,
+     10.59,
+     14.27
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       43.839
+      ]
+     ]
+    },
+    "thick": 0.174,
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "street pitch light 1 frame",
+    "area": [
+     -21.595,
+     -18.845,
+     -14.86,
+     -11.18
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       43.73
+      ]
+     ]
+    },
+    "thick": 0.43,
+    "material": "curb",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "street pitch light 1 pane",
+    "area": [
+     -21.425,
+     -19.015,
+     -14.69,
+     -11.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       43.781
+      ]
+     ]
+    },
+    "thick": 0.137,
+    "material": "reflect",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "street pitch light 1 cap",
+    "area": [
+     -19.058,
+     -18.858,
+     -14.86,
+     -11.18
+    ],
+    "top": {
+     "planes": [
+      [
+       0.81,
+       0,
+       43.839
+      ]
+     ]
+    },
+    "thick": 0.174,
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear roof light 0 frame",
+    "area": [
+     11.71,
+     14.23,
+     -5.44,
+     -2.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       30.35
+      ]
+     ]
+    },
+    "thick": 0.43,
+    "material": "curb",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear roof light 0 pane",
+    "area": [
+     11.88,
+     14.06,
+     -5.27,
+     -3.09
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       30.401
+      ]
+     ]
+    },
+    "thick": 0.137,
+    "material": "reflect",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear roof light 0 cap",
+    "area": [
+     11.723,
+     11.923,
+     -5.44,
+     -2.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       30.459
+      ]
+     ]
+    },
+    "thick": 0.174,
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear roof light 1 frame",
+    "area": [
+     5.64,
+     8.16,
+     -8.87,
+     -6.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       30.35
+      ]
+     ]
+    },
+    "thick": 0.43,
+    "material": "curb",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear roof light 1 pane",
+    "area": [
+     5.81,
+     7.99,
+     -8.7,
+     -6.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       30.401
+      ]
+     ]
+    },
+    "thick": 0.137,
+    "material": "reflect",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear roof light 1 cap",
+    "area": [
+     5.653,
+     5.853,
+     -8.87,
+     -6.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       30.459
+      ]
+     ]
+    },
+    "thick": 0.174,
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "inner garage pair 0",
+    "wall": "left",
+    "at": 12.3,
+    "box": [
+     3.055,
+     9.465,
+     9.94,
+     16.6
+    ],
+    "panes": 2,
+    "grid": [
+     3,
+     6
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "inner garage pair 1",
+    "wall": "left",
+    "at": 12.3,
+    "box": [
+     3.055,
+     9.465,
+     20.9,
+     25.55
+    ],
+    "panes": 2,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "gable flank 0",
+    "wall": "back",
+    "at": 26.9,
+    "box": [
+     -11.39,
+     -7.93,
+     10.24,
+     16.65
+    ],
+    "grid": [
+     3,
+     6
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "gable flank 1",
+    "wall": "back",
+    "at": 26.9,
+    "box": [
+     7.01,
+     10.47,
+     10.24,
+     16.65
+    ],
+    "grid": [
+     3,
+     6
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "gable middle",
+    "wall": "back",
+    "at": 26.9,
+    "box": [
+     -4.0,
+     2.46,
+     10.24,
+     16.65
+    ],
+    "panes": 2,
+    "grid": [
+     3,
+     6
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "gable peak",
+    "wall": "back",
+    "at": 26.9,
+    "box": [
+     -3.485,
+     2.465,
+     20.97,
+     25.69
+    ],
+    "panes": 2,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gable corner post",
+    "area": [
+     26.53,
+     27.02,
+     -12.72,
+     -12.12
+    ],
+    "z": [
+     0.06,
+     26.33
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board at parking",
+    "area": [
+     26.67,
+     27.01,
+     11.76,
+     12.38
+    ],
+    "z": [
+     0.08,
+     26.31
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "trellis ledger",
+    "area": [
+     -23.95,
+     -23.64,
+     -16.29,
+     14.92
+    ],
+    "z": [
+     10.36,
+     10.98
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shoe 1",
+    "area": [
+     -27.91,
+     -27.37,
+     14.110000000000001,
+     14.69
+    ],
+    "z": [
+     0.1,
+     0.86
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 1",
+    "area": [
+     -28.02,
+     -27.26,
+     13.99,
+     14.81
+    ],
+    "z": [
+     7.95,
+     8.33
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 1 0",
+    "area": [
+     -27.936,
+     -27.85,
+     14.33,
+     14.47
+    ],
+    "z": [
+     7.58,
+     7.686
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 1 1",
+    "area": [
+     -27.936,
+     -27.85,
+     14.33,
+     14.47
+    ],
+    "z": [
+     7.85,
+     7.9559999999999995
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shoe 2",
+    "area": [
+     -27.91,
+     -27.37,
+     4.31,
+     4.89
+    ],
+    "z": [
+     0.1,
+     0.86
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 2",
+    "area": [
+     -28.02,
+     -27.26,
+     4.1899999999999995,
+     5.01
+    ],
+    "z": [
+     7.95,
+     8.33
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 2 0",
+    "area": [
+     -27.936,
+     -27.85,
+     4.529999999999999,
+     4.67
+    ],
+    "z": [
+     7.58,
+     7.686
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 2 1",
+    "area": [
+     -27.936,
+     -27.85,
+     4.529999999999999,
+     4.67
+    ],
+    "z": [
+     7.85,
+     7.9559999999999995
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shoe 3",
+    "area": [
+     -27.91,
+     -27.37,
+     -5.69,
+     -5.11
+    ],
+    "z": [
+     0.1,
+     0.86
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 3",
+    "area": [
+     -28.02,
+     -27.26,
+     -5.8100000000000005,
+     -4.99
+    ],
+    "z": [
+     7.95,
+     8.33
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 3 0",
+    "area": [
+     -27.936,
+     -27.85,
+     -5.470000000000001,
+     -5.33
+    ],
+    "z": [
+     7.58,
+     7.686
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 3 1",
+    "area": [
+     -27.936,
+     -27.85,
+     -5.470000000000001,
+     -5.33
+    ],
+    "z": [
+     7.85,
+     7.9559999999999995
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shoe 4",
+    "area": [
+     -27.91,
+     -27.37,
+     -15.69,
+     -15.110000000000001
+    ],
+    "z": [
+     0.1,
+     0.86
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 4",
+    "area": [
+     -28.02,
+     -27.26,
+     -15.81,
+     -14.99
+    ],
+    "z": [
+     7.95,
+     8.33
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 4 0",
+    "area": [
+     -27.936,
+     -27.85,
+     -15.47,
+     -15.33
+    ],
+    "z": [
+     7.58,
+     7.686
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "peg 4 1",
+    "area": [
+     -27.936,
+     -27.85,
+     -15.47,
+     -15.33
+    ],
+    "z": [
+     7.85,
+     7.9559999999999995
+    ],
+    "material": "metal",
+    "from": "guess"
    }
   ],
   "fill": false,

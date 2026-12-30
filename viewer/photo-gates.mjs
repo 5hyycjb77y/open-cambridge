@@ -29,6 +29,15 @@ const cuts = [
   // Stop the illustrated timber post about six inches short of it.
   { row: 4682, id: 15009, path: [17778, -49721, 17826, -49755, 17921, -49637],
     segment: 1, from: .968, to: 1 },
+  // The planters flank the entrance at 348 Franklin. Leave the
+  // center of the brick walk open in this segment of the retaining wall.
+  { row: 4897, id: 795, kind: "RETWALL", segment: 18, from: .174, to: .526,
+    path: [11047, -44073, 11080, -44098, 11109, -44114, 11211, -44148, 11265, -44152, 11337, -44148,
+      11396, -44133, 11461, -44104, 11523, -44062, 11560, -44030, 11592, -43990, 11619, -43943,
+      11643, -43890, 11655, -43838, 11661, -43766, 11654, -43688, 11634, -43635, 11601, -43595,
+      11563, -43558, 11362, -43412, 11326, -43399, 11221, -43403, 11169, -43411, 11093, -43448,
+      11037, -43482, 11011, -43503, 10981, -43536, 10959, -43567, 10931, -43626, 10902, -43734,
+      10909, -43853, 10921, -43894] },
   // 370–372 Windsor. Leave the garden run in place on both sides of
   // the common flight. Estimate a little room outside its iron rails.
   { row: 5699, id: 14092, segment: 5, from: .4255, to: .5295,
