@@ -166,3 +166,24 @@ test("The entire animated layer uses a bounded pair of draws and can sleep or un
     assert.equal(scene.children.length, 1);
   }
 });
+
+test("a path cyclist can be borrowed without hiding other riders", () => {
+  const id = tracks.routes.findIndex(([, role]) => role === "bike");
+  const { x, y, yaw, speed } = streetPose(id, 0);
+  const scene = new T.Scene(), life = streetsideLife(scene);
+  const cam = new T.PerspectiveCamera(65, 1.8, 0.1, 1500);
+  cam.position.set(x, 6, -y + 5);
+  cam.lookAt(x, 3, -y);
+  life.update(cam, 0, { memorial: true });
+  const bike = life.streetBikes.find(b => b.id === id);
+  assert.equal(bike.heading, -yaw);
+  assert.equal(bike.speed, speed);
+  assert.ok(bike.color > 0);
+  life.update(cam, 0, { memorial: true, omitBike: id });
+  assert.ok(life.streetBikes.every(b => b.id !== id));
+  life.update(cam, 0, { memorial: true });
+  assert.ok(life.streetBikes.some(b => b.id === id));
+  life.update(cam, 0, { memorial: true, simulatedBikes: true });
+  assert.equal(life.streetBikes.length, 0);
+  dispose(life.group);
+});

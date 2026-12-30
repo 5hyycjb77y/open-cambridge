@@ -201,3 +201,22 @@ test("the yellowwood stays in its planting circle and never borrows an inventory
     assert.ok(Math.min(...ys)>5 && Math.max(...ys)>20 && Math.max(...ys)<27);
   }
 });
+
+test("taking one parked bike leaves the rack and neighboring bike intact and restores exactly", () => {
+  const mesh = cycleParking(new Set([7651]), -2686, -1309, false);
+  const { parkedBikes, borrowBike } = mesh.userData;
+  assert.deepEqual(parkedBikes.map(b => b.id), [16, 2407]);
+  const { offset, count, id, x, y } = parkedBikes[0];
+  assert.ok(Math.hypot(x + 2686.5, y + 1309.4) < 0.4);
+  const indices = mesh.geometry.index.array, original = indices.slice();
+  assert.equal(borrowBike(id), true);
+  assert.deepEqual(indices.slice(0, offset), original.slice(0, offset));
+  assert.deepEqual(indices.slice(offset + count), original.slice(offset + count));
+  assert.equal(new Set(indices.slice(offset, offset + count)).size, 1);
+  assert.equal(borrowBike(id), false);
+  assert.equal(borrowBike(), true);
+  assert.deepEqual(indices, original);
+  assert.equal(borrowBike(), false);
+  mesh.geometry.dispose();
+  mesh.material.dispose();
+});

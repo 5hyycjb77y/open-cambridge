@@ -508,6 +508,7 @@ export function districtLayer({
       if (ground) {
         const bikes = cycleParking(sites, x, y, mobile, terrain, overlap);
         if (bikes) ground.add(bikes);
+        this.parking = bikes?.userData;
         yield;
       }
       this.lettering = yield* pens.finishSteps();
