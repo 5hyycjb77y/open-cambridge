@@ -4,6 +4,14 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // The approach to 4 Mason crosses the bend in this line. Keep
+  // both existing porch openings farther along the run at 12 Mason.
+  ...[
+    [1, 0.923, 1], [2, 0, 0.0524],
+  ].map(([segment, from, to]) => ({
+    row: 1169, id: 17759, segment, from, to,
+    path: [-32260, -7066, -32173, -7029, -32041, -6966, -31309, -6746, -31288, -6772],
+  })),
   // The wall at 51 Moulton follows the low leg of the switchback.
   // At 59 the mapped fences are the two edges of the entrance ramp.
   { row: 12324, id: 6567, kind: "WALL", path: [-100457, 47780, -100280, 47760], segment: 0, from: 0, to: 1 },

@@ -5,6 +5,7 @@
 // in half feet, counterclockwise from east. Keep the eight shade heights.
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
+import { mason } from "./neighborhood-east-mason.mjs";
 import { place } from "./neighborhood-east-place.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
 import { fairmont } from "./neighborhood-east-fairmont.mjs";
@@ -64,6 +65,10 @@ const fits = new Map([
     "78,23,12,26,19,23,29,25,20,23,26,19,20,17,17,16,14", undefined, [16, 9, 19, 29, 25, 20, 23, 26]]],
   [53673, [4405, "15681,-57061,7.5", -53674, "",
     "75,32,8,17,16,16,12,17,17,14,11,0,13,20,19,18,0", undefined, [9, 16, 16, 12, 17, 17, 4, 3]]],
+  // 4 Mason. Keep the low sprays out of the gable and away from
+  // the taller brick wall across the rear yard.
+  [47394, [1169, "-32055,-7428,17.5", -47395, "",
+    "175,67,17,23,18,9,33,33,13,16,27,20,18,17,16,15,13", undefined, [23, 9, 3, 18, 23, 13, 16, 19]]],
   // The front step on Inman Place and the wraparound deck at the back.
   // The last tuple leans the upper branches away from the gable.
   [54484, [5654, "21540,-28672,12.9", -54485, "",
@@ -85,7 +90,7 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach, lean] = fit;
   const b = buildings?.get(row);
-  const study = place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
+  const study = mason[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
     carriage[row] ?? elm[row] ?? antrim[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
