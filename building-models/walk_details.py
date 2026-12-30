@@ -539,6 +539,25 @@ def valentine_grade(flights, name, vertices):
     return v
 
 
+def cambridge_entry(name, vertices):
+    """1697 Cambridge. The survey descends more than a foot from the walk
+    to the recessed doorway. The street terrain here is nearly level.
+    Continue the outer tread back to the sill in the close drawing and
+    shorten only the bottom of the estimated door, below its cross rail.
+    Keep the survey model, jambs, window heads and brickwork as measured.
+    """
+    if name == "inset apron":
+        v = vertices.copy()
+        v[v[:, 0] < -60, 0] = -63.06
+        v[v[:, 2] > -1.1, 2] = .296
+        return v
+    if name in ("front door", "front door casing", "front door glass", "grip stile"):
+        v = vertices.copy()
+        v[v[:, 2] < 0, 2] = .8 if name == "front door glass" else .29
+        return v
+    return vertices
+
+
 def putnam_grade(name, vertices):
     """Keep the street steps and back landing fixed at 543 Putnam."""
     # At the illustrated porch grade, the lawn at the garden foot
@@ -1641,6 +1660,7 @@ def pack(row, compact=False, fit_grid=False):
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     site = (row, saved["building_id"], digest)
     garden = GARDEN_FLIGHTS.get(site)
+    cambridge = site == (8012, "320-11", "647ba6403c14")
     flights = valentine_flights(site, saved["spec"]["parts"])
     for paint, edge in chain(entrance_edges(site), pleasant_roofs(site), porch_woodwork(site)):
         mesh = edge.to_mesh()
@@ -1712,6 +1732,10 @@ def pack(row, compact=False, fit_grid=False):
             v = ellery_grade(site, name, v)
         elif flights:
             v = valentine_grade(flights, name, v)
+        elif cambridge:
+            if name in ("down step 0", "down step 1", "down step 2"):
+                continue  # now under the single level apron
+            v = cambridge_entry(name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)

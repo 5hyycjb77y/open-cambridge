@@ -2066,6 +2066,24 @@ class Kit(unittest.TestCase):
             for name in ("west entry door", "west entry 1 head", "garden guard", "towers", "east garden 0 post"):
                 self.assertIs(valentine_grade(flights, name, t), t)
 
+    def test_cambridge_apron_uses_the_outer_tread_height(self):
+        from walk_details import cambridge_entry
+
+        apron = np.array([[-60.17, -2.56, -1.05], [-57.95, 1.86, -1.05], [-60.17, 1.86, -2.01]])
+        np.testing.assert_allclose(cambridge_entry("inset apron", apron), [
+            [-63.06, -2.56, .296], [-57.95, 1.86, .296], [-63.06, 1.86, -2.01],
+        ])
+        self.assertEqual(apron[0, 2], -1.05)
+        leaf = np.array([[-58., 1.9, z] for z in (-1.06, 1.452, 6.29, 6.79)])
+        for name in ("front door", "front door casing", "grip stile"):
+            shown = cambridge_entry(name, leaf)
+            np.testing.assert_array_equal(shown[:, :2], leaf[:, :2])
+            np.testing.assert_allclose(shown[:, 2], [.29, 1.452, 6.29, 6.79])
+        glass = np.array([[-58., 0., z] for z in (-.56, 6.39)])
+        np.testing.assert_allclose(cambridge_entry("front door glass", glass)[:, 2], [.8, 6.39])
+        for name in ("jamb foot 0", "entrance lintel", "window 1", "step 2"):
+            self.assertIs(cambridge_entry(name, leaf), leaf)
+
     def test_putnam_garden_flight_keeps_the_landing_and_run(self):
         from walk_details import putnam_grade
 
