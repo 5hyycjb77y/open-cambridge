@@ -580,6 +580,77 @@ class Kit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "layout"):
             walk_details.geometry(data, dict(entry, layout="other"))
 
+    def test_walk_grid_failure_preserves_the_existing_batch(self):
+        import walk_details as w
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.json").write_text('{"rows": {"1": {}}}')
+            previous = (root / "index.json").read_bytes()
+            (root / "1.bin").write_bytes(b"previous")
+            trial = [(b"new", {"groups": []}), ValueError("ambiguous")]
+            with patch.object(w, "OUT", root), patch.object(w, "pack", side_effect=trial):
+                with self.assertRaisesRegex(SystemExit, "Row 2: ambiguous"):
+                    w.main(["--fit-grid", "1", "2"])
+            self.assertEqual((root / "index.json").read_bytes(), previous)
+            self.assertEqual((root / "1.bin").read_bytes(), b"previous")
+            self.assertFalse((root / "2.bin").exists())
+
+    def test_walk_fits_shared_vertices_only_within_their_grid_cells(self):
+        import walk_details as w
+
+        # A reversed tip at y=.34 is also a vertex of the next piece.
+        points = np.array([[0, 0, 0], [200, 3.4, 0], [12.6, .34, 0],
+                           [0, 100, 1], [13, 0, 2], [-12, 1, -2]], float)
+        triangles = points[[[0, 1, 2], [2, 3, 4], [0, 2, 5]]]
+        n = w.grid_normals(triangles)
+        before = (w.grid_normals(np.rint(triangles)) * n).sum(axis=1)
+        self.assertLess(before[0], 0)
+        self.assertTrue((before[1:] > 0).all())
+        q = w.fit_faces(triangles)
+        self.assertTrue(((w.grid_normals(q) * n).sum(axis=1) > 0).all())
+        for tip in (q[1, 0], q[2, 1]):
+            np.testing.assert_array_equal(q[0, 2], tip)
+        np.testing.assert_array_equal(q[0, 0], q[2, 0])
+        self.assertTrue(np.logical_or(q == np.floor(triangles), q == np.ceil(triangles)).all())
+        np.testing.assert_array_equal(w.fit_faces(triangles), q)
+        np.testing.assert_array_equal(w.fit_faces(q), q)
+
+    def test_walk_stops_on_impossible_grid_fits(self):
+        import walk_details as w
+
+        flat = np.array([[[0., 0, 0], [1, 0, 0], [2, 0, 0]]])
+        with self.assertRaisesRegex(ValueError, "collapsed or reversed"):
+            w.fit_faces(flat)
+        # A missing corner can be restored without changing adjacent edges.
+        thin = np.array([[[0., 0, 0], [1, 0, 0], [0, .2, 0]]])
+        np.testing.assert_array_equal(w.fit_faces(thin)[0, 2], [0, 1, 0])
+        with self.assertRaisesRegex(ValueError, "range"):
+            w.fit_faces(thin + 33000)
+        thin[0, 0, 1] = np.nan
+        with self.assertRaisesRegex(ValueError, "Non-finite"):
+            w.fit_faces(thin)
+
+    def test_walk_only_replaces_a_verified_rail_union_on_a_fold(self):
+        import walk_details as w
+
+        part = dict(name="slope", type="rail", line=[[0, 0, 10], [24, 0, 13]])
+        mesh = build.total(build.rail_members(part)).to_mesh()
+        v, f = mesh.vert_properties[:, :3], mesh.tri_verts
+        frame = dict(origin=w.ORIGIN.tolist(), x_axis_deg=26.5)
+        local = w.turn(v, frame)
+        source = local[f] * w.SCALE
+        self.assertTrue(((w.grid_normals(source) * w.grid_normals(np.rint(source))).sum(axis=1) <= 0).any())
+        checked = w.fit_rail(part, v, f, local)
+        for field, result in zip(w.rail_mesh(part), checked):
+            np.testing.assert_array_equal(field, result)
+        with self.assertRaisesRegex(ValueError, "slope"):
+            w.fit_rail(dict(part, h=5), v, f, local)
+        # A run that already fits needs no new geometry.
+        a, b = w.fit_rail(part, v, f, v)
+        self.assertIs(a, v)
+        self.assertIs(b, f)
+
     def test_walk_packs_a_model_with_or_without_glass(self):
         import walk_details
         square = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9]], float)
@@ -635,6 +706,12 @@ class Kit(unittest.TestCase):
                 self.assertEqual(walk_details.load()["1"]["layout"], "delta16")
                 self.assertLess(len(compact), len(data))
                 walk_details.main(["1"])
+                self.assertEqual((out / "1.bin").read_bytes(), compact)
+                self.assertNotIn("fitGrid", walk_details.load()["1"])
+                walk_details.main(["--fit-grid", "--compact", "1"])
+                self.assertTrue(walk_details.load()["1"]["fitGrid"])
+                walk_details.main(["1"])
+                self.assertTrue(walk_details.load()["1"]["fitGrid"])
                 self.assertEqual((out / "1.bin").read_bytes(), compact)
             # A larger stucco base can carry the same clapboards as the
             # next house. Only the explicitly retained boards get courses.

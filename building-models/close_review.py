@@ -85,7 +85,7 @@ def findings(gate, build, observed):
     return reasons
 
 
-def rebuild(row, path, d, record, facts):
+def rebuild(row, path, d, record, facts, fit_grid=False):
     from shorthand import expand
     import walk_details
 
@@ -119,9 +119,13 @@ def rebuild(row, path, d, record, facts):
            for name, cam in solved["cameras"].items()}
     sizes = None
     if not reasons:
-        data, entry = walk_details.pack(row)
-        sizes = dict(bytes=len(data), gzip=len(gzip.compress(data, compresslevel=6, mtime=0)),
-                     triangles=sum(g[2] for g in entry["groups"]), panes=entry["panes"], file=entry["file"])
+        try:
+            data, entry = walk_details.pack(row, fit_grid=fit_grid)
+        except ValueError as exc:
+            reasons.append(str(exc))
+        else:
+            sizes = dict(bytes=len(data), gzip=len(gzip.compress(data, compresslevel=6, mtime=0)),
+                         triangles=sum(g[2] for g in entry["groups"]), panes=entry["panes"], file=entry["file"])
     return dict(row=row, building_id=record["building_id"], lot=record["lot"],
                 status="hold" if reasons else "inspect", reasons=reasons, gate=gate,
                 camera_px=fit, measured=dict(observed), parts=read(d / "check.json")["parts_by_source"],
@@ -130,7 +134,7 @@ def rebuild(row, path, d, record, facts):
                 total_s=round(time.perf_counter() - start, 3))
 
 
-def review(row, source, looks, kit, resume):
+def review(row, source, looks, kit, resume, fit_grid=False):
     path, d = HERE / "specs" / f"{row}.json", HERE / "work" / str(row)
     record, facts = read(path), read(d / "facts.json")
     sources(row, record, facts, source, d)
@@ -140,7 +144,7 @@ def review(row, source, looks, kit, resume):
     inputs = [path, d / "facts.json", d / "points.npy"]
     if (d / "mesh.npz").exists():
         inputs.append(d / "mesh.npz")
-    key = [kit, look, digest(inputs), os.environ.get("ALIGN_MODE")]
+    key = [kit, look, digest(inputs), os.environ.get("ALIGN_MODE"), fit_grid]
     checkpoint = d / "close-review.json"
     products = [d / name for name in RESULTS]
     if resume and checkpoint.is_file() and all(p.is_file() for p in products):
@@ -148,7 +152,7 @@ def review(row, source, looks, kit, resume):
         if cache.get("inputs") == key and cache.get("outputs") == digest(products):
             return dict(cache["result"], resumed=True)
     checkpoint.unlink(missing_ok=True)
-    result = rebuild(row, path, d, record, facts)
+    result = rebuild(row, path, d, record, facts, fit_grid=fit_grid)
     tmp = checkpoint.with_suffix(".tmp")
     tmp.write_text(json.dumps(dict(inputs=key, outputs=digest(products), result=result), indent=1) + "\n")
     tmp.replace(checkpoint)
@@ -159,6 +163,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("rows", nargs="+", type=int)
     parser.add_argument("--resume", action="store_true", help="Reuse matching local checks including holds.")
+    parser.add_argument("--fit-grid", action="store_true", help="Test the optional grid fit without writing to Walk.")
     args = parser.parse_args(argv)
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[name] = "1"
@@ -171,7 +176,7 @@ def main(argv=None):
     failed = False
     for row in dict.fromkeys(args.rows):
         try:
-            result = review(row, source, looks, kit, args.resume)
+            result = review(row, source, looks, kit, args.resume, args.fit_grid)
         except (Exception, SystemExit) as error:
             result = dict(row=row, status="error", reason=str(error))
         print(json.dumps(result), flush=True)

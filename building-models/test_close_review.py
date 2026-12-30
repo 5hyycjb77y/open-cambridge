@@ -82,6 +82,20 @@ class Recheck(unittest.TestCase):
         self.assertIn("roof", reasons)
         self.assertEqual(failed["why"], ["roof"])
 
+    def test_resume_separates_the_grid_fit_from_an_ordinary_preview(self):
+        for name in review.RESULTS:
+            path = self.d / name
+            if not path.exists():
+                path.write_bytes(b"local outputs")
+        with patch.object(review, "rebuild", return_value={"row": 2, "status": "inspect"}) as rebuild:
+            self.run_row()
+            for repeat in (False, True):
+                result = review.review(2, self.source, self.looks, "kit", True, fit_grid=True)
+                self.assertEqual(result.get("resumed", False), repeat)
+            self.assertTrue(rebuild.call_args.kwargs["fit_grid"])
+            self.assertEqual(rebuild.call_count, 2)
+            self.assertNotIn("resumed", self.run_row())
+
     def test_resume_rechecks_image_and_hashes_inputs_and_products(self):
         for name in review.RESULTS:
             file = self.d / name

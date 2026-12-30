@@ -3,6 +3,7 @@
 
   python building-models/walk_details.py 10683 [more rows]   packs or refreshes these rows from their work folders
   python building-models/walk_details.py --compact ROW...   opts these rows into lossless 16-bit deltas
+  python building-models/walk_details.py --fit-grid ROW...  checks triangle winding and fits narrow faces to the grid
   python building-models/walk_details.py --check             compares the packed rows with their saved specs, offline
 
 walk.py packs the plain shape of every saved building, and Walk adds its own openings. Rows packed here are drawn close up
@@ -333,7 +334,82 @@ def winter_hood(v):
         yield strip.vert_properties, strip.tri_verts
 
 
-def pack(row, compact=False):
+def grid_normals(t):
+    a, b, c = t.transpose(1, 0, 2)
+    return np.cross(b - a, c - a)
+
+
+def fit_faces(t):
+    """Snap to integer grid units without losing or turning over a face.
+
+    Try the nearest point first. A long narrow triangle can fold even when
+    its three corners stay distinct. A shared corner may instead use another
+    corner of its grid cell, provided every good incident face stays good.
+    Stop for review if this local search cannot resolve the whole mesh.
+    """
+    if not np.isfinite(t).all():
+        raise ValueError("Non-finite house detail")
+    if (np.abs(t) >= 32767.5).any():
+        raise ValueError("House detail exceeds int16 range")
+    q = np.rint(t).astype(np.int64)
+    n = grid_normals(t)
+    bad = (grid_normals(q) * n).sum(axis=1) <= 0
+    if not bad.any():
+        return q
+
+    # One decision per source position, even across material boundaries.
+    v, f = np.unique(t.reshape(-1, 3), axis=0, return_inverse=True)
+    f = f.reshape(-1, 3)
+    r = np.rint(v).astype(np.int64)
+    occupied = set(map(tuple, r))
+    corners = np.indices((2, 2, 2)).reshape(3, -1).T
+    while bad.any():
+        before = bad.sum()
+        for i in np.flatnonzero(bad):
+            if not bad[i]:
+                continue
+            best = None
+            for a in f[i]:
+                rows, pos = np.where(f == a)
+                lo = np.floor(v[a]).astype(np.int64)
+                candidates = lo + corners * (v[a] != lo)
+                b = r[f[rows, (pos + 1) % 3]]
+                c = r[f[rows, (pos + 2) % 3]]
+                offset = candidates[:, None]
+                dots = (np.cross(b - offset, c - offset) * n[rows]).sum(axis=2)
+                good = dots > 0
+                valid = good[:, (rows == i) | ~bad[rows]].all(axis=1)
+                for k in np.flatnonzero(valid):
+                    p = candidates[k]
+                    if tuple(p) in occupied:
+                        continue
+                    # Prefer more repairs, then the least extra displacement.
+                    cost = np.sum((p - v[a]) ** 2) - np.sum((r[a] - v[a]) ** 2)
+                    score = (-good[k, bad[rows]].sum(), cost)
+                    if best is None or score < best[0]:
+                        best = score, a, p, rows, good[k]
+            if best is not None:
+                _, a, p, rows, ok = best
+                r[a] = p
+                occupied.add(tuple(p))
+                bad[rows] = ~ok
+        if bad.sum() == before:
+            raise ValueError(f"Review {before} collapsed or reversed faces on the Walk grid")
+    return r[f]
+
+
+def fit_rail(part, vertices, faces, local):
+    """Use separate members only for a matching union that folds on the grid."""
+    t = local[faces] * SCALE
+    if ((grid_normals(t) * grid_normals(np.rint(t))).sum(axis=1) > 0).all():
+        return vertices, faces
+    mesh = build.total(build.rail_members(part)).to_mesh()
+    if not (np.array_equal(mesh.vert_properties[:, :3], vertices) and np.array_equal(mesh.tri_verts, faces)):
+        raise ValueError(f"Review the solid rail before packing {part['name']}")
+    return rail_mesh(part)
+
+
+def pack(row, compact=False, fit_grid=False):
     saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
     digest = made.digest(json.dumps(saved["spec"], sort_keys=True).encode())
     if made.load(d / "made.json").get("spec") != digest:
@@ -353,6 +429,7 @@ def pack(row, compact=False):
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
     normals = opening_normals(saved["spec"], saved["frame"])
     rails = packed_rails(row, saved, digest)
+    checked = {p["name"]: p for p in saved["spec"]["parts"] if p["type"] == "rail"} if fit_grid else {}
     # Window jambs at Prospect, fascia at Columbia and porch lattice
     # at Union. Only these checked revisions use the diagonal repair.
     trim = (row, saved.get("building_id"), digest) in {
@@ -386,6 +463,9 @@ def pack(row, compact=False):
                 groups.setdefault(("paint", color["metal"]), []).append((turn(piece, saved["frame"]), faces))
         elif amory and name == "front rake":
             v, f = amory_rake(v)
+        if name in checked and name not in rails:
+            local = turn(v, saved["frame"]) - [*middle, 0]
+            v, f = fit_rail(checked[name], v, np.asarray(f), local)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)
@@ -397,9 +477,13 @@ def pack(row, compact=False):
         kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if wall else "paint"
         groups.setdefault((kind, paint), []).append((v, f))
     vertices, corners, listed, n = [], [], [], 0
-    for (kind, paint), parts in sorted(groups.items()):
-        t = np.concatenate([v[f] for v, f in parts])
-        q = np.round((t - [*middle, 0]) * SCALE).astype(int)
+    ordered = sorted(groups.items())
+    grids = [(np.concatenate([v[f] for v, f in parts]) - [*middle, 0]) * SCALE for _, parts in ordered]
+    if fit_grid:
+        stops = np.cumsum([len(t) for t in grids])[:-1]
+        grids = np.split(fit_faces(np.concatenate(grids)), stops)
+    for ((kind, paint), _), t in zip(ordered, grids):
+        q = t if fit_grid else np.round(t).astype(int)
         if abs(q).max() > 32767:
             sys.exit(f"Row {row} is too large for this format.")
         area = np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1)
@@ -428,6 +512,8 @@ def pack(row, compact=False):
         entry["siding"] = color["wood"]
     if compact:
         entry["layout"] = "delta16"
+    if fit_grid:
+        entry["fitGrid"] = True
     return data, entry
 
 
@@ -449,7 +535,9 @@ def check():
         if len(data) != e["bytes"] or made.digest(data) != e["file"].split("=")[1]:
             sys.exit(f"{row}.bin does not match its index entry.")
         try:
-            geometry(data, e)
+            v, f = geometry(data, e)
+            if e.get("fitGrid") and not grid_normals(v[f].astype(np.int64)).any(axis=1).all():
+                raise ValueError("Collapsed house detail face")
         except ValueError as exc:
             sys.exit(f"{row}.bin: {exc}")
     print(f"{len(rows)} houses with measured openings")
@@ -458,19 +546,25 @@ def check():
 def main(args):
     if args == ["--check"]:
         return check()
-    compact = args[:1] == ["--compact"]
-    if compact:
-        args = args[1:]
+    compact, fit_grid = "--compact" in args, "--fit-grid" in args
+    args = [arg for arg in args if arg not in ("--compact", "--fit-grid")]
     if not args or not all(a.isdigit() for a in args):
         sys.exit(__doc__)
     rows = load()
-    OUT.mkdir(exist_ok=True)
+    # Reject a bad fit before replacing any file in a multi-house batch.
+    pending = {}
     for row in args:
         # An ordinary refresh preserves each existing file's layout.
         layout = rows.get(row, {}).get("layout")
         if layout not in (None, "delta16"):
             sys.exit(f"Unknown house detail layout for row {row}.")
-        data, rows[row] = pack(int(row), compact=compact or layout == "delta16")
+        fitted = rows.get(row, {}).get("fitGrid", False)
+        try:
+            pending[row], rows[row] = pack(int(row), compact=compact or layout == "delta16", fit_grid=fit_grid or fitted)
+        except ValueError as exc:
+            sys.exit(f"Row {row}: {exc}")
+    OUT.mkdir(exist_ok=True)
+    for row, data in pending.items():
         (OUT / f"{row}.bin").write_bytes(data)
         print(row, f"{len(data) / 1024:.0f} KB, {sum(g[2] for g in rows[row]['groups'])} triangles, {rows[row]['panes']} panes")
     text = "{\n" + f'"scale": {SCALE},\n"rows": {{\n' + ",\n".join(f'"{r}": {json.dumps(rows[r])}' for r in sorted(rows, key=int)) + "\n}\n}\n"
