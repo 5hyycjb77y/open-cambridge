@@ -14,7 +14,7 @@
   "x_axis_deg": 7.543666799132305,
   "z0_navd88_ft": 9.448799999999984
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -77,11 +77,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "227292bc1613b9c50e5549c6f1183676c71db8cc",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -100,6 +100,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -130,7 +142,7 @@
   "parts_by_source": {
    "laser": 16,
    "photo": 72,
-   "guess": 61
+   "guess": 58
   }
  },
  "gate": {
@@ -140,20 +152,28 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    0.9307421104936474,
-    -0.6943633917819314,
-    1.0555502306326117,
-    -55.52577181749135,
-    -16.544195906846458,
-    -1.3012753964624986,
-    1553.1537000467267
+    0.9196150115394955,
+    -0.6861267572079981,
+    1.0587658956607309,
+    -56.392961648267445,
+    -16.84600064212207,
+    -2.4849086472817326,
+    1605.7871408754672
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 4.42787381392994,
-   "renamed": {}
+   "median_px": 4.300041114172709,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.825,
+    "outline_after": 0.831,
+    "wire_before": 0.564,
+    "wire_after": 0.581
+   }
   }
  },
  "spec": {
@@ -163,12 +183,14 @@
    "Roof height, wall lines, cornice outline, chimney and the low rear deck are from the 2021 laser scan. The bay windows, stacked porches and front door are read from the photos.",
    "Window heights come from the undated photo. The July 2016 photo shows the bay's left side and the left wall.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9848.jpg (SHA-256 b024151cfd4ae152e7403f1957a1f98ab23e5c12796f21b79ba2f568fe566b3b, date unknown), corners missed by a median 4.4 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The small lower window visible on the right takes the place of the first estimated sash in that row. The upper windows on that side remain estimates."
   ],
   "unresolved": [
    "The left side windows are seen at a very sharp angle in the 2016 photo. There are three on each floor, but their places along the wall could be off by 3 ft or more.",
    "The doors on the two upper porches, the front steps, the rear and most of the right side are guesses.",
-   "The undated photo shows missing siding around the first-floor porch. It is modeled as intact."
+   "The undated photo shows missing siding around the first-floor porch. It is modeled as intact.",
+   "The low rear deck matches the scan, but tree cover in the City views for 2023 and 2024 hides its wall and steps. The way onto the deck could not be confirmed."
   ],
   "colors": {
    "wood": "#b1ad90",
@@ -1063,7 +1085,6 @@
     "wall": "right",
     "at": -8.5,
     "centers": [
-     -9.0,
      0.6,
      10.0,
      19.6

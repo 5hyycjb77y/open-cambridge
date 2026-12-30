@@ -14,7 +14,14 @@ const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421,
 // beside the bottom tread. Photo-0 shows the fence ending to its left.
 const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
 const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785];
+// At 46 Pleasant the iron entry returns at the stone stair. The three
+// short sides beyond it outline the platform lift in the restoration photos.
+const pleasantGate = [9744, -51955, 9852, -51835, 9898, -51875];
+const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
 const cuts = [
+  { row: 4593, id: 5559, path: pleasantGate, segment: 0, from: .24275, to: 1 },
+  { row: 4593, id: 5559, path: pleasantGate, segment: 1, from: 0, to: 1 },
+  ...[0, 1, 2].map(segment => ({ row: 4593, id: 14931, path: pleasantLift, segment, from: 0, to: 1 })),
   // The paired Pleasant entrances share one flight.
   { row: 4544, id: 3471, path: [7447, -53922, 7492, -53947, 7980, -53372, 7819, -53230, 7482, -52960],
     segment: 1, from: .56457, to: .76085 },
