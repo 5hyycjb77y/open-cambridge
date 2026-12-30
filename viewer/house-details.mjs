@@ -599,6 +599,9 @@ const frontageViews = new Map([
   // frame. In first person, aim lower to see the entrance below the leaves.
   ["3767.bin?v=00fa908f1ecc", [[821.4, -7280.383, 822.6, -7228, 17.2, 10],
     streets => streets.walks?.[51]?.[0]?.slice(22, 26).join() === "8044,-72430,8784,-73001"]],
+  // 184–186 Otis. The steps below the hipped hood land on walk 3307.
+  ["6137.bin?v=4043869550a3", [[6831.796, -2439.658, 6830.475, -2469.774, 9.1],
+    streets => streets.walks?.[3307]?.[0]?.slice(86, 90).join() === "68151,-24506,69413,-24716"]],
   // Both doors under the common hood at 10–12 Pleasant meet walk 254.
   ["4863.bin?v=a83d967080b4", [[1610.765, -4431.03, 1624.527, -4462.656, 12.5],
     streets => streets.walks?.[254]?.[0]?.slice(180, 184).join() === "16199,-44360,16197,-44311"]],
@@ -1049,6 +1052,8 @@ export function courtTree(inventory, yards, surveyed) {
 const photoFinishes = new Map([
   // 46 Pleasant. Scalloped slate below the crown, red brick below the bays.
   ["4593.bin?v=5900e256ed8b", ["642-2", { "#62697c": "scallop", "#6f463c": "brick" }]],
+  // Square gray shingles in both views at 184–186 Otis.
+  ["6137.bin?v=4043869550a3", ["449-5", { "#a19d98": "cedar" }]],
   // Square shingles across the red bays on Kelly and the yellow
   // mansard and lower front at 59 and 59½ Pleasant.
   ["4435.bin?v=e5ea33b6db8a", ["656-28", { "#7a3a38": "cedar" }]],
