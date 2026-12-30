@@ -163,29 +163,73 @@ function hips(shape) {
   return cached.path;
 }
 
+// A pedestrian keeps the same proportions, step length and shoulder swing
+// when the camera crosses a detail boundary. Cache the 80-sample hip paths
+// per template so drawing several people doesn't evict the visitor's path.
+const pedestrians = new WeakMap();
+export function posePedestrian(figure, seed, jog, distance, effort = 1, glance = 0) {
+  let style = pedestrians.get(figure);
+  if (!style) {
+    const p = sin(3.71 * seed + 1.45), q = sin(5.31 * seed + .74);
+    const speed = jog ? 9 + .65 * p : 4.28 + .50 * p;
+    const shape = gaitShape(speed, jog ? 1 : 0);
+    style = {
+      shape, hips: hipPath(shape), phase: .5 + .5 * q, swing: 1 + .18 * q,
+      posture: .024 * p, rest: .075 * sin(8.03 * seed + .8),
+    };
+    pedestrians.set(figure, style);
+  }
+  // Travel comes from actual distance along the route, including start
+  // and stop ramps. Dividing by the person's height scale cancels the
+  // scale that the merged street mesh will apply after posing.
+  const step = distance / (style.shape.stride * figure.scale) + style.phase;
+  const cycle = step - Math.floor(step);
+  const time = distance / style.shape.speed + 4 * style.phase;
+  const look = (jog ? .057 : .20) * sin(.97 * time + seed) * smooth(.5 + .5 * sin(.53 * time));
+  poseWalker(figure.rig, { cycle, speed: style.shape.speed, effort, head: glance + look, time }, style);
+}
+
+// Quick closure followed by a slower reopening. Vary the interval and
+// phase without random calls, so replaying the same moment is repeatable.
+export function blinkAt(time) {
+  const t = time % 13;
+  const elapsed = t - (t < 5 ? 2.25 : t < 9 ? 6.87 : 10.16);
+  if (elapsed < 0 || elapsed >= .198) return 0;
+  return smooth(elapsed / .071) * (1 - smooth((elapsed - .081) / .117));
+}
+
 // gait: cycle 0..1, speed ft/s, effort 0 standing..1 moving, run 0..1, push
 // (acceleration, -1..1), air 0..1, rise (1 leaving the ground, -1 landing),
 // lead (the leg in front in a leap), land 0..1, head (yaw), time in seconds.
-export function poseWalker(rig, gait) {
+export function poseWalker(rig, gait, style) {
   const { cycle, speed, effort, push = 0, air = 0, rise = 0, lead = 1, land = 0, head = 0, time = 0 } = gait;
-  const shape = gaitShape(max(speed, 1.2), gait.run), { run } = shape;
+  const shape = style?.shape ?? gaitShape(max(speed, 1.2), gait.run), { run } = shape;
   const a = tau * cycle, e = effort, still = (1 - e) * (1 - air), breath = sin(time * 1.6) * still;
   const reach = smooth(-rise * 1.6); // legs stretch toward the landing
   const leap = clamp(speed / 9);
   const crouch = 0.42 * smooth(land) + 0.05 * push * push * e;
-  let hipY = mix(STAND + breath * 0.008, hips(shape)(cycle), e);
+  let hipY = mix(STAND + breath * 0.008, (style?.hips ?? hips(shape))(cycle), e);
   hipY = mix(hipY, STAND - 0.05, air) - crouch;
   // Weight moves over the planted foot, more in a slow walk.
-  const sway = e * (1 - air) * mix(0.075, 0.025, run) * -cos(a - tau * shape.duty / 2);
-  const twist = mix(e * mix(0.1, 0.23, run) * cos(a - 0.25), -lead * 0.16 * leap, air);
-  const lean = -mix(0.012, mix(0.045, 0.15, run), e) - 0.1 * push * e - 0.22 * smooth(land) - 0.08 * air * (1 - reach) + breath * 0.004;
+  const shift = cos(a - tau * shape.duty / 2);
+  // In the wardrobe let one leg take the weight while a hand rests
+  // at the opening of the opposite pocket. Leave the leash hand free.
+  const pocket = gait.pocket ? still : 0;
+  const sway = still * ((style?.rest ?? .033) + breath * .006) - .124 * pocket - e * (1 - air) * mix(.075, .025, run) * shift;
+  // A glance starts in the neck. The rib cage follows a small share
+  // of the turn while the legs keep following the route.
+  const follow = .2 * head * (1 - air) * (1 - .5 * e);
+  const twist = follow + .045 * pocket + mix(e * mix(.1, .23, run) * cos(a - .25), -lead * .16 * leap, air);
+  const lean = -mix(0.012, mix(0.045, 0.15, run), e) - 0.1 * push * e - 0.22 * smooth(land) - 0.08 * air * (1 - reach) + breath * .004 + (style?.posture ?? 0) * (1 - air);
   rig.trunk(sway, hipY, 0, lean, twist);
   // The neck undoes most of the lean and twist to keep the eyes level.
-  rig.head(sway, hipY + 2.054 * cos(lean), 0.06 - 2.054 * sin(lean), lean * 0.35 - 0.02, twist * 0.25 + head);
+  const nod = .013 * e * (1 - air) * sin(2 * a - 1.1) + .055 * smooth(land);
+  rig.eyes?.(gait.blink ?? (blinkAt(time) * e), clamp(-head * .023, -.009, .009));
+  rig.head(sway, hipY + 2.054 * cos(lean), .06 - 2.054 * sin(lean), lean * .35 - .02 + nod, twist * .25 + head - follow * .25);
   const thighs = [0, 0];
   for (let i = 0; i < 2; i++) {
     const s = i ? 1 : -1, u = (cycle + 0.5 * i) % 1, t = tau * u;
-    const step = footPath(u, shape), rest = { a: 0, y: ANKLE, f: s * 0.075 };
+    const step = footPath(u, shape), rest = { a: 0, y: ANKLE, f: s * (.075 + .135 * pocket) };
     let foot = { a: step.a * e, y: mix(rest.y, step.y, e), f: mix(rest.f, step.f, e) };
     if (air) {
       const front = s === lead;
@@ -196,6 +240,9 @@ export function poseWalker(rig, gait) {
       };
       foot = { a: mix(foot.a, fly.a, air), y: mix(foot.y, fly.y, air), f: mix(foot.f, fly.f, air) };
     }
+    // Interpolating measured ankle samples or easing a stride to rest
+    // can dip the toe below the street. Lift the shoe before solving the knee.
+    foot.y = max(foot.y, -sole(foot.a));
     const hipX = sway + s * 0.225, footX = mix(s * 0.235, s * mix(0.16, 0.09, run), e * (1 - air));
     const dy = hipY - foot.y, span = min(hypot(dy, foot.f), 2 * BONE);
     const bend = Math.acos(min(1, span / (2 * BONE))), angle = atan2(foot.f, dy) + bend;
@@ -207,18 +254,34 @@ export function poseWalker(rig, gait) {
 
     // Arms hang from the shoulders and swing against the legs. The elbow opens
     // behind the body and closes in front.
-    const back = cos(t - 0.22);
+    // Momentum carries the wrist past the shoulder's change of direction.
+    const back = (style?.swing ?? 1) * cos(t - .22);
+    const forearm = cos(t - .48);
     let shoulder = mix(0.03 + s * 0.02, mix(0.04 - 0.36 * back, -0.34 - 0.52 * back, run), e);
-    let elbow = mix(0.2, mix(0.3 - 0.13 * back, 1.72 - 0.26 * back, run), e);
+    let elbow = mix(0.2, mix(0.3 - 0.13 * forearm, 1.72 - 0.26 * forearm, run), e);
     shoulder = mix(shoulder, mix(0.28, s === lead ? -0.75 : 1.0, leap) * (1 - 0.35 * reach), air) - 0.35 * smooth(land);
     elbow = mix(elbow, mix(0.7, 1.05, leap), air) + 0.3 * smooth(land);
     // A runner's hands cross slightly toward the chest.
-    const inward = s * mix(0.06, 0.28, run * e) * (1 - air) - s * 0.12 * air;
-    const x = sway + s * rig.armX * cos(twist), y = hipY + 1.414 * cos(lean) + breath * 0.012,
+    const drop = (1 - air) * e * mix(.032, .049, run) * s * shift + .04 * pocket * s;
+    const x = sway + s * rig.armX * cos(twist), y = hipY + 1.414 * cos(lean) + breath * .012 + drop,
       z = -1.414 * sin(lean) + s * rig.armX * sin(twist);
-    rig.limbs[i].upper(x, y, z, shoulder, inward * 0.3);
-    rig.limbs[i].arm(x - 0.898 * sin(shoulder) * sin(inward * 0.3), y - 0.898 * cos(shoulder),
-      z + 0.898 * sin(shoulder) * cos(inward * 0.3), shoulder + elbow, inward);
+    let inward = s * mix(.06, .28, run * e) * (1 - air) - s * .12 * air;
+    let upperYaw = inward * .3;
+    if (pocket && i === 1) {
+      // Solve the elbow back from a fixed palm angle and the opening on
+      // this pair of trousers. Wider shoulders need less outward bend.
+      const at = .444 * rig.hip, f = .076, reach = .912 * sin(.58);
+      const dx = at * cos(twist) - f * sin(twist) + reach * sin(.72) - (x - sway);
+      const dz = at * sin(twist) + f * cos(twist) - reach * cos(.72) - z;
+      const a = -Math.asin(min(.95, hypot(dx, dz) / .898));
+      shoulder = mix(shoulder, a, pocket);
+      elbow = mix(elbow, .58 - a, pocket);
+      upperYaw = mix(upperYaw, atan2(dx, -dz), pocket);
+      inward = mix(inward, .72, pocket);
+    }
+    rig.limbs[i].upper(x, y, z, shoulder, upperYaw);
+    rig.limbs[i].arm(x - 0.898 * sin(shoulder) * sin(upperYaw), y - 0.898 * cos(shoulder),
+      z + 0.898 * sin(shoulder) * cos(upperYaw), shoulder + elbow, inward);
   }
   rig.skirted?.(hipY, 0, max(...thighs) + 0.04, min(...thighs) - 0.04, twist * 0.5);
 }

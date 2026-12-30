@@ -26,6 +26,8 @@ import { streetFigure } from "./streetside-figure.mjs";
 import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { dogFor, dogs } from "./walk-dogs.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
+import { frameWardrobe, wardrobeGaze } from "./wardrobe-camera.mjs";
+import { blinkAt } from "./walker-gait.mjs";
 import { parkTrees } from "./memorial-park.mjs";
 import { createFooting, levelSurfaces } from "./walker-footing.mjs";
 import { waterRecovery, wheelStep } from "./water-recovery.mjs";
@@ -1175,7 +1177,10 @@ function boardQuad() {
   held.clear();
   quadNear = false;
   $("quadPrompt").hidden = true;
-  quad.board({ kit: look.topColor, legwear: look.bottomColor, skin: look.skin, locks: look.hairColor, long: ["long", "ponytail", "bun"].includes(look.hair) });
+  quad.board({
+    kit: look.topColor, legwear: look.bottomColor, skin: look.skin, locks: look.hairColor,
+    build: look.build, face: look.face, hair: look.hair, long: ["long", "ponytail", "bun"].includes(look.hair),
+  });
   ride = { car: true, boat: true, target: { route: "Charles River" }, seat: walker.view === "first", orbit: 0, elevation: 0, zoom: 0.62, duck: 0 };
   document.body.dataset.riding = "boat";
   $("quadPanel").hidden = false;
@@ -4257,17 +4262,15 @@ function followWalker(s) {
   const yaw = trip ? ride.yaw + ride.orbit : state.yaw + (riding ? swing + orbit : 0);
   const base = standingHeight(s.x, s.y);
   const lift = footing.step({ ground, solids, east: s.x, north: s.y, base, feet: motion.feet, dt: walkerDt });
-  // Dress the character above the phone sheet, or beside the desktop panel.
-  const sheet = wardrobe && innerWidth < 791;
   if (trip) motion = { ...motion, px: s.x, py: s.y }; // sped up, a trailing camera would fall behind
   motion = trail(motion, { height: base + lift, inside: walls.inside, dt: walkerDt });
   // Gates and the race line are centered, so the rider is too. Ease across.
   const side = document.body.dataset.racing ? 0 : SHOULDER, off = (shoulder - side) * Math.exp(-4 * walkerDt);
   shoulder = Math.abs(off) < .01 ? side : side + off;
   const view = followCamera(motion, {
-    side: shoulder,
+    side: wardrobe ? 0 : shoulder,
     x: motion.px, y: motion.py, yaw, tilt: trip ? clamp(5 * rad - ride.elevation, -1.05, 1.32) : state.tilt, reach: cameraReach, dt: walkerDt,
-    range: wardrobe ? (sheet ? 11 : 8.5) : RANGE * (trip ? ride.zoom : walkerZoom) * (riding ? 1.2 : 1),
+    range: wardrobe ? 8.5 : RANGE * (trip ? ride.zoom : walkerZoom) * (riding ? 1.2 : 1),
   });
   walkerDt = 0;
   motion = { ...motion, range: view.range };
@@ -4275,7 +4278,6 @@ function followWalker(s) {
   const eye = Math.max(motion.eye + view.height, standingHeight(view.x, view.y) + 1.4);
   cam.position.set(view.x, eye, -view.y);
   cam.lookAt(view.x + Math.sin(yaw), eye + Math.tan(view.tilt), -view.y - Math.cos(yaw));
-  if (sheet) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.24, innerWidth, innerHeight);
   if (!person) {
     const group = new T.Group();
     group.name = "Your character";
@@ -4290,6 +4292,20 @@ function followWalker(s) {
     const figure = neighbor ? streetFigure(role, (neighbor.id * 37) % 31 + 97, true) : streetFigure(role, 0, true, false, look);
     Object.assign(person, { look, role, figure });
   }
+  if (wardrobe) {
+    cam.position.y = standingHeight(view.x, view.y) + 1.4;
+    frameWardrobe(cam, {
+      width: innerWidth, height: innerHeight, panel: $("walkerPanel").getBoundingClientRect(),
+      floor: motion.eye, scale: person.figure.scale, yaw, range: view.range,
+      pitch: state.tilt, portrait: wardrobe.portrait && !costumed,
+    });
+  }
+  const gait = riding ? null : gaitOf(motion, trip ? front : state.yaw);
+  if (wardrobe && gait) {
+    gait.head = wardrobeGaze(motion.heading, yaw);
+    gait.blink = wardrobe.blink ?? 0;
+    gait.pocket = look.bottom === "trousers" && (look.top === "polo" || (look.top === "tee" && look.belt));
+  }
   person.group.visible = view.fade > 0;
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
@@ -4299,9 +4315,9 @@ function followWalker(s) {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
     } : {
-    air: motion.feet === null ? 0 : Math.max(0, motion.feet - base - lift), gait: gaitOf(motion, trip ? front : state.yaw),
+      air: motion.feet === null ? 0 : Math.max(0, motion.feet - base - lift), gait,
     }),
-  }, 0, true, person.figure);
+  }, neighbor?.id ?? 0, true, person.figure);
   person.draws.finish();
 }
 // Test only free movement, after steering and jump physics, in either view.
@@ -4567,7 +4583,8 @@ function openWardrobe(open) {
     if (walker.view !== "third") setWalkerView("third");
     const { x, y } = at();
     motion = stepMotion(motion, { x, y, yaw: state.yaw, dt: 0 });
-    wardrobe = { yaw: state.yaw, tilt: state.tilt, x, y };
+    wardrobe = { yaw: state.yaw, tilt: state.tilt, x, y, portrait: false };
+    $("walkerCloseUp").textContent = "Close-up";
     dressing?.opened();
     motion.arriving = false;
     state.yaw = facing(motion, cameraReach, 9);
@@ -5147,6 +5164,14 @@ function frame() {
     }
   }
   moveWalker(dt);
+  if (wardrobe && !document.hidden && person?.figure?.rig?.eyes) {
+    const blink = reducedMotion.matches ? 0 : blinkAt(motion.time);
+    // A stationary view may sleep. Draw the last open frame of a blink.
+    if (blink !== wardrobe.blink) {
+      wardrobe.blink = blink;
+      dirty = true;
+    }
+  }
   showThumbs();
   checkWater(dt);
   if (meetup?.frame(dt)) dirty = true;
@@ -6707,6 +6732,13 @@ function controls(locate) {
   };
   $("walkerView").onclick = () => setWalkerView(walker.view === "third" ? "first" : "third");
   $("walkerLook").onclick = () => openWardrobe(!wardrobe);
+  $("walkerCloseUp").onclick = () => {
+    if (!wardrobe) return;
+    wardrobe.portrait = !wardrobe.portrait;
+    $("walkerCloseUp").textContent = wardrobe.portrait ? "Full outfit" : "Close-up";
+    state.tilt = 0;
+    dirty = true;
+  };
   // Keep the first visit's random character, or one that arrived in a link.
   saveCharacter();
   if (new URLSearchParams(location.search).has("character")) {
