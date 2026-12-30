@@ -44,6 +44,7 @@ WESTERN_PAIR = (4705, "630-10", "bd7a55f726ca")
 JAY_BAY = (4860, "578-29", "47376d7d4eec")
 HOWARD_PANELS = (4911, "553-15", "34c2a9d10309")
 HOWARD_BAY = (4934, "578-17", "fa4bf2a5fe14")
+GREEN_PASSAGE = (4971, "558-22", "141ecfc4d55e")
 FRANKLIN_PLACE = (4944, "558-24", "12b3eab0c0ec")
 CLINTON_PORCH = (5242, "506-10", "df5f780339fc")
 KENWOOD_DECK = (4087, "693-23", "7f852033abd2")
@@ -438,6 +439,30 @@ def garden_grade(flights, name, vertices):
 
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
+    if key == GREEN_PASSAGE:
+        # The street porches set the height of the whole Green St row.
+        # The ground in Walk at the ends of the four rear stairs is
+        # lower than in the scan. Keep each landing and the full run.
+        if name == "rear left corner porch steps":
+            return fit_flight(vertices, 3.45, .2336, -.533), faces
+        if name == "rear right corner porch steps":
+            return fit_flight(vertices, 3.45, .1019, -.491), faces
+        if name in ("rear left porch steps", "rear right porch steps"):
+            # An extra rise in the two long flights keeps the treads
+            # about .61 ft apart. Keep the overlap with the porch.
+            left = name == "rear left porch steps"
+            low, high = vertices.min(axis=0), vertices.max(axis=0)
+            grade = -.634 if left else -.546
+            start = 30.1 if left else -30.6
+            end = high[1] if left else low[1]
+            steps = []
+            for i in range(1, 7):
+                edge = start + (end - start) * i / 6
+                a, b = (low[1], edge) if left else (edge, high[1])
+                top = 3.7 + (grade - 3.7) * i / 7
+                steps.append(build.box(low[0], high[0], a, b, low[2], top))
+            mesh = build.total(steps).to_mesh()
+            return mesh.vert_properties[:, :3], mesh.tri_verts
     if key == HOWARD_PANELS and name == "entry steps":
         # 65–67 Howard. The saved guess runs across the sidewalk.
         # Photo-0 shows a solid front screen. The reduced heights in
@@ -2287,7 +2312,7 @@ def pack(row, compact=False, fit_grid=False):
             v, f = thorndike_sash(name, v, f)
         elif site == THORNDIKE_RECESS:
             v, f = thorndike_entry(site, name, v, f)
-        elif site in (AUBURN_GABLE, HOWARD_PANELS, DANA_STEPS, PLEASANT_CENTER, SECKEL_CANOPY, WINDSOR_OVALS, THORNDIKE_FANS) or row in (4087, 4578, 4730):
+        elif site in (GREEN_PASSAGE, AUBURN_GABLE, HOWARD_PANELS, DANA_STEPS, PLEASANT_CENTER, SECKEL_CANOPY, WINDSOR_OVALS, THORNDIKE_FANS) or row in (4087, 4578, 4730):
             v, f = secondary_flight(site, name, v, f)
         elif laurel:
             v = laurel_grade(name, v)
