@@ -1,0 +1,9201 @@
+{
+ "address": "139-155 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17765,
+ "lot": "94-158",
+ "building_id": "691-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762870.9634847038,
+   2956613.2792390217
+  ],
+  "x_axis_deg": 141.6316976992182,
+  "z0_navd88_ft": 8.53016666666674
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5056.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:25:35 GMT",
+    "sha256": "2bb0e10bbf9e640d4845d1f08d3c586401de6957317e81a972d81cfad6efe32a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/5056.jpg",
+    "taken": "2015-03-24",
+    "server_date": "Wed, 24 Feb 2021 20:19:37 GMT",
+    "sha256": "b8fe3acdc35303952808b9fb5b3bfbd6f6c5a280c4aed3b7ce74a00c28c428ed"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5056",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bb1fac46ed71443ae7473f8589ac377afe6becf1",
+   "local_edits": false,
+   "fingerprint": "ea180ae61f02"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 16094,
+   "covered": 0.969,
+   "median_ft": 0.22,
+   "bias_ft": 0.01,
+   "within_1ft": 0.813,
+   "over_3ft": 0.094,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 16094,
+   "covered": 0.977,
+   "median_ft": 0.82,
+   "bias_ft": 0.52,
+   "within_1ft": 0.574,
+   "over_3ft": 0.112
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 20943,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 142,
+   "photo": 221,
+   "guess": 330
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -0.8788091890598938,
+    2.2951361961392953,
+    -2.6680190200944964,
+    -89.80067987274292,
+    163.32348997188706,
+    4.1710331062761945,
+    1296.077518243544
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.8360499643517527,
+   "renamed": {},
+   "eye_ft": 4.4,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.93,
+    "outline_after": 0.945,
+    "wire_before": 0.667,
+    "wire_after": 0.7
+   }
+  }
+ },
+ "spec": {
+  "title": "139-155 Brookline St",
+  "notes": [
+   "Main photo undated, on the City server 2019-05-25, with snow on the ground. Second photo taken 2015-03-24 and used only to check details by eye.",
+   "The laser of spring 2021 set every roof height, the rear monitor roof, the open courtyard in the middle, the penthouses and the roof decks.",
+   "The map outline covers the open courtyard at x -24 to 15, y -90 to 1. The laser reads bare ground there, so the model leaves it open."
+  ],
+  "unresolved": [
+   "Only the Valentine St wall, the brick Brookline St end of the narrow wing, the north side of the two-story block near Brookline St and its steep Brookline St front are in view. Windows on every other wall are guesses. A walk along Brookline St and into the yard would settle them.",
+   "Past the tenth bay of the Valentine St wall the photos show more tall windows but not their exact places. Bays 11 to 14 repeat the measured spacing.",
+   "On the yard side of the two-story block the first two bays are measured. The other eight repeat them.",
+   "A fence, hedge, tree and car hide the bottom of the ground floor windows of the two-story block. They are assumed to start about 3 ft up.",
+   "The fence, gate and hedge between the two street ends are not modeled.",
+   "The canopies in the yard come from laser points 8 to 10 ft up. Their posts are guesses, and they could be small enclosed entries. The doors under them are unknown.",
+   "The rear monitor roof probably has windows on its sides, which no photo shows.",
+   "The laser has scattered points at 8 ft just outside the yard side of the two-story block, x -65 to -54, and at 14 to 15 ft over the Valentine St sidewalk, x 6 to 18 and x 37 to 41. They look like the hedge and street trees in the photo, so nothing was modeled there.",
+   "Points at about 30 to 31 ft beside the decks look like railings and furniture. Only the rail lines are modeled, and their exact runs are partly guessed. How people reach the decks is a guess.",
+   "No back door to any wing is in view, so the ways out there are unknown.",
+   "The laser gives the sizes of the roof equipment but not what it is.",
+   "Window units over 6 ft wide are real: each is a pair of sashes in one frame filling its bay.",
+   "Two tall enclosures on the west wing roof, at y -24 to -18 and y -55 to -49, are drawn as screens with open tops, because about 4 in 10 laser points inside them reach the roof. Whether the sides are solid or slatted, and where the cross beams run, are guesses. An aerial view would settle it. The other two enclosures there are drawn solid, though some laser points also pass through the one nearer the courtyard.",
+   "At the inner corner over Valentine St the laser shows a flat raised deck, a line 3 ft above its edges and an open frame 8 ft above it. The main photo shows the tan and white frame. Its posts, the railing pattern and the rail on the rear side are guesses.",
+   "Laser points near that frame, at 19 ft around x 49, y 108 and at 24 to 26 ft around x 51, y 108, could be furniture, a sunshade or ducts like the round one in the photo. They are not modeled.",
+   "The two round vents on the Valentine St wing come from the laser. The main photo shows the cap of the one near x 18. Their pipes and the small pipe beside each are approximate.",
+   "The open frame and the round vent sit where the laser has them. In the main photo they appear about 1 ft lower and 1.5 ft farther left than the model draws them, probably because the camera fit is weaker at the far left of the picture."
+  ],
+  "corners": {
+   "A.fl": [
+    -63.8,
+    43.6,
+    15.0
+   ],
+   "A.fr": [
+    -63.8,
+    -124.1,
+    15.0
+   ],
+   "A.bl": [
+    35.2,
+    43.6,
+    15.1
+   ],
+   "A.br": [
+    35.2,
+    -124.1,
+    15.0
+   ],
+   "A.r0": [
+    -14.3,
+    -107.3,
+    21.4
+   ],
+   "A.r1": [
+    -14.3,
+    26.8,
+    21.4
+   ],
+   "B.fl": [
+    -64.8,
+    124.5,
+    15.6
+   ],
+   "B.fr": [
+    -64.8,
+    92.2,
+    15.6
+   ],
+   "B.bl": [
+    20.9,
+    124.5,
+    15.6
+   ],
+   "B.br": [
+    20.9,
+    92.2,
+    15.6
+   ],
+   "C.fl": [
+    20.9,
+    114.8,
+    15.4
+   ],
+   "C.fr": [
+    20.9,
+    92.2,
+    15.4
+   ],
+   "C.bl": [
+    78.1,
+    114.8,
+    16.0
+   ],
+   "C.br": [
+    78.1,
+    92.2,
+    16.0
+   ],
+   "C.r0": [
+    53.1,
+    92.2,
+    17.6
+   ],
+   "C.r1": [
+    53.1,
+    114.8,
+    17.6
+   ],
+   "D.fl": [
+    20.9,
+    124.5,
+    15.6
+   ],
+   "D.fr": [
+    20.9,
+    114.8,
+    16.4
+   ],
+   "D.bl": [
+    78.1,
+    124.5,
+    15.6
+   ],
+   "D.br": [
+    78.1,
+    114.8,
+    16.4
+   ],
+   "E.fl": [
+    49.5,
+    92.2,
+    20.9
+   ],
+   "E.fr": [
+    49.5,
+    -2.2,
+    20.9
+   ],
+   "E.bl": [
+    63.8,
+    92.2,
+    20.9
+   ],
+   "E.br": [
+    63.8,
+    -2.2,
+    20.9
+   ],
+   "F.fl": [
+    63.8,
+    92.2,
+    16.2
+   ],
+   "F.fr": [
+    63.8,
+    -2.2,
+    16.2
+   ],
+   "F.bl": [
+    78.1,
+    92.2,
+    15.6
+   ],
+   "F.br": [
+    78.1,
+    -2.2,
+    15.6
+   ],
+   "d1.fl": [
+    -45.8,
+    -101.9,
+    22.9
+   ],
+   "d1.fr": [
+    -45.8,
+    -118.1,
+    19.1
+   ],
+   "d1.bl": [
+    20.8,
+    -101.9,
+    22.9
+   ],
+   "d1.br": [
+    20.8,
+    -118.1,
+    19.1
+   ],
+   "d1.r0": [
+    -45.8,
+    -105.5,
+    24.3
+   ],
+   "d1.r1": [
+    20.8,
+    -105.5,
+    24.3
+   ],
+   "d2.fl": [
+    -63.6,
+    -63.6,
+    20.7
+   ],
+   "d2.fr": [
+    -63.6,
+    -101.9,
+    20.8
+   ],
+   "d2.bl": [
+    -50.2,
+    -63.6,
+    20.7
+   ],
+   "d2.br": [
+    -50.2,
+    -101.9,
+    20.8
+   ],
+   "d3.fl": [
+    71.5,
+    116.6,
+    18.8
+   ],
+   "d3.fr": [
+    71.5,
+    110.0,
+    18.8
+   ],
+   "d3.bl": [
+    74.7,
+    116.6,
+    19.7
+   ],
+   "d3.br": [
+    74.7,
+    110.0,
+    19.7
+   ],
+   "d4.fl": [
+    -35.4,
+    -32.9,
+    23.1
+   ],
+   "d4.fr": [
+    -35.4,
+    -40.3,
+    23.1
+   ],
+   "d4.bl": [
+    -29.2,
+    -32.9,
+    23.1
+   ],
+   "d4.br": [
+    -29.2,
+    -40.3,
+    23.1
+   ],
+   "c5.fl": [
+    70.4,
+    77.7,
+    19.3
+   ],
+   "c5.fr": [
+    70.4,
+    74.4,
+    19.3
+   ],
+   "c5.bl": [
+    73.9,
+    77.7,
+    19.3
+   ],
+   "c5.br": [
+    73.9,
+    74.4,
+    19.3
+   ],
+   "c6.fl": [
+    -36.2,
+    99.5,
+    19.1
+   ],
+   "c6.fr": [
+    -36.2,
+    96.5,
+    19.1
+   ],
+   "c6.bl": [
+    -32.3,
+    99.5,
+    19.1
+   ],
+   "c6.br": [
+    -32.3,
+    96.5,
+    19.1
+   ],
+   "d7.fl": [
+    2.4,
+    -95.9,
+    23.5
+   ],
+   "d7.fr": [
+    2.4,
+    -102.7,
+    23.5
+   ],
+   "d7.bl": [
+    6.6,
+    -95.9,
+    23.5
+   ],
+   "d7.br": [
+    6.6,
+    -102.7,
+    23.5
+   ],
+   "c8.fl": [
+    -11.2,
+    -97.1,
+    24.1
+   ],
+   "c8.fr": [
+    -11.2,
+    -101.9,
+    24.1
+   ],
+   "c8.bl": [
+    -9.8,
+    -97.1,
+    24.1
+   ],
+   "c8.br": [
+    -9.8,
+    -101.9,
+    24.1
+   ],
+   "d9.fl": [
+    -30.8,
+    -90.0,
+    22.7
+   ],
+   "d9.fr": [
+    -30.8,
+    -93.7,
+    22.8
+   ],
+   "d9.bl": [
+    -27.4,
+    -90.0,
+    22.7
+   ],
+   "d9.br": [
+    -27.4,
+    -93.7,
+    22.8
+   ],
+   "d10.fl": [
+    15.5,
+    -27.3,
+    23.0
+   ],
+   "d10.fr": [
+    15.5,
+    -30.6,
+    23.0
+   ],
+   "d10.bl": [
+    19.0,
+    -27.3,
+    23.0
+   ],
+   "d10.br": [
+    19.0,
+    -30.6,
+    23.0
+   ],
+   "c11.fl": [
+    -28.0,
+    -45.0,
+    24.3
+   ],
+   "c11.fr": [
+    -28.0,
+    -49.2,
+    24.3
+   ],
+   "c11.bl": [
+    -23.8,
+    -45.0,
+    24.3
+   ],
+   "c11.br": [
+    -23.8,
+    -49.2,
+    24.3
+   ],
+   "c12.fl": [
+    -47.0,
+    -43.1,
+    24.1
+   ],
+   "c12.fr": [
+    -47.0,
+    -47.6,
+    24.1
+   ],
+   "c12.bl": [
+    -45.5,
+    -43.1,
+    24.1
+   ],
+   "c12.br": [
+    -45.5,
+    -47.6,
+    24.1
+   ],
+   "c13.fl": [
+    -47.6,
+    -11.4,
+    23.8
+   ],
+   "c13.fr": [
+    -47.6,
+    -13.6,
+    23.8
+   ],
+   "c13.bl": [
+    -45.9,
+    -11.4,
+    23.8
+   ],
+   "c13.br": [
+    -45.9,
+    -13.6,
+    23.8
+   ],
+   "c14.fl": [
+    -35.8,
+    -82.6,
+    24.3
+   ],
+   "c14.fr": [
+    -35.8,
+    -85.8,
+    24.3
+   ],
+   "c14.bl": [
+    -31.3,
+    -82.6,
+    24.3
+   ],
+   "c14.br": [
+    -31.3,
+    -85.8,
+    24.3
+   ],
+   "c15.fl": [
+    -29.3,
+    -12.7,
+    24.6
+   ],
+   "c15.fr": [
+    -29.3,
+    -16.4,
+    24.6
+   ],
+   "c15.bl": [
+    -23.9,
+    -12.7,
+    24.6
+   ],
+   "c15.br": [
+    -23.9,
+    -16.4,
+    24.6
+   ],
+   "d16.fl": [
+    -41.0,
+    -8.8,
+    24.6
+   ],
+   "d16.fr": [
+    -41.0,
+    -15.6,
+    23.6
+   ],
+   "d16.bl": [
+    -36.4,
+    -8.8,
+    24.6
+   ],
+   "d16.br": [
+    -36.4,
+    -15.6,
+    23.6
+   ],
+   "c17.fl": [
+    -42.6,
+    -39.3,
+    24.2
+   ],
+   "c17.fr": [
+    -42.6,
+    -40.6,
+    24.2
+   ],
+   "c17.bl": [
+    -37.1,
+    -39.3,
+    24.2
+   ],
+   "c17.br": [
+    -37.1,
+    -40.6,
+    24.2
+   ],
+   "c18.fl": [
+    31.0,
+    40.0,
+    27.5
+   ],
+   "c18.fr": [
+    31.0,
+    36.9,
+    27.5
+   ],
+   "c18.bl": [
+    35.4,
+    40.0,
+    27.5
+   ],
+   "c18.br": [
+    35.4,
+    36.9,
+    27.5
+   ],
+   "c19.fl": [
+    -18.3,
+    -100.6,
+    23.6
+   ],
+   "c19.fr": [
+    -18.3,
+    -103.4,
+    23.6
+   ],
+   "c19.bl": [
+    -15.9,
+    -100.6,
+    23.6
+   ],
+   "c19.br": [
+    -15.9,
+    -103.4,
+    23.6
+   ],
+   "c20.fl": [
+    68.3,
+    0.5,
+    18.1
+   ],
+   "c20.fr": [
+    68.3,
+    -1.6,
+    18.1
+   ],
+   "c20.bl": [
+    72.0,
+    0.5,
+    18.1
+   ],
+   "c20.br": [
+    72.0,
+    -1.6,
+    18.1
+   ],
+   "c21.fl": [
+    16.7,
+    -79.7,
+    23.7
+   ],
+   "c21.fr": [
+    16.7,
+    -82.0,
+    23.7
+   ],
+   "c21.bl": [
+    19.0,
+    -79.7,
+    23.7
+   ],
+   "c21.br": [
+    19.0,
+    -82.0,
+    23.7
+   ],
+   "c22.fl": [
+    -3.1,
+    22.6,
+    36.1
+   ],
+   "c22.fr": [
+    -3.1,
+    20.2,
+    36.1
+   ],
+   "c22.bl": [
+    1.2,
+    22.6,
+    36.1
+   ],
+   "c22.br": [
+    1.2,
+    20.2,
+    36.1
+   ],
+   "c23.fl": [
+    -25.1,
+    -95.8,
+    23.7
+   ],
+   "c23.fr": [
+    -25.1,
+    -99.0,
+    23.7
+   ],
+   "c23.bl": [
+    -22.6,
+    -95.8,
+    23.7
+   ],
+   "c23.br": [
+    -22.6,
+    -99.0,
+    23.7
+   ],
+   "c24.fl": [
+    73.4,
+    8.9,
+    18.4
+   ],
+   "c24.fr": [
+    73.4,
+    5.2,
+    18.4
+   ],
+   "c24.bl": [
+    76.3,
+    8.9,
+    18.4
+   ],
+   "c24.br": [
+    76.3,
+    5.2,
+    18.4
+   ],
+   "c25.fl": [
+    72.4,
+    106.9,
+    18.3
+   ],
+   "c25.fr": [
+    72.4,
+    104.1,
+    18.3
+   ],
+   "c25.bl": [
+    75.1,
+    106.9,
+    18.3
+   ],
+   "c25.br": [
+    75.1,
+    104.1,
+    18.3
+   ],
+   "c26.fl": [
+    53.9,
+    120.9,
+    19.0
+   ],
+   "c26.fr": [
+    53.9,
+    118.0,
+    19.0
+   ],
+   "c26.bl": [
+    57.4,
+    120.9,
+    19.0
+   ],
+   "c26.br": [
+    57.4,
+    118.0,
+    19.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      956,
+      402,
+      -64.8,
+      124.6,
+      17.9
+     ],
+     [
+      944,
+      913,
+      -64.8,
+      124.6,
+      -0.3
+     ],
+     [
+      1270,
+      550,
+      -64.8,
+      92.4,
+      17.8
+     ],
+     [
+      1470,
+      496,
+      -64.2,
+      43.8,
+      30.1
+     ],
+     [
+      1554,
+      573,
+      -64.2,
+      1.5,
+      29.8
+     ],
+     [
+      1373,
+      475,
+      -53.4,
+      30.7,
+      36.2
+     ]
+    ],
+    "edges": [
+     [
+      956,
+      418,
+      944,
+      905,
+      -64.8,
+      124.6
+     ],
+     [
+      1270,
+      566,
+      1272,
+      763,
+      -64.8,
+      92.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "valentine",
+    "area": [
+     -64.74,
+     78,
+     92.4,
+     124.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.094,
+       27.05
+      ],
+      [
+       0,
+       0.094,
+       6.66
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     [
+      34.5,
+      56.1
+     ],
+     [
+      49.4,
+      56.1
+     ],
+     [
+      49.4,
+      21.7
+     ],
+     [
+      35.4,
+      21.7
+     ],
+     [
+      35.4,
+      -1.9
+     ],
+     [
+      78,
+      -1.9
+     ],
+     [
+      78,
+      117
+     ],
+     [
+      34.5,
+      117
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.07,
+       0,
+       12.8
+      ],
+      [
+       -0.07,
+       0,
+       20.7
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "monitor",
+    "area": [
+     49.2,
+     63.6,
+     0.5,
+     92.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.07,
+       0,
+       17.4
+      ],
+      [
+       -0.07,
+       0,
+       25.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 15,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -63.9,
+     35.4,
+     1.3,
+     43.5
+    ],
+    "top": 27.5,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west",
+    "area": [
+     -63.6,
+     -24,
+     -124,
+     1.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.44,
+       0,
+       41.24
+      ],
+      [
+       0,
+       0.9,
+       124.5
+      ],
+      [
+       0,
+       0,
+       21.25
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "south",
+    "area": [
+     -46,
+     16,
+     -124,
+     -90.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.9,
+       124.5
+      ],
+      [
+       0,
+       0,
+       21.4
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "east",
+    "area": [
+     15,
+     35.4,
+     -124,
+     1.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.48,
+       0,
+       30.3
+      ],
+      [
+       0,
+       0.9,
+       124.5
+      ],
+      [
+       0,
+       0,
+       20.8
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "east low",
+    "area": [
+     31,
+     35.4,
+     -122,
+     1.4
+    ],
+    "top": 15.1,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "raised front",
+    "area": [
+     -63.6,
+     -44,
+     -104,
+     -63.6
+    ],
+    "top": 21.1,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "raised front parapet",
+    "area": [
+     -63.6,
+     -62.8,
+     -104,
+     -63.6
+    ],
+    "z": [
+     20.5,
+     22.5
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 1",
+    "area": [
+     -55.8,
+     -53.4,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 2",
+    "area": [
+     -46.5,
+     -44.2,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 3",
+    "area": [
+     -37.6,
+     -34.9,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 4",
+    "area": [
+     -28.3,
+     -25.6,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 5",
+    "area": [
+     -18.8,
+     -16.5,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 6",
+    "area": [
+     -10.4,
+     -7.4,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 7",
+    "area": [
+     -1.0,
+     2.0,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 8",
+    "area": [
+     8.4,
+     11.1,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 9",
+    "area": [
+     17.0,
+     19.6,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 10",
+    "area": [
+     26.25,
+     28.85,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 11",
+    "area": [
+     35.5,
+     38.1,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 12",
+    "area": [
+     44.75,
+     47.35,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 13",
+    "area": [
+     54.0,
+     56.6,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 14",
+    "area": [
+     63.25,
+     65.85,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine pier 15",
+    "area": [
+     72.5,
+     78,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     14.75
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 1",
+    "area": [
+     -62.7,
+     -55.8,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 1-1",
+    "area": [
+     -62.7,
+     -55.8,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 1-2",
+    "area": [
+     -62.7,
+     -55.8,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 1-3",
+    "area": [
+     -62.7,
+     -55.8,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 2",
+    "area": [
+     -53.4,
+     -46.5,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 2-1",
+    "area": [
+     -53.4,
+     -46.5,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 2-2",
+    "area": [
+     -53.4,
+     -46.5,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 2-3",
+    "area": [
+     -53.4,
+     -46.5,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 3",
+    "area": [
+     -44.2,
+     -37.6,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 3-1",
+    "area": [
+     -44.2,
+     -37.6,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 3-2",
+    "area": [
+     -44.2,
+     -37.6,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 3-3",
+    "area": [
+     -44.2,
+     -37.6,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 4",
+    "area": [
+     -34.9,
+     -28.3,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 4-1",
+    "area": [
+     -34.9,
+     -28.3,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 4-2",
+    "area": [
+     -34.9,
+     -28.3,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 4-3",
+    "area": [
+     -34.9,
+     -28.3,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 5-1",
+    "area": [
+     -25.6,
+     -18.8,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 5-2",
+    "area": [
+     -25.6,
+     -18.8,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 5-3",
+    "area": [
+     -25.6,
+     -18.8,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 6",
+    "area": [
+     -16.5,
+     -10.4,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 6-1",
+    "area": [
+     -16.5,
+     -10.4,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 6-2",
+    "area": [
+     -16.5,
+     -10.4,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 6-3",
+    "area": [
+     -16.5,
+     -10.4,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 7",
+    "area": [
+     -7.4,
+     -1.0,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 7-1",
+    "area": [
+     -7.4,
+     -1.0,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 7-2",
+    "area": [
+     -7.4,
+     -1.0,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 7-3",
+    "area": [
+     -7.4,
+     -1.0,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 8-1",
+    "area": [
+     2.0,
+     8.4,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 8-2",
+    "area": [
+     2.0,
+     8.4,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 8-3",
+    "area": [
+     2.0,
+     8.4,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 9",
+    "area": [
+     11.1,
+     17.0,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 9-1",
+    "area": [
+     11.1,
+     17.0,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 9-2",
+    "area": [
+     11.1,
+     17.0,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 9-3",
+    "area": [
+     11.1,
+     17.0,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 10-1",
+    "area": [
+     19.6,
+     26.25,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 10-2",
+    "area": [
+     19.6,
+     26.25,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 10-3",
+    "area": [
+     19.6,
+     26.25,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 11",
+    "area": [
+     28.85,
+     35.5,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 11-1",
+    "area": [
+     28.85,
+     35.5,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 11-2",
+    "area": [
+     28.85,
+     35.5,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 11-3",
+    "area": [
+     28.85,
+     35.5,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 12",
+    "area": [
+     38.1,
+     44.75,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 12-1",
+    "area": [
+     38.1,
+     44.75,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 12-2",
+    "area": [
+     38.1,
+     44.75,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 12-3",
+    "area": [
+     38.1,
+     44.75,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 13",
+    "area": [
+     47.35,
+     54.0,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 13-1",
+    "area": [
+     47.35,
+     54.0,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 13-2",
+    "area": [
+     47.35,
+     54.0,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 13-3",
+    "area": [
+     47.35,
+     54.0,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 14",
+    "area": [
+     56.6,
+     63.25,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 14-1",
+    "area": [
+     56.6,
+     63.25,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 14-2",
+    "area": [
+     56.6,
+     63.25,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 14-3",
+    "area": [
+     56.6,
+     63.25,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine sill 15",
+    "area": [
+     65.85,
+     72.5,
+     124.05,
+     124.63000000000001
+    ],
+    "z": [
+     2.55,
+     2.95
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 15-1",
+    "area": [
+     65.85,
+     72.5,
+     124.05,
+     124.35
+    ],
+    "z": [
+     13.6,
+     13.799999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 15-2",
+    "area": [
+     65.85,
+     72.5,
+     124.05,
+     124.45
+    ],
+    "z": [
+     13.95,
+     14.149999999999999
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine corbel 15-3",
+    "area": [
+     65.85,
+     72.5,
+     124.05,
+     124.55
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "valentine frieze",
+    "area": [
+     -62.7,
+     78,
+     124.05,
+     124.65
+    ],
+    "z": [
+     14.6,
+     15.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine gutter",
+    "area": [
+     -63.8,
+     78,
+     124.60000000000001,
+     125.2
+    ],
+    "z": [
+     14.75,
+     15.25
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine spout 1",
+    "area": [
+     -36.45,
+     -35.95,
+     124.60000000000001,
+     125.05000000000001
+    ],
+    "z": [
+     11.5,
+     14.8
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine spout 2",
+    "area": [
+     -8.95,
+     -8.45,
+     124.60000000000001,
+     125.05000000000001
+    ],
+    "z": [
+     11.5,
+     14.8
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick return",
+    "area": [
+     -64.8,
+     -62.72,
+     124.05,
+     124.65
+    ],
+    "z": [
+     "ground",
+     17.4
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end pier left",
+    "area": [
+     -64.8,
+     -63.8,
+     122.9,
+     124.65
+    ],
+    "z": [
+     14,
+     17.45
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end pier left cap",
+    "area": [
+     -64.92,
+     -63.68,
+     122.9,
+     124.65
+    ],
+    "z": [
+     17.45,
+     17.9
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end level left",
+    "area": [
+     -64.8,
+     -63.8,
+     116.3,
+     122.9
+    ],
+    "z": [
+     14,
+     16.75
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end level left cap",
+    "area": [
+     -64.92,
+     -63.68,
+     116.3,
+     122.9
+    ],
+    "z": [
+     16.75,
+     17.2
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end step",
+    "area": [
+     -64.8,
+     -63.8,
+     114.6,
+     116.3
+    ],
+    "z": [
+     14,
+     17.45
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end step cap",
+    "area": [
+     -64.92,
+     -63.68,
+     114.6,
+     116.3
+    ],
+    "z": [
+     17.45,
+     17.9
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "end slope left",
+    "area": [
+     -64.8,
+     -63.8,
+     108.6,
+     114.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.21666666666666679,
+       42.28000000000001
+      ]
+     ]
+    },
+    "base": 14,
+    "material": "brick",
+    "roof": "coping",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "end slope left cap",
+    "area": [
+     -64.92,
+     -63.68,
+     108.6,
+     114.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.21666666666666679,
+       42.73000000000001
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "end slope right",
+    "area": [
+     -64.8,
+     -63.8,
+     100.77,
+     108.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1787994891443166,
+       -0.667624521072782
+      ]
+     ]
+    },
+    "base": 14,
+    "material": "brick",
+    "roof": "coping",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "end slope right cap",
+    "area": [
+     -64.92,
+     -63.68,
+     100.77,
+     108.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1787994891443166,
+       -0.21762452107278207
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end level right",
+    "area": [
+     -64.8,
+     -63.8,
+     94.6,
+     100.8
+    ],
+    "z": [
+     14,
+     16.900000000000002
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end level right cap",
+    "area": [
+     -64.92,
+     -63.68,
+     94.6,
+     100.8
+    ],
+    "z": [
+     16.900000000000002,
+     17.35
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end pier right",
+    "area": [
+     -64.8,
+     -63.8,
+     92.4,
+     94.6
+    ],
+    "z": [
+     14,
+     17.45
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end pier right cap",
+    "area": [
+     -64.92,
+     -63.68,
+     92.4,
+     94.6
+    ],
+    "z": [
+     17.45,
+     17.9
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end pier left return",
+    "area": [
+     -63.82,
+     -62.72,
+     122.9,
+     124.65
+    ],
+    "z": [
+     14,
+     17.45
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end pier left return cap",
+    "area": [
+     -63.699999999999996,
+     -62.6,
+     122.8,
+     124.77000000000001
+    ],
+    "z": [
+     17.45,
+     17.9
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end stone base",
+    "area": [
+     -64.92,
+     -64.6,
+     92.4,
+     117.3
+    ],
+    "z": [
+     -1,
+     0.05
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end stone base left",
+    "area": [
+     -64.92,
+     -64.6,
+     120.7,
+     124.75
+    ],
+    "z": [
+     -1,
+     0.05
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel top",
+    "area": [
+     -64.88,
+     -64.6,
+     99.8,
+     117.4
+    ],
+    "z": [
+     14.55,
+     14.75
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel bottom",
+    "area": [
+     -64.88,
+     -64.6,
+     99.8,
+     117.4
+    ],
+    "z": [
+     11.95,
+     12.15
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel left",
+    "area": [
+     -64.88,
+     -64.6,
+     117.2,
+     117.4
+    ],
+    "z": [
+     12.15,
+     14.55
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick panel right",
+    "area": [
+     -64.88,
+     -64.6,
+     99.8,
+     100
+    ],
+    "z": [
+     12.15,
+     14.55
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "brick end window",
+    "wall": "front",
+    "at": -64.74,
+    "snap": false,
+    "px": [
+     "photo-0",
+     1234.5,
+     587.9,
+     1251.9,
+     671.4
+    ],
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick end lintel",
+    "area": [
+     -64.9,
+     -64.6,
+     94.9,
+     97.95
+    ],
+    "z": [
+     14.8,
+     15.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick end sill",
+    "area": [
+     -64.95,
+     -64.6,
+     95.0,
+     97.8
+    ],
+    "z": [
+     10.3,
+     10.55
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "brick end door",
+    "wall": "front",
+    "at": -64.74,
+    "snap": false,
+    "px": [
+     "photo-0",
+     1005.6,
+     705.0,
+     1049.7,
+     891.9
+    ],
+    "glass_from": 0.26,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick end lamp",
+    "area": [
+     -65.4,
+     -64.7,
+     118.75,
+     119.45
+    ],
+    "z": [
+     7.6,
+     8.35
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 1 upper",
+    "wall": "left",
+    "at": 124.25,
+    "px": [
+     "photo-0",
+     764.2,
+     555.6,
+     898.4,
+     708.2
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 1 lower",
+    "wall": "left",
+    "at": 124.25,
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "px": [
+     "photo-0",
+     760.3,
+     709.2,
+     898.4,
+     807.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 3 upper",
+    "wall": "left",
+    "at": 124.25,
+    "px": [
+     "photo-0",
+     482.0,
+     588.4,
+     563.0,
+     712.2
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 3 lower",
+    "wall": "left",
+    "at": 124.25,
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "px": [
+     "photo-0",
+     475.0,
+     710.2,
+     560.5,
+     793.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 4 upper",
+    "wall": "left",
+    "at": 124.25,
+    "px": [
+     "photo-0",
+     376.2,
+     599.4,
+     443.7,
+     713.7
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 4 lower",
+    "wall": "left",
+    "at": 124.25,
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "px": [
+     "photo-0",
+     370.2,
+     714.2,
+     437.3,
+     789.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 6 upper",
+    "wall": "left",
+    "at": 124.25,
+    "px": [
+     "photo-0",
+     211.2,
+     619.2,
+     253.4,
+     719.1
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 6 lower",
+    "wall": "left",
+    "at": 124.25,
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "px": [
+     "photo-0",
+     203.7,
+     718.6,
+     248.5,
+     780.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 7 upper",
+    "wall": "left",
+    "at": 124.25,
+    "px": [
+     "photo-0",
+     144.1,
+     626.7,
+     180.9,
+     719.6
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 7 lower",
+    "wall": "left",
+    "at": 124.25,
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "box": [
+     -7.3,
+     -0.9,
+     2.95,
+     6.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 9 upper",
+    "wall": "left",
+    "at": 124.25,
+    "px": [
+     "photo-0",
+     35.8,
+     640.1,
+     61.1,
+     721.1
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 9 lower",
+    "wall": "left",
+    "at": 124.25,
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "box": [
+     11.1,
+     17,
+     2.95,
+     6.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 11 upper",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     28.85,
+     35.5,
+     6.65,
+     12.5
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 11 lower",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     28.85,
+     35.5,
+     2.95,
+     6.6
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 12 upper",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     38.1,
+     44.75,
+     6.65,
+     12.5
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 12 lower",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     38.1,
+     44.75,
+     2.95,
+     6.6
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 13 upper",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     47.35,
+     54.0,
+     6.65,
+     12.5
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 13 lower",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     47.35,
+     54.0,
+     2.95,
+     6.6
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 14 upper",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     56.6,
+     63.25,
+     6.65,
+     12.5
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "valentine window 14 lower",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     56.6,
+     63.25,
+     2.95,
+     6.6
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "valentine door 5",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     -24.3,
+     -21.0,
+     0.1,
+     6.9
+    ],
+    "glass_from": 0.35,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine lamp 5",
+    "area": [
+     -23.65,
+     -23.049999999999997,
+     124.15,
+     124.9
+    ],
+    "z": [
+     7.3,
+     7.95
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "valentine door 8",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     3.4,
+     6.5,
+     0.1,
+     6.75
+    ],
+    "glass_from": 0.35,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine lamp 8",
+    "area": [
+     3.95,
+     4.55,
+     124.15,
+     124.9
+    ],
+    "z": [
+     7.3,
+     7.95
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "valentine door 10",
+    "wall": "left",
+    "at": 124.25,
+    "box": [
+     20.5,
+     23.6,
+     0.1,
+     6.75
+    ],
+    "glass_from": 0.35,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "valentine lamp 10",
+    "area": [
+     21.049999999999997,
+     21.65,
+     124.15,
+     124.9
+    ],
+    "z": [
+     7.3,
+     7.95
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier 1",
+    "area": [
+     -64.2,
+     -63.699999999999996,
+     39.6,
+     43.8
+    ],
+    "z": [
+     "ground",
+     28.6
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier 2",
+    "area": [
+     -64.2,
+     -63.699999999999996,
+     30.9,
+     33.1
+    ],
+    "z": [
+     "ground",
+     28.6
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier 3",
+    "area": [
+     -64.2,
+     -63.699999999999996,
+     21.9,
+     24.0
+    ],
+    "z": [
+     "ground",
+     28.6
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier 4",
+    "area": [
+     -64.2,
+     -63.699999999999996,
+     12.6,
+     14.6
+    ],
+    "z": [
+     "ground",
+     28.6
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier 5",
+    "area": [
+     -64.2,
+     -63.699999999999996,
+     1.3,
+     5.7
+    ],
+    "z": [
+     "ground",
+     28.6
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front top band",
+    "area": [
+     -64.17,
+     -63.699999999999996,
+     1.3,
+     43.8
+    ],
+    "z": [
+     26.5,
+     28.6
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier left",
+    "area": [
+     -64.2,
+     -63.2,
+     41,
+     43.8
+    ],
+    "z": [
+     27,
+     29.900000000000002
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier left cap",
+    "area": [
+     -64.32000000000001,
+     -63.080000000000005,
+     41,
+     43.8
+    ],
+    "z": [
+     29.900000000000002,
+     30.3
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main parapet level left",
+    "area": [
+     -64.2,
+     -63.2,
+     33,
+     41
+    ],
+    "z": [
+     27,
+     29.05
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main parapet level left cap",
+    "area": [
+     -64.32000000000001,
+     -63.080000000000005,
+     33,
+     41
+    ],
+    "z": [
+     29.05,
+     29.45
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "main parapet slope left",
+    "area": [
+     -64.2,
+     -63.2,
+     22.6,
+     33
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.14423076923076925,
+       33.809615384615384
+      ]
+     ]
+    },
+    "base": 27,
+    "material": "brick",
+    "roof": "coping",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "main parapet slope left cap",
+    "area": [
+     -64.32000000000001,
+     -63.080000000000005,
+     22.6,
+     33
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.14423076923076925,
+       34.20961538461538
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "main parapet slope right",
+    "area": [
+     -64.2,
+     -63.2,
+     11.8,
+     22.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.14814814814814795,
+       27.201851851851856
+      ]
+     ]
+    },
+    "base": 27,
+    "material": "brick",
+    "roof": "coping",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "main parapet slope right cap",
+    "area": [
+     -64.32000000000001,
+     -63.080000000000005,
+     11.8,
+     22.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.14814814814814795,
+       27.601851851851855
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main parapet level right",
+    "area": [
+     -64.2,
+     -63.2,
+     4.7,
+     11.8
+    ],
+    "z": [
+     27,
+     28.950000000000003
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main parapet level right cap",
+    "area": [
+     -64.32000000000001,
+     -63.080000000000005,
+     4.7,
+     11.8
+    ],
+    "z": [
+     28.950000000000003,
+     29.35
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier right",
+    "area": [
+     -64.2,
+     -63.2,
+     1.3,
+     4.7
+    ],
+    "z": [
+     27,
+     29.700000000000003
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier right cap",
+    "area": [
+     -64.32000000000001,
+     -63.080000000000005,
+     1.3,
+     4.7
+    ],
+    "z": [
+     29.700000000000003,
+     30.1
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier return",
+    "area": [
+     -63.220000000000006,
+     -61.4,
+     42.2,
+     43.8
+    ],
+    "z": [
+     27,
+     29.9
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front pier return cap",
+    "area": [
+     -63.1,
+     -61.3,
+     42.1,
+     43.9
+    ],
+    "z": [
+     29.9,
+     30.3
+    ],
+    "material": "coping",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 2-1",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     33.449999999999996,
+     39.35,
+     16.2,
+     25.0
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 2-1",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     33.449999999999996,
+     39.35
+    ],
+    "z": [
+     25.0,
+     25.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 1-1",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     33.449999999999996,
+     39.35,
+     3.0,
+     12.95
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 1-1",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     33.449999999999996,
+     39.35
+    ],
+    "z": [
+     12.95,
+     13.649999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front sill 2-1",
+    "area": [
+     -64.1,
+     -63.699999999999996,
+     33.449999999999996,
+     39.35
+    ],
+    "z": [
+     15.9,
+     16.18
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 2-2",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     24.45,
+     30.349999999999998,
+     16.2,
+     25.0
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 2-2",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     24.45,
+     30.349999999999998
+    ],
+    "z": [
+     25.0,
+     25.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 1-2",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     24.45,
+     30.349999999999998,
+     3.0,
+     12.95
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 1-2",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     24.45,
+     30.349999999999998
+    ],
+    "z": [
+     12.95,
+     13.649999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front sill 2-2",
+    "area": [
+     -64.1,
+     -63.699999999999996,
+     24.45,
+     30.349999999999998
+    ],
+    "z": [
+     15.9,
+     16.18
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 2-3",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     15.350000000000001,
+     21.25,
+     16.2,
+     25.0
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 2-3",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     15.350000000000001,
+     21.25
+    ],
+    "z": [
+     25.0,
+     25.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 1-3",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     15.350000000000001,
+     21.25,
+     3.0,
+     12.95
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 1-3",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     15.350000000000001,
+     21.25
+    ],
+    "z": [
+     12.95,
+     13.649999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front sill 2-3",
+    "area": [
+     -64.1,
+     -63.699999999999996,
+     15.350000000000001,
+     21.25
+    ],
+    "z": [
+     15.9,
+     16.18
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 2-4",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     6.3999999999999995,
+     12.3,
+     16.2,
+     25.0
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 2-4",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     6.3999999999999995,
+     12.3
+    ],
+    "z": [
+     25.0,
+     25.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main front window 1-4",
+    "wall": "front",
+    "at": -63.9,
+    "box": [
+     6.3999999999999995,
+     12.3,
+     3.0,
+     12.95
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front lintel 1-4",
+    "area": [
+     -64.02,
+     -63.699999999999996,
+     6.3999999999999995,
+     12.3
+    ],
+    "z": [
+     12.95,
+     13.649999999999999
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main front sill 2-4",
+    "area": [
+     -64.1,
+     -63.699999999999996,
+     6.3999999999999995,
+     12.3
+    ],
+    "z": [
+     15.9,
+     16.18
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-1 top",
+    "wall": "left",
+    "at": 43.5,
+    "px": [
+     "photo-0",
+     1343.0,
+     563.7,
+     1429.2,
+     586.6
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-1",
+    "wall": "left",
+    "at": 43.5,
+    "px": [
+     "photo-0",
+     1344.1,
+     587.5,
+     1432.0,
+     658.8
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-1 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -61.4,
+     -54.25,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-1",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -61.4,
+     -54.25,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 1",
+    "area": [
+     -61.4,
+     -54.25,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-2 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -51.55,
+     -44.4,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-2",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -51.55,
+     -44.4,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-2 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -51.55,
+     -44.4,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-2",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -51.55,
+     -44.4,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 2",
+    "area": [
+     -51.55,
+     -44.4,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-3 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -41.7,
+     -34.550000000000004,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-3",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -41.7,
+     -34.550000000000004,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-3 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -41.7,
+     -34.550000000000004,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-3",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -41.7,
+     -34.550000000000004,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 3",
+    "area": [
+     -41.7,
+     -34.550000000000004,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-4 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -31.85,
+     -24.700000000000003,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-4",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -31.85,
+     -24.700000000000003,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-4 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -31.85,
+     -24.700000000000003,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-4",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -31.85,
+     -24.700000000000003,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 4",
+    "area": [
+     -31.85,
+     -24.700000000000003,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-5 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -22.0,
+     -14.85,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-5",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -22.0,
+     -14.85,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-5 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -22.0,
+     -14.85,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-5",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -22.0,
+     -14.85,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 5",
+    "area": [
+     -22.0,
+     -14.85,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-6 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -12.149999999999999,
+     -4.999999999999998,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-6",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -12.149999999999999,
+     -4.999999999999998,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-6 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -12.149999999999999,
+     -4.999999999999998,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-6",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -12.149999999999999,
+     -4.999999999999998,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 6",
+    "area": [
+     -12.149999999999999,
+     -4.999999999999998,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-7 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -2.3000000000000043,
+     4.849999999999996,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-7",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -2.3000000000000043,
+     4.849999999999996,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-7 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -2.3000000000000043,
+     4.849999999999996,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-7",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     -2.3000000000000043,
+     4.849999999999996,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 7",
+    "area": [
+     -2.3000000000000043,
+     4.849999999999996,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-8 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     7.550000000000004,
+     14.700000000000005,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-8",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     7.550000000000004,
+     14.700000000000005,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-8 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     7.550000000000004,
+     14.700000000000005,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-8",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     7.550000000000004,
+     14.700000000000005,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 8",
+    "area": [
+     7.550000000000004,
+     14.700000000000005,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-9 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     17.4,
+     24.549999999999997,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-9",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     17.4,
+     24.549999999999997,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-9 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     17.4,
+     24.549999999999997,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-9",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     17.4,
+     24.549999999999997,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 9",
+    "area": [
+     17.4,
+     24.549999999999997,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-10 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     27.249999999999993,
+     34.39999999999999,
+     22.55,
+     25.1
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 2-10",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     27.249999999999993,
+     34.39999999999999,
+     16.35,
+     22.5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-10 top",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     27.249999999999993,
+     34.39999999999999,
+     11.2,
+     13.0
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "main yard window 1-10",
+    "wall": "left",
+    "at": 43.5,
+    "box": [
+     27.249999999999993,
+     34.39999999999999,
+     3.0,
+     11.15
+    ],
+    "style": "casement",
+    "panes": 2,
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "trim": "none",
+    "post": 0.1,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard sill 10",
+    "area": [
+     27.249999999999993,
+     34.39999999999999,
+     43.4,
+     43.75
+    ],
+    "z": [
+     16.0,
+     16.33
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 1",
+    "area": [
+     -54.25,
+     -51.55,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 2",
+    "area": [
+     -44.4,
+     -41.699999999999996,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 3",
+    "area": [
+     -34.550000000000004,
+     -31.850000000000005,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 4",
+    "area": [
+     -24.700000000000003,
+     -22.000000000000004,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 5",
+    "area": [
+     -14.85,
+     -12.149999999999999,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 6",
+    "area": [
+     -4.999999999999998,
+     -2.299999999999998,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 7",
+    "area": [
+     4.849999999999996,
+     7.549999999999996,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 8",
+    "area": [
+     14.700000000000005,
+     17.400000000000006,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 9",
+    "area": [
+     24.549999999999997,
+     27.249999999999996,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard post 10",
+    "area": [
+     34.39999999999999,
+     35.4,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     25.6
+    ],
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "main yard top band",
+    "area": [
+     -61.4,
+     35.4,
+     43.3,
+     43.8
+    ],
+    "z": [
+     25.6,
+     27.0
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard gutter",
+    "area": [
+     -61.9,
+     35.4,
+     43.75,
+     44.3
+    ],
+    "z": [
+     26.9,
+     27.4
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard brick return",
+    "area": [
+     -64.2,
+     -61.4,
+     43.3,
+     43.8
+    ],
+    "z": [
+     "ground",
+     28
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "main yard downspout",
+    "area": [
+     -62.1,
+     -61.75,
+     43.75,
+     44.1
+    ],
+    "z": [
+     0.4,
+     27
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard canopy 1",
+    "area": [
+     -48,
+     -38.5,
+     43.4,
+     46.2
+    ],
+    "z": [
+     9.7,
+     10.2
+    ],
+    "material": "frame",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "yard canopy 1 posts",
+    "at": [
+     [
+      -47.7,
+      45.9
+     ],
+     [
+      -38.8,
+      45.9
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     0.6,
+     9.7
+    ],
+    "square": true,
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard canopy 2",
+    "area": [
+     -10,
+     -0.5,
+     43.4,
+     46.0
+    ],
+    "z": [
+     9.7,
+     10.2
+    ],
+    "material": "frame",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "yard canopy 2 posts",
+    "at": [
+     [
+      -9.7,
+      45.7
+     ],
+     [
+      -0.8,
+      45.7
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     0.6,
+     9.7
+    ],
+    "square": true,
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard canopy 3",
+    "area": [
+     23.5,
+     32.5,
+     43.4,
+     46.6
+    ],
+    "z": [
+     8.1,
+     8.6
+    ],
+    "material": "frame",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "yard canopy 3 posts",
+    "at": [
+     [
+      23.8,
+      46.3
+     ],
+     [
+      32.2,
+      46.3
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     0.6,
+     8.1
+    ],
+    "square": true,
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear canopy",
+    "area": [
+     32.3,
+     34.7,
+     70.2,
+     78.9
+    ],
+    "z": [
+     7.800000000000001,
+     8.3
+    ],
+    "material": "frame",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear canopy posts",
+    "at": [
+     [
+      32.5,
+      70.5
+     ],
+     [
+      32.5,
+      78.6
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     0.6,
+     7.800000000000001
+    ],
+    "square": true,
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wing canopy",
+    "area": [
+     13,
+     21.5,
+     90,
+     92.6
+    ],
+    "z": [
+     8.2,
+     8.7
+    ],
+    "material": "frame",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "wing canopy posts",
+    "at": [
+     [
+      13.3,
+      90.3
+     ],
+     [
+      21.2,
+      90.3
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     0.6,
+     8.2
+    ],
+    "square": true,
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "penthouse 1",
+    "area": [
+     -52.800000000000004,
+     -33.4,
+     15.9,
+     30.2
+    ],
+    "top": 36.1,
+    "base": 27,
+    "material": "yellow",
+    "roof": "roof",
+    "thick": 0.5,
+    "overhang": 0.45,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "penthouse 1 window 1",
+    "wall": "left",
+    "at": 30.2,
+    "box": [
+     -51.5,
+     -44.8,
+     28.5,
+     34.9
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     3
+    ],
+    "both": true,
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "penthouse 1 window 2",
+    "wall": "left",
+    "at": 30.2,
+    "box": [
+     -40.8,
+     -35.9,
+     28.5,
+     34.9
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     3
+    ],
+    "both": true,
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "penthouse 2",
+    "area": [
+     -15.6,
+     4.8,
+     15.9,
+     30.2
+    ],
+    "top": 36.1,
+    "base": 27,
+    "material": "yellow",
+    "roof": "roof",
+    "thick": 0.5,
+    "overhang": 0.45,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "penthouse 2 window 1",
+    "wall": "left",
+    "at": 30.2,
+    "box": [
+     -14.3,
+     -7.6,
+     28.5,
+     34.9
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     3
+    ],
+    "both": true,
+    "trim": "none",
+    "style": "casement",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "penthouse 2 window 2",
+    "wall": "left",
+    "at": 30.2,
+    "box": [
+     -3.6,
+     3.1,
+     28.5,
+     34.9
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     3
+    ],
+    "both": true,
+    "trim": "none",
+    "style": "casement",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "penthouse 3",
+    "area": [
+     13.9,
+     24.3,
+     15.9,
+     30.2
+    ],
+    "top": 36.1,
+    "base": 27,
+    "material": "yellow",
+    "roof": "roof",
+    "thick": 0.5,
+    "overhang": 0.45,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "penthouse 3 window 1",
+    "wall": "left",
+    "at": 30.2,
+    "box": [
+     15.6,
+     22.3,
+     28.5,
+     34.9
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     3
+    ],
+    "both": true,
+    "trim": "none",
+    "style": "casement",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck 1",
+    "area": [
+     -61,
+     -43,
+     30.3,
+     40.5
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 2",
+    "area": [
+     -53,
+     -29.5,
+     5.2,
+     15.8
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 3",
+    "area": [
+     -20,
+     -4.8,
+     30.3,
+     40.2
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 4",
+    "area": [
+     -6.2,
+     8.7,
+     5.2,
+     15.8
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 5",
+    "area": [
+     13.4,
+     28.8,
+     30.3,
+     40
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 6",
+    "area": [
+     19.5,
+     25.5,
+     6,
+     15.8
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 7",
+    "area": [
+     -61,
+     -53.3,
+     23,
+     30.3
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 8",
+    "area": [
+     -20,
+     -16.1,
+     10,
+     30.3
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck 9",
+    "area": [
+     24.8,
+     28.8,
+     10,
+     30.3
+    ],
+    "z": [
+     27.3,
+     28.2
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail A post 1",
+    "area": [
+     -61.15,
+     -60.85,
+     22.85,
+     23.15
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail A post 2",
+    "area": [
+     -61.15,
+     -60.85,
+     40.25,
+     40.55
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail A post 3",
+    "area": [
+     -43.25,
+     -42.95,
+     40.25,
+     40.55
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail A post 4",
+    "area": [
+     -43.25,
+     -42.95,
+     30.25,
+     30.549999999999997
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail A 1",
+    "line": [
+     [
+      -61,
+      23,
+      28.2
+     ],
+     [
+      -61,
+      40.4,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail A 2",
+    "line": [
+     [
+      -61,
+      40.4,
+      28.2
+     ],
+     [
+      -43.1,
+      40.4,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail A 3",
+    "line": [
+     [
+      -43.1,
+      40.4,
+      28.2
+     ],
+     [
+      -43.1,
+      30.4,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail B post 1",
+    "area": [
+     -53.15,
+     -52.85,
+     15.45,
+     15.75
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail B post 2",
+    "area": [
+     -53.15,
+     -52.85,
+     5.1499999999999995,
+     5.45
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail B post 3",
+    "area": [
+     -29.75,
+     -29.450000000000003,
+     5.1499999999999995,
+     5.45
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail B post 4",
+    "area": [
+     -29.75,
+     -29.450000000000003,
+     15.45,
+     15.75
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail B 1",
+    "line": [
+     [
+      -53,
+      15.6,
+      28.2
+     ],
+     [
+      -53,
+      5.3,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail B 2",
+    "line": [
+     [
+      -53,
+      5.3,
+      28.2
+     ],
+     [
+      -29.6,
+      5.3,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail B 3",
+    "line": [
+     [
+      -29.6,
+      5.3,
+      28.2
+     ],
+     [
+      -29.6,
+      15.6,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail C post 1",
+    "area": [
+     -20.049999999999997,
+     -19.75,
+     9.95,
+     10.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail C post 2",
+    "area": [
+     -20.049999999999997,
+     -19.75,
+     39.95,
+     40.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail C post 3",
+    "area": [
+     -5.050000000000001,
+     -4.75,
+     39.95,
+     40.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail C post 4",
+    "area": [
+     -5.050000000000001,
+     -4.75,
+     30.25,
+     30.549999999999997
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail C 1",
+    "line": [
+     [
+      -19.9,
+      10.1,
+      28.2
+     ],
+     [
+      -19.9,
+      40.1,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail C 2",
+    "line": [
+     [
+      -19.9,
+      40.1,
+      28.2
+     ],
+     [
+      -4.9,
+      40.1,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail C 3",
+    "line": [
+     [
+      -4.9,
+      40.1,
+      28.2
+     ],
+     [
+      -4.9,
+      30.4,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail D post 1",
+    "area": [
+     -6.25,
+     -5.949999999999999,
+     15.45,
+     15.75
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail D post 2",
+    "area": [
+     -6.25,
+     -5.949999999999999,
+     5.1499999999999995,
+     5.45
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail D post 3",
+    "area": [
+     8.45,
+     8.75,
+     5.1499999999999995,
+     5.45
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail D post 4",
+    "area": [
+     8.45,
+     8.75,
+     15.45,
+     15.75
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail D 1",
+    "line": [
+     [
+      -6.1,
+      15.6,
+      28.2
+     ],
+     [
+      -6.1,
+      5.3,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail D 2",
+    "line": [
+     [
+      -6.1,
+      5.3,
+      28.2
+     ],
+     [
+      8.6,
+      5.3,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail D 3",
+    "line": [
+     [
+      8.6,
+      5.3,
+      28.2
+     ],
+     [
+      8.6,
+      15.6,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail E post 1",
+    "area": [
+     13.35,
+     13.65,
+     30.25,
+     30.549999999999997
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail E post 2",
+    "area": [
+     13.35,
+     13.65,
+     39.75,
+     40.05
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail E post 3",
+    "area": [
+     28.55,
+     28.849999999999998,
+     39.75,
+     40.05
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail E post 4",
+    "area": [
+     28.55,
+     28.849999999999998,
+     9.95,
+     10.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail E 1",
+    "line": [
+     [
+      13.5,
+      30.4,
+      28.2
+     ],
+     [
+      13.5,
+      39.9,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail E 2",
+    "line": [
+     [
+      13.5,
+      39.9,
+      28.2
+     ],
+     [
+      28.7,
+      39.9,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail E 3",
+    "line": [
+     [
+      28.7,
+      39.9,
+      28.2
+     ],
+     [
+      28.7,
+      10.1,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail F post 1",
+    "area": [
+     19.450000000000003,
+     19.75,
+     15.45,
+     15.75
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail F post 2",
+    "area": [
+     19.450000000000003,
+     19.75,
+     5.949999999999999,
+     6.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail F post 3",
+    "area": [
+     25.25,
+     25.549999999999997,
+     5.949999999999999,
+     6.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail F post 4",
+    "area": [
+     25.25,
+     25.549999999999997,
+     9.95,
+     10.25
+    ],
+    "z": [
+     28,
+     31.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail F 1",
+    "line": [
+     [
+      19.6,
+      15.6,
+      28.2
+     ],
+     [
+      19.6,
+      6.1,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail F 2",
+    "line": [
+     [
+      19.6,
+      6.1,
+      28.2
+     ],
+     [
+      25.4,
+      6.1,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail F 3",
+    "line": [
+     [
+      25.4,
+      6.1,
+      28.2
+     ],
+     [
+      25.4,
+      10.1,
+      28.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof house 3",
+    "area": [
+     -43.2,
+     -34.8,
+     -105.2,
+     -89.6
+    ],
+    "top": 30.3,
+    "base": 20,
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.4,
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof house 4",
+    "area": [
+     -31,
+     -22,
+     -112,
+     -96
+    ],
+    "top": 30.3,
+    "base": 20,
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.4,
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "south eave",
+    "area": [
+     -63.6,
+     35.4,
+     -124,
+     -122.7
+    ],
+    "top": 15.35,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 1",
+    "area": [
+     -42,
+     -31,
+     97,
+     100
+    ],
+    "z": [
+     14.3,
+     18.8
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 2",
+    "area": [
+     70.4,
+     73.9,
+     74.4,
+     77.7
+    ],
+    "z": [
+     14.8,
+     19.3
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 3",
+    "area": [
+     68.3,
+     72,
+     -1.6,
+     0.5
+    ],
+    "z": [
+     13.600000000000001,
+     18.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 4",
+    "area": [
+     73.4,
+     76.3,
+     5.2,
+     8.9
+    ],
+    "z": [
+     13.899999999999999,
+     18.4
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 5",
+    "area": [
+     72.4,
+     75.1,
+     104.1,
+     106.9
+    ],
+    "z": [
+     13.8,
+     18.3
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 6",
+    "area": [
+     71.5,
+     74.7,
+     110,
+     116.6
+    ],
+    "z": [
+     14.8,
+     19.3
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 7",
+    "area": [
+     53.9,
+     57.4,
+     118,
+     120.9
+    ],
+    "z": [
+     14.5,
+     19
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 8",
+    "area": [
+     -35.4,
+     -29.2,
+     -40.3,
+     -32.9
+    ],
+    "z": [
+     18.6,
+     23.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 9",
+    "area": [
+     2.4,
+     6.6,
+     -102.7,
+     -95.9
+    ],
+    "z": [
+     19.0,
+     23.5
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 10",
+    "area": [
+     -11.2,
+     -9.8,
+     -101.9,
+     -97.1
+    ],
+    "z": [
+     19.6,
+     24.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 11",
+    "area": [
+     -30.8,
+     -27.4,
+     -93.7,
+     -90
+    ],
+    "z": [
+     18.2,
+     22.7
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 12",
+    "area": [
+     15.5,
+     19,
+     -30.6,
+     -27.3
+    ],
+    "z": [
+     18.5,
+     23
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 13",
+    "area": [
+     -28,
+     -23.8,
+     -48.5,
+     -45
+    ],
+    "z": [
+     19.8,
+     24.3
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 14",
+    "area": [
+     -47,
+     -45.5,
+     -47.6,
+     -43.1
+    ],
+    "z": [
+     19.6,
+     24.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 15",
+    "area": [
+     -47.6,
+     -45.9,
+     -13.6,
+     -11.4
+    ],
+    "z": [
+     19.3,
+     23.8
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 16",
+    "area": [
+     -35.8,
+     -31.3,
+     -85.8,
+     -82.6
+    ],
+    "z": [
+     19.8,
+     24.3
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 17",
+    "area": [
+     -29.3,
+     -24,
+     -16.4,
+     -12.7
+    ],
+    "z": [
+     20.1,
+     24.6
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 18",
+    "area": [
+     -41,
+     -36.4,
+     -15.6,
+     -8.8
+    ],
+    "z": [
+     19.6,
+     24.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 19",
+    "area": [
+     -18.3,
+     -15.9,
+     -103.4,
+     -100.6
+    ],
+    "z": [
+     19.1,
+     23.6
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 20",
+    "area": [
+     16.7,
+     19,
+     -82,
+     -79.7
+    ],
+    "z": [
+     19.2,
+     23.7
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 21",
+    "area": [
+     -5,
+     -1,
+     -105.8,
+     -97.1
+    ],
+    "z": [
+     19.3,
+     23.8
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 22",
+    "area": [
+     -55,
+     -50.2,
+     34.1,
+     37.2
+    ],
+    "z": [
+     25.9,
+     30.4
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 23",
+    "area": [
+     -17.7,
+     -13.5,
+     -110.7,
+     -108.3
+    ],
+    "z": [
+     19.6,
+     24.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 24",
+    "area": [
+     -1.4,
+     5.2,
+     -115.7,
+     -107.3
+    ],
+    "z": [
+     19.7,
+     24.2
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 25",
+    "area": [
+     6.3,
+     9.9,
+     -99.8,
+     -93.2
+    ],
+    "z": [
+     19.4,
+     23.9
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 26",
+    "area": [
+     -39.5,
+     -36.9,
+     -66.9,
+     -65
+    ],
+    "z": [
+     19.2,
+     23.7
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 27",
+    "area": [
+     11.8,
+     13.9,
+     97.1,
+     99.6
+    ],
+    "z": [
+     14.5,
+     19
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 28",
+    "area": [
+     -11.6,
+     -10.1,
+     -109.9,
+     -106.4
+    ],
+    "z": [
+     18.4,
+     22.9
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 29",
+    "area": [
+     66.1,
+     68.2,
+     102.3,
+     104.5
+    ],
+    "z": [
+     14.0,
+     18.5
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 30",
+    "area": [
+     73.5,
+     74.9,
+     42.9,
+     45.1
+    ],
+    "z": [
+     15.1,
+     21.7
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 31",
+    "area": [
+     -40.2,
+     -39.1,
+     -83.3,
+     -76.6
+    ],
+    "z": [
+     19.6,
+     24.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "west front guess windows",
+    "wall": "front",
+    "at": -63.6,
+    "centers": [
+     -3.5,
+     -12.5,
+     -21.5,
+     -30.5,
+     -39.5,
+     -48.5,
+     -57.5,
+     -66.5,
+     -75.5,
+     -84.5,
+     -93.5,
+     -102.5,
+     -111.5,
+     -120.5
+    ],
+    "width": 5.9,
+    "z": [
+     3,
+     12.6
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "south side guess windows",
+    "wall": "right",
+    "at": -124,
+    "centers": [
+     -58.0,
+     -48.4,
+     -38.8,
+     -29.2,
+     -19.6,
+     -10.0,
+     -0.4,
+     9.2,
+     18.8,
+     28.4
+    ],
+    "width": 6,
+    "z": [
+     3,
+     12.4
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "wing yard guess windows",
+    "wall": "right",
+    "at": 92.4,
+    "centers": [
+     -59.3,
+     -50.05,
+     -40.8,
+     -31.55,
+     -22.3,
+     -13.05,
+     -3.8,
+     5.45,
+     27
+    ],
+    "width": 6.4,
+    "z": [
+     3,
+     12.5
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "courtyard west guess windows",
+    "wall": "back",
+    "at": -24,
+    "centers": [
+     -5.0,
+     -14.4,
+     -23.8,
+     -33.2,
+     -42.6,
+     -52.0,
+     -61.4,
+     -70.8,
+     -80.2
+    ],
+    "width": 6,
+    "z": [
+     3,
+     12.5
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "courtyard east guess windows",
+    "wall": "front",
+    "at": 15,
+    "centers": [
+     -5.0,
+     -14.4,
+     -23.8,
+     -33.2,
+     -42.6,
+     -52.0,
+     -61.4,
+     -70.8,
+     -80.2
+    ],
+    "width": 6,
+    "z": [
+     3,
+     12.5
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "courtyard south guess windows",
+    "wall": "left",
+    "at": -90.3,
+    "centers": [
+     -18,
+     -8.5,
+     1,
+     10.5
+    ],
+    "width": 6,
+    "z": [
+     3,
+     12.5
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "main courtyard guess windows 1",
+    "wall": "right",
+    "at": 1.3,
+    "centers": [
+     -18,
+     -8.5,
+     1,
+     10
+    ],
+    "width": 6,
+    "z": [
+     3,
+     12.5
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "main courtyard guess windows 2",
+    "wall": "right",
+    "at": 1.3,
+    "centers": [
+     -18,
+     -8.5,
+     1,
+     10
+    ],
+    "width": 6,
+    "z": [
+     16.5,
+     24.8
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "main back guess windows 2",
+    "wall": "back",
+    "at": 35.4,
+    "centers": [
+     28.5,
+     37.5
+    ],
+    "width": 6,
+    "z": [
+     17,
+     24.8
+    ],
+    "grid": [
+     4,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "penthouse 3 deck door",
+    "wall": "back",
+    "at": 24.3,
+    "box": [
+     20,
+     23,
+     28.25,
+     35
+    ],
+    "glass_from": 0.2,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "brick end door middle rail",
+    "area": [
+     -64.7,
+     -64.3,
+     117.3,
+     120.25
+    ],
+    "z": [
+     4.04,
+     4.45
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner deck",
+    "area": [
+     42.2,
+     63,
+     93.8,
+     115.6
+    ],
+    "z": [
+     15.4,
+     17.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner deck hatch",
+    "area": [
+     53,
+     57.7,
+     92.1,
+     94.8
+    ],
+    "z": [
+     16,
+     20.95
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner deck rail post 1",
+    "area": [
+     48.85,
+     49.15,
+     93.85,
+     94.15
+    ],
+    "z": [
+     16.9,
+     20.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner deck rail post 2",
+    "area": [
+     42.25,
+     42.55,
+     93.85,
+     94.15
+    ],
+    "z": [
+     16.9,
+     20.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner deck rail post 3",
+    "area": [
+     42.25,
+     42.55,
+     115.25,
+     115.55000000000001
+    ],
+    "z": [
+     16.9,
+     20.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner deck rail post 4",
+    "area": [
+     62.65,
+     62.949999999999996,
+     115.25,
+     115.55000000000001
+    ],
+    "z": [
+     16.9,
+     20.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner deck rail post 5",
+    "area": [
+     62.65,
+     62.949999999999996,
+     93.85,
+     94.15
+    ],
+    "z": [
+     16.9,
+     20.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "corner deck rail 1",
+    "line": [
+     [
+      49,
+      94,
+      17.05
+     ],
+     [
+      42.4,
+      94,
+      17.05
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "corner deck rail 2",
+    "line": [
+     [
+      42.4,
+      94,
+      17.05
+     ],
+     [
+      42.4,
+      115.4,
+      17.05
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "corner deck rail 3",
+    "line": [
+     [
+      42.4,
+      115.4,
+      17.05
+     ],
+     [
+      62.8,
+      115.4,
+      17.05
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "corner deck rail 4",
+    "line": [
+     [
+      62.8,
+      115.4,
+      17.05
+     ],
+     [
+      62.8,
+      94,
+      17.05
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck frame beam front",
+    "area": [
+     53,
+     53.4,
+     99.6,
+     115.2
+    ],
+    "z": [
+     23.7,
+     25.1
+    ],
+    "material": "fascia",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck frame beam back",
+    "area": [
+     58.0,
+     58.4,
+     99.6,
+     115.2
+    ],
+    "z": [
+     23.7,
+     25.1
+    ],
+    "material": "fascia",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck frame beam left",
+    "area": [
+     53,
+     58.4,
+     114.8,
+     115.2
+    ],
+    "z": [
+     23.7,
+     25.1
+    ],
+    "material": "fascia",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck frame beam right",
+    "area": [
+     53,
+     58.4,
+     99.6,
+     100.0
+    ],
+    "z": [
+     23.7,
+     25.1
+    ],
+    "material": "fascia",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "deck frame posts",
+    "at": [
+     [
+      53.25,
+      99.85
+     ],
+     [
+      53.25,
+      107.4
+     ],
+     [
+      53.25,
+      114.95
+     ],
+     [
+      58.15,
+      99.85
+     ],
+     [
+      58.15,
+      107.4
+     ],
+     [
+      58.15,
+      114.95
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     17,
+     23.8
+    ],
+    "square": true,
+    "material": "yellow",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck frame end panel",
+    "area": [
+     53.05,
+     53.35,
+     99.6,
+     101.3
+    ],
+    "z": [
+     17,
+     23.8
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "round vent 1 pipe",
+    "at": [
+     [
+      18.5,
+      104.9
+     ]
+    ],
+    "d": 1.3,
+    "z": [
+     15,
+     21.75
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "round vent 1 cap",
+    "at": [
+     [
+      18.5,
+      104.9
+     ]
+    ],
+    "d": 1.8,
+    "z": [
+     21.7,
+     22
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "round vent 1 small pipe",
+    "at": [
+     [
+      16.0,
+      105.30000000000001
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     15,
+     20.1
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "round vent 2 pipe",
+    "at": [
+     [
+      -8.6,
+      100.5
+     ]
+    ],
+    "d": 1.3,
+    "z": [
+     15,
+     21.65
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "round vent 2 cap",
+    "at": [
+     [
+      -8.6,
+      100.5
+     ]
+    ],
+    "d": 1.8,
+    "z": [
+     21.599999999999998,
+     21.9
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "round vent 2 small pipe",
+    "at": [
+     [
+      -11.1,
+      100.7
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     15,
+     20.6
+    ],
+    "material": "unit",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 front",
+    "area": [
+     -40.5,
+     -40.15,
+     -24,
+     -18.3
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 back",
+    "area": [
+     -24.35,
+     -24,
+     -24,
+     -18.3
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 left",
+    "area": [
+     -40.5,
+     -24,
+     -18.650000000000002,
+     -18.3
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 right",
+    "area": [
+     -40.5,
+     -24,
+     -24,
+     -23.65
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 beam 1",
+    "area": [
+     -38.2,
+     -37.8,
+     -23.9,
+     -18.400000000000002
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 beam 2",
+    "area": [
+     -34.2,
+     -33.8,
+     -23.9,
+     -18.400000000000002
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 beam 3",
+    "area": [
+     -29.099999999999998,
+     -28.7,
+     -23.9,
+     -18.400000000000002
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 1 beam 4",
+    "area": [
+     -25.8,
+     -25.400000000000002,
+     -23.9,
+     -18.400000000000002
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 front",
+    "area": [
+     -40.5,
+     -40.15,
+     -54.7,
+     -48.8
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 back",
+    "area": [
+     -24.35,
+     -24,
+     -54.7,
+     -48.8
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 left",
+    "area": [
+     -40.5,
+     -24,
+     -49.15,
+     -48.8
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 right",
+    "area": [
+     -40.5,
+     -24,
+     -54.7,
+     -54.35
+    ],
+    "z": [
+     20,
+     30.2
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 beam 1",
+    "area": [
+     -36.900000000000006,
+     -36.5,
+     -54.6,
+     -48.9
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 beam 2",
+    "area": [
+     -31.599999999999998,
+     -31.2,
+     -54.6,
+     -48.9
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof screen 2 beam 3",
+    "area": [
+     -28.599999999999998,
+     -28.2,
+     -54.6,
+     -48.9
+    ],
+    "z": [
+     29.6,
+     30.15
+    ],
+    "material": "wood",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#8b4a40",
+   "concrete": "#d6d2be",
+   "yellow": "#cdb88f",
+   "frame": "#33504a",
+   "trim": "#33504a",
+   "door": "#26302f",
+   "roof": "#8d8c88",
+   "gutter": "#b3ab9c",
+   "coping": "#4a625e",
+   "unit": "#9a9c9b",
+   "lamp": "#c9c4b4",
+   "deck": "#6b5341",
+   "wood": "#a9a294",
+   "fascia": "#d3ccba"
+  },
+  "paint": [
+   {
+    "on": "valentine",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#d6d2be",
+    "wall": "left"
+   },
+   {
+    "on": "main",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#cdb88f",
+    "wall": "left"
+   }
+  ],
+  "blank": [
+   "front valentine",
+   "back valentine",
+   "left valentine",
+   "right valentine",
+   "front rear",
+   "back rear",
+   "left rear",
+   "right rear",
+   "front main",
+   "back main",
+   "left main",
+   "right main",
+   "front west",
+   "back west",
+   "left west",
+   "right west",
+   "front south",
+   "back south",
+   "left south",
+   "right south",
+   "front east",
+   "back east",
+   "left east",
+   "right east",
+   "front east low",
+   "back east low",
+   "left east low",
+   "right east low",
+   "front raised front",
+   "back raised front",
+   "left raised front",
+   "right raised front",
+   "front monitor",
+   "back monitor",
+   "left monitor",
+   "right monitor"
+  ],
+  "stoop": false,
+  "fill": false
+ },
+ "build": {
+  "boxes": {
+   "brick end window": [
+    95.16,
+    97.55,
+    10.67,
+    14.82
+   ],
+   "brick end door": [
+    116.96,
+    120.59,
+    0.11,
+    7.16
+   ],
+   "valentine window 1 upper": [
+    -62.39,
+    -55.53,
+    6.81,
+    13.01
+   ],
+   "valentine window 1 lower": [
+    -62.52,
+    -55.68,
+    3.23,
+    6.78
+   ],
+   "valentine window 3 upper": [
+    -43.73,
+    -37.02,
+    6.66,
+    12.79
+   ],
+   "valentine window 3 lower": [
+    -43.92,
+    -37.18,
+    3.0,
+    6.76
+   ],
+   "valentine window 4 upper": [
+    -34.66,
+    -27.77,
+    6.58,
+    12.75
+   ],
+   "valentine window 4 lower": [
+    -34.61,
+    -28.13,
+    2.83,
+    6.55
+   ],
+   "valentine window 6 upper": [
+    -15.92,
+    -9.48,
+    6.25,
+    12.51
+   ],
+   "valentine window 6 lower": [
+    -16.04,
+    -9.83,
+    2.67,
+    6.26
+   ],
+   "valentine window 7 upper": [
+    -6.84,
+    -0.19,
+    6.19,
+    12.42
+   ],
+   "valentine window 9 upper": [
+    11.53,
+    17.94,
+    6.01,
+    12.15
+   ],
+   "main yard window 2-1 top": [
+    -61.22,
+    -54.08,
+    22.65,
+    25.18
+   ],
+   "main yard window 2-1": [
+    -61.3,
+    -54.14,
+    16.38,
+    23.0
+   ]
+  },
+  "footprint": [
+   [
+    [
+     70.3,
+     -1.9
+    ],
+    [
+     35.5,
+     -2.1
+    ],
+    [
+     35.4,
+     -123.9
+    ],
+    [
+     35.4,
+     -124.1
+    ],
+    [
+     -63.8,
+     -124.1
+    ],
+    [
+     -64.0,
+     43.8
+    ],
+    [
+     -48.0,
+     43.9
+    ],
+    [
+     -48.0,
+     46.2
+    ],
+    [
+     -38.5,
+     46.2
+    ],
+    [
+     -38.5,
+     43.9
+    ],
+    [
+     -10.0,
+     43.9
+    ],
+    [
+     -10.0,
+     45.9
+    ],
+    [
+     -0.5,
+     45.9
+    ],
+    [
+     -0.5,
+     43.9
+    ],
+    [
+     24.7,
+     43.8
+    ],
+    [
+     34.4,
+     43.8
+    ],
+    [
+     35.6,
+     44.0
+    ],
+    [
+     35.5,
+     21.7
+    ],
+    [
+     49.3,
+     21.7
+    ],
+    [
+     49.4,
+     44.5
+    ],
+    [
+     49.4,
+     56.1
+    ],
+    [
+     35.6,
+     56.2
+    ],
+    [
+     34.4,
+     56.2
+    ],
+    [
+     34.5,
+     70.2
+    ],
+    [
+     34.5,
+     78.9
+    ],
+    [
+     34.5,
+     92.4
+    ],
+    [
+     30.1,
+     92.4
+    ],
+    [
+     21.5,
+     92.4
+    ],
+    [
+     13.0,
+     92.4
+    ],
+    [
+     -48.4,
+     92.4
+    ],
+    [
+     -62.7,
+     92.2
+    ],
+    [
+     -64.8,
+     92.4
+    ],
+    [
+     -64.8,
+     124.8
+    ],
+    [
+     78.0,
+     124.7
+    ],
+    [
+     77.8,
+     42.5
+    ],
+    [
+     78.1,
+     42.5
+    ],
+    [
+     78.0,
+     42.4
+    ],
+    [
+     78.0,
+     -0.8
+    ],
+    [
+     78.0,
+     -1.9
+    ],
+    [
+     70.3,
+     -1.9
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -57.6,
+     77.1
+    ],
+    [
+     -57.6,
+     77.8
+    ],
+    [
+     -51.1,
+     77.5
+    ],
+    [
+     -51.1,
+     72.2
+    ],
+    [
+     -51.1,
+     70.8
+    ],
+    [
+     -57.6,
+     70.8
+    ],
+    [
+     -57.6,
+     71.8
+    ],
+    [
+     -57.6,
+     77.1
+    ]
+   ],
+   [
+    [
+     -36.8,
+     166.8
+    ],
+    [
+     -39.4,
+     166.8
+    ],
+    [
+     -39.3,
+     164.7
+    ],
+    [
+     -45.7,
+     164.6
+    ],
+    [
+     -45.8,
+     168.9
+    ],
+    [
+     -48.7,
+     168.8
+    ],
+    [
+     -48.7,
+     167.0
+    ],
+    [
+     -61.6,
+     166.8
+    ],
+    [
+     -61.6,
+     170.6
+    ],
+    [
+     -65.4,
+     170.5
+    ],
+    [
+     -65.5,
+     178.5
+    ],
+    [
+     -59.8,
+     178.6
+    ],
+    [
+     -59.9,
+     181.7
+    ],
+    [
+     -62.3,
+     181.6
+    ],
+    [
+     -62.4,
+     183.6
+    ],
+    [
+     -62.7,
+     192.4
+    ],
+    [
+     -62.7,
+     193.3
+    ],
+    [
+     -59.7,
+     193.4
+    ],
+    [
+     -59.7,
+     192.1
+    ],
+    [
+     -29.7,
+     192.6
+    ],
+    [
+     -12.8,
+     192.9
+    ],
+    [
+     -12.3,
+     167.2
+    ],
+    [
+     -36.8,
+     166.8
+    ]
+   ],
+   [
+    [
+     111.3,
+     68.5
+    ],
+    [
+     99.1,
+     68.6
+    ],
+    [
+     99.4,
+     86.8
+    ],
+    [
+     95.1,
+     86.8
+    ],
+    [
+     95.1,
+     88.8
+    ],
+    [
+     95.1,
+     91.6
+    ],
+    [
+     95.5,
+     118.5
+    ],
+    [
+     98.0,
+     118.5
+    ],
+    [
+     109.5,
+     118.3
+    ],
+    [
+     121.0,
+     118.5
+    ],
+    [
+     134.2,
+     118.3
+    ],
+    [
+     135.8,
+     118.3
+    ],
+    [
+     135.5,
+     93.3
+    ],
+    [
+     135.4,
+     88.9
+    ],
+    [
+     135.4,
+     86.7
+    ],
+    [
+     131.2,
+     86.7
+    ],
+    [
+     131.0,
+     70.0
+    ],
+    [
+     131.0,
+     68.2
+    ],
+    [
+     111.3,
+     68.5
+    ]
+   ],
+   [
+    [
+     -227.8,
+     -153.3
+    ],
+    [
+     -227.9,
+     -134.0
+    ],
+    [
+     -227.9,
+     -130.1
+    ],
+    [
+     -228.1,
+     -110.6
+    ],
+    [
+     -228.2,
+     -106.9
+    ],
+    [
+     -228.4,
+     -87.2
+    ],
+    [
+     -228.4,
+     -83.3
+    ],
+    [
+     -228.2,
+     -75.8
+    ],
+    [
+     -228.3,
+     -63.6
+    ],
+    [
+     -229.0,
+     -63.6
+    ],
+    [
+     -228.7,
+     -59.7
+    ],
+    [
+     -228.6,
+     -40.4
+    ],
+    [
+     -229.4,
+     -40.4
+    ],
+    [
+     -229.4,
+     -36.7
+    ],
+    [
+     -228.3,
+     -36.6
+    ],
+    [
+     -228.5,
+     -16.5
+    ],
+    [
+     -229.3,
+     -16.5
+    ],
+    [
+     -229.1,
+     -13.2
+    ],
+    [
+     -229.2,
+     4.5
+    ],
+    [
+     -229.4,
+     9.9
+    ],
+    [
+     -204.5,
+     9.6
+    ],
+    [
+     -200.8,
+     9.8
+    ],
+    [
+     -178.4,
+     9.6
+    ],
+    [
+     -174.1,
+     9.8
+    ],
+    [
+     -152.9,
+     9.8
+    ],
+    [
+     -149.2,
+     10.0
+    ],
+    [
+     -127.3,
+     10.1
+    ],
+    [
+     -126.9,
+     11.5
+    ],
+    [
+     -103.1,
+     11.0
+    ],
+    [
+     -103.4,
+     -52.9
+    ],
+    [
+     -112.4,
+     -53.1
+    ],
+    [
+     -113.9,
+     -53.1
+    ],
+    [
+     -122.4,
+     -62.7
+    ],
+    [
+     -122.4,
+     -65.0
+    ],
+    [
+     -122.0,
+     -105.6
+    ],
+    [
+     -122.0,
+     -107.5
+    ],
+    [
+     -112.8,
+     -117.2
+    ],
+    [
+     -111.9,
+     -117.2
+    ],
+    [
+     -103.1,
+     -117.2
+    ],
+    [
+     -102.1,
+     -117.1
+    ],
+    [
+     -101.6,
+     -180.7
+    ],
+    [
+     -125.2,
+     -180.9
+    ],
+    [
+     -125.2,
+     -179.1
+    ],
+    [
+     -227.9,
+     -180.0
+    ],
+    [
+     -227.7,
+     -177.0
+    ],
+    [
+     -227.8,
+     -157.5
+    ],
+    [
+     -227.8,
+     -153.3
+    ]
+   ],
+   [
+    [
+     78.0,
+     -1.9
+    ],
+    [
+     78.0,
+     -0.8
+    ],
+    [
+     78.0,
+     42.4
+    ],
+    [
+     78.1,
+     42.5
+    ],
+    [
+     86.2,
+     42.5
+    ],
+    [
+     86.2,
+     41.5
+    ],
+    [
+     88.1,
+     41.5
+    ],
+    [
+     97.6,
+     41.5
+    ],
+    [
+     97.6,
+     45.0
+    ],
+    [
+     102.8,
+     45.0
+    ],
+    [
+     102.8,
+     41.1
+    ],
+    [
+     114.2,
+     41.1
+    ],
+    [
+     114.2,
+     29.8
+    ],
+    [
+     114.2,
+     16.6
+    ],
+    [
+     114.2,
+     3.5
+    ],
+    [
+     88.0,
+     3.5
+    ],
+    [
+     88.0,
+     -1.9
+    ],
+    [
+     78.0,
+     -1.9
+    ]
+   ],
+   [
+    [
+     35.4,
+     -124.1
+    ],
+    [
+     35.4,
+     -123.9
+    ],
+    [
+     35.5,
+     -2.1
+    ],
+    [
+     70.3,
+     -1.9
+    ],
+    [
+     70.3,
+     -13.0
+    ],
+    [
+     70.3,
+     -17.5
+    ],
+    [
+     70.3,
+     -19.8
+    ],
+    [
+     78.8,
+     -19.8
+    ],
+    [
+     78.8,
+     -23.4
+    ],
+    [
+     92.9,
+     -23.4
+    ],
+    [
+     92.9,
+     -19.9
+    ],
+    [
+     111.0,
+     -19.9
+    ],
+    [
+     111.0,
+     -23.6
+    ],
+    [
+     124.8,
+     -23.6
+    ],
+    [
+     124.8,
+     -20.0
+    ],
+    [
+     133.9,
+     -20.0
+    ],
+    [
+     134.7,
+     -20.0
+    ],
+    [
+     134.7,
+     -35.8
+    ],
+    [
+     137.7,
+     -35.8
+    ],
+    [
+     137.7,
+     -51.5
+    ],
+    [
+     124.8,
+     -51.5
+    ],
+    [
+     124.8,
+     -48.4
+    ],
+    [
+     110.0,
+     -48.4
+    ],
+    [
+     93.0,
+     -48.7
+    ],
+    [
+     78.1,
+     -48.7
+    ],
+    [
+     78.1,
+     -52.0
+    ],
+    [
+     69.0,
+     -52.0
+    ],
+    [
+     69.0,
+     -46.1
+    ],
+    [
+     57.7,
+     -46.1
+    ],
+    [
+     57.7,
+     -77.0
+    ],
+    [
+     54.5,
+     -77.0
+    ],
+    [
+     54.5,
+     -81.5
+    ],
+    [
+     61.0,
+     -81.5
+    ],
+    [
+     61.0,
+     -78.4
+    ],
+    [
+     70.3,
+     -78.4
+    ],
+    [
+     70.3,
+     -81.7
+    ],
+    [
+     76.5,
+     -81.7
+    ],
+    [
+     76.5,
+     -78.5
+    ],
+    [
+     86.6,
+     -78.5
+    ],
+    [
+     86.6,
+     -110.6
+    ],
+    [
+     84.3,
+     -110.6
+    ],
+    [
+     80.6,
+     -110.6
+    ],
+    [
+     77.7,
+     -110.6
+    ],
+    [
+     76.2,
+     -110.6
+    ],
+    [
+     76.2,
+     -107.0
+    ],
+    [
+     70.3,
+     -107.0
+    ],
+    [
+     70.0,
+     -111.0
+    ],
+    [
+     61.7,
+     -110.7
+    ],
+    [
+     60.8,
+     -110.7
+    ],
+    [
+     60.8,
+     -106.8
+    ],
+    [
+     53.7,
+     -106.8
+    ],
+    [
+     53.7,
+     -112.3
+    ],
+    [
+     53.7,
+     -113.5
+    ],
+    [
+     52.7,
+     -113.5
+    ],
+    [
+     44.7,
+     -113.5
+    ],
+    [
+     42.0,
+     -113.5
+    ],
+    [
+     42.0,
+     -124.1
+    ],
+    [
+     35.4,
+     -124.1
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -72.4,
+    85.1,
+    106
+   ],
+   "y": [
+    -131.1,
+    132.2,
+    176
+   ],
+   "hundredths": [
+    "-87 -88 -88 -87 -86 -86 -86 -86 -86 -86 -84 -80 -78 -75 -72 -68 -65 -64 -62 -59 -56 -56 -56 -55 -53 -53 -52 -50 -49 -47 -45 -45 -45 -39 -27 -14 -11 -17 -22 -22 -19 -17 -19 -25 -26 -22 -18 -17 -16 -16 -14 -12 -14 -19 -27 -34 -37 -37 -38 -39 -39 -39 -37 -34 -28 -24 -20 -14 -10 -10 -14 -20 -25 -25 -19 -9 -2 -3 -6 -8 -7 -9 -15 -22 -25 -24 -20 -13 -6 -2 -1 -1 0 -1 -6 -12 -16 -18 -18 -16 -14 -13 -13 -13 -13 -15 -15 -12 -10 -11 -12 -12 -10 -5 -2 -3 -5 -3 3 9 9 6 3 4 6 11 15 11 2 -1 0 0 -1 -2 -4 -3 0 1 -4 -10 -16 -19 -20 -20 -20 -22 -26 -28 -27 -24 -22 -21 -22 -23 -24 -25 -28 -31 -35 -39 -40 -40 -39 -37 -33 -27 -23 -22 -25 -30 -36 -41 -46 -50 -52 -52",
+    "-91 -92 -91 -89 -88 -89 -89 -89 -89 -88 -85 -81 -76 -72 -66 -61 -59 -57 -55 -52 -49 -48 -47 -46 -44 -44 -45 -43 -41 -38 -37 -38 -39 -34 -23 -12 -9 -15 -19 -18 -15 -13 -14 -16 -17 -14 -11 -10 -10 -10 -9 -7 -8 -12 -17 -22 -24 -24 -24 -24 -25 -25 -24 -21 -17 -13 -9 -5 -2 -2 -7 -12 -14 -13 -8 0 5 6 4 2 1 0 -5 -10 -13 -13 -12 -7 -1 3 4 4 6 5 2 -2 -4 -5 -6 -4 -3 -1 0 0 -1 -1 0 2 4 5 5 5 6 9 12 12 12 12 16 20 20 18 18 19 22 26 29 26 20 17 16 14 12 10 9 9 10 10 7 2 -1 -3 -4 -4 -5 -7 -11 -14 -13 -11 -7 -4 -4 -4 -6 -10 -15 -22 -29 -34 -36 -36 -33 -30 -25 -19 -14 -14 -17 -23 -31 -38 -44 -49 -51 -52",
+    "-96 -96 -94 -92 -91 -91 -92 -92 -91 -89 -84 -77 -70 -62 -53 -46 -43 -40 -38 -35 -32 -30 -30 -29 -27 -28 -28 -27 -25 -23 -23 -24 -24 -21 -13 -6 -4 -9 -12 -10 -7 -5 -5 -5 -5 -3 -1 -1 0 -1 -1 -1 -2 -4 -5 -7 -7 -7 -5 -5 -6 -8 -8 -6 -2 2 5 8 9 8 4 -1 -2 0 4 10 14 16 15 13 11 9 7 6 5 4 2 3 6 11 13 14 14 14 12 11 10 9 9 10 11 13 13 13 13 14 16 17 19 21 21 22 22 23 25 27 27 28 29 30 30 30 31 33 37 42 46 46 41 35 30 26 24 22 21 20 20 19 18 15 13 12 11 10 9 7 4 2 1 3 7 12 13 11 8 3 -3 -12 -20 -27 -29 -28 -25 -22 -18 -11 -7 -7 -10 -17 -26 -35 -42 -47 -50 -52",
+    "-101 -99 -96 -93 -91 -91 -91 -92 -91 -89 -82 -73 -62 -51 -40 -34 -30 -25 -22 -19 -17 -16 -16 -16 -14 -13 -13 -14 -13 -11 -11 -10 -9 -6 -2 1 2 -1 -2 -1 1 1 1 2 3 4 4 5 6 6 5 4 3 3 3 4 5 5 7 7 5 3 3 4 7 11 14 16 17 16 12 7 6 9 12 16 19 21 21 19 17 15 15 16 18 18 15 14 15 18 20 21 21 21 20 20 19 19 20 20 21 22 23 22 23 24 25 25 27 29 29 29 29 30 31 33 34 34 34 34 35 36 36 38 43 51 58 59 54 45 37 32 30 29 27 26 24 24 23 22 20 19 19 18 16 14 12 12 12 12 15 19 20 17 14 9 2 -6 -13 -18 -21 -20 -18 -15 -11 -6 -4 -5 -8 -13 -22 -31 -39 -45 -49 -51",
+    "-105 -103 -99 -95 -92 -91 -91 -90 -88 -85 -78 -66 -54 -42 -31 -25 -21 -16 -12 -10 -9 -9 -10 -10 -9 -7 -6 -6 -6 -5 -4 -3 0 3 6 6 6 6 6 7 6 5 5 5 6 7 7 9 10 11 11 11 11 11 12 12 12 12 12 12 10 9 9 10 11 15 19 20 21 21 19 15 14 17 20 22 23 23 24 23 21 19 19 21 24 25 24 24 24 25 26 27 27 27 27 27 27 26 26 27 28 29 29 28 29 30 30 30 31 33 33 33 33 35 36 37 37 37 38 38 38 40 41 43 48 57 64 66 60 51 43 37 35 33 31 30 27 26 26 24 22 22 23 23 21 19 19 21 21 21 22 26 27 23 18 13 6 0 -5 -8 -10 -9 -6 -3 0 3 2 -1 -4 -10 -18 -28 -36 -42 -47 -51",
+    "-110 -107 -101 -96 -91 -89 -87 -85 -80 -75 -68 -56 -43 -30 -21 -15 -12 -8 -6 -4 -4 -6 -6 -6 -5 -3 -1 -1 -1 -1 -1 0 4 9 11 12 13 13 14 15 14 13 13 14 14 14 15 17 20 21 22 22 22 22 22 21 19 17 16 15 13 13 14 15 16 19 22 25 27 28 27 25 25 27 29 30 30 30 31 30 29 26 25 26 29 31 33 34 35 35 34 35 36 36 37 38 35 32 32 33 33 33 33 33 33 35 37 37 37 39 40 39 39 42 44 43 42 43 44 45 45 47 49 51 56 62 68 70 66 59 51 45 41 38 36 33 30 29 29 28 26 27 29 30 29 29 29 30 29 28 30 33 33 29 23 18 13 9 6 4 4 6 11 14 16 14 10 6 0 -7 -15 -25 -32 -37 -43 -48",
+    "-113 -109 -103 -96 -90 -84 -79 -74 -68 -61 -53 -42 -29 -16 -5 1 3 3 2 1 0 -1 -1 0 1 3 5 5 3 2 2 4 9 15 19 21 22 23 24 24 24 24 26 27 28 28 29 32 36 38 37 36 34 32 31 28 25 21 20 18 17 17 18 19 21 23 26 29 33 36 36 36 37 38 38 38 39 40 41 42 40 38 36 35 38 40 43 46 47 47 46 47 49 51 51 49 43 38 37 37 35 34 34 35 37 39 42 44 45 46 47 47 48 51 53 52 51 52 53 54 54 55 56 58 62 66 71 72 70 65 59 53 48 44 41 37 33 32 33 34 33 34 36 38 37 38 38 38 36 34 35 37 35 30 25 21 18 16 14 12 12 14 19 24 25 22 17 10 3 -5 -14 -22 -27 -31 -38 -45",
+    "-113 -109 -102 -95 -88 -78 -69 -62 -53 -44 -35 -25 -13 0 11 17 17 13 9 7 5 4 4 5 7 9 10 9 8 6 6 9 14 20 25 28 29 30 30 31 31 32 34 37 40 42 44 47 50 49 47 44 41 39 36 33 29 25 23 22 20 20 21 22 24 26 29 32 37 40 43 44 46 46 45 46 47 48 49 50 49 48 47 46 48 50 52 54 55 56 55 57 61 63 62 56 49 44 41 38 35 34 35 37 40 42 45 48 50 52 54 55 57 59 61 62 62 62 61 60 59 59 59 60 63 66 69 70 68 65 61 57 53 49 44 39 36 36 39 41 40 40 40 39 39 41 43 42 39 37 37 36 34 30 27 24 22 20 17 15 14 15 18 24 26 25 20 13 5 -3 -12 -18 -22 -26 -33 -42",
+    "-109 -104 -98 -92 -84 -73 -62 -52 -41 -30 -20 -9 1 12 20 24 23 19 15 12 10 9 9 9 11 13 14 14 12 10 10 13 19 25 29 32 33 33 34 34 35 36 38 42 46 50 53 56 56 54 51 47 44 42 40 36 32 28 26 24 23 22 23 25 26 28 30 34 38 42 45 48 50 50 49 50 50 51 52 52 53 53 53 53 54 56 57 59 60 61 61 63 66 68 66 60 53 48 44 41 39 39 40 42 45 47 50 53 56 59 61 63 65 67 69 71 72 71 68 65 62 60 59 59 61 63 64 64 63 61 60 58 55 51 46 41 38 39 42 45 45 44 41 38 38 41 44 44 41 39 37 36 34 32 30 27 25 22 20 17 15 14 15 19 23 24 22 16 8 0 -8 -13 -17 -21 -30 -38",
+    "-102 -98 -91 -86 -78 -66 -54 -42 -31 -19 -8 2 11 19 25 27 25 23 20 17 15 13 13 13 15 17 18 18 16 14 14 18 24 29 33 36 36 36 36 37 37 38 41 45 50 54 57 59 59 56 53 49 46 44 43 40 35 31 29 27 25 25 25 27 28 29 31 34 39 43 47 49 51 51 51 52 52 53 53 53 54 54 55 56 57 59 60 61 63 64 65 66 68 68 66 61 55 50 46 45 46 48 50 52 54 56 59 61 64 67 70 72 74 76 77 79 81 80 76 71 65 61 59 59 60 61 62 62 60 58 57 56 55 52 47 42 40 41 44 47 48 46 41 38 39 42 45 44 42 39 38 38 37 35 33 30 27 24 21 19 17 15 14 15 18 21 21 18 11 4 -4 -9 -13 -19 -30 -39",
+    "-96 -90 -83 -77 -69 -57 -44 -32 -20 -10 0 8 16 23 27 29 29 27 24 22 20 18 17 17 18 20 22 22 20 18 19 23 28 33 37 39 39 38 39 39 40 41 44 48 53 56 60 61 61 58 55 51 48 46 45 43 39 34 31 30 28 27 28 29 29 30 32 35 39 44 47 50 52 52 52 53 54 54 54 55 55 56 57 58 60 61 62 64 65 66 67 68 68 68 65 60 54 50 48 49 52 55 59 62 65 67 69 71 74 77 79 82 84 85 85 87 89 88 84 78 71 65 62 62 62 63 64 64 61 57 55 55 55 54 50 46 44 45 47 50 50 48 43 41 41 43 45 44 42 41 41 41 40 38 35 31 28 26 23 21 19 16 14 13 14 17 19 18 13 7 0 -7 -12 -19 -31 -42",
+    "-92 -83 -76 -69 -59 -46 -33 -22 -12 -3 4 11 18 24 29 32 33 31 29 27 24 22 21 21 22 24 26 25 24 22 23 27 32 36 40 43 43 41 41 42 42 44 47 51 55 59 62 63 62 60 57 54 50 48 48 46 42 38 34 32 31 30 30 31 31 32 33 36 40 44 48 51 53 53 53 54 55 55 56 56 57 57 58 60 62 63 65 66 67 68 69 69 69 67 64 58 53 50 49 51 55 59 64 69 74 77 80 82 85 87 90 92 95 95 94 94 95 94 89 83 77 71 67 66 66 66 67 68 64 59 56 55 56 55 52 50 49 50 52 52 51 48 45 42 41 42 42 43 43 45 46 45 43 39 36 33 30 28 25 23 21 18 16 14 13 14 16 16 14 9 2 -6 -12 -19 -31 -43",
+    "-87 -77 -68 -61 -49 -36 -24 -14 -7 -1 6 13 20 25 30 34 36 36 34 31 29 27 25 25 26 28 29 29 28 27 28 32 37 40 44 46 46 44 43 44 45 46 49 53 58 61 64 64 64 62 59 56 52 50 50 49 45 41 37 35 33 32 32 33 34 34 35 37 41 45 49 52 53 54 54 55 56 57 57 58 58 59 60 62 64 66 67 68 69 70 70 70 69 67 62 57 52 50 50 53 57 61 65 71 78 84 89 92 95 98 100 103 105 106 105 102 101 98 92 85 80 75 72 72 71 71 71 71 68 63 59 58 58 56 54 53 53 55 56 53 51 48 45 42 40 39 40 43 46 49 49 47 44 40 37 34 32 30 27 25 22 20 18 15 13 12 13 14 13 9 2 -6 -13 -19 -30 -40",
+    "-82 -70 -60 -52 -40 -27 -18 -11 -6 0 8 15 21 26 31 35 39 40 38 36 34 31 30 29 30 32 33 33 32 31 32 37 41 44 47 50 49 46 46 47 47 49 52 56 60 64 65 65 65 64 61 58 54 53 52 51 48 44 40 38 36 35 35 36 36 36 36 38 42 46 49 52 54 54 55 57 58 58 59 59 59 60 62 64 66 68 69 70 72 72 71 71 69 66 61 55 51 50 52 56 59 63 67 72 78 86 93 99 104 108 111 113 116 118 117 112 107 102 96 89 83 79 77 77 77 77 75 73 70 66 63 62 62 60 58 57 57 59 58 55 52 48 45 41 39 38 41 46 51 53 52 48 45 41 39 36 34 32 29 27 24 22 20 17 15 13 12 12 12 9 3 -6 -13 -19 -27 -35",
+    "-77 -65 -54 -46 -35 -24 -17 -12 -6 2 10 17 22 27 32 36 40 43 43 41 38 36 34 33 34 36 37 37 36 35 37 41 45 48 51 53 52 49 48 49 50 52 55 59 63 66 67 66 66 65 63 60 56 55 55 54 52 47 43 40 39 37 37 38 38 38 38 39 42 46 50 53 54 55 56 58 59 60 60 60 61 62 64 67 69 70 71 73 73 73 72 71 69 64 59 54 51 52 54 58 62 65 69 73 78 85 92 100 108 114 119 122 126 128 129 125 116 107 100 93 88 85 83 82 82 81 78 75 73 69 67 66 67 66 63 61 60 62 62 58 54 50 46 42 40 39 43 50 56 56 53 49 46 43 41 38 36 34 31 29 26 24 22 19 17 15 13 11 11 9 3 -5 -13 -17 -23 -29",
+    "-74 -62 -51 -44 -35 -25 -18 -11 -4 4 12 18 23 28 32 37 41 45 46 45 43 41 39 38 38 39 41 41 40 39 42 45 48 51 55 56 55 52 51 52 53 54 57 61 65 68 68 67 67 67 65 62 58 57 57 57 55 51 47 43 41 40 40 40 40 40 40 41 43 47 51 53 55 56 57 59 60 61 62 62 62 64 66 69 71 72 74 75 75 74 73 71 68 63 58 53 52 54 57 60 64 68 71 75 79 84 91 99 108 116 123 128 133 137 140 138 129 116 105 98 93 89 87 86 85 83 81 78 75 73 71 70 70 69 67 64 63 65 66 63 58 53 49 44 40 40 44 53 58 57 54 50 48 45 43 40 38 36 33 31 29 26 24 22 19 17 15 12 11 9 3 -6 -13 -17 -21 -26",
+    "-70 -59 -49 -42 -35 -26 -18 -10 -1 7 13 19 24 28 33 38 42 47 49 49 48 45 43 42 42 43 45 45 44 44 46 50 52 55 58 59 57 54 53 54 55 57 60 64 68 70 70 69 68 68 67 64 60 59 59 60 58 54 50 46 44 42 42 42 42 42 41 42 44 48 51 54 56 57 58 60 62 62 63 63 64 65 68 71 73 75 76 77 76 75 73 71 67 61 56 53 53 56 59 63 67 70 74 78 81 85 90 96 105 114 123 131 137 143 147 148 142 127 113 103 96 92 90 89 87 85 83 81 78 75 73 71 70 69 66 64 65 67 68 65 60 55 50 45 41 39 43 52 58 58 55 52 50 48 46 44 41 39 37 35 32 30 28 25 23 21 18 16 14 11 5 -5 -13 -17 -22 -27",
+    "-65 -54 -44 -38 -32 -24 -16 -7 1 9 15 20 24 29 34 39 43 48 51 53 52 50 48 46 46 47 48 49 48 48 50 54 56 58 61 63 60 57 56 56 58 59 63 67 70 71 71 70 70 70 68 66 62 61 62 63 61 57 53 49 47 45 45 45 45 44 43 44 45 48 52 55 56 57 59 61 63 64 64 65 65 67 70 73 76 77 78 78 77 75 73 70 65 60 55 54 55 58 62 65 69 73 76 80 84 87 91 96 102 111 120 130 138 145 151 155 151 138 123 110 99 93 92 90 87 85 83 81 78 76 74 71 69 67 65 64 65 66 65 62 59 54 50 46 42 39 41 49 56 57 56 54 53 51 49 48 46 44 42 40 38 36 34 32 30 27 25 23 20 17 9 -3 -12 -16 -21 -28",
+    "-61 -51 -41 -35 -29 -22 -13 -4 4 10 16 20 25 30 35 39 44 49 53 56 56 55 52 51 50 51 52 53 52 52 55 57 59 62 65 66 63 60 58 59 60 62 65 69 72 73 72 71 71 71 70 68 65 63 64 65 64 60 56 53 49 48 47 47 47 46 46 45 47 49 53 55 57 58 60 62 64 65 66 66 67 69 73 76 78 79 80 80 78 75 73 69 63 58 55 55 57 60 64 68 71 75 79 82 86 90 93 97 102 108 116 126 137 146 153 158 156 145 131 115 101 94 91 88 86 84 82 80 77 75 74 71 68 66 64 63 64 63 61 59 56 52 48 45 43 40 41 46 52 54 55 54 53 52 51 50 49 48 47 46 44 42 41 39 37 35 33 31 29 24 13 -1 -11 -15 -21 -28",
+    "-60 -49 -39 -33 -27 -19 -10 -1 6 11 16 21 26 31 35 40 45 49 54 58 59 59 57 55 54 55 56 57 56 56 59 61 62 65 68 69 66 62 60 61 62 64 68 72 74 74 73 71 72 72 72 69 67 65 66 68 67 64 60 56 52 50 49 49 49 49 48 47 48 50 53 56 58 59 61 63 65 66 67 68 69 71 75 78 80 81 82 80 78 75 72 67 62 57 55 56 59 63 66 70 74 77 81 85 88 92 96 100 103 108 113 122 132 143 153 159 159 150 135 117 101 94 91 88 86 83 81 78 76 75 73 70 68 66 64 62 60 59 57 55 52 47 44 43 43 41 41 44 49 52 52 52 52 51 51 50 50 49 48 48 47 46 45 44 43 42 40 38 36 30 17 1 -9 -14 -20 -28",
+    "-60 -49 -38 -32 -25 -16 -7 1 7 12 17 22 27 31 36 41 45 50 55 59 62 63 62 60 59 59 60 60 60 61 63 64 65 68 72 72 69 65 63 63 65 67 70 74 76 76 74 72 73 73 73 71 69 67 68 70 70 67 63 59 55 53 52 52 51 51 50 49 50 51 54 57 58 60 62 64 66 68 69 69 70 73 77 80 82 83 83 81 78 75 71 66 60 57 56 58 61 65 69 72 76 80 84 87 91 95 98 102 106 109 114 119 127 138 150 159 160 152 136 117 101 94 91 89 87 83 80 77 75 74 72 70 68 66 63 60 57 56 54 50 45 40 39 41 42 41 41 44 48 50 50 50 50 49 49 49 48 48 47 47 46 46 45 45 44 44 43 42 40 34 20 4 -6 -12 -20 -28",
+    "-61 -49 -38 -31 -22 -13 -4 3 8 13 18 23 27 32 37 41 46 51 55 60 64 66 66 64 63 63 64 64 64 65 67 68 69 72 75 75 72 67 65 66 67 70 73 76 77 77 75 73 73 74 74 73 71 69 70 72 73 70 66 62 59 56 54 54 54 53 52 52 51 53 55 58 59 61 63 65 67 69 70 71 72 76 80 83 85 85 84 81 78 74 70 64 59 57 57 60 64 68 71 75 79 82 86 90 93 97 101 104 108 112 116 120 125 133 143 154 157 149 133 115 100 93 92 90 88 85 82 79 78 76 74 72 69 66 64 60 57 55 52 46 39 34 36 39 41 42 42 45 47 49 49 49 48 48 48 47 47 46 46 46 45 44 44 43 43 42 42 41 40 35 22 6 -4 -9 -17 -26",
+    "-59 -47 -36 -29 -20 -10 -2 4 9 14 19 23 28 33 37 42 47 51 56 61 65 68 70 69 67 67 68 68 68 69 71 71 72 75 78 78 74 70 67 68 70 72 75 78 79 78 76 74 74 75 76 75 72 71 72 75 76 73 70 66 62 59 57 56 56 55 54 54 53 54 56 58 60 62 64 66 68 70 71 72 74 78 82 85 87 87 84 81 77 73 68 63 59 57 59 63 66 70 74 77 81 85 88 92 96 99 103 107 110 114 118 122 126 131 138 147 151 144 129 113 99 93 91 90 90 90 89 87 85 83 80 77 73 70 67 64 60 57 52 45 38 34 36 39 42 43 44 46 47 48 48 48 47 46 46 45 45 44 44 43 42 41 41 40 39 38 37 37 35 31 21 8 -1 -5 -12 -20",
+    "-56 -45 -35 -27 -18 -8 -1 5 10 15 19 24 29 33 38 43 47 52 57 62 66 70 73 73 72 71 72 72 72 73 74 74 75 79 82 81 77 72 70 70 72 75 78 80 80 79 76 75 75 76 77 76 74 73 74 77 78 77 73 69 65 62 60 59 58 58 57 56 55 56 57 59 61 63 65 67 70 71 73 74 76 80 84 87 88 88 84 81 77 72 66 61 58 59 62 65 69 72 76 80 83 87 91 94 98 102 106 109 113 117 120 124 128 131 136 141 143 137 126 111 99 92 90 91 94 98 99 98 97 93 88 83 79 76 72 68 63 60 55 47 40 38 39 41 42 44 47 48 47 47 47 46 45 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 27 20 10 2 -1 -6 -14",
+    "-54 -45 -34 -26 -16 -7 0 6 10 15 20 25 29 34 39 44 48 53 58 62 67 71 75 76 76 75 76 76 77 77 78 77 78 82 85 84 80 75 72 73 75 77 80 82 82 80 77 76 76 77 78 78 76 75 76 79 81 80 76 72 68 65 62 61 61 60 59 58 57 57 58 60 62 64 66 68 71 73 74 75 78 82 87 90 90 88 84 80 76 71 65 61 59 61 64 67 71 75 78 82 86 90 93 97 101 104 108 112 115 119 122 126 129 132 135 137 137 131 122 109 98 91 90 92 99 106 111 111 109 104 95 88 83 80 76 72 66 62 57 51 45 42 42 43 43 44 47 49 48 47 46 46 45 44 43 42 41 39 38 37 36 34 33 32 31 29 28 27 26 24 19 11 5 2 -2 -9",
+    "-54 -43 -33 -25 -16 -7 0 6 11 16 20 25 30 35 39 44 49 54 58 63 68 72 76 79 80 79 79 80 81 81 81 80 82 86 89 87 83 78 75 75 77 80 82 83 83 80 78 77 77 78 79 79 78 77 78 81 84 83 79 76 72 68 65 64 63 62 61 60 60 59 60 61 63 65 67 70 72 74 75 77 80 85 89 91 91 88 84 79 75 69 64 60 60 63 66 70 74 77 81 85 88 92 96 99 103 107 110 114 117 120 123 126 128 130 132 133 131 125 117 107 97 92 91 95 104 115 124 125 121 112 101 92 87 83 80 75 69 63 58 54 50 47 45 44 44 44 48 51 51 50 49 48 46 45 44 43 41 40 39 37 36 35 33 32 31 29 28 26 25 22 18 11 6 2 -3 -10",
+    "-52 -42 -31 -24 -16 -7 0 5 10 16 21 26 30 35 40 45 50 54 59 64 68 73 78 81 83 83 83 84 84 85 84 84 85 89 92 90 85 80 77 78 80 82 84 85 84 81 78 78 78 79 80 81 80 79 80 83 86 86 83 79 75 71 68 66 65 64 64 63 62 61 61 62 64 66 68 71 73 75 77 79 82 87 91 93 92 88 83 78 73 67 63 61 62 65 69 72 76 80 83 87 91 94 98 102 105 109 112 115 118 120 122 123 125 126 126 127 125 121 114 105 97 93 92 97 109 124 135 137 130 118 106 96 91 87 83 78 71 64 59 56 53 51 49 47 45 45 50 56 59 58 57 55 53 51 49 47 46 44 42 40 39 38 36 35 33 31 29 28 26 23 18 12 7 2 -6 -14",
+    "-51 -40 -29 -21 -14 -7 -1 5 10 15 20 25 30 35 41 45 50 55 60 64 69 74 79 83 86 87 87 88 88 88 87 87 89 93 95 93 88 83 80 80 82 85 86 86 85 82 79 79 79 80 81 82 81 81 82 86 88 89 86 82 78 74 71 69 68 67 66 65 65 64 64 64 65 67 69 72 74 76 78 81 85 90 93 94 92 87 82 77 71 66 62 62 64 67 71 75 78 82 86 89 93 97 100 103 106 109 111 113 115 116 117 118 119 120 121 121 121 119 114 106 98 93 94 101 113 130 141 142 133 120 107 98 93 88 84 79 73 66 61 57 56 54 52 49 46 47 53 62 68 69 68 66 63 61 59 57 54 52 50 48 46 44 42 40 38 36 34 31 29 26 20 14 9 3 -8 -18",
+    "-49 -37 -26 -18 -12 -6 -1 4 9 15 20 25 31 36 41 46 51 56 60 65 70 75 79 84 88 90 91 91 92 91 90 90 92 96 98 96 91 86 83 82 84 87 88 88 86 83 80 79 80 81 82 83 83 83 84 88 91 91 89 85 81 77 74 72 70 70 69 69 69 69 68 67 67 68 70 72 75 77 79 82 87 92 95 95 91 86 81 76 70 65 62 63 66 70 73 77 81 84 88 91 95 98 100 103 105 106 108 109 110 111 112 113 114 116 117 118 119 119 115 107 97 92 95 103 116 130 139 137 126 113 102 95 91 87 83 78 73 68 62 59 57 55 53 49 47 49 56 66 75 79 79 77 74 72 70 67 65 62 60 57 55 53 50 48 45 42 40 37 34 30 23 16 10 3 -8 -19",
+    "-48 -35 -24 -16 -10 -6 -1 3 8 13 19 24 30 35 41 46 51 56 62 67 71 76 80 85 89 93 94 95 95 94 92 92 95 99 101 98 93 88 85 84 86 88 89 89 87 83 81 80 81 82 83 84 84 84 86 89 92 93 91 86 82 79 76 75 74 74 74 74 75 75 74 71 69 69 70 73 75 77 79 83 88 93 95 94 90 85 80 74 68 64 63 65 69 72 76 79 83 86 89 92 94 96 98 100 101 102 103 105 106 107 109 111 113 115 117 119 120 120 117 109 97 92 94 102 113 123 127 122 112 101 93 89 87 84 81 78 74 70 64 59 57 55 52 50 48 50 56 67 79 84 85 83 81 79 77 75 72 70 67 65 62 60 57 54 51 48 46 43 40 35 27 18 11 5 -6 -16",
+    "-44 -32 -22 -16 -10 -6 -1 3 8 12 17 23 28 33 38 44 50 56 61 67 72 77 82 87 92 96 97 96 94 92 91 92 95 99 100 97 93 88 85 85 86 87 88 88 86 83 80 81 82 82 83 84 84 84 85 87 89 90 88 84 80 78 78 78 77 77 78 79 79 78 77 75 73 72 73 75 76 77 79 83 88 90 91 89 87 83 78 72 67 64 64 67 71 74 78 81 84 86 88 90 92 93 95 96 98 99 101 103 105 107 110 112 115 117 119 122 122 121 116 108 98 92 93 98 105 110 110 105 98 91 86 84 84 83 81 78 75 71 65 59 56 55 52 50 49 50 55 66 76 82 83 82 81 80 78 77 75 73 70 68 66 64 62 59 56 54 51 48 44 39 30 21 14 7 -3 -13",
+    "-41 -30 -20 -15 -10 -5 0 4 9 13 18 22 27 31 36 41 47 52 58 64 70 76 82 88 93 97 97 93 88 84 83 86 89 92 93 90 87 84 82 81 82 82 82 83 82 80 78 78 79 79 79 80 80 80 79 80 81 82 80 77 75 77 78 77 75 75 76 78 78 77 75 74 73 74 75 76 75 75 76 80 84 85 84 82 81 79 75 70 66 65 66 69 72 75 78 80 83 85 86 88 90 92 94 96 98 100 103 105 108 110 113 115 118 120 123 125 125 122 115 106 97 92 92 93 96 97 96 93 89 85 82 82 83 84 83 80 77 71 65 59 56 54 52 50 49 49 54 63 72 77 78 77 76 75 74 73 72 71 69 68 67 65 64 62 59 57 54 52 49 42 32 22 16 9 -1 -11",
+    "-40 -30 -20 -15 -9 -2 3 8 12 17 21 25 29 34 38 42 47 52 56 62 67 72 78 84 90 94 93 86 78 74 73 75 78 79 78 76 74 73 72 72 73 73 73 72 73 72 71 71 71 71 71 72 71 70 68 68 71 72 69 66 67 70 71 69 66 66 69 72 71 68 66 66 67 69 70 69 69 68 69 73 77 78 77 75 74 74 73 69 66 66 69 71 74 76 79 81 83 85 87 89 92 94 96 99 101 104 106 109 111 114 116 119 121 124 126 128 128 123 115 105 97 92 91 90 89 88 87 87 84 82 81 82 83 84 83 81 77 71 65 59 56 53 50 49 48 49 53 61 70 75 76 75 74 73 72 71 70 69 68 67 66 65 63 62 60 58 56 54 51 44 34 24 17 11 0 -10",
+    "-42 -32 -22 -15 -7 1 8 13 17 22 26 30 35 39 43 47 52 56 60 65 69 73 78 83 87 90 86 76 66 61 60 61 62 62 61 61 59 57 57 58 61 62 60 58 58 60 60 59 58 58 61 63 60 54 51 54 59 60 55 51 53 57 58 55 51 53 58 62 60 57 54 54 55 56 56 56 56 56 57 62 69 72 71 68 68 70 71 71 71 72 75 77 80 82 84 86 89 91 93 96 98 101 103 105 108 110 113 115 117 120 122 124 126 128 130 132 131 126 116 106 96 92 91 88 85 84 83 83 82 80 81 82 83 82 81 79 76 71 66 60 56 53 50 49 49 50 53 63 72 77 77 76 75 74 73 72 71 70 69 67 66 65 64 62 60 59 57 54 51 45 35 25 18 11 0 -10",
+    "-44 -34 -23 -14 -5 6 13 18 23 27 31 36 40 44 48 53 57 61 65 69 73 76 80 84 88 87 80 67 55 48 46 46 46 45 46 46 45 43 42 45 49 50 48 44 45 49 50 48 44 45 50 54 50 41 38 42 49 50 43 37 38 43 45 42 39 41 47 52 50 46 43 43 43 43 43 43 44 44 46 51 58 62 63 63 64 68 73 78 82 85 87 90 92 94 96 98 100 102 104 106 108 110 112 114 117 119 121 123 124 126 127 129 130 132 133 134 133 128 119 107 97 92 90 88 84 82 82 81 80 79 80 81 82 81 79 77 75 72 67 62 57 54 51 50 50 52 57 67 76 80 80 79 78 77 76 75 73 72 71 69 68 66 64 62 60 58 56 54 51 47 38 27 19 11 0 -10",
+    "-44 -34 -23 -13 -1 10 18 23 27 31 35 39 43 47 51 55 59 62 66 70 73 77 80 84 87 86 77 62 48 41 37 36 34 34 36 38 37 33 31 34 38 41 39 36 37 41 43 41 35 34 39 45 44 35 32 36 43 44 37 31 32 36 38 35 31 33 40 44 43 39 36 36 37 37 37 37 37 38 39 41 46 51 54 57 60 67 77 87 95 99 101 103 105 107 108 110 111 113 114 115 117 118 120 121 123 124 126 127 128 129 130 132 133 134 135 136 134 129 121 109 97 91 90 87 84 81 80 80 79 79 79 81 82 81 79 77 75 73 69 64 60 56 53 51 51 55 62 72 80 83 83 82 81 80 78 77 76 74 72 70 68 66 64 62 60 58 55 53 51 47 40 29 19 11 1 -9",
+    "-43 -34 -23 -11 2 14 21 26 30 33 37 40 44 48 51 55 58 62 65 68 72 75 78 81 84 83 75 60 46 37 33 31 28 29 32 34 33 27 24 26 31 34 33 30 31 35 38 36 30 27 32 39 39 33 30 34 40 41 36 31 30 33 34 31 27 29 35 39 38 35 32 32 33 34 34 35 35 36 36 36 38 42 48 53 58 67 80 95 105 109 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 135 130 122 110 97 91 89 87 83 80 79 79 79 79 80 81 82 81 79 77 75 72 69 65 62 59 55 53 53 58 68 77 84 86 86 85 84 82 80 78 76 74 72 70 68 66 64 62 59 57 55 53 51 47 40 30 21 13 2 -7",
+    "-42 -34 -23 -11 3 16 23 27 31 34 37 41 44 48 51 54 58 61 64 67 70 73 76 79 81 81 74 60 45 35 31 28 25 25 28 31 30 24 20 21 26 29 27 22 22 27 31 32 28 25 29 35 36 31 29 32 37 39 35 31 29 30 30 27 25 28 33 37 35 31 28 28 31 33 34 34 35 34 34 34 35 39 44 51 59 70 85 100 110 115 116 117 117 118 119 120 120 121 122 123 123 124 125 126 127 128 129 130 131 131 132 133 134 135 136 137 135 131 122 110 98 91 89 86 82 80 79 78 79 79 81 82 82 80 78 76 74 71 69 67 64 62 59 56 56 61 71 81 87 89 89 87 85 83 81 79 77 74 72 70 68 66 63 61 59 57 55 53 50 47 40 30 22 14 4 -6",
+    "-41 -34 -24 -12 4 17 24 28 31 35 38 41 45 48 51 54 58 61 64 67 69 72 75 78 80 79 72 58 43 33 29 25 22 21 23 25 25 21 18 19 21 23 20 15 15 20 26 28 27 26 29 34 34 31 29 31 35 37 35 31 29 28 27 25 25 28 34 36 34 29 27 27 29 31 32 33 34 33 33 33 34 37 42 49 59 73 89 104 115 119 120 120 121 122 122 123 124 124 125 126 126 127 128 128 129 130 131 132 132 133 134 135 136 137 138 138 136 130 121 110 98 92 89 85 82 80 80 80 80 80 81 81 80 78 76 75 73 71 70 70 68 65 62 59 59 64 73 83 89 91 91 89 86 84 82 80 77 75 73 71 68 66 64 62 59 57 55 53 50 47 40 31 23 15 4 -5",
+    "-38 -31 -24 -12 4 17 25 29 32 35 39 42 45 48 51 54 57 60 63 66 68 71 73 76 78 77 69 55 40 32 28 23 18 16 17 19 20 19 18 18 19 18 14 10 11 17 23 26 26 27 30 34 34 32 31 33 36 38 36 33 31 29 28 27 26 29 35 37 34 28 26 26 27 28 29 31 32 32 32 32 34 38 42 49 60 74 91 108 118 122 124 124 125 125 126 127 127 128 128 129 130 130 131 132 132 133 134 134 135 136 136 137 138 139 140 140 138 131 121 109 98 91 88 85 83 82 83 83 82 81 81 81 80 78 76 74 73 71 71 71 70 67 63 60 61 66 75 85 92 94 93 91 88 86 84 81 79 77 74 72 70 67 65 63 60 58 56 54 51 48 41 32 24 16 4 -6",
+    "-34 -28 -22 -12 4 17 25 29 33 36 39 42 45 48 51 53 56 59 61 64 67 69 72 74 76 75 66 51 37 30 26 21 15 13 14 16 17 18 17 17 17 15 11 7 10 18 25 28 27 28 32 35 37 36 35 37 39 40 37 34 33 32 31 29 28 30 35 37 32 26 24 25 25 26 27 29 30 30 30 33 37 41 44 49 60 74 93 111 122 126 127 128 129 129 130 130 131 132 132 133 133 134 135 135 136 136 137 138 138 139 139 140 141 141 142 142 140 134 124 110 97 91 88 86 84 84 85 84 83 81 80 80 79 77 75 73 71 70 70 70 69 67 63 61 62 67 77 89 96 97 95 93 90 88 85 83 81 78 76 74 71 69 67 64 62 60 57 55 53 49 42 33 26 18 4 -8",
+    "-32 -26 -20 -10 4 17 25 29 33 35 38 41 44 47 49 52 55 57 60 62 65 68 70 73 75 73 64 49 36 28 23 19 15 14 14 16 18 17 16 15 13 11 8 7 13 23 30 31 28 28 32 37 38 38 39 42 44 43 38 35 33 33 32 30 28 30 33 34 29 23 22 22 23 24 25 27 28 28 29 33 38 42 44 49 60 75 95 114 126 130 131 132 132 133 134 134 135 135 136 137 137 138 138 139 139 140 140 141 141 142 142 143 143 143 143 143 142 136 126 111 98 91 89 87 85 85 85 85 83 81 80 80 79 77 76 74 71 68 67 68 67 65 63 62 62 67 77 90 99 99 97 95 92 90 87 85 83 80 78 76 73 71 69 66 64 62 59 57 54 50 43 35 28 20 6 -7",
+    "-31 -24 -16 -8 5 18 25 29 32 34 37 40 42 45 48 50 53 56 58 61 63 66 69 71 73 71 62 47 34 26 22 19 17 17 18 19 19 17 15 12 9 7 5 8 17 27 33 31 27 27 31 35 36 37 40 43 44 42 38 35 33 33 33 30 28 28 29 28 24 20 19 19 20 22 23 25 26 27 29 32 37 40 43 48 60 77 98 117 129 133 135 135 136 137 137 138 138 139 140 140 141 141 141 142 142 143 143 143 144 144 144 144 144 144 144 144 143 138 129 113 99 92 89 87 85 85 86 85 83 81 80 80 79 77 76 74 70 66 65 65 64 63 62 61 62 66 77 90 99 100 99 96 94 92 89 87 85 82 80 78 75 73 70 68 66 63 61 59 56 52 45 36 29 21 7 -5",
+    "-28 -20 -12 -4 7 18 24 28 31 33 36 38 41 43 46 49 51 54 57 59 62 64 67 70 71 70 60 45 33 26 22 20 19 19 20 20 19 16 13 10 6 3 3 8 17 25 29 26 22 23 27 30 32 35 38 40 40 39 36 34 32 32 31 29 26 25 24 23 20 18 16 16 17 19 21 23 24 26 28 31 34 37 39 45 59 78 101 120 132 137 139 139 140 140 141 141 142 142 143 143 143 144 144 144 144 144 145 145 145 145 145 145 145 145 145 146 145 142 132 116 100 92 89 87 85 85 86 86 83 81 80 80 79 77 76 74 71 67 65 64 64 63 61 61 62 67 76 89 97 100 99 97 94 92 90 88 86 83 81 79 77 75 72 70 68 65 63 61 58 54 46 36 29 20 8 -3",
+    "-26 -17 -9 -1 9 18 23 27 29 32 34 37 39 42 45 47 50 52 55 57 60 63 65 68 70 67 57 43 32 26 23 21 19 19 19 18 16 13 10 7 4 1 0 4 11 18 20 18 17 19 23 26 29 32 35 36 36 35 34 32 30 29 28 26 25 23 21 20 17 15 13 11 13 16 18 20 22 25 28 30 32 34 37 43 56 78 104 124 136 141 142 143 143 144 144 144 145 145 145 145 145 145 146 146 146 146 146 146 146 147 147 147 147 147 147 148 148 146 136 118 100 91 88 86 84 85 87 86 84 82 81 81 79 78 76 74 71 69 67 65 65 63 61 61 63 67 76 87 95 98 97 95 93 91 89 87 85 83 82 80 78 76 74 72 69 67 65 63 60 55 47 36 27 18 7 -3",
+    "-25 -17 -9 0 10 18 22 25 28 30 33 35 38 40 43 45 48 50 53 55 58 60 63 66 67 64 54 40 30 26 23 21 19 18 17 16 14 11 8 5 2 -2 -3 0 5 10 12 13 14 17 21 25 28 30 33 35 35 35 33 31 28 26 25 24 23 22 20 18 16 13 9 6 8 13 16 18 21 24 27 29 32 34 36 42 56 79 108 130 141 145 146 147 147 148 148 148 148 149 149 149 149 149 149 149 149 149 149 149 149 149 149 149 150 150 150 150 151 149 139 120 101 90 87 85 85 86 87 87 85 84 83 82 80 79 78 75 72 70 68 67 67 65 63 62 63 68 76 87 95 97 96 95 93 91 89 87 85 83 81 79 78 76 74 72 70 68 66 64 61 57 48 36 27 18 6 -5",
+    "-27 -20 -11 -1 9 16 20 23 25 28 30 33 35 38 40 42 45 47 50 52 55 57 60 62 64 61 50 38 29 25 22 21 20 18 16 15 13 10 7 4 1 -2 -3 -1 3 7 10 12 14 17 21 24 27 29 32 35 35 35 33 30 28 26 25 24 23 22 20 18 16 13 9 5 7 12 15 17 20 24 26 29 31 34 37 43 57 81 110 134 146 150 151 151 152 153 153 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 154 153 149 137 119 100 90 86 84 84 86 87 87 86 85 84 83 81 80 79 77 74 72 69 67 67 66 64 63 64 67 75 86 95 97 96 95 93 91 89 87 85 83 81 79 77 75 74 72 70 68 66 64 61 57 48 37 29 19 4 -10",
+    "-30 -22 -13 -3 7 13 16 19 21 23 26 28 31 33 35 38 40 43 45 48 50 53 55 58 59 56 47 36 29 25 22 22 20 18 16 14 13 10 7 4 2 0 0 1 5 8 11 14 16 18 21 24 27 30 33 34 34 34 33 31 29 27 26 25 24 23 22 20 18 15 11 8 10 13 15 18 21 24 27 30 32 34 37 44 58 81 109 133 146 150 151 152 154 155 156 156 157 158 159 160 160 161 161 162 162 162 162 162 162 162 162 162 162 161 161 160 157 149 135 116 99 89 85 83 83 84 86 86 86 86 85 83 81 80 79 77 76 73 69 67 66 65 64 63 63 66 74 85 94 97 96 94 93 91 89 87 85 83 81 79 77 75 73 71 69 67 65 63 60 56 48 39 31 20 3 -13",
+    "-32 -25 -16 -6 2 8 11 13 16 18 20 23 25 27 30 32 35 37 40 42 45 48 50 53 54 52 44 35 28 25 22 21 20 18 16 14 12 10 8 6 4 3 3 4 7 10 14 17 18 19 21 24 27 30 32 33 34 34 33 32 30 29 28 27 26 25 24 22 20 17 14 13 14 15 17 20 22 25 28 32 34 36 39 46 59 79 104 126 138 142 144 146 148 149 151 152 154 155 157 158 160 161 162 163 164 165 166 166 167 168 168 169 169 169 169 168 162 150 132 112 96 87 84 82 82 83 84 86 86 86 85 84 83 82 79 77 76 73 70 67 66 65 63 62 63 66 74 85 93 96 95 93 91 89 87 86 83 81 79 77 75 73 71 69 67 65 62 60 58 54 47 39 32 21 4 -11",
+    "-35 -29 -21 -12 -4 1 5 7 10 12 14 17 19 22 24 27 29 32 35 37 40 42 45 47 48 46 40 33 27 24 22 20 19 17 15 13 12 11 9 7 6 6 6 7 9 12 15 18 19 20 21 24 27 29 30 32 33 33 33 32 31 31 30 29 28 28 27 25 22 19 18 17 18 19 21 23 25 27 30 34 36 38 40 47 60 79 101 118 127 130 133 134 136 138 140 142 144 146 148 150 152 154 156 157 159 160 162 163 165 166 167 168 169 170 170 169 163 149 128 107 93 86 83 81 81 83 84 85 86 86 86 85 85 84 81 78 76 74 71 69 67 65 63 62 63 67 76 85 92 94 94 92 90 88 86 84 82 79 77 75 73 71 69 66 64 62 60 57 55 52 46 40 34 23 7 -6",
+    "-39 -35 -28 -19 -12 -6 -2 1 4 6 9 11 14 16 19 22 24 27 29 32 34 36 37 39 40 40 37 32 28 24 21 19 18 16 14 13 12 10 9 8 7 7 8 9 11 13 16 18 19 20 22 25 27 28 30 32 33 32 31 31 31 30 30 29 29 29 28 27 24 22 21 20 20 21 23 25 26 28 31 34 36 38 40 47 61 81 100 113 118 120 122 124 126 128 130 132 135 137 139 141 143 145 147 149 151 153 154 156 157 158 159 160 160 160 160 159 154 142 123 104 92 86 83 81 81 83 85 86 86 86 86 86 87 86 82 79 77 75 73 71 68 65 62 61 62 68 77 85 91 93 92 90 88 86 84 82 79 77 75 73 71 69 67 64 62 60 58 56 53 51 47 42 35 25 10 -2",
+    "-43 -40 -34 -26 -19 -13 -8 -5 -2 1 3 6 9 11 14 16 19 21 23 25 27 29 30 32 34 35 35 33 29 25 22 20 17 16 14 13 11 10 9 8 8 9 9 10 12 14 16 18 19 21 23 25 27 29 30 32 32 32 31 30 30 30 29 29 29 30 29 28 26 24 23 23 22 22 23 24 27 29 32 34 37 38 40 47 62 82 99 110 112 113 114 117 119 121 123 125 127 129 132 134 136 138 139 141 142 144 145 145 146 146 146 146 146 145 144 143 140 130 116 101 91 87 84 82 82 84 86 86 86 86 87 88 87 86 83 80 78 76 73 71 68 64 61 60 62 67 75 84 90 91 90 88 86 84 82 80 78 76 74 72 70 68 66 64 62 60 57 55 53 51 47 43 36 26 12 1",
+    "-46 -43 -38 -31 -25 -19 -14 -10 -7 -5 -2 1 3 6 8 10 13 15 17 19 21 24 27 30 33 36 36 34 30 27 24 21 18 17 14 12 11 10 9 9 9 11 11 12 13 15 16 18 20 22 23 25 28 30 31 31 32 31 30 31 31 30 30 30 31 31 30 30 28 25 24 24 24 23 22 24 27 30 33 35 37 38 40 47 62 81 98 105 106 107 108 110 113 115 117 119 121 123 125 126 128 129 130 131 131 131 131 131 131 131 130 130 129 129 129 128 125 119 109 97 91 88 85 83 83 85 87 87 87 87 88 88 87 85 83 80 78 76 73 70 66 62 60 59 61 66 73 83 89 90 89 87 85 83 81 79 77 75 74 72 70 68 66 64 62 60 58 56 54 51 48 42 36 27 14 4",
+    "-47 -45 -40 -34 -30 -25 -20 -15 -12 -10 -7 -4 -1 1 3 6 9 12 15 18 21 25 28 32 36 38 37 34 31 29 27 24 21 18 15 12 11 10 10 10 11 13 14 14 14 15 16 18 20 21 23 25 27 29 31 31 31 31 31 31 32 32 32 32 32 32 32 31 29 27 25 26 26 25 24 25 27 30 33 36 37 39 41 49 63 79 92 98 100 100 102 104 106 108 110 112 113 115 116 116 117 117 117 117 117 117 117 117 117 117 117 117 117 118 118 118 116 111 104 96 91 89 86 83 83 84 86 87 88 88 89 89 87 85 82 79 77 75 72 68 64 60 57 58 61 66 74 83 88 89 88 86 84 83 81 79 77 76 74 72 70 69 67 65 63 61 59 57 55 52 48 42 36 28 16 6",
+    "-47 -45 -41 -36 -33 -29 -23 -19 -16 -13 -11 -8 -4 -1 2 5 9 12 16 19 23 26 30 34 37 39 37 33 29 28 28 26 23 19 15 13 12 12 11 12 13 15 16 16 16 16 17 18 18 19 21 24 26 28 30 32 32 32 32 33 33 34 33 33 33 33 33 33 31 28 27 28 29 29 29 28 28 30 33 36 38 39 43 52 66 78 86 91 93 94 96 98 99 101 102 103 104 105 105 106 106 106 106 106 107 108 108 109 110 110 111 112 113 114 115 115 113 109 103 97 91 89 86 84 83 84 85 86 88 89 90 89 87 84 81 78 75 73 71 67 62 57 54 57 62 67 74 83 87 88 86 85 83 82 80 79 77 76 74 72 71 69 67 66 64 62 60 59 57 54 48 42 37 30 17 6",
+    "-45 -44 -41 -37 -34 -29 -24 -21 -17 -14 -11 -8 -4 -1 3 7 10 14 17 21 25 28 32 35 38 39 37 31 26 24 24 24 22 18 16 15 15 15 14 14 14 17 18 19 19 19 19 19 19 20 23 25 27 29 31 33 34 35 35 36 36 36 34 34 35 35 35 35 34 32 31 31 33 34 34 32 30 29 32 36 39 41 47 58 71 79 84 86 87 89 90 92 93 94 95 96 97 98 98 99 100 100 101 102 103 105 106 107 108 109 110 111 113 114 115 116 114 110 104 97 92 88 86 85 84 85 85 87 89 91 90 89 87 84 81 77 73 71 69 65 60 54 51 54 60 65 72 80 85 86 85 83 82 80 79 77 76 75 73 72 70 69 67 66 64 63 61 60 58 55 50 44 38 30 17 4",
+    "-43 -42 -40 -37 -33 -28 -23 -19 -15 -12 -8 -5 -1 3 6 10 13 17 21 24 28 31 34 37 38 38 36 31 25 20 19 20 20 19 19 18 19 19 18 17 18 20 22 23 23 23 22 22 23 24 26 28 30 31 33 35 37 38 39 39 38 37 36 37 38 38 37 37 36 35 35 36 37 38 38 36 32 30 32 36 40 44 52 64 75 81 84 84 85 86 87 88 89 90 92 93 94 95 97 98 99 100 101 103 104 105 106 108 109 110 111 113 114 115 116 117 116 111 105 98 92 89 87 87 87 87 87 89 91 93 92 90 87 84 80 76 72 69 67 64 60 55 52 55 58 62 67 74 81 83 83 82 81 79 78 76 75 74 72 71 70 69 67 66 65 64 63 62 60 58 52 44 38 29 14 0",
+    "-41 -41 -39 -35 -29 -23 -18 -15 -11 -8 -4 0 3 7 11 14 18 22 25 29 32 35 37 38 37 37 35 31 25 20 18 20 22 22 23 23 22 23 23 23 24 26 26 27 28 28 30 30 30 29 29 31 33 34 35 38 40 42 43 42 41 39 39 41 42 41 39 38 39 39 39 40 41 42 41 39 35 33 34 37 41 47 57 69 79 84 86 86 85 85 86 87 89 90 91 93 94 96 97 98 100 101 102 104 105 106 108 109 110 111 113 114 115 117 118 119 117 112 105 97 92 90 89 89 89 90 91 92 93 94 93 90 88 85 80 76 73 70 67 65 62 59 57 58 59 60 63 70 76 81 82 81 80 79 77 76 75 74 73 72 71 70 69 68 67 66 65 65 63 61 54 45 37 27 11 -4",
+    "-38 -38 -35 -29 -22 -16 -12 -9 -6 -3 1 5 8 12 16 19 23 27 30 33 35 36 37 36 35 34 32 30 26 22 20 22 25 26 26 27 27 28 29 30 31 32 32 32 33 35 38 38 36 32 32 33 36 37 39 40 42 44 45 45 44 43 43 46 47 45 42 41 42 43 45 46 47 47 46 43 40 39 38 39 42 50 60 71 80 87 89 89 87 86 86 87 89 90 92 93 94 96 97 99 100 102 103 105 106 107 109 110 111 113 114 115 117 118 119 120 119 114 106 99 93 90 90 90 91 91 91 92 94 94 92 90 88 85 82 78 75 73 70 68 65 62 61 61 61 60 61 67 74 80 81 81 80 79 79 78 77 76 75 74 74 73 72 71 70 70 69 68 67 64 58 47 37 27 10 -8",
+    "-34 -32 -28 -22 -13 -7 -5 -4 -1 3 6 10 14 17 21 25 28 31 34 35 36 36 35 34 32 31 30 29 27 25 25 26 28 29 30 31 32 34 35 35 37 38 38 37 37 38 39 37 33 31 31 34 38 41 43 44 46 48 48 48 47 47 47 50 51 49 48 47 48 50 52 52 53 52 51 49 47 46 44 43 44 50 58 68 77 84 89 90 89 88 87 88 89 90 91 93 94 96 97 99 100 102 103 105 106 108 109 111 112 114 115 116 118 119 120 121 120 116 109 101 93 90 90 91 91 90 90 91 92 92 91 89 87 85 82 79 77 75 72 69 66 63 62 62 61 60 61 67 75 80 82 82 81 81 80 80 79 78 78 77 76 76 75 74 74 73 72 71 70 67 59 48 38 27 9 -10",
+    "-30 -27 -22 -15 -6 -1 0 1 4 8 11 15 19 22 26 29 32 34 35 35 34 33 32 31 30 29 29 29 29 29 29 28 27 27 30 33 36 38 38 37 37 38 39 39 37 34 31 28 26 27 29 34 38 42 45 47 48 50 50 50 49 49 49 51 52 52 52 53 55 58 59 59 58 57 56 55 54 52 50 48 47 49 54 61 70 78 85 90 91 90 89 89 89 90 91 93 94 96 97 99 100 102 103 105 106 108 109 111 112 114 115 117 118 120 121 122 120 116 110 102 93 89 89 90 90 89 88 89 89 89 89 88 86 84 82 79 78 76 73 69 66 64 63 62 61 61 62 69 77 81 83 83 82 82 81 81 80 80 79 78 78 77 76 76 75 74 73 72 70 66 57 47 38 26 8 -11",
+    "-27 -22 -17 -10 -3 3 5 6 9 13 17 20 24 27 30 33 34 34 34 33 32 31 31 31 31 32 33 35 36 35 32 27 21 20 24 30 34 35 34 32 31 31 30 29 27 23 19 18 19 22 25 29 33 37 40 42 44 46 47 46 45 45 45 46 47 48 49 52 58 63 65 64 63 63 62 60 60 58 57 54 52 51 52 56 63 70 79 86 90 91 90 90 90 91 92 93 94 96 97 99 100 102 103 105 106 108 109 111 112 114 115 117 118 120 121 122 120 116 111 102 93 88 88 89 89 88 87 87 86 87 86 85 84 82 81 79 77 75 72 69 66 64 63 62 62 62 64 71 78 82 83 83 83 82 81 81 80 79 78 77 76 75 74 73 72 70 69 67 65 60 53 44 37 26 7 -11",
+    "-26 -20 -14 -8 -1 6 10 12 15 18 22 25 28 31 33 34 34 33 32 32 32 32 33 35 37 39 41 43 43 40 34 24 14 9 13 21 26 27 26 23 21 19 17 15 13 10 7 8 10 14 17 20 23 26 29 32 34 36 37 37 37 37 37 38 39 40 42 48 57 66 69 69 68 67 66 65 65 64 63 61 59 57 55 56 59 64 71 79 86 90 91 91 91 91 92 93 94 96 97 99 100 102 103 105 106 108 109 111 112 114 115 117 118 120 121 122 121 118 112 103 94 89 88 88 88 88 88 86 84 84 83 82 81 80 79 77 75 74 71 68 66 65 63 62 63 64 68 74 81 84 85 84 83 82 81 80 78 77 75 73 72 70 69 67 66 64 62 60 58 55 49 44 37 27 9 -9",
+    "-24 -17 -10 -4 3 10 14 17 20 23 27 29 32 33 33 33 33 33 34 35 36 38 41 44 47 49 51 51 48 41 31 19 7 0 2 10 16 17 16 14 11 9 6 3 1 -2 -3 -2 1 4 7 10 13 16 18 21 24 26 27 27 27 27 28 29 30 31 36 45 58 69 73 74 73 72 71 70 69 68 68 67 66 64 62 60 60 61 66 72 80 86 90 92 92 93 93 93 94 96 97 99 100 102 103 105 106 108 109 111 112 114 115 117 118 120 122 123 122 119 112 102 94 89 88 89 88 87 86 84 82 81 80 80 79 78 76 75 73 72 70 67 65 63 62 62 64 67 72 80 86 87 87 86 84 83 81 80 78 76 74 73 71 69 67 65 63 62 60 58 55 53 49 44 38 28 12 -3",
+    "-21 -13 -6 1 8 15 19 21 25 28 30 32 33 34 34 35 36 38 40 42 45 48 52 55 58 60 60 56 49 39 26 13 0 -8 -8 -1 6 8 7 5 2 -1 -3 -6 -9 -11 -12 -11 -8 -6 -3 0 3 6 9 12 14 16 17 17 17 18 18 19 20 24 31 44 59 71 77 78 77 77 76 75 74 73 73 72 71 70 69 67 65 64 65 68 74 80 87 91 93 94 94 94 95 96 97 99 100 102 103 105 106 108 109 111 112 114 115 117 118 120 122 122 121 117 110 101 93 89 88 88 87 86 84 82 80 79 79 79 78 76 74 72 71 70 68 66 63 61 61 62 64 68 76 85 91 91 90 89 87 85 84 82 80 79 77 75 73 71 69 67 65 63 61 59 57 54 50 44 38 29 16 3",
+    "-16 -9 -2 5 13 19 23 26 29 32 34 35 36 37 39 41 44 47 50 53 57 60 63 66 68 68 64 57 47 34 20 7 -6 -16 -18 -11 -5 -2 -2 -4 -7 -10 -13 -15 -18 -20 -21 -20 -18 -15 -12 -9 -6 -3 -1 2 5 6 7 7 7 8 9 10 12 18 28 43 60 73 81 83 82 81 80 79 78 78 77 77 76 75 74 73 72 70 69 69 71 75 81 87 92 94 95 95 96 96 97 98 100 101 103 104 106 107 109 110 112 113 115 117 119 121 122 121 118 113 106 99 94 91 88 87 85 84 83 81 78 77 77 77 76 73 71 70 69 68 67 65 62 61 61 62 64 69 77 88 94 95 94 92 91 89 87 85 84 82 80 78 76 74 72 70 67 65 63 61 59 56 51 44 38 31 19 6",
+    "-12 -5 3 10 17 24 28 32 34 36 38 41 43 46 49 52 55 58 62 65 68 72 75 76 76 73 65 54 41 28 14 0 -13 -24 -27 -22 -15 -12 -12 -14 -16 -19 -22 -25 -27 -30 -30 -30 -27 -24 -22 -19 -16 -13 -10 -7 -5 -3 -3 -3 -2 -2 -1 1 5 14 28 44 61 76 84 87 87 86 85 84 83 82 82 82 81 80 79 78 77 76 75 73 73 74 77 83 88 92 94 96 97 97 98 99 100 101 103 104 106 107 109 110 112 114 115 118 120 121 120 118 114 109 103 99 96 93 89 86 84 83 81 79 77 75 74 75 74 72 70 68 67 67 66 66 64 62 61 63 66 70 78 88 96 98 98 96 94 92 90 88 86 84 82 80 78 76 74 72 70 68 66 63 61 58 53 45 38 32 19 7",
+    "-8 0 8 15 22 29 34 39 42 44 47 50 53 57 60 63 67 70 73 77 80 83 85 84 81 73 62 49 35 22 8 -6 -19 -31 -36 -32 -25 -22 -21 -23 -25 -28 -31 -34 -36 -39 -40 -39 -37 -34 -31 -28 -25 -22 -19 -16 -14 -13 -13 -13 -12 -11 -10 -7 0 12 28 45 62 78 88 91 91 90 89 88 88 87 87 86 86 85 84 83 82 81 80 79 78 77 77 80 84 89 93 95 97 98 98 99 100 101 103 104 106 107 109 110 112 114 116 119 120 119 116 113 109 105 101 98 97 94 90 87 85 84 82 80 77 75 74 73 73 71 69 67 67 67 66 66 66 64 64 65 68 72 78 88 96 100 100 99 97 95 93 90 88 86 84 82 80 78 76 74 73 71 69 67 65 62 55 46 39 31 19 6",
+    "-3 5 12 18 27 35 42 48 52 55 58 62 65 68 72 75 78 82 85 88 91 93 93 89 81 69 56 43 29 15 2 -12 -26 -38 -45 -42 -36 -32 -31 -32 -34 -37 -40 -43 -45 -48 -49 -48 -46 -43 -40 -37 -35 -32 -29 -26 -24 -23 -23 -22 -22 -21 -19 -13 -3 12 29 46 63 80 91 96 96 95 94 93 92 92 91 91 90 89 89 88 87 86 85 84 83 82 81 81 83 86 90 94 97 99 99 100 100 101 103 104 106 107 109 110 113 115 118 119 118 115 111 108 104 102 99 98 97 95 91 89 88 87 85 83 81 79 77 76 75 73 70 68 66 65 65 66 67 67 67 68 71 75 82 91 97 101 100 99 98 96 94 92 90 88 86 84 82 80 78 76 75 73 71 69 67 64 58 47 38 30 18 5",
+    "1 8 14 20 29 40 51 60 64 67 70 73 77 80 84 87 90 94 97 100 102 101 97 88 77 64 50 37 23 9 -5 -18 -32 -45 -53 -52 -46 -42 -41 -42 -44 -46 -49 -52 -55 -57 -58 -57 -55 -53 -50 -47 -44 -41 -38 -35 -33 -33 -33 -32 -31 -30 -26 -18 -4 12 30 47 64 81 94 100 100 100 99 98 97 96 96 96 95 94 93 93 92 91 90 89 88 87 86 85 85 86 88 92 95 98 100 101 101 102 103 104 106 107 109 111 114 117 118 117 114 109 105 101 99 98 98 98 97 95 91 90 91 93 93 90 89 88 86 85 82 78 73 69 67 66 66 67 70 72 73 74 77 82 89 95 99 100 100 98 97 95 94 92 91 89 87 85 83 81 78 77 75 73 71 69 67 64 58 47 38 30 17 4",
+    "2 10 16 22 32 46 62 73 77 79 82 85 89 92 95 99 102 105 108 110 109 105 96 85 71 58 44 30 17 3 -11 -24 -38 -51 -60 -62 -57 -53 -51 -51 -53 -55 -58 -61 -64 -66 -67 -66 -65 -62 -59 -56 -53 -50 -47 -45 -43 -43 -42 -42 -41 -38 -32 -20 -4 13 31 48 66 82 96 103 105 104 103 102 101 100 100 100 100 99 98 97 97 96 95 94 93 92 91 90 90 89 89 91 93 97 100 102 102 102 103 104 106 107 109 112 115 117 116 112 107 103 98 94 92 93 95 95 94 91 87 88 94 100 102 101 99 97 96 94 90 85 79 74 72 72 73 76 80 83 84 84 86 90 93 97 99 99 98 97 96 94 93 92 90 89 87 85 84 81 79 77 75 73 71 68 66 62 55 46 39 31 18 4",
+    "3 11 19 25 36 54 74 87 91 91 94 97 100 104 107 110 114 117 118 118 113 104 92 79 65 52 38 24 11 -3 -17 -31 -44 -58 -68 -72 -68 -63 -61 -60 -62 -65 -67 -70 -73 -75 -76 -76 -74 -71 -68 -66 -63 -60 -57 -54 -53 -52 -52 -51 -49 -45 -35 -20 -3 14 32 49 67 84 98 107 109 109 108 107 106 105 104 105 105 104 103 102 101 100 100 99 98 97 96 95 94 94 93 93 94 96 99 101 103 103 103 104 105 107 110 113 115 114 110 105 100 95 91 86 84 84 85 85 83 80 78 82 92 101 106 107 105 102 100 98 95 90 84 80 80 81 84 88 94 97 98 96 95 95 95 97 98 97 96 95 94 93 91 90 89 88 86 85 83 82 80 78 76 74 72 70 67 62 54 46 39 31 18 6",
+    "4 13 22 29 42 62 86 101 105 104 106 109 112 115 119 122 125 127 126 121 112 100 86 73 59 45 32 18 4 -9 -23 -37 -50 -64 -75 -81 -78 -73 -71 -70 -71 -74 -76 -79 -82 -84 -85 -85 -83 -81 -78 -75 -72 -69 -66 -64 -63 -62 -62 -60 -57 -49 -36 -20 -2 15 33 50 68 85 100 111 114 113 112 111 110 109 109 109 109 109 108 107 106 105 104 104 103 102 101 100 99 98 98 97 96 97 98 101 103 103 101 100 101 104 107 109 109 106 101 95 91 87 82 78 75 71 68 66 64 62 62 69 82 93 101 103 102 99 97 95 93 90 87 87 88 91 95 101 106 109 108 104 101 98 97 96 96 96 95 93 92 91 90 88 87 86 85 83 82 81 79 78 77 75 73 71 69 64 56 46 39 31 20 8",
+    "7 15 24 32 47 71 97 115 120 118 118 121 124 127 130 133 135 134 129 119 107 94 80 67 53 39 26 12 -2 -16 -29 -43 -57 -70 -82 -89 -88 -83 -81 -80 -81 -83 -86 -88 -91 -93 -94 -94 -93 -90 -87 -84 -81 -78 -75 -73 -72 -72 -71 -69 -63 -51 -36 -19 -1 16 34 51 69 86 102 114 118 118 117 116 115 114 113 114 114 114 113 112 111 110 109 108 108 107 106 105 104 103 102 102 101 100 100 100 101 100 97 93 94 97 99 99 96 94 89 84 80 77 74 71 66 59 52 48 46 45 46 55 68 81 89 92 93 91 90 88 87 87 88 90 93 96 101 107 112 114 113 109 105 101 99 97 95 94 93 92 90 89 87 86 85 83 82 81 80 78 77 76 74 73 72 70 68 65 57 47 39 32 20 9",
+    "11 18 26 35 52 78 107 129 136 133 131 133 136 139 142 143 142 137 127 115 102 88 74 60 47 33 19 6 -8 -22 -35 -49 -63 -77 -89 -97 -98 -93 -91 -90 -90 -92 -95 -97 -100 -102 -103 -103 -102 -100 -97 -94 -91 -87 -84 -83 -82 -82 -80 -76 -66 -52 -35 -18 0 17 35 52 70 87 104 117 122 123 122 121 120 119 118 119 119 118 118 117 116 115 114 113 112 111 111 110 109 108 107 106 105 104 103 101 98 95 91 87 87 89 90 88 85 82 79 74 71 69 69 67 61 52 42 37 35 34 36 44 56 69 78 82 83 83 82 82 83 85 87 90 94 98 102 107 112 115 115 112 108 104 100 97 95 93 92 91 89 87 86 84 83 81 80 78 77 75 74 72 71 69 68 66 65 62 56 48 40 32 20 8",
+    "15 21 29 38 56 85 117 142 153 150 145 145 147 150 152 150 145 135 122 109 95 82 68 54 41 27 13 -1 -14 -28 -42 -55 -69 -83 -96 -105 -107 -104 -101 -99 -99 -101 -104 -107 -109 -111 -112 -113 -111 -109 -106 -103 -100 -96 -94 -93 -92 -91 -88 -80 -68 -52 -34 -17 1 18 36 53 71 88 105 119 126 127 126 125 124 123 123 123 124 123 122 121 121 120 119 118 117 116 115 115 114 113 112 111 110 109 106 101 96 91 87 83 82 83 83 81 79 77 74 70 65 64 66 66 60 49 39 33 31 30 31 37 49 61 70 74 76 76 77 79 81 84 88 91 95 98 102 106 110 114 115 113 110 106 101 97 94 93 92 91 89 88 86 84 82 81 79 77 76 74 72 70 69 67 65 63 62 59 54 47 41 33 20 7",
+    "15 23 30 39 59 93 128 156 170 167 159 157 159 160 158 152 142 130 117 103 89 75 62 48 34 21 7 -7 -20 -34 -48 -62 -75 -89 -102 -113 -116 -114 -111 -109 -109 -110 -113 -116 -118 -120 -121 -122 -121 -118 -115 -112 -109 -105 -103 -102 -101 -99 -94 -83 -68 -51 -33 -16 2 19 37 54 72 89 106 121 130 132 131 130 129 128 127 128 128 128 127 126 125 125 124 123 122 121 120 119 119 118 117 116 115 112 107 101 94 88 83 81 80 81 80 79 78 76 73 68 62 59 60 62 57 47 37 32 30 28 29 35 46 57 66 69 71 73 75 78 81 85 88 92 95 99 102 106 110 113 114 113 110 106 101 97 94 92 92 91 90 89 87 86 84 82 80 78 76 75 73 71 69 67 65 63 61 59 55 48 42 34 21 9",
+    "14 23 31 40 64 102 141 171 185 183 174 170 169 167 160 150 138 124 110 97 83 69 56 42 28 14 1 -13 -27 -40 -54 -68 -81 -95 -109 -120 -125 -124 -121 -119 -119 -120 -122 -125 -127 -129 -130 -131 -130 -128 -125 -122 -118 -115 -113 -112 -110 -106 -98 -84 -67 -50 -32 -15 3 20 38 55 73 90 108 123 134 137 136 134 133 133 132 132 133 133 132 131 130 129 129 128 127 126 125 124 123 122 122 120 118 114 108 100 93 85 80 78 79 81 81 81 80 78 75 69 61 53 52 55 52 44 37 33 30 28 29 35 46 56 63 66 69 72 75 78 82 86 89 93 96 100 103 106 110 112 113 113 110 106 101 96 93 91 91 91 90 89 88 87 86 84 82 80 78 76 74 72 71 69 67 65 63 61 58 50 43 34 22 12",
+    "13 24 33 42 67 109 152 181 194 194 187 180 175 168 158 145 132 118 104 91 77 63 49 36 22 8 -5 -19 -33 -47 -60 -74 -88 -101 -115 -127 -134 -134 -131 -129 -128 -129 -131 -134 -136 -138 -139 -140 -140 -137 -134 -131 -127 -124 -122 -121 -119 -112 -99 -84 -66 -49 -31 -14 4 21 39 56 74 91 109 125 137 141 141 139 138 137 136 136 137 137 137 136 135 134 133 132 132 131 130 129 128 127 126 124 121 115 108 100 92 84 78 76 77 81 85 87 86 82 78 72 63 53 49 50 49 43 38 35 32 30 31 37 47 56 62 65 69 72 76 79 83 86 90 93 97 100 103 107 110 112 112 111 109 105 100 96 92 91 90 90 89 89 88 88 87 85 84 82 80 78 76 74 73 71 69 67 65 64 60 52 44 35 23 14",
+    "15 25 33 43 68 111 155 181 192 195 192 186 177 166 153 139 125 112 98 84 71 57 43 29 16 2 -12 -25 -39 -53 -66 -80 -94 -108 -121 -134 -142 -143 -141 -139 -138 -139 -140 -143 -145 -146 -148 -150 -149 -146 -143 -140 -136 -133 -132 -130 -125 -115 -100 -83 -65 -48 -30 -13 5 22 40 57 75 92 110 127 139 145 145 144 143 142 140 140 141 142 142 141 140 139 138 137 136 136 135 134 133 132 130 127 122 115 107 99 91 83 77 73 73 78 87 92 91 87 82 77 69 60 54 53 50 45 40 37 35 34 35 40 49 57 62 66 69 73 76 80 83 87 90 94 97 100 104 107 109 110 110 109 108 104 100 96 92 90 89 89 88 88 88 87 87 86 85 84 82 80 78 76 74 73 71 69 67 66 61 52 44 36 25 16",
+    "17 26 35 45 69 110 151 175 185 188 189 186 176 162 148 133 119 106 92 78 64 51 37 23 10 -4 -18 -32 -45 -59 -73 -86 -100 -114 -127 -140 -150 -153 -151 -149 -148 -148 -150 -152 -154 -155 -157 -159 -158 -156 -153 -149 -145 -143 -141 -137 -129 -116 -99 -82 -64 -47 -29 -12 6 23 41 58 76 93 111 128 142 149 150 149 147 146 145 144 146 147 146 146 145 144 143 142 141 140 140 139 138 136 133 129 122 114 106 98 90 82 76 71 68 72 84 93 94 90 86 82 77 71 64 59 54 48 43 40 39 39 40 44 51 58 63 66 70 73 77 80 84 87 91 94 97 101 104 107 108 109 108 107 106 103 100 95 91 89 88 87 87 87 87 87 86 86 85 84 83 82 80 78 76 75 73 71 69 67 61 52 45 38 29 20",
+    "17 27 36 46 69 107 146 170 179 183 186 185 176 161 145 129 114 100 86 72 58 44 31 17 3 -10 -24 -38 -51 -65 -79 -93 -106 -120 -134 -147 -157 -162 -161 -159 -158 -157 -159 -161 -163 -164 -166 -168 -167 -165 -162 -158 -154 -152 -149 -143 -131 -115 -98 -81 -63 -46 -28 -11 7 24 42 59 77 95 112 129 144 153 155 154 152 151 149 149 150 151 151 150 149 149 148 147 146 145 144 143 142 140 135 129 121 113 105 97 89 82 76 71 67 69 79 91 96 93 88 85 81 77 71 65 58 52 48 45 44 44 44 47 53 59 63 67 70 74 77 81 84 87 91 94 98 101 104 106 107 107 106 105 104 102 99 95 91 88 87 86 86 86 86 86 85 85 85 84 84 83 82 80 78 76 75 73 71 67 60 52 45 40 32 23",
+    "16 26 36 46 68 103 140 165 177 182 186 187 179 164 146 128 111 95 80 66 52 38 24 11 -3 -17 -30 -44 -58 -71 -85 -99 -112 -126 -140 -153 -165 -171 -171 -169 -167 -167 -168 -170 -172 -173 -175 -176 -176 -174 -171 -167 -163 -161 -156 -146 -132 -115 -97 -80 -62 -45 -27 -10 8 25 43 60 78 96 113 130 146 157 160 158 157 155 154 153 154 156 156 155 154 153 153 152 151 150 149 148 146 142 136 128 120 112 103 96 89 83 77 72 69 69 76 88 96 95 91 87 83 79 75 69 62 56 52 49 48 47 47 50 56 60 64 67 71 74 78 81 84 88 91 95 98 101 104 105 105 104 104 103 102 101 98 94 90 87 86 85 85 85 85 85 84 84 84 84 83 83 82 81 80 78 76 75 72 68 61 53 46 40 32 24",
+    "16 25 35 45 66 99 134 162 177 183 186 188 182 168 150 131 113 95 78 61 46 32 18 4 -9 -23 -37 -50 -64 -78 -91 -105 -119 -132 -146 -160 -172 -179 -180 -179 -177 -177 -177 -179 -181 -182 -184 -185 -186 -183 -180 -175 -172 -168 -160 -147 -131 -114 -96 -79 -61 -44 -26 -9 9 26 44 62 79 97 114 132 148 160 164 163 162 160 158 158 159 160 161 160 159 158 157 157 156 155 154 152 149 143 136 127 119 110 102 96 89 84 79 75 72 71 74 85 95 97 93 88 84 81 77 71 65 59 55 52 51 50 50 54 58 61 64 68 71 75 78 81 85 88 92 95 98 101 103 103 103 102 102 101 100 99 97 93 89 86 85 84 84 84 84 83 83 83 83 83 82 82 82 81 81 79 78 76 73 69 61 53 46 39 30 21",
+    "19 27 35 45 66 99 134 162 177 181 184 188 186 173 155 136 117 98 80 62 44 28 12 -2 -16 -30 -43 -57 -70 -84 -97 -111 -125 -139 -152 -166 -178 -187 -189 -189 -187 -186 -187 -188 -190 -191 -193 -194 -195 -192 -188 -184 -180 -174 -163 -147 -130 -113 -95 -78 -60 -43 -25 -8 10 28 45 63 80 98 115 133 149 162 168 168 166 165 163 162 163 165 165 165 164 163 162 161 160 159 158 155 150 143 135 126 117 109 102 96 91 86 82 79 77 75 75 82 93 98 96 91 86 82 78 73 68 62 57 55 53 52 53 56 60 62 65 68 72 75 78 82 85 89 92 95 98 101 102 101 101 100 99 99 98 97 95 93 89 86 84 83 83 83 83 82 82 82 82 82 81 81 81 81 80 80 79 77 74 68 61 53 46 39 27 17",
+    "23 29 37 46 68 102 138 165 177 179 182 187 187 176 159 141 122 103 84 65 47 28 11 -6 -22 -37 -50 -64 -77 -90 -104 -117 -131 -145 -158 -172 -185 -194 -199 -199 -197 -196 -196 -197 -199 -200 -201 -203 -204 -201 -197 -193 -187 -178 -163 -147 -129 -112 -94 -77 -59 -42 -24 -7 11 29 46 64 81 99 116 134 151 165 172 173 171 169 168 167 168 169 170 170 169 168 167 166 165 164 161 157 150 142 133 124 116 109 103 98 93 90 87 84 81 79 78 81 91 98 99 94 89 84 80 75 70 64 60 57 56 54 55 58 61 64 66 69 72 75 79 82 86 89 92 96 98 100 100 99 99 98 97 96 96 95 94 91 88 85 83 82 82 82 82 81 81 81 81 80 80 80 80 79 79 78 77 75 71 65 58 51 45 38 26 14",
+    "27 32 38 47 68 104 141 167 177 179 182 186 186 176 160 142 124 106 88 69 51 32 13 -5 -23 -40 -56 -71 -85 -98 -111 -124 -138 -151 -165 -178 -191 -202 -208 -208 -207 -206 -206 -206 -208 -209 -210 -212 -213 -210 -206 -200 -192 -179 -163 -146 -128 -111 -93 -76 -58 -41 -23 -5 12 30 47 65 82 100 117 135 152 167 176 178 176 174 173 171 172 174 175 174 174 173 172 171 170 167 163 157 149 140 131 122 115 109 104 100 97 94 91 89 86 84 82 82 89 97 101 97 92 86 81 77 72 67 62 60 58 57 58 60 63 65 67 69 72 76 79 83 86 89 93 96 97 98 98 97 96 96 95 94 94 93 92 90 87 84 82 81 81 81 80 80 80 80 80 79 79 79 78 77 76 74 71 68 64 59 53 48 44 37 26 13",
+    "31 34 38 45 65 102 142 167 176 179 181 183 182 173 157 140 123 105 88 70 52 34 16 -2 -21 -39 -57 -74 -90 -105 -119 -132 -146 -158 -172 -185 -198 -209 -216 -218 -217 -216 -215 -216 -216 -218 -219 -221 -222 -219 -213 -206 -194 -179 -162 -145 -127 -110 -92 -75 -57 -39 -22 -4 13 31 48 66 83 101 118 136 153 169 180 183 181 179 177 176 176 178 179 179 178 177 177 175 174 170 164 156 147 138 129 122 116 111 107 104 101 99 96 93 91 88 86 85 88 96 102 100 95 89 84 79 74 69 65 62 61 60 60 62 65 66 68 70 73 76 79 83 86 90 93 95 96 96 96 95 94 93 93 92 91 91 90 88 86 83 81 80 80 80 79 79 79 79 78 78 77 76 74 72 69 67 64 61 58 54 51 47 43 37 25 13",
+    "30 33 37 45 66 103 143 167 175 178 179 181 180 171 155 138 120 103 86 69 51 34 16 -2 -19 -37 -55 -73 -91 -108 -124 -140 -154 -167 -180 -193 -205 -217 -225 -227 -226 -225 -224 -224 -225 -226 -227 -229 -230 -226 -220 -209 -195 -179 -161 -144 -126 -109 -91 -74 -56 -38 -21 -3 14 32 49 67 84 102 119 137 154 171 183 187 186 184 182 181 180 182 184 184 183 182 181 180 176 171 163 154 144 136 129 123 118 114 111 108 106 103 101 98 96 93 91 89 89 95 102 103 99 93 87 81 76 71 67 65 63 62 63 64 66 68 69 71 74 77 80 83 87 90 93 94 95 94 93 93 92 91 91 90 89 88 88 87 85 82 80 79 79 79 78 78 77 77 76 74 73 71 68 66 63 61 59 57 55 53 51 47 43 36 25 14",
+    "27 31 36 46 69 108 145 168 176 179 180 183 182 173 157 139 121 104 86 69 51 34 16 -2 -19 -37 -55 -73 -90 -108 -125 -142 -159 -174 -189 -202 -214 -225 -232 -234 -234 -232 -231 -231 -231 -232 -233 -235 -236 -232 -224 -211 -195 -178 -160 -143 -125 -108 -90 -72 -55 -37 -20 -2 15 33 50 68 85 103 120 138 155 172 185 191 191 189 187 185 184 186 188 189 188 187 185 183 177 170 161 151 142 135 130 125 121 118 116 113 111 108 106 103 100 98 95 93 92 95 101 105 102 96 90 84 79 74 69 67 65 64 64 66 67 69 71 72 74 77 80 84 87 90 92 93 93 92 91 91 90 89 88 88 87 86 85 85 83 81 79 78 78 77 77 76 75 74 72 70 68 66 64 63 61 60 59 58 57 55 52 48 43 37 26 16",
+    "26 30 36 46 72 112 148 169 178 183 186 188 186 176 160 142 124 107 89 71 54 36 18 1 -17 -35 -53 -70 -88 -106 -123 -141 -159 -176 -192 -208 -221 -232 -237 -238 -238 -236 -234 -233 -233 -234 -236 -238 -239 -236 -227 -213 -195 -177 -160 -142 -124 -107 -89 -71 -54 -36 -19 -1 16 34 51 69 86 104 121 139 156 173 187 195 196 194 192 189 188 190 193 193 193 191 189 184 177 167 158 149 142 136 132 129 126 123 120 118 115 113 110 108 105 103 100 98 96 96 101 106 105 100 94 88 82 76 71 68 66 65 65 67 69 70 72 74 75 78 81 84 87 90 91 91 90 90 89 88 88 87 86 85 85 84 83 82 81 80 78 77 76 75 75 73 72 71 69 68 66 65 64 63 62 62 61 60 59 57 53 49 44 38 27 17",
+    "27 32 37 47 73 113 149 170 182 188 191 192 188 177 161 143 126 108 91 73 56 38 21 3 -14 -32 -50 -67 -85 -103 -120 -138 -156 -173 -191 -208 -223 -234 -238 -239 -239 -238 -235 -233 -233 -235 -237 -239 -241 -239 -230 -215 -197 -179 -160 -142 -124 -106 -88 -71 -53 -35 -18 0 17 35 52 70 87 105 122 140 157 175 190 199 201 199 197 194 192 194 197 198 197 195 191 183 174 165 156 149 143 139 136 133 130 128 125 123 120 118 115 113 110 107 105 102 100 99 101 106 107 104 98 91 85 79 74 70 67 65 65 67 69 71 73 75 77 79 81 84 87 89 89 89 88 88 87 86 85 85 84 83 83 82 81 80 79 77 76 74 74 73 72 71 70 69 69 68 67 66 66 65 64 64 63 62 61 58 54 49 44 38 27 16",
+    "27 32 37 47 72 110 146 171 185 191 194 194 189 176 160 142 125 108 90 73 56 38 21 4 -14 -31 -48 -66 -83 -101 -118 -136 -153 -171 -188 -205 -222 -233 -238 -239 -240 -239 -237 -235 -234 -235 -237 -240 -241 -239 -232 -219 -201 -182 -163 -144 -126 -107 -89 -71 -53 -35 -17 1 18 36 53 71 88 106 123 141 158 176 192 203 206 204 202 198 197 198 202 203 201 197 190 181 171 163 156 150 146 143 140 137 135 132 130 127 125 122 120 117 115 112 110 107 105 103 103 106 109 107 101 95 89 83 77 71 65 62 63 66 69 71 73 76 78 80 82 85 87 88 87 87 86 85 85 84 83 83 82 81 81 80 79 79 77 75 73 71 71 70 70 70 69 69 69 68 68 67 67 66 66 65 65 64 62 59 54 49 45 38 27 16",
+    "26 31 36 46 69 105 144 172 188 193 194 194 188 175 158 141 124 106 89 72 54 37 20 2 -15 -32 -49 -67 -84 -101 -119 -136 -153 -170 -188 -205 -221 -232 -238 -239 -240 -239 -239 -237 -235 -235 -238 -240 -241 -239 -233 -221 -205 -187 -168 -148 -129 -110 -91 -72 -54 -35 -17 1 19 37 54 72 89 107 124 142 160 177 193 205 210 209 207 203 201 203 206 206 203 197 188 178 169 162 157 153 150 147 145 142 140 137 135 132 130 127 125 122 120 117 114 112 109 107 106 108 110 110 105 99 93 87 81 74 66 62 63 66 68 71 73 76 79 81 83 85 86 86 86 85 85 84 84 83 82 82 81 81 80 79 79 78 76 74 71 69 68 68 68 68 68 68 68 67 67 67 67 67 66 66 66 65 64 60 55 49 45 39 28 18",
+    "25 30 36 44 65 103 145 176 191 194 194 193 187 173 157 139 122 105 87 70 53 35 18 1 -17 -34 -51 -69 -86 -103 -120 -138 -155 -172 -189 -206 -222 -233 -238 -240 -239 -239 -239 -239 -237 -237 -239 -241 -242 -239 -233 -223 -208 -190 -172 -153 -134 -115 -95 -76 -57 -38 -19 -1 18 36 54 72 90 108 125 143 161 178 195 208 214 214 212 208 206 207 209 208 203 195 185 176 169 164 161 157 155 152 149 147 144 142 139 137 134 132 129 127 124 122 119 117 114 112 110 110 112 112 108 103 97 91 86 79 71 67 68 70 71 74 76 79 81 83 85 86 86 86 86 85 85 84 84 84 83 83 82 82 81 80 80 78 76 74 71 68 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 66 65 62 57 51 46 40 29 19",
+    "25 30 36 43 63 102 146 177 190 192 193 192 185 172 155 138 121 103 86 68 51 34 16 -1 -18 -36 -53 -70 -88 -105 -122 -140 -157 -174 -191 -208 -223 -235 -240 -241 -240 -240 -241 -241 -240 -240 -242 -243 -243 -240 -235 -225 -211 -193 -175 -156 -137 -119 -100 -81 -62 -43 -24 -4 14 33 52 71 89 108 126 143 161 179 196 210 218 219 217 213 210 210 211 208 201 192 183 176 171 168 165 162 159 157 154 152 149 147 144 142 139 137 134 132 129 127 124 121 119 116 114 113 113 114 112 106 101 96 92 86 79 76 76 76 77 79 81 84 86 88 88 88 88 88 88 87 87 86 86 86 85 85 85 84 83 82 81 79 77 75 72 70 68 67 67 67 68 68 68 68 68 68 68 68 68 68 67 67 67 65 60 53 47 40 29 19",
+    "27 31 36 43 62 99 142 172 185 188 191 191 184 170 154 136 119 102 84 67 49 32 15 -3 -20 -37 -55 -72 -90 -107 -124 -141 -159 -176 -193 -210 -225 -236 -241 -242 -242 -242 -243 -244 -244 -244 -245 -245 -244 -242 -237 -228 -214 -196 -177 -159 -140 -121 -103 -84 -65 -47 -28 -9 10 29 48 67 86 105 124 142 161 179 197 212 221 223 221 217 213 211 209 205 198 190 183 179 175 172 169 166 164 161 159 156 154 151 149 146 144 141 139 136 134 131 129 126 124 121 119 117 116 117 115 110 106 103 101 96 90 86 85 84 84 86 88 90 92 93 92 90 90 90 91 90 90 89 89 89 88 88 87 87 85 84 81 79 77 76 74 71 69 68 67 68 68 68 68 69 69 69 69 69 68 68 68 68 67 66 61 54 48 40 28 17",
+    "31 33 37 43 61 96 137 168 181 187 191 191 183 169 152 135 117 100 83 65 48 31 13 -4 -22 -39 -56 -74 -91 -108 -126 -143 -160 -177 -195 -212 -227 -237 -240 -242 -242 -242 -243 -245 -244 -244 -245 -246 -245 -243 -240 -232 -217 -198 -180 -161 -142 -124 -105 -87 -68 -49 -31 -12 7 25 44 63 82 101 120 139 158 177 195 212 222 224 221 217 212 208 205 201 195 190 186 182 179 176 174 171 169 166 164 161 159 156 154 151 149 146 144 141 139 136 134 131 128 126 123 121 120 119 118 114 111 111 111 108 103 98 95 93 92 93 94 96 98 97 95 92 92 92 93 93 93 92 92 92 91 91 90 88 86 84 81 80 78 77 76 73 71 69 68 68 68 69 69 69 69 69 69 69 69 68 68 68 67 65 60 53 47 39 26 14",
+    "32 34 38 44 61 96 137 168 182 188 193 191 182 167 151 133 116 98 81 64 46 29 12 -6 -23 -40 -57 -75 -92 -109 -126 -143 -160 -177 -194 -211 -226 -236 -240 -241 -242 -243 -243 -244 -243 -243 -244 -246 -246 -245 -243 -236 -219 -200 -181 -162 -144 -125 -106 -88 -69 -51 -32 -14 5 24 42 61 80 98 117 136 155 174 192 209 218 219 216 212 207 203 202 199 196 192 189 186 184 181 178 176 173 171 168 166 163 161 158 156 153 151 148 146 143 141 138 136 133 131 128 126 124 122 121 119 118 121 122 120 115 110 106 103 100 100 101 102 103 101 97 94 93 93 95 96 97 96 95 95 94 93 91 89 86 84 82 80 79 79 78 75 72 71 69 68 68 68 69 70 70 70 70 70 69 68 68 67 66 63 57 51 45 36 22 9",
+    "30 33 38 44 63 98 140 171 184 190 194 191 181 166 149 132 115 97 80 63 45 28 11 -6 -23 -40 -57 -74 -91 -107 -124 -141 -157 -174 -190 -207 -223 -235 -239 -240 -242 -243 -243 -243 -243 -243 -244 -246 -246 -245 -244 -236 -219 -199 -180 -162 -143 -125 -106 -88 -69 -50 -32 -13 6 24 43 61 80 98 117 136 154 173 191 206 214 215 212 207 203 200 201 200 198 195 194 192 189 186 183 180 177 175 172 170 167 165 162 160 157 155 153 150 148 145 143 140 138 135 133 130 128 126 124 123 125 130 132 130 125 120 116 112 108 106 107 107 106 103 99 96 95 95 96 97 99 99 98 97 95 93 91 88 86 83 82 81 80 80 79 77 74 72 71 69 68 68 68 69 70 70 70 69 68 67 66 64 62 58 53 47 41 32 18 5",
+    "29 33 38 46 66 103 145 173 185 192 195 192 181 166 149 132 115 98 81 64 47 30 13 -3 -20 -36 -53 -70 -86 -103 -120 -136 -153 -170 -186 -203 -220 -234 -239 -241 -242 -243 -243 -244 -245 -245 -245 -246 -245 -245 -243 -234 -217 -198 -179 -160 -142 -123 -105 -86 -67 -49 -30 -12 7 26 44 63 81 100 119 137 156 174 192 206 213 214 211 207 202 201 203 203 200 199 199 198 194 191 187 184 181 178 175 172 170 167 165 163 160 158 156 153 151 149 146 144 141 139 136 134 132 129 127 125 127 130 130 128 125 122 119 116 112 109 109 108 107 104 100 97 96 96 96 97 99 99 98 95 93 91 88 86 84 82 81 81 81 80 79 77 73 71 70 69 67 65 65 66 66 66 65 64 63 62 60 57 55 51 47 42 37 29 15 3",
+    "29 33 39 47 70 110 151 175 187 197 201 195 184 169 152 136 119 102 85 69 52 35 19 3 -14 -30 -47 -64 -81 -97 -114 -131 -149 -166 -183 -201 -218 -233 -240 -242 -243 -243 -244 -245 -246 -246 -246 -245 -245 -244 -241 -231 -214 -195 -176 -157 -139 -120 -102 -83 -65 -47 -28 -9 9 28 46 65 83 102 120 139 158 176 194 207 213 213 211 208 204 204 205 204 202 202 203 202 200 196 192 188 185 181 178 175 172 169 167 164 162 159 157 155 152 150 148 145 143 141 138 136 134 131 127 123 120 118 116 115 115 115 115 113 110 108 106 105 103 102 100 97 96 95 94 93 95 95 93 90 88 86 84 82 81 80 79 79 78 77 76 74 70 68 67 66 63 61 60 60 60 59 56 54 54 53 51 49 47 44 41 38 34 26 13 2",
+    "28 33 38 48 73 116 156 180 196 210 213 204 191 177 161 144 128 111 94 78 61 45 28 11 -5 -22 -39 -57 -74 -91 -109 -127 -145 -163 -181 -199 -216 -231 -240 -243 -244 -244 -244 -245 -245 -245 -245 -245 -244 -243 -239 -226 -209 -190 -171 -153 -134 -116 -97 -79 -60 -42 -23 -5 13 32 50 69 87 106 124 142 161 179 196 209 213 212 211 208 205 204 204 203 202 202 204 204 201 198 195 192 189 185 182 178 175 172 169 166 163 160 158 155 153 150 148 146 144 141 139 137 134 132 126 119 112 107 103 102 104 108 110 110 108 106 103 101 99 98 97 95 94 93 91 90 90 89 87 85 83 82 80 79 79 77 75 74 74 73 72 69 66 64 64 62 60 57 55 55 54 52 48 46 45 44 43 42 41 40 38 35 31 24 12 1",
+    "27 32 37 47 74 118 160 187 206 223 224 213 201 188 172 155 138 122 105 88 71 54 37 20 3 -15 -33 -51 -69 -87 -106 -124 -143 -161 -180 -198 -215 -230 -239 -242 -243 -244 -244 -245 -244 -243 -244 -244 -244 -242 -236 -221 -203 -184 -165 -147 -128 -110 -91 -73 -54 -36 -17 1 20 38 56 75 93 111 130 148 166 185 202 213 215 212 210 209 206 203 201 199 198 200 202 203 201 198 195 193 190 187 184 181 178 175 172 168 165 162 159 156 154 151 148 146 144 141 139 137 135 132 126 117 108 103 99 98 101 106 109 109 108 105 103 100 97 96 95 94 93 91 89 88 87 85 84 82 80 79 78 78 77 75 73 72 72 72 70 67 64 62 62 60 58 55 53 53 51 48 46 44 41 39 38 38 38 37 35 33 29 22 10 0",
+    "26 31 37 47 73 118 163 193 215 231 230 221 211 198 182 166 148 131 114 97 79 61 43 25 7 -12 -30 -49 -68 -86 -105 -124 -143 -161 -180 -198 -215 -229 -238 -241 -242 -243 -244 -244 -243 -243 -243 -244 -243 -241 -232 -216 -197 -178 -160 -141 -122 -104 -85 -67 -48 -30 -11 7 26 44 63 81 100 118 136 155 173 191 208 219 219 212 209 208 205 201 199 196 195 196 200 201 200 198 195 192 190 187 184 181 179 176 173 170 167 164 161 158 155 152 149 147 144 142 139 137 135 132 125 115 106 102 100 99 101 106 109 110 109 105 103 100 97 95 94 93 92 90 88 87 85 84 82 80 78 78 77 76 75 73 72 72 72 72 69 66 63 61 60 59 57 54 53 52 50 47 46 43 40 37 36 36 36 35 33 31 29 22 9 -1",
+    "25 31 38 47 73 118 165 199 222 235 233 226 218 206 190 172 155 137 119 101 82 64 46 27 8 -11 -30 -49 -68 -87 -106 -125 -144 -162 -180 -198 -215 -229 -237 -241 -242 -243 -243 -244 -243 -243 -243 -243 -243 -240 -230 -213 -193 -174 -156 -137 -118 -100 -81 -63 -44 -26 -7 12 30 49 67 86 104 123 141 159 178 196 213 224 222 213 208 206 204 200 198 195 193 195 199 201 200 197 195 192 189 187 184 181 179 176 173 170 168 165 162 159 156 153 150 148 145 142 139 137 135 132 124 113 105 102 100 100 102 106 110 111 109 105 102 99 96 94 93 92 91 90 88 86 85 84 82 80 79 78 76 74 72 72 73 73 72 71 68 65 63 60 59 58 56 54 53 52 50 47 45 43 39 37 36 35 35 33 31 30 29 22 9 -2"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -65.4,
+   -124.0,
+   -3.96,
+   78.0,
+   125.2,
+   36.1
+  ],
+  "sqft": {
+   "brick": 103750.8,
+   "brick on main 2": 3722.8,
+   "brick on valentine 1": 4146.5,
+   "concrete": 3075.6,
+   "coping": 390.0,
+   "deck": 5029.7,
+   "door": 252.6,
+   "fascia": 155.7,
+   "frame": 5972.8,
+   "glass": 13273.4,
+   "gutter": 568.4,
+   "lamp": 11.0,
+   "roof": 56704.8,
+   "unit": 3195.3,
+   "wood": 7431.6,
+   "yellow": 5491.5
+  }
+ }
+}
