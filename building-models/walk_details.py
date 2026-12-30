@@ -32,6 +32,9 @@ from walk import MASONRY, ORIGIN, ROOT
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "walk/house-details"
 SCALE = 200
+PLEASANT_PAIR = (4544, "641-8", "4939c4ded215")
+WILLIAM_ENTRY = (4636, "633-7", "814c583b1173")
+PLEASANT_WING = (4730, "623-14", "31d738ece952")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -277,6 +280,30 @@ def fit_flight(vertices, landing, measured, lawn):
     return v
 
 
+def secondary_flight(key, name, vertices, faces):
+    """Meet the illustrated yard while keeping the street entrance at its own level."""
+    if key == (4087, "693-23", "7f852033abd2") and name == "steps 1":
+        # Kenwood. Walk models a smaller drop from the deck to the rear
+        # yard. Its lawn is at 8.89 + .31 ft against a 9.23 ft base.
+        return fit_flight(vertices, 2.60, -.572, -.03), faces
+    if key == (4578, "642-7", "f10cbb55887e") and name == "steps 2":
+        # 48 Pleasant. Keep the landing. The lawn at the side door is
+        # 18.73 + .31 ft against a base of 18.56.
+        return fit_flight(vertices, 2.60, .883, .48), faces
+    if key == PLEASANT_WING and name == "side steps":
+        # 27 Pleasant. The car hides the stair below the wing. The model
+        # estimates six rises from +1.406 ft. Walk puts the foot at
+        # 15.53 + .31 minus 15.61 = +.23 ft. Use the eight rises in
+        # the spec at the original .8 ft run, extending 1.6 ft into the yard.
+        floor = vertices[:, 2].min()
+        stair = build.total([
+            build.box(-4.4 - .8 * i, -4.2, 13.9, 17.2, floor, 5.2 - (5.2 - .23) * i / 8)
+            for i in range(1, 8)
+        ]).to_mesh()
+        return stair.vert_properties[:, :3], stair.tri_verts
+    return vertices, faces
+
+
 def laurel_grade(name, vertices):
     # At 15 Laurel the porch sets the base at 18.864 ft. The lawn
     # below the estimated side stair is at 18.368 + .31 ft in Walk,
@@ -336,8 +363,68 @@ def geometry(data, entry):
     return v, f.reshape(-1, 3)
 
 
+def rounded_lights(key, name, vertices, faces):
+    """Replace the rectangular cut in the leaf. Keep the glass, opening and frame."""
+    pleasant = key == PLEASANT_PAIR and name in (
+        "front porch wall door 1", "front porch wall door 2")
+    william = key == WILLIAM_ENTRY and name == "front door"
+    if not (pleasant or william):
+        return vertices, faces
+    x, a, bottom = vertices.min(axis=0)
+    back, b, top = vertices.max(axis=0)
+    face = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
+    if pleasant:
+        # Three tall lights per opening in photo-0, the outer one on
+        # the narrow leaf. The estimated arcs stay over the existing glass.
+        centers = [(a + b)/2 + t * (b - a) for t in (-.32, 0, .32)]
+        sill, spring, radius = bottom + .492 * (top - bottom), top - .86, .28
+    else:
+        # The little half-round over the panels at 39 William is also
+        # visible in photo-0, between the iron rail and the cornice.
+        centers = [(a + b)/2]
+        sill, spring, radius = top - 1.52, top - 1.52, .79
+    for mid in centers:
+        points = [(mid + radius * np.cos(t), spring + radius * np.sin(t))
+                  for t in np.linspace(0, np.pi, 13)]
+        if sill < spring:
+            points.extend([(mid - radius, sill), (mid + radius, sill)])
+        face -= build.outline(points)
+    mesh = build.Manifold.extrude(face, back - x).rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
+    return mesh.vert_properties, mesh.tri_verts
+
+
+def entrance_edges(key):
+    """Profiles seen in the street photos, with estimated depths and post widths."""
+    if key == PLEASANT_PAIR:
+        # The three pale posts sit two steps up at the double entrance.
+        # Short handrails return to the paired piers and the centre post.
+        for y in (6.2, -.1, -6.4):
+            yield "#cebf9c", build.box(-27.94, -27.46, y-.24, y+.24, 1.62, 5.12)
+            yield "#ac987a", build.box(-27.99, -27.41, y-.29, y+.29, 5.08, 5.26)
+            yield "#cebf9c", build.hull([[x, y+u, z+v] for x, z in ((-27.7, 4.86), (-24.2, 7.14))
+                                         for u in (-.13, .13) for v in (-.14, .14)])
+        for y in (3.05, -3.25):
+            yield "#b9ad93", build.box(-24.39, -23.93, y-.25, y+.25, 12.65, 14.29)
+            yield "#cab998", build.box(-24.43, -23.9, y-.29, y+.29, 12.53, 12.72)
+            yield "#b9ad93", build.Manifold.cylinder(.56, .07, .218, 10).translate([-24.15, y, 12.04])
+    if key == WILLIAM_ENTRY:
+        for y in (-4.35, 3.95):
+            yield "#aca89b", build.hull([[x, y+u, h] for x, z in ((-36.5, 1.49), (-29.56, 5.08))
+                                          for u in (-.35, .35) for h in (-1.92, z)])
+        # Thin white moulding over the dark round head on the return.
+        angle = np.linspace(0, np.pi, 25)
+
+        def arc(r):
+            return [(-25.65 + r * np.cos(t), 10.86 + r * np.sin(t)) for t in angle]
+
+        cap = build.outline(arc(1.25) + [(-27.38, 10.86), (-27.38, 12.54), (-23.92, 12.54), (-23.92, 10.86)])
+        band = build.outline(arc(1.43) + arc(1.69)[::-1])
+        yield "#4b4d57", build.Manifold.extrude(cap, .38).rotate([90, 0, 0]).translate([0, 4.88, 0])
+        yield "#e6e3dc", build.Manifold.extrude(band, .12).rotate([90, 0, 0]).translate([0, 4.96, 0])
+
+
 def entrance_joinery(row, building_id, digest, name, v):
-    """Relief estimated from photo-0 at four street entrances.
+    """Relief estimated from photo-0 at the listed street entrances.
     Keep the measured leaf edges and the recess behind the casing.
     """
     key = row, building_id, digest
@@ -347,7 +434,10 @@ def entrance_joinery(row, building_id, digest, name, v):
     )
     brookline = key == (3839, "716-3", "a4bc047179e6") and name in ("door left", "door right")
     norfolk = key == (6799, "381-16", "6d5e8980ac58") and name == "front door"
-    if not (hamilton or tremont or brookline or norfolk):
+    paired = key == PLEASANT_PAIR and name in (
+        "front porch wall door 1", "front porch wall door 2")
+    red = key == PLEASANT_WING and name == "front door"
+    if not (hamilton or tremont or brookline or norfolk or paired or red):
         return
     face, left, foot = v.min(axis=0)
     _, right, head = v.max(axis=0)
@@ -357,6 +447,28 @@ def entrance_joinery(row, building_id, digest, name, v):
         solid = build.box(face - depth, face + .01, y - w/2, y + w/2, z - h/2, z + h/2)
         mesh = solid.to_mesh()
         return color, mesh.vert_properties, mesh.tri_verts
+
+    if paired:
+        # At 59 and 59½ the two brass kicks and mail slots face each
+        # other. Each active leaf has two lower panels and two lights.
+        sign = -1 if name.endswith("1") else 1
+        for offset in (-.32, 0, .32):
+            y = mid + offset * width
+            yield plate("#111e20", .036, y, foot + .276 * height, .82, 2.1)
+            yield plate("#223938", .06, y, foot + .276 * height, .65, 1.87)
+        yield plate("#9b8048", .04, mid + sign * .155 * width, foot + .47, .65 * width, .78)
+        yield plate("#c2a763", .05, mid + sign * .155 * width, foot + .45 * height, .57, .145)
+        yield plate("#141d1e", .03, mid - sign * .16 * width, (foot + head)/2, .052, height - .06)
+        return
+
+    if red:
+        # Four narrow horizontal fields below the curtained pane.
+        for level in (.16, .255, .35, .445):
+            z = foot + level * height
+            yield plate("#622826", .028, mid, z, width * .73, .41)
+            yield plate("#9f4641", .056, mid, z, width * .65, .28)
+        yield plate("#cdc5a7", .08, mid, foot + .35 * height, .53, .14)
+        return
 
     if norfolk:
         # Crossbuck below the glass in the white storm door at 329.
@@ -402,11 +514,12 @@ def entrance_joinery(row, building_id, digest, name, v):
 
 
 def porch_profiles(row, building_id, digest):
-    """Continuous soffits for the block samples under two porches.
+    """Continuous soffits for the block samples under three porches.
     Keep the saved depth, piers, capitals, half walls and keystones.
     """
     key = row, building_id, digest
-    if key not in ((4212, "691-2", "c49eb1a040d4"), (4349, "682-5", "5c360610692c")):
+    if key not in ((4212, "691-2", "c49eb1a040d4"), (4349, "682-5", "5c360610692c"),
+                    PLEASANT_PAIR):
         return {}
 
     def arc(mid, radius, base, rise, quarter=False):
@@ -418,6 +531,15 @@ def porch_profiles(row, building_id, digest):
         if side:
             return solid.rotate([90, 0, 0]).translate([0, end, 0]).to_mesh()
         return solid.rotate([90, 0, 90]).translate([start, 0, 0]).to_mesh()
+
+    if row == 4544:
+        # At 59 Pleasant the white arches in photo-0 are open above.
+        # Fit both between the posts in place of the four square samples.
+        pair = build.CrossSection()
+        for mid in (3.05, -3.25):
+            pair += build.outline(arc(mid, 2.74, 11.1, 1.97) + arc(mid, 2.95, 11.1, 2.19)[::-1])
+        arches = build.Manifold.extrude(pair, .29).rotate([90, 0, 90]).translate([-24.25, 0, 0])
+        return {"arch corner": arches.to_mesh()}
 
     if row == 4349:
         # 30 Chalk. At the return the arch flattens just before
@@ -439,13 +561,14 @@ def porch_profiles(row, building_id, digest):
 
 
 def entrance_rails(row, building_id, digest):
-    """Photo-0 in each model. Estimate iron widths, spacing and hidden
-    anchors from the two tread runs in feet. Keep all feet on the steps.
+    """Use photo-1 on William and photo-0 on Fairmont and Prince.
+    Estimate iron widths, spacing and hidden anchors from the tread runs.
     """
     key = row, building_id, digest
     prince = key == (4130, "693-12", "b46a91163485")
     fairmont = key == (4322, "683-3", "a7993b202fd6")
-    if not (prince or fairmont):
+    william = key == WILLIAM_ENTRY
+    if not (prince or fairmont or william):
         return
 
     def bar(y, x0, z0, x1, z1, width, thick):
@@ -454,6 +577,15 @@ def entrance_rails(row, building_id, digest):
 
     def post(x, y, floor, top):
         return build.box(x - .049, x + .049, y - .049, y + .049, floor - .03, top).to_mesh()
+
+    if william:
+        # 39 William. Photo-1 shows the paired rails returning to the
+        # entrance. The uprights stand on the sloping concrete cheeks.
+        for y in (-4.35, 3.95):
+            yield bar(y, -36.24, 4.32, -29.61, 7.77, .102, .11)
+            yield bar(y, -29.63, 7.77, -28.66, 7.77, .102, .11)
+            yield post(-36.22, y, 1.53, 4.35)
+        return
 
     if fairmont:
         # 38 Fairmont. A thin rail to the left of the storm door. The
@@ -716,7 +848,11 @@ def pack(row, compact=False, fit_grid=False):
     if row == 5371 and saved["building_id"] == "503-11" and digest == "4a442be67fc3":
         for m in windsor_course():
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
-    profiles = porch_profiles(row, saved["building_id"], digest)
+    site = (row, saved["building_id"], digest)
+    for paint, edge in entrance_edges(site):
+        mesh = edge.to_mesh()
+        groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
+    profiles = porch_profiles(*site)
     for name, material, _, v, f in built["parts"]:
         if profiles:
             prefix, _, piece = name.rpartition(" ")
@@ -727,7 +863,10 @@ def pack(row, compact=False, fit_grid=False):
                 v, f = panel.vert_properties, panel.tri_verts
         if material == "ground":
             continue
+        if site == WILLIAM_ENTRY and name == "front steps":
+            material = "concrete"
         if material == "door":
+            v, f = rounded_lights(site, name, v, f)
             for paint, piece, faces in entrance_joinery(row, saved["building_id"], digest, name, v):
                 groups.setdefault(("paint", paint), []).append((turn(piece, saved["frame"]), faces))
         if name in rails:
@@ -742,6 +881,8 @@ def pack(row, compact=False, fit_grid=False):
             v = montgomery_grade(name, v)
         elif putnam:
             v = putnam_grade(name, v)
+        elif row in (4087, 4578, 4730):
+            v, f = secondary_flight(site, name, v, f)
         elif laurel:
             v = laurel_grade(name, v)
         elif otis and material == "shutter":
