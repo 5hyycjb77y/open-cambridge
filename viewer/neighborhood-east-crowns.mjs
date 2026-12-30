@@ -12,6 +12,8 @@ import { perryPath } from "./neighborhood-east-perry-path.mjs";
 import { pearlYard } from "./neighborhood-east-pearl-yard.mjs";
 import { riceGable } from "./neighborhood-east-rice-gable.mjs";
 import { elmGable } from "./neighborhood-east-elm-gable.mjs";
+import { allstonCourt } from "./neighborhood-east-allston-court.mjs";
+import { elmPorch } from "./neighborhood-east-elm-porch.mjs";
 import { putnamCourt } from "./neighborhood-east-putnam.mjs";
 import { prince } from "./neighborhood-east-prince.mjs";
 import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
@@ -177,6 +179,20 @@ const clearances = new Map([
     [[.6254411, .78027138, 6.11, 34.5]]]],
   [52090, [3860, "6996,-69345,13.2", "132,38,12,43,42,16,17,38,44,10,7,20,18,9,13,9,7",
     [[.78027138, -.6254411, 3.433, 34.5]]]],
+  // 145 Allston and 185½ Elm. At the red tree over the low
+  // Allston wing, release the eave before the higher gable.
+  [52696, [3841, "11994,-70362,5.6", "56,22,6,21,16,11,15,18,22,7,15,20,18,17,16,15,13",
+    [[0.15129249, 0.98848904, 3.033, 22.51]]]],
+  [52698, [3841, "11839,-70012,14.5", "145,38,7,32,35,45,21,30,39,47,30,20,14,17,16,14,11",
+    [[0.98187441, -0.18953272, 2.55, 16.48], [0.78742713, -0.61640775, 9.3, 21.84], [0.61640775, 0.78742713, 4.954, 9.25]]]],
+  [53166, [3841, "12280,-70154,6.8", "68,26,7,18,12,19,19,15,16,13,13,20,18,17,16,15,13",
+    [[-0.78742713, 0.61640775, 8.04, 20.43]]]],
+  [55905, [6279, "41159,-24039,12.8", "128,39,7,21,31,32,29,23,30,31,34,20,17,11,19,20,14",
+    [[0.41414949, 0.91020888, 13.98, 11.94]]]],
+  [55906, [6279, "41651,-23782,14.2", "142,52,6,19,18,19,28,26,17,18,30,20,0,15,15,11,9",
+    [[-0.95690481, -0.29040176, 8.74, 20.5]]]],
+  [55908, [6279, "41324,-23589,20.6", "206,53,15,32,44,45,45,37,43,46,46,20,18,15,17,18,16",
+    [[-0.41414949, -0.91020888, 9.29, 21.14]]]],
   // Rear corners of 321 Elm. Fit the side facing the parapet.
   [56207, [993, "44847,-14353,16.6", "166,47,10,39,38,28,38,21,37,30,33,0,18,20,18,15,16",
     [[.84162542,.54006171,15.43,30.77]]]],
@@ -250,9 +266,10 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  const study = allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  const variant = riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
+  const variant = allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
+    riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
     perryPath[row] ? "perry-path" : pearlYard[row] ? "pearl-yard" :
     putnamCourt[row] ? "putnam-bay" :
     rollins[row] ? "rollins-court" :
