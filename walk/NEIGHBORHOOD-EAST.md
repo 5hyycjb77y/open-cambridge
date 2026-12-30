@@ -52,6 +52,31 @@ The first exterior in [MLS PIN 72441386](https://www.compass.com/homedetails/9-D
 - Projected the rendered panes onto 14 marked openings in the 904-pixel exterior. The mean intersection over union increased from 0.052 to 0.808. This measures the fit to the same photograph used for placement. A few edges behind the railing and slope are approximate.
 - The two City house outlines leave 11.66 ft. The existing 11.87 ft separation check against the saved front model stays in place. Including the screens, the closest drawn features leave 5.33 ft to 7 Decatur and 4.27 ft to outbuilding 227. Only the house-facing branches on yard tree 54029 have reduced reach. The driveway remains on the original collision map. Turning the district drawings off restores the automatic windows and entrance.
 
+## 382 Franklin Street at Soden
+
+[Row 376 · City 572-32](../walk.html?light=day#F_761971_2958764~row-376) is the two-story house on 124-87. Point 7347 identifies the address but lies 0.17 ft outside the prepared polygon. The [inventory](https://cdash.cambridgema.gov/s/cdash/item/96233) and [two November 2020 views](https://cdash.cambridgema.gov/s/cdash/item/96235) show four dark sashes under the Soden gable, its vent, the open upper porch and a gravel approach beside the garden. A [2014 view from Franklin](https://housing.crschmidt.net/prop-images/9661.jpg) shows the lower pair, porch sash and two square lights facing different directions. The direct Illustrated link looks from Soden. Address search keeps the Franklin approach.
+
+The [2023 and 2024 City comparison](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) helps locate the gable beneath the tree crowns. The 2021 and 2026 flights show a narrow raised strip on the roof. Its material and glazing are estimates. The [2023 patio door record](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=206463) lists two replacements without locating them. It was active when checked. The door pair on the partly visible west deck, the recessed leaf and stair, colors, rail profiles, plantings and gravel limits are illustrative. The unobserved south wall stays plain.
+
+### Checking the Franklin drawing
+
+The automatic draft stopped with **34 first building returns** against its minimum of 60. There is no new kit pass, saved model or reclassification. A separate Illustrated drawing replaces the low flat rectangle only for this snapshot, ring, terrain and source mesh. The original building and parcel records stay intact. For the [2021 survey](https://www.fisheries.noaa.gov/inport/item/69417), take points half a foot inside the prepared footprint. In feet west and south on the survey axes, reserve points where the nearest integer to `124.755 x + 237.491 y` is divisible by three. Fit the gable, shed, west pitch and raised light on the rest.
+
+Counts within one vertical foot follow. The trial extends the fitted planes. The displayed shell uses the highest triangle at each point after the 0.216 ft seat adjustment. Missing coverage counts as a miss. The two subsets by height and classification overlap. The full sample includes branches well above the ridge.
+
+| Sample | Trial | Trial reserved | Display | Display reserved |
+|---|---:|---:|---:|---:|
+| First building returns | 34/34 | 10/10 | 34/34 | 10/10 |
+| Later building returns | 60/68 | 25/27 | 60/68 | 25/27 |
+| All building returns | 94/102 | 35/37 | 94/102 | 35/37 |
+| All classes from 16 to 26 ft | 182/185 | 66/68 | 175/185 | 65/68 |
+| All first returns | 63/366 | 24/125 | 61/366 | 23/125 |
+| All returns including canopy | 182/620 | 66/221 | 175/620 | 65/221 |
+
+The original 13.68 ft roof plane matches 0/102 building returns. The median error drops from 6.60 to 0.094 ft on the displayed shell and to 0.077 ft on the 37 reserved building returns. Seven later hits sit near deck height and one is lower. In a separate deck strip the 11.62 ft level matches 36/36 readings, including 12/12 reserved. The south slope continues past the footprint. In a strip across that edge the extended plane fits 43/44 points and the shorter drawing covers and fits 40/44, both 11/11 reserved. The complete trim stays 0.67 ft inside the parcel and clears the rendered neighbors 4924 and 4938 by 1.86 and 12.25 ft respectively.
+
+Reprojecting the actual window outlines with the kit camera and edge checks gives a mean edge rank of 0.797 for the five Franklin openings and 0.808 and 0.605 for the four gable sashes in the two Commission views. Median corner errors are 7.4, 10.4 and 10.5 pixels. The oblique view has a 24 px miss at the porch. These check visible faces only. A wall-side limit on a single supplementary yard crown keeps the deck rail and eave clear without moving its trunk.
+
 ## The rear court on Amory Street
 
 [107–109 Amory Street parcel](../walk.html?light=day#F_764068_2960824~row-6609) · 6609 / 374-25 on [110-29](https://gis.cambridgema.gov/blockmaps/Block_110.pdf) · checked December 30, 2026.
@@ -60,7 +85,7 @@ Look up from the courtyard at the white pair and the short window below it. In R
 
 The [Cambridge Historical Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/5618) describes two buildings from 1976 with four homes between them. The [1977 account](https://cdash.cambridgema.gov/s/cdash/item/5620) identifies cedar shingles and a common courtyard. [Point 32267](../data/addresses.csv) and the [street photograph](https://cdash.cambridgema.gov/s/cdash/item/5621) belong to the other building, 6588. The [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show the seven openings on the rear building. Trees obscure the entrance. The drawing assigns no door, porch, unit or separate address. The other 26 panes follow estimated window positions. Colors, flashing, vent profiles and trim are illustrative.
 
-The end facing 6693 stays plain. A possible second stack at that end is too close to the adjoining roof to place reliably. The City shells are 1.392 ft apart. The original automatic trim leaves just 0.139 ft between rendered surfaces at close range. With the new drawing the minimum gaps to the neighboring house are 0.746 ft close up, 0.861 ft with reduced detail and 1.387 ft with the bare neighboring shell. Turning district drawings off restores the automatic treatment. The neighboring roofs, models and paths remain intact. Three yard trees have adjusted reaches on the house side only. One retains an independent limit at 104-A Inman.
+The end facing 6693 stays plain. A possible second stack at that end is too close to the adjoining roof to place reliably. The City shells are 1.392 ft apart. The original automatic trim leaves 0.374 ft between rendered surfaces at close range. The horizontal gap is smaller, 0.076 ft, because the closest edges in plan are at different heights. With the new drawing the minimum gaps to the neighboring house are 0.746 ft close up, 0.861 ft with reduced detail and 1.387 ft with the bare neighboring shell. Turning district drawings off restores the automatic treatment. The neighboring roofs, models and paths remain intact. Three yard trees have adjusted reaches on the house side only. One retains an independent limit at 104-A Inman.
 
 ### Checks at Amory
 
@@ -81,13 +106,13 @@ Checked December 30, 2026. On each parcel the assessor photograph centers the ho
 
 Point 2445 is five feet inside the rear house on [97-61](https://gis.cambridgema.gov/blockmaps/Block_97.pdf), with 0.071% of the footprint on 97-60. The [Historical Commission card](https://cdash.cambridgema.gov/s/cdash/item/73740) identifies the offset entry beside 147. Three upper sashes and an attic window face the court above a three-sided bay and a yellow stair. Two roof lights sit on one pitch above the projecting garden window. A third sits over a low wing visible through the trees. The porch and stair footprints follow the mapped features. Treat the sheltered openings, wing trim, small projection, rail profiles, colors and extent of the paving as estimates.
 
-The automatic eave and trim at the short end already cross the drawing at 3845. In a close comparison, 126 pairs of triangles intersect with that drawing, eight pairs with the unadorned City neighbor. The new drawing stops short. The nearest surfaces are 0.232 ft apart with the neighbor at either level of detail or on the City shell. Turning district illustrations off restores the automatic treatment, including the existing overlap. The drawings, linework and records at 3822, 3832, 3845 and 130 stay unchanged.
+The automatic eave and trim at the short end already cross the drawing at 3845. In a close comparison, 126 pairs of triangles intersect with that drawing, eight pairs with the unadorned City neighbor. The new drawing stops short. The nearest surfaces are 0.453 ft apart with the neighbor at either level of detail, and 0.643 ft apart with its City shell. Some trim overlaps in plan at close range. The surfaces are at different heights. Turning district illustrations off restores the automatic treatment, including the existing overlap. The drawings, linework and records at 3822, 3832, 3845 and 130 stay unchanged.
 
 ### [185½ Elm Street](../walk.html?light=day#F_765163_2960604~row-6279) · 6279 / 385-54
 
 The parcel label is 185R. Point 3694 and the [corrected inventory card](https://cdash.cambridgema.gov/s/cdash/item/92237) identify the rear house on [85-47](https://gis.cambridgema.gov/blockmaps/Block_85.pdf), with a small overlap on 85-46. Point 3692 belongs to the flat-roofed three-decker at 185. The narrow blue house has a long open porch below three upper sashes. The short flight runs beside the wall toward a smaller window. The 2024 view shows three box units. The door and lower sash in the shade of the porch, posts, paving, stair spacing and finishes are estimates. Trees hide the opposite side, which keeps the eight previous estimated sash positions. Both narrow ends stay plain. The roof retains the earlier aerial sample `a4a9a3`.
 
-At 725 the gap between the rendered buildings increases from 0.231 to 1.210 ft. The gap to 6250 is 2.104 ft in Walk and the projection of its saved detailed landing still clears this drawing by 1.182 ft. Its existing separation check and the hold on 6264 remain. Fence 62 follows the outside of the porch without crossing the steps.
+With the Norfolk frontage at 725 visible, the gap between the rendered buildings increases from 0.829 to 1.210 ft. The nearest trim at 6250 is 4.657 ft away in the close view and 4.893 ft away with reduced detail. The separately checked projection of the saved detailed landing at 6250 clears this drawing by 1.182 ft. Its existing separation check and the hold on 6264 remain. Fence 62 follows the outside of the porch without crossing the steps.
 
 ### Checking the roofs and openings
 
