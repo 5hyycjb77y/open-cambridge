@@ -27,6 +27,7 @@ import {
 export { fallback };
 import { chimneyRow, finishParts, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
 import { detailFor, detailsNear, drawDetailSteps, isMeasured, measuredApproach } from "./house-details.mjs";
+import { prospectTiles } from "./prospect-tiles.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -518,6 +519,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         paint: { batch: batch(neutral) },
       };
       const dark = paint("#374754").toArray();
+      const tiles = row === 5748 && prospectTiles(b);
+      if (tiles && typeof document !== "undefined") surfaces.tiles = { ...tiles, batch: batch(tiles.material()) };
       (group.userData.measuredHouses ??= new Set()).add(row);
       view.windows = yield* drawDetailSteps(finished, row, {
         surfaces, group, previous,

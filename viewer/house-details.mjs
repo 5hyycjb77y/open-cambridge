@@ -192,6 +192,21 @@ const approaches = new Map([
     ],
     patio: [[506.409,-4515.234], [488.496,-4517.449], [490.977,-4537.516], [508.891,-4535.301]],
   }],
+  // 204 Prospect. Photo-0 shows paving below the tilework and into
+  // the recessed entry. Follow the surveyed parking and sidewalk edges
+  // to the return of the fence. Estimate the short corners at the walls.
+  [5748, {
+    onCourt: streets =>
+      streets.parking?.[448]?.[0]?.slice(74, 78).join() === "32297,-27573,32148,-27497" &&
+      streets.walks?.[2264]?.[0]?.slice(76, 80).join() === "32148,-27497,31515,-28704" &&
+      streets.perimeters?.fences?.[953]?.join() === "954,FENCE,0,31919,-27953,32071,-27656,32198,-27725",
+    asphalt: true,
+    axis: [.888831, -.458235],
+    pavers: [
+      [[3229.7,-2757.3], [3214.8,-2749.7], [3206.603,-2765.33], [3219.8,-2772.5],
+        [3224.403,-2774.177], [3227.574,-2768.026], [3225.485,-2766.95], [3230.301,-2757.608]],
+    ],
+  }],
 ]);
 
 function approachFor(b) {
@@ -362,6 +377,14 @@ function readDeltas(bytes, offset, target, stride) {
   return target;
 }
 
+// The lower mansard slopes at 6 Tremont and 330 Windsor rise 7.5
+// and 8 feet per foot. Their slate courses show in both photographs.
+// Keep the other roofs, vertical fascia and dormer returns as drawn.
+const mansards = new Map([
+  ["5303.bin?v=4bca6488af6b", ["441-42", "#8d6660"]],
+  ["5337.bin?v=ee8d06619dc4", ["503-14", "#4b4848"]],
+]);
+
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
   const compact = entry.layout === "delta16";
@@ -380,6 +403,7 @@ export function readDetail(data, entry, scale = index.scale) {
   const corners = compact ? readDeltas(bytes, start, new Uint16Array(triangles * 3), 1)
     : new Uint32Array(data, start, triangles * 3);
   const glass = new Float32Array(data, at, entry.panes * 7);
+  const mansard = current && mansards.get(entry.file);
   const [X, Y] = entry.origin;
   // Keep the indexed source. On a block of measured houses hundreds of
   // thousands of triangles used to retain three separate JS points each.
@@ -395,6 +419,7 @@ export function readDetail(data, entry, scale = index.scale) {
     n += count * 3;
     return {
       kind, paint, indices,
+      slate: kind === "roof" && mansard?.[0] === entry.id && mansard?.[1] === paint,
       boards: hancock && kind === "paint" && (paint === "#a59a90" || paint === "#bcc2bc"),
       get faces() {
         return Array.from({ length: count }, (_, i) =>
@@ -491,7 +516,9 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
     const kind = boards ? "wall" : group.kind;
     const color = linear(paint);
     const tint = boards ? paintOver(paint, surfaces.wall.batch.mat).toArray() : surfaces[kind].tint;
-    if (kind === "paint") {
+    const tiles = surfaces.tiles?.paints.includes(paint) && surfaces.tiles;
+    const slate = group.slate && paintOver(paint, surfaces.roof.batch.mat).toArray();
+    if (kind === "paint" && !tiles) {
       for (let i = 0; i < indices.length; i++) {
         const p = 3 * indices[i];
         painted(X + shape[p] / scale, Y + shape[p+1] / scale, shape[p+2] / scale, color);
@@ -500,8 +527,18 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       continue;
     }
     for (const tri of group.faces) {
+      const panel = tiles && tiles.project(tri);
+      if (panel) {
+        const white = [1, 1, 1];
+        put("tiles", tri, [white, white, white], panel);
+        continue;
+      }
       const n = normal(tri), level = Math.abs(n[2]);
-      if (kind === "roof" && level > .23) {
+      if (slate && level > .10 && level < .16) {
+        // Local coordinates keep adjacent courses together after rounding.
+        const local = tri.map(([x, y, z]) => [x - X, y - Y, z]);
+        put("roof", tri, [slate, slate, slate], residentialRoofUV(local));
+      } else if (kind === "roof" && level > .23) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
       } else if (kind === "wall" && level < .5) {

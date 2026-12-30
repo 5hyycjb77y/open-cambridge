@@ -24,6 +24,10 @@ const cuts = [
     segment: 1, from: 0, to: .045 },
   { row: 6096, id: 20181, kind: "HEDGE", path: [-919, -25301, -882, -25325, -961, -25494],
     segment: 1, from: .94, to: 1 },
+  // 6 Tremont. The iron gate between the two posts in photo-0
+  // is about as wide as the steps. Keep the long run on either side.
+  { row: 5303, id: 1172, path: [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785],
+    segment: 0, from: .139, to: .185 },
 ];
 const versions = new Map(stairs.map(([row, version]) => [row, version]));
 const rows = new Set(cuts.map(cut => cut.row));
