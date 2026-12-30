@@ -41,10 +41,19 @@ const pemberton = [
   [18078, "7365c6b677de", [[-5481.043, 4642.806, .18], [-5503.208, 4634.130, .01]], pathHeight],
   [18079, "6479eb9c36fc", [[-5481.043, 4642.806, -.14808], [-5503.208, 4634.130, -.31808]], pathHeight],
 ];
+// Use the same brick at the foot of 2 Bellis Court in all four
+// frames. The grade is nearly level even where the roof steps back.
+const bellis = [
+  [18098, "486c51bd7dd7", [[-5697.451, 4175.942, -.00012]], pathHeight],
+  [18097, "3c7e58531908", [[-5697.451, 4175.942, .03269]], pathHeight],
+  [18096, "19db9d66f95c", [[-5697.451, 4175.942, .22954]], pathHeight],
+  [18095, "e75f4c10195e", [[-5697.451, 4175.942, .68886]], pathHeight],
+];
 const stairGrades = [
   [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
   ...porter,
   ...pemberton,
+  ...bellis,
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -66,7 +75,46 @@ function onPembertonCourt(streets) {
   const ring = streets.parking?.[920]?.[0];
   return ring && edge.every((v, i) => v === ring[30 + i]);
 }
+// The brick walk between 111 Sherman and the row starts at the west
+// edge of the mapped drive. Use the court photograph in MLS PIN 72278693
+// and the two City flights. The south limits are estimated in shade.
+function onBellisCourt(streets) {
+  const edge = [-56624,41443, -56624,41666, -56604,41665, -56597,41828];
+  return edge.every((v, i) => v === streets.drives?.[5358]?.[0]?.[10 + i]);
+}
+
+// Split the brick at the two tree wells. All coordinates are in Walk feet.
+function bellisApproach(eyeX, eyeY, targetX, targetY, ...pavers) {
+  return { onCourt: onBellisCourt, view: [eyeX, eyeY, targetX, targetY, -5738.7, 4189.5],
+    axis: [1, 0], pavers };
+}
+
 const approaches = new Map([
+  [18098, bellisApproach(-5673.95, 4184.8, -5675.25, 4165.6, [
+    [-5683.7,4174.2], [-5679.1,4174.2], [-5678.8,4172.9], [-5673.6,4172.9],
+    [-5673.1,4176.8], [-5669.2,4179.3], [-5663.4,4176.7], [-5659.97,4176.55],
+    [-5659.7,4182.8], [-5663.5,4183.0], [-5676.3,4190.5], [-5680.6,4195.6], [-5683.7,4195.6],
+  ])],
+  [18097, bellisApproach(-5700.15, 4193.42, -5694.6, 4166.4, [
+    [-5704.5,4175.8], [-5700.6,4175.8], [-5700.6,4174.2], [-5683.7,4174.2],
+    [-5683.7,4188.9], [-5684.9,4188.9], [-5684.9,4185.9], [-5687.9,4185.9],
+    [-5687.9,4188.9], [-5703.4,4188.9], [-5704.5,4187.4],
+  ], [
+    [-5703.4,4188.9], [-5683.7,4188.9], [-5683.7,4195.6], [-5696.6,4199.3],
+    [-5704.5,4197.0], [-5704.5,4192.6], [-5703.4,4191.1],
+  ])],
+  [18096, bellisApproach(-5708.8, 4193.6, -5715.8, 4168.3, [
+    [-5725.1,4183.9], [-5720.5,4180.4], [-5719.3,4176.2], [-5713.8,4176.2],
+    [-5713.8,4175.8], [-5704.5,4175.8], [-5704.5,4187.4], [-5707.6,4187.1],
+    [-5709.3,4188.9], [-5709.1,4191.5], [-5707.2,4192.8], [-5704.5,4192.6],
+    [-5704.5,4197.0], [-5712.5,4197.8], [-5725.1,4200.2], [-5725.1,4194.5],
+    [-5723,4194.5], [-5723,4191.3], [-5725.1,4191.3],
+  ])],
+  [18095, bellisApproach(-5734.8, 4188.6, -5730.7, 4170.6, [
+    [-5739.7,4188.0], [-5734.2,4184.3], [-5733.5,4178.1], [-5727.5,4178.1],
+    [-5726.9,4183.9], [-5725.1,4183.9], [-5725.1,4191.3], [-5726.2,4191.3],
+    [-5726.2,4194.5], [-5725.1,4194.5], [-5725.1,4200.2], [-5735.0,4199.1],
+  ])],
   [18078, { onCourt: onPembertonCourt, view: [-5463.49, 4673.55, -5484.20, 4642.29, -5458.72, 4759.27],
     axis: [-.20207, -.97937], pavers: [
     [[-5510.151,4639.004], [-5496.773,4636.244], [-5497.612,4632.179], [-5510.990,4634.940]],
@@ -92,9 +140,9 @@ function approachFor(b) {
   if (entryFor(b)?.file === row + ".bin?v=" + version) return study;
 }
 
-// Pemberton Street faces the garages. A direct link to either of the
-// two rear homes can look back from the same mapped parking court. Each
-// view gives the eye, the target and a street point clear of the houses.
+// Pemberton Street faces garages. On Sherman the nearer house hides
+// the row. Each view gives the eye, target and a street point reachable
+// from that court without cutting through another house.
 export function houseCourt(b, streets) {
   const study = approachFor(b);
   if (study?.onCourt?.(streets)) return study.view;
@@ -104,6 +152,11 @@ export function measuredApproach(b, homes) {
   const row = b[4], study = approachFor(b);
   if (!study) return;
   if (homes.paving.add(b, null, null, study) === false) return;
+  // The 2026 aerial shows one round bed in the middle of the court.
+  // The lower group lies between the two outer steps in the snow view.
+  if (row === 18096) homes.shrubs.push([-5706.5,-4190.1,4.43,2.56]);
+  if (row === 18095) homes.shrubs.push(
+    [-5726.04,-4179.5,2.5,4.54], [-5723.76,-4180.8,2.93,4.85], [-5724.91,-4182.23,2.75,3.9]);
   if (row === 18079) homes.shrubs.push(
     [-5476.318,-4672.732,2.12,3.82], [-5477.405,-4670.862,1.24,1.1], [-5477.888,-4669.246,1.1,.88]);
   if (row === 18100) homes.shrubs.push(
@@ -123,23 +176,28 @@ export function houseSeats(byRow, active, terrain, site, seats) {
   return seats;
 }
 
-// Four supplemental trees at the Porter lofts. The end wall, two
-// rear roofs and the front hood are respectively 5.0, 17.8, 24.8
-// and 10.2 ft from their points. Limit the sprays towards the houses
-// in half feet, starting east and turning north. Keep the roots,
-// heights and source rows. Check both the close wood and the far cards.
-function porterTrees(inventory, shape) {
-  if (!porter.every(([row, version]) => index.rows[row]?.file === row + ".bin?v=" + version)) return shape;
+// Limit the sprays towards these houses in half feet, starting east
+// and turning north. Keep roots, heights and source rows intact.
+function fitCourt(inventory, shape, homes, variant, apply) {
+  if (!homes.every(([row, version]) => index.rows[row]?.file === row + ".bin?v=" + version)) return shape;
   const trees = new Map();
   function fit(i, x, y, profile, limits, lean) {
     const record = inventory?.records?.[i], source = shape(i);
     if (!record?.[6]?.yard || record[0] !== x || record[1] !== y || record[5] !== -i - 1 ||
         source?.near || source?.lean || source?.row?.join() !== profile) return;
-    const fitted = { ...source, variant: "porter", near: limits.concat(Array(8).fill(0)) };
+    const fitted = { ...source, variant, near: limits.concat(Array(8).fill(0)) };
     if (lean) fitted.lean = lean;
     trees.set(i, fitted);
     return fitted;
   }
+  apply(fit);
+  return trees.size ? i => trees.get(i) ?? shape(i) : shape;
+}
+
+// Four supplemental trees at the Porter lofts. The end wall, two
+// rear roofs and the front hood are respectively 5.0, 17.8, 24.8
+// and 10.2 ft from their points.
+function porterTrees(fit) {
   // Most low returns beside 50 are south of the estimate. Give the
   // crown a slight lean away from the wall, leaving the foot in place.
   fit(48119, -27322, 40470, "47,18,5,16,17,10,13,17,13,15,14,20,18,17,16,15,13",
@@ -160,7 +218,28 @@ function porterTrees(inventory, shape) {
   // 7 ft and 9 ft above grade. Keep the clear space over the paving.
   fit(48524, -26874, 40723, "65,19,6,22,32,19,17,20,30,22,15,20,15,0,14,11,13",
     [22,19,17,15,18,16,20,15]);
-  return trees.size ? i => trees.get(i) ?? shape(i) : shape;
+}
+
+function bellisTrees(fit) {
+  // At the rear terrace the 339 vegetation returns 16–25 ft above
+  // the court within 16 ft of the point centre 3.1 ft west of it.
+  fit(42496, -57399, 41152, "158,43,8,52,24,25,54,33,47,35,19,19,20,18,16,14,13",
+    [46,16,17,28,33,47,35,19], [-2,0,15]);
+  // The west wall is about 14 ft from this point. The low sprays
+  // extend into the wall, especially on the far cards. In the same
+  // radius just 19 returns fall at 6–10 ft, against 188 at 16–25 ft.
+  const west = fit(42499, -57592, 41595, "187,48,7,28,43,46,38,37,24,51,34,20,20,14,10,11,10",
+    [16,22,46,38,37,24,42,19], [-1.38,0,11]);
+  if (west) {
+    west.row = west.row.slice();
+    west.row[2] = 11;
+    west.row[11] = 13;
+    west.row[12] = 15;
+  }
+  // By 1 Bellis the 38 vegetation returns 6–10 ft up within 9.1 ft
+  // lie a median 3.7 ft north of the point, above the corner planting.
+  fit(43146, -56609, 41673, "48,22,6,8,11,16,8,12,9,16,9,20,18,17,16,15,13",
+    [8,11,16,8,6,4,5,9], [.4,3.77,7.2]);
 }
 
 // The supplemental crown beside 15 fills the entry and the gable.
@@ -170,7 +249,8 @@ function porterTrees(inventory, shape) {
 // limits on the sprays are an illustration of that open approach.
 export function courtTree(inventory, yards, surveyed) {
   if (!current || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123") return surveyed;
-  const shape = porterTrees(inventory, surveyed);
+  const lofts = fitCourt(inventory, surveyed, porter, "porter", porterTrees);
+  const shape = fitCourt(inventory, lofts, bellis, "bellis", bellisTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
