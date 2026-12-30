@@ -57,11 +57,11 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   // These close wings keep their details beside bare models only.
   const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
   // Keep all three existing drawings at 203 Pemberton. Each is clear of
-  // both new models, including the projecting trim under the north gable.
+  // all four models, including the projecting trim under the north gables.
   for (const [n, id] of [[12306, "90-2"], [12312, "90-5"], [12314, "90-4"]]) {
     assert.ok(selected.has(n) && !details[n]);
     assert.equal(reviewed[n][0], id);
-    assert.deepEqual(reviewed[n].slice(1).map(([row]) => row), [18078, 18079]);
+    assert.deepEqual(reviewed[n].slice(1).map(([row]) => row), [18078, 18079, 18080, 18081]);
   }
   for (const [wing, model, gap] of [[6279, 6250, 5.185], [7009, 6958, 3.084]]) {
     assert.ok(selected.has(wing));
