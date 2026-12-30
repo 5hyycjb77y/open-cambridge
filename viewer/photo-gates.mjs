@@ -15,6 +15,12 @@ const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421,
 const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
 const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785];
 const cuts = [
+  // Stop the end of the pickets beside the short walk at 14 Callender.
+  { row: 4806, id: 4829, path: [1743, -46810, 1669, -46249, 1751, -46242],
+    segment: 1, from: .9272, to: 1 },
+  // On Soden the continuous fence crosses the approach to the blue house.
+  { row: 4846, id: 3574, path: [10683, -45264, 10644, -44939, 11393, -44869, 11427, -45153],
+    segment: 0, from: .5457, to: .6833 },
   // The paired Pleasant entrances share one flight.
   { row: 4544, id: 3471, path: [7447, -53922, 7492, -53947, 7980, -53372, 7819, -53230, 7482, -52960],
     segment: 1, from: .56457, to: .76085 },
