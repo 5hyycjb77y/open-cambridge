@@ -39,7 +39,7 @@ test("the photo links face the intended building from the mapped street", () => 
     [4166, "Decatur St", "walks"], [4188, "Corporal McTernan St", "trees"], [4212, "Pearl St", "walks"],
     [4259, "Magazine St", "walks"], [4322, "Fairmont St", "walks"], [4349, "Chalk St", "walks"],
     [4499, "Laurel St", "walks"],
-    [4413, "Kelly Rd", "trees"],
+    [4413, "Kelly Rd", "trees"], [6860, "Winter St", "walks"],
     [3839, "Brookline St", "trees"], [3858, "Hamilton St", "walks"],
     [5260, "Lee St", "walks"], [5346, "Tremont St", "walks"],
     [5371, "Windsor St", "walks"], [5939, "Inman St", "walks"],
@@ -82,7 +82,7 @@ test("the 179 Prospect link looks past the street tree toward the porch", () => 
       4259, 4322, 4349, 4413, 4435, 4499, 4544, 4560, 4594, 4617, 4636, 4657, 4661,
       4737, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619, 5642, 5665,
       5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247, 6271, 6273, 6395,
-      6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854, 6873, 6880, 6973, 6974,
+      6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854, 6860, 6873, 6880, 6973, 6974,
       8108, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);

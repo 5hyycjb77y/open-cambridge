@@ -13,6 +13,8 @@ import { followCamera, RANGE } from "./walker.mjs";
 import { insidePolygon } from "./footprint.mjs";
 import { localCity } from "./homes/select.mjs";
 import { paths } from "./homes/paths.mjs";
+import { houseBatch } from "./homes/batch.mjs";
+import { HOME, NO_ROOM } from "./rooms.js";
 import { pathHeight } from "./homes/grade.mjs";
 import { addExtraTrees, treeIndex, yardTrees } from "./tree-records.mjs";
 import { toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
@@ -99,7 +101,7 @@ test("Every measured house is complete and sits on its packed shape", () => {
 test("The stair mouths meet Walk's grade at both ends of the bottom tread", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
   terrain.enabled = true;
-  const targets = [368, 2542, 3924, 4162, 4413, 4439, 5062, 5153, 18042, 18078, ...bellis, 18101, 18107, 18112, 18185, 18199, 18226];
+  const targets = [368, 2542, 3924, 4162, 4413, 4439, 5062, 5153, 6860, 18042, 18078, ...bellis, 18101, 18107, 18112, 18185, 18199, 18226];
   const heights = new Map([[368, .31], [2542, pathHeight], [3924, .31], [4162, .31], [4413, .39], [4439, .31], [5062, .31], [5153, .31], [18199, .31], [18101, .31]]);
   const byRow = new Map(targets.map(r => [r, [index.rows[r].id, , "BLDG", , r]]));
   const ordinary = Object.freeze({ base: 30, bottom: 28 });
@@ -125,6 +127,7 @@ test("The stair mouths meet Walk's grade at both ends of the bottom tread", () =
         const pavement = row === 368 && flight.name === "stair to drive" ? .33 :
           row === 4162 && flight.name === "Prince steps" ? .39 :
           row === 4439 && flight.name !== "rear flight" ? pathHeight :
+          row === 6860 ? (flight.wall === "front" ? pathHeight : .31) :
           row === 18078 || bellis.includes(row) ? pathHeight : heights.get(row) ?? 0;
         const rise = base + top - terrain.elevationAt(X, Y) - pavement;
         const expected = (flight.z - top) / (flight.count - 1);
@@ -132,7 +135,58 @@ test("The stair mouths meet Walk's grade at both ends of the bottom tread", () =
       }
     }
   }
-  assert.equal(flights, 31);
+  assert.equal(flights, 33);
+});
+
+test("Only the outer porch pane on Winter reflects the sky without a room", () => {
+  const entry = index.rows[6860], detail = readDetail(bytes(6860), entry);
+  const batch = houseBatch();
+  for (const p of detail.panes) {
+    batch.entry(6860, { ...p, base: 0, top: 8.4 }).pane(0, p.width, p.low, p.low + p.height, .01, p.exterior);
+  }
+  assert.equal(batch.panes.length, 16);
+  const screens = batch.panes.filter(p => p[12][3] === NO_ROOM);
+  assert.equal(screens.length, 1);
+  assert.deepEqual(screens[0][12], [0, 0, 0, NO_ROOM]);
+  assert.ok(Math.abs(screens[0][6] - 4.477) < .001);
+  assert.equal(batch.panes.filter(p => p[12][0] > 0 && p[12][3] === HOME).length, 15);
+  for (const changed of [{ file: "6860.bin?v=other" }, { id: "400-23" }])
+    assert.ok(!readDetail(bytes(6860), { ...entry, ...changed }).panes.some(p => p.exterior));
+});
+
+test("Winter's brick passage runs from the sidewalk to the side porch, clear of the light well", async () => {
+  const { streets, P, B } = await localCity();
+  const b = B.find(h => h[4] === 6860);
+  const { spec, frame } = JSON.parse(readFileSync(new URL("building-models/specs/6860.json", root)));
+  const detail = readDetail(bytes(6860), index.rows[6860]);
+  const panes = spec.parts.filter(p => p.type === "window");
+  assert.equal(panes.filter(p => p.wall === "front").length, 6);
+  assert.equal(panes.find(p => p.name === "garden slider").panes, 3);
+  assert.deepEqual(spec.parts.filter(p => p.type === "door").map(p => p.wall), ["left"]);
+  assert.match(modelNote(b, true), /28 and 30 Winter Street.*side porch.*2026 aerial.*illustrative/);
+  assert.match(modelNote(b), /estimates the openings/);
+  const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+  function approach(study, data) {
+    const paving = paths(data, P, new Group(), material, detail.X, detail.Y, 90);
+    let brick;
+    measuredApproach(study, { paving: { add(...args) {
+      if (paving.add(...args) !== false) brick = [args[3].pavers[0].flat()];
+    } } });
+    return [paving.finish()?.geometry.attributes.pavingType.array, brick];
+  }
+  const [surface, pad] = approach(b, streets);
+  assert.deepEqual(new Set(surface), new Set([1, 2]));
+  const a = frame.x_axis_deg * Math.PI / 180;
+  const paved = (x,y) => insidePolygon(pad, detail.X + x*Math.cos(a) - y*Math.sin(a),
+    detail.Y + x*Math.sin(a) + y*Math.cos(a));
+  for (const y of [15.3, 16.9, 18.4])
+    for (let x = -16.62; x < -4.49; x += .1) assert.ok(paved(x, y));
+  assert.ok(paved(10, 19.6) && !paved(10, 17));
+  assert.ok(!paved(25.49, 14.56)); // Retaining wall 1139
+  const walks = streets.walks.with(5567, structuredClone(streets.walks[5567]));
+  walks[5567][10][40]++;
+  assert.deepEqual(approach(b, { ...streets, walks }), [undefined, undefined]);
+  assert.deepEqual(approach(b.with(0, "400-23"), streets), [undefined, undefined]);
 });
 
 test("The Hamilton stones, Howard planting and Cottage brick stay on their own approaches", async () => {
