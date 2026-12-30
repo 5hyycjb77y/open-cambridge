@@ -57,7 +57,13 @@ import { hamiltonGable, drawHamiltonGable } from "./neighborhood-east-hamilton-g
 import { otisDormers, drawOtisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { lopezBays, drawLopezBays } from "./neighborhood-east-lopez-bays.mjs";
 import { putnamCourt, drawPutnam } from "./neighborhood-east-putnam.mjs";
+import { websterCorner, drawWebsterCorner } from "./neighborhood-east-webster-corner.mjs";
+import { sodenCourt, drawSodenCourt } from "./neighborhood-east-soden-court.mjs";
+import { rollins, drawRollins } from "./neighborhood-east-rollins.mjs";
 export const studies = {
+  ...rollins,
+  ...sodenCourt,
+  ...websterCorner,
   ...putnamCourt,
   ...lopezBays,
   ...otisDormers,
@@ -114,6 +120,9 @@ export const studies = {
 
 export function draw(f, pen, study) {
   if (putnamCourt[f.row]) return drawPutnam(f, pen);
+  if (rollins[f.row]) return drawRollins(f, pen);
+  if (sodenCourt[f.row]) return drawSodenCourt(f, pen);
+  if (websterCorner[f.row]) return drawWebsterCorner(f, pen);
   if (hamiltonGable[f.row]) return drawHamiltonGable(f, pen);
   if (otisDormers[f.row]) return drawOtisDormers(f, pen);
   if (lopezBays[f.row]) return drawLopezBays(f, pen);

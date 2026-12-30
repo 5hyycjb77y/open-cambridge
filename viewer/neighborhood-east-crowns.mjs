@@ -13,6 +13,9 @@ import { prince } from "./neighborhood-east-prince.mjs";
 import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
 import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { lopezBays } from "./neighborhood-east-lopez-bays.mjs";
+import { rollins } from "./neighborhood-east-rollins.mjs";
+import { sodenCourt } from "./neighborhood-east-soden-court.mjs";
+import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { tremont } from "./neighborhood-east-tremont.mjs";
 import { courtside } from "./neighborhood-east-courtside.mjs";
@@ -198,15 +201,37 @@ const clearances = new Map([
   // high end of the wide street-distance leaf clear of the gutter too.
   [51536, [4089, "4639,-64081,25.6", "256,63,11,50,41,45,73,36,42,54,46,20,9,7,7,9,9",
     [[-.86465042, -.50237401, 2.24, 9], [-.62499134, -.78063168, 2.01, 24]]]],
+  // The corner honey locust overhangs the roof at Webster. Keep its
+  // lower sprays off the angled return below the surveyed canopy.
+  [11531, [5693, "50855,-28124,16.2", "162,31,6,34,37,29,30,26,31,35,31,16,6,15,20,18,15",
+    [[-.92324488, .38421203, 4.33, 14.5]], 16186, "Gleditsia triacanthos"]],
+  // The tall crowns extend above both ends of the Soden eaves. Leave
+  // the upper canopy alone where it clears the roof and the stack.
+  [52830, [4917, "9462,-43173,28.2", "282,64,13,37,83,53,49,51,61,70,42,20,12,12,13,12,8",
+    [[-.102604, .994722, 18.53, 35.91]]]],
+  [52832, [4917, "9034,-43138,19.7", "197,54,8,40,35,30,40,46,24,32,49,20,20,19,19,14,15",
+    [[-.102604, .994722, 10.66, 35.91]]]],
+  // The peach is behind the last pair of Rollins balconies. Two
+  // yard trees just graze the low end roof and the outer deck post.
+  [28369, [4316, "21058,-58808,12", "120,14,6,25,26,28,31,47,47,20,47,20,10,9,7,7,6",
+    [[-.62688891, -.77910865, 15.24, 22.68]], 39712, "Prunus persica"]],
+  [54041, [4316, "20531,-59208,5.4", "54,17,9,19,27,23,11,12,27,22,15,18,19,20,20,19,18",
+    [[.90857484, .41772211, 9.12, 28.63]]]],
+  [54045, [4316, "20894,-58788,7.8", "78,26,7,22,25,22,17,19,23,22,19,20,18,17,16,15,13",
+    [[-.12004168, -.99276885, 9.14, 22.63]]]],
 ]);
 
 function besideWall([row, position, size, facade, seed, species = "", near], i, point, shape, buildings, terrainEnabled) {
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = putnamCourt[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  const study = putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  const variant = putnamCourt[row] ? "putnam-bay" : prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
+  const variant = putnamCourt[row] ? "putnam-bay" :
+    rollins[row] ? "rollins-court" :
+    sodenCourt[row] ? "soden-court" :
+    websterCorner[row] ? "webster-corner" :
+    prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
   return { ...shape, facade, variant };
 }

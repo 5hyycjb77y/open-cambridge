@@ -4,6 +4,11 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // At 147 Webster the gate swings in from the long diagonal.
+  {
+    row: 5693, id: 14284, segment: 0, from: .165, to: .589,
+    path: [50736,-28297,50691,-28402,50678,-28422,50659,-28438,50642,-28444,50621,-28443,50598,-28334],
+  },
   // Keep both ends of the Otis Street fence beside the porch stair.
   { row: 5764, id: 2891, path: [85202, -27481, 84307, -27338], segment: 0, from: 0.3008, to: 0.3772 },
   // Low stone courses on Prospect. Retain the opening beside the stairs.
