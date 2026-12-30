@@ -6,6 +6,7 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { brickworks } from "./neighborhood-east-brickworks.mjs";
 import { rindge } from "./neighborhood-east-rindge.mjs";
 import { place } from "./neighborhood-east-place.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
@@ -42,6 +43,20 @@ const fits = new Map([
     "98,29,18", "18,17,18,18,18,18,18,18,0,23,23,0,0,0,0,0", [18, 17, 18, 18, 9, 18, 18, 18]]],
   // The yard estimates have no species or neighbor limits. Keep their
   // measured heights, origins and seeds. Restrict just the illustration.
+  // 312 Rindge. The two tall rear crowns spread over the roof. In
+  // front the compact garden trees leave the two walks and metal hood clear.
+  [40755, [2811, "-66817,52128,5.8", -40756, "",
+    "58,16,9,24,15,19,25,27,15,20,30,20,16,10,12,14,13", undefined, [11, 11, 11, 13, 14, 13, 13, 13]]],
+  [40756, [2811, "-66505,52130,3.8", -40757, "",
+    "38,17,4,10,13,13,8,11,12,14,7,20,18,17,16,15,13", undefined, [10, 12, 8, 7, 8, 11, 13, 7]]],
+  [40760, [2811, "-67064,52353,5.4", -40761, "",
+    "54,19,5,18,15,15,21,12,15,19,19,20,18,17,16,15,13", undefined, [7, 7, 8, 11, 12, 11, 10, 8]]],
+  [40761, [2811, "-66546,52389,18.9", -40762, "",
+    "189,51,9,35,51,32,28,30,45,35,34,20,13,12,16,16,14", undefined, [35, 51, 32, 28, 30, 45, 35, 34], undefined, 22]],
+  [40763, [2811, "-66821,52646,27.1", -40764, "",
+    "271,61,11,61,66,83,35,37,57,53,48,19,16,20,17,15,11", undefined, [61, 66, 83, 35, 37, 57, 53, 48], undefined, 21]],
+  [40764, [2811, "-67332,52657,4.1", -40765, "",
+    "41,15,8,17,13,9,16,16,10,13,16,20,15,0,0,0,0", undefined, [8, 7, 7, 10, 11, 10, 11, 10]]],
   // At 310 Rindge the 2021 returns reach well over the roof. Raise
   // the low sprays in the drawing instead of cutting off both crowns.
   // The last value sets the local crown base, in feet above each root.
@@ -98,7 +113,7 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
   const b = buildings?.get(row);
-  const study = mason[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
+  const study = mason[row] ?? brickworks[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
     carriage[row] ?? elm[row] ?? antrim[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
