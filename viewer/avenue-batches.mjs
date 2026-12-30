@@ -260,10 +260,10 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     }
     // Keep transparency off the ordinary, opaque window batch. One
     // optional draw holds all the clear panes with their picking rows.
-    function clearGlass(x, y, z, w, h) {
+    function clearGlass(x, y, z, w, h, turn = 0) {
       if (w < 0.25 || h < 0.25) return;
       atrium ??= new Panels();
-      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], 0);
+      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], turn);
     }
     return { box, column, glass, sign, clearGlass, detailBox: trimEnd ? detailBox : box };
   }

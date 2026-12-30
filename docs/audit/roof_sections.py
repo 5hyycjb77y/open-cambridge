@@ -44,10 +44,10 @@ def plane(x, z, h, mask):
     return np.linalg.lstsq(design[keep], y[keep], rcond=None)[0]
 
 
-def surface(vertices, triangles, x, z):
-    """Highest roof at each sample. Never extrapolate beyond a face."""
-    high = np.full_like(x, np.nan)
-    for a, b, c in vertices[triangles]:
+def panels(vertices, triangles, x, z):
+    """Yield the height and two barycentric coordinates on each roof face."""
+    for indices in triangles:
+        a, b, c = vertices[indices]
         normal = np.cross(b - a, c - a)
         if abs(normal[2]) <= .23 * np.linalg.norm(normal) or max(a[2], b[2], c[2]) < .5:
             continue
@@ -55,8 +55,51 @@ def surface(vertices, triangles, x, z):
         s, t = (np.c_[x - a[0], z - a[1]] @ np.linalg.inv(uv)).T
         mask = (s >= 0) & (t >= 0) & (s + t <= 1)
         level = a[2] + s * (b[2] - a[2]) + t * (c[2] - a[2])
+        yield indices, mask, level, s, t
+
+
+def surface(vertices, triangles, x, z):
+    """Highest roof at each sample. Never extrapolate beyond a face."""
+    high = np.full_like(x, np.nan)
+    for _, mask, level, _, _ in panels(vertices, triangles, x, z):
         high[mask] = np.fmax(high[mask], level[mask])
     return high
+
+
+def tied_levels(old, faces, x, z, h, held, groups, limit=1.25):
+    """Fit one change of elevation per group of linked roof vertices.
+
+    Only training strips contribute. Interpolate the same three vertex
+    weights as the City surface. Downweight large residuals from foliage,
+    vents and seams. A unit penalty per offset favors the original level.
+    """
+    basis = np.zeros((len(old), len(groups)))
+    for j, group in enumerate(groups):
+        basis[group, j] = 1
+    assert np.all(basis.sum(axis=1) <= 1)
+    x, z, h = x[~held], z[~held], h[~held]
+    top = np.full_like(h, -np.inf)
+    design = np.zeros((len(h), len(groups)))
+    for corners, on_face, level, s, t in panels(old, faces, x, z):
+        use = on_face & (level > top)
+        top[use] = level[use]
+        a, b = s[use], t[use]
+        design[use] = np.c_[1 - a - b, a, b] @ basis[corners]
+    good = np.isfinite(top)
+    design, difference = design[good], (h - top)[good]
+    w = np.ones_like(difference)
+    prior = np.eye(len(groups))
+    for _ in range(10):
+        matrix = np.vstack([design * w[:, None], prior])
+        target = np.r_[difference * w, np.zeros(len(groups))]
+        offsets = np.linalg.lstsq(matrix, target, rcond=None)[0]
+        residual = abs(design @ offsets - difference)
+        w = np.sqrt(.16 / np.maximum(residual, .16))
+    if (w @ design).min() < 12 or max(abs(offsets)) > limit:
+        raise ValueError("Review the heights and support for each roof level")
+    new = old.copy()
+    new[:, 2] += basis @ offsets
+    return new
 
 
 def compare(row, x, z, h, held, source, display):
@@ -81,13 +124,17 @@ def section(row, path, wall, old, faces, new, x, z, h, held, write, remove=(), a
         if i < len(old) and np.array_equal(new[i], old[i]):
             continue
         # A null plan coordinate keeps the original double exactly.
-        changed.append([i, *(None if i < len(old) and t == old[i, j] else round(float(t), 3)
+        # The viewer always adds the stored height to the building
+        # base, even for a purely horizontal adjustment.
+        changed.append([i, *(None if j < 2 and i < len(old) and t == old[i, j] else round(float(t), 3)
                              for j, t in enumerate((u, v, level)))])
     record = dict(wall=wall, vertices=changed, remove=list(remove), add=list(add))
     # Score the rounded coordinates actually used by Walk.
     for i, u, v, level in changed:
         new[i] = [u if u is not None else old[i, 0], v if v is not None else old[i, 1], level]
-    revised = np.vstack([np.delete(faces, remove, axis=0), add]) if add else faces
+    revised = np.delete(faces, remove, axis=0) if len(remove) else faces
+    if len(add):
+        revised = np.vstack([revised, add])
     compare(row, x, z, h, held, (old, faces), (new, revised))
     if write:
         path.write_text(json.dumps(record) + "\n")

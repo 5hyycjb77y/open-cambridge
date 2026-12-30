@@ -10,10 +10,11 @@ import { studies as tech } from "./neighborhood-tech.mjs";
 import { studies as west } from "./neighborhood-west.mjs";
 import { auburnOffice } from "./shopfronts/auburn-office.mjs";
 import { hancock } from "./shopfronts/hancock.mjs";
+import { studies as civic } from "./civic/index.mjs";
 import { brickShops } from "./shopfronts/spinelli-brick.mjs";
 import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+const studies = { ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
 
 test("the wall at 186 ends beside the kiosk door only when the study is present", () => {
   const [{id, path}] = gates.filter(g => g.row === 777);
@@ -52,6 +53,33 @@ test("only 30 Spinelli lifts the two complete deck rails", () => {
     assert.equal(split(id, "WALL", path), undefined);
     assert.equal(other(id, "FENCE", path), undefined);
   }
+});
+
+test("the Parsons stair retains the cross fence and both hedges", () => {
+  const {id, path} = gates.find(g => g.id === 11496);
+  const split = gateOpenings(new Map([[7717, civic[7717]]]), gates);
+  assert.deepEqual(split(id, "FENCE", path), [path.slice(0, 4)]);
+  const run = gates.find(g => g.id === 10417);
+  const east = split(run.id, "FENCE", run.path);
+  assert.equal(east.length, 1);
+  assert.deepEqual(east[0].slice(2), run.path.slice(4));
+  assert.ok(Math.abs(east[0][0] - (-60979 + .37 * 1031)) < 1e-6);
+  assert.equal(split(run.id, "FENCE", run.path.with(7, 0)), undefined);
+  for (const hedge of [22050, 22051]) assert.equal(split(hedge, "HEDGE", path), undefined);
+  assert.equal(split(id, "FENCE", path.with(4, path[4] + 1)), undefined);
+  assert.equal(gateOpenings(new Map([[6069, civic[6069]]]), gates)(id, "FENCE", path), undefined);
+});
+
+test("Marsh Post keeps the river fence, the south fence and the service pen", () => {
+  const cuts = gates.filter((g) => g.row === 6069);
+  assert.equal(cuts.length, 3);
+  const [{ id, path }, , short] = cuts;
+  const split = gateOpenings(new Map([[6069, civic[6069]]]), gates);
+  assert.deepEqual(split(id, "FENCE", path), [path.slice(0,6)]);
+  assert.deepEqual(split(short.id, "FENCE", short.path), []);
+  assert.equal(split(16656, "FENCE", path), undefined);
+  assert.equal(split(id, "FENCE", path.with(0,path[0]+1)), undefined);
+  assert.equal(gateOpenings(new Map([[5155, {}]]), gates)(id, "FENCE", path), undefined);
 });
 
 test("the Hancock pickets replace only the photographed front section", () => {
@@ -171,4 +199,17 @@ test("separate shared approaches retain the fence between the porches", () => {
     [0, 0, 10, 0],
     [20, 0, 100, 0, 100, 80],
   ]);
+});
+
+test("the wire above the Edmunds drive stops at the same survey point as the original pickets", () => {
+  const { id, path } = gates.find(g => g.id === 7133);
+  const cut = gateOpenings(new Map([[3232, civic[3232]]]), gates);
+  const [line] = cut(id, "FENCE", path);
+  assert.deepEqual(line.slice(0, -2), path.slice(0, -2));
+  assert.equal(line.at(-2), -56443 + .58 * 700);
+  assert.equal(line.at(-1), 75367 + .58 * 15);
+  assert.equal(cut(id, "WALL", path), undefined);
+  assert.equal(cut(id, "FENCE", path.with(0, 0)), undefined);
+  assert.equal(cut(8368, "FENCE", path), undefined);
+  assert.equal(gateOpenings(new Map([[875, civic[875]]]), gates)?.(id, "FENCE", path), undefined);
 });

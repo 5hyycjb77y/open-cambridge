@@ -1,3 +1,4 @@
+import crowns from "./civic/yard-crowns.json" with { type: "json" };
 import { courtPlantings, courts } from "./neighborhood-gardens.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -82,11 +83,33 @@ test("illustrated planting beds stay off mapped routes and clear the tree invent
     assert.ok(districtStudy(B.find((b) => b[4]===row)));
     for (const [x,y,d] of [...trees,...shrubs]) {
       assert.ok(d>0 && !walls.inside(x,y), String([row,x,y]));
-      for (const key of ["roads","walks","footpaths","drives","parking"])
-        if (streets[key].some((p) => inside(p,x*10,y*10))) hits.push([row,x,y,key]);
+      for (const key of ["roads","walks","footpaths","drives","parking"]) {
+        const id = streets[key].findIndex((p) => inside(p, x*10, y*10));
+        if (id < 0) continue;
+        // The west parking area includes the photographed hedge along
+        // the south wall of Lowell School. Require its narrow bed.
+        if (row === 7932 && key === "parking" && id === 670) {
+          const a=x+5753.0171, b=y+977.1692;
+          const u=-.1983*a+.9801*b, z=.9801*a+.1983*b;
+          if (u>-.91 && u<-.61 && z>-67 && z< -4) continue;
+        }
+        hits.push([row,x,y,key]);
+      }
     }
     for (const [x,y] of trees)
       if (streets.trees.some(([a,b]) => Math.hypot(x-a/10,y-b/10)<8)) hits.push([row,x,y,"tree"]);
+  }
+  // For displaced canopy centres also check the estimated trunk width.
+  for (const [id, [,,, [tenths], { at }]] of Object.entries(crowns)) {
+    if (!at) continue;
+    const [x,y] = at, r = tenths / 24; // tenths of an inch in, tenths of a foot out
+    for (let i = 0; i <= 8; i++) {
+      const e = i ? x+r*Math.cos(i*Math.PI/4) : x, n = i ? y+r*Math.sin(i*Math.PI/4) : y;
+      assert.ok(!walls.inside(e/10,n/10), "yard " + id);
+      for (const key of ["roads","walks","footpaths","drives","parking"])
+        if (streets[key].some((p) => inside(p,e,n))) hits.push(["yard",id,e,n,key]);
+    }
+    assert.ok(streets.trees.every(([a,b]) => Math.hypot(a-x,b-y)>80));
   }
   assert.deepEqual(hits, []);
 });
@@ -128,4 +151,32 @@ test("a mobile street handoff keeps curbside bikes and garden tree silhouettes",
   const close = trees(1479, -1269);
   assert.ok(close.length > 0);
   assert.deepEqual(trees(1632, -1295), close);
+});
+
+test("the yellowwood stays in its planting circle and never borrows an inventory record", async () => {
+  const { Vector3 } = await import("three");
+  const { generateTrees } = await import("./green.js");
+  function draw(sites, x) {
+    const points = [];
+    courtPlantings(sites, { tree: (...t) => points.push(t), shrub: assert.fail }, x, -2343.3, true);
+    return points;
+  }
+  assert.deepEqual(draw(new Set([6453]), -7194), []);
+  const site = new Set([6300]);
+  assert.deepEqual(draw(site, -6194), []);
+  for (const [x,far] of [[-7194,false], [-6950,true]]) {
+    const points = draw(site, x);
+    assert.equal(points.length, 1);
+    const [t] = points;
+    assert.deepEqual(t.slice(0,6), [-7194.1,2343.3,7.4,far,"",-1]);
+    assert.equal(t[6].scientific,"Cladrastis kentukea");
+    assert.deepEqual(t[6].row.slice(0,3), [74,23,9]);
+    const tree = generateTrees({ Vector3 }, points, 0, true);
+    for (const mesh of [tree.wood, tree.leaves]) {
+      assert.ok(mesh.ix.length && !mesh.ranges?.length);
+      assert.ok(mesh.pos.every(Number.isFinite));
+    }
+    const ys = tree.leaves.pos.filter((_,i) => i % 3 === 1);
+    assert.ok(Math.min(...ys)>5 && Math.max(...ys)>20 && Math.max(...ys)<27);
+  }
 });

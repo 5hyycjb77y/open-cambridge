@@ -1,3 +1,4 @@
+import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -9,7 +10,7 @@ import { addExtraTrees, treeCard, treeIndex, yardTrees } from "./tree-records.mj
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { sceneTrees } from "./scene-trees.mjs";
 import { coreFaces, coreSpots, crownCore } from "./tree-core.mjs";
-import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
+import { addTree, joint, shapeSize, toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 
 const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
@@ -391,6 +392,107 @@ test("yard trees stay apart from drawn trees and claim no species", () => {
   assert.deepEqual(yardTrees(null), []);
 });
 
+function eachTreeVertex(item, check) {
+  for (const level of [0, 1, 2]) {
+    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [] });
+    const bark = batch(), leaf = batch();
+    addTree(bark, leaf, item, level);
+    for (const { pos } of [bark, leaf]) {
+      assert.ok(pos.length);
+      for (let j = 0; j < pos.length; j += 3) {
+        check(pos, j);
+      }
+    }
+  }
+}
+
+test("the two illustrated BB&N crowns clear the athletic stair and Upper School", () => {
+  // The appended index seeds the limb generator. Use the same full list
+  // and order as Walk so this checks the trees a visitor actually sees.
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length;
+  const yards = packed("yard-trees.json.gz"), extra = [...extraTrees.trees, ...yardTrees(yards)];
+  addExtraTrees(points, inventory, shapes, extra);
+  fitCivicCrowns(inventory, shapes, yards, points);
+  const find = treeShapes(inventory, shapes);
+  // Check BB&N's field stair under the southwest branch. The upper
+  // landing is at NAVD88 20.12 ft. Test the generated leaves too, since
+  // a hanging spray can extend several feet below the lowest twig.
+  const stair = points.findIndex(([x, y]) => x === -63275 && y === -20042);
+  assert.ok(stair >= n);
+  const source = extra[stair - n].row, art = find(stair).row;
+  assert.deepEqual(source.slice(11, 13), [20, 20]);
+  assert.deepEqual(art, source.with(11, 6).with(12, 12).with(13, 15));
+  const { leaves } = treeBuffers([toItem(-6327.5, 2004.2, find(stair))]);
+  for (let j = 0; j < leaves.pos.length; j += 3) {
+    const x = leaves.pos[j] + 6374.933, y = -leaves.pos[j + 2] + 2023.75;
+    const a = x * 0.9802 + y * 0.1982, z = x * 0.1982 - y * 0.9802;
+    if (a > 17 && a < 26 && z > 2 && z < 20)
+      assert.ok(14.2 + leaves.pos[j + 1] > 27.4, "leaf below head height over stair 7047");
+  }
+  // A second supplemental tree sits 8.15 feet in front of the ribbed
+  // wall. Its crown clears the hall at all three levels of detail.
+  const court = points.findIndex(([x, y]) => x === -62594 && y === -25996);
+  assert.ok(court >= n);
+  const original = extra[court - n].row;
+  assert.equal(original[2], 15);
+  assert.equal(original[11], 15);
+  assert.deepEqual(find(court).row, original.with(2, 37).with(11, 9));
+  const item = toItem(-6259.4, 2599.6, find(court));
+  eachTreeVertex(item, (pos, j) => {
+    const x = pos[j] + 6248.6753, y = 2603.6643 - pos[j + 2];
+    const a = -0.9097 * x - 0.4153 * y, z = -0.4153 * x + 0.9097 * y;
+    if (a >= 0 && a <= 31.52 && pos[j + 1] + 8.8 < 39.8)
+      assert.ok(z > 0.86, "branch through the Upper School wall");
+  });
+});
+
+test("yard trees at Shady Hill clear the west eave at 505 and the north gable at 501", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length;
+  const yards = packed("yard-trees.json.gz"), extra = [...extraTrees.trees, ...yardTrees(yards)];
+  const index = extra.findIndex((t) => t.e === 754030.7 && t.n === 2960719.6);
+  assert.ok(index >= 0);
+  const source = structuredClone(extra[index]), i = n + index;
+  addExtraTrees(points, inventory, shapes, extra);
+  fitCivicCrowns(inventory, shapes, yards, points);
+  assert.deepEqual(inventory.records[i][6], source);
+  assert.deepEqual(points[i], [-69727, -22902, source.dbh]);
+  const tree = treeShapes(inventory, shapes)(i);
+  assert.deepEqual(tree.row, source.row.with(2, 28));
+  assert.match(treeCard(inventory, i, tree.row).lines.join(" "), /Trunk position and size estimated/);
+  const item = toItem(points[i][0] / 10, -points[i][1] / 10, tree);
+  eachTreeVertex(item, (pos, j) => {
+    const x = pos[j] + 6963.031, y = 2305.5754 - pos[j + 2];
+    const a = 0.9768 * x + 0.2141 * y, z = 0.2141 * x - 0.9768 * y;
+    if (z > -29.94 && z < 1.24 && pos[j + 1] + 8.79 < 9.908 + 10.8)
+      assert.ok(a < -1.27, "branch through the west eave at 505");
+  });
+  const j = points.findIndex(([x, y]) => x === -69666 && y === -21983);
+  assert.ok(j >= n);
+  const branch = treeShapes(inventory, shapes)(j), original = extra[j - n].row;
+  assert.equal(original[2], 10);
+  assert.deepEqual(branch.row, original.with(2, 17));
+  eachTreeVertex(toItem(-6966.6, 2198.3, branch), (pos, k) => {
+    const x = pos[k] + 6957.4282, y = 2178.1226 - pos[k + 2];
+    const a = -0.3082 * x - 0.9513 * y, z = -0.9513 * x + 0.3082 * y;
+    const h = pos[k + 1] + 14.805 - 11.1876;
+    if (a <= 0 || a >= 49.58 || h >= 14.66) return;
+    // The trunk sits between the two window groups. Check the face
+    // of its plinth below, then the projected roof edge above.
+    const clear = h < 9.24 && a > 17 && a < 25 ? 0.142 : 0.8;
+    assert.ok(z > clear, "branch through the angled wing of 501");
+  });
+  // A later entry at this point must keep its own location.
+  const revised = { ...source, row: source.row.with(1, source.row[1] + 1) };
+  points[i] = [-69693, -22804, source.dbh];
+  inventory.records[i] = [...points[i], ...inventory.records[i].slice(3, 6), revised];
+  shapes.rows[i] = revised.row;
+  fitCivicCrowns(inventory, shapes, yards, points);
+  assert.deepEqual(points[i].slice(0, 2), [-69693, -22804]);
+  assert.equal(shapes.rows[i], revised.row);
+});
+
 test("every branch starts inside the wood it grows from", () => {
   for (const { row } of extraTrees.trees) {
     const g = growTree(shapeSize(row, 5), "Fagus", 5);
@@ -457,5 +559,39 @@ test("each level samples its own leaf cells after switching species", () => {
     assert.ok(uv.length > 0);
     for (let i = 0; i < uv.length; i += stride)
       assert.ok(allowed.some(coords => coords.every((v, j) => Math.abs(v - uv[i + j]) < 0.0005)), name);
+  }
+});
+
+test("the 504 yard trunk stays in the bed and its low sprays clear the classroom roofs", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3));
+  const yards = packed("yard-trees.json.gz"), extra = [...extraTrees.trees, ...yardTrees(yards)];
+  const j = extra.findIndex((t) => t.e === 754193.4 && t.n === 2960700.1);
+  assert.ok(j >= 0);
+  const i = points.length + j, original = structuredClone(extra[j]);
+  addExtraTrees(points, inventory, shapes, extra);
+  fitCivicCrowns(inventory, shapes, yards, points);
+  assert.deepEqual(points[i], [-68111, -22972, original.dbh]);
+  assert.deepEqual(inventory.records[i][6], original);
+  const crown = treeShapes(inventory, shapes)(i);
+  assert.equal(original.row[2], 14);
+  assert.deepEqual(crown.row, original.row.with(2, 22));
+  eachTreeVertex(toItem(-6811.1, 2297.2, crown), (pos, k) => {
+    const x = pos[k] + 6769.0151, y = 2328.9617 - pos[k + 2];
+    const a = .9764*x + .2162*y, z = .2162*x - .9764*y;
+    const h = pos[k + 1] + 9.082 - 7.9724;
+    // Include the eave overhangs on both sides of the corner.
+    if (a > -36.66 && a < -22 && z > -36.35 && z < -18.42)
+      assert.ok(h > 14.45, "spray through west hip at 504");
+    if (a > -23.81 && a < -10 && z > -43.53 && z < -19.02)
+      assert.ok(h > 16.95, "spray through shoulder at 504");
+  });
+  for (const revised of [{ ...original, yard: false }, { ...original, row: original.row.with(0, 190) }]) {
+    points[i] = [-68066, -22999, original.dbh];
+    inventory.records[i] = [...points[i], ...inventory.records[i].slice(3, 6), revised];
+    shapes.rows[i] = revised.row;
+    fitCivicCrowns(inventory, shapes, yards, points);
+    assert.deepEqual(points[i].slice(0, 2), [-68066, -22999]);
+    assert.equal(shapes.rows[i], revised.row);
   }
 });

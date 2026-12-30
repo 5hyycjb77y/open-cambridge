@@ -15,6 +15,60 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // The rail yard fence passes below North Bank Bridge. On Walk's
+  // flattened approach keep both bridge rails clear of the crossing.
+  {
+    row: 5470, id: 19525, segment: 20, from: .75205256, to: .90277911,
+    path: [
+      114899,-20495,116355,-21859,117609,-23066,117699,-23174,118884,-24290,119701,-25067,121130,-26442,
+      121130,-26476,121466,-26782,121500,-26830,121801,-27117,121878,-27167,122012,-27267,122144,-27393,
+      122311,-27595,122535,-27798,123214,-28469,123280,-28538,123313,-28588,123373,-28653,123947,-29071,
+      124770,-29878,124964,-30112,125266,-30437,125424,-30572,125503,-30556,125477,-30507,
+    ],
+  },
+  // The slatted screen along the north side of the Oak Avenue yard.
+  ...[0, 1, 2].map((segment) => ({
+    row: 5186, id: 13714, segment, from: 0, to: 1,
+    path: [-76098,-34569,-76117,-34511,-76560,-34579,-76982,-34654,-76950,-34853,-76901,-35070,-76856,-35316,-76751,-35293],
+  })),
+  // The two wire gates at 503 Concord follow the same line as the
+  // pickets on the rest of the survey, between the sidewalk and hedge.
+  {
+    row: 2448, id: 6795, segment: 4, from: .72635, to: .90504,
+    path: [
+      -78710,33339,-78631,33329,-78691,32983,-78804,32996,-78858,32711,-79520,33105,
+      -79291,33475,-79164,33691,-79136,33753,-79004,34368,-78571,34278,-78510,34575,
+      -78428,34916,-78227,35583,-78203,35640,-78273,35615,-78346,35618,-78884,35421,
+    ],
+  },
+  // Only the end of this long run is visible as dark wire in the
+  // photograph of the little green building on Edmunds.
+  {
+    row: 3232, id: 7133, path: [-56498,77273,-56478,77258,-56444,76161,-56443,75367,-55743,75382],
+    segment: 3, from: .58, to: 1,
+  },
+  // Across the surgery, the assessor photograph shows iron uprights.
+  // The rest of this run crosses the hospital grounds to the east.
+  ...[1,.37].map((to, segment) => ({
+    row: 7717, id: 10417, path: [-61553,-11918,-60979,-11966,-59948,-12046,-59929,-11796,-61012,-11714],
+    segment, from: 0, to,
+  })),
+  // Keep the return into the court. The long side follows the
+  // two flights at the east end of the Parsons walk.
+  {
+    row: 7717, id: 11496, path: [-61539,-11676,-61554,-11924,-62037,-11890],
+    segment: 1, from: 0, to: 1,
+  },
+  // The short enclosure next to the bridge and the timber runs
+  // at the Marsh Post entry. Keep both long sides of the picnic lawn.
+  ...[2,3].map((segment) => ({
+    row: 6069, id: 10408, path: [-57001,-26696,-57300,-26877,-57949,-25983,-57620,-25706,-57633,-25679],
+    segment, from: 0, to: 1,
+  })),
+  {
+    row: 6069, id: 12339, path: [-57805,-25285,-57762,-25357],
+    segment: 0, from: 0, to: 1,
+  },
   // The last 4.1 feet of this low wall cross the photographed door
   // marked 186. End it beside the jamb and keep the rest of the run.
   {
