@@ -9,6 +9,72 @@ function edge(layer, id, offset, line, ringIndex = 0) {
 }
 
 export const photoPaths = [
+  // A narrow strip between the Webster steps and the sidewalk.
+  [5746, {
+    street: [5020.956, -2774.976, 5048.526, -2779.31, 15],
+    onCourt: edge("walks", 2337, 8, [50346, -27316, 50524, -28027], 1),
+    axis: [0.97002, 0.24301],
+    pavers: [],
+    patio: [[5047.036, -2777.642], [5045.374, -2771.007], [5044.384, -2771.255], [5046.046, -2777.89]],
+  }],
+  // The stone flight at 71 Tremont ends just short of the walk.
+  [6854, {
+    // Face the shuttered windows from Tremont. At the parcel-centre
+    // angle a pedestrian can stay in front of the door in reduced motion.
+    street: [3925.690, -1983.297, 3897.5, -1980.5, 15],
+    onCourt: edge("walks", 2252, 46, [38842, -20263, 39338, -19179]),
+    axis: [-0.91419, 0.40528],
+    pavers: [],
+    patio: [[3908.787, -1971.556], [3905.986, -1977.873], [3906.425, -1978.067], [3909.29, -1971.779]],
+  }],
+  // At Inman the hedge obscures the last few feet below the arched porch.
+  [5788, {
+    street: [2551.558, -2699.934, 2573.465, -2736.384, 16],
+    onCourt: edge("walks", 473, 30, [25825, -26840, 24971, -28470]),
+    axis: [0.88495, -0.46569],
+    pavers: [],
+    patio: [[2559.705, -2733.392], [2563.016, -2727.1], [2560.459, -2725.754], [2557.165, -2732.055]],
+  }],
+  // Turn from the Otis sidewalk toward the side entrance behind the tree.
+  [6247, {
+    street: [6887.676, -2448.962, 6899.686, -2428.029, 11],
+    onCourt: edge("walks", 3311, 8, [69061, -24384, 69182, -24406], 1),
+    axis: [0.14368, 0.98962],
+    pavers: [],
+    patio: [[6912.145, -2422.532], [6908.721, -2422.034], [6906.985, -2432.736],
+      [6905.987, -2438.502], [6909.737, -2439.188]],
+  }],
+  // The pale apron under the paired Windsor doors meets the angled walk.
+  [6442, {
+    street: [4968.585, -2244.654, 4998.155, -2263.239, 13],
+    onCourt: edge("walks", 2338, 96, [50182, -21533, 49850, -22795]),
+    axis: [0.91659, -0.39983],
+    pavers: [],
+    patio: [[4992.872, -2262.167], [4996.135, -2254.688], [4991.864, -2252.825], [4989.783, -2260.82]],
+  }],
+  // At 84 Amory the red door and steps are beside the driveway.
+  [6273, {
+    street: [3036.867, -2391.912, 3078.888, -2392.255, 12],
+    onCourt: edge("drives", 1840, 4, [30606, -23896, 31022, -24115]),
+    axis: [0.88811, -0.45963],
+    pavers: [],
+    patio: [[3079.054, -2399.637], [3081.076, -2395.729], [3078.572, -2394.433], [3076.572, -2398.297]],
+  }],
+  // Continue the brick apron into the recess below the Sciarappa oriel.
+  [5694, {
+    street: [8192.381, -2806.377, 8221.351, -2814.12, 12],
+    onCourt: edge("walks", 3681, 90, [82173, -28039, 82072, -28700]),
+    axis: [0.98688, -0.16147],
+    pavers: [[[8217.04, -2813.343], [8217.687, -2809.386], [8216.355, -2809.168], [8215.757, -2813.133]]],
+  }],
+  // The low sill at 98 Winter faces the walk below a shed hood.
+  [6973, {
+    street: [7943.574, -1847.709, 7945.568, -1878.81, 12],
+    onCourt: edge("walks", 5570, 90, [79468, -18704, 79415, -18695], 2),
+    axis: [-0.16222, -0.98675],
+    pavers: [],
+    patio: [[7941.808, -1872.831], [7944.887, -1873.337], [7945.432, -1870.021], [7942.357, -1869.495]],
+  }],
   // The 2015 photo shows brick between the two low walls. Keep both runs.
   [6086, {
     onCourt: edge("walks", 3700, 4, [-183, -24840, -345, -25157, -1616, -27734]),
