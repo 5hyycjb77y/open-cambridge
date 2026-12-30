@@ -54,7 +54,7 @@ WINDSOR_GARDEN = (6826, "392-10", "b9378f14ca4d")
 TREMONT_GREEN = (6924, "381-13", "45f85c698c6a")
 PEARL_GABLE = (3940, "704-32", "68c41bd3c662")
 SECKEL_CANOPY = (5406, "503-2", "334788d8b3e2")
-PLEASANT_OVAL = (4354, "682-4", "d4896b0cd468")
+PLEASANT_OVAL = (4354, "682-4", "8550114c4d09")
 WINDSOR_OVALS = (5699, "459-14", "2c3968a029da")
 THORNDIKE_FANS = (5705, "465-28", "95efc0a19dd5")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
@@ -341,6 +341,16 @@ def fit_flight(vertices, landing, measured, lawn):
 # For each flight: steps, rails, feet, axis and stations along the rail,
 # then number of rises, landing, surveyed foot and displayed foot.
 GARDEN_FLIGHTS = {
+    PLEASANT_OVAL: [
+        # 88 Pleasant. The plainer stair turns down to the side lawn,
+        # below the grade set by the pictured front door.
+        ("yard flight", (), (), 1, -9.84, -12.33, 4, 2.69, .48, -.056),
+    ],
+    (4642, "623-26", "61eef7f9609d"): [
+        # 113 River. The drive meets the treads behind the wing as
+        # well as the side entrance beneath the projecting hood.
+        ("steps 1", ("rear slope",), ("rear foot",), 0, 22.373, 24.79, 4, 2.6, .48, -.081),
+    ],
     (5312, "507-6", "fdebd9964852"): [
         # Spring. The street is at 22.921 and the driveway falls to 20.367.
         ("porch steps", ("step handrail",), ("garden toe",), 1, -12.36, -15.559, 6, 1.59, -1.482, -2.554),

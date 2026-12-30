@@ -1825,7 +1825,7 @@ class Kit(unittest.TestCase):
                     np.testing.assert_allclose(fitted, [drawn[-1], drawn[-1] + [0, 0, 3.2]])
                 for name in ("front steps", "entry steps left", "deck long guard", "rear 1 2 landing rail"):
                     self.assertIs(garden_grade(flights, name, edges), edges)
-        self.assertEqual(sorted(checked), [5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 8192])
+        self.assertEqual(sorted(checked), [4354, 4642, 5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 8192])
 
     def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
         from walk_details import laurel_grade
