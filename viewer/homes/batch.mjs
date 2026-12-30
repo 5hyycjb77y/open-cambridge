@@ -2,7 +2,7 @@
 // shader, terrain seating and picking. Lanterns add no point lights.
 import * as T from "three";
 import { finish } from "../frontage.js";
-import { instanceRooms, HOME } from "../rooms.js";
+import { instanceRooms, HOME, NO_ROOM } from "../rooms.js";
 import { art } from "../architecture.js";
 import { trimCells, trimShapes } from "../trim-cells.mjs";
 
@@ -74,8 +74,9 @@ export function houseBatch(cellSize) {
   function entry(row, site) {
     const { glass, lamp } = at(row,site);
     const room = [7.6,Math.max(8.72,site.top-site.base+.32),17.3+(row%997)*1.71,HOME];
-    function pane(x, width, low, high, z) {
-      glass(x, low, z, width, high-low, 0x374754, room, [x,(low+high)*.5-site.base,width,high-low]);
+    function pane(x, width, low, high, z, exterior = false) {
+      glass(x, low, z, width, high-low, 0x374754, exterior ? [0,0,0,NO_ROOM] : room,
+        [x,(low+high)*.5-site.base,width,high-low]);
     }
     return { pane, lamp };
   }

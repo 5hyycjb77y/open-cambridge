@@ -536,10 +536,10 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         surfaces, group, previous,
         paintMesh: (list, row) => paintedHouse(group, list, row),
         linear: (hex) => paint(hex).toArray(),
-        pane({ X, Y, u, v, low, width, height }) {
+        pane({ X, Y, u, v, low, width, height, exterior }) {
           // Seat the room behind the glass on the floor under the window.
           const base = low - Math.min(2.3, Math.max(0, low));
-          if (homes) return homes.entry(row, { X, Y, u, v, base, top: base + 8.4 }).pane(0, width, low, low + height, .01);
+          if (homes) return homes.entry(row, { X, Y, u, v, base, top: base + 8.4 }).pane(0, width, low, low + height, .01, exterior);
           const at = (s, z) => [X - v * s * width / 2 + u * .01, Y + u * s * width / 2 + v * .01, z];
           const [a, c, d, e] = [at(-1, low), at(1, low), at(1, low + height), at(-1, low + height)];
           for (const tri of [[a, c, d], [a, d, e]])
