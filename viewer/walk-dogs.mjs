@@ -4,7 +4,7 @@ import * as T from "three";
 import { dogModel } from "./dog-model.mjs";
 
 export const walkerShare = 4323 * 2 * 15 / (121203 * 24);
-// Hash the stable route ID, never its render order. The four available
+// Hash the stable route ID, never its render order. The four street
 // silhouettes are weighted within that subset of active licenses.
 export function dogFor(id, point) {
   if (point.role !== "walk" || (point.resident && point.resident.kind !== "visit")) return;
