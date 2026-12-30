@@ -1080,8 +1080,8 @@ function carWithinReach(curbOnly = false) {
   const fixed = parkedCars(), live = !curbOnly && carsShown() ? cars.streetCars : [];
   if (!fixed.length && !live.length) return;
   const s = at();
-  return carCandidate(s, state.yaw, live, fixed, (x, y, dx, dy) =>
-    walls.reach(x, y, dx, dy) === 1 && Math.abs(standingHeight(x, y) - terrain.elevationAt(x + dx, y + dy)) < 5);
+  return carCandidate(s, state.yaw, live, fixed, (x, y, dx, dy, z) =>
+    walls.reach(x, y, dx, dy) === 1 && Math.abs(standingHeight(x, y) - (z ?? terrain.elevationAt(x + dx, y + dy))) < 5);
 }
 let loadingCar = false;
 function nearVehicle() {
@@ -1807,7 +1807,11 @@ function seeOwnCar() {
   const [x, y] = ride.pose.at, free = walls.reach(x, y, cam.position.x - x, -cam.position.z - y);
   ride.near = free < ride.near ? free : ride.near + (free - ride.near) * 0.06;
   if (ride.near < 0.99) frame(Math.max(0.35, ride.near));
-  const low = Math.max(duck(ride.trip.pose, x, y), duck(ride.trip.pose, cam.position.x, -cam.position.z));
+  keepUnderDeck(ride.trip.pose);
+}
+function keepUnderDeck(route) {
+  const [x, y] = ride.pose.at;
+  const low = Math.max(duck(route, x, y), duck(route, cam.position.x, -cam.position.z));
   if (low) {
     const { lift } = ride.pose;
     cam.position.y += Math.min(0, lift + 7.5 - cam.position.y) * low;
@@ -4180,6 +4184,7 @@ function draw() {
     else if (ride.pose.service) frameResponse(cam, ride, cameraReach, innerWidth, innerHeight);
     else if (ride.wheel) frameChase(cam, ride, cameraReach, crownReach, innerWidth, innerHeight);
     else frameRide(cam, ride, null, innerWidth, innerHeight);
+    if (rideInCar() && !ride.seat) keepUnderDeck(ride.pose.below ? { street: "Memorial Dr" } : ride.pose);
   } else if (ride?.pose) {
     cam.near = STREET_NEAR;
     cam.up.set(0, 1, 0);

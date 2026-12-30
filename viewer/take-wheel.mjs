@@ -127,7 +127,7 @@ export function drive(car, input, seconds, road, others = [], paved = null, bloc
   if (!Number.isFinite(seconds) || seconds <= 0) return car;
   const steps = Math.ceil(seconds * 60), dt = seconds / steps;
   const bodies = [car, ...others];
-  if (height) for (const o of bodies) startHeight(o, height(o.x, o.y));
+  if (height) for (const o of bodies) startHeight(o, height(o.x, o.y, o));
   for (const o of others) if (!o.loose) {
     o.vx = sin(o.heading) * (o.speed ?? 0);
     o.vy = cos(o.heading) * (o.speed ?? 0);
@@ -139,11 +139,11 @@ export function drive(car, input, seconds, road, others = [], paved = null, bloc
       move(car, dt, car.spin * dt, blocked);
       car.hit = max(0, car.hit - dt);
     } else accelerate(car, input, dt, road, paved, blocked);
-    if (height) rollHeight(car, height(car.x, car.y), dt);
+    if (height) rollHeight(car, height(car.x, car.y, car), dt);
     for (const o of others) if (o.loose) {
       if (o.clearance) move(o, dt, o.spin * dt, blocked);
       else coast(o, dt, blocked);
-      if (height) rollHeight(o, height(o.x, o.y), dt);
+      if (height) rollHeight(o, height(o.x, o.y, o), dt);
     }
     // A second pass settles contacts in a chain, including a car pushed
     // against a wall. Pairs still under traffic control don't interact here.

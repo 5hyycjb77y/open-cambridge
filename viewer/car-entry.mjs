@@ -20,7 +20,7 @@ export function carCandidate({ x, y }, yaw, traffic, parked, clear) {
     // your shoulder is still reachable when looking along the street.
     const facing = (dx * east + dy * north) / (Math.hypot(dx, dy) || 1);
     const score = gap - 1.8 * facing;
-    if (score >= best || !clear(x, y, dx, dy)) return;
+    if (score >= best || !clear(x, y, dx, dy, point.z)) return;
     found = body;
     best = score;
   }
