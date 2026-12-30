@@ -138,7 +138,8 @@ test("Walk preloads exactly the city files the bundle fetches, with the same cac
   for (const hint of hints) assert.match(hint, /\bcrossorigin\b/);
   const preloads = hints.map(hint => hint.match(/href="([^"]+)"/)[1]);
   assert.deepEqual(preloads.sort(), requested.sort());
-  const bundle = bytes("walk/app.js");
+  // The opening scripts only. A pack may name these files too.
+  const bundle = Buffer.concat([bytes("walk/app.js"), bytes("walk/packs/core.js")]);
   for (const url of preloads) assert.ok(bundle.includes(url), url);
   for (const worker of ["walk/tree-worker.js", "walk/building-worker.js", "walk/stata-worker.js", "walk/finish-worker.js", "walk/ground-worker.js"]) {
     const key = createHash("sha256").update(bytes(worker)).digest("hex").slice(0, 12);

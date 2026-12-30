@@ -1,7 +1,7 @@
 // Summer close detail in local survey feet. Bank material and planting are
 // illustrative. Preserve the existing water polygons, walks and bridge gaps.
 import * as T from "three";
-import { isCharles } from "./memorial-water.mjs";
+import { isCharles } from "./charles.mjs";
 import { toStudy, toWorld, gangway } from "./riverside-landing.mjs";
 import { pavingGrain } from "./paving-grain.mjs";
 import { ramps } from "./district-riverside.mjs";
