@@ -1,4 +1,4 @@
-// Pilgrim Street and Brookline Place. The ordinary eight-way reaches can
+// The ordinary eight-way reaches on these tight lots can
 // grow branches through these walls and the railings of the open balconies.
 // Check the inventory position, diameter, growth seed, species, size and
 // original crowding limits. The last column gives the new horizontal caps
@@ -6,6 +6,8 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
+import { fairmont } from "./neighborhood-east-fairmont.mjs";
+import { franklin } from "./neighborhood-east-franklin.mjs";
 
 const fits = new Map([
   // The east rooms, front decks and rear corner of 41 Pilgrim.
@@ -31,6 +33,20 @@ const fits = new Map([
   // The end of the bridge at 3 Brookline Place.
   [6020, [4256, "24444,-60643,9.8", 8425, "Acer rubrum",
     "98,29,18", "18,17,18,18,18,18,18,18,0,23,23,0,0,0,0,0", [18, 17, 18, 18, 9, 18, 18, 18]]],
+  // The yard estimates have no species or neighbor limits. Keep their
+  // measured heights, origins and seeds. Restrict just the illustration.
+  // Fairmont's gable end and the corner beside the front steps.
+  [51570, [4317, "5171,-59325,14.4", -51571, "",
+    "144,48,11,34,25,10,8,34,9,17,30,20,18,19,18,16,16", undefined, [31.5, 15, 2, 1, 5, 9, 16, 30]]],
+  [51572, [4317, "4675,-59195,16.8", -51573, "",
+    "168,47,11,21,44,35,29,29,38,44,27,20,16,18,16,11,9", undefined, [21, 40, 35, 29, 29, 38, 44, 27]]],
+  // Franklin's kitchen porch, rear windows and street gable.
+  [52816, [4878, "11600,-44775,5.6", -52817, "",
+    "56,19,5,18,19,20,16,16,20,19,16,20,18,17,16,15,13", undefined, [18, 19, 3, 10, 16, 20, 19, 16]]],
+  [52817, [4878, "11310,-44735,9.9", -52818, "",
+    "99,33,8,15,20,25,31,16,11,31,31,20,18,17,16,15,13", undefined, [15, 8, 12, 30, 16, 11, 31, 31]]],
+  [52824, [4878, "11749,-43803,12.3", -52825, "",
+    "123,30,11,31,37,46,36,26,36,49,33,19,20,19,18,15,15", undefined, [31, 37, 46, 36, 26, 36, 42, 33]]],
 ]);
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
@@ -38,8 +54,10 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach] = fit;
   const b = buildings?.get(row);
-  if (!b || districtStudy(b, terrainEnabled) !== (pilgrim[row] ?? auburn[row]) ||
+  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row];
+  if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
+  if (near === undefined) return { ...shape, near: [...reach, ...Array(8).fill(0)], variant: "rear-courts" };
   return { ...shape, near: [...reach, ...shape.near.slice(8)], variant: "auburn-court" };
 }
