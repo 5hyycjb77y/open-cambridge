@@ -17,7 +17,8 @@ export const place = {
   5654: site("473-8", "7 Inman Place", "wood", blue, 2, 206.78, "residential", {
     sourceParcels: "[[11620,100]]", sourceDate: "2010-04-14", sourcePeak: 33.858, sourceHeight: 33,
     displayShape: pitched, frontWidth: width, requiresTerrain: true, roof: 0x716f6a,
-    address: "7 Inman Place", courtView: [2135, -2873, 2159, -2855],
+    // Leave space behind the walker for the camera to clear the wall at 484-2.
+    address: "7 Inman Place", courtView: [2138, -2867, 2159, -2855],
     exteriorSource: {
       label: "City of Cambridge · Inman Place in 2023 and 2024",
       url: "https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035",
