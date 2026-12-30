@@ -44,6 +44,13 @@ const sharedLots = new Map([
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
+  if (b[4] === 6860 && b[0] === "400-16" && index.snapshot === "cambridge-2026-12-23" &&
+      details.rows[6860]?.spec === "38f42f36abab" && !look.passed) {
+    return "28 and 30 Winter Street share this gable. The 2024 survey and 2025 passage photo show the side porch. " +
+      "The chimney in the 2021 scan is gone in the 2026 aerial. The parcel photo shows another building. " +
+      (measured ? "The openings are illustrative. " : "Walk estimates the openings. ") +
+      "The City address points do not identify individual doors. Choose Geometry for the City reference.";
+  }
   // The original laser surface is still useful for the ridge and gable ends.
   // It predates the broad dormers and the solar panels on the later house.
   if (b[4] === 2542 && b[0] === "107-20" && index.snapshot === "cambridge-2026-12-23" &&

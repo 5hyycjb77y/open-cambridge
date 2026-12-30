@@ -95,6 +95,9 @@ const hubbard = [2542, "4328a8d91433", [[-4057.256, 3943.96, 2.435], [-4075.488,
 const perry = [4355, "48048aa10c97", [[1432.845, -5818.277, 1.018], [1428.656, -5814.933, 1.018],
   [1425.63, -5818.659, 1.018]], pathHeight, true];
 const stairGrades = [
+  // 28–30 Winter. Set the porch on the brick passage. The short rear
+  // stair meets the higher lawn at the side of the new deck.
+  [6860, "60f7bbebbdb5", [[8454.478, -1971.028, 1.567]], pathHeight],
   hubbard,
   decatur,
   howard,
@@ -198,6 +201,23 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // D1775, survey sheet on p.16. Fit the brick to the porch stair
+  // and return around the window well. Estimate the far edge in the
+  // passage, leaving 400-23 and the mapped retaining wall alone.
+  [6860, {
+    onCourt: streets => streets.walks?.[5567]?.[10]?.slice(40, 44).join() === "84681,-19610,84240,-19537",
+    street: [8482.357, -1938.766, 8451.244, -1960.66, 12.82],
+    axis: [-.1660483, -.9861176],
+    pavers: [
+      [[8454.825,-1958.696], [8452.75,-1971.02], [8456.073,-1971.576], [8455.757,-1973.449],
+        [8455.836,-1973.462], [8454.987,-1978.586], [8451.56,-1977.994], [8450.694,-1983.1],
+        [8454.121,-1983.677], [8453.17,-1989.324], [8449.758,-1988.75], [8448.693,-1995.029],
+        [8457.593,-1996.528], [8463.717,-1960.163]],
+    ],
+    // The survey puts the gable at the back of the sidewalk. Bridge
+    // the remaining foot of lawn along Walk's older sidewalk edge.
+    patio: [[8424.867,-1953.759], [8424.664,-1954.895], [8454.619,-1959.939], [8454.825,-1958.696]],
+  }],
   // Prince faces the sidewalk. The low returns and both City views
   // put a hedge between the bay and wall 821, ending at the steps.
   // Estimate its individual clumps. Leave the sidewalk uncovered.
@@ -1093,6 +1113,12 @@ export function readDetail(data, entry, scale = index.scale) {
   for (let i = 0; i < glass.length; i += 7) {
     const [x, y, low, u, v, width, height] = glass.subarray(i, i + 7);
     panes.push({ X: X + x, Y: Y + y, u, v, low, width, height });
+  }
+  // At 28–30 Winter the glass beside the open stair encloses the
+  // porch, with a separate glazed door behind it. Reflect the sky here.
+  if (current && entry.id === "400-16" && entry.file === "6860.bin?v=60f7bbebbdb5") {
+    const screen = panes.find(p => Math.hypot(p.X - 8455.296, p.Y + 1976.002, p.low - 5.762) < .01);
+    if (screen) screen.exterior = true;
   }
   // The two flared bays at 199 Hamilton have a scalloped skirt
   // below square shingles, all in the same yellow as the clapboards.
