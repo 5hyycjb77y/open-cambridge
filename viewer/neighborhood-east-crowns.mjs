@@ -8,6 +8,7 @@ import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { tremont } from "./neighborhood-east-tremont.mjs";
+import { courtside } from "./neighborhood-east-courtside.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { brickworks } from "./neighborhood-east-brickworks.mjs";
 import { rindge } from "./neighborhood-east-rindge.mjs";
@@ -103,6 +104,18 @@ const fits = new Map([
     "90,24,5,16,20,34,28,22,21,26,13,0,20,17,13,11,9", undefined, [16, 16, 25, 18, 12, 13, 24, 13]]],
   [55554, [5536, "34084,-29796,9.5", -55555, "",
     "95,30,8,26,26,26,21,21,27,22,21,20,18,17,16,15,13", undefined, [26, 23, 5, 12, 12, 20, 20, 21], [1.567, -1.657, 10]]],
+  // Court ends and the line of three dormers at 188 Prospect. Keep the
+  // tree positions and all survey heights. Lean three crowns outward.
+  [55369, [5600, "32219,-30232,7.6", -55370, "",
+    "76,24,6,25,12,13,32,26,14,15,32,20,18,17,16,15,13", undefined, [8,1,1,20,22,14,15,26], [-.959,-1.846,11]]],
+  [55370, [5600, "32879,-30037,42.5", -55371, "",
+    "425,81,11,90,76,92,70,81,96,74,77,20,15,16,14,13,12", undefined, [89,66,70,37,42,76,66,77]]],
+  [55371, [5600, "31905,-29980,10.9", -55372, "",
+    "109,27,8,38,27,26,50,35,24,32,47,20,15,14,12,13,15", undefined, [25,17,23,50,35,19,21,34]]],
+  [55378, [5600, "32697,-28721,18", -55379, "",
+    "180,38,10,40,72,62,23,32,72,51,22,20,18,17,16,15,13", undefined, [10,61,58,23,32,66,34,7], [-2.928,1.521,16]]],
+  [55561, [5600, "33156,-28758,17.9", -55562, "",
+    "179,58,8,33,29,24,29,36,23,27,33,20,14,11,11,13,15", undefined, [30,29,24,25,27,10,11,25], [.632,1.216,13]]],
   // Mildred Hamilton Place. One compact crown in the return between
   // the doors at 4 and 6. Two larger ones overhang the end at 18.
   [51012, [4579, "2682,-53182,3.8", -51013, "",
@@ -137,7 +150,7 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
   const b = buildings?.get(row);
   const study = mason[row] ?? brickworks[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
-    carriage[row] ?? elm[row] ?? antrim[row] ?? hamilton[row] ?? prospect[row] ?? tremont[row];
+    carriage[row] ?? elm[row] ?? antrim[row] ?? hamilton[row] ?? prospect[row] ?? tremont[row] ?? courtside[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
