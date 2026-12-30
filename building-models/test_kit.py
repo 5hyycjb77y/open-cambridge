@@ -41,6 +41,46 @@ def house(d):
 
 
 class Kit(unittest.TestCase):
+    def test_sealed_window_inside_a_stepped_wall(self):
+        from close_review import sealed_glass
+
+        def part(name, material, solid):
+            mesh = build.as_mesh(solid)
+            return name, material, "guess", mesh.vertices, mesh.faces
+
+        # At 27 Pleasant the recess cutter stopped well short of the
+        # outside. Its back touched the glass 0.02 ft into a 0.13 ft pane.
+        rear = build.box(0, 20, -20, 0, 0, 22)
+        recess = build.box(2.61, 4.99, -16.88, -15.93, 7.4, 12.54)
+        pane = build.box(2.61, 4.99, -16.04, -15.91, 7.4, 12.54)
+
+        def check_wall(name, wall):
+            parts = [part(name, "wood", wall), part("rear light", "glass", pane)]
+            return sealed_glass(dict(parts=parts, walls=["house"]))
+
+        hit = dict(wall="house", pane="rear light", fraction=.846)
+        self.assertEqual(check_wall("house", rear - recess), [hit])
+        self.assertEqual(check_wall("house on 1", rear - recess), [dict(hit, wall="house on 1")])
+        # Same opening exposed to the outside, even opposite another wall.
+        aligned = build.box(0, 20, -16, 0, 0, 22) - recess
+        self.assertEqual(check_wall("house", aligned), [])
+        self.assertEqual(check_wall("house", aligned + build.box(0, 20, -22, -19, 0, 22)), [])
+        self.assertEqual(check_wall("unrelated trim", rear - recess), [])
+
+    def test_glass_clear_of_a_concave_pocket(self):
+        from close_review import sealed_glass
+
+        # The lit recess and the enclosed L share a bounding box but
+        # none of the pane is inside the L.
+        pocket = build.box(1, 8, 1, 3, 1, 8) + build.box(1, 3, 1, 8, 1, 8)
+        recess = build.box(4, 6, 5, 11, 2, 7)
+        house = build.as_mesh(build.box(0, 10, 0, 10, 0, 10) - pocket - recess)
+        light = build.as_mesh(build.box(4, 6, 5, 5.13, 2, 7))
+        parts = [("room", "wood", "laser", house.vertices, house.faces),
+                 ("side", "glass", "photo", light.vertices, light.faces)]
+        self.assertEqual(sealed_glass(dict(parts=parts, walls=["room"])), [])
+        self.assertEqual(sealed_glass(dict(parts=parts[:1], walls=["room"])), [])
+
     def test_packed_decks_must_still_meet_the_wall(self):
         from walk import fits_decks
         # A 20 ft square roof at 25 ft. Deck rings are in tenths of a foot.

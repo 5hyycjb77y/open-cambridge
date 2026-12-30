@@ -105,6 +105,8 @@ The command runs one rebuild at a time using `model.py rebuild --reuse`, then ma
 
 Each line of JSON identifies a row and returns `inspect`, `hold` or `error`. The command exits with a nonzero status if any row needs attention. Compare the saved and current camera errors in pixels in `camera_px`. The measured counts include only placed, visible photo boxes. Pane counts include repetitions and estimates. The timing and gzip figures describe a local run. Full diagnostics and the private checkpoint are in `work/<row>/close-review.log` and `close-review.json`. Resume rechecks the photos and requires matching inputs, scripts and review files. Omit `--resume` to retest after changing your environment.
 
+A window cut can stop inside a solid wall and leave no visible window. The command holds a model when more than half the volume of a glass piece is inside a sealed cavity in a wall. `preview.sealed` gives the wall, the pane name in the rebuilt model and the enclosed fraction. Check the wall position and orientation against the source. An open recess facing another building can pass this check even when the window is hard to see from the street.
+
 An `inspect` row still needs [the visual checks](WORKFLOW.md), especially unmatched windows, secondary photos, basement lights, rear access and guesses on visible walls. Compare the actual Walk drawing before and after, including neighbors, step heights, fences, phone views, selection and Geometry. No command here adds a building to Walk or reserves a row.
 
 ### How each one was made
