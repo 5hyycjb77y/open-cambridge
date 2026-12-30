@@ -1,6 +1,10 @@
 // Measure from the edge of the body, in street feet. A truck can be within
 // reach at its bumper while the middle is still more than ten feet away.
-export function nearbyCar({ x, y }, yaw, traffic, parked, clear) {
+export function nearbyCar(...args) {
+  return carCandidate(...args)?.body;
+}
+
+export function carCandidate({ x, y }, yaw, traffic, parked, clear) {
   const east = Math.sin(yaw), north = Math.cos(yaw);
   let best = Infinity, found;
   function check(body, point) {
@@ -25,7 +29,7 @@ export function nearbyCar({ x, y }, yaw, traffic, parked, clear) {
     if (!o.away && Math.abs(o.speed) <= 10 * 1.467) check(o, o.pose);
   }
   for (const o of parked) check(o, o);
-  return found;
+  return found && { body: found, score: best };
 }
 
 // Mass Ave curbside models have no scheduled trip. Keep their own body,

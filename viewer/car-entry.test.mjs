@@ -144,3 +144,22 @@ test("F activates once per press, outside editors and browser shortcuts", () => 
     assert.equal(vehicleKey({key:"f", target:{closest: query => query.includes(selector)}}), false);
   assert.equal(vehicleKey({key:"Escape"}), false);
 });
+
+test("a bike and car within reach share one prompt, including ties and a change of heading", async () => {
+  const { carCandidate } = await import("./car-entry.mjs");
+  const { nearbyBike } = await import("./bike-entry.mjs");
+  const { closestVehicle } = await import("./vehicle-key.mjs");
+  const origin = { x: 0, y: 0 }, car = { x: 5, y: 0, size: 14, heading: 0 };
+  const bike = { x: -3, y: 0, heading: 0 };
+  for (const yaw of [-Math.PI / 2, Math.PI / 2]) {
+    const c = carCandidate(origin, yaw, [], [car], () => true);
+    const b = nearbyBike(origin, yaw, [], [bike], [], () => true);
+    assert.equal(c.body, car);
+    assert.equal(b.point, bike);
+    assert.equal(closestVehicle(c, b), yaw > 0 ? c : b);
+    assert.equal(closestVehicle({ ...c, score: b.score }, b), b);
+    assert.equal(closestVehicle(undefined, b), b);
+    assert.equal(closestVehicle(c, undefined), c);
+  }
+  assert.equal(closestVehicle(), undefined);
+});

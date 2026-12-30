@@ -82,7 +82,7 @@ Cars come in six plain shapes with no badges or plates. While the simulation is 
 
 ### Drive
 
-On foot, walk up to a parked or slow-moving car and press **F** or tap **Drive this car**. You start at the wheel of that car. If two are in reach, turn toward the one you want. The prompt appears within five feet of the body for simulated vehicles moving at most 10 mph. It also works on Mass Ave’s illustrated curbside cars, turning on simulated traffic if needed. Press **F** again or **Esc** to get out. Both shortcuts also work as a passenger or during a driving commute.
+On foot, walk up to a parked or slow-moving car and press **F** or tap **Drive this car**. You start at the wheel of that car. If several vehicles are in reach, turn toward the one you want. Walk shows one prompt for the nearest car or bicycle, with a preference for the direction you face. A tie goes to the bicycle. The prompt appears within five feet of the body for simulated vehicles moving at most 10 mph. It also works on Mass Ave’s illustrated curbside cars, turning on simulated traffic if needed. Press **F** again or **Esc** to get out. Both shortcuts also work as a passenger or during a driving commute.
 
 **Drive**, beside Walk and Bike, lists nearby cars by model and destination. Pick one to sit in the driver's seat, or select a car on the street and choose **Ride along**. The car keeps to its own trip. Drag to look around, switch to the outside view, or get out anywhere. You also get out if the car leaves the map or turns into a lot.
 

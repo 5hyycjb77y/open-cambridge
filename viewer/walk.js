@@ -134,7 +134,6 @@ import { clear, haze, openAir } from "./river-haze.mjs";
 import { isCharles } from "./charles.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeExit, nearbyBike } from "./bike-entry.mjs";
-import { vehicleKey } from "./vehicle-key.mjs";
 import { bikeCard } from "./bikes.js";
 import { staleReport, trainCard } from "./rail.js";
 import { yachtTraffic } from "./basin-cruisers.mjs";
@@ -144,8 +143,8 @@ import { dockApproach, landingHeight, landingStep } from "./riverside-landing.mj
 import { techDinghies } from "./tech-dinghies.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { samples as responseSamples } from "./response-rates.mjs";
-import { curbCar, nearbyCar, inCar } from "./car-entry.mjs";
-import { vehicleKey } from "./vehicle-key.mjs";
+import { curbCar, carCandidate, inCar } from "./car-entry.mjs";
+import { vehicleKey, closestVehicle } from "./vehicle-key.mjs";
 import { DAY_NAMES, readCars } from "./cars-link.mjs";
 import { ridersPanel } from "./riders-panel.mjs";
 import { bikeCity, walkRiders } from "./walk-riders.js";
@@ -1051,17 +1050,25 @@ function carWithinReach(curbOnly = false) {
   const fixed = parkedCars(), live = !curbOnly && carsShown() ? cars.streetCars : [];
   if (!fixed.length && !live.length) return;
   const s = at();
-  return nearbyCar(s, state.yaw, live, fixed, (x, y, dx, dy) =>
+  return carCandidate(s, state.yaw, live, fixed, (x, y, dx, dy) =>
     walls.reach(x, y, dx, dy) === 1 && Math.abs(standingHeight(x, y) - terrain.elevationAt(x + dx, y + dy)) < 5);
 }
 let loadingCar = false;
-function carPrompt() {
-  const button = $("carPrompt"), show = !loadingCar && !!carWithinReach();
-  if (button.hidden === show) button.hidden = !show;
+function nearVehicle() {
+  if (!loadingCar && onFoot()) return closestVehicle(carWithinReach(), bikeWithinReach());
+}
+function vehiclePrompt() {
+  const target = nearVehicle(), button = $("carPrompt");
+  if (button.hidden === !!target?.body) button.hidden = !target?.body;
+  bikePrompt(target?.body ? undefined : target);
+}
+function enterNearby() {
+  const target = nearVehicle();
+  if (target) return target.body ? driveNearby() : rideNearbyBike();
 }
 async function driveNearby() {
   if (loadingCar) return;
-  const car = carWithinReach();
+  const car = carWithinReach()?.body;
   if (!car) return;
   if (!carsShown()) {
     // An illustrated Mass Ave car can be here even with traffic off.
@@ -1080,7 +1087,7 @@ async function driveNearby() {
     } finally {
       loadingCar = false;
     }
-    if (!$("cars").checked || !cars || carWithinReach(true)?.id !== car.id) return;
+    if (!$("cars").checked || !cars || carWithinReach(true)?.body.id !== car.id) return;
     tickCars(0);
   }
   if (carsShown()) getIn(car.pose ? car : curbCar(car), true);
@@ -1331,7 +1338,7 @@ function showDashboard(speed) {
 // The Bike button still works anywhere, including with both layers off.
 let borrowedBike;
 function bikeWithinReach() {
-  if (!onFoot() || quadNear || kaiju || wardrobe || placeBusy || fall || motion.feet !== null ||
+  if (!onFoot() || state.plain || quadNear || kaiju || wardrobe || placeBusy || fall || motion.feet !== null ||
       document.body.dataset.racing || timeMachine.fastForwarding || !$("carOffers").hidden) return;
   const parked = district?.parking?.parkedBikes ?? [], live = riders.streetBikes, docks = bikes?.pickups ?? [];
   const path = riders.shown ? [] : life?.streetBikes ?? [];
@@ -1340,8 +1347,8 @@ function bikeWithinReach() {
     walls.reach(x, y, dx, dy) === 1 &&
     Math.abs(standingHeight(x, y) - (ground ?? terrain.elevationAt(x + dx, y + dy))) < 5, path);
 }
-function bikePrompt() {
-  const target = bikeWithinReach(), prompt = $("bikePrompt");
+function bikePrompt(target) {
+  const prompt = $("bikePrompt");
   if (prompt.hidden === !!target) prompt.hidden = !target;
   if (!target) return;
   const blue = target.source === "station" || target.rider?.ride.kind === "bluebikes";
@@ -4525,7 +4532,7 @@ function followWalker(s) {
     } : {
       air: motion.feet === null ? 0 : Math.max(0, motion.feet - base - lift), gait,
     }),
-  }, neighbor?.id ?? 0, true, person.figure);
+  }, 0, true, person.figure);
   person.draws.finish();
 }
 // Test only free movement, after steering and jump physics, in either view.
@@ -5374,7 +5381,7 @@ function frame() {
     if (bikes.error && !bikesFailure) notice("Live bike counts unavailable. Retrying automatically.");
     bikesFailure = !!bikes.error;
   }
-  bikePrompt();
+  vehiclePrompt();
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
   if (!localView && (streetMotion || poolMotion || wildMotion) && !document.hidden && !reducedMotion.matches) {
