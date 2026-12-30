@@ -97,6 +97,7 @@ async function fixture(plain = false, onlyRow) {
         lot,
         nav,
         roof,
+        faces,
         frames,
         s,
         shape,
@@ -186,6 +187,14 @@ test("each commercial elevation belongs to the matched building and all its parc
       assert.equal(b[2], "OUTBLDG");
       assert.equal(b.use, "Commercial");
       assert.ok(!b.housing && b[5][0][1] > 99);
+    } else if (row === 5134) {
+      // Lot 119-114 has no display address after consolidation.
+      // The three City address points remain on the same solid.
+      assert.deepEqual([lot[0], lot[1], b[0], b[2]], ["", "119-114", "539-7", "BLDG"]);
+      assert.ok(!b.business && !b.address);
+      const points = readFileSync(new URL("../data/addresses.csv", import.meta.url), "utf8");
+      for (const [pin, number] of [[13622, "896"], [13623, "896-A"], [10719, "898"]])
+        assert.ok(points.includes(`\n${pin},${number} Massachusetts Ave,119-114,539-7,BUILDING,`));
     } else assert.ok(b.business, id);
     const other = companions.get(row);
     if (station) {
@@ -219,7 +228,7 @@ test("each commercial elevation belongs to the matched building and all its parc
       }
     } else assert.equal(lot.main, b, id);
     assert.equal(districtStudy(b), s, id);
-    assert.equal(s.name, lot[0], id);
+    assert.equal(s.name, row === 5134 ? "896–898 Massachusetts Ave" : lot[0], id);
     for (const key of ["height", "soffit", "canopy", "supported", "dependsOn"])
       assert.equal(s[key], undefined, id);
     assert.equal(s.peak, row === 16835 ? 31 : row === 6415 ? 99.29 : undefined, id);
@@ -301,6 +310,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     else if (row === 5006) assert.equal(nav.sample(road).name, "Green St");
     else if (row === 14799) assert.equal(nav.sample(road).name, "Prospect St");
     else if (row === 5155) assert.equal(nav.sample(road).name, "Hancock St");
+    else if (row === 5134) assert.equal(nav.sample(road).name, "Massachusetts Ave");
     else if (row === 14907) assert.equal(nav.sample(road).name, "Charles St");
     else if (row === 15020) assert.equal(nav.sample(road).name, "Hurley St");
     else if ([12401,12470,12522,12548].includes(row)) assert.equal(nav.sample(road).name, "Spinelli Pl");
@@ -3529,6 +3539,129 @@ test("the two painted elevations and monitor use just the single unmeshed plant 
   assert.deepEqual(b[3], before);
 });
 
+// Across the Mass Ave gable, one triangle belongs to two runs and the
+// 1.92 ft strip over the low parapet is too narrow to get its own run.
+// Project the original faces once each. A parallel wall cannot back glass.
+function massGableWall(f, faces) {
+  const triangles = faces
+    .map(([tri]) => tri)
+    .filter((tri) => tri.every(([x, y]) => Math.abs((x - f.X) * f.v - (y - f.Y) * f.u) < 0.012))
+    .map((tri) => tri.map(([x, y, h]) => [(x - f.X) * f.u + (y - f.Y) * f.v, h - f.base]));
+  assert.equal(triangles.length, 15);
+  return { triangles };
+}
+
+// Measure below the glass to the top of the actual supporting slab.
+// The inset shop doors have different lower panels and recess depths.
+function checkMassThreshold(f, gable, boxes, [x, y, z, , h], half) {
+  const [top, clearance, run] = f.front
+    ? x < 20
+      ? [0.418, 0.622, 2]
+      : [0.334, 1.652, 0.89]
+    : gable
+      ? [24.412, 0.659, 2]
+      : [2.65, 2.106, 2];
+  assert.ok(Math.abs(y - top - clearance) < 0.004);
+  assert.ok(
+    boxes.some(
+      ([a, b, d, width, height, depth, , tilt, angle]) =>
+        !tilt &&
+        !angle &&
+        Math.abs(b + height - top) < 0.004 &&
+        height > 0.3 &&
+        width / 2 >= Math.abs(a - x) + half + 0.19 &&
+        d - depth / 2 <= z &&
+        d + depth / 2 >= z + run,
+    ),
+  );
+  assert.ok(
+    boxes.some(
+      ([a, b, d, width, height]) =>
+        Math.abs(a - x) < 0.01 && Math.abs(b - top) < 0.04 && width > 2.9 && d < z && height >= y + h - b,
+    ),
+  );
+}
+
+test("the three address points on 539-7 share a shop roof, a hipped porch and three different ridges", () => {
+  const { b, frames, s, shape } = cases.get(5134);
+  assert.equal(districtStudy(b, false), undefined);
+  const original = structuredClone(shape);
+  const display = s.displayShape(shape, dimensions(shape));
+  assert.notEqual(display, shape);
+  assert.deepEqual(shape, original);
+  assert.deepEqual(openEdges(display), openEdges(shape));
+  const drift = structuredClone(shape);
+  drift.vertices[0] += 0.11;
+  assert.equal(s.displayShape(drift, dimensions(drift)), drift);
+  const roof = roofAt(frames[0]);
+  for (const [x, y, top] of [
+    [19, 4, 13.81],
+    [40, 25, 12.63],
+    [36.8, 43, 37.35],
+    [36.64, 83, 29.1],
+    [36.85, 107, 18.43],
+  ]) {
+    assert.ok(Math.abs(roof(x, y) - top) < 0.16, [x, y, roof(x, y)]);
+  }
+  assert.ok(Math.abs(roof(33.5, 5) - 17.59) < 0.001);
+  assert.ok(Math.abs(roof(33.5, 8) - 14.98) < 0.001);
+  for (const mode of [close, { fine: false, mobile: true, dist: 335 }]) {
+    const [shop, house, porch] = frames.map((f) => trace(f, s, mode));
+    assert.equal(shop.drawn.kind, "painted brick");
+    assert.equal(shop.panes.length, 9);
+    assert.equal(house.panes.length, 7);
+    assert.equal(porch.panes.length, 3);
+    assert.equal(shop.panes.filter((q) => Math.abs(q[7]) === Math.PI / 2).length, 2);
+    assert.equal(shop.forms.filter((q) => q[2] === 0xd8d7cb && q[3] === "plan").length, 5);
+    const bands = shop.forms.filter((q) => q[3] === "wall");
+    assert.equal(bands.length, 3);
+    for (const [band] of bands) {
+      assert.deepEqual(
+        band.map(([x]) => x),
+        [0, shop.drawn.w, shop.drawn.w, 0],
+      );
+      assert.ok(band.every(([, , z]) => z > 0.1 && z < 0.2));
+    }
+    assert.equal(shop.aprons.length, 1);
+    assert.equal(porch.aprons.length, 1);
+    if (mode.fine)
+      assert.deepEqual(
+        shop.signs.map((q) => q[5]),
+        ["896", "896A"],
+      );
+    for (const [x, depth] of [
+      [10.57, 3.43],
+      [23.71, 1.32],
+    ]) {
+      const f = shop.drawn;
+      const point = (a, h) => [f.X + a * f.u, f.Y + a * f.v, h];
+      // Both the lintel and the ends of the wall must remain flush.
+      for (const [a, h, d] of [
+        [x, 1, depth],
+        [x, 11, 0],
+        [x - 3, 2, 0],
+        [x + 3, 2, 0],
+      ]) {
+        const tri = [point(a - 0.01, h), point(a + 0.01, h), point(a, h + 0.02)];
+        const cut = f.recess([tri, null, { nx: f.v, ny: -f.u }]);
+        assert.equal(cut.length, 1);
+        for (const [u, v] of cut[0][0]) assert.ok(Math.abs((u - f.X) * f.v - (v - f.Y) * f.u + d) < 1e-6);
+      }
+    }
+    const walk = porch.aprons[0][0];
+    assert.ok(walk[2][1] > 22.85 && walk[3][1] > 23.1);
+    const stairs = porch.boxes.filter((q) => q[4] === 0.12 && q[3] > 4).sort((a, b) => b[2] - a[2]);
+    assert.equal(stairs.length, 4);
+    let top = porch.drawn.rise(5.816, 6.49) + 0.357;
+    for (const step of stairs) {
+      const next = step[1] + step[4];
+      assert.ok(next - top > 0.52 && next - top < 0.74);
+      top = next;
+    }
+    assert.ok(2.65 - top > 0.52 && 2.65 - top < 0.74);
+  }
+});
+
 test("the selected wall receives its own storefront and panes stay on the original wall runs", () => {
   const failures = [];
   for (const [row, { frames, s }] of cases) {
@@ -3548,17 +3681,22 @@ test("the selected wall receives its own storefront and panes stay on the origin
       } else if (f.front && !canopyRows.has(row)) assert.ok(panes.length, String(row));
       const far = trace(f, s, { fine: false, mobile: true, dist: 335 });
       assert.equal(far.signs.length, 0, String(row));
+      const gable = row === 5134 && !f.base && Math.abs(f.w - 15.043) < 0.01;
+      const wall = gable ? massGableWall(f, cases.get(row).faces) : f;
+      const left = gable ? 13.173 - 46.814 : 0;
       for (const [i, [x, y, z, w, h, kind, , turn]] of panes.entries()) {
         // Inclined returns are measured along their own plane.
         const half = (Math.abs(Math.cos(turn ?? 0)) * w) / 2;
         // A perpendicular return projects to a line. Test at least
         // an inch of backing around its center to avoid zero area.
-        if (x - half < -0.02 || x + half > f.w + 0.02 || !covers(f, x, y, Math.max(half, 1/24), h)) {
+        if (x - half < left - 0.02 || x + half > f.w + 0.02 || !covers(wall, x, y, Math.max(half, 1/24), h)) {
           failures.push([row, f.bearing, f.w, f.h, x, y, w, h]);
         }
         // The trim and threshold are below the door glass. A shared
         // threshold should clear the grade at both leaves of a double door.
-        if (kind === 3 || kind === 7 || kind === 9) {
+        if (row === 5134 && kind === 3) {
+          checkMassThreshold(f, gable, boxes, panes[i], half);
+        } else if (kind === 3 || kind === 7 || kind === 9) {
           let support = f.rise(x, z);
           const stairDoor = (row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12)) ||
             (row === 7536 && (f.front || (Math.abs(f.w - 101.99) < 0.02 && x < 5)));

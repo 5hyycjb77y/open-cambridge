@@ -5,7 +5,7 @@ import { districtPhotos } from "./summer-photos.mjs";
 import * as T from "three";
 import { shaded } from "./avenue-light.mjs";
 
-export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block"];
+export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block", "painted brick"];
 
 const finish = `
   vec3 grid = cameraPosition - vViewPosition * mat3(viewMatrix);
@@ -23,7 +23,8 @@ const finish = `
   float pore = aveGrain(floor(ft*24.))-.5;
   float streak = aveGrain(floor(ft*vec2(4.,.13)))-.5;
   float mottling = aveGrain(floor(ft*vec2(.46,.79)))-.5;
-  if (kind<.5) {
+  bool paintedBrick = abs(kind-${finishes.indexOf("painted brick")}.0)<.5;
+  if (kind<.5 || paintedBrick) {
     // Running bond, slight differences between firings and recessed mortar.
     vec2 q=ft/vec2(.68,.222);
     q.x+=.5*mod(floor(q.y),2.);
@@ -35,8 +36,14 @@ const finish = `
     vec2 mortar=(1.-smoothstep(vec2(0.),.019+footprint*.43,edge))
         * (1.-smoothstep(vec2(.089,.043),vec2(.224,.136),footprint));
     float joint=max(mortar.x,mortar.y);
-    color*=1.+course*(fired-.5)*.43+fine*(pore*.25+streak*.052);
-    color=mix(color,vec3(.36,.304,.248),.49*joint+.055*(1.-course));
+    // On the shop at 896 the same blue paint covers the brick and
+    // the mortar. Only the shallow relief shows through the paint.
+    if (paintedBrick) {
+      color*=1.+course*(fired-.5)*.092+fine*(pore*.143+streak*.044)-.236*joint;
+    } else {
+      color*=1.+course*(fired-.5)*.43+fine*(pore*.25+streak*.052);
+      color=mix(color,vec3(.36,.304,.248),.49*joint+.055*(1.-course));
+    }
     color*=1.-.15*fine*(1.-smoothstep(.01,.036,fract(q.y)*.222));
   } else if(kind<2.5 || (kind>4.5 && kind<5.5)) {
     // Alternating block joints or a regular grid of precast / enamel panels.
