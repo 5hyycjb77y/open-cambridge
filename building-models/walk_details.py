@@ -153,6 +153,25 @@ def stable_diagonals(v, faces):
     return faces
 
 
+def howard_grade(name, vertices):
+    """Fit the small rear stair at 56½ Howard to the lawn in Illustrated."""
+    # The front drive and the lawn differ by .394 ft in the scan but
+    # by .093 ft in Walk. Keep the porch, landings and survey fixed.
+    # Reduce the rear drop by .301 ft, equally across all four risers.
+    if name == "wing flight":
+        v = np.array(vertices, float)
+        t = np.clip((2.627 - v[:, 2]) / (2.627 - .587), 0, 1)
+    elif name == "rear handrail":
+        v = np.array(vertices, float)
+        t = np.clip((v[:, 1] - 2.673) / (5.716 - 2.673), 0, 1)
+    elif name == "rear post 2":
+        v, t = np.array(vertices, float), 1
+    else:
+        return vertices
+    v[:, 2] += .301 * t
+    return v
+
+
 def norfolk_grade(name, vertices):
     """Seat the lower flight at 300 Norfolk without sinking the street door."""
     # The scan rises .49 ft along the brick sidewalk from the door to
@@ -530,6 +549,7 @@ def pack(row, compact=False, fit_grid=False):
         (6880, "391-5", "2b9696561477"),
         (5558, "443-40", "a71a2c84b528"),
     }
+    howard = row == 368 and saved["building_id"] == "578-22" and digest == "c445f5464e26"
     norfolk = row == 6423 and saved["building_id"] == "385-1" and digest == "01e1d9c3428e"
     jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
     montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
@@ -551,6 +571,8 @@ def pack(row, compact=False, fit_grid=False):
                 groups.setdefault(("paint", paint), []).append((turn(piece, saved["frame"]), faces))
         if name in rails:
             v, f = rail_mesh(rails[name])
+        elif howard:
+            v = howard_grade(name, v)
         elif norfolk:
             v = norfolk_grade(name, v)
         elif jay:

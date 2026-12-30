@@ -631,6 +631,21 @@ class Kit(unittest.TestCase):
                 normal = lambda t: np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
                 self.assertTrue(np.all((normal(a) * normal(b)).sum(1) > 0))
 
+    def test_howard_shortens_only_the_rear_risers_in_walk(self):
+        from walk_details import howard_grade
+
+        tread = np.array([[16, 4.098, 2.117], [16, 5.104, 1.607], [16, 6.110, 1.097]])
+        original = tread.copy()
+        draw = howard_grade("wing flight", tread)
+        np.testing.assert_allclose(np.diff([2.627, *draw[:, 2], .888]), -.43475)
+        np.testing.assert_array_equal(draw[:, :2], original[:, :2])
+        np.testing.assert_array_equal(tread, original)
+        rail = np.array([[18, 1.69, 5.078], [18, 2.673, 5.078], [18, 5.716, 3.536]])
+        np.testing.assert_allclose(howard_grade("rear handrail", rail)[:, 2], [5.078, 5.078, 3.837])
+        np.testing.assert_allclose(howard_grade("rear post 2", rail)[:, 2], rail[:, 2] + .301)
+        for part in ("rear post 1", "rear platform", "stair to drive", "garden flight"):
+            self.assertIs(howard_grade(part, tread), tread)
+
     def test_norfolk_lower_flight_meets_the_flat_sidewalk_in_walk(self):
         from walk_details import norfolk_grade
 
