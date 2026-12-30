@@ -12,6 +12,11 @@ const yardHash = "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b31
 // Model row, City ID, packed version, then each tree's inventory index,
 // surveyed or estimated position, seed, original profile and wall limits.
 const faces = [
+  // 7 Decatur St, the projecting corner window and the wall above it.
+  [4166, "684-2", "33a516f98c72", [
+    [54020, 19236, -62135, -54021, "97,34,6,25,21,18,25,20,23,18,21,16,16,15,20,16,17", "",
+      [[-0.190158, 0.981753, 6.79, 33.9]]],
+  ]],
   // 543 Putnam Ave
   [3658, "731-12", "c3e85611c03e", [
     [1209, 10262, -74560, 1635, "231,48,14,43,40,37,47,48,50,76,76,20,17,20,14,12,9", "43,40,37,47,48,50,76,76,0,38,38,0,0,0,0,0",

@@ -15,6 +15,10 @@ const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421,
 const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
 const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785];
 const cuts = [
+  // On Decatur the front path crosses the continuous survey line.
+  // Allow for the width of the concrete flight and its two returns.
+  { row: 4166, id: 12823, path: [18958, -61966, 19108, -62085, 19222, -62182, 19239, -62189, 19313, -62088, 19591, -61739, 19850, -61407],
+    segment: 0, from: .566, to: .842 },
   // At 543 Putnam the line runs through the blue porch stair in
   // photo-0. Allow for the newels and keep both garden returns.
   { row: 3658, id: 17087, path: [9628, -75152, 9795, -74944, 10126, -74548, 10354, -74733, 10310, -74785],

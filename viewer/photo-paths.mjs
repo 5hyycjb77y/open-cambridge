@@ -11,6 +11,14 @@ function edge(layer, id, offset, line, ringIndex = 0) {
 }
 
 export const photoPaths = [
+  // The walk at 7 Decatur lines up with the concrete flight behind the fence.
+  [4166, {
+    street: [1886.178, -6213.564, 1916.326, -6191.304, 16.0],
+    onCourt: edge("walks", 2895, 4, [18810, -61848, 19278, -62224]),
+    axis: [0.60594, 0.79551],
+    pavers: [],
+    patio: [[1910.441, -6203.338], [1906.853, -6200.605], [1904.393, -6203.835], [1907.914, -6206.655]],
+  }],
   // The brick at 199 Hamilton wraps the toes of the two angled flights.
   [4041, {
     street: [861.985, -6555.427, 878.414, -6532.661, 15],

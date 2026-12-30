@@ -19,6 +19,18 @@ export function houseLook(b) {
   }
   return looks.get(b[4]);
 }
+// City address points 33009 and 11286 distinguish the street and
+// rear houses. The shared parcel uses the rear address for both.
+function decaturFront(b) {
+  return b[4] === 4166 && b[0] === "684-2" && index.snapshot === "cambridge-2026-12-23" &&
+    details.rows[4166]?.id === b[0] && details.rows[4166].file === "4166.bin?v=33a516f98c72";
+}
+
+export function houseAddress(b, parcel) {
+  if (b[2] === "BLDG" && parcel?.[1] === "94-61" && parcel[2] === "F_762935_2956837" &&
+      decaturFront(b) && houseLook(b)) return "7 Decatur St";
+}
+
 // These rear houses share a parcel with the building in the assessor
 // photos. Match the actual drawing before describing its evidence.
 const rearHouses = new Map([
@@ -43,6 +55,10 @@ export function modelNote(b, measured = false) {
   }
   const caution = !Number.isFinite(look.roofError) ? " This roof needs a laser comparison."
     : look.roofError > 0.5 ? " Check the roof. The median difference from the scan is " + look.roofError + " ft." : "";
+  if (measured && decaturFront(b))
+    return "The construction photo shows three window openings at 7 Decatur Street. " +
+      "The 2021 laser scan gives the roof and stair heights. Finishes, the door and other windows " +
+      "are estimates from 2023 and 2024 City views. Choose Geometry for the City reference.";
   if (measured) return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
     " Street details use photo measurements. Hidden openings, including some doors, and colors are estimates. Choose Geometry for the City reference.";
   return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
