@@ -2,6 +2,16 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // 322 Harvard. A tall flowering shrub masks the right half of the porch.
+  [5634, {
+    trees: [],
+    shrubs: [
+      [1195.273, -2839.442, 4.71, 6.51], [1193.762, -2837.341, 5.33, 8.09],
+      [1190.799, -2838.613, 4.58, 5.68], [1191.279, -2835.366, 3.69, 4.238],
+      [1194.694, -2835.965, 3.3, 3.11], [1197.506, -2839.023, 3.27, 3.86],
+      [1209.69, -2844.14, 4.201, 2.891], [1207.324, -2843.113, 2.489, 1.591],
+    ],
+  }],
   // 24–30 Prince. Low shrubs between the flights in the court.
   [4089, {
     trees: [],

@@ -71,6 +71,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     [4256, "665-18", 19.45], [4290, "665-10", 24.31], [4299, "665-9", 22.92],
     [1169, "307-1", 18.157],
     [5577, "462-20", 55.26], [5536, "462-23", 43.468], [5600, "462-16", 81.319],
+    [5634, "466-4", 28.019],
     [4078, "697-7", 14.165], [4089, "693-22", 40.54], [4106, "692-18", 20.26],
     [4579, "630-11", 23.954],
     [778, "374-49", 22.955],
@@ -155,7 +156,7 @@ function roofHeight(x, y, [[a, b, h], [c, d, j], [e, f, k]]) {
 }
 
 test("Every collector and roof light follows its own pitch", () => {
-  for (const [n, count] of [[4317, 19], [4878, 3], [4405, 26]]) {
+  for (const [n, count] of [[4317, 19], [4878, 3], [4405, 26], [5634, 3]]) {
     const { roof } = sites.get(n);
     const panes = trace(n).form.filter(({ f }) => f.front);
     assert.equal(panes.length, count);
@@ -441,6 +442,55 @@ function checkRecesses(n, near, faces) {
   }
   return sections;
 }
+
+test("322 Harvard has two open porches, a side stair and a screened five-sided deck", () => {
+  const { b, display, faces, study, frames } = sites.get(5634);
+  assert.deepEqual(b[5], [[2769, 100]]);
+  assert.equal(study.address, "322 Harvard Street");
+  assert.ok(!sites.has(5663));
+  closedShell(display);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const near = trace(5634, 25, false, (x, y) => terrain.elevationAt(x, y) - base);
+  assert.equal(near.glass.length, 42);
+  checkBacking(5634, near, faces);
+  for (const copy of [trace(5634, 81, true), trace(5634, 293)]) {
+    assert.deepEqual(copy.glass.map(g => g.args), near.glass.map(g => g.args));
+  }
+  assert.deepEqual(near.column.filter(g => g.args[3] === .884).map(g => g.args[0]), [.584,14.054,27.46]);
+  assert.deepEqual(near.sign.map(g => g.args[5]), ["322"]);
+  const [entry] = near.sign;
+  assert.equal(entry.f.front, false);
+  assert.ok(entry.f.h > 10 && entry.f.h < 11 && frames[0].h < 11);
+  const local = (path, f) => Array.from({length:path.length / 2}, (_, i) => {
+    const a = path[i*2] / 10 - f.X, d = path[i*2+1] / 10 - f.Y;
+    return [a*f.u+d*f.v, a*f.v-d*f.u];
+  });
+  const steps = local(b.entryFeatures.steps[0], entry.f);
+  const treads = near.box.filter(g => g.f === entry.f && g.args[3] === 5.389);
+  assert.equal(treads.length, 4);
+  const rise = treads[0].args[1] - treads[1].args[1];
+  // The centered flight drops about 3.17 feet from the platform.
+  // Measure the fifth rise at the edge of the draped path.
+  const bottom = treads.at(-1).args;
+  const path = entry.f.rise(entry.args[0], 6.328) + .357;
+  assert.ok(Math.abs(rise - .633) < .01);
+  assert.ok(Math.abs(bottom[1] + bottom[4] - path - rise) < .05);
+  for (const [i, {args:[s, z, d]}] of treads.entries()) {
+    assert.ok(inside(s, d, steps));
+    assert.ok(Math.abs(s - entry.args[0]) < .01);
+    assert.ok(Math.abs(z + .142 + rise*(i+1) - 2.135) < .001);
+  }
+  const deck = near.form.find(g => g.args[0].length === 5);
+  const mapped = local(b.entryFeatures.decks[0], deck.f);
+  for (const [x, h, d] of deck.args[0]) {
+    assert.equal(h, 2.135);
+    assert.ok(mapped.some(([a,t]) => Math.hypot(x-a,d-t)<.19));
+  }
+  assert.equal(near.glass.filter(g => g.f === deck.f && g.args[2] > 1).length, 5);
+  assert.equal(near.apron.filter(g => g.f.front).length, 16);
+  assert.equal(courts.get(5634).shrubs.length, 8);
+});
 
 test("The rear Erie bay keeps its angled cheeks, paired doors and open end porches", () => {
   const { b, display, roof, faces, frames } = sites.get(4078);
