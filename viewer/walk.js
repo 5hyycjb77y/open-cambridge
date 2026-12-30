@@ -140,7 +140,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houseLook, modelNote } from "./house-models.mjs";
-import { courtPaving, courtTree, houseCourt, houseSeats } from "./house-details.mjs";
+import { courtPaving, courtTree, houseCourt, houseSeats, houseStreetView } from "./house-details.mjs";
 import { photoGates } from "./photo-gates.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, hasCloseDetail, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
@@ -5460,9 +5460,10 @@ async function jump(i, initial = false, targetRow, address) {
   // The street can face a different building on a shared lot. Pick the
   // driveway from the ID-checked index and mapped paving, even if the
   // shape tile is still in flight. Drawing still requires the loaded mesh.
-  const driveway = direct && terrain.enabled && houseLook(targetRow) && houseCourt(targetRow, streets);
+  const house = direct && terrain.enabled && houseLook(targetRow);
+  const driveway = house && houseCourt(targetRow, streets);
   const exterior = direct && !driveway && !hasHouse(targetRow) && districtStudy(targetRow);
-  const view = exterior?.streetView;
+  const view = (house && houseStreetView(targetRow, streets)) || exterior?.streetView;
   const court = driveway || (terrain.enabled && exterior?.courtView);
   const street = view && nav.nearest(view[0], view[1], {
     dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,

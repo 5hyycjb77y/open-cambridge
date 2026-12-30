@@ -201,6 +201,14 @@ function approachFor(b) {
   if (entryFor(b)?.file === row + ".bin?v=" + version) return study;
 }
 
+// At 179 Prospect the usual street angle puts a tree in front of the
+// doorway. Look along the porch from the other side of the same street.
+export function houseStreetView(b, streets) {
+  if (current && b[4] === 5538 && b[2] === "BLDG" && entryFor(b)?.file === "5538.bin?v=f6a1c22f235f" &&
+      streets.trees?.[20699]?.join() === "30519,-29655,2.2")
+    return [3078, -2958, 3026, -2962, 20];
+}
+
 // Pemberton Street faces garages. On Sherman the nearer house hides
 // the row. Each view gives the eye, target and a street point reachable
 // from that court without cutting through another house.

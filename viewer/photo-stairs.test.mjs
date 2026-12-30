@@ -5,7 +5,9 @@ import index from "../walk/house-details/index.json" with { type: "json" };
 import stairs from "./photo-stairs.json" with { type: "json" };
 import { insidePolygon } from "./footprint.mjs";
 import { localCity } from "./homes/select.mjs";
-import { detailFor, drawDetail, houseSeats, readDetail } from "./house-details.mjs";
+import { detailFor, drawDetail, houseSeats, houseStreetView, readDetail } from "./house-details.mjs";
+import { createNavigator } from "./navigation.mjs";
+import { createWalls } from "./roam.mjs";
 import { ensureTiles, hasCloseDetail, hasOpenings } from "./houses.js";
 import { photoGates } from "./photo-gates.mjs";
 import { buildingSite, createTerrain } from "./terrain.js";
@@ -16,6 +18,22 @@ import { walkDetail } from "./walk-visibility.mjs";
 const root = new URL("../", import.meta.url);
 const { B, streets } = await localCity();
 const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
+
+test("the 179 Prospect link looks past the street tree toward the porch", () => {
+  const house = byRow.get(5538);
+  assert.deepEqual(B.filter(b => houseStreetView(b, streets)), [house]);
+  assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
+  assert.equal(houseStreetView(house, { trees: [] }), undefined);
+  const [x, y, tx, ty] = houseStreetView(house, streets);
+  const nav = createNavigator(streets.paths), road = nav.nearest(x, y);
+  assert.equal(nav.sample(road).name, "Prospect St");
+  assert.ok(road.dist < .1);
+  assert.ok(house[3].some(ring => insidePolygon(ring, 10 * tx, 10 * ty)));
+  assert.equal(createWalls(B.filter(b => b !== house)).reach(x, y, tx - x, ty - y), 1);
+  const [east, north] = streets.trees[20699];
+  const clearance = Math.abs((east / 10 - x) * (ty - y) - (north / 10 - y) * (tx - x)) / Math.hypot(tx - x, ty - y);
+  assert.ok(clearance > 4, "keep the trunk clear of the sight line");
+});
 
 test("the packed bottom treads meet the mapped surface, including both corners", async t => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
