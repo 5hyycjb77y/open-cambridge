@@ -1,7 +1,6 @@
-// Pilgrim Street, Auburn Court. The narrow entrances and balcony stacks
-// are lower than the two-story projecting rooms next to them. The City
-// photo mesh closes all five to grade. Use the surveyed deck plan, 2021
-// heights and the visible setbacks on copies of these two solids only.
+// Pilgrim Street, Auburn Court. The City surface model closes the five
+// balconies to grade. Use the deck plan, 2021 heights and visible
+// setbacks on copies of these two solids only.
 import { signature } from "./homes/roof-levels.mjs";
 import { site, facing, ground, ink, granite } from "./neighborhood-east-joinery.mjs";
 import { rail } from "./district-stonework.mjs";
@@ -14,14 +13,14 @@ export const pilgrim = {
     frontWidth: 22.92, upper: true, section: true, minW: 2, minH: 5, requiresTerrain: true,
     roof: 0xecebe6, seams: true, displayShape: fortyOne,
     streetView: [2456, -5976, 2481, -5961, 12.3],
-    exteriorNote: "The 1997 street photograph shows the entry to 41, blue sash, recessed top floor and white railings. City decks, the 2021 scan and the 2026 aerial guide the open balconies, roof heights and solar rows. Hidden openings, current colors, steps and fittings are estimates.",
+    exteriorNote: "The 1997 street photograph shows the entry to 41, blue sash, recessed top floor and white railings. City decks, the 2021 scan and the 2026 aerial guide the open balconies, roof heights and solar rows. Hidden openings, current colors, steps, branches and fittings are estimates.",
   }),
   4290: site("665-10", "46–48 Pilgrim Street", "wood", 0xd9d3bb, 3, 38.65, "residential", {
     sourceParcels: "[[8959,100]]", sourceDate: "2018-04-12", sourcePeak: 30.911, sourceHeight: 33.3,
     frontWidth: 24.31, upper: true, section: true, minW: 2, minH: 5, requiresTerrain: true,
     roof: 0xf2f0e9, seams: true, displayShape: paired,
     streetView: [2419, -5948, 2389, -5963, 11.4],
-    exteriorNote: "The City maps separate addresses under the two street balconies and a third deck on the court. The 2021 scan guides heights, the 2026 aerial the solar rows. The doors, window layout, railings, siding and colors are an interpretation of the complex. The rear link retains its survey shape.",
+    exteriorNote: "The City maps separate addresses under the two street balconies and a third deck on the court. The 2021 scan guides heights, the 2026 aerial the solar rows. The doors, window layout, railings, nearby branches, siding and colors are an interpretation of the complex. The rear link retains its survey shape.",
   }),
 };
 

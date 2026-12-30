@@ -1,4 +1,4 @@
-// Auburn Court, phase I. The three City addresses in this group do not
+// Auburn Court, 3 Brookline Place. The addresses in this group do not
 // identify the six-story complex used for the parcel photograph. See
 // walk/NEIGHBORHOOD-EAST.md for the elevations and their limitations.
 import { signature } from "./homes/roof-levels.mjs";
@@ -17,7 +17,7 @@ export const auburn = {
     frontWidth: 19.45, upper: true, section: true, minW: 2.2, minH: 5, requiresTerrain: true,
     roof: 0xf0f0eb, seams: true, displayShape: collectors,
     streetView: [2434, -6126, 2402, -6099, 16.7],
-    exteriorNote: "The project photographs show the glazed stair, covered entry, two-story passage and solar hot-water collectors. The 2018 City survey supplies the two roof slopes. Passage depth, courtyard openings, planting and small fittings are estimates.",
+    exteriorNote: "The project photographs show the glazed stair, covered entry, two-story passage and solar hot-water collectors. The 2018 City survey supplies the two roof slopes. Passage depth, courtyard openings, planting, nearby branches and small fittings are estimates.",
   }),
 };
 
@@ -171,7 +171,9 @@ function lobby(f, p) {
 // slot and alternating tall and short panels. The opening to the right
 // is much taller, with the two dwellings bridged across it.
 function screen(f, p) {
-  for (const [a, b, d, depth] of [[-9.05, -0.38, 3.38, 2.13], [0.15, 19.23, 1.75, 2.49]]) {
+  // Stop short of the two tree wells in walk 2980. The first one
+  // narrows the walk immediately in front of the glazed stair.
+  for (const [a, b, d, depth] of [[-4.98, -0.38, 3.38, 2.13], [0.15, 19.23, 1.73, 2.42]]) {
     const mid = (a + b) / 2, y = ground(f, mid, d);
     p.box(mid, y - 0.26, d, b - a, 0.377, depth, 0x5c4333);
     p.box(mid, y - 0.25, d + depth / 2, b - a, 0.448, 0.143, granite);
