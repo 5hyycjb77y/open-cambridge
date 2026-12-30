@@ -2,7 +2,9 @@
 // Up close, Illustrated draws the finished model from building-models/
 // instead of placing its own openings. See building-models/walk_details.py.
 import index from "../walk/house-details/index.json" with { type: "json" };
+import photoStairs from "./photo-stairs.json" with { type: "json" };
 import { finishNow } from "./slices.mjs";
+import { paintOver } from "./house-models.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
@@ -50,15 +52,28 @@ const bellis = [
   [18095, "e75f4c10195e", [[-5697.451, 4175.942, .68886]], pathHeight],
 ];
 const stairGrades = [
+  // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
+  // street stair and garage panels meet the flatter paving in walk_details.py.
+  [4844, "7519dba0a0a3", [[495.427, -4519.298, -1.147]], pathHeight],
   [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
   ...porter,
   ...pemberton,
   ...bellis,
+  // 13 Jay. The center of the low door stone sits over the paved court.
+  [4675, "a2cce8e31d32", [[519.379, -4949.911, .915]], pathHeight],
+  // Anchor 59 Montgomery at the seven photographed risers. The garden
+  // stair meets the higher Illustrated lawn separately in walk_details.py.
+  [18049, "f3145c0a3e05", [[-5651.232, 6256.817, -.095]], pathHeight],
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
   court,
   [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
+  // Both ends of each bottom tread in Walk feet. Z is a riser below
+  // its top in model feet. The last number is the mapped surface lift.
+  // These grades are for the actual treads in the close model. Leave
+  // the ordinary shell alone at distance or if just the detail failed.
+  ...(current ? photoStairs.map(row => [...row, true]) : []),
 ];
 
 // The pale runs in the 2021 and 2026 flights cross the mapped lawn
@@ -75,6 +90,11 @@ function onPembertonCourt(streets) {
   const ring = streets.parking?.[920]?.[0];
   return ring && edge.every((v, i) => v === ring[30 + i]);
 }
+function onJayDrive(streets) {
+  return streets.drives?.[796]?.[0]?.join() ===
+    "5477,-45555,5443,-45556,5199,-45601,5192,-45535,5032,-45555,5018,-45397,5411,-45360,5453,-45382";
+}
+
 // The brick walk between 111 Sherman and the row starts at the west
 // edge of the mapped drive. Use the court photograph in MLS PIN 72278693
 // and the two City flights. The south limits are estimated in shade.
@@ -90,6 +110,35 @@ function bellisApproach(eyeX, eyeY, targetX, targetY, ...pavers) {
 }
 
 const approaches = new Map([
+  // The street gable at 55 hides 59. Keep the view inside the shared
+  // drive. The short pavement at the foot of the side stair continues
+  // from its surveyed edge to the curb in the court photo.
+  [18049, {
+    onCourt: streets => streets.drives?.[8311]?.[0]?.join() ===
+      "-56524,62471,-56498,62472,-56494,62380,-56633,62372,-56633,62186,-56838,62180,-56840,62323,-56854,62323,-56854,62364,-57250,62357,-57253,62455,-56894,62454,-56874,62463,-56864,62479,-56874,62833,-56527,62840",
+    view: [-5679.497, 6244.945, -5645.825, 6257.782, -5740.341, 6238.213],
+    axis: [.99966, .02631],
+    asphalt: true,
+    pavers: [
+      [[-5652.475,6256.30], [-5649.284,6256.38], [-5649.338,6258.52],
+        [-5651.465,6258.46], [-5652.495,6260.00]],
+    ],
+  }],
+  // 13 Jay faces the back of 15. The 2023 photo looks along drive 676.
+  // Carry its west edge to the court in the 2021, 2023 and 2026 flights.
+  // The south edge under the shrubs is an estimate.
+  [4675, {
+    onCourt: streets => streets.drives?.[676]?.[0]?.join() ===
+      "5546,-49652,5947,-49605,5960,-49711,5456,-49774,5436,-49614,5540,-49601",
+    view: [547.843, -4970.238, 513.727, -4967.549, 604.472, -4963.711],
+    axis: [.99195, .12670],
+    asphalt: true,
+    pavers: [
+      [[545.6,-4977.4], [543.6,-4961.4], [533.688,-4962.620], [530.775,-4939.453],
+        [526.859,-4936.183], [513.075,-4937.066], [517.764,-4974.131], [523.179,-4972.884],
+        [530.095,-4970.993], [534.393,-4973.065], [542.231,-4977.609]],
+    ],
+  }],
   [18098, bellisApproach(-5673.95, 4184.8, -5672.9, 4165.6, [
     [-5683.7,4174.2], [-5679.1,4174.2], [-5678.8,4172.9], [-5673.6,4172.9],
     [-5673.1,4176.8], [-5669.2,4179.3], [-5663.4,4176.7], [-5659.97,4176.55],
@@ -131,6 +180,18 @@ const approaches = new Map([
     landing: [[-2670.757,4083.705], [-2675.472,4078.557], [-2683.721,4086.417], [-2678.906,4091.470]] }],
   [18101, { landingEdge: lane,
     landing: [[-2690.522,4062.128], [-2694.022,4058.307], [-2701.279,4065.187], [-2697.715,4068.946]] }],
+  // 33 Jay. The listing's photos 38 and 39 distinguish the pale rear
+  // slabs from the brick drive. Follow drive 796, closing the grass gap
+  // up to the two doors. Estimate the patio edge in the 2023 aerial.
+  [4844, {
+    onCourt: onJayDrive,
+    axis: [.99244, .12274],
+    pavers: [
+      [[547.7,-4555.5], [544.3,-4555.6], [519.9,-4560.1], [519.2,-4553.5], [503.2,-4555.5],
+        [501.8,-4539.7], [509.163,-4538.071], [537.15,-4534.61], [541.1,-4536], [545.3,-4538.2]],
+    ],
+    patio: [[506.409,-4515.234], [488.496,-4517.449], [490.977,-4537.516], [508.891,-4535.301]],
+  }],
 ]);
 
 function approachFor(b) {
@@ -140,10 +201,22 @@ function approachFor(b) {
   if (entryFor(b)?.file === row + ".bin?v=" + version) return study;
 }
 
+// At 179 Prospect the usual street angle puts a tree in front of the
+// doorway. Look along the porch from the other side of the same street.
+export function houseStreetView(b, streets) {
+  if (current && b[4] === 5538 && b[2] === "BLDG" && entryFor(b)?.file === "5538.bin?v=f6a1c22f235f" &&
+      streets.trees?.[20699]?.join() === "30519,-29655,2.2")
+    return [3078, -2958, 3026, -2962, 20];
+}
+
 // Pemberton Street faces garages. On Sherman the nearer house hides
 // the row. Each view gives the eye, target and a street point reachable
 // from that court without cutting through another house.
 export function houseCourt(b, streets) {
+  // 31 Jay stands behind 33. Face it from their shared driveway.
+  // This house has a packed shape but no measured stair or paving.
+  if (current && b[4] === 4839 && b[0] === "578-35" && b[2] === "BLDG" && onJayDrive(streets))
+    return [526, -4548, 480, -4553, 566, -4542];
   const study = approachFor(b);
   if (study?.onCourt?.(streets)) return study.view;
 }
@@ -152,6 +225,13 @@ export function measuredApproach(b, homes) {
   const row = b[4], study = approachFor(b);
   if (!study) return;
   if (homes.paving.add(b, null, null, study) === false) return;
+  // A round shrub obscures most of the north basement sash at 59.
+  if (row === 18049) homes.shrubs.push(
+    [-5651.474,-6262.95,4.02,3.78], [-5651.382,-6260.231,1.24,1.06]);
+  // The small tree in the driveway photo hides the south bay. The
+  // lower clusters follow the 2021 vegetation returns beside the drive.
+  if (row === 4675) homes.shrubs.push(
+    [523.49,4974.86,3.46,5.45], [527.42,4975.92,6.4,10.54], [531.8,4977.19,4.74,7.26]);
   // The 2026 aerial shows one round bed in the middle of the court.
   // The lower group lies between the two outer steps in the snow view.
   if (row === 18096) homes.shrubs.push([-5706.5,-4190.1,4.43,2.56]);
@@ -165,13 +245,17 @@ export function measuredApproach(b, homes) {
 }
 
 export function houseSeats(byRow, active, terrain, site, seats) {
-  for (const [row, version, grades, surface = 0] of stairGrades) {
+  for (const [row, version, grades, surface = 0, closeOnly = false] of stairGrades) {
     const b = byRow.get(row);
-    if (!b || b[2] !== "BLDG" || seats?.has(b) || entryFor(b)?.file !== row + ".bin?v=" + version || !active(b)) continue;
+    if (!b || b[2] !== "BLDG" || seats?.has(b) || entryFor(b)?.file !== row + ".bin?v=" + version || !active(b, closeOnly)) continue;
     // A shared landing stays level. Split the small residual across the flights.
     const base = surface + grades.reduce((sum, [x, y, z]) => sum + terrain.elevationAt(x, y) - z, 0) / grades.length;
     const ordinary = site(b);
-    (seats ??= new Map()).set(b, { ...ordinary, base, bottom: Math.min(ordinary.bottom, base) });
+    const seat = { ...ordinary, base, bottom: Math.min(ordinary.bottom, base) };
+    // The open lattice, sill and treads at 33 Jay start below the survey
+    // origin. Only posts and risers at the low court need foundation fill.
+    if (row === 4844) seat.skirtLimit = -1.04;
+    (seats ??= new Map()).set(b, seat);
   }
   return seats;
 }
@@ -277,12 +361,16 @@ export function readDetail(data, entry, scale = index.scale) {
   for (let i = 0; i < corners.length; i++)
     if (corners[i] >= entry.vertices) throw Error("Bad house detail index");
   const point = i => [X + shape[i * 3] / scale, Y + shape[i * 3 + 1] / scale, shape[i * 3 + 2] / scale];
+  // In the 33 Hancock photo, the courses on the left continue through
+  // the change from warm gray to cool gray above the first floor.
+  const hancock = current && entry.id === "545-22" && entry.file === "5079.bin?v=8f6f873a8229";
   let n = 0;
   const groups = entry.groups.map(([kind, paint, count]) => {
     const indices = corners.subarray(n, n + count * 3);
     n += count * 3;
     return {
       kind, paint, indices,
+      boards: hancock && kind === "paint" && (paint === "#a59a90" || paint === "#bcc2bc"),
       get faces() {
         return Array.from({ length: count }, (_, i) =>
           [point(indices[3 * i]), point(indices[3 * i + 1]), point(indices[3 * i + 2])]);
@@ -374,8 +462,10 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
     }
   }
   for (const group of detail.groups) {
-    const { kind, paint, indices } = group;
-    const tint = surfaces[kind].tint, color = linear(paint);
+    const { boards, paint, indices } = group;
+    const kind = boards ? "wall" : group.kind;
+    const color = linear(paint);
+    const tint = boards ? paintOver(paint, surfaces.wall.batch.mat).toArray() : surfaces[kind].tint;
     if (kind === "paint") {
       for (let i = 0; i < indices.length; i++) {
         const p = 3 * indices[i];

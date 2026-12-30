@@ -10,7 +10,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-import apply, build, check, draft, drape, gate, gather, identity, made, model, pack, paint, shorthand, solve, survey
+import apply, build, check, draft, drape, gate, gather, identity, look, made, model, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -320,6 +320,27 @@ class Kit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 b.window(dict(p, box=[-0.4, 0.4, 10, 12]))
 
+    def test_octagonal_light_meets_the_flats_and_leaves_the_corners_intact(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="gable", wall=wall, at=4, style="octagonal",
+                     box=[-1.16, 1.16, 18, 20.52], **{"from": "photo"})
+            b.window(p)
+            self.assertEqual([m for _, m, _, _ in b.out], ["trim", "frame", "glass"])
+            hole = b.holes[0][1]
+            self.assertAlmostEqual(hole.volume(), 8 * np.tan(np.pi / 8) * 1 * 1.1 * .95, places=5)
+            def probe(u, z):
+                return b.on(wall, 4, u - .01, u + .01, -.21, -.11, z - .01, z + .01)
+            # The cut reaches the entire middle of each flat, beyond a round light.
+            for u, z in [(.37, 18.19), (-.37, 20.33), (.97, 19.64), (-.97, 18.88)]:
+                self.assertFalse((hole ^ probe(u, z)).is_empty())
+                self.assertFalse((b.out[1][3] ^ probe(u, z)).is_empty())
+            self.assertTrue((hole ^ probe(.81, 20.15)).is_empty())
+            self.assertTrue((b.out[1][3] ^ probe(0, 19.26)).is_empty())
+            with self.assertRaises(ValueError):
+                b.window(dict(p, box=[-.45, .45, 18, 20]))
+
     def test_arched_window_keeps_a_square_sill_and_a_curved_head(self):
         for wall in build.SIDE:
             b = build.Building.__new__(build.Building)
@@ -584,6 +605,24 @@ class Kit(unittest.TestCase):
             self.assertNotIn("photos", sparse)
             self.assertEqual(sparse["why"], ["almost no openings read"])
 
+    def test_comparison_keeps_photo_edges_and_render_aligned_across_camera_sizes(self):
+        def row(h, w):
+            image = np.arange(h * w * 3, dtype=np.uint8).reshape(h, w, 3)
+            return image, image[::-1], image[:, ::-1]
+
+        a, b = row(7, 9), row(4, 13)
+        np.testing.assert_array_equal(look.comparison([a]), np.hstack(a))
+        np.testing.assert_array_equal(look.comparison([a, a]), np.vstack([np.hstack(a)] * 2))
+        for first, second in ((a, b), (b, a)):
+            sheet = look.comparison([first, second])
+            self.assertEqual(sheet.shape, (11, 39, 3))
+            for y, group in ((0, first), (len(first[0]), second)):
+                for i, image in enumerate(group):
+                    h, w = image.shape[:2]
+                    x = 13 * i
+                    np.testing.assert_array_equal(sheet[y:y + h, x:x + w], image)
+                    self.assertTrue(np.all(sheet[y:y + h, x + w:x + 13] == 255))
+
     def test_drape_keeps_every_pixel_at_different_photo_aspects(self):
         widths = [96, 90, 90, 90, 97, 90, 90, 90]
         cells = [np.full((72, w, 3), i, np.uint8) for i, w in enumerate(widths)]
@@ -755,8 +794,9 @@ class Kit(unittest.TestCase):
     def test_preserve_measured_boxes_outside_the_straight_wall_frame(self):
         parts = [dict(type="window", name="gable", px=["front", 2, 2, 8, 9], turn=[0, 0, 80], measure_turn=True),
                  dict(type="window", name="light", px=["front", 1, 2, 5, 6], style="round"),
-                 dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched")]
-        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14]}
+                 dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched"),
+                 dict(type="window", name="vent", px=["front", 8, 3, 11, 6], style="octagonal")]
+        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14], "vent": [6, 8, 9, 11]}
         fitted, pixels, stats = solve.snap_opening_boxes(parts, boxes, {}, {}, {})
         self.assertEqual(fitted, boxes)
         self.assertEqual(pixels, {})

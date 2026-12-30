@@ -93,6 +93,20 @@ To propose another collection, add an entry with its web address, a credit and a
 
 Buildings and scripts change separately. Buildings can be submitted singly or in small batches. Leave script and instruction changes to their own pull request.
 
+### Screen prepared models for close views
+
+Choose individual rows after checking current drawings, parcel overlaps, pending work and the source photos. The optional command below needs the saved specs, corresponding shapes in Walk and trusted local work folders prepared with the same sources. The usual viewer libraries are needed on the first build. To try it, replace the example rows with your prepared ones.
+
+```sh
+python building-models/close_review.py 6732 6741 --resume
+```
+
+The command runs one rebuild at a time using `model.py rebuild --reuse`, then makes the review sheet, runs the rear-wall checks and estimates the packed size in memory. It refreshes generated files inside each work folder. It stops for different local readings, credits, frames or photos. Keep the folders private. A first build can download the two pinned viewer libraries. There are no City page or photo requests.
+
+Each line of JSON identifies a row and returns `inspect`, `hold` or `error`. The command exits with a nonzero status if any row needs attention. Compare the saved and current camera errors in pixels in `camera_px`. The measured counts include only placed, visible photo boxes. Pane counts include repetitions and estimates. The timing and gzip figures describe a local run. Full diagnostics and the private checkpoint are in `work/<row>/close-review.log` and `close-review.json`. Resume rechecks the photos and requires matching inputs, scripts and review files. Omit `--resume` to retest after changing your environment.
+
+An `inspect` row still needs [the visual checks](WORKFLOW.md), especially unmatched windows, secondary photos, basement lights, rear access and guesses on visible walls. Compare the actual Walk drawing before and after, including neighbors, step heights, fences, phone views, selection and Geometry. No command here adds a building to Walk or reserves a row.
+
 ### How each one was made
 
 ```json

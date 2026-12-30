@@ -11,8 +11,8 @@ Each file holds triangles (vertices as int16 at SCALE to the foot from the origi
 panes of glass (float32: x, y, bottom, outward normal x and y, width, height). A model
 with only blank walls has no panes. index.json lists the groups in triangle order.
 `footing` colors the wall that Walk extends below the model on a sloping lot.
-`siding` names the timber color when the textured walls are the upper
-clapboards and the smooth coat underneath is the larger part of the house.
+`siding` names the timber color when the clapboards share a house
+with a larger brick or stucco section.
 """
 
 import json, pickle, struct, sys
@@ -75,27 +75,78 @@ def pane(v, f, middle, outward=None):
     return [*(u * np.array([-n[1], n[0]]) + d * n), v[:, 2].min(), *n, np.ptp(along), np.ptp(v[:, 2])]
 
 
+def jay_grade(name, vertices):
+    """Meet the pavement at 33 Jay in Walk, leaving the survey and GLB alone."""
+    # The scanned walk is 1.83 ft above the patio. Walk's sidewalk is
+    # only about .09 ft higher. Keep the deck, garden steps and street
+    # landing fixed. Distribute the drop over all ten street risers.
+    landing, measured, drawn = 6.50, .68, -1.075
+    if name.startswith(("Jay tread ", "Jay riser ")) or name in ("Jay soffit", "Jay north stringer", "Jay south stringer"):
+        v = np.array(vertices, float)
+        v[:, 2] = landing + (v[:, 2] - landing) * ((landing - drawn) / (landing - measured))
+    elif name in ("Jay north post", "Jay south post", "Jay north rail", "Jay south rail"):
+        # Follow the new slope without stretching the handrail height.
+        v = np.array(vertices, float)
+        v[:, 2] += (measured - drawn) * np.clip((v[:, 0] + 16.43) / (9 * .684), -1, 0)
+    elif name.startswith(("east lift section ", "west lift section ")) or name in (
+        "garage lip", "concrete bed", "east reveal", "west reveal", "middle divider",
+        "garage surround start", "garage surround end",
+    ):
+        # The brick apron beside the garden sits higher in Walk. Keep
+        # all four panels above it, preserving both heads at 5.10 ft.
+        v = np.array(vertices, float)
+        v[:, 2] = 5.10 + (v[:, 2] - 5.10) * ((5.10 + .99) / (5.10 + 1.80))
+    else:
+        return vertices
+    return v
+
+
+def montgomery_grade(name, vertices):
+    """Keep 59 Montgomery's court stair fixed and meet Walk's higher rear lawn."""
+    # The two stair feet are about .08 ft apart in height in the scan.
+    # After the court is seated, the lawn at the bottom of the garden
+    # flight is +.34 in the model frame. Keep the back landing level.
+    landing, measured, lawn = 4.547, -.179, .34
+    if name == "garden flight":
+        v = np.array(vertices, float)
+        v[:, 2] = landing + (v[:, 2] - landing) * ((landing - lawn) / (landing - measured))
+    elif name in ("garden slant", "back newel"):
+        # Keep the handrail height as the bottom tread rises.
+        v = np.array(vertices, float)
+        v[:, 2] += (lawn - measured) * (6 / 7) * np.clip((4.916 - v[:, 1]) / (4.916 + .155), 0, 1)
+    else:
+        return vertices
+    return v
+
+
 def pack(row):
     saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
-    if made.load(d / "made.json").get("spec") != made.digest(json.dumps(saved["spec"], sort_keys=True).encode()):
+    digest = made.digest(json.dumps(saved["spec"], sort_keys=True).encode())
+    if made.load(d / "made.json").get("spec") != digest:
         sys.exit(f"Rebuild {row} with model.py rebuild first. Its work folder does not hold the saved model.")
     built = pickle.load(open(d / "parts.pkl", "rb"))
     look = json.loads((ROOT / "walk/house-models/index.json").read_text())["rows"].get(str(row))
     if not look:
         sys.exit(f"Walk does not draw row {row} from a saved model. Run walk.py first.")
     color = COLORS | built["colors"]
-    # One textured wall batch per house. The low stucco at the end of
-    # Porter Road has most of the volume. Keep the clapboards shared by
-    # the adjoining gables even here, with smooth paint below.
-    siding = look[1] == "stucco" and len(look) > 8 and any(
+    # Use the textured wall batch for clapboards even when another
+    # material has more area. Stucco keeps its smooth paint at Porter.
+    # The brick return at 149 Hamilton has a separate masonry batch.
+    siding = look[1] in ("stucco", "brick") and len(look) > 8 and any(
         kind == "wood" and paint == color["wood"] for kind, paint, _ in look[8]
     )
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
     normals = opening_normals(saved["spec"], saved["frame"])
+    jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
+    montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
     groups, panes = {}, []
     for name, material, _, v, f in built["parts"]:
         if material == "ground":
             continue
+        if jay:
+            v = jay_grade(name, v)
+        elif montgomery:
+            v = montgomery_grade(name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if material == "glass" and (flat := pane(v, f, middle, normals.get(name))):
             panes.append(flat)
