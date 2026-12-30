@@ -8,6 +8,7 @@ const tiles = new WeakMap();
 // all three corners, including long edges across the 55-foot grid. A
 // visible part of a triangle can lie on screen with no vertex in view.
 function rectangles(geometry) {
+  if (geometry.userData.waterTiles) return geometry.userData.waterTiles;
   if (tiles.has(geometry)) return tiles.get(geometry);
   const p = geometry.attributes.position, index = geometry.index;
   const n = index ? index.count : p.count, regions = new Map();
@@ -104,14 +105,18 @@ export function visibleWater(ground,camera,tier,seconds) {
       eyeVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
       updated=true;
     }
-    const view={mesh,height:0,left:1,right:-1,bottom:1,top:-1};
+    // A distant pond at a different elevation must not enlarge the crop
+    // or redirect a reflection on the nearest water.
+    const planes = new Map();
     for (const tile of rectangles(mesh.geometry)) {
-      if (eye.y<=tile.h+.08 || !project(tile,eyeVP.elements,view)) continue;
+      if (eye.y<=tile.h+.08) continue;
+      let view=planes.get(tile.h);
+      if (!view) planes.set(tile.h,view={mesh,height:tile.h,left:1,right:-1,bottom:1,top:-1});
+      if (!project(tile,eyeVP.elements,view)) continue;
       const dx=Math.max(0,tile.x0-eye.x,eye.x-tile.x1), dz=Math.max(0,tile.z0-eye.z,eye.z-tile.z1);
       const d=dx*dx+dz*dz;
       if (d<nearest) {
         nearest=d;
-        view.height=tile.h;
         selected=view;
       }
     }

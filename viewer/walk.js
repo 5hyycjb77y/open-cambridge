@@ -169,10 +169,12 @@ import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph,
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
+import { aerialRoof } from "./aerial-roof.mjs";
+import { roofLevels } from "./roof-levels.mjs";
 import { bostonSteps } from "./boston.mjs";
 import { neighborhood, neighborSteps } from "./neighbors.mjs";
 import { clear, haze } from "./river-haze.mjs";
-import { isCharles } from "./memorial-water.mjs";
+import { isCharles, setWaterSurvey } from "./memorial-water.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
@@ -1740,7 +1742,9 @@ function farCity(s) {
       range: flying ? droneRange() : streetRange(),
       settings: () => skylineStyle(state, terrain.enabled),
       onChange: () => { if (beyond.parent) dirty = true; },
+      roofProfileFor: (b, height) => !state.plain && roofLevels(b, height),
       heightOf: b => distantHeight(b, state, bankPeaks, terrain.enabled),
+      roofColorOf: b => state.textures && !state.plain ? aerialRoof(b) : undefined,
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
     }), () => true).catch(console.error);
   }
@@ -1762,7 +1766,11 @@ function farCity(s) {
 }
 const pads = {};
 const survey = (x, y) => {
-  const land = terrain.elevationAt(x, y);
+  let land = terrain.elevationAt(x, y);
+  // A fitted shoreline can lift the dry corners of a water cell. It
+  // isn't a bridge. Keep mapped decks, islands and dock boards intact.
+  const wet = terrain.waterAt?.(x, y) ?? land;
+  if (land !== wet && recovery?.open(x, y, !state.plain && state.districts)) land = wet;
   if (boston?.on(x, y)) {
     const ground = boston.groundAt(x, y);
     return neighbors.survey(x, y, { land: ground, water: ground, top: boston.topAt(x, y) });
@@ -2536,7 +2544,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
-  const drawnWater = summerPreview && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
+  const drawnWater = illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater,
+    summerPreview ? null : nextMats.solid.mat, terrain) : water;
   const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
   if (finish) {
     drawTactile(g, x, y);
@@ -2556,7 +2565,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     serviceFinish(g, x, y, innerWidth < 700, () => { dirty = true; });
   // Capture only the pavement meshes. The shared AO canvas still belongs
   // to the visible block until this one is ready to take its place.
-  const pavement = { children: g.children.slice(), userData: g.userData };
+  // Keep the water in the scene and mirror pass, outside the moving
+  // pavement clip and the worker's local height window.
+  const pavement = { children: g.children.filter(mesh => !mesh.geometry?.userData.waterTiles), userData: g.userData };
   if (fittings) g.add(fittings);
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
@@ -2615,6 +2626,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const context = {
     all: nearby, near: loaded ? [...loaded] : group, x, y, group: h,
     mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline,
+    roofProfileFor: state.plain ? undefined : roofLevels,
     modelFor(row) {
       const b = byRow.get(row);
       if (state.districts && drawnOnFootprint(b, districtStudy(b, terrain.enabled))) return;
@@ -2623,6 +2635,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       if (model || !state.memorial || !bankPeaks.has(row)) return model;
       return waterfrontProfile(records, byRow.get(row));
     },
+    roofColorOf: state.textures && !state.plain ? aerialRoof : undefined,
     displayColor(b, height) {
       const study = state.districts && districtStudy(b, terrain.enabled);
       // A color for one front must not cover the rest of the shell.
@@ -7236,6 +7249,7 @@ async function start() {
   onCampus = campusGate(P);
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
+  setWaterSurvey(water, streets.trees);
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
   if (new URLSearchParams(location.search).get("homes") !== "0") {
     clearYardDoors(inventory, shapeData, yards, streets.trees);

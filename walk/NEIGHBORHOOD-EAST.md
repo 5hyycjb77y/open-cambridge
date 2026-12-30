@@ -8,6 +8,24 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## The Antrim side of the Broadway lot
+
+### 5903 / 368-7 · [14 Antrim Street](../walk.html?light=day#F_763374_2960287~row-5903)
+
+Checked December 30, 2026. [Address point 35419](../data/addresses.csv) puts 14 Antrim on the rear dwelling on [lot 114-97](https://gis.cambridgema.gov/blockmaps/Block_114.pdf). The driveway serves a second house at 347–349 Broadway, row 5827. The two street photographs looking between 12 and 16 Antrim show a salmon gable farther away on Inman. Their sight lines miss this house.
+
+The [City’s comparison viewer](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) shows the change from blue siding and a small door hood in 2023 to a dark exterior with a pair of upstairs windows by the tree in 2024. Look down the drive, then turn toward the long edge of the roof. The steps run along one end of the wood deck. [Permit 235152](https://data.cambridgema.gov/resource/qu2z-8suj.json?$select=id,issue_date,full_address,status,isd_approved_description,location_of_deck,exterior_stairs,openings_or_doors,exterior_change&$where=id%3D%27235152%27) identifies the rear dwelling, a first-floor deck and exterior stairs. Its status alone cannot establish that construction is complete. Compare the [2023 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=763258,2960206,763494,2960442&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026 roof](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=763258,2960206,763494,2960442&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image). The two old stacks have disappeared. The two large roof lights beside the gable belong to 12 Antrim.
+
+The [illustration](../viewer/neighborhood-east-antrim.mjs) follows the two slopes in the [2021 laser scan](https://www.fisheries.noaa.gov/inport/item/69417). Each long wall steps in from the roof edge by about 1.3 ft. The projecting end stops under its own shallow roof. The door, lower windows screened by the deck, rail pattern, flashings and finishes are estimates. The single light at the south end follows the older view. Only the illustrated reach of yard tree 54493 changes. The close wall toward number 12 has no added windows.
+
+| Check | Result |
+| --- | --- |
+| Roof fit | The two main slopes use 866 building returns. I reserved every third 3 ft square in a staggered grid, then compared points at least 1.25 ft inside the original ring. Of 410 reserved returns, 408 lie under both roof surfaces. |
+| Absolute height difference | Median 1.29 to 0.10 ft and 95th percentile 7.47 to 5.89 ft from the previous Illustrated roof to this one. Some returns fall well below the roof, including at the walls. The largest remaining difference is 26.36 ft. |
+| Window placement | The five upstairs sashes, single lower sash and low divided light on the drive side average 0.81 intersection over union against marks on a front-facing view of the 2024 City scene. I used the same view to adjust those outlines. The shadows and distortion limit precision. |
+
+The City supplies a footprint and height for this building without a matched model. Geometry retains that extrusion. Switching the drawings off restores Walk’s earlier estimated gable.
+
 ## The rear courtyard on Elm Street
 
 ### 5753 / 456-14 · [139–141 Elm Street](../walk.html?light=day#F_764996_2960223~row-5753)

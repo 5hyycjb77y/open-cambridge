@@ -110,7 +110,7 @@ function drawRing(ring, height, emit, repeat) {
 }
 
 function finish(drawn) {
-  const material = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }));
+  const material = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), "wall", "skyline");
   material.defines = { USE_UV: "" };
   const shade = material.onBeforeCompile;
   material.customProgramCacheKey = () => "oc-far-city";
@@ -133,7 +133,7 @@ function finish(drawn) {
 
 // One shared set of materials per city, with an independent mesh for each tile.
 export function* farCitySteps({
-  buildings, trees = [], from, heightOf, colorOf, terrain, compact = false, summer = false, describeTree, group,
+  buildings, trees = [], from, heightOf, colorOf, roofColorOf, roofProfileFor, terrain, compact = false, summer = false, describeTree, group,
   range = Infinity, settings = () => 0, onChange = () => {},
 }) {
   // Leave at least one row for a view with only trees.
@@ -162,30 +162,36 @@ export function* farCitySteps({
   function* draw(tile, meshes) {
     // Simplify each outline once to size the buffers for this tile.
     const parts = [];
-    let edges = 0;
+    let edges = 0, extra = 0;
     for (const b of tile.buildings) {
-      for (const [outer] of b[3]) {
+      const height = heightOf(b) || (summer && fittedPeak(b, true)) || 12;
+      const profile = roofProfileFor?.(b, height);
+      if (profile) {
+        extra += profile.index.length;
+        parts.push({ b, height, profile, ring: b[3][0][0] });
+      } else for (const [outer] of b[3]) {
         const ring = simplify(outer);
         edges += ring.length / 2;
-        parts.push({ b, ring });
+        parts.push({ b, height, ring });
       }
       if (++count % 96 === 0) yield;
     }
     // Four wall corners and up to three roof vertices per edge.
     // Wall vertices are shared only within a face. Keep hard corners,
     // UV seams and every original triangle in the same order.
-    const capacity = 7 * edges;
-    const indices = capacity > 65535 ? new Uint32Array(9 * edges) : new Uint16Array(9 * edges);
+    const capacity = 7 * edges + extra;
+    const indices = capacity > 65535 ? new Uint32Array(9 * edges + extra) : new Uint16Array(9 * edges + extra);
     const points = new Float32Array(3 * capacity), normals = new Int8Array(4 * capacity);
     const tints = new Uint8Array(4 * capacity), panes = new Float32Array(2 * capacity), rows = new Float32Array(capacity);
     let used = 0, countIndex = 0;
     const repeat = (offset) => { indices[countIndex++] = used - offset; };
-    for (const { b, ring } of parts) {
+    for (const { b, ring, height, profile } of parts) {
       if (++count % 24 === 0) yield;
-      const height = heightOf(b) || (summer && fittedPeak(b, true)) || 12, wall = color.set(colorOf(b, height)), row = b[4];
-      const flat = flats[row % 4], pitched = pitches[row % 4];
+      const wall = color.set(colorOf(b, height)), row = b[4];
+      const finish = roofColorOf?.(b);
+      const flat = finish ?? flats[row % 4], pitched = finish ?? pitches[row % 4];
       const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
-      drawRing(ring, height, (x, y, z, normal, part, u, v) => {
+      const emit = (x, y, z, normal, part, u, v) => {
         const i = used++, j = 4 * i;
         indices[countIndex++] = i;
         points[3 * i] = x;
@@ -202,7 +208,9 @@ export function* farCitySteps({
         panes[2 * i] = u;
         panes[2 * i + 1] = v;
         rows[i] = row;
-      }, repeat);
+      };
+      if (profile) profile.draw(emit);
+      else drawRing(ring, height, emit, repeat);
     }
     if (used) {
       const g = new T.BufferGeometry();

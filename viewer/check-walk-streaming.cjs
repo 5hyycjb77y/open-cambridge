@@ -53,7 +53,7 @@ async function delayedCourt(browser, link, tile, id) {
       .evaluateAll(labels => labels.map(label => label.nextElementSibling.textContent));
     assert.ok(ids.includes(id), link + " selected " + ids.join(", "));
     assert.deepEqual(errors, []);
-    console.log(link, "selected", id, "with delayed house tile");
+    console.log(link, "selected", id, tile ? "with delayed house tile" : "through the courtyard");
   } finally { await page.close(); }
 }
 
@@ -168,6 +168,9 @@ async function timeCentral(browser) {
       // The two houses behind the street row share a tile and an L-shaped drive.
       await delayedCourt(browser, "#F_757412_2967765~row-18067", "-2_1", "77-7");
       await delayedCourt(browser, "#F_757412_2967765~row-18068", "-2_1", "77-86");
+      await delayedCourt(browser, "#F_757564_2967688~row-18071", "-2_1", "84-1");
+      // At 14 Antrim the canopy can hide the entrance even if the card opens.
+      await delayedCourt(browser, "#F_763374_2960287~row-5903", null, "368-7");
       return;
     }
     for (const sample of samples) await fixedView(browser, ...sample);

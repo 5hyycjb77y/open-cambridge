@@ -6,7 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { Box3, Group, MeshBasicMaterial, Ray, Triangle, Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, fitCogswellBed, houseCourt, houseSeats, isMeasured, measuredApproach, readDetail } from "./house-details.mjs";
+import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, fitCogswellBed, houseCourt, houseSeats, houseStreetView, isMeasured, measuredApproach, readDetail } from "./house-details.mjs";
 import { createNavigator } from "./navigation.mjs";
 import { courtFoot, createWalls, rejoin } from "./roam.mjs";
 import { insidePolygon } from "./footprint.mjs";
@@ -45,6 +45,36 @@ const sample = (() => {
     vertices: 7, panes: 1, footing: "#8b877d", groups: [["paint", "#777777", 1], ["wall", "#aabbcc", 2]] };
   return { data: data.buffer, entry };
 })();
+
+test("compact details preserve the same signed positions, winding, groups and glass on repeated reads", () => {
+  // Fixed output of test_compact_walk_layout. Both arrays need two bytes of padding.
+  const data = new ArrayBuffer(64 + 28), bytes = new Uint8Array(data);
+  bytes.set(Buffer.from("00000000a8005800a00060202000000008005c000000000000fd0002000f00f003030000000700f900000000" +
+    "000101fe0201010101000000ff00000000000000", "hex"));
+  bytes.set(new Uint8Array(sample.data, sample.data.byteLength - 28), 64);
+  const entry = { ...sample.entry, layout: "delta16", bytes: data.byteLength };
+  const expected = readDetail(sample.data, sample.entry);
+  const original = bytes.slice();
+  for (let i = 0; i < 2; i++) {
+    const detail = readDetail(data, entry);
+    assert.deepEqual(detail.shape, expected.shape);
+    assert.deepEqual(detail.panes, expected.panes);
+    assert.deepEqual(detail.groups.map(g => g.faces), expected.groups.map(g => g.faces));
+    assert.ok(detail.groups.every(g => g.indices instanceof Uint16Array));
+    assert.deepEqual(bytes, original);
+  }
+  assert.throws(() => readDetail(data, { ...entry, layout: "other" }), /layout/);
+  assert.throws(() => readDetail(data, { ...entry, vertices: 65537 }), /vertices/);
+  assert.throws(() => readDetail(data, { ...entry, panes: 0 }), /Bad house detail/);
+  assert.throws(() => readDetail(data.slice(0, -1), entry), /Incomplete/);
+  for (const offset of [42, 63]) {
+    const bad = bytes.slice();
+    bad[offset] = 1;
+    assert.throws(() => readDetail(bad.buffer, entry), /padding/);
+  }
+  bytes[44] = entry.vertices;
+  assert.throws(() => readDetail(data, entry), /index/);
+});
 
 test("Every measured house is complete and sits on its packed shape", () => {
   assert.deepEqual(readdirSync(new URL("walk/house-details/", root)).sort(), [...rows.map(([r]) => r + ".bin"), "index.json"].sort());
@@ -409,6 +439,61 @@ test("Cogswell openings follow the four setbacks and the paths meet the sheltere
     assert.equal(off.kind, undefined);
     assert.deepEqual(off.shrubs, []);
   }
+});
+
+test("18 Cogswell keeps its own half of the entrance and the bay on the opposite side", async () => {
+  const { streets, P, B } = await localCity();
+  const b = B.find(b => b[4] === 18071), d = readDetail(bytes(18071), index.rows[18071]);
+  const { frame, spec, gate } = JSON.parse(readFileSync(new URL("building-models/specs/18071.json", root)));
+  assert.equal(b[0], "84-1");
+  assert.equal(gate.pass, true);
+  assert.equal(d.panes.length, 13);
+  const bay = spec.parts.find(p => p.name === "canted bay");
+  const stair = spec.parts.find(p => p.name === "stone flight");
+  assert.ok(stair.span[1] < Math.min(...bay.area.map(p => p[1])));
+  const [x, y, tx, ty] = houseStreetView(b, streets);
+  const nav = createNavigator(streets.paths), road = nav.nearest(x, y);
+  assert.equal(nav.sample(road).name, "Cogswell Ave");
+  assert.ok(road.dist < .1);
+  assert.ok(b[3].some(poly => insidePolygon(poly, tx*10, ty*10)));
+  assert.equal(createWalls(B.filter(other => other !== b)).reach(x, y, tx-x, ty-y), 1);
+  assert.equal(houseStreetView(b, { ...streets, trees: [] }), undefined);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const seat = houseSeats(new Map([[18071, b]]), () => true, terrain, () => ({ bottom: 0 })).get(b);
+  const vertices = d.groups.flatMap(g => g.faces.flat());
+  function approach(data, building = b) {
+    const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+    const paving = paths(data, P, new Group(), material, x, y, 130);
+    const shrubs = [];
+    let pad;
+    measuredApproach(building, { shrubs, paving: { add(...args) {
+      pad = args[3].patio;
+      return paving.add(...args);
+    } } });
+    return { pad, shrubs, types: paving.finish()?.geometry.attributes.pavingType.array };
+  }
+  const { pad, shrubs, types } = approach(streets);
+  assert.deepEqual([...types], Array(pad.length).fill(1));
+  assert.equal(shrubs.length, 3);
+  for (const [u, z] of shrubs) assert.ok(!insidePolygon([pad.flat()], u, -z));
+  assert.ok(pad.some(([u, v]) => insidePolygon(streets.walks[1146], u*10, v*10)));
+  const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const toe = stair.at - stair.run * (stair.count - 1);
+  for (const side of stair.span) {
+    const X = d.X + toe*c - side*s, Y = d.Y + toe*s + side*c;
+    assert.ok(insidePolygon([pad.flat()], X, Y));
+    const edge = vertices.filter(([u, v]) => Math.hypot(u-X, v-Y) < .012);
+    const rise = seat.base + Math.max(...edge.map(p => p[2])) - terrain.elevationAt(X, Y) - pathHeight;
+    assert.ok(rise > .48 && rise < .68, String(rise));
+  }
+  for (const changed of [{ ...streets, perimeters: {} }, { ...streets, walks: [] }]) {
+    assert.equal(houseStreetView(b, changed), undefined);
+    const stale = approach(changed);
+    assert.deepEqual(stale.shrubs, []);
+    assert.equal(stale.types, undefined);
+  }
+  assert.equal(approach(streets, ["other", ...b.slice(1)]).types, undefined);
 });
 
 test("The court views face their own footprints and can return to the street", async () => {

@@ -71,6 +71,8 @@ const stairGrades = [
   // stair meets the higher Illustrated lawn separately in walk_details.py.
   [18049, "f3145c0a3e05", [[-5651.232, 6256.817, -.095]], pathHeight],
   ...cogswell,
+  // 18 Cogswell. The left half of the stone flight faces the fence gap.
+  [18071, "4745c8274b38", [[-3464.192, 4713.881, 1.085]], pathHeight],
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -125,6 +127,23 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // The red doors share a stair rail. Draw only the walk from 18 to the
+  // existing opening between the two chain-link runs. Estimate the bend
+  // behind the car in the photo. Keep the street approach.
+  [18071, {
+    onCourt: streets => {
+      const fences = streets.perimeters?.fences;
+      const walk = streets.walks?.[1146]?.[0];
+      return walk?.slice(-2).join() === "-33814,48389" && walk.slice(0, 2).join() === "-34825,47129" &&
+        fences?.find(([id]) => id === 11226)?.[3]?.join() === "-34759,47201,-34548,47468" &&
+        fences.find(([id]) => id === 11227)?.[3]?.join() === "-34609,46654,-34977,46926,-34786,47167";
+    },
+    axis: [.79143, -.61126],
+    pavers: [],
+    patio: [[-3462.104,4716.234], [-3465.941,4711.266], [-3467.896,4712.776],
+      [-3477.855,4716.551], [-3478.824,4717.512], [-3476.816,4720.083],
+      [-3475.75,4719.424], [-3464.193,4717.848]],
+  }],
   // The street gable at 55 hides 59. Keep the view inside the shared
   // drive. The short pavement at the foot of the side stair continues
   // from its surveyed edge to the curb in the court photo.
@@ -247,6 +266,10 @@ function approachFor(b) {
 // At 179 Prospect the usual street angle puts a tree in front of the
 // doorway. Look along the porch from the other side of the same street.
 export function houseStreetView(b, streets) {
+  // From the lot centre a click on the paired stairs selects 20.
+  // Look past the street tree at 18's half of the landing from Cogswell.
+  if (b[4] === 18071 && approachFor(b)?.onCourt(streets) && streets.trees?.[2426]?.join() === "-34764,47270,24")
+    return [-3512.138, 4707.639, -3456.883, 4712.660, 20];
   if (current && b[4] === 5538 && b[2] === "BLDG" && entryFor(b)?.file === "5538.bin?v=f6a1c22f235f" &&
       streets.trees?.[20699]?.join() === "30519,-29655,2.2")
     return [3078, -2958, 3026, -2962, 20];
@@ -290,6 +313,10 @@ export function measuredApproach(b, homes) {
   const row = b[4], study = approachFor(b);
   if (!study) return;
   if (homes.paving.add(b, null, null, study) === false) return;
+  // The photograph only shows part of the bay through the shrubs. The
+  // low returns put three clumps between it and the street tree.
+  if (row === 18071) homes.shrubs.push(
+    [-3465.353,-4725.671,4.82,7.04], [-3461.966,-4726.391,5.39,9.18], [-3459.126,-4728.645,4.73,8.64]);
   // A round shrub obscures most of the north basement sash at 59.
   if (row === 18049) homes.shrubs.push(
     [-5651.474,-6262.95,4.02,3.78], [-5651.382,-6260.231,1.24,1.06]);
@@ -438,15 +465,40 @@ const photoFinishes = new Map([
   ["6527.bin?v=30591b9f867a", ["366-25", { "#c49f75": "cedar" }]],
 ]);
 
+// The compact layout stores x, y and z separately, then corner indices.
+// Each section has a run of low bytes followed by its high bytes. Reset
+// the sum per axis and use 16-bit wraparound, including for negative steps.
+function readDeltas(bytes, offset, target, stride) {
+  const length = target.length;
+  let i = offset;
+  for (let axis = 0; axis < stride; axis++) {
+    let sum = 0;
+    for (let j = axis; j < length; j += stride, i++) {
+      sum = (sum + bytes[i] + (bytes[i + length] << 8)) & 65535;
+      target[j] = sum;
+    }
+  }
+  return target;
+}
+
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
-  const shape = new Int16Array(data, 0, entry.vertices * 3);
-  let at = Math.ceil(shape.byteLength / 4) * 4;
+  const compact = entry.layout === "delta16";
+  if (entry.layout !== undefined && !compact) throw Error("Unknown house detail layout");
+  if (compact && entry.vertices > 65536) throw Error("Too many vertices for delta16");
   const triangles = entry.groups.reduce((n, g) => n + g[2], 0);
-  const corners = new Uint32Array(data, at, triangles * 3);
-  at += corners.byteLength;
+  const bytes = new Uint8Array(data), align = n => Math.ceil(n / 4) * 4;
+  const start = align(entry.vertices * 6);
+  const end = start + triangles * (compact ? 6 : 12);
+  const at = align(end);
+  if (at + entry.panes * 28 !== data.byteLength) throw Error("Bad house detail");
+  for (let i = entry.vertices * 6; i < start; i++) if (bytes[i]) throw Error("Bad house detail padding");
+  for (let i = end; i < at; i++) if (bytes[i]) throw Error("Bad house detail padding");
+  const shape = compact ? readDeltas(bytes, 0, new Int16Array(entry.vertices * 3), 3)
+    : new Int16Array(data, 0, entry.vertices * 3);
+  const corners = compact ? readDeltas(bytes, start, new Uint16Array(triangles * 3), 1)
+    : new Uint32Array(data, start, triangles * 3);
   const glass = new Float32Array(data, at, entry.panes * 7);
-  if (at + glass.byteLength !== data.byteLength) throw Error("Bad house detail");
   const [X, Y] = entry.origin;
   // Keep the indexed source. On a block of measured houses hundreds of
   // thousands of triangles used to retain three separate JS points each.
