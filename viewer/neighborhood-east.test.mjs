@@ -69,7 +69,7 @@ function trace(row, dist = 35, mobile = false, grade) {
   return actions;
 }
 
-test("Illustrated courtyard houses use independent copies of the surveyed shells", () => {
+test("Illustrated court buildings use independent copies of the surveyed shells", () => {
   for (const [n, id, w] of [
     [4256, "665-18", 19.45], [4290, "665-10", 24.31], [4299, "665-9", 22.92],
     [1169, "307-1", 18.157],
@@ -77,6 +77,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     [5634, "466-4", 28.019],
     [4132, "684-8", 11.851], [4152, "684-14", 20.28], [4172, "684-25", 15.218],
     [4298, "676-15", 21.3], [3860, "711-32", 9.897],
+    [1275, "267-30", 12.364],
     [3778, "719-17", 13.13],
     [3870, "710-16", 19.55], [5764, "471-11", 25.36], [4340, "675-13", 14.939],
     [4078, "697-7", 14.165], [4089, "693-22", 40.54], [4106, "692-18", 20.26],
@@ -141,6 +142,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [4132, sites.get(4132).study.courtView],
     [4152, sites.get(4152).study.courtView], [4172, sites.get(4172).study.courtView],
     [4298, sites.get(4298).study.courtView], [3860, sites.get(3860).study.courtView],
+    [1275, sites.get(1275).study.courtView],
     [3778, sites.get(3778).study.courtView],
     [4078, sites.get(4078).study.courtView],
     [4089, sites.get(4089).study.courtView],
@@ -556,6 +558,57 @@ test("The courtyard gables on Elm and Rice keep their measured pitches and disti
   assert.match(exteriorSource(993, sites.get(993).study).url, /17464/);
   assert.match(exteriorSource(3049, sites.get(3049).study).url, /68734/);
   for (const row of [7487, 7552, 7572, 7585, 13107, 13113, 13123]) assert.ok(!sites.has(row));
+});
+
+test("Corcoran Park has a skew ridge and a continuous cross-gable over the center bay", () => {
+  const { b, study, display, roof, frames } = sites.get(1275);
+  assert.deepEqual(b[5], [[10350, 100]]);
+  assert.equal(b.address, "18 Cushing Court");
+  assert.equal(study.address, "13 Corcoran Lane");
+  assert.match(exteriorSource(1275, study).url, /corcoran-park-modernization/);
+  for (const n of [1279, 8403, 8579, 8665]) assert.ok(!sites.has(n));
+  closedShell(display);
+  const { X, Y, u, v } = frames.find(f => Math.abs(f.w - 13.327) < .01);
+  const height = (s, t) => Math.max(...roof.map(p => roofHeight(X + u*s - v*t, Y + v*s + u*t, p)));
+  // The rear wall is diagonal. Its right end runs down much farther.
+  for (const [s, t, target] of [
+    [6, 1, 12.4], [19.42, .1, 19.27], [33, 1, 12.24],
+    [19.18, 11.94, 19.42], [3, 19, 14.79], [38, 29.8, 7.89],
+  ]) assert.ok(Math.abs(height(s, t) - target) < .08, [s, t, height(s, t)]);
+  // No vertical step between the slopes at the short ridge.
+  for (const t of [.25, 3, 7.5, 11]) {
+    const s = 19.18 + (11.942 - t) * .02318;
+    assert.ok(Math.abs(height(s + .02, t) - height(s - .02, t)) < .005);
+  }
+});
+
+test("Three overhead doors sit on one apron adjoining walk 1402, without house glazing", () => {
+  const { b } = sites.get(1275);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const grade = (x, y) => terrain.elevationAt(x, y) - base;
+  const [a, d] = unpack(streets.walks[1402][0]);
+  for (const near of [trace(1275, 35, false, grade), trace(1275, 120, true, grade)]) {
+    assert.equal(near.glass.length + near.clearGlass.length, 0);
+    const doors = near.box.filter(g => g.args[6] === 0xe4e6e7);
+    assert.deepEqual(doors.map(g => g.args[3]).sort((a,b) => a-b), [9.723, 9.776, 10.048]);
+    assert.deepEqual(near.sign.map(g => g.args[5]), ["CORCORAN", "PARK"]);
+    assert.ok(near.sign.every(g => g.f.front && g.f === doors[0].f));
+    assert.equal(near.box.filter(g => g.args[6] === 0x7a95aa).length, 1);
+    const [{ f, args: [slab] }] = near.apron;
+    for (const [s, t] of slab.slice(2)) {
+      const x = f.X + f.u*s + f.v*t, y = f.Y + f.v*s - f.u*t;
+      assert.ok(Math.abs(x - a[0] - (y-a[1]) * (d[0]-a[0]) / (d[1]-a[1])) < .03);
+    }
+    for (const { f: bay, args: [x, h, , w, tall] } of doors) {
+      assert.ok(Math.abs(h - bay.rise(x, .63) - .489) < .001);
+      assert.ok(h + tall > 7.9 && h + tall < 8.1);
+      for (const edge of [x - w/2, x + w/2]) {
+        const s = (bay.X - f.X)*f.u + (bay.Y - f.Y)*f.v + edge;
+        assert.ok(inside(s, .6, slab) && inside(s, 8.4, slab));
+      }
+    }
+  }
 });
 
 test("The three Rollins Court gables share a building, with two recesses and six open garden decks", () => {
