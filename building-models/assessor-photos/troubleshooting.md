@@ -18,6 +18,12 @@
 | `would have contacted a City website` | Only `--from-city` may do that. Update to the latest `main` and try again |
 | A download error | The photo site or laser archive may be down. Run `check_setup.py`, then try again later |
 
+## Before building
+
+| Message | What to do |
+| --- | --- |
+| `Only 0 roof returns` | The laser scan of spring 2021 has no building here. Skip the row. `scan.py` finds these before you prepare them |
+
 ## Building
 
 | Message | What to do |

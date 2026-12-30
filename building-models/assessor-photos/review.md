@@ -49,7 +49,7 @@ The reviewer can be wrong too. Check each finding against the photo and laser be
 | The camera is at an unlikely height | Outside 1 to 12 ft above the ground |
 | The outline doesn't match the photo | Score under 0.58 |
 | Window boxes don't sit on edges in the photo | Score under 0.60, or 0.65 for a steep view |
-| The roof misses the laser | Middle error over 0.5 ft, or under 90% covered |
+| The roof misses the laser | Middle error over 0.5 ft, or under 90% covered. "Covered" is the share of the roof the laser saw that the model has something under. A part the laser never saw doesn't count against it |
 | A door has an unlikely size, or its sill is high with nothing under it | See the message |
 
 You can accept a warning only if you can explain why it's harmless. Write the reason in `unresolved`. The roof limits have no exceptions: don't save a model that misses them.
@@ -72,7 +72,8 @@ Do these in order.
    ```
 
 4. **Keep your own camera.** The kit adjusts the camera to edges in the photo. The summary shows the corners before and after. **A better outline score can come with a worse camera**, so compare the roof ridge and both ends of the building. If your marks are right and the overlay got worse, add `"align": false` to the reading.
-5. **Keep a window box.** The kit moves boxes to nearby edges. If it moved a good one, add `"snap": false` to that entry in `openings`.
+5. **Keep a window box.** The kit moves boxes to nearby edges. If it moved a good one, add `"snap": false` to that entry in `openings`. The gate may then stop with `window boxes do not sit on edges in the photo`, above all where glare or shadow hides the trim. If the glass lines up in `compare.png`, keep your box and give the reason in `unresolved`.
+6. **Check both ends of each wall edge.** The gate can pass with a wall corner right at the bottom and a foot off at the top. If they disagree, the eave is probably deeper than you assumed. Compare the outline with where the laser roof ends.
 
 Don't change a mark only to clear a warning, and don't use positions from your own earlier result as new marks.
 
@@ -88,7 +89,7 @@ Add `--photo photo-1` to `photo.py` if you read the second photo.
 | Does a part sit right on the photo? | `photo.py DIR zoom "front A door*"` |
 | How big is this opening on that wing or bay? | `photo.py DIR wall "A" U0,V0,U1,V1` |
 | Which roof surfaces are off? | `laser.py DIR score` |
-| What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1` |
+| What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1`, as four separate numbers, after the first build |
 | Is a porch or bay roof missing? | `low_roofs.py DIR` |
 | Where are the corners, in feet? | `assessor-photos/tools/corners.py ROW` |
 | Where did the windows end up, as marks for a second photo? | `assessor-photos/tools/corners.py ROW --windows` |

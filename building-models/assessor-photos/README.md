@@ -41,7 +41,7 @@ Claude Code finds the three skills here by itself when it starts in this folder.
 | --- | --- | --- |
 | Model one building | [model-from-photo](.claude/skills/model-from-photo/SKILL.md) | [agents/modeler.md](agents/modeler.md) |
 | Review a finished model | [review-model](.claude/skills/review-model/SKILL.md) | [agents/reviewer.md](agents/reviewer.md) |
-| Run a batch | [run-model-batch](.claude/skills/run-model-batch/SKILL.md) | [agents/matcher.md](agents/matcher.md) checks photos first |
+| Run a batch | [run-model-batch](.claude/skills/run-model-batch/SKILL.md) | [agents/matcher.md](agents/matcher.md) checks photos first. [agents/fixer.md](agents/fixer.md) fixes what a reviewer found |
 
 ## How it works
 

@@ -116,6 +116,34 @@ class Guide(unittest.TestCase):
                 prepare.fetch_city(1, "1-1", None, {})
             self.assertEqual(len(asked), 5)
 
+    def test_scan_measures_the_share_with_a_roof(self):
+        from unittest import mock
+
+        import gather
+        import numpy as np
+        import scan
+        from shapely.geometry import box
+
+        outline = box(0, 0, 60, 30)
+        layer = mock.Mock()
+        layer.shape.return_value = outline
+        layer.iterShapeRecords.return_value = []
+
+        xs, ys = (v.ravel() for v in np.meshgrid(np.arange(-15, 75, 1.0), np.arange(-15, 45, 1.0)))
+        half = (xs > 0) & (xs < 30) & (ys > 0) & (ys < 44)
+        points = np.c_[xs, ys, np.where(half, 125.0, 100.0), np.where(half, 6, 2), np.ones(len(xs))]
+        with mock.patch.object(gather, "layer", lambda *_: layer), mock.patch.object(gather, "lidar", lambda _: points):
+            m = scan.measure(1)
+        self.assertAlmostEqual(m["share"], 0.5, delta=0.05)
+        self.assertAlmostEqual(m["bare"], 0.5, delta=0.05)
+        self.assertEqual(m["middle"], 25.0)
+        self.assertGreater(m["past_sqft"], 200)
+        self.assertEqual(scan.verdict(m, ""), "PARTLY")
+        self.assertEqual(scan.verdict({**m, "share": 1}, ""), "CHANGED?")
+        self.assertEqual(scan.verdict({**m, "share": 1, "past_sqft": 0}, ""), "ok")
+        self.assertEqual(scan.verdict({**m, "share": 1, "past_sqft": 0}, "2024"), "CHANGED?")
+        self.assertEqual(scan.verdict({**m, "returns": 5}, ""), "NO ROOF")
+
     def test_clean_keeps_what_it_says(self):
         import contextlib
         import io

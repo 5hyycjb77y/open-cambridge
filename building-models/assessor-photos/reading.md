@@ -81,6 +81,8 @@ that each mark's name matches its place on the plan. Cars, trees and neighboring
 - **A mark can be 10 px off. Its name can't be wrong.** Leave out any corner you aren't sure of, above all at the back.
 - **Always look for a corner at ground level.** It keeps doors and steps at the right height. `.venv/bin/python building-models/assessor-photos/tools/corners.py <row>` prints a ready-made mark for the foot of each wall corner. Put in the pixel where the wall meets the ground, not the bottom of the siding, which can be a foot or two higher.
 - **Mark the roof edge, not the wall.** The outline on the plan follows the edge of the roof, so a corner's dot is out at the eave. `edges` are the opposite: they follow the wall, and the kit moves them in under the eave for you.
+- **The laser roof can run 1 to 2 ft past the outline.** The plan shows both. Where they differ, mark the eave where the laser has it, as `[x, y, X, Y, Z]`.
+- **For an upper floor that overhangs the lower one**, `set` the main mass to start at the overhang with `base`, and add a second mass, set back, for the ground floor. Walls above a `base` get no automatic windows, so add guessed ones yourself.
 - **For small windows stacked in one frame**, give each its own box in a separate entry with `"style": "casement", "trim": "none", "snap": false`. The usual trim would shrink the glass.
 - **Write `notes` and `unresolved` as lists of sentences.** Put the photo's date in `notes`, or say that it's unknown.
 - **Keep what the laser measured**, such as a chimney or dormer the photo hides.
