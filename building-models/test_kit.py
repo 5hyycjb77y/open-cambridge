@@ -1748,6 +1748,29 @@ class Kit(unittest.TestCase):
         for name in ("entry step lower", "entry step upper", "entry door"):
             self.assertIs(laurel_grade(name, edges), edges)
 
+    def test_ellery_grade_keeps_the_court_and_matches_the_garden_rail(self):
+        from walk_details import ellery_grade
+
+        site = (5644, "453-11", "a2b044992143")
+        edges = np.column_stack([-2.373 + .931 * np.arange(6), np.full(6, 19.941),
+                                 np.linspace(4.117, .418, 7)[:-1]])
+        original = edges.copy()
+        steps = ellery_grade(site, "garden stair", edges)
+        np.testing.assert_array_equal(edges, original)
+        np.testing.assert_array_equal(steps[:, :2], original[:, :2])
+        np.testing.assert_allclose(steps[:, 2], np.linspace(4.117, .646, 7)[:-1])
+        rail = np.array([[x, 19.779, z + h] for x, z in ((-2.511, 4.09), (2.173, 1.043))
+                         for h in (.30, 3.058)])
+        delta = ellery_grade(site, "garden handrail", rail) - rail
+        np.testing.assert_array_equal(delta[:, :2], 0)
+        np.testing.assert_allclose(delta[:, 2], [0, 0, .19, .19])
+        self.assertAlmostEqual(delta[2, 2], steps[-1, 2] - edges[-1, 2])
+        for name in ("court steps", "north edge", "north platform"):
+            self.assertIs(ellery_grade(site, name, edges), edges)
+        for other in ((5644, "453-11", "later"), (5644, "other", site[2]), (5645, *site[1:])):
+            self.assertIs(ellery_grade(other, "garden stair", edges), edges)
+            self.assertIs(ellery_grade(other, "garden handrail", rail), rail)
+
     def test_putnam_garden_flight_keeps_the_landing_and_run(self):
         from walk_details import putnam_grade
 

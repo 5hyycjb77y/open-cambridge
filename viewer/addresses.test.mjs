@@ -2,7 +2,7 @@ import { gunzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addressesByLot, addressList, createSearch, splitAddress } from "./addresses.mjs";
+import { addressesByLot, addressList, buildingAddressList, createSearch, splitAddress } from "./addresses.mjs";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
 const { P, B } = read("sites.dat");
@@ -107,6 +107,20 @@ test("a lot lists every City address once, in order", () => {
   assert.match(addressList(["1 A St", "3 A St"], "1 A St", same), />1 other address</);
   assert.match(addressList(["1 A St", "3 A St", "5 A St"], "1 A St", same), />2 other addresses</);
   assert.match(addressList(["1 A St", "3 A St"], "", same), />2 addresses</);
+});
+
+test("a building card counts a named pair only when both addresses are present", () => {
+  const doors = addressesByLot(addresses).get("F_763527_2960410");
+  const title = "2 and 3 Farrell Way", same = s => s;
+  const rest = ["1 Farrell Way", "73 Inman St"];
+  assert.deepEqual(doors, [rest[0], "2 Farrell Way", "3 Farrell Way", rest[1]]);
+  assert.equal(buildingAddressList(doors, title, same), addressList(rest, title, same));
+  assert.equal(buildingAddressList(doors.slice(1, 3), title, same), "");
+  for (const caption of ["2-3 Farrell Way", "2 Farrell Way", "2 and 3 Farrell St", "2 and 3 Farrell Way"]) {
+    const partial = doors.slice(0, 2);
+    assert.equal(buildingAddressList(partial, caption, same), addressList(partial, caption, same));
+    if (caption !== title) assert.equal(buildingAddressList(doors, caption, same), addressList(doors, caption, same));
+  }
 });
 
 test("a missing number lists its neighbors, then one missing or added digit", () => {
