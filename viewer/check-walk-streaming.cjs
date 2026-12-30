@@ -57,6 +57,36 @@ async function delayedCourt(browser, link, tile, id) {
   } finally { await page.close(); }
 }
 
+async function buildingCard(browser) {
+  const lot = "F_750059_2962228", link = "#" + lot + "~row-18019";
+  const { page, errors } = await open(browser, "&cars=0&buses=0" + link, "reduce");
+  try {
+    const card = page.locator("#detail"), tools = card.locator(".lotTools a");
+    await card.locator("#permits").getByText("Permit details").first().waitFor();
+    // The rear house fills the screen behind the parcel link on a phone.
+    // Select it exactly where the link will appear under the fingertip.
+    const box = await tools.boundingBox();
+    assert.ok(box);
+    const x = box.x + box.width * 0.6, y = box.y + box.height / 2;
+    const destination = new URL("lots/#" + lot, base).href;
+    await page.locator("#close")[phone ? "tap" : "click"]();
+    await card.waitFor({ state: "hidden" });
+    await page.waitForFunction(() => !document.querySelector("#scene").hasAttribute("aria-busy"));
+    if (phone) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(viewport.width / 2, viewport.height / 2);
+    // Allow a browser-generated click after the pointer release.
+    await page.waitForTimeout(450);
+    assert.equal(new URL(page.url()).hash, link, "Selecting the house must stay in Walk");
+    assert.ok(await tools.isVisible());
+    assert.deepEqual(errors, []);
+    // A fresh gesture on the card itself should follow the link.
+    if (phone) await page.touchscreen.tap(x, y);
+    else await tools.click();
+    await page.waitForURL(destination, { waitUntil: "commit", timeout: 5000 });
+    console.log(link, "opened its card and followed the lot link on a second gesture");
+  } finally { await page.close(); }
+}
+
 async function fixedView(browser, street, point, delayTrees) {
   // Each first-person tap moves 28 ft immediately. In third person the
   // character jogs to the target and queues at most four such steps.
@@ -162,6 +192,10 @@ async function timeCentral(browser) {
   console.log(phone ? "Phone • 390 × 844, 3×, touch" : "Desktop • 1280 × 800");
   const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   try {
+    if (process.argv.includes("--cards")) {
+      await buildingCard(browser);
+      return;
+    }
     if (process.argv.includes("--courts")) {
       // The street approach can face a neighboring house before the rear model loads.
       await delayedCourt(browser, "#F_762767_2956238~row-3918", "0_-3", "707-2");

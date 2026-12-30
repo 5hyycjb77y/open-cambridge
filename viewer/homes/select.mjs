@@ -23,6 +23,7 @@ import cityWalls from "./city-walls.json" with { type: "json" };
 import reserved from "./reserved.json" with { type: "json" };
 import neighborWalls from "./neighbor-walls.json" with { type: "json" };
 import reviewed from "./evidence/neighbors.json" with { type:"json" };
+import shared from "./evidence/shared-walls.json" with { type: "json" };
 import bank from "../../walk/memorial-buildings.json" with { type: "json" };
 import decks from "../neighborhoods/decks.json" with { type: "json" };
 
@@ -62,11 +63,15 @@ export function savedModelRows() {
 // Another model, a changed spec or a new mass or dormer supplied by
 // walk-parts.json changes the clearance we checked. The reviewed models
 // use only the geometry in their specs.
-export function separateBuildings(b, adjacent, digest, parts) {
-  const record=reviewed[b[4]];
-  if (!record || record[0]!==b[0] || !adjacent.size) return false;
-  return [...adjacent].every(row=>row!==b[4] && record.slice(1).some(([id,gap,hash])=>
-    id===row && gap>=1.5 && !parts[id]?.length && hash===digest(id)));
+export function separateBuildings(b, adjacent, digest, parts, walls = shared) {
+  if (!adjacent.size) return false;
+  const pairs=(file,ok)=>file[b[4]]?.[0]===b[0] ? file[b[4]].slice(1).filter(ok) : [];
+  // An attached house can't clear its neighbor. Its own list holds pairs
+  // which barely overlap and were looked at in Walk. The drawing already
+  // stops windows, doors and steps at the model (neighbors.mjs).
+  const checked=[...pairs(reviewed,([,gap])=>gap>=1.5), ...pairs(walls,([,reach])=>reach<=.3)];
+  return [...adjacent].every(row=>row!==b[4] && !parts[row]?.length &&
+    checked.some(([id,,hash])=>id===row && hash===digest(id)));
 }
 
 // Keep the entire lot clear for a proposed building, including small

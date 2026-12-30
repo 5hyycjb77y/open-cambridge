@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,050 are eligible and 2,954 emit a detail,
+December 23, 2026 snapshot, 3,062 are eligible and 2,966 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -29,7 +29,7 @@ The groups below overlap.
   At [Elmwood](#elmwood) the stable has a point of its own. The
   unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
-- 2,062 buildings have roof color estimates from paired flights or
+- 2,072 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -79,6 +79,12 @@ doorless wings stand beside models on their own lots. No modeled
 building gets a second drawing. Selection drops the exception for a new neighbor,
 a changed spec or any extra mass or dormer in `walk-parts.json`. Recheck
 entry, stair and trim clearance in both views before restoring it.
+
+`evidence/shared-walls.json` does the same for attached houses, which can't
+clear a model. Each entry gives the model, how many feet it reaches into the
+City outline and its fingerprint. Add a pair only after looking at it in Walk.
+Print the entry with `check_neighbors.py --shared ROW MODEL`. The overlap must
+stay within 0.3 ft, and within 1 ft for the model's steps and trim.
 
 ### Additional house models
 
