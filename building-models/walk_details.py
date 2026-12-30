@@ -11,6 +11,8 @@ Each file holds triangles (vertices as int16 at SCALE to the foot from the origi
 panes of glass (float32: x, y, bottom, outward normal x and y, width, height). A model
 with only blank walls has no panes. index.json lists the groups in triangle order.
 `footing` colors the wall that Walk extends below the model on a sloping lot.
+`siding` names the timber color when the textured walls are the upper
+clapboards and the smooth coat underneath is the larger part of the house.
 """
 
 import json, pickle, struct, sys
@@ -82,6 +84,12 @@ def pack(row):
     if not look:
         sys.exit(f"Walk does not draw row {row} from a saved model. Run walk.py first.")
     color = COLORS | built["colors"]
+    # One textured wall batch per house. The low stucco at the end of
+    # Porter Road has most of the volume. Keep the clapboards shared by
+    # the adjoining gables even here, with smooth paint below.
+    siding = look[1] == "stucco" and len(look) > 8 and any(
+        kind == "wood" and paint == color["wood"] for kind, paint, _ in look[8]
+    )
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
     normals = opening_normals(saved["spec"], saved["frame"])
     groups, panes = {}, []
@@ -93,7 +101,8 @@ def pack(row):
             panes.append(flat)
             continue
         paint = color.get(material, color["wall"])
-        kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if material in WALLS and paint == look[2] else "paint"
+        wall = material == "wood" if siding else material in WALLS and paint == look[2]
+        kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if wall else "paint"
         groups.setdefault((kind, paint), []).append((v, f))
     vertices, corners, listed, n = [], [], [], 0
     for (kind, paint), parts in sorted(groups.items()):
@@ -118,6 +127,8 @@ def pack(row):
     entry = dict(id=saved["building_id"], spec=fingerprint(row), file=f"{row}.bin?v={made.digest(data)}", bytes=len(data),
                  origin=[round(float(c), 3) for c in middle], bbox=[round(float(c), 1) for c in (*box[:, :2].min(0), *box[:, :2].max(0))],
                  vertices=len(v), panes=len(g), footing=color["stone"], groups=listed)
+    if siding:
+        entry["siding"] = color["wood"]
     return data, entry
 
 

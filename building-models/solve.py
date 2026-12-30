@@ -31,6 +31,24 @@ def back(cam, uv, axis, at, size):
     return p[3:] + d * (at - p[3 + axis]) / d[axis]
 
 
+def wall_camera(cam, part):
+    """Use the window's axes for both reading and reprojecting a slanted wall.
+
+    A plain turn can also be a correction *after* measurement (e.g. 6876).
+    Only an explicitly surveyed wall uses its transform to read the photo.
+    """
+    if not part.get("measure_turn"):
+        return cam
+    if part["type"] != "window" or part.get("auto") or "turn" not in part:
+        raise ValueError("measure_turn needs a window with an explicit turn")
+    x, y, angle = part["turn"]
+    turn = cv2.Rodrigues(np.array([0., 0., np.radians(angle)]))[0]
+    local = np.array(cam, float)
+    local[:3] = cv2.Rodrigues(cv2.Rodrigues(local[:3])[0] @ turn)[0].ravel()
+    local[3:6] = (local[3:6] - [x, y, 0]) @ turn
+    return local
+
+
 def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 110), effort=200):
     M = np.array(marks, float)
     uv, X = M[:, :2], M[:, 2:5]
@@ -120,7 +138,7 @@ def rename(spec, ph, focal, size, ground):
 
 def main(d):
     d = Path(d)
-    spec, facts, survey = (json.load(open(d / f)) for f in ("spec.json", "facts.json", "survey.json"))
+    spec, facts, survey = (json.loads((d / f).read_text()) for f in ("spec.json", "facts.json", "survey.json"))
     sizes = {p["file"][:-4]: p for p in facts["photos"]}
     out = dict(cameras={}, boxes={})
     g = np.median([v for v in survey["ground"].values() if v is not None])
@@ -156,16 +174,17 @@ def main(d):
         if ph not in out["cameras"]:
             sys.exit(f"{p['name']} is read from {ph}, which has no solved camera")
         c = out["cameras"][ph]
+        cam = wall_camera(c["cam"], p)
         fx, run = WALL[p["wall"]]
         for _ in range(3):  # where the wall steps, move to the face at this opening and measure again
-            a, b = (back(c["cam"], uv, fx, p["at"], c["size"]) for uv in (q[:2], q[2:]))
+            a, b = (back(cam, uv, fx, p["at"], c["size"]) for uv in (q[:2], q[2:]))
             box = [min(a[run], b[run]), max(a[run], b[run]), min(a[2], b[2]), max(a[2], b[2])]
             if not p.get("auto"):
                 break
             p["at"] = surface(parts, p, box) + p.get("out", 0) * (1 if p["wall"] in ("back", "left") else -1)
         # a wall seen almost edge-on gives poor widths: keep the middle, use a normal window
         mid = np.array([p["at"], (box[0] + box[1]) / 2]) if fx == 0 else np.array([(box[0] + box[1]) / 2, p["at"]])
-        ray = mid - np.array(c["cam"][3:5])
+        ray = mid - np.array(cam[3:5])
         if abs(ray[fx]) / np.hypot(*ray) < 0.42 and p["type"] == "window" and p.get("panes", 1) == 1 and p.get("auto"):
             m, w = (box[0] + box[1]) / 2, float(np.clip(box[1] - box[0], 2.4, 3.1))
             box[:2] = [m - w / 2, m + w / 2]
@@ -182,7 +201,7 @@ def main(d):
         print(
             f"  {p['name']:<28} {box[0]:6.1f} to {box[1]:6.1f}   z {box[2]:5.1f} to {box[3]:5.1f}   {box[1] - box[0]:.1f} x {box[3] - box[2]:.1f} ft"
         )
-    json.dump(out, open(d / "solved.json", "w"), indent=1)
+    (d / "solved.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
