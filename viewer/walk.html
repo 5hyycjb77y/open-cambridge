@@ -1127,6 +1127,12 @@
       .walkerHead {display:flex;align-items:center;justify-content:space-between;gap:8px}
       #walkerPanel button {padding:6px 11px;min-height:32px;font-size:13px;background:#dfe9db;color:var(--pine)}
       #walkerPanel button[data-done] {background:var(--pine);color:white}
+      #walkerPanel .walkerHead {position:sticky;top:-10px;z-index:1;background:var(--paper);padding:10px 0 8px;margin:-10px 0 -8px}
+      #walkerPanel #walkerCloseUp {margin-left:auto}
+      #walkerPanel:has(#tim[aria-pressed=true]) #walkerCloseUp {display:none}
+      #walkerPanel .walkerActions {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+      #walkerPanel .walkerActions button {padding:6px 9px}
+      #walkerPanel #tim[aria-pressed=true] ~ .walkerActions {display:none}
       #walkerPanel fieldset {border:0;margin:11px 0 0;padding:0;min-width:0}
       #walkerPanel legend {padding:0;font-weight:600;color:#475566}
       #walkerPanel fieldset div {display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
@@ -1146,6 +1152,10 @@
       #walkerLook[aria-expanded=true] {background:var(--pine);color:white}
       @media(max-width:790px) {
         #walkerPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh}
+        body:has(#walkerPanel:not([hidden])) :is(#junction,#map,#timeMachine) {display:none}
+      }
+      @media(max-height:540px) and (min-width:530px) {
+        #walkerPanel {left:10px;right:auto;top:110px;bottom:76px;width:min(42vw,300px);max-height:none}
         body:has(#walkerPanel:not([hidden])) :is(#junction,#map,#timeMachine) {display:none}
       }
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
@@ -2350,10 +2360,17 @@
       </div>
     </div>
     <section id="walkerPanel" class="card" aria-label="Customize your character" hidden>
-      <div class="walkerHead"><strong>Your character</strong><button type="button" data-done>Done</button></div>
+      <div class="walkerHead">
+        <strong>Character</strong>
+        <button type="button" id="walkerCloseUp">Close-up</button>
+        <button type="button" data-done>Done</button>
+      </div>
       <button type="button" id="tim" aria-pressed="false" hidden>Walk as Tim the Beaver</button>
+      <div class="walkerActions">
+        <button type="button" data-random>Randomize</button>
+        <button type="button" data-reset>Undo changes</button>
+      </div>
       <form></form>
-      <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Undo changes</button></div>
       <small id="timNote" hidden>Tim stays on campus. Leave MIT or switch modes to get your own outfit back.</small>
       <small data-saved>Saved in this browser only. Drag the scene to turn around.</small>
     </section>

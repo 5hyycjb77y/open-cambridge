@@ -3,7 +3,7 @@
 import * as T from "three";
 import tracks from "../walk/streetside-life.json" with { type: "json" };
 import { streetFigure, sequence } from "./streetside-figure.mjs";
-import { poseWalker } from "./walker-gait.mjs";
+import { posePedestrian, poseWalker } from "./walker-gait.mjs";
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -44,7 +44,8 @@ const lanes = tracks.routes.map(([area, role, base, xy], id) => {
 // stride to a stop before turning. Bikes keep to the oncoming side.
 export function streetPose(index, seconds) {
   const { points, length, role, speed, base, offset, rest, ease, duration, cycle } = lanes[index];
-  const t = (seconds + offset) % (2 * cycle);
+  const elapsed = seconds + offset;
+  const t = elapsed - Math.floor(elapsed / (2 * cycle)) * (2 * cycle);
   const reverse = t >= cycle;
   const local = reverse ? t - cycle : t;
   let distance = speed * (local - 0.5 * ease);
@@ -87,7 +88,11 @@ export function streetPose(index, seconds) {
     yaw: yaw + turn - Math.PI / 2,
     role,
     effort,
-    travel: (seconds + offset) * speed,
+    // Keep the phase of a stride through a stop. The path is retraced
+    // on the way back, but total distance on foot keeps increasing.
+    travel: role === "bike" ? elapsed * speed :
+      Math.floor(elapsed / cycle) * length + (reverse ? length - distance : distance),
+    glance: rest && local > duration ? -.43 * Math.sin(Math.PI * clamp((local - duration) / Math.min(1.04, rest))) : 0,
     fade: role === "bike" ? clamp(Math.min(distance, length - distance) / 35) : 1,
   };
 }
@@ -201,16 +206,26 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
     } else drop.set(0, 0);
   };
   // Pass `chosen` to draw one dressed figure instead of a seeded passer-by.
-  function add(point, id, detail, chosen) {
+  function add(point, id, detail, chosen, reserve = 0) {
     const { x, y, h, yaw, role, travel, effort } = point;
-    const seed = (id * 37) % 31,
-      key = role + seed + detail;
-    if (!chosen && !templates.has(key)) templates.set(key, streetFigure(role, seed + 97, detail));
-    const model = chosen ?? templates.get(key),
-      g = model.geometry;
-    if (vertices + g.attributes.position.count > max || count >= feet.count) return;
+    if (count >= feet.count) return;
+    const seed = (id * 37) % 31;
+    function template(near) {
+      const key = role + seed + near;
+      if (!templates.has(key)) templates.set(key, streetFigure(role, seed + 97, near));
+      return templates.get(key);
+    }
+    let model = chosen ?? template(detail);
+    // Keep the nearest figures detailed. At a busy corner preserve the rest
+    // of the crowd with compact models before running out of vertex space.
+    if (!chosen && detail && vertices + model.geometry.attributes.position.count + reserve > max)
+      model = template(false);
+    const g = model.geometry;
+    if (vertices + g.attributes.position.count > max || indices + g.index.count > ix.length) return;
     if (point.gait) poseWalker(chosen.rig, point.gait);
     else if (point.ride) model.pose(point.ride.crank, 1, point.ride.wheel);
+    else if ((role === "walk" || role === "jog") && model.rig)
+      posePedestrian(model, seed, role === "jog", travel, effort, point.glance);
     else model.pose(travel / model.stride, effort);
     const pos = g.attributes.position.array,
       nor = g.attributes.normal.array;
@@ -352,23 +367,32 @@ export function streetsideLife(scene, mobile = false) {
         );
       }
     draws.begin(scene.children.find((o) => o.isDirectionalLight));
-    function draw(items, cap, close) {
+    // Upper bounds for the compact silhouettes, tested for every variant.
+    const cost = p => p.role === "bike" ? 1230 : 512;
+    let reserve = 0;
+    function prioritize(items, cap) {
       items.sort((a, b) => a.d2 - b.d2);
-      for (let i = 0; i < Math.min(cap, items.length); i++) {
-        const { p, id, d2 } = items[i];
+      if (items.length > cap) items.length = cap;
+      for (const { p } of items) reserve += cost(p);
+    }
+    prioritize(seen, max);
+    prioritize(spectators, mobile ? 9 : 20);
+    function draw(items, close) {
+      for (const { p, id, d2 } of items) {
+        reserve -= cost(p);
         if (layers.daily?.onLane && !p.resident && (p.role === "walk" || p.role === "jog")) {
           Object.assign(p, layers.daily.onLane(lanes[id], seconds, layers.clock, streetPose));
         }
         const companion = layers.dogFor?.(id, p);
         if (companion) p.grip = [];
-        if (draws.add(p, id, d2 < close * close)) {
+        if (draws.add(p, id, d2 < close * close, undefined, reserve)) {
           if (p.resident) residents.push(p);
           if (companion) layers.onDog?.(p, id, companion);
         }
       }
     }
-    draw(seen, max, mobile ? 56 : 105);
-    draw(spectators, mobile ? 9 : 20, mobile ? 35 : 68);
+    draw(seen, mobile ? 56 : 105);
+    draw(spectators, mobile ? 35 : 68);
     draws.finish();
     group.visible = active = seen.length + spectators.length > 0;
     return active;

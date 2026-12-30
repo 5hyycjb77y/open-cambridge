@@ -1,6 +1,6 @@
 // The wardrobe beside the live character. Plain radio buttons and checkboxes
 // keep it usable by keyboard and screen reader.
-import { choices, randomLook } from "./walker.mjs";
+import { wardrobeChoices, randomLook } from "./walker.mjs";
 
 const css = (c) => "#" + c.toString(16).padStart(6, "0");
 const escape = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -17,7 +17,7 @@ export function walkerForm(look) {
             `<label class="swatch" title="${escape(name)}"><input type="radio" name="${key}" value="${c}"${look[key] === c ? " checked" : ""} aria-label="${escape(name)}"><span style="background:${css(c)}"></span></label>`);
     return `<fieldset><legend>${escape(label)}</legend><div>${items.join("")}</div></fieldset>`;
   };
-  return choices.map(field).join("");
+  return wardrobeChoices.map(field).join("");
 }
 
 export function walkerPanel(panel, { look, change, close }) {
@@ -33,7 +33,7 @@ export function walkerPanel(panel, { look, change, close }) {
   form.onsubmit = (e) => e.preventDefault();
   form.onchange = ({ target }) => {
     const value = target.type === "checkbox" ? target.checked
-      : choices.find(({ key }) => key === target.name)?.colors ? +target.value : target.value;
+      : wardrobeChoices.find(({ key }) => key === target.name)?.colors ? +target.value : target.value;
     current = { ...current, [target.name]: value };
     change(current);
   };

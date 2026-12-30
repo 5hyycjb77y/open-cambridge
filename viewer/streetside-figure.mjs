@@ -1,4 +1,6 @@
 import { portrait } from "./portrait.mjs";
+import { faceProfile, faceDetails, hairStyle, eyewear, cap } from "./walker-portrait.mjs";
+import { torso, waistband, poloCollar, trouserLeg, sleeve, shoe, hand, shin, ankle, bareArm } from "./walker-tailoring.mjs";
 import { beaver, beaverHead, sweater, paw, boot } from "./mit-beaver.mjs";
 // Procedural figures with CC0 portrait geometry (walk/PORTRAITS.md). Local coordinates [right, up, forward] in feet.
 // A part is a contiguous range of an indexed mesh, never a separate draw call.
@@ -24,13 +26,27 @@ const black = 0x1e2228,
   metal = 0x85888a,
   cream = 0xe6e3d9;
 
-// Proportions for a chosen character. The seeded passersby keep all ones.
+// The player's wardrobe and the seeded street use the same body landmarks.
 const plain = { shoulder: 1, chest: 1, waist: 1, hip: 1, height: 1 };
 const builds = {
   woman: { shoulder: 0.9, chest: 0.97, waist: 0.85, hip: 1.04, height: 0.97 },
   man: { shoulder: 1.05, chest: 1.04, waist: 1.02, hip: 0.97, height: 1.03 },
   nonbinary: { shoulder: 0.98, chest: 0.98, waist: 0.95, hip: 1, height: 1 },
 };
+
+// Change the garment landmarks together so cuffs, shoulder seams and the
+// belt keep fitting. Bone lengths and bicycle contact points stay fixed.
+function frameFor(look) {
+  const b = builds[look.body];
+  if (!look.build || look.build === "regular") return b;
+  const [shoulder, chest, waist, hip, sleeve] = {
+    slim: [.94, .91, .89, .94, .90],
+    broad: [1.13, 1.12, 1.03, 1.04, 1.13],
+    full: [1.05, 1.10, 1.19, 1.13, 1.10],
+  }[look.build];
+  return { shoulder: b.shoulder * shoulder, chest: b.chest * chest, waist: b.waist * waist,
+    hip: b.hip * hip, sleeve, height: b.height };
+}
 
 export function sequence(seed) {
   let n = Math.imul(seed + 74123, 982451653);
@@ -72,6 +88,31 @@ function tailor(racing, distant = false) {
       if (top) idx.push(a, a + i - 1, a + i);
       else idx.push(a, a + i, a + i - 1);
     }
+  }
+  // A closed loft or an open strip. Share the seam, attributes and bone of
+  // the enclosing part, including for folds, lapels and individual hair locks.
+  const seams = [];
+  function surface(col, rows, n, at, closed = true, seam) {
+    const start = p.length / 3;
+    for (let j = 0; j < rows; j++) {
+      const k = p.length / 3;
+      for (let i = 0; i < n; i++) {
+        const [x, y, z, shade, dye = col] = at(j, i);
+        vertex(x, y, z, dye, shade);
+      }
+      if (j && closed) join(k - n, k, n);
+      else if (j) for (let a = k; a < k + n - 1; a++)
+        idx.push(a - n, a - n + 1, a + 1, a - n, a + 1, a);
+    }
+    if (!closed) return;
+    // The open bottom of a thigh meets the open top of a shin. They share
+    // the same cross section in different rest frames, so keep both rings
+    // and smooth their normals together before the first pose.
+    const end = p.length / 3 - n;
+    if (!seam || seam.start !== undefined) lid(start, n, false);
+    if (!seam || seam.start === undefined) lid(end, n, true);
+    if (seam && seam.start === undefined) seam.start = start;
+    else if (seam) seams.push([seam.start, end, n]);
   }
   // Cross sections can change depth, center and shading along the seam.
   function form(col, rows, n = 7, x = 0) {
@@ -170,15 +211,27 @@ function tailor(racing, distant = false) {
       }
   }
   // A bone rotates about its own origin. Pose from rest to avoid accumulated error.
-  function part(draw, grip) {
+  function part(draw, grip, bind) {
     const from = p.length;
     draw();
     const to = p.length;
-    return (x, y, z, a = 0, yaw = 0) => {
+    // Only the narrow strip straddling a joint needs a second transform.
+    // Compute weights once, before the rest buffer moves to the GPU.
+    const weights = [];
+    if (bind) for (let i = from; i < to; i += 3) {
+      const t = Math.min(1, (p[i + 1] - bind.start) / (bind.end - bind.start));
+      if (t > 0) weights.push(i, t * t * (3 - 2 * t));
+    }
+    function pose(x, y, z, a = 0, yaw = 0) {
       const c = cos(a),
         s = sin(a),
         u = cos(yaw),
         v = sin(yaw);
+      if (pose.frame) {
+        const b = pose.frame;
+        b.x = x; b.y = y; b.z = -z;
+        b.c = c; b.s = s; b.u = u; b.v = v;
+      }
       // Palm center in the same arm frame as the animated fingers.
       if (grip) {
         grip[0] = x - .912 * s * v;
@@ -197,7 +250,25 @@ function tailor(racing, distant = false) {
         nor[i + 1] = normals[i + 1] * c - normals[i + 2] * s;
         nor[i + 2] = t * u - normals[i] * v;
       }
-    };
+      if (!bind) return;
+      const b = bind.parent.frame;
+      for (let j = 0; j < weights.length; j += 2) {
+        const i = weights[j], k = weights[j + 1];
+        const r = rest[i] + bind.x, h = rest[i + 1] + bind.y;
+        const f = h * b.s + rest[i + 2] * b.c;
+        pos[i] += k * (b.x + r * b.u + f * b.v - pos[i]);
+        pos[i + 1] += k * (b.y + h * b.c - rest[i + 2] * b.s - pos[i + 1]);
+        pos[i + 2] += k * (b.z + f * b.u - r * b.v - pos[i + 2]);
+        const t = normals[i + 1] * b.s + normals[i + 2] * b.c;
+        const nx = nor[i] + k * (normals[i] * b.u + t * b.v - nor[i]);
+        const ny = nor[i + 1] + k * (normals[i + 1] * b.c - normals[i + 2] * b.s - nor[i + 1]);
+        const nz = nor[i + 2] + k * (t * b.u - normals[i] * b.v - nor[i + 2]);
+        const len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        nor[i] = nx / len; nor[i + 1] = ny / len; nor[i + 2] = nz / len;
+      }
+    }
+    if (bind) bind.parent.frame = {};
+    return pose;
   }
   // A skirt hangs from the hips. Its front follows the leading thigh and its
   // back the trailing one, so a long stride never cuts through the fabric.
@@ -248,20 +319,64 @@ function tailor(racing, distant = false) {
     if (racing) geometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
     geometry.setIndex(idx);
     geometry.computeVertexNormals();
+    if (seams.length) {
+      const normal = geometry.attributes.normal, a = new T.Vector3(), b = new T.Vector3();
+      for (const [top, bottom, n] of seams) for (let i = 0; i < n; i++) {
+        a.fromBufferAttribute(normal, top + i).add(b.fromBufferAttribute(normal, bottom + i)).normalize();
+        normal.setXYZ(top + i, a.x, a.y, a.z);
+        normal.setXYZ(bottom + i, a.x, a.y, a.z);
+      }
+      seams.length = 0;
+    }
     rest = geometry.attributes.position.array.slice();
     normals = geometry.attributes.normal.array.slice();
     p.length = colors.length = idx.length = 0;
     return geometry;
   }
-  function features(seed, skin) {
+  // Store just the vertices of an expressive detail. The absolute rest
+  // coordinates are reapplied before the head bone moves, with no drift.
+  function expression(draw, offsets) {
+    const from = p.length;
+    draw();
+    const start = new Float32Array(p.slice(from)), change = new Float32Array(start.length);
+    const gaze = new Float32Array(start.length / 3);
+    for (let i = 0; i < start.length; i += 3) {
+      const [dy, forward, slope] = offsets(i / 3, start[i + 1]);
+      change[i + 1] = dy;
+      change[i + 2] = -forward;
+      gaze[i / 3] = slope;
+    }
+    let last = 0, seen = 0;
+    return (blink, glance) => {
+      if (blink === last && glance === seen) return;
+      last = blink;
+      seen = glance;
+      // The iris stays visible through a half-closed eyelid.
+      const retreat = blink ** 5;
+      for (let i = 0; i < start.length; i += 3) {
+        const slope = gaze[i / 3];
+        rest[from + i] = start[i] + (slope ? glance : 0);
+        rest[from + i + 1] = start[i + 1] + blink * change[i + 1];
+        rest[from + i + 2] = start[i + 2] + (slope ? retreat : blink) * change[i + 2] + slope * glance;
+      }
+    };
+  }
+  function features(profile, skin, locks) {
     const start = p.length / 3;
-    portrait(seed, (x, y, z, light, lip) => {
-      vertex(x, y, z, skin, light);
-      colors[colors.length - 2] *= 1 - .52 * lip;
-      colors[colors.length - 1] *= 1 - .37 * lip;
+    const whiskers = new T.Color(locks);
+    portrait(profile.seed, (x, y, z, light, lip) => {
+      const weight = profile.whiskers(x, y, z);
+      const offset = vertex(...profile.shape(x, y, z), skin, light * (1 - .18 * profile.square * weight)) * 3;
+      colors[offset + 1] *= 1 - .52 * lip;
+      colors[offset + 2] *= 1 - .37 * lip;
+      if (profile.beard && weight) {
+        colors[offset] += (whiskers.r * light - colors[offset]) * weight;
+        colors[offset + 1] += (whiskers.g * light - colors[offset + 1]) * weight;
+        colors[offset + 2] += (whiskers.b * light - colors[offset + 2]) * weight;
+      }
     }, (a, b, c) => idx.push(start + a, start + b, start + c));
   }
-  return { features, part, drape, cloth, form, bead, stitch, finish, hoop, fabric, bib };
+  return { expression, features, part, drape, cloth, surface, form, bead, stitch, finish, hoop, fabric, bib };
 }
 
 function bicycle(model, frame, detail, racing, fitted = false) {
@@ -470,11 +585,23 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     coffee = gesture === 3;
   let shoes = pick(sports);
   let zip = !jog, crest = true, collar = true, tucked = false;
-  const shape = look ? builds[look.body] : plain,
-    hoodie = look?.top === "hoodie",
-    polo = look?.top === "polo",
+  // Use a separate sequence for morphology. New details must not re-roll
+  // the outfit, bicycle, stature or pose at a level-of-detail transition.
+  const variation = sequence(id + 693),
+    frame = variation(), fill = variation(), breadth = variation(),
+    shape = look ? frameFor(look) : racing ? plain : {
+      shoulder: .82 + .29 * frame + .09 * breadth,
+      chest: .82 + .19 * frame + .19 * fill,
+      waist: .76 + .48 * fill, hip: .82 + .26 * breadth + .12 * fill,
+      sleeve: .8 + .19 * frame + .2 * fill, height: 1,
+    },
+    shirt = look?.top ?? (ride || jog ? "sport"
+      : ["jacket", "hoodie", "tee", "jacket", "knit", "polo"][Math.floor(variation() * 6)]),
+    hoodie = shirt === "hoodie",
+    polo = shirt === "polo",
     skirt = look?.bottom === "skirt",
-    style = look?.hair ?? "";
+    style = look?.hair ?? (longHair ? (pony ? "ponytail" : "long")
+      : ["short", "crop", "curly", "short", "shaved"][Math.floor(variation() * 5)]);
   if (look) {
     face = look.skin;
     locks = look.hairColor;
@@ -497,7 +624,15 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     zip = look.top === "jacket";
     crest = collar = zip;
     tucked = !still && (polo || (look.belt && sleeves));
+  } else if (!ride && !jog) {
+    sleeves = shirt === "tee";
+    shorts = sleeves && variation() < .55;
+    zip = crest = collar = shirt === "jacket";
+    if (sleeves || polo) scarf = false;
   }
+  const tailored = (detail || !!look) && !distant && !racing && look !== beaver;
+  const fitted = tailored && !!look;
+  const joined = tailored && !ride && !skirt;
   const model = tailor(racing, distant && role === "stand"),
     { form, bead, stitch, part } = model;
   const n = racing ? 22 : look ? 18 : detail ? 10 : 6,
@@ -506,7 +641,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing, !!look)
     : null;
   const w = build * (jog ? 0.95 : 1),
-    armX = look === beaver ? .64 : (ride ? 0.558 : 0.532) * w * shape.shoulder;
+    armX = look === beaver ? .64 : ride ? .558 * w * shape.shoulder
+      : w * Math.max(.561 * shape.shoulder, .516 * shape.hip, .53 * shape.waist);
   const hem = still ? -0.222 : 0.069;
   const trunk = part(() => {
     if (look === beaver) return sweater(model);
@@ -551,76 +687,30 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
       }
       model.bib();
+    } else if (tailored) {
+      waistband(model, pants, w * shape.hip, tucked, look?.belt, fitted, joined);
+      torso(model, top, { w, shape, hem, tucked, still, fitted, seed: variation() * tau,
+        zip: zip && pale, knit: polo || hoodie, hoodie });
+      if (polo) poloCollar(model, top, face);
     } else {
-      // A separate waistband keeps the hem clear of the rising thigh.
-      if (!still)
-        form(
-          pants,
-          [
-            [-0.168, 0.402 * w * shape.hip, 0.229, 0, 0.69],
-            [-0.026, 0.47 * w * shape.hip, 0.295],
-            [0.169, 0.449 * w * shape.hip, 0.29],
-          ],
-          n,
-        );
-      form(
-        top,
-        [
-          ...(tucked
-            ? [[0.21, 0.452 * w * shape.hip, 0.3, 0, 0.9], [0.29, 0.482 * w * shape.hip, 0.333, 0.006], [0.38, 0.474 * w * shape.waist, 0.33, 0.014]]
-            : [[hem, 0.491 * w * shape.hip, 0.359, 0, 0.74],
-              [hem + 0.119, 0.511 * w * shape.hip, 0.375],
-              [still ? 0.135 : 0.281, 0.483 * w * shape.hip, 0.345, 0.01, 0.88]]),
-          ...(detail ? [[.406, .475 * w * shape.waist, .334, .026, .86],
-            [.454, .462 * w * shape.waist, .324, .024, .69],
-            [.49, .473 * w * shape.waist, .328, .03, .95]] : []),
-          [0.555, 0.446 * w * shape.waist, 0.31 * shape.waist, 0.036],
-          [1.137, 0.547 * w * shape.chest, 0.366, 0.026],
-          [1.405, 0.613 * w * shape.shoulder, 0.327, 0, .91],
-          ...(detail ? [[1.515, .599 * w * shape.shoulder, .29, 0, .83]] : []),
-          [1.581, 0.526 * w * shape.shoulder, 0.263],
-          [1.688, 0.218, 0.183],
-        ],
-        n,
-      );
-    }
-    if (tucked) {
-      // Trousers rise to a waistband, with loops and a buckle on a belt.
-      const hip = w * shape.hip;
-      form(pants, [[-0.02, 0.474 * hip, 0.31], [0.13, 0.47 * hip, 0.318], [0.265, 0.466 * hip, 0.32]], n);
-      if (look.belt) {
-        const leather = 0x4a2d20;
-        form(leather, [[0.125, 0.48 * hip, 0.329], [0.135, 0.485 * hip, 0.333], [0.225, 0.483 * hip, 0.333], [0.235, 0.478 * hip, 0.329]], n);
-        for (const side of both) {
-          stitch(metal, [side * 0.06, 0.125, 0.345], [side * 0.06, 0.235, 0.345], 0.011, 5);
-          stitch(metal, [-0.06, 0.18 + side * 0.055, 0.345], [0.06, 0.18 + side * 0.055, 0.345], 0.011, 5);
-          stitch(pants, [side * 0.27 * hip, 0.1, 0.287], [side * 0.27 * hip, 0.26, 0.285], 0.018, 4);
-        }
-      }
-    }
-    if (polo) {
-      // Open placket, two buttons and a soft fold-down collar.
-      stitch(look.skin, [0, 1.52, 0.298], [0, 1.66, 0.225], 0.04, 6);
-      const shade = new T.Color(top).multiplyScalar(0.72).getHex();
-      for (const side of both) stitch(shade, [side * 0.045, 1.2, 0.386], [side * 0.052, 1.54, 0.3], 0.011, 4);
-      for (const y of [1.26, 1.4]) bead(cream, 0, y, 0.388 - (y - 1.2) * 0.17, 0.017, 0.017, 0.012, 6);
-      form(top, [[1.575, 0.3, 0.25, -0.035, 0.7], [1.66, 0.262, 0.222, -0.03, 0.96], [1.74, 0.218, 0.19, -0.03, 0.8]], n);
-      for (const side of both) {
-        stitch(top, [side * 0.17, 1.69, 0.15], [side * 0.11, 1.54, 0.285], 0.062, 7, 0.036);
-        stitch(shade, [side * 0.215, 1.6, 0.2], [side * 0.105, 1.51, 0.306], 0.01, 4);
-      }
+      if (!still) form(pants, [
+        [-.168, .402 * w * shape.hip, .229, 0, .69],
+        [-.026, .47 * w * shape.hip, .295],
+        [.169, .449 * w * shape.hip, .29],
+      ], n);
+      form(top, [
+        [hem, .491 * w * shape.hip, .359, 0, .74],
+        [hem + .119, .511 * w * shape.hip, .375],
+        [still ? .135 : .281, .483 * w * shape.hip, .345, .01, .88],
+        [.555, .446 * w * shape.waist, .31 * shape.waist, .036],
+        [1.137, .547 * w * shape.chest, .366, .026],
+        [1.405, .613 * w * shape.shoulder, .327, 0, .91],
+        [1.581, .526 * w * shape.shoulder, .263],
+        [1.688, .218, .183],
+      ], n);
     }
     if (detail) {
-      if (!racing && !tucked)
-        form(
-          top,
-          [
-            [hem + 0.001, 0.495 * w * shape.hip, 0.37, 0, 0.71],
-            [hem + 0.114, 0.522 * w * shape.hip, 0.387, 0, 0.83],
-          ],
-          n,
-        );
-      if (zip) {
+      if (zip && !tailored) {
         stitch(pale, [0, racing ? 0.454 : hem + 0.142, 0.377], [0, 0.59, 0.348], 0.013, 4);
         stitch(pale, [0, 0.59, 0.348], [0, 1.21, 0.391], 0.015, 4);
         stitch(pale, [0, 1.21, 0.391], [0, 1.65, 0.212], 0.014, 4);
@@ -641,7 +731,6 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           [0.31, 0.32 * w, 0.106, 0.298, 0.93],
           [0.55, 0.2 * w, 0.08, 0.282, 0.8],
         ], n);
-        for (const side of both) stitch(cream, [side * 0.1, 1.55, 0.262], [side * 0.115, 1.2, 0.399], 0.014, 5);
         form(top, [
           [1.42, 0.3, 0.17, -0.27, 0.7],
           [1.56, 0.375, 0.27, -0.16, 0.9],
@@ -715,82 +804,43 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       if (detail) stitch(ride ? cream : metal, [-0.244, 0.724, -0.781], [0.244, 0.724, -0.781], 0.02);
     }
   });
+  let eyes;
   const head = part(() => {
     if (look === beaver) return beaverHead(model);
-    if (detail && !distant) model.features(id, face);
-    else form(
-      face,
-      [
-        [-0.315, 0.116, 0.125, 0.159, 0.64],
-        [-0.263, 0.204, 0.176, 0.125, 0.83],
-        [-0.128, 0.268, 0.285, 0.054],
-        [0.057, 0.291, 0.348, 0.007],
-        [0.226, 0.282, 0.319],
-        [0.37, 0.214, 0.245],
-      ],
-      n,
-    );
-    if (style === "shaved") bead(face, 0, 0.27, -0.012, 0.268, 0.16, 0.305, m);
-    else if (style === "crop") {
-      // Short back and sides, with a little height swept up at the front.
-      const sides = new T.Color(locks).lerp(new T.Color(face), 0.3).getHex();
-      form(sides, [[-0.06, 0.262, 0.2, -0.16, 0.8], [0.08, 0.298, 0.27, -0.085], [0.25, 0.303, 0.335, -0.03], [0.33, 0.27, 0.31, -0.03]], n);
-      form(locks, [[0.262, 0.297, 0.345, -0.024, 0.8], [0.34, 0.29, 0.352, -0.016], [0.435, 0.238, 0.305, 0.0], [0.485, 0.15, 0.21, 0.016]], n);
-      bead(locks, 0.02, 0.4, 0.215, 0.2, 0.082, 0.115, m);
-    } else form(
-      locks,
-      [
-        [0.138, 0.293, 0.335, -0.035, 0.83],
-        [0.268, 0.314, 0.368, -0.032],
-        [0.403, 0.251, 0.301, -0.024],
-        [0.455, 0.166, 0.198, -0.029],
-      ],
-      n,
-    );
-    if (detail && !headwear && !["shaved", "curly"].includes(style)) {
-      // Short swept locks break up the lip of the cap of hair.
-      for (let j = 0; j < 16; j++) {
-        const a = j * tau / 16, drift = .035 * sin(37 * j + id);
-        const tint = new T.Color(locks).multiplyScalar(.87 + .33 * cos(j * 19)).getHex();
-        stitch(tint, [.235 * cos(a), .354, .288 * sin(a) - .032],
-          [.289 * cos(a + .18), .126 + drift + .075 * sin(a), .337 * sin(a + .18) - .042], .048, 5, .017);
+    if (detail && !distant) {
+      const profile = faceProfile(id, look);
+      model.features(profile, face, locks);
+      eyes = faceDetails(model, profile, face, locks, shades, fitted, role === "walk" || jog);
+      hairStyle(model, locks, face, style, headwear, profile, fitted);
+    } else {
+      form(face, [
+        [-.315, .116, .125, .159, .64],
+        [-.263, .204, .176, .125, .83],
+        [-.128, .268, .285, .054],
+        [.057, .291, .348, .007],
+        [.226, .282, .319],
+        [.37, .214, .245],
+      ], n);
+      if (style === "shaved") bead(face, 0, .27, -.012, .268, .16, .305, m);
+      else {
+        const thick = style === "curly" ? .056 : 0;
+        form(locks, [
+          [.138, .293 + thick, .335 + thick, -.035, .83],
+          [.268, .314 + thick, .368 + thick, -.032],
+          [.403, .251 + thick, .301 + thick, -.024],
+          [.455 + thick, .166, .198, -.029],
+        ], n);
+        bead(locks, 0, .089, -.169, .285 + thick, .283, .234 + thick, m);
+        if (longHair && !pony) form(locks, [
+          [-.584, .287, .148, -.284, .78],
+          [-.38, .341, .231, -.245],
+          [.164, .314, .31, -.096],
+        ], n);
       }
     }
-    if (style !== "shaved" && style !== "crop") bead(locks, 0, 0.089, -0.169, 0.285, 0.283, 0.234, m);
-    if (longHair && !pony)
-      form(
-        locks,
-        [
-          [-0.584, 0.287, 0.148, -0.284, 0.78],
-          [-0.38, 0.341, 0.231, -0.245],
-          [0.164, 0.314, 0.31, -0.096],
-        ],
-        n,
-      );
     if (style === "bun") {
       bead(locks, 0, headwear ? 0.02 : 0.43, headwear ? -0.44 : -0.22, 0.17, 0.155, 0.17, m);
       stitch(luggage, [-0.09, headwear ? 0.03 : 0.33, headwear ? -0.36 : -0.17], [0.09, headwear ? 0.03 : 0.33, headwear ? -0.36 : -0.17], 0.05, 6);
-    }
-    if (style === "curly") {
-      const rand = sequence(41);
-      for (let i = 0; i < 64; i++) {
-        // An even spiral over the scalp leaves the face and collar clear.
-        const up = 1 - (i + 0.5) / 44, turn = i * 2.39996, ring = Math.sqrt(Math.max(0, 1 - up * up));
-        const x = 0.33 * ring * sin(turn), z = -0.04 + 0.37 * ring * cos(turn), y = 0.13 + 0.36 * up;
-        if ((z > 0.1 && y < 0.24) || y < -0.12 || (headwear && y > 0.12)) continue;
-        const size = 0.115 + 0.035 * rand();
-        bead(locks, x, y, z, size, size, size, 7);
-      }
-    }
-    if (look?.beard) {
-      form(locks, [
-        [-0.375, 0.1, 0.1, 0.176, 0.8],
-        [-0.29, 0.208, 0.182, 0.136, 0.92],
-        [-0.19, 0.258, 0.262, 0.092],
-        [-0.09, 0.289, 0.29, 0.052],
-        [0.0, 0.294, 0.15, -0.01],
-      ], n);
-      bead(locks, 0, -0.118, 0.356, 0.092, 0.02, 0.02, 8);
     }
     if (look?.headphones && !ride) {
       for (const side of both) bead(luggage, side * 0.325, -0.01, 0.004, 0.065, 0.13, 0.115, m);
@@ -806,31 +856,16 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       stitch(locks, [0, 0.088, -0.416], [0, -0.185, -0.557], 0.118, m, 0.103);
       stitch(locks, [0, -0.168, -0.555], [0, -0.401, -0.536], 0.103, m, 0.045);
     }
-    if (detail) {
+    if (fitted && look.glasses !== "none") eyewear(model, shades);
+    else if (detail && shades) {
       for (const side of both) {
-        if (shades) {
-          bead(black, side * 0.125, 0.014, 0.322, 0.131, 0.075, 0.042);
-          stitch(black, [side * 0.224, 0.045, 0.278], [side * 0.299, 0.035, 0.005], 0.016, 4);
-        } else {
-          const x = side * .105;
-          bead(0xb9aca0, x, .009, .287, .048, .016, .017, 8);
-          bead(0x362920, x, .009, .301, .018, .015, .006, 8);
-          bead(0x161619, x, .009, .306, .009, .01, .003);
-          bead(0xe6e2d6, x - .005, .015, .309, .004, .004, .002, 4);
-          stitch(locks, [x - side * .045, .022, .31], [x + side * .045, .019, .292], .005, 5);
-          if (look?.glasses === "glasses") {
-            const [a, b, c, d] = [[0.045, 0.082, 0.362], [0.205, 0.082, 0.318], [0.195, -0.045, 0.318], [0.055, -0.045, 0.362]]
-              .map(([x, y, z]) => [side * x, y, z]);
-            for (const [from, to] of [[a, b], [b, c], [c, d], [d, a]]) stitch(black, from, to, 0.011, 5);
-            stitch(black, b, [side * 0.299, 0.05, 0.005], 0.011, 5);
-            stitch(black, a, [0, 0.07, 0.372], 0.011, 5);
-          }
-          stitch(locks, [side * .055, .067, .332], [side * .131, .076, .303], .012, 6);
-          stitch(locks, [side * .131, .076, .303], [side * .183, .06, .273], .008, 5);
-        }
+        bead(black, side * .125, .014, .322, .131, .075, .042);
+        stitch(black, [side * .224, .045, .278], [side * .299, .035, .005], .016, 4);
       }
+      stitch(black, [-.044, .029, .351], [.044, .029, .351], .012, 4);
     }
-    if (headwear) {
+    if (fitted && headwear && !ride) cap(model, luggage, headwear === "knit");
+    else if (headwear) {
       const color = ride ? pale : look ? luggage : headwear === "cap" ? pants : luggage;
       form(
         color,
@@ -880,6 +915,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     : null;
   const grip = [0, 0, 0];
   const limbs = both.map((s) => {
+    const cut = { hip: w * shape.hip, fitted, pressed: polo || look?.belt, joined, shorts,
+      knee: joined && !shorts ? {} : null };
     const outer = part(() => {
       if (look === beaver) return form(pants, [[-1.51,.2,.21],[-.44,.243,.26],[.18,.24,.247]], 14);
       if (racing)
@@ -899,6 +936,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             m,
           ),
         );
+      else if (tailored && !skirt)
+        trouserLeg(model, pants, s, false, cut);
       else if (lap)
         return form(face, [[-1.518, 0.143, 0.154, 0, 0.9], [-0.9, 0.183, 0.2], [-0.3, 0.19, 0.2], [-0.08, 0.13, 0.14], [0.05, 0.08, 0.09]], m);
       else
@@ -912,7 +951,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           ],
           m,
         );
-      if (shorts)
+      if (shorts && !tailored)
         form(
           face,
           [
@@ -921,9 +960,11 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           ],
           m,
         );
-    });
+    }, null, joined ? { parent: trunk, x: s * .225, y: 0, start: -.52, end: -.071 } : null);
     const lower = part(() => {
       if (look === beaver) return form(pants, [[-1.45,.17,.18],[-.55,.212,.24],[.1,.196,.217]], 14);
+      if (tailored) return shorts ? shin(model, face, s, fitted)
+        : trouserLeg(model, pants, s, true, cut);
       form(
         shorts ? face : pants,
         [
@@ -945,27 +986,33 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
         bead(shorts ? face : pants, 0, -0.001, 0.031, 0.156, 0.158, 0.163, m);
       }
-    });
+    }, null, joined || (tailored && shorts) ? { parent: outer, x: 0, y: -1.407, start: -.195, end: .129 } : null);
     const foot = part(() => {
       if (look === beaver) return boot(model);
-      form(
-        kicks,
-        [
-          [-0.206, 0.157, 0.432, 0.168, 0.82],
-          [-0.099, 0.164, 0.436, 0.161],
-          [0.018, 0.125, 0.229, 0.018],
-          [0.088, 0.122, 0.164, -0.016],
-        ],
-        m,
-      );
-      form(
-        pale,
-        [
-          [-0.236, 0.159, 0.431, 0.168, 0.76],
-          [-0.174, 0.171, 0.451, 0.169],
-        ],
-        m,
-      );
+      if (tailored) {
+        if (shorts) ankle(model, pale, fitted);
+        shoe(model, kicks, s, fitted, pale, shoes);
+      }
+      else {
+        form(
+          kicks,
+          [
+            [-0.206, 0.157, 0.432, 0.168, 0.82],
+            [-0.099, 0.164, 0.436, 0.161],
+            [0.018, 0.125, 0.229, 0.018],
+            [0.088, 0.122, 0.164, -0.016],
+          ],
+          m,
+        );
+        form(
+          pale,
+          [
+            [-0.236, 0.159, 0.431, 0.168, 0.76],
+            [-0.174, 0.171, 0.451, 0.169],
+          ],
+          m,
+        );
+      }
       if (ride) {
         // The platform swivels with the shoe. Its axle is on the crank tip.
         form(
@@ -995,15 +1042,15 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           ],
           m,
         );
-      } else if (detail) stitch(shoes, [s * 0.153, -0.119, 0.249], [s * 0.149, -0.01, 0.069], 0.027, 4);
-    });
+      }
+    }, null, tailored && shorts ? { parent: lower, x: 0, y: -1.407, start: .092, end: .174 } : null);
     const upper = part(() => {
       if (look === beaver) return form(top, [[-.98,.18,.19],[-.2,.23,.25],[.10,.193,.2],[.16,.103,.14]], 14);
-      const sleeve = sleeves ? -0.454 : -0.944;
-      form(
+      if (tailored) sleeve(model, top, s, sleeves, false, fitted, polo || hoodie, shape.sleeve);
+      else form(
         top,
         [
-          [sleeve, sleeves ? 0.167 : 0.129, 0.151, 0, 0.79],
+          [sleeves ? -.454 : -.944, sleeves ? .167 : .129, .151, 0, .79],
           [-0.361, 0.169, 0.179, -0.02],
           [-0.023, 0.18, 0.187],
           [0.134, 0.094, 0.128, 0, 1.05, s * -0.042],
@@ -1029,7 +1076,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
         stitch(pants, [0.119 * s, 0.04, -0.103], [0.128 * s, -0.38, -0.104], 0.034);
       }
-      if (sleeves)
+      if (!tailored && sleeves)
         form(
           face,
           [
@@ -1041,7 +1088,9 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     });
     const arm = part(() => {
       if (look === beaver) return paw(model, s);
-      form(
+      if (tailored && sleeves) bareArm(model, face, s, fitted);
+      else if (tailored) sleeve(model, top, s, false, true, fitted, polo || hoodie, shape.sleeve);
+      else form(
         sleeves ? face : top,
         [
           [-0.787, sleeves ? 0.075 : 0.11, 0.1, 0, 0.78],
@@ -1061,6 +1110,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           m,
         );
       }
+      if (tailored) return hand(model, face, s, fitted, ride || (s > 0 && (phone || coffee)), s > 0 && !polo);
       if (racing)
         form(
           black,
@@ -1076,7 +1126,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         form(
           face,
           [
-            [detail && !ride && !(s > 0 && (phone || coffee)) ? -.944 : -1.041, 0.052, 0.058],
+            [-1.041, 0.052, 0.058],
             [-0.912, 0.092, 0.115],
             [-0.784, 0.089, 0.104],
             [-0.693, 0.068, 0.073],
@@ -1084,12 +1134,6 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           m,
         );
       if (detail) {
-        if (!ride && !racing && !(s > 0 && (phone || coffee))) {
-          for (let j = 0; j < 4; j++) {
-            const z = .069 - j * .047;
-            stitch(face, [0, -.897, z], [-s * .026, -1.052 + .023 * Math.abs(j - 1), z - .01], .028, 6, .019);
-          }
-        }
         bead(face, -s * 0.07, -0.825, 0.074, 0.047, 0.075, 0.062);
         if (s > 0)
           form(
@@ -1101,7 +1145,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             m,
           );
       }
-    }, s < 0 ? grip : null);
+    }, s < 0 ? grip : null, tailored && (sleeves || fitted) ?
+      { parent: upper, x: 0, y: -.898, start: -.184, end: .113 } : null);
     const prop =
       s > 0 && (phone || coffee)
         ? part(() => {
@@ -1151,6 +1196,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   const contacts = [0, 0];
   // `roll` turns the wheels on their own while a chosen rider coasts.
   function pose(cycle, effort = 1, roll) {
+    eyes?.(0, 0);
     const thighs = [0, 0];
     const run = still ? 0 : effort,
       a = tau * cycle;
@@ -1261,7 +1307,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   }
   pose(0);
   // A chosen character walks, runs and jumps with walker-gait.mjs.
-  const rig = look && { trunk, head, limbs, skirted, armX, contacts };
+  const rig = (look || role === "walk" || role === "jog") && { trunk, head, eyes, limbs, skirted, armX, hip: shape.hip, contacts };
   return { geometry, scale, stride: stride * scale, pose, contacts, rig, grip };
 }
 
