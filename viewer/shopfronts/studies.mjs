@@ -11,6 +11,8 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The lot centre points past both storefronts on a portrait screen.
+  5134: [1025,-3579,1015,-3616],
   // The garage has its own door on Lincoln, beyond the shop at 403 Windsor.
   6063: [4827,-2503,4809,-2527],
   // 373-14 has its own two address points around the corner from

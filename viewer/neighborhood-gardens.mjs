@@ -235,6 +235,17 @@ export const courts = new Map([
       [-6363.5, -2037.9, 3.78, 6.7], [-6357.7, -2037.3, 3.93, 7.65],
     ],
   }],
+  // 898 Massachusetts. The porch garden turns back from the walk
+  // toward the lane. Keep the handrails and entrance approach clear.
+  [5134, {
+    trees: [],
+    shrubs: [
+      [992.69, -3617.4, 4.57, 4.47], [1000.7, -3606.4, 4.25, 5.35],
+      [984.96, -3611.88, 5.69, 5.25], [982.04, -3609.4, 5.39, 4.93],
+      [978.76, -3607.17, 5.48, 4.95], [975.21, -3605.3, 5.37, 4.73],
+      [977.16, -3600.47, 4.89, 4.7], [979.6, -3596.16, 4.03, 3.97],
+    ],
+  }],
   // Two hedges against the old Broadway storefront at Swissnex.
   [6865, {
     trees: [],
