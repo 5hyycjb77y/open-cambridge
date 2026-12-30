@@ -175,6 +175,8 @@ async function timeCentral(browser) {
       // 7 Inman Place and facing the house next door at 6 Tremont.
       await delayedCourt(browser, "#F_763181_2960180~row-5654", null, "473-8");
       await delayedCourt(browser, "#F_764414_2959818~row-5303", "1_-2", "441-42");
+      // At the back of 102 Inman, the doors of 102-R face the court.
+      await delayedCourt(browser, "#F_763913_2960806~row-778", null, "374-49");
       // At 14 Antrim the canopy can hide the entrance even if the card opens.
       await delayedCourt(browser, "#F_763374_2960287~row-5903", null, "368-7");
       return;
