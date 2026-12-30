@@ -31,6 +31,43 @@ function decaturFront(b) {
 // At 94-38 the numbered site plan (CHC 92009) agrees with points
 // 32683–88 on Valentine and 31012 and 27731 at the Decatur end.
 const courtHouses = new Map([
+  // The parcel labels combine buildings or name a different entrance.
+  [4226, {
+    id: "689-8", spec: "c6234b72ba90", lot: "101-91", loc: "F_761432_2956915",
+    address: "22 Fairmont St", passed: true,
+    note: "The number 22 is visible beside the door. The house at 24 is behind this one.",
+    estimates: "The photograph shows the bracketed hood, wooden flight and granite step. The rear openings are estimates.",
+  }],
+  [5000, {
+    id: "558-1", spec: "e0870f626974", lot: "119-112", loc: "F_761814_2959018",
+    address: "429 Franklin St", passed: true,
+    note: "The wide dormer and central porch identify this house across the drive.",
+    estimates: "The front windows follow the photograph. The porch rail and unseen windows are estimates.",
+  }],
+  [5352, {
+    id: "491-9", spec: "66e7584118ea", lot: "78-80", loc: "F_766169_2959866",
+    address: "9 Hamlin St", passed: true,
+    note: "The photograph shows number 9 on the gable facing Hamlin. The parcel also fronts Webster Avenue.",
+    estimates: "The front openings follow the earlier photograph. The teal shade is estimated from the 2023 and 2024 City views.",
+  }],
+  [5658, {
+    id: "472-8", spec: "36cfdcdd88ce", lot: "33-95", loc: "F_767823_2960157",
+    address: "53 Eighth St", passed: true,
+    note: "The City address point says 53. The parcel record uses 53R for the house down the drive.",
+    estimates: "The side entrance and windows follow the photograph. The back windows and width of the gate are estimates.",
+  }],
+  [5735, {
+    id: "467-5", spec: "dd0602ebd751", lot: "33-105", loc: "F_767526_2960181",
+    address: "63–69 Fulkerson St", passed: true,
+    note: "Four addresses share this row of projecting bays. Number 71 is a separate building.",
+    estimates: "The nearest bay and entrance follow the photograph. Repeated doors and windows farther down the row are estimates.",
+  }],
+  [5931, {
+    id: "453-1", spec: "218885dcac99", lot: "116-114", loc: "F_761555_2960348",
+    address: "346 Harvard St", passed: true,
+    note: "The porch and chimney line up with the left building in a photograph of the pair.",
+    estimates: "The front and side windows follow the photograph. The rear windows and hedge sizes are estimates.",
+  }],
   [1653, {
     id: "238-31", spec: "97f2e3f2c59b", lot: "236-120", loc: "F_753953_2963501", address: "45-A Fayerweather St",
     note: "The former garage beside 45 has five skylights toward the garden and one toward the street. " +
