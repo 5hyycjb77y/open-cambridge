@@ -494,6 +494,64 @@ class Kit(unittest.TestCase):
                             (row + 1, site, version, name), (row, "other", version, name)):
                     self.assertFalse(list(walk_details.entrance_joinery(*key, door)))
 
+    def test_porch_profiles_follow_the_saved_block_samples(self):
+        import walk_details
+
+        for row, site, version, expected in (
+            (4212, "691-2", "c49eb1a040d4", 68),
+            (4349, "682-5", "5c360610692c", 18),
+        ):
+            for wrong in ((row + 1, site, version), (row, "other", version), (row, site, "old")):
+                self.assertFalse(walk_details.porch_profiles(*wrong))
+            profiles = walk_details.porch_profiles(row, site, version)
+            parts = json.loads((walk_details.HERE / "specs" / f"{row}.json").read_bytes())["spec"]["parts"]
+            hits = 0
+            for name, mesh in profiles.items():
+                blocks = [p for p in parts if p["name"].rpartition(" ")[0] == name]
+                side = name == "right arch"
+                axis, depth = (0, 1) if side else (1, 0)
+                bounds = np.asarray([p["area"] for p in blocks]).reshape(-1, 2, 2)
+                v = mesh.vert_properties
+                np.testing.assert_allclose(v[:, :2].min(axis=0), bounds[:, :, 0].min(axis=0), atol=1e-5)
+                np.testing.assert_allclose(v[:, :2].max(axis=0), bounds[:, :, 1].max(axis=0), atol=1e-5)
+                outward = v[v[:, depth] == v[:, depth].min()]
+                trim = name.endswith("trim")
+                rim = outward if trim else outward[outward[:, 2] < outward[:, 2].max()]
+                if trim:
+                    center = (v[:, axis].min() + v[:, axis].max()) / 2
+                    rim = rim[np.hypot(rim[:, axis] - center, rim[:, 2] - 9.25) > 2.2]
+                rim = rim[rim[:, axis].argsort()]
+                z = np.interp(bounds[:, axis].mean(axis=1), rim[:, axis], rim[:, 2])
+                np.testing.assert_allclose(z, [part["z"][int(trim)] for part in blocks], atol=.035)
+                hits += len(blocks)
+            self.assertEqual(hits, expected)
+
+    def test_entrance_rails_on_measured_steps(self):
+        from walk_details import entrance_rails
+
+        for row, site, version, lines, low, high in (
+            (4130, "693-12", "b46a91163485", [-7.04, 0, 7.04], (-35.15, 1.294), (-29.53, 4.70)),
+            (4322, "683-3", "a7993b202fd6", [-4.84], (-27.19, 1.476), (-21.64, 5.20)),
+        ):
+            for wrong in ((row + 1, site, version), (row, "other", version), (row, site, "old")):
+                self.assertFalse(list(entrance_rails(*wrong)))
+            rails = list(entrance_rails(row, site, version))
+            posts = set()
+            for piece in rails:
+                v = piece.vert_properties
+                low_point, high_point = v.min(axis=0), v.max(axis=0)
+                x, y, _ = (low_point + high_point) / 2
+                self.assertLess(min(abs(y - line) for line in lines), .001)
+                self.assertGreaterEqual(low_point[0], -35.32 if row == 4130 else -27.4)
+                self.assertLessEqual(high_point[0], -27.9 if row == 4130 else -20.8)
+                if high_point[2] - low_point[2] > 2.5 and high_point[0] - low_point[0] < .12:
+                    posts.add((round(float(x), 2), round(float(y), 2), round(float(low_point[2] + .03), 3)))
+            expected = {(x, y, z) for y in lines for x, z in (low, high)}
+            if row == 4130:
+                expected.update((-30.95, y, 4.7) for y in lines)
+                self.assertEqual(sum(len(m.tri_verts) == 64 for m in rails), 2 * 14 * 3)
+            self.assertEqual(posts, expected)
+
     def test_tremont_lead_and_windsor_slate_follow_the_two_surfaces(self):
         import walk_details
 
