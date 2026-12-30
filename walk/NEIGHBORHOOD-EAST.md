@@ -8,6 +8,25 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Corcoran Park maintenance garage
+
+[13 Corcoran Lane](../walk.html?light=day#F_749641_2962593~row-1275) · row 1275 / 267-30 · checked December 30, 2026.
+
+Look for three white overhead doors and the two lines of lettering beneath a short cross-gable. The [Housing Authority](https://cambridge-housing.org/departments/planning/planning-projects/corcoran-park-modernization/) distinguishes a maintenance garage from the housing and community building. [City point 27040](../data/addresses.csv) lands about four feet inside the wall behind the middle bay. The parcel label is 18 Cushing Court. Both parcel photos show other buildings. This drawing shows the existing garage on [255-100](https://gis.cambridgema.gov/blockmaps/Block_255.pdf), outside the first phase on the [March 2026 site plan, page 6](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/ahoreview/10corcoranparkphase1/corcoranparkphase1_presentation_20260310.pdf#page=6).
+
+The [City comparison views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show three bays, the short blue door on the end facing the drive, two high vents, the sign and a rear flue. The two years disagree at ground level on the opposite end. That opening stays out. Colors, panel seams, small hardware, lights and the utility box are estimates. The concrete strip replaces illustrative grass up to walk 1402. The walk, drive 6759, shed 1279, housing and other storage structures keep their existing geometry.
+
+### Door and roof checks
+
+Marked the four corners of each visible door in five 1,320 × 880 views, then projected the three drawn door faces into those views. The 2024 registration used 36 roof and wall observations. The median discrepancy is 9.45 pixels. The largest is 90.65 pixels at the shadowed foot of the left corner in an oblique view. That observation stays in the fit. The 2023 comparison uses the same cameras and the same drawing. The two years share viewpoints and some edges are indistinct. These figures describe how the illustration lines up with those views.
+
+| Year | Door observations | Mean intersection over union | Median / largest corner miss in pixels |
+| --- | ---: | ---: | ---: |
+| 2024 fitting views | 13 | 0.933 | 5.97 / 23.89 |
+| 2023 comparison | 13 | 0.894 | 8.55 / 23.04 |
+
+Four planes meet at the intersection of the ridges. The long rear eave drops toward the shed. Of 958 building returns at least 1.25 ft inside the footprint in the [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417), a staggered grid reserved 309 in every third three-foot cell. Both roofs cover 280. The other 29 fall over low storage outside both meshes, near 8 ft high. On the 280 common points the median absolute gap to the roof falls from 0.24 ft to 0.04 ft and the 95th percentile from 1.17 ft to 0.16 ft. One low point just inside the long end wall accounts for the largest remaining gap, 5.60 ft compared with 5.65 ft before.
+
 ## Perry and Pearl rear houses
 
 Checked December 30, 2026. Each path leads past another house with a separate drawing. Neither parcel photograph establishes the rear façade. The two photographs match the existing front-house studies at 4323 and 3857. For the buildings behind them, compare the [City address points](../data/addresses.csv), the Historical Commission inventories below and the [2023 and 2024 oblique views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035).
