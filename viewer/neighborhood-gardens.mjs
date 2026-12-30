@@ -2,6 +2,23 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Narrow evergreens on the two walks. Keep the open end of
+  // each stair clear even at the widest point of the foliage.
+  [3049, {
+    trees: [],
+    shrubs: [[-4771.232, 6129.916, 4.28, 7.95, "upright"]],
+  }],
+  [993, {
+    trees: [],
+    shrubs: [
+      [4535.214, -1437.522, 3.79, 4.32, "upright"],
+      [4538.956, -1430.667, 4.27, 6.8, "upright"],
+      [4541.266, -1425.4, 3.23, 1.995],
+      [4543.043, -1422.989, 4.491, 3.871],
+      [4522.016, -1414.754, 3.612, 4.323],
+      [4518.372, -1412.405, 3.727, 4.437],
+    ],
+  }],
   // Putnam. The taller shrub sits below the window unit, beside the stair.
   [3778, {
     trees: [],
@@ -875,8 +892,8 @@ export function courtPlantings(sites, flora, x, y, mobile = false, overlap = 0) 
       if (shape) flora.tree(a, -b, d, far, "", -1, shape);
       else flora.tree(a, -b, d, far);
     }
-    for (const [a, b, w, h] of plot.shrubs) {
-      if (Math.hypot(x - a, y - b) <= near + 28) flora.shrub(a, -b, w, h);
+    for (const [a, b, ...size] of plot.shrubs) {
+      if (Math.hypot(x - a, y - b) <= near + 28) flora.shrub(a, -b, ...size);
     }
   }
 }
