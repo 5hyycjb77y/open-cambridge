@@ -14,7 +14,7 @@
   "x_axis_deg": -34.93528195703455,
   "z0_navd88_ft": 37.89362499999985
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -37,17 +37,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "8b19567e653365eb095b179f1287dae10a1a3f4f",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -69,56 +77,65 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1291,
+   "model_sqft": 1288,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 28,
-   "photo": 95,
-   "guess": 102
+   "photo": 187,
+   "guess": 313
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "almost no openings read"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.1668856854124883,
-    -0.5906291021362274,
-    0.797564722532923,
-    -55.70218296400066,
-    -36.14033884854026,
-    2.3058013558320365,
-    1370.7504742817885
+    1.1668856838785637,
+    -0.5906291012543318,
+    0.7975647225821605,
+    -55.70218304293823,
+    -36.14033891841181,
+    2.305801238301138,
+    1370.7504786016602
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 8.146510996900666,
-   "renamed": {}
+   "median_px": 8.14651070759133,
+   "renamed": {},
+   "eye_ft": 5.2,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.714,
+    "outline_after": 0.716,
+    "wire_before": 0.618,
+    "wire_after": 0.628
+   }
   }
  },
  "spec": {
   "title": "16 Lee St",
   "notes": [
    "Match: the photo shows a tall front gable, a gabled corner tower set at an angle, a right wing with its own gable and a porch with a cut corner. The laser has all four roofs in the same places and heights, and the City outline has the same porch corner.",
-   "The camera was solved from eleven laser and City corners with a median miss under 10 pixels of 1300. The tower peak was left out of the first solution and landed within 10 pixels.",
-   "Walls and openings were measured by casting pixels onto the solved walls. Vertical corners came out vertical within about 0.2 ft.",
-   "Part of the front left roof, including the small gabled bay, is filed as vegetation in the laser survey. The roof planes there follow the other returns."
+   "Part of the front left roof, including the small gabled bay, is filed as vegetation in the laser survey. The roof planes there follow the other returns.",
+   "The two high lights on the projecting tower and the upper light on the chamfered wing were read in the photograph on the actual angled wall planes. The projection was also checked on the front attic and the five sashes on the drive side. The small divisions in two partly concealed porch windows follow the visible upper sashes, with their bottom rails estimated behind the balustrade and foliage.",
+   "The slender handrails are separate from the porch rail. The corner posts have square pedestals, rings below the capitals and simple turned details. Small panes frame the upper half of the tower sash and dentils run below the gable. The spacing and exact profiles are estimates.",
+   "The dark porch lattice has square openings and a light base board. The pattern continues behind the two shrubs as an estimate.",
+   "The five fitted lights on the drive face of the wing replace the three automatic windows on that wall.",
+   "Additional visual checks at this footprint used the City of Cambridge GIS 2023 and 2024 comparison on 30 December 2026 (Bluesky Geospatial and Esri ArcGIS Reality). Oblique views give approximate appearance only. The saved photographs and survey control the fit. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "The left side, the back and the rear right wall are not visible. Windows there are guesses. The rear left blocks are known from the laser and City outline only.",
    "Shrubs hide the front porch. Its left posts and rails are guesses, and the front door, steps and left ground-floor window are partly hidden.",
    "The bottoms of the bay windows, the side windows and the porch door are hidden. The cut back corner of the right wing is mirrored from the front one.",
-   "Scroll brackets, eave brackets and small panes in the upper sashes are left out. City decks at the back right are left out.",
-   "The gate reports almost no openings because all windows were entered in feet from the solved camera. They were checked by eye against the photo.",
-   "The foundation color is a guess."
+   "The foundation color is a guess.",
+   "The upper-right roofline is clear in the later overhead comparison. Across the rear and left walls the canopy and the adjoining house obscure the details. The roof shapes follow the scan and any windows there are estimates. Rear decks are omitted.",
+   "Small scrolls on the porch and the interior of the brackets are unresolved. The shrubs also obscure the door hardware and the number of divisions in the two porch windows."
   ],
   "corners": {
    "A.fl": [
@@ -1211,101 +1228,6 @@
     "from": "guess"
    },
    {
-    "type": "lattice",
-    "name": "lattice 1",
-    "line": [
-     [
-      -28.6,
-      -10.5
-     ],
-     [
-      -28.6,
-      -16.2
-     ]
-    ],
-    "z": [
-     1.4,
-     4
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "lattice",
-    "name": "lattice 2",
-    "line": [
-     [
-      -28.6,
-      -16.2
-     ],
-     [
-      -25.2,
-      -19.8
-     ]
-    ],
-    "z": [
-     1.4,
-     4
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "lattice",
-    "name": "lattice 3",
-    "line": [
-     [
-      -25.2,
-      -19.8
-     ],
-     [
-      -20.3,
-      -19.8
-     ]
-    ],
-    "z": [
-     1.4,
-     4
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "lattice",
-    "name": "lattice 4",
-    "line": [
-     [
-      -18.2,
-      -18.3
-     ],
-     [
-      -5.2,
-      -18.3
-     ]
-    ],
-    "z": [
-     1.4,
-     4
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "lattice",
-    "name": "lattice 5",
-    "line": [
-     [
-      -26.7,
-      -10.4
-     ],
-     [
-      -26.7,
-      8.6
-     ]
-    ],
-    "z": [
-     1.4,
-     4
-    ],
-    "from": "photo"
-   },
-   {
     "type": "steps",
     "name": "porch steps",
     "wall": "front",
@@ -1331,7 +1253,7 @@
      12
     ],
     "glass_from": 0.35,
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "door",
@@ -1345,7 +1267,7 @@
      12.5
     ],
     "glass_from": 0.4,
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
@@ -1358,7 +1280,7 @@
      18.3,
      24.2
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
@@ -1371,46 +1293,56 @@
      18.3,
      24.2
     ],
-    "from": "photo"
+    "from": "guess",
+    "grid": [
+     3,
+     3
+    ]
    },
    {
     "type": "window",
     "name": "front attic window 1",
     "wall": "front",
     "at": -22,
-    "box": [
-     3.1,
-     7,
-     28.3,
-     34.5
+    "from": "photo",
+    "px": [
+     "photo-0",
+     467,
+     259,
+     518,
+     365
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "front attic window 2",
     "wall": "front",
     "at": -22,
-    "box": [
-     -2.4,
-     0.9,
-     28.5,
-     34.4
+    "from": "photo",
+    "px": [
+     "photo-0",
+     564,
+     214,
+     615,
+     319
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "front upper window",
     "wall": "front",
     "at": -22,
-    "box": [
-     -1.1,
-     2.3,
-     18,
-     24.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     524,
+     447,
+     578,
+     589
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -1423,7 +1355,7 @@
      6.8,
      14.6
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
@@ -1436,43 +1368,49 @@
      6.8,
      14.8
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
     "name": "tower attic window",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.8,
-     1.8,
-     27.8,
-     34
-    ],
     "turn": [
      -21.74,
      -9.63,
      42.8
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     723,
+     131,
+     813,
+     279
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "tower window",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.7,
-     1.8,
-     17.8,
-     24.9
-    ],
     "turn": [
      -21.74,
      -9.63,
      42.8
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     722,
+     356,
+     810,
+     538
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -1485,7 +1423,7 @@
      18,
      24.3
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
@@ -1493,12 +1431,16 @@
     "wall": "right",
     "at": -9.9,
     "box": [
-     -15.9,
-     -11.9,
-     6.8,
-     14.1
+     -15.62,
+     -12.36,
+     6.89,
+     13.84
     ],
-    "from": "photo"
+    "from": "guess",
+    "grid": [
+     3,
+     3
+    ]
    },
    {
     "type": "window",
@@ -1511,25 +1453,28 @@
      18.6,
      23.8
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
     "name": "cut corner upper window",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.4,
-     1,
-     17.3,
-     24.1
-    ],
     "turn": [
      -4.55,
      -15.55,
      54.7
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1116,
+     484,
+     1167,
+     639
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -1547,76 +1492,6937 @@
      -15.55,
      54.7
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
     "name": "wing attic window",
     "wall": "right",
     "at": -17,
-    "box": [
-     0.5,
-     4,
-     28.2,
-     34.1
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1190,
+     308,
+     1227,
+     446
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "wing upper window 1",
     "wall": "right",
     "at": -17,
-    "box": [
-     -1.6,
-     1.5,
-     17.2,
-     24
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1193,
+     501,
+     1229,
+     663
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "wing upper window 2",
     "wall": "right",
     "at": -17,
-    "box": [
-     2.9,
-     6,
-     17.3,
-     24.1
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1229,
+     525,
+     1265,
+     681
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "wing lower window 1",
     "wall": "right",
     "at": -17,
-    "box": [
-     -1.9,
-     1.4,
-     6.7,
-     13.6
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1215,
+     739,
+     1255,
+     913
     ],
-    "from": "photo"
+    "snap_limit_px": 3
    },
    {
     "type": "window",
     "name": "wing lower window 2",
     "wall": "right",
     "at": -17,
-    "box": [
-     2.8,
-     6,
-     6.8,
-     13.7
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1255,
+     754,
+     1291,
+     918
     ],
+    "snap_limit_px": 3
+   },
+   {
+    "type": "block",
+    "name": "square plinth 0",
+    "area": [
+     -28.485,
+     -27.915,
+     -10.885,
+     -10.315
+    ],
+    "z": [
+     4.69,
+     7.29
+    ],
+    "material": "trim",
     "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "square crown 0",
+    "area": [
+     -28.47,
+     -27.93,
+     -10.87,
+     -10.33
+    ],
+    "z": [
+     12.56,
+     13.32
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base molding 0",
+    "area": [
+     -28.535,
+     -27.865,
+     -10.935,
+     -10.265
+    ],
+    "z": [
+     7.15,
+     7.27
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post abacus 0",
+    "area": [
+     -28.565,
+     -27.835,
+     -10.965,
+     -10.235
+    ],
+    "z": [
+     12.99,
+     13.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "square plinth 1",
+    "area": [
+     -28.485,
+     -27.915,
+     -15.985,
+     -15.415
+    ],
+    "z": [
+     4.69,
+     7.29
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "square crown 1",
+    "area": [
+     -28.47,
+     -27.93,
+     -15.97,
+     -15.43
+    ],
+    "z": [
+     12.56,
+     13.32
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base molding 1",
+    "area": [
+     -28.535,
+     -27.865,
+     -16.035,
+     -15.365
+    ],
+    "z": [
+     7.15,
+     7.27
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post abacus 1",
+    "area": [
+     -28.565,
+     -27.835,
+     -16.065,
+     -15.335
+    ],
+    "z": [
+     12.99,
+     13.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "square plinth 2",
+    "area": [
+     -25.285,
+     -24.715,
+     -19.685,
+     -19.115
+    ],
+    "z": [
+     4.69,
+     7.29
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "square crown 2",
+    "area": [
+     -25.27,
+     -24.73,
+     -19.67,
+     -19.13
+    ],
+    "z": [
+     12.56,
+     13.32
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base molding 2",
+    "area": [
+     -25.335,
+     -24.665,
+     -19.735,
+     -19.065
+    ],
+    "z": [
+     7.15,
+     7.27
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post abacus 2",
+    "area": [
+     -25.365,
+     -24.635,
+     -19.765,
+     -19.035
+    ],
+    "z": [
+     12.99,
+     13.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "square plinth 3",
+    "area": [
+     -20.485,
+     -19.915,
+     -19.685,
+     -19.115
+    ],
+    "z": [
+     4.69,
+     7.29
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "square crown 3",
+    "area": [
+     -20.47,
+     -19.93,
+     -19.67,
+     -19.13
+    ],
+    "z": [
+     12.56,
+     13.32
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base molding 3",
+    "area": [
+     -20.535,
+     -19.865,
+     -19.735,
+     -19.065
+    ],
+    "z": [
+     7.15,
+     7.27
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post abacus 3",
+    "area": [
+     -20.565,
+     -19.835,
+     -19.765,
+     -19.035
+    ],
+    "z": [
+     12.99,
+     13.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "square plinth 4",
+    "area": [
+     -12.585,
+     -12.015,
+     -18.285,
+     -17.715
+    ],
+    "z": [
+     4.69,
+     7.29
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "square crown 4",
+    "area": [
+     -12.57,
+     -12.03,
+     -18.27,
+     -17.73
+    ],
+    "z": [
+     12.56,
+     13.32
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base molding 4",
+    "area": [
+     -12.635,
+     -11.965,
+     -18.335,
+     -17.665
+    ],
+    "z": [
+     7.15,
+     7.27
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post abacus 4",
+    "area": [
+     -12.665,
+     -11.935,
+     -18.365,
+     -17.635
+    ],
+    "z": [
+     12.99,
+     13.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "square plinth 5",
+    "area": [
+     -5.485,
+     -4.915,
+     -18.285,
+     -17.715
+    ],
+    "z": [
+     4.69,
+     7.29
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "square crown 5",
+    "area": [
+     -5.47,
+     -4.93,
+     -18.27,
+     -17.73
+    ],
+    "z": [
+     12.56,
+     13.32
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base molding 5",
+    "area": [
+     -5.535,
+     -4.865,
+     -18.335,
+     -17.665
+    ],
+    "z": [
+     7.15,
+     7.27
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post abacus 5",
+    "area": [
+     -5.565,
+     -4.835,
+     -18.365,
+     -17.635
+    ],
+    "z": [
+     12.99,
+     13.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 0",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.63,
+    "z": [
+     7.26,
+     7.44
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 1",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.59,
+    "z": [
+     7.56,
+     7.66
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 2",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.56,
+    "z": [
+     7.87,
+     7.96
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 3",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.56,
+    "z": [
+     8.08,
+     8.19
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 4",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.52,
+    "z": [
+     8.35,
+     8.48
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 5",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.52,
+    "z": [
+     11.64,
+     11.79
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 6",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.55,
+    "z": [
+     11.96,
+     12.07
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 7",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.61,
+    "z": [
+     12.17,
+     12.37
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "turned ring 8",
+    "at": [
+     [
+      -28.2,
+      -10.6
+     ],
+     [
+      -28.2,
+      -15.7
+     ],
+     [
+      -25,
+      -19.4
+     ],
+     [
+      -20.2,
+      -19.4
+     ],
+     [
+      -12.3,
+      -18
+     ],
+     [
+      -5.2,
+      -18
+     ]
+    ],
+    "d": 0.68,
+    "z": [
+     12.53,
+     12.74
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "corner return 0",
+    "line": [
+     [
+      -28.2,
+      -10.6,
+      4.8
+     ],
+     [
+      -26.4,
+      -10.6,
+      4.8
+     ]
+    ],
+    "h": 2.3,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "corner return 1",
+    "line": [
+     [
+      -20.2,
+      -19.4,
+      4.8
+     ],
+     [
+      -18.2,
+      -18.0,
+      4.8
+     ]
+    ],
+    "h": 2.3,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner return post",
+    "area": [
+     -18.37,
+     -18.03,
+     -18.17,
+     -17.83
+    ],
+    "z": [
+     4.66,
+     7.24
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front return post",
+    "area": [
+     -26.57,
+     -26.23,
+     -10.77,
+     -10.43
+    ],
+    "z": [
+     4.66,
+     7.24
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower side bar 0",
+    "area": [
+     [
+      -20.953,
+      -10.097
+     ],
+     [
+      -21.004,
+      -10.043
+     ],
+     [
+      -21.106,
+      -10.138
+     ],
+     [
+      -21.056,
+      -10.192
+     ]
+    ],
+    "z": [
+     21.31,
+     24.59
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower side bar 1",
+    "area": [
+     [
+      -22.21,
+      -8.739
+     ],
+     [
+      -22.261,
+      -8.685
+     ],
+     [
+      -22.363,
+      -8.78
+     ],
+     [
+      -22.313,
+      -8.835
+     ]
+    ],
+    "z": [
+     21.31,
+     24.59
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower upper bar",
+    "area": [
+     [
+      -20.673,
+      -10.414
+     ],
+     [
+      -22.576,
+      -8.36
+     ],
+     [
+      -22.675,
+      -8.451
+     ],
+     [
+      -20.772,
+      -10.506
+     ]
+    ],
+    "z": [
+     23.83,
+     23.91
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower short bar 0",
+    "area": [
+     [
+      -21.203,
+      -9.813
+     ],
+     [
+      -21.252,
+      -9.76
+     ],
+     [
+      -21.369,
+      -9.869
+     ],
+     [
+      -21.32,
+      -9.921
+     ]
+    ],
+    "z": [
+     23.84,
+     24.61
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower short bar 1",
+    "area": [
+     [
+      -21.926,
+      -9.031
+     ],
+     [
+      -21.975,
+      -8.978
+     ],
+     [
+      -22.093,
+      -9.087
+     ],
+     [
+      -22.044,
+      -9.14
+     ]
+    ],
+    "z": [
+     23.84,
+     24.61
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower square 0-0",
+    "area": [
+     [
+      -20.623,
+      -10.441
+     ],
+     [
+      -20.984,
+      -10.05
+     ],
+     [
+      -21.085,
+      -10.143
+     ],
+     [
+      -20.723,
+      -10.534
+     ]
+    ],
+    "z": [
+     21.9,
+     21.96
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower square 0-1",
+    "area": [
+     [
+      -22.23,
+      -8.705
+     ],
+     [
+      -22.592,
+      -8.314
+     ],
+     [
+      -22.692,
+      -8.407
+     ],
+     [
+      -22.331,
+      -8.798
+     ]
+    ],
+    "z": [
+     21.9,
+     21.96
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower square 1-0",
+    "area": [
+     [
+      -20.623,
+      -10.441
+     ],
+     [
+      -20.984,
+      -10.05
+     ],
+     [
+      -21.085,
+      -10.143
+     ],
+     [
+      -20.723,
+      -10.534
+     ]
+    ],
+    "z": [
+     22.541999999999998,
+     22.602
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower square 1-1",
+    "area": [
+     [
+      -22.23,
+      -8.705
+     ],
+     [
+      -22.592,
+      -8.314
+     ],
+     [
+      -22.692,
+      -8.407
+     ],
+     [
+      -22.331,
+      -8.798
+     ]
+    ],
+    "z": [
+     22.541999999999998,
+     22.602
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower square 2-0",
+    "area": [
+     [
+      -20.623,
+      -10.441
+     ],
+     [
+      -20.984,
+      -10.05
+     ],
+     [
+      -21.085,
+      -10.143
+     ],
+     [
+      -20.723,
+      -10.534
+     ]
+    ],
+    "z": [
+     23.183999999999997,
+     23.244
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "tower square 2-1",
+    "area": [
+     [
+      -22.23,
+      -8.705
+     ],
+     [
+      -22.592,
+      -8.314
+     ],
+     [
+      -22.692,
+      -8.407
+     ],
+     [
+      -22.331,
+      -8.798
+     ]
+    ],
+    "z": [
+     23.183999999999997,
+     23.244
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper tower meeting stile",
+    "area": [
+     [
+      -21.544,
+      -9.458
+     ],
+     [
+      -21.619,
+      -9.379
+     ],
+     [
+      -21.732,
+      -9.484
+     ],
+     [
+      -21.658,
+      -9.564
+     ]
+    ],
+    "z": [
+     27.9,
+     30.9
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front belt",
+    "area": [
+     -22.35,
+     -21.8,
+     -5.86,
+     5.67
+    ],
+    "z": [
+     24.9,
+     25.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "drive belt",
+    "area": [
+     -2.52,
+     8.04,
+     -17.39,
+     -16.88
+    ],
+    "z": [
+     15.68,
+     16.04
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 0",
+    "area": [
+     -22.263,
+     -21.95,
+     -5.737,
+     -5.563
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 1",
+    "area": [
+     -22.263,
+     -21.95,
+     -5.353,
+     -5.179
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 2",
+    "area": [
+     -22.263,
+     -21.95,
+     -4.969,
+     -4.795
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 3",
+    "area": [
+     -22.263,
+     -21.95,
+     -4.585,
+     -4.411
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 4",
+    "area": [
+     -22.263,
+     -21.95,
+     -4.201,
+     -4.027
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 5",
+    "area": [
+     -22.263,
+     -21.95,
+     -3.817,
+     -3.643
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 6",
+    "area": [
+     -22.263,
+     -21.95,
+     -3.433,
+     -3.259
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 7",
+    "area": [
+     -22.263,
+     -21.95,
+     -3.049,
+     -2.875
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 8",
+    "area": [
+     -22.263,
+     -21.95,
+     -2.665,
+     -2.491
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 9",
+    "area": [
+     -22.263,
+     -21.95,
+     -2.281,
+     -2.107
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 10",
+    "area": [
+     -22.263,
+     -21.95,
+     -1.897,
+     -1.723
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 11",
+    "area": [
+     -22.263,
+     -21.95,
+     -1.513,
+     -1.339
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 12",
+    "area": [
+     -22.263,
+     -21.95,
+     -1.129,
+     -0.955
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 13",
+    "area": [
+     -22.263,
+     -21.95,
+     -0.745,
+     -0.571
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 14",
+    "area": [
+     -22.263,
+     -21.95,
+     -0.361,
+     -0.187
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 15",
+    "area": [
+     -22.263,
+     -21.95,
+     0.023,
+     0.197
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 16",
+    "area": [
+     -22.263,
+     -21.95,
+     0.407,
+     0.581
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 17",
+    "area": [
+     -22.263,
+     -21.95,
+     0.791,
+     0.965
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 18",
+    "area": [
+     -22.263,
+     -21.95,
+     1.175,
+     1.349
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 19",
+    "area": [
+     -22.263,
+     -21.95,
+     1.559,
+     1.733
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 20",
+    "area": [
+     -22.263,
+     -21.95,
+     1.943,
+     2.117
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 21",
+    "area": [
+     -22.263,
+     -21.95,
+     2.327,
+     2.501
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 22",
+    "area": [
+     -22.263,
+     -21.95,
+     2.711,
+     2.885
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 23",
+    "area": [
+     -22.263,
+     -21.95,
+     3.095,
+     3.269
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 24",
+    "area": [
+     -22.263,
+     -21.95,
+     3.479,
+     3.653
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 25",
+    "area": [
+     -22.263,
+     -21.95,
+     3.863,
+     4.037
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 26",
+    "area": [
+     -22.263,
+     -21.95,
+     4.247,
+     4.421
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 27",
+    "area": [
+     -22.263,
+     -21.95,
+     4.631,
+     4.805
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 28",
+    "area": [
+     -22.263,
+     -21.95,
+     5.015,
+     5.189
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front tooth 29",
+    "area": [
+     -22.263,
+     -21.95,
+     5.399,
+     5.573
+    ],
+    "z": [
+     24.62,
+     24.99
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 0",
+    "area": [
+     -2.475,
+     -2.305,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 1",
+    "area": [
+     -2.091,
+     -1.921,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 2",
+    "area": [
+     -1.707,
+     -1.537,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 3",
+    "area": [
+     -1.323,
+     -1.153,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 4",
+    "area": [
+     -0.939,
+     -0.769,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 5",
+    "area": [
+     -0.555,
+     -0.385,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 6",
+    "area": [
+     -0.171,
+     -0.001,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 7",
+    "area": [
+     0.213,
+     0.383,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 8",
+    "area": [
+     0.597,
+     0.767,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 9",
+    "area": [
+     0.981,
+     1.151,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 10",
+    "area": [
+     1.365,
+     1.535,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 11",
+    "area": [
+     1.749,
+     1.919,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 12",
+    "area": [
+     2.133,
+     2.303,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 13",
+    "area": [
+     2.517,
+     2.687,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 14",
+    "area": [
+     2.901,
+     3.071,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 15",
+    "area": [
+     3.285,
+     3.455,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 16",
+    "area": [
+     3.669,
+     3.839,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 17",
+    "area": [
+     4.053,
+     4.223,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 18",
+    "area": [
+     4.437,
+     4.607,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 19",
+    "area": [
+     4.821,
+     4.991,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 20",
+    "area": [
+     5.205,
+     5.375,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 21",
+    "area": [
+     5.589,
+     5.759,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 22",
+    "area": [
+     5.973,
+     6.143,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 23",
+    "area": [
+     6.357,
+     6.527,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 24",
+    "area": [
+     6.741,
+     6.911,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 25",
+    "area": [
+     7.125,
+     7.295,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return tooth 26",
+    "area": [
+     7.509,
+     7.679,
+     -17.275,
+     -16.91
+    ],
+    "z": [
+     15.42,
+     15.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 0.0",
+    "area": [
+     -6.575,
+     -6.245,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     23.19,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 0.1",
+    "area": [
+     -6.74,
+     -6.34,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     23.56,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 0.2",
+    "area": [
+     -6.85,
+     -6.51,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     23.95,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 0.3",
+    "area": [
+     -6.985,
+     -6.635,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     24.27,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 0.4",
+    "area": [
+     -7.095,
+     -6.765,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     24.68,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wing capital 0",
+    "area": [
+     -7.19,
+     -5.63,
+     -14.44,
+     -13.84
+    ],
+    "z": [
+     25.03,
+     25.39
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 1.0",
+    "area": [
+     11.815,
+     12.145,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     23.19,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 1.1",
+    "area": [
+     11.91,
+     12.31,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     23.56,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 1.2",
+    "area": [
+     12.08,
+     12.42,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     23.95,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 1.3",
+    "area": [
+     12.205,
+     12.555,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     24.27,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gutter corbel 1.4",
+    "area": [
+     12.335,
+     12.665,
+     -14.33,
+     -13.94
+    ],
+    "z": [
+     24.68,
+     25.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wing capital 1",
+    "area": [
+     11.2,
+     12.76,
+     -14.44,
+     -13.84
+    ],
+    "z": [
+     25.03,
+     25.39
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rail standard 0.0",
+    "area": [
+     -32.639,
+     -32.521,
+     8.781,
+     8.899
+    ],
+    "z": [
+     0.43,
+     3.687
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rail standard 0.1",
+    "area": [
+     -29.999,
+     -29.881,
+     8.781,
+     8.899
+    ],
+    "z": [
+     2.26,
+     5.525
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rail standard 0.2",
+    "area": [
+     -27.259,
+     -27.141,
+     8.781,
+     8.899
+    ],
+    "z": [
+     4.17,
+     7.432
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "iron grip 0",
+    "area": [
+     -32.84,
+     -26.54,
+     8.765,
+     8.915
+    ],
+    "top": {
+     "planes": [
+      [
+       0.696,
+       0,
+       26.424
+      ]
+     ]
+    },
+    "thick": 0.14,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rail standard 1.0",
+    "area": [
+     -32.639,
+     -32.521,
+     12.111,
+     12.229
+    ],
+    "z": [
+     0.43,
+     3.687
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rail standard 1.1",
+    "area": [
+     -29.999,
+     -29.881,
+     12.111,
+     12.229
+    ],
+    "z": [
+     2.26,
+     5.525
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rail standard 1.2",
+    "area": [
+     -27.259,
+     -27.141,
+     12.111,
+     12.229
+    ],
+    "z": [
+     4.17,
+     7.432
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "iron grip 1",
+    "area": [
+     -32.84,
+     -26.54,
+     12.095,
+     12.245
+    ],
+    "top": {
+     "planes": [
+      [
+       0.696,
+       0,
+       26.424
+      ]
+     ]
+    },
+    "thick": 0.14,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 foot",
+    "area": [
+     [
+      -28.49,
+      -10.42
+     ],
+     [
+      -28.49,
+      -16.28
+     ],
+     [
+      -28.71,
+      -16.28
+     ],
+     [
+      -28.71,
+      -10.42
+     ]
+    ],
+    "z": [
+     0.94,
+     1.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 0",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     1.42,
+     1.565
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 1",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     1.848,
+     1.993
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 2",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     2.276,
+     2.421
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 3",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     2.704,
+     2.849
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 4",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     3.132,
+     3.277
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 5",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     3.56,
+     3.705
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 row 6",
+    "area": [
+     [
+      -28.541,
+      -10.5
+     ],
+     [
+      -28.541,
+      -16.2
+     ],
+     [
+      -28.641,
+      -16.2
+     ],
+     [
+      -28.641,
+      -10.5
+     ]
+    ],
+    "z": [
+     3.988,
+     4.133
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 0",
+    "area": [
+     [
+      -28.61,
+      -10.429
+     ],
+     [
+      -28.61,
+      -10.571
+     ],
+     [
+      -28.704,
+      -10.571
+     ],
+     [
+      -28.704,
+      -10.429
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 1",
+    "area": [
+     [
+      -28.61,
+      -10.836
+     ],
+     [
+      -28.61,
+      -10.978
+     ],
+     [
+      -28.704,
+      -10.978
+     ],
+     [
+      -28.704,
+      -10.836
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 2",
+    "area": [
+     [
+      -28.61,
+      -11.243
+     ],
+     [
+      -28.61,
+      -11.385
+     ],
+     [
+      -28.704,
+      -11.385
+     ],
+     [
+      -28.704,
+      -11.243
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 3",
+    "area": [
+     [
+      -28.61,
+      -11.65
+     ],
+     [
+      -28.61,
+      -11.792
+     ],
+     [
+      -28.704,
+      -11.792
+     ],
+     [
+      -28.704,
+      -11.65
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 4",
+    "area": [
+     [
+      -28.61,
+      -12.058
+     ],
+     [
+      -28.61,
+      -12.2
+     ],
+     [
+      -28.704,
+      -12.2
+     ],
+     [
+      -28.704,
+      -12.058
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 5",
+    "area": [
+     [
+      -28.61,
+      -12.465
+     ],
+     [
+      -28.61,
+      -12.607
+     ],
+     [
+      -28.704,
+      -12.607
+     ],
+     [
+      -28.704,
+      -12.465
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 6",
+    "area": [
+     [
+      -28.61,
+      -12.872
+     ],
+     [
+      -28.61,
+      -13.014
+     ],
+     [
+      -28.704,
+      -13.014
+     ],
+     [
+      -28.704,
+      -12.872
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 7",
+    "area": [
+     [
+      -28.61,
+      -13.279
+     ],
+     [
+      -28.61,
+      -13.421
+     ],
+     [
+      -28.704,
+      -13.421
+     ],
+     [
+      -28.704,
+      -13.279
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 8",
+    "area": [
+     [
+      -28.61,
+      -13.686
+     ],
+     [
+      -28.61,
+      -13.828
+     ],
+     [
+      -28.704,
+      -13.828
+     ],
+     [
+      -28.704,
+      -13.686
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 9",
+    "area": [
+     [
+      -28.61,
+      -14.093
+     ],
+     [
+      -28.61,
+      -14.235
+     ],
+     [
+      -28.704,
+      -14.235
+     ],
+     [
+      -28.704,
+      -14.093
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 10",
+    "area": [
+     [
+      -28.61,
+      -14.5
+     ],
+     [
+      -28.61,
+      -14.642
+     ],
+     [
+      -28.704,
+      -14.642
+     ],
+     [
+      -28.704,
+      -14.5
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 11",
+    "area": [
+     [
+      -28.61,
+      -14.908
+     ],
+     [
+      -28.61,
+      -15.05
+     ],
+     [
+      -28.704,
+      -15.05
+     ],
+     [
+      -28.704,
+      -14.908
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 12",
+    "area": [
+     [
+      -28.61,
+      -15.315
+     ],
+     [
+      -28.61,
+      -15.457
+     ],
+     [
+      -28.704,
+      -15.457
+     ],
+     [
+      -28.704,
+      -15.315
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 13",
+    "area": [
+     [
+      -28.61,
+      -15.722
+     ],
+     [
+      -28.61,
+      -15.864
+     ],
+     [
+      -28.704,
+      -15.864
+     ],
+     [
+      -28.704,
+      -15.722
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 1 stile 14",
+    "area": [
+     [
+      -28.61,
+      -16.129
+     ],
+     [
+      -28.61,
+      -16.271
+     ],
+     [
+      -28.704,
+      -16.271
+     ],
+     [
+      -28.704,
+      -16.129
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 foot",
+    "area": [
+     [
+      -28.575,
+      -16.066
+     ],
+     [
+      -25.065,
+      -19.783
+     ],
+     [
+      -25.225,
+      -19.934
+     ],
+     [
+      -28.735,
+      -16.217
+     ]
+    ],
+    "z": [
+     0.94,
+     1.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 0",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     1.42,
+     1.565
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 1",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     1.848,
+     1.993
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 2",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     2.276,
+     2.421
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 3",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     2.704,
+     2.849
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 4",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     3.132,
+     3.277
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 5",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     3.56,
+     3.705
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 row 6",
+    "area": [
+     [
+      -28.557,
+      -16.159
+     ],
+     [
+      -25.157,
+      -19.759
+     ],
+     [
+      -25.23,
+      -19.828
+     ],
+     [
+      -28.63,
+      -16.228
+     ]
+    ],
+    "z": [
+     3.988,
+     4.133
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 0",
+    "area": [
+     [
+      -28.656,
+      -16.155
+     ],
+     [
+      -28.559,
+      -16.258
+     ],
+     [
+      -28.627,
+      -16.323
+     ],
+     [
+      -28.724,
+      -16.22
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 1",
+    "area": [
+     [
+      -28.373,
+      -16.455
+     ],
+     [
+      -28.275,
+      -16.558
+     ],
+     [
+      -28.344,
+      -16.623
+     ],
+     [
+      -28.441,
+      -16.52
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 2",
+    "area": [
+     [
+      -28.089,
+      -16.755
+     ],
+     [
+      -27.992,
+      -16.858
+     ],
+     [
+      -28.06,
+      -16.923
+     ],
+     [
+      -28.158,
+      -16.82
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 3",
+    "area": [
+     [
+      -27.806,
+      -17.055
+     ],
+     [
+      -27.709,
+      -17.158
+     ],
+     [
+      -27.777,
+      -17.223
+     ],
+     [
+      -27.874,
+      -17.12
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 4",
+    "area": [
+     [
+      -27.523,
+      -17.355
+     ],
+     [
+      -27.425,
+      -17.458
+     ],
+     [
+      -27.494,
+      -17.523
+     ],
+     [
+      -27.591,
+      -17.42
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 5",
+    "area": [
+     [
+      -27.239,
+      -17.655
+     ],
+     [
+      -27.142,
+      -17.758
+     ],
+     [
+      -27.21,
+      -17.823
+     ],
+     [
+      -27.308,
+      -17.72
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 6",
+    "area": [
+     [
+      -26.956,
+      -17.955
+     ],
+     [
+      -26.859,
+      -18.058
+     ],
+     [
+      -26.927,
+      -18.123
+     ],
+     [
+      -27.024,
+      -18.02
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 7",
+    "area": [
+     [
+      -26.673,
+      -18.255
+     ],
+     [
+      -26.575,
+      -18.358
+     ],
+     [
+      -26.644,
+      -18.423
+     ],
+     [
+      -26.741,
+      -18.32
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 8",
+    "area": [
+     [
+      -26.389,
+      -18.555
+     ],
+     [
+      -26.292,
+      -18.658
+     ],
+     [
+      -26.36,
+      -18.723
+     ],
+     [
+      -26.458,
+      -18.62
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 9",
+    "area": [
+     [
+      -26.106,
+      -18.855
+     ],
+     [
+      -26.009,
+      -18.958
+     ],
+     [
+      -26.077,
+      -19.023
+     ],
+     [
+      -26.174,
+      -18.92
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 10",
+    "area": [
+     [
+      -25.823,
+      -19.155
+     ],
+     [
+      -25.725,
+      -19.258
+     ],
+     [
+      -25.794,
+      -19.323
+     ],
+     [
+      -25.891,
+      -19.22
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 11",
+    "area": [
+     [
+      -25.539,
+      -19.455
+     ],
+     [
+      -25.442,
+      -19.558
+     ],
+     [
+      -25.51,
+      -19.623
+     ],
+     [
+      -25.608,
+      -19.52
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 2 stile 12",
+    "area": [
+     [
+      -25.256,
+      -19.755
+     ],
+     [
+      -25.159,
+      -19.858
+     ],
+     [
+      -25.227,
+      -19.923
+     ],
+     [
+      -25.324,
+      -19.82
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 foot",
+    "area": [
+     [
+      -25.28,
+      -19.69
+     ],
+     [
+      -20.22,
+      -19.69
+     ],
+     [
+      -20.22,
+      -19.91
+     ],
+     [
+      -25.28,
+      -19.91
+     ]
+    ],
+    "z": [
+     0.94,
+     1.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 0",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     1.42,
+     1.565
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 1",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     1.848,
+     1.993
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 2",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     2.276,
+     2.421
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 3",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     2.704,
+     2.849
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 4",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     3.132,
+     3.277
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 5",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     3.56,
+     3.705
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 row 6",
+    "area": [
+     [
+      -25.2,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.741
+     ],
+     [
+      -20.3,
+      -19.841
+     ],
+     [
+      -25.2,
+      -19.841
+     ]
+    ],
+    "z": [
+     3.988,
+     4.133
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 0",
+    "area": [
+     [
+      -25.271,
+      -19.81
+     ],
+     [
+      -25.129,
+      -19.81
+     ],
+     [
+      -25.129,
+      -19.904
+     ],
+     [
+      -25.271,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 1",
+    "area": [
+     [
+      -24.863,
+      -19.81
+     ],
+     [
+      -24.721,
+      -19.81
+     ],
+     [
+      -24.721,
+      -19.904
+     ],
+     [
+      -24.863,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 2",
+    "area": [
+     [
+      -24.454,
+      -19.81
+     ],
+     [
+      -24.312,
+      -19.81
+     ],
+     [
+      -24.312,
+      -19.904
+     ],
+     [
+      -24.454,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 3",
+    "area": [
+     [
+      -24.046,
+      -19.81
+     ],
+     [
+      -23.904,
+      -19.81
+     ],
+     [
+      -23.904,
+      -19.904
+     ],
+     [
+      -24.046,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 4",
+    "area": [
+     [
+      -23.638,
+      -19.81
+     ],
+     [
+      -23.496,
+      -19.81
+     ],
+     [
+      -23.496,
+      -19.904
+     ],
+     [
+      -23.638,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 5",
+    "area": [
+     [
+      -23.229,
+      -19.81
+     ],
+     [
+      -23.087,
+      -19.81
+     ],
+     [
+      -23.087,
+      -19.904
+     ],
+     [
+      -23.229,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 6",
+    "area": [
+     [
+      -22.821,
+      -19.81
+     ],
+     [
+      -22.679,
+      -19.81
+     ],
+     [
+      -22.679,
+      -19.904
+     ],
+     [
+      -22.821,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 7",
+    "area": [
+     [
+      -22.413,
+      -19.81
+     ],
+     [
+      -22.271,
+      -19.81
+     ],
+     [
+      -22.271,
+      -19.904
+     ],
+     [
+      -22.413,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 8",
+    "area": [
+     [
+      -22.004,
+      -19.81
+     ],
+     [
+      -21.862,
+      -19.81
+     ],
+     [
+      -21.862,
+      -19.904
+     ],
+     [
+      -22.004,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 9",
+    "area": [
+     [
+      -21.596,
+      -19.81
+     ],
+     [
+      -21.454,
+      -19.81
+     ],
+     [
+      -21.454,
+      -19.904
+     ],
+     [
+      -21.596,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 10",
+    "area": [
+     [
+      -21.188,
+      -19.81
+     ],
+     [
+      -21.046,
+      -19.81
+     ],
+     [
+      -21.046,
+      -19.904
+     ],
+     [
+      -21.188,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 11",
+    "area": [
+     [
+      -20.779,
+      -19.81
+     ],
+     [
+      -20.637,
+      -19.81
+     ],
+     [
+      -20.637,
+      -19.904
+     ],
+     [
+      -20.779,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 3 stile 12",
+    "area": [
+     [
+      -20.371,
+      -19.81
+     ],
+     [
+      -20.229,
+      -19.81
+     ],
+     [
+      -20.229,
+      -19.904
+     ],
+     [
+      -20.371,
+      -19.904
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 foot",
+    "area": [
+     [
+      -18.28,
+      -18.19
+     ],
+     [
+      -5.12,
+      -18.19
+     ],
+     [
+      -5.12,
+      -18.41
+     ],
+     [
+      -18.28,
+      -18.41
+     ]
+    ],
+    "z": [
+     0.94,
+     1.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 0",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     1.42,
+     1.565
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 1",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     1.848,
+     1.993
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 2",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     2.276,
+     2.421
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 3",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     2.704,
+     2.849
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 4",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     3.132,
+     3.277
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 5",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     3.56,
+     3.705
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 row 6",
+    "area": [
+     [
+      -18.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.241
+     ],
+     [
+      -5.2,
+      -18.341
+     ],
+     [
+      -18.2,
+      -18.341
+     ]
+    ],
+    "z": [
+     3.988,
+     4.133
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 0",
+    "area": [
+     [
+      -18.271,
+      -18.31
+     ],
+     [
+      -18.129,
+      -18.31
+     ],
+     [
+      -18.129,
+      -18.404
+     ],
+     [
+      -18.271,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 1",
+    "area": [
+     [
+      -17.852,
+      -18.31
+     ],
+     [
+      -17.71,
+      -18.31
+     ],
+     [
+      -17.71,
+      -18.404
+     ],
+     [
+      -17.852,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 2",
+    "area": [
+     [
+      -17.432,
+      -18.31
+     ],
+     [
+      -17.29,
+      -18.31
+     ],
+     [
+      -17.29,
+      -18.404
+     ],
+     [
+      -17.432,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 3",
+    "area": [
+     [
+      -17.013,
+      -18.31
+     ],
+     [
+      -16.871,
+      -18.31
+     ],
+     [
+      -16.871,
+      -18.404
+     ],
+     [
+      -17.013,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 4",
+    "area": [
+     [
+      -16.594,
+      -18.31
+     ],
+     [
+      -16.452,
+      -18.31
+     ],
+     [
+      -16.452,
+      -18.404
+     ],
+     [
+      -16.594,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 5",
+    "area": [
+     [
+      -16.174,
+      -18.31
+     ],
+     [
+      -16.032,
+      -18.31
+     ],
+     [
+      -16.032,
+      -18.404
+     ],
+     [
+      -16.174,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 6",
+    "area": [
+     [
+      -15.755,
+      -18.31
+     ],
+     [
+      -15.613,
+      -18.31
+     ],
+     [
+      -15.613,
+      -18.404
+     ],
+     [
+      -15.755,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 7",
+    "area": [
+     [
+      -15.336,
+      -18.31
+     ],
+     [
+      -15.194,
+      -18.31
+     ],
+     [
+      -15.194,
+      -18.404
+     ],
+     [
+      -15.336,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 8",
+    "area": [
+     [
+      -14.916,
+      -18.31
+     ],
+     [
+      -14.774,
+      -18.31
+     ],
+     [
+      -14.774,
+      -18.404
+     ],
+     [
+      -14.916,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 9",
+    "area": [
+     [
+      -14.497,
+      -18.31
+     ],
+     [
+      -14.355,
+      -18.31
+     ],
+     [
+      -14.355,
+      -18.404
+     ],
+     [
+      -14.497,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 10",
+    "area": [
+     [
+      -14.077,
+      -18.31
+     ],
+     [
+      -13.935,
+      -18.31
+     ],
+     [
+      -13.935,
+      -18.404
+     ],
+     [
+      -14.077,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 11",
+    "area": [
+     [
+      -13.658,
+      -18.31
+     ],
+     [
+      -13.516,
+      -18.31
+     ],
+     [
+      -13.516,
+      -18.404
+     ],
+     [
+      -13.658,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 12",
+    "area": [
+     [
+      -13.239,
+      -18.31
+     ],
+     [
+      -13.097,
+      -18.31
+     ],
+     [
+      -13.097,
+      -18.404
+     ],
+     [
+      -13.239,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 13",
+    "area": [
+     [
+      -12.819,
+      -18.31
+     ],
+     [
+      -12.677,
+      -18.31
+     ],
+     [
+      -12.677,
+      -18.404
+     ],
+     [
+      -12.819,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 14",
+    "area": [
+     [
+      -12.4,
+      -18.31
+     ],
+     [
+      -12.258,
+      -18.31
+     ],
+     [
+      -12.258,
+      -18.404
+     ],
+     [
+      -12.4,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 15",
+    "area": [
+     [
+      -11.981,
+      -18.31
+     ],
+     [
+      -11.839,
+      -18.31
+     ],
+     [
+      -11.839,
+      -18.404
+     ],
+     [
+      -11.981,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 16",
+    "area": [
+     [
+      -11.561,
+      -18.31
+     ],
+     [
+      -11.419,
+      -18.31
+     ],
+     [
+      -11.419,
+      -18.404
+     ],
+     [
+      -11.561,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 17",
+    "area": [
+     [
+      -11.142,
+      -18.31
+     ],
+     [
+      -11.0,
+      -18.31
+     ],
+     [
+      -11.0,
+      -18.404
+     ],
+     [
+      -11.142,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 18",
+    "area": [
+     [
+      -10.723,
+      -18.31
+     ],
+     [
+      -10.581,
+      -18.31
+     ],
+     [
+      -10.581,
+      -18.404
+     ],
+     [
+      -10.723,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 19",
+    "area": [
+     [
+      -10.303,
+      -18.31
+     ],
+     [
+      -10.161,
+      -18.31
+     ],
+     [
+      -10.161,
+      -18.404
+     ],
+     [
+      -10.303,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 20",
+    "area": [
+     [
+      -9.884,
+      -18.31
+     ],
+     [
+      -9.742,
+      -18.31
+     ],
+     [
+      -9.742,
+      -18.404
+     ],
+     [
+      -9.884,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 21",
+    "area": [
+     [
+      -9.465,
+      -18.31
+     ],
+     [
+      -9.323,
+      -18.31
+     ],
+     [
+      -9.323,
+      -18.404
+     ],
+     [
+      -9.465,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 22",
+    "area": [
+     [
+      -9.045,
+      -18.31
+     ],
+     [
+      -8.903,
+      -18.31
+     ],
+     [
+      -8.903,
+      -18.404
+     ],
+     [
+      -9.045,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 23",
+    "area": [
+     [
+      -8.626,
+      -18.31
+     ],
+     [
+      -8.484,
+      -18.31
+     ],
+     [
+      -8.484,
+      -18.404
+     ],
+     [
+      -8.626,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 24",
+    "area": [
+     [
+      -8.206,
+      -18.31
+     ],
+     [
+      -8.064,
+      -18.31
+     ],
+     [
+      -8.064,
+      -18.404
+     ],
+     [
+      -8.206,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 25",
+    "area": [
+     [
+      -7.787,
+      -18.31
+     ],
+     [
+      -7.645,
+      -18.31
+     ],
+     [
+      -7.645,
+      -18.404
+     ],
+     [
+      -7.787,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 26",
+    "area": [
+     [
+      -7.368,
+      -18.31
+     ],
+     [
+      -7.226,
+      -18.31
+     ],
+     [
+      -7.226,
+      -18.404
+     ],
+     [
+      -7.368,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 27",
+    "area": [
+     [
+      -6.948,
+      -18.31
+     ],
+     [
+      -6.806,
+      -18.31
+     ],
+     [
+      -6.806,
+      -18.404
+     ],
+     [
+      -6.948,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 28",
+    "area": [
+     [
+      -6.529,
+      -18.31
+     ],
+     [
+      -6.387,
+      -18.31
+     ],
+     [
+      -6.387,
+      -18.404
+     ],
+     [
+      -6.529,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 29",
+    "area": [
+     [
+      -6.11,
+      -18.31
+     ],
+     [
+      -5.968,
+      -18.31
+     ],
+     [
+      -5.968,
+      -18.404
+     ],
+     [
+      -6.11,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 30",
+    "area": [
+     [
+      -5.69,
+      -18.31
+     ],
+     [
+      -5.548,
+      -18.31
+     ],
+     [
+      -5.548,
+      -18.404
+     ],
+     [
+      -5.69,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 4 stile 31",
+    "area": [
+     [
+      -5.271,
+      -18.31
+     ],
+     [
+      -5.129,
+      -18.31
+     ],
+     [
+      -5.129,
+      -18.404
+     ],
+     [
+      -5.271,
+      -18.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 foot",
+    "area": [
+     [
+      -26.81,
+      -10.48
+     ],
+     [
+      -26.81,
+      8.68
+     ],
+     [
+      -26.59,
+      8.68
+     ],
+     [
+      -26.59,
+      -10.48
+     ]
+    ],
+    "z": [
+     0.94,
+     1.49
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 0",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     1.42,
+     1.565
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 1",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     1.848,
+     1.993
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 2",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     2.276,
+     2.421
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 3",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     2.704,
+     2.849
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 4",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     3.132,
+     3.277
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 5",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     3.56,
+     3.705
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 row 6",
+    "area": [
+     [
+      -26.759,
+      -10.4
+     ],
+     [
+      -26.759,
+      8.6
+     ],
+     [
+      -26.659,
+      8.6
+     ],
+     [
+      -26.659,
+      -10.4
+     ]
+    ],
+    "z": [
+     3.988,
+     4.133
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 0",
+    "area": [
+     [
+      -26.69,
+      -10.471
+     ],
+     [
+      -26.69,
+      -10.329
+     ],
+     [
+      -26.596,
+      -10.329
+     ],
+     [
+      -26.596,
+      -10.471
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 1",
+    "area": [
+     [
+      -26.69,
+      -10.049
+     ],
+     [
+      -26.69,
+      -9.907
+     ],
+     [
+      -26.596,
+      -9.907
+     ],
+     [
+      -26.596,
+      -10.049
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 2",
+    "area": [
+     [
+      -26.69,
+      -9.627
+     ],
+     [
+      -26.69,
+      -9.485
+     ],
+     [
+      -26.596,
+      -9.485
+     ],
+     [
+      -26.596,
+      -9.627
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 3",
+    "area": [
+     [
+      -26.69,
+      -9.204
+     ],
+     [
+      -26.69,
+      -9.062
+     ],
+     [
+      -26.596,
+      -9.062
+     ],
+     [
+      -26.596,
+      -9.204
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 4",
+    "area": [
+     [
+      -26.69,
+      -8.782
+     ],
+     [
+      -26.69,
+      -8.64
+     ],
+     [
+      -26.596,
+      -8.64
+     ],
+     [
+      -26.596,
+      -8.782
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 5",
+    "area": [
+     [
+      -26.69,
+      -8.36
+     ],
+     [
+      -26.69,
+      -8.218
+     ],
+     [
+      -26.596,
+      -8.218
+     ],
+     [
+      -26.596,
+      -8.36
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 6",
+    "area": [
+     [
+      -26.69,
+      -7.938
+     ],
+     [
+      -26.69,
+      -7.796
+     ],
+     [
+      -26.596,
+      -7.796
+     ],
+     [
+      -26.596,
+      -7.938
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 7",
+    "area": [
+     [
+      -26.69,
+      -7.515
+     ],
+     [
+      -26.69,
+      -7.373
+     ],
+     [
+      -26.596,
+      -7.373
+     ],
+     [
+      -26.596,
+      -7.515
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 8",
+    "area": [
+     [
+      -26.69,
+      -7.093
+     ],
+     [
+      -26.69,
+      -6.951
+     ],
+     [
+      -26.596,
+      -6.951
+     ],
+     [
+      -26.596,
+      -7.093
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 9",
+    "area": [
+     [
+      -26.69,
+      -6.671
+     ],
+     [
+      -26.69,
+      -6.529
+     ],
+     [
+      -26.596,
+      -6.529
+     ],
+     [
+      -26.596,
+      -6.671
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 10",
+    "area": [
+     [
+      -26.69,
+      -6.249
+     ],
+     [
+      -26.69,
+      -6.107
+     ],
+     [
+      -26.596,
+      -6.107
+     ],
+     [
+      -26.596,
+      -6.249
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 11",
+    "area": [
+     [
+      -26.69,
+      -5.827
+     ],
+     [
+      -26.69,
+      -5.685
+     ],
+     [
+      -26.596,
+      -5.685
+     ],
+     [
+      -26.596,
+      -5.827
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 12",
+    "area": [
+     [
+      -26.69,
+      -5.404
+     ],
+     [
+      -26.69,
+      -5.262
+     ],
+     [
+      -26.596,
+      -5.262
+     ],
+     [
+      -26.596,
+      -5.404
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 13",
+    "area": [
+     [
+      -26.69,
+      -4.982
+     ],
+     [
+      -26.69,
+      -4.84
+     ],
+     [
+      -26.596,
+      -4.84
+     ],
+     [
+      -26.596,
+      -4.982
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 14",
+    "area": [
+     [
+      -26.69,
+      -4.56
+     ],
+     [
+      -26.69,
+      -4.418
+     ],
+     [
+      -26.596,
+      -4.418
+     ],
+     [
+      -26.596,
+      -4.56
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 15",
+    "area": [
+     [
+      -26.69,
+      -4.138
+     ],
+     [
+      -26.69,
+      -3.996
+     ],
+     [
+      -26.596,
+      -3.996
+     ],
+     [
+      -26.596,
+      -4.138
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 16",
+    "area": [
+     [
+      -26.69,
+      -3.715
+     ],
+     [
+      -26.69,
+      -3.573
+     ],
+     [
+      -26.596,
+      -3.573
+     ],
+     [
+      -26.596,
+      -3.715
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 17",
+    "area": [
+     [
+      -26.69,
+      -3.293
+     ],
+     [
+      -26.69,
+      -3.151
+     ],
+     [
+      -26.596,
+      -3.151
+     ],
+     [
+      -26.596,
+      -3.293
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 18",
+    "area": [
+     [
+      -26.69,
+      -2.871
+     ],
+     [
+      -26.69,
+      -2.729
+     ],
+     [
+      -26.596,
+      -2.729
+     ],
+     [
+      -26.596,
+      -2.871
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 19",
+    "area": [
+     [
+      -26.69,
+      -2.449
+     ],
+     [
+      -26.69,
+      -2.307
+     ],
+     [
+      -26.596,
+      -2.307
+     ],
+     [
+      -26.596,
+      -2.449
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 20",
+    "area": [
+     [
+      -26.69,
+      -2.027
+     ],
+     [
+      -26.69,
+      -1.885
+     ],
+     [
+      -26.596,
+      -1.885
+     ],
+     [
+      -26.596,
+      -2.027
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 21",
+    "area": [
+     [
+      -26.69,
+      -1.604
+     ],
+     [
+      -26.69,
+      -1.462
+     ],
+     [
+      -26.596,
+      -1.462
+     ],
+     [
+      -26.596,
+      -1.604
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 22",
+    "area": [
+     [
+      -26.69,
+      -1.182
+     ],
+     [
+      -26.69,
+      -1.04
+     ],
+     [
+      -26.596,
+      -1.04
+     ],
+     [
+      -26.596,
+      -1.182
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 23",
+    "area": [
+     [
+      -26.69,
+      -0.76
+     ],
+     [
+      -26.69,
+      -0.618
+     ],
+     [
+      -26.596,
+      -0.618
+     ],
+     [
+      -26.596,
+      -0.76
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 24",
+    "area": [
+     [
+      -26.69,
+      -0.338
+     ],
+     [
+      -26.69,
+      -0.196
+     ],
+     [
+      -26.596,
+      -0.196
+     ],
+     [
+      -26.596,
+      -0.338
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 25",
+    "area": [
+     [
+      -26.69,
+      0.085
+     ],
+     [
+      -26.69,
+      0.227
+     ],
+     [
+      -26.596,
+      0.227
+     ],
+     [
+      -26.596,
+      0.085
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 26",
+    "area": [
+     [
+      -26.69,
+      0.507
+     ],
+     [
+      -26.69,
+      0.649
+     ],
+     [
+      -26.596,
+      0.649
+     ],
+     [
+      -26.596,
+      0.507
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 27",
+    "area": [
+     [
+      -26.69,
+      0.929
+     ],
+     [
+      -26.69,
+      1.071
+     ],
+     [
+      -26.596,
+      1.071
+     ],
+     [
+      -26.596,
+      0.929
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 28",
+    "area": [
+     [
+      -26.69,
+      1.351
+     ],
+     [
+      -26.69,
+      1.493
+     ],
+     [
+      -26.596,
+      1.493
+     ],
+     [
+      -26.596,
+      1.351
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 29",
+    "area": [
+     [
+      -26.69,
+      1.773
+     ],
+     [
+      -26.69,
+      1.915
+     ],
+     [
+      -26.596,
+      1.915
+     ],
+     [
+      -26.596,
+      1.773
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 30",
+    "area": [
+     [
+      -26.69,
+      2.196
+     ],
+     [
+      -26.69,
+      2.338
+     ],
+     [
+      -26.596,
+      2.338
+     ],
+     [
+      -26.596,
+      2.196
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 31",
+    "area": [
+     [
+      -26.69,
+      2.618
+     ],
+     [
+      -26.69,
+      2.76
+     ],
+     [
+      -26.596,
+      2.76
+     ],
+     [
+      -26.596,
+      2.618
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 32",
+    "area": [
+     [
+      -26.69,
+      3.04
+     ],
+     [
+      -26.69,
+      3.182
+     ],
+     [
+      -26.596,
+      3.182
+     ],
+     [
+      -26.596,
+      3.04
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 33",
+    "area": [
+     [
+      -26.69,
+      3.462
+     ],
+     [
+      -26.69,
+      3.604
+     ],
+     [
+      -26.596,
+      3.604
+     ],
+     [
+      -26.596,
+      3.462
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 34",
+    "area": [
+     [
+      -26.69,
+      3.885
+     ],
+     [
+      -26.69,
+      4.027
+     ],
+     [
+      -26.596,
+      4.027
+     ],
+     [
+      -26.596,
+      3.885
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 35",
+    "area": [
+     [
+      -26.69,
+      4.307
+     ],
+     [
+      -26.69,
+      4.449
+     ],
+     [
+      -26.596,
+      4.449
+     ],
+     [
+      -26.596,
+      4.307
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 36",
+    "area": [
+     [
+      -26.69,
+      4.729
+     ],
+     [
+      -26.69,
+      4.871
+     ],
+     [
+      -26.596,
+      4.871
+     ],
+     [
+      -26.596,
+      4.729
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 37",
+    "area": [
+     [
+      -26.69,
+      5.151
+     ],
+     [
+      -26.69,
+      5.293
+     ],
+     [
+      -26.596,
+      5.293
+     ],
+     [
+      -26.596,
+      5.151
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 38",
+    "area": [
+     [
+      -26.69,
+      5.573
+     ],
+     [
+      -26.69,
+      5.715
+     ],
+     [
+      -26.596,
+      5.715
+     ],
+     [
+      -26.596,
+      5.573
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 39",
+    "area": [
+     [
+      -26.69,
+      5.996
+     ],
+     [
+      -26.69,
+      6.138
+     ],
+     [
+      -26.596,
+      6.138
+     ],
+     [
+      -26.596,
+      5.996
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 40",
+    "area": [
+     [
+      -26.69,
+      6.418
+     ],
+     [
+      -26.69,
+      6.56
+     ],
+     [
+      -26.596,
+      6.56
+     ],
+     [
+      -26.596,
+      6.418
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 41",
+    "area": [
+     [
+      -26.69,
+      6.84
+     ],
+     [
+      -26.69,
+      6.982
+     ],
+     [
+      -26.596,
+      6.982
+     ],
+     [
+      -26.596,
+      6.84
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 42",
+    "area": [
+     [
+      -26.69,
+      7.262
+     ],
+     [
+      -26.69,
+      7.404
+     ],
+     [
+      -26.596,
+      7.404
+     ],
+     [
+      -26.596,
+      7.262
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 43",
+    "area": [
+     [
+      -26.69,
+      7.685
+     ],
+     [
+      -26.69,
+      7.827
+     ],
+     [
+      -26.596,
+      7.827
+     ],
+     [
+      -26.596,
+      7.685
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 44",
+    "area": [
+     [
+      -26.69,
+      8.107
+     ],
+     [
+      -26.69,
+      8.249
+     ],
+     [
+      -26.596,
+      8.249
+     ],
+     [
+      -26.596,
+      8.107
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "screen 5 stile 45",
+    "area": [
+     [
+      -26.69,
+      8.529
+     ],
+     [
+      -26.69,
+      8.671
+     ],
+     [
+      -26.596,
+      8.671
+     ],
+     [
+      -26.596,
+      8.529
+     ]
+    ],
+    "z": [
+     1.36,
+     4.04
+    ],
+    "material": "lattice",
+    "from": "guess"
    }
   ],
   "colors": {
-   "wood": "#ebe5bd",
+   "wood": "#f0e8c9",
    "trim": "#dadce2",
    "frame": "#d5d8dc",
    "door": "#46595d",
@@ -1624,7 +8430,9 @@
    "asphalt": "#4a4b51",
    "lattice": "#2f4a48",
    "brick": "#8a5546",
-   "deck": "#b9bcc0"
+   "deck": "#b9bcc0",
+   "iron": "#434948",
+   "slate": "#888d93"
   },
   "openings": [],
   "paint": [
@@ -1673,7 +8481,8 @@
   "blank": [
    "front A",
    "front A lower",
-   "front wing"
+   "front wing",
+   "right wing"
   ],
   "stoop": false,
   "fill": true

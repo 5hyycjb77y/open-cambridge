@@ -645,6 +645,23 @@ test("Perry brick reaches both arms of the turning steps and the front bluestone
   assert.deepEqual(draw(house.with(0, "changed"), streets), [undefined, 0]);
 });
 
+test("only the two lobby lights at Franklin and Cambridge lose the private room", () => {
+  for (const [row, screen, count] of [[4897, 128, 129], [8012, 72, 221]]) {
+    const entry = index.rows[row], detail = readDetail(bytes(row), entry);
+    const batch = houseBatch();
+    assert.equal(detail.panes.length, count);
+    for (const p of detail.panes)
+      batch.entry(row, { ...p, base: 0, top: 8.4 }).pane(0, p.width, p.low, p.low + p.height, .01, p.exterior);
+    assert.deepEqual(batch.panes[screen][12], [0, 0, 0, NO_ROOM]);
+    assert.equal(batch.panes.filter(p => p[12][3] === HOME).length, count - 1);
+    for (const change of [{ id: "other" }, { file: row + ".bin?v=old" }]) {
+      const old = readDetail(bytes(row), { ...entry, ...change });
+      assert.ok(!old.panes.some(p => p.exterior));
+      assert.deepEqual(detail.panes, old.panes.with(screen, { ...old.panes[screen], exterior: true }));
+    }
+  }
+});
+
 test("Only the outer porch pane on Winter reflects the sky without a room", () => {
   const entry = index.rows[6860], detail = readDetail(bytes(6860), entry);
   const batch = houseBatch();
