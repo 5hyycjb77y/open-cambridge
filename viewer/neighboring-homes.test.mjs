@@ -36,7 +36,12 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 2550));
       assert.deepEqual([...other], [6079, 6125]);
     }
-    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring || otis) && separateBuildings(b, other, digest, parts));
+    assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis, "Check selection of row " + key);
+    if (!separateBuildings(b, other, digest, parts)) {
+      const changed = pairs.filter(([n, , hash]) => hash !== digest(n)).map(([n]) => n);
+      assert.fail("Recheck clearance for row " + key + " beside " + (changed.length ? changed : [...other]).join(", ") +
+        " with viewer/homes/check_neighbors.py");
+    }
     assert.ok(!separateBuildings(b, other, () => "changed", parts));
     assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
     assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));
