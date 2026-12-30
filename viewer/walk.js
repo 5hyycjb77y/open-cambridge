@@ -5483,6 +5483,7 @@ async function jump(i, initial = false, targetRow, address) {
   const street = view && nav.nearest(view[0], view[1], {
     dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,
   });
+  let aimHeight;
   if (i === home) {
     pos = nav.advance(nav.nearest(5855, -2447, { dx: 1, dy: 1 }), -30);
     x = 5899;
@@ -5497,6 +5498,7 @@ async function jump(i, initial = false, targetRow, address) {
     pos = street;
     x = view[2];
     y = view[3];
+    aimHeight = view[4];
   } else if (court && !walls.inside(court[0], court[1])) {
     // Some doors face a parking court well back from the road.
     // At Pemberton the nearest point would lead back through a house.
@@ -5505,6 +5507,7 @@ async function jump(i, initial = false, targetRow, address) {
     const [sx, sy] = driveway ? court.slice(4) : court;
     pos = nav.nearest(sx, sy, { dx: x - court[0], dy: y - court[1] });
     foot = courtFoot(court);
+    aimHeight = exterior?.courtHeight;
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.
     approach(x, y, address ? splitAddress(address).street : p[0]);
@@ -5516,8 +5519,9 @@ async function jump(i, initial = false, targetRow, address) {
   const base = target ? buildingSite(target, terrain, streets).base : terrain.elevationAt(x, y),
     rise = base - terrain.elevationAt(s.x, s.y);
   state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5 + rise, dist), 0.04, 0.42);
-  // A low booth can sit below the usual skyline framing. Aim in feet above the site base.
-  if (street && Number.isFinite(view[4])) state.tilt = clamp(Math.atan2(view[4] + rise - WALK_EYE_HEIGHT, dist), -0.42, 0.42);
+  // A low booth or a doorway under a tree can sit below the usual
+  // skyline framing. Aim in feet above the site base.
+  if (Number.isFinite(aimHeight)) state.tilt = clamp(Math.atan2(aimHeight + rise - WALK_EYE_HEIGHT, dist), -0.42, 0.42);
   if (isFoundry(target) && !state.roof) state.tilt = Math.atan2(14, dist);
   if (i === home && state.light === "rain" && !state.plain && !state.roof) {
     // Frame the pavement as well as the roofs in the evening opening view.

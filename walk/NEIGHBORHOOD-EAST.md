@@ -8,6 +8,40 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Behind the street houses on Prince and Erie
+
+Checked December 30, 2026. The parcel photographs show the other buildings on these three lots. The [City address points](../data/addresses.csv), mapped steps and [2023 and 2024 views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) place the eight doors. The links below open in the courts in Illustrated mode. Address searches and Geometry keep the street approach.
+
+### 4089 / 693-22 · [24–30 Prince Street](../walk.html?light=day#F_761437_2956619~row-4089)
+
+On [101-68](https://gis.cambridgema.gov/blockmaps/Block_101.pdf), points 16050, 16047, 16042 and 6406 run along four separate stairs behind the three doors of 18–22 Prince. The [Commission inventory for 26–30](https://cdash.cambridgema.gov/s/cdash/item/124877) shows an earlier structure. [The illustration](../viewer/neighborhood-east-prince.mjs) retains the eight ground corners of the 2010 model. The higher middle ridge carries four roof lights. Two decks each serve a pair of glazed doors. The short kitchen lights at 30 follow the visible end. Their counterparts at 24, the stair rails, planting and doors behind the tree are estimates.
+
+Projecting the glass into the 2023 views gave a mean intersection over union of 0.903 for 14 marked openings at the end and back. The largest corner miss was 9.04 pixels in a 1,320 pixel view. In the 2024 view of 30 the four end lights score 0.820.
+
+### 4078 / 697-7 · [212–214 Erie Street](../walk.html?light=day#F_761927_2956609~row-4078)
+
+On [102-79](https://gis.cambridgema.gov/blockmaps/Block_102.pdf), points 4540 and 12475 lead to the shared steps behind 216. The [Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/92423) shows two doors under a low hip beside a three-sided bay. [The drawing](../viewer/neighborhood-east-erie-bay.mjs) opens the filled porch and fits a separate sash to each face of that bay. Roof planes fall toward a shallow low spot. At the far end the siding stops under the overhang. Three exposed deck edges are about 4.1, 14.2 and 23.9 ft above Walk’s base. The rail tops sit about 3.3 ft higher. The dark door panels, concealed balcony openings, infill, stair treads and lower windows behind trees are illustrative.
+
+The upper sashes and bay gave a mean overlap of 0.773 across 14 marks in two views. The largest corner miss was 34.4 pixels on the oblique face. A short entrance view aims below the 46.2 ft parcel estimate to keep the steps visible under the tree. The [front door work at 216](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=98509) belongs to the street house.
+
+### 4106 / 692-18 · [203–205 Erie Street](../walk.html?light=day#F_762116_2956636~row-4106)
+
+Points 541 and 31881 identify the two homes on [103-14](https://gis.cambridgema.gov/blockmaps/Block_103.pdf). The steps, end walls on the 2D map and 2021 roof returns agree on a position about 4.6 ft along the wall from the 2014 model. [The illustrated copy](../viewer/neighborhood-east-erie.mjs) follows that alignment. The [2013 drawings](https://www.redfin.com/MA/Cambridge/203-Erie-St-02139/unit-203/home/113244415) provide a check on the gables and the two-car recess. The [2019 permit](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=49591) describes a roof deck for both units. The two returning flights, four roof lights, garage doors and divider follow later views. The low grates, patio paving, sheltered doors and screens are estimates.
+
+Eight visible lights beside the two landings gave a mean overlap of 0.725 in the 2024 views. The narrow pair nearest the white return at 205 are uncertain, scoring 0.37 and 0.29. The largest corner miss was 22.41 pixels. The glass checks for all three houses use the same views that informed the drawings and assess agreement with those views only.
+
+### Checking the rear courts
+
+Use the [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) and the [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer), [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) aerials. Reserve one in three 3 ft squares on a staggered grid. Compare the highest roof triangle over each reserved building return at least 1.25 ft inside the footprint. Absolute errors in feet run from the City model to Illustrated.
+
+| Building | Comparable returns | Median | 95th percentile | Nearest detail to the other house, City / model |
+| --- | ---: | ---: | ---: | ---: |
+| 24–30 Prince | 682 | 0.390 → 0.057 | 6.78 → 1.49 | 4099 · 5.99 / 6.73 ft |
+| 212–214 Erie | 412 | 2.961 → 0.063 | 3.52 → 0.20 | 4098 · 1.48 / 1.59 ft |
+| 203–205 Erie | 539 | 1.838 → 0.089 | 9.86 → 8.74 | 4096 · 11.47 / 12.41 ft |
+
+Nine further returns at 212–214 and 35 at 203–205 have coverage only in the illustrated copies. Large differences remain at vertical faces and below upper roofs. At 203–205 the largest difference across all covered points rises from 17.93 to 25.80 ft. Four yard crowns keep their original locations, with the branches facing the drawings shortened. The original buildings, neighbors, collision and tree records stay intact.
+
 ## Two approaches to the rear house on Columbia Street
 
 ### 5904 / 434-22 · [299 Columbia Street](../walk.html?light=day#F_765292_2960312~row-5904)
