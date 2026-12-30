@@ -33,6 +33,13 @@ export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
   const shared = sharedLots.get(b[4]), detail = details.rows[b[4]];
+  if (b[4] === 4355 && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
+      detail?.id === b[0] && detail.spec === "5dd990662826") {
+    const openings = measured ? "The recessed court doors and hidden windows are estimates." : "Walk estimates the openings.";
+    return "12 Perry Street is the long gabled building. The parcel photos show the neighboring mansard. " +
+      "This illustration uses 2016 and 2019 photographs, City views and the 2021 laser scan. " +
+      openings + " Choose Geometry for the City reference.";
+  }
   if (shared && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
       detail?.id === b[0] && detail.spec === shared[0]) {
     const roof = b[4] === 3924

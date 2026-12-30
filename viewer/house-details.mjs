@@ -86,6 +86,10 @@ const franklinGarden = [5153, "61ee9eecc94a", [[202.736, -3594.303, .319], [216.
 // the rendered yard surfaces separately in walk_details.py.
 const prince = [4162, "e098703b17a2", [[261.942, -6178.425, .005]], .39];
 const cottage = [4439, "f36804477612", [[1576.986, -5636.226, -.413]], pathHeight];
+// Both exposed edges of the lower bluestone. The court and garden
+// flights join the same building at three different levels.
+const perry = [4355, "48048aa10c97", [[1432.845, -5818.277, 1.018], [1428.656, -5814.933, 1.018],
+  [1425.63, -5818.659, 1.018]], pathHeight, true];
 const stairGrades = [
   decatur,
   howard,
@@ -95,6 +99,7 @@ const stairGrades = [
   cottage,
   kelly,
   franklin,
+  perry,
   // 37-R Jefferson. Seven risers down to the existing asphalt drive.
   [936, "1c39f96fbe3b", [[5978.186, -1669.299, .425]], .33],
   jay,
@@ -255,6 +260,26 @@ const approaches = new Map([
     onCourt: streets => streets.walks?.[3631]?.[0]?.slice(18, 22).join() === "277,-35924,2422,-36889",
     view: [217.854, -3585.138, 203.888, -3585.126, 174.964, -3680.357],
     pavers: [],
+  }],
+  // The street photographs at 12 Perry show running brick up to the
+  // steps and under the oriel. Leave a bed at the three-sash bay.
+  // Estimate the far edge at the turn, short of the other building.
+  [4355, {
+    onCourt: streets => streets.drives?.[7312]?.[0]?.join() ===
+      "14218,-58235,14205,-58224,14145,-58299,14159,-58310,14152,-58318,14139,-58308,14084,-58376,14097,-58387,14035,-58464,13990,-58479,13974,-58503,13975,-58533,13984,-58559,13999,-58577,14008,-58610,14015,-58643,14012,-58671,13826,-58908,13757,-58852,13886,-58692,13668,-58515,13806,-58331,13866,-58375,13923,-58306,13940,-58315,13963,-58316,14230,-57995,14334,-58080",
+    axis: [-.6239, -.781505],
+    pavers: [
+      [[1438.325,-5811.974], [1432.457,-5819.324], [1429.918,-5822.248], [1426.37,-5819.415],
+        [1422.601,-5824.136], [1424.672,-5825.79], [1418.758,-5833.198], [1416.663,-5831.526],
+        [1415.996,-5832.363], [1413.557,-5830.416], [1412.905,-5830.496], [1407.751,-5836.952],
+        [1407.861,-5837.935], [1410.089,-5839.713], [1407.15,-5843.394], [1407.768,-5843.887],
+        [1404.973,-5847.388], [1405.896,-5848.139], [1403.039,-5851.718], [1404.828,-5853.147],
+        [1402.82,-5855.663], [1398.62,-5852.381], [1397.272,-5845.988], [1396.3,-5831.6],
+        [1423,-5799.5], [1433.4,-5808]],
+    ],
+    shrubs: [[1413.446,5831.299,1.29,.87], [1412.702,5832.289,1.35,1.14],
+      [1411.855,5833.285,1.27,1.14], [1411.185,5834.028,1.3,1.34],
+      [1410.42,5835.108,1.5,1.28], [1409.611,5836.209,1.44,1.01], [1408.803,5837.273,1.27,.79]],
   }],
   // At 508–510 Franklin the drive goes around both covers. Continue
   // the brick to the red door. Stay inside the gap at the surveyed
@@ -850,6 +875,14 @@ function princeTree(fit) {
   if (tree) tree.facade = [[.09805, .99518, 10.23, 18]];
 }
 
+// Face the two successive corners of the stepped roof at 12 Perry.
+// The 86 medium and high vegetation returns within 11 ft of this yard
+// estimate in 2021 reach 3.04 ft toward that line, clear of the transoms.
+function perryTree(fit) {
+  const tree = fit(53229, 13977, -58499, "93,34,16,8,19,27,17,20,26,22,9,5,14,16,20,17,15");
+  if (tree) tree.facade = [[.947073, -.321019, 3.3, 22]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -868,7 +901,8 @@ export function courtTree(inventory, yards, surveyed) {
   const wing = fitCourt(inventory, landing, [howard], "howard", howardTree);
   const gable = fitCourt(inventory, wing, [hamilton], "hamilton", hamiltonTree);
   const rear = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
-  const shape = fitCourt(inventory, rear, [prince], "prince", princeTree);
+  const bay = fitCourt(inventory, rear, [prince], "prince", princeTree);
+  const shape = fitCourt(inventory, bay, [perry], "perry", perryTree);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
