@@ -65,9 +65,15 @@ def main(d):
         c = np.array(cam["cam"])
         R, o, f = cv2.Rodrigues(c[:3])[0], c[3:6], c[6]
         X, Y = np.meshgrid(np.arange(w) + 0.5, np.arange(h) + 0.5)
+        if len(c) > 7 and float(c[7]) != 0.0:
+            from solve import undistort_xy
+
+            xn, yn = undistort_xy(c, X, Y, (w, h))
+        else:
+            xn, yn = (X - w / 2) / f, (Y - h / 2) / f
         hit = part >= 0
         z = np.where(hit, deep, 1)
-        at = np.stack([(X - w / 2) / f * z, (Y - h / 2) / f * z, z], -1) @ R + o
+        at = np.stack([xn * z, yn * z, z], -1) @ R + o
         toward = np.einsum("ijk,ijk->ij", face, o - at) / np.linalg.norm(o - at, axis=-1)
         inside = cv2.erode(np.uint8(hit), np.ones((5, 5))) > 0  # stay off the outlines of parts, where the match is least exact
         for q in (part,):
