@@ -32,6 +32,11 @@ test("the photo links face the intended building from the mapped street", () => 
     [4560, "Pleasant Pl", "walks"], [4594, "Jay St", "walks"], [4617, "River St", "walks"],
     [4636, "William St", "walks"], [4657, "Auburn St", "walks"], [4661, "William St", "trees"],
     [4737, "Pleasant St", "trees"],
+    [4679, "Jay St", "drives"], [4806, "Callender St", "walks"], [4820, "Jay St", "walks"],
+    [4846, "Soden St", "walks"], [4848, "Pleasant St", "walks"], [4863, "Pleasant St", "walks"],
+    [4874, "Soden St", "drives"], [4964, "Howard St", "drives"], [4981, "Franklin St", "drives"],
+    [5458, "Centre St", "walks"], [5740, "Thorndike St", "walks"], [5743, "Thorndike St", "walks"],
+    [6654, "Dana St", "walks"],
     [3658, "Putnam Ave", "trees"],
     [4041, "Hamilton St", "walks"], [4043, "Erie St", "walks"], [4059, "Valentine St", "walks"],
     [4107, "Magazine St", "walks"], [4130, "Prince St", "trees"], [4149, "Prince St", "drives"],
@@ -78,12 +83,13 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161, 4162, 4166, 4188, 4212,
-      4259, 4322, 4349, 4413, 4435, 4499, 4544, 4560, 4594, 4617, 4636, 4657, 4661,
-      4737, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619, 5642, 5665,
-      5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247, 6271, 6273, 6395,
-      6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854, 6873, 6880, 6973, 6974,
-      8108, 18071]);
+    [3658, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161, 4162, 4166,
+      4188, 4212, 4259, 4322, 4349, 4413, 4435, 4499, 4544, 4560, 4594, 4617, 4636,
+      4657, 4661, 4679, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4964, 4981, 5191,
+      5215, 5260, 5303, 5346, 5371, 5458, 5538, 5558, 5565, 5619, 5642, 5665, 5694,
+      5740, 5743, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247, 6271, 6273,
+      6395, 6423, 6442, 6491, 6578, 6654, 6716, 6764, 6779, 6799, 6854, 6873, 6880,
+      6973, 6974, 8108, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);
@@ -142,13 +148,18 @@ test("the packed bottom treads meet the mapped surface, including both corners",
     const vertices = (row === 4041 ? faces.filter(f => f.every(p => p[2] === f[0][2])) : faces).flat();
     assert.ok(ends.length >= 2 && ends.length % 2 === 0);
     const lifts = [];
-    for (const [X, Y, z] of ends) {
+    for (const [i, [X, Y, z]] of ends.entries()) {
       const path = photoPaths.find(([n]) => n === row)?.[1];
       const pads = path?.patio ? [path.patio] : path?.pavers;
       const paved = path?.onCourt(streets) && pads.some(pad => insidePolygon([pad.flat()], X, Y));
       const height = paved ? Math.max(pathHeight, lift(X, Y)) : lift(X, Y);
       lifts.push(height);
-      const edge = vertices.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
+      // The railing at the right-hand post on Dana is directly above
+      // the corner of the lower tread. Check that concrete flight apart
+      // from the rail, and both wooden porch stairs in their own right.
+      const flight = row === 6654 && i < 2
+        ? detailFor(b).groups.find(g => g.paint === "#b3a78f").faces.flat() : vertices;
+      const edge = flight.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
       const top = Math.max(...edge.map(p => p[2]));
       const rise = base + top - terrain.elevationAt(X, Y) - height;
       assert.ok(rise > .25 && rise < .8 && Math.abs(rise - (top - z)) < .22, row + " rise " + rise);
@@ -182,6 +193,16 @@ test("the packed bottom treads meet the mapped surface, including both corners",
         assert.ok(level.some(f => Math.abs(f[0][2] - i * 8 / 12) < .003), "tread " + i);
       }
     }
+    if (row === 6654) {
+      assert.deepEqual(lifts, [pathHeight, pathHeight, .31, .31, .31, .31]);
+      assert.ok(Math.abs(surface - (pathHeight + 2 * .31) / 3) < .000001);
+      continue;
+    }
+    if (row === 4846) {
+      assert.deepEqual(lifts, [pathHeight, pathHeight, .33, .33]);
+      assert.equal(surface, .343);
+      continue;
+    }
     // At 395 Columbia one end rests on the public sidewalk and one on
     // the private landing. Keep the stair level and test both rises above.
     if (row === 6880) {
@@ -190,14 +211,14 @@ test("the packed bottom treads meet the mapped surface, including both corners",
     } else if (row === 4041) {
       assert.deepEqual(lifts, [.39, pathHeight, .39, pathHeight]);
       assert.equal(surface, (pathHeight + .39) / 2);
-    } else if (row === 4107 || row === 4499) {
+    } else if (row === 4107 || row === 4499 || row === 4679) {
       assert.deepEqual(lifts, [pathHeight, pathHeight, .31, .31]);
       assert.equal(surface, .333);
     } else if (row === 4657) {
       // Auburn has separate flights onto the drive and the sidewalk.
       assert.deepEqual(lifts, [.33, .33, .39, .39]);
       assert.equal(surface, (.33 + .39) / 2);
-    } else if (row === 5939 || row === 4087 || row === 4636) {
+    } else if (row === 5939 || row === 4087 || row === 4636 || row === 4874) {
       assert.deepEqual(lifts, [.31, .31, pathHeight, pathHeight]);
       assert.equal(surface, .333);
     } else assert.deepEqual(lifts, ends.map(() => surface), row + " surface");
@@ -206,6 +227,10 @@ test("the packed bottom treads meet the mapped surface, including both corners",
 
 test("measured stairs connect to their mapped sidewalks or driveways", () => {
   for (const [row, layer, id, type] of [
+    [4679, "drives", 692, 1], [4806, "walks", 2576, 1], [4820, "walks", 2604, 1],
+    [4846, "walks", 2618, 1], [4848, "walks", 254, 1], [4874, "drives", 830, 1],
+    [4964, "drives", 938, 1], [4981, "drives", 961, 1], [5458, "walks", 2481, 1],
+    [5740, "walks", 3318, 1], [5743, "walks", 438, 1], [6654, "walks", 3775, 1],
     [4087, "roads", 1134, 1], [4435, "walks", 3474, 1], [4594, "walks", 210, 1],
     [4636, "walks", 3510, 1],
     [4041, "walks", 4894, 2], [4043, "walks", 2797, 1], [4059, "walks", 2903, 1],
@@ -225,11 +250,13 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
     const house = byRow.get(row);
     const [, , points, surface] = stairs.find(([n]) => n === row);
     // For a house with two flights only the street side meets a pad.
-    const last = row === 5939 || row === 4087 || row === 4636;
-    const front = row === 4107 || row === 4499;
+    const last = row === 5939 || row === 4087 || row === 4636 || row === 4874;
+    const front = [4107, 4499, 4679, 4846, 6654].includes(row);
     const ends = last ? points.slice(2) : front ? points.slice(0, 2) : points;
     const split = row === 6880 || row === 4041;
-    assert.equal(surface, split ? (pathHeight + .39) / 2 : last || front ? .333 : pathHeight);
+    if (row === 4846) assert.equal(surface, .343);
+    else if (row === 6654) assert.ok(Math.abs(surface - (pathHeight + 2 * .31) / 3) < .000001);
+    else assert.equal(surface, split ? (pathHeight + .39) / 2 : last || front ? .333 : pathHeight);
     const [x, y] = ends[0];
     function pathFor(data, b = house) {
       const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
@@ -318,6 +345,34 @@ for (const [row, layer, id] of [[4149, "drives", 339], [4560, "walks", 174]]) {
     }
   });
 }
+
+test("the Callender pickets end beside the gate and Soden keeps both fence runs", () => {
+  for (const [row, id] of [[4806, 4829], [4846, 3574]]) {
+    const path = streets.perimeters.fences.find(([i]) => i === id)[3];
+    const gate = photoGates(n => n === row);
+    const spans = gate(id, "FENCE", path);
+    const left = spans[0].slice(-2);
+    assert.equal(spans.length, row === 4806 ? 1 : 2);
+    assert.deepEqual(spans[0].slice(0, 2), path.slice(0, 2));
+    const ends = stairs.find(([n]) => n === row)[2].slice(0, 2);
+    const [x, y] = left;
+    if (row === 4806) {
+      assert.deepEqual(spans[0].slice(0, -2), path.slice(0, -2));
+      assert.ok(Math.abs(Math.hypot(path.at(-2) - x, path.at(-1) - y) / 10 - .6) < .01);
+    } else {
+      const [a, b] = spans[1], d = Math.hypot(a - x, b - y);
+      assert.deepEqual(spans[1].slice(2), path.slice(2));
+      assert.ok(Math.abs(d - 45) < .1);
+      for (const [X, Y] of ends) {
+        const t = ((10 * X - x) * (a - x) + (10 * Y - y) * (b - y)) / d;
+        assert.ok(t > 2 && t < d - 2);
+      }
+    }
+    assert.equal(gate(id, "WALL", path), undefined);
+    assert.equal(gate(id, "FENCE", path.with(0, 0)), undefined);
+    assert.equal(photoGates(() => false, () => "same")(id, "FENCE", path), "same");
+  }
+});
 
 test("the Pleasant and Auburn steps clear the fence and William keeps its return", () => {
   for (const [row, id, width] of [[4544, 3471, 14.8], [4657, 4199, 4.5], [4661, 18157, .79]]) {
