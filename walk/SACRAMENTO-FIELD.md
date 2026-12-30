@@ -38,4 +38,4 @@ python3 street_build.py
 
 ## Check it
 
-Run `node --test viewer/sacramento-field.test.mjs`. Then open `walk.html?light=day#point=-1600,1870`.
+Run `node --test viewer/sacramento-field.test.mjs`. For a view across the field, open `walk.html?view=first&light=day#point=-1590,1825~roof`. For the entrance, open `walk.html?view=first&light=day#point=-1590,1825`.

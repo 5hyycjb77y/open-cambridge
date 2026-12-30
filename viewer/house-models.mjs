@@ -44,6 +44,13 @@ const sharedLots = new Map([
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
+  if (b[4] === 775 && b[0] === "362-13" && index.snapshot === "cambridge-2026-12-23" &&
+      details.rows[775]?.spec === "62620e19d288" && !look.passed) {
+    return "The garage behind 12 Maple Avenue became an accessory apartment under permit 202041. " +
+      "The 2021 scan predates the conversion. The new roof height is uncertain. " +
+      (measured ? "The doors and windows follow the plans in BZA-204121. " : "Walk estimates the openings. ") +
+      "Choose Geometry for the City reference.";
+  }
   if (b[4] === 6860 && b[0] === "400-16" && index.snapshot === "cambridge-2026-12-23" &&
       details.rows[6860]?.spec === "38f42f36abab" && !look.passed) {
     return "28 and 30 Winter Street share this gable. The 2024 survey and 2025 passage photo show the side porch. " +

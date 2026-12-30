@@ -41,4 +41,4 @@ python3 street_build.py
 
 ## Check it
 
-Run `node --test viewer/alden-park.test.mjs`. Then open `walk.html?light=day#point=-1200,1712`.
+Run `node --test viewer/alden-park.test.mjs`. For the full playground, open `walk.html?view=first&light=day#point=-1193,1773~roof`. For the street entrance, open `walk.html?light=day#point=-1200,1712`.
