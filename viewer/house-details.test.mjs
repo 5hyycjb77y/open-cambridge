@@ -551,12 +551,49 @@ test("20 Decatur lands on concrete in front and the gravel path behind the deck"
   }
 });
 
+test("37-R Jefferson has seven risers on the mapped driveway behind 37", async () => {
+  const { B, P, streets } = await localCity();
+  const b = B.find(b => b[4] === 936), d = readDetail(bytes(936), index.rows[936]);
+  const { frame, spec, gate } = JSON.parse(readFileSync(new URL("building-models/specs/936.json", root)));
+  assert.equal(b[0], "367-21");
+  assert.deepEqual(gate.why, ["no camera"]);
+  assert.equal(d.panes.length, 17);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const seat = houseSeats(new Map([[936, b]]), () => true, terrain, () => ({ bottom: 0 })).get(b);
+  const stair = spec.parts.find(p => p.type === "steps");
+  assert.equal(stair.count, 7);
+  const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const vertices = d.groups.flatMap(g => g.faces.flat());
+  const rise = (stair.z - stair.to) / stair.count;
+  for (const v of stair.span) {
+    let prev;
+    for (let i = stair.count - 1; i >= 1; i--) {
+      const u = stair.at - i * stair.run;
+      const x = d.X + u*c - v*s, y = d.Y + u*s + v*c;
+      const edge = vertices.filter(p => Math.hypot(p[0] - x, p[1] - y) < .012);
+      const z = seat.base + Math.max(...edge.map(p => p[2]));
+      if (prev === undefined) {
+        assert.ok(insidePolygon(streets.drives[7253], 10 * x, 10 * y));
+        prev = terrain.elevationAt(x, y) + .33;
+      }
+      assert.ok(Math.abs(z - prev - rise) < .045, String(z - prev));
+      prev = z;
+    }
+    assert.ok(Math.abs(seat.base + stair.z - prev - rise) < .012);
+  }
+  // Paving already reaches the landing. Leave it visible.
+  const paving = paths(streets, P, new Group(), { w: 5, h: 5, mat: new MeshBasicMaterial() }, d.X, d.Y, 120);
+  measuredApproach(b, { shrubs: [], paving });
+  assert.equal(paving.finish(), undefined);
+});
+
 test("The court views face their own footprints and can return to the street", async () => {
   const { streets, B } = await localCity();
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
-  assert.deepEqual(links.map(b => b[4]).sort(), [216, 4675, 4839, 18049, ...cogswell, 18078, 18079, ...bellis].sort());
-  const drivesByRow = new Map([[4675, 676], [4839, 796], [18049, 8311]]);
+  assert.deepEqual(links.map(b => b[4]).sort(), [216, 936, 4675, 4839, 18049, ...cogswell, 18078, 18079, ...bellis].sort());
+  const drivesByRow = new Map([[936, 7253], [4675, 676], [4839, 796], [18049, 8311]]);
   for (const b of links) {
     const rear = bellis.includes(b[4]), drive = drivesByRow.get(b[4]);
     const cog = cogswell.includes(b[4]);
@@ -581,7 +618,7 @@ test("The court views face their own footprints and can return to the street", a
       parking[143][0][0]++;
       assert.equal(houseCourt(b, { ...streets, parking }), undefined);
     } else if (drive !== undefined) {
-      // The street houses on Jay and Montgomery hide the rear houses.
+      // The street houses on Jefferson, Jay and Montgomery hide the rear houses.
       // Keep the camera on the drive and the view clear up to the rear house.
       assert.ok(insidePolygon(streets.drives[drive], 10 * x, 10 * y));
       const others = createWalls(B.filter(other => other !== b));
@@ -606,7 +643,7 @@ test("The court views face their own footprints and can return to the street", a
     }
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
     assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" : b[4] === 18049 ? "Montgomery St" :
-      drive !== undefined ? "Jay St" : rear ? "Bellis Ct" : "Pemberton St");
+      b[4] === 936 ? "Jefferson St" : drive !== undefined ? "Jay St" : rear ? "Bellis Ct" : "Pemberton St");
     if (via) {
       assert.ok(walls.reach(x, y, road.x - x, road.y - y) < 1);
       assert.equal(walls.reach(x, y, via.x - x, via.y - y), 1);
