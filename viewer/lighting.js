@@ -189,6 +189,9 @@ function skyMaterial(texture) {
           vec3 layers = streetSkyDepth(dir,towardSun,high,low,halo,mist,lite);
           sky = mix(sky, layers, .84);
         }
+        #ifdef USE_CAMBRIDGE_SKY
+          sky = clearSky(sky, dir, towardSun, .32 * (1. - wisps));
+        #endif
         if (!autumn) sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
         sky += (1.-dusk)*vec3(1., .9, .63) * smoothstep(.99990, .99997, proximity);
         gl_FragColor = vec4(sky, 1.);
@@ -197,7 +200,7 @@ function skyMaterial(texture) {
   });
 }
 
-export function createLighting(sun, fill, dome, fog, background, summerDome) {
+export function createLighting(sun, fill, dome, fog, background, summerDome, atmosphere) {
   const defaultBackground = background?.clone();
   const daylight = dome.material;
   // Draw after opaque scenery, before transparent weather and overlays.
@@ -225,6 +228,10 @@ export function createLighting(sun, fill, dome, fog, background, summerDome) {
   // Wait until the first illustrated block. Preserve Walk's original sky,
   // weather feed and window lookup when leaving the two corridors.
   function selectDome() {
+    chooseSky();
+    atmosphere?.apply(dome.material);
+  }
+  function chooseSky() {
     if (summerDome && look === afternoon && dome.visible) { dome.material = summerDome; return; }
     if (corridor && dome.visible && (selected === daylight || selected === tinted)) {
       skyLayer ??= riverDaylight(u.towardSun.value);
@@ -296,6 +303,7 @@ export function createLighting(sun, fill, dome, fog, background, summerDome) {
         sun.intensity *= 1 - .86 * night;
         fill.intensity = T.MathUtils.lerp(fill.intensity, 1.05, night);
       }
+      atmosphere?.set(sun, fill, u, preset, plain);
       setMood(preset, u, compact, night);
       selectDome();
       return sun.castShadow;
