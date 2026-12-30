@@ -216,6 +216,10 @@ export function paths(streets, lots, ground, walk, x, y, range) {
         paving.kind = 2;
         const brick = new Color(0xc58e74);
         for (const pad of study.pavers) paving.plane([pad.flat().map(v => v*10)], pathHeight, brick, study.axis);
+        if (study.patio) {
+          paving.kind = 1;
+          paving.plane([study.patio.flat().map(v => v*10)], pathHeight, concrete, study.axis);
+        }
         paving.kind = 0;
         return true;
       }

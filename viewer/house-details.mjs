@@ -50,6 +50,9 @@ const bellis = [
   [18095, "e75f4c10195e", [[-5697.451, 4175.942, .68886]], pathHeight],
 ];
 const stairGrades = [
+  // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
+  // street stair and garage panels meet the flatter paving in walk_details.py.
+  [4844, "7519dba0a0a3", [[495.427, -4519.298, -1.147]], pathHeight],
   [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
   ...porter,
   ...pemberton,
@@ -75,6 +78,11 @@ function onPembertonCourt(streets) {
   const ring = streets.parking?.[920]?.[0];
   return ring && edge.every((v, i) => v === ring[30 + i]);
 }
+function onJayDrive(streets) {
+  return streets.drives?.[796]?.[0]?.join() ===
+    "5477,-45555,5443,-45556,5199,-45601,5192,-45535,5032,-45555,5018,-45397,5411,-45360,5453,-45382";
+}
+
 // The brick walk between 111 Sherman and the row starts at the west
 // edge of the mapped drive. Use the court photograph in MLS PIN 72278693
 // and the two City flights. The south limits are estimated in shade.
@@ -131,6 +139,18 @@ const approaches = new Map([
     landing: [[-2670.757,4083.705], [-2675.472,4078.557], [-2683.721,4086.417], [-2678.906,4091.470]] }],
   [18101, { landingEdge: lane,
     landing: [[-2690.522,4062.128], [-2694.022,4058.307], [-2701.279,4065.187], [-2697.715,4068.946]] }],
+  // 33 Jay. The listing's photos 38 and 39 distinguish the pale rear
+  // slabs from the brick drive. Follow drive 796, closing the grass gap
+  // up to the two doors. Estimate the patio edge in the 2023 aerial.
+  [4844, {
+    onCourt: onJayDrive,
+    axis: [.99244, .12274],
+    pavers: [
+      [[547.7,-4555.5], [544.3,-4555.6], [519.9,-4560.1], [519.2,-4553.5], [503.2,-4555.5],
+        [501.8,-4539.7], [509.163,-4538.071], [537.15,-4534.61], [541.1,-4536], [545.3,-4538.2]],
+    ],
+    patio: [[506.409,-4515.234], [488.496,-4517.449], [490.977,-4537.516], [508.891,-4535.301]],
+  }],
 ]);
 
 function approachFor(b) {
@@ -144,6 +164,10 @@ function approachFor(b) {
 // the row. Each view gives the eye, target and a street point reachable
 // from that court without cutting through another house.
 export function houseCourt(b, streets) {
+  // 31 Jay stands behind 33. Face it from their shared driveway.
+  // This house has a packed shape but no measured stair or paving.
+  if (current && b[4] === 4839 && b[0] === "578-35" && b[2] === "BLDG" && onJayDrive(streets))
+    return [526, -4548, 480, -4553, 566, -4542];
   const study = approachFor(b);
   if (study?.onCourt?.(streets)) return study.view;
 }
@@ -171,7 +195,11 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // A shared landing stays level. Split the small residual across the flights.
     const base = surface + grades.reduce((sum, [x, y, z]) => sum + terrain.elevationAt(x, y) - z, 0) / grades.length;
     const ordinary = site(b);
-    (seats ??= new Map()).set(b, { ...ordinary, base, bottom: Math.min(ordinary.bottom, base) });
+    const seat = { ...ordinary, base, bottom: Math.min(ordinary.bottom, base) };
+    // The open lattice, sill and treads at 33 Jay start below the survey
+    // origin. Only posts and risers at the low court need foundation fill.
+    if (row === 4844) seat.skirtLimit = -1.04;
+    (seats ??= new Map()).set(b, seat);
   }
   return seats;
 }
