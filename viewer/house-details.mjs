@@ -39,11 +39,17 @@ const porter = [
   [18101, "8d074f709807", [[-2650.72, 4118.96, 3.1847]], .45],
   [18099, "3e1cb2095763", [[-2650.72, 4118.96, 4.8251]], .45],
 ];
-// The two Pemberton buildings meet along a stepped party wall. Use the
+// The west Pemberton buildings meet along a stepped party wall. Use the
 // bottoms of the two flights at 203-5 in each model's survey frame.
 const pemberton = [
   [18078, "7365c6b677de", [[-5481.043, 4642.806, .18], [-5503.208, 4634.130, .01]], pathHeight],
   [18079, "6479eb9c36fc", [[-5481.043, 4642.806, -.14808], [-5503.208, 4634.130, -.31808]], pathHeight],
+];
+// Across the court keep the interlocking eaves level in the survey
+// frame of each building. The shared datum is the stone at 203-6.
+const eastPemberton = [
+  [18081, "d8518f8cc05c", [[-5463.549, 4659.319, -.016]], pathHeight],
+  [18080, "227a29395f01", [[-5463.549, 4659.319, .83702]], pathHeight],
 ];
 // Use the same brick at the foot of 2 Bellis Court in all four
 // frames. The grade is nearly level even where the roof steps back.
@@ -72,6 +78,7 @@ const stairGrades = [
   [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
   ...porter,
   ...pemberton,
+  ...eastPemberton,
   ...bellis,
   // 13 Jay. The center of the low door stone sits over the paved court.
   [4675, "a2cce8e31d32", [[519.379, -4949.911, .915]], pathHeight],
@@ -111,6 +118,10 @@ function onPembertonCourt(streets) {
   const edge = [-54848,46324, -54797,46569, -54788,46568, -54756,46760, -54909,46792];
   const ring = streets.parking?.[920]?.[0];
   return ring && edge.every((v, i) => v === ring[30 + i]);
+}
+function onEastCourt(streets) {
+  return onPembertonCourt(streets) && streets.parking[920][0].slice(8, 24).join() ===
+    "-54310,46715,-54402,46735,-54399,46751,-54586,46789,-54646,46521,-54656,46522,-54697,46322,-54665,46315";
 }
 function onJayDrive(streets) {
   return streets.drives?.[796]?.[0]?.join() ===
@@ -297,6 +308,24 @@ const approaches = new Map([
     [[-5493.176,4678.887], [-5477.501,4675.679], [-5475.702,4675.239], [-5474.912,4673.965],
       [-5473.932,4673.764], [-5471.809,4684.139], [-5491.285,4688.125]],
   ] }],
+  // Opposite the west gables the mapped brick stops at the overhang.
+  // Carry it to the inset walls. The City obliques show shorter red
+  // aprons at the garden steps. Estimate their edges in shade and
+  // the widths of the four clumps under the court windows.
+  [18081, { onCourt: onEastCourt, view: [-5458.834, 4693.694, -5451.847, 4672.721, -5464.86, 4760.62],
+    axis: [-.21331, -.97698], pavers: [
+      [[-5458.600,4678.900], [-5459.626,4674.317], [-5442.391,4670.554], [-5441.346,4675.342]],
+      [[-5459.626,4674.317], [-5464.600,4652.100], [-5462.901,4651.746], [-5458.117,4673.988]],
+      [[-5443.786,4654.789], [-5445.041,4649.044], [-5442.041,4648.390], [-5440.787,4654.134]],
+    ], shrubs: [[-5461.804,-4663.073,2.24,2.85], [-5463.369,-4655.482,2.4,4.31]] }],
+  // Turn at the north gable on the way out to clear the garages.
+  [18080, { onCourt: onEastCourt,
+    view: [-5473.931, 4662.102, -5465.944, 4640.983, -5464.86, 4760.62, { x: -5458.834, y: 4693.694 }],
+    axis: [-.20773, -.97819], pavers: [
+      [[-5464.600,4652.100], [-5465.600,4652.200], [-5469.700,4632.200], [-5467.302,4631.708], [-5462.901,4651.746]],
+      [[-5451.636,4626.903], [-5452.509,4622.795], [-5446.014,4621.416], [-5445.141,4625.524]],
+      [[-5439.466,4645.991], [-5442.104,4633.568], [-5437.272,4632.542], [-5434.633,4644.965]],
+    ], shrubs: [[-5466.108,-4646.947,3.23,4.7], [-5466.756,-4641.155,2.47,3.2]] }],
   [18100, { landingEdge: [-26721, 40901, -26288, 41358],
     landing: [[-2646.461,4117.182], [-2648.710,4114.809], [-2651.872,4117.845], [-2649.607,4120.204]] }],
   [18102, { landingEdge: lane,
@@ -534,6 +563,16 @@ function bellisTrees(fit) {
     [8,11,16,8,6,4,5,9], [.4,3.77,7.2]);
 }
 
+// The two estimated crowns on either side of 203-7 currently cross
+// the eaves. No vegetation returns above 3 ft over this roof in 2021.
+// Keep the free sides full and shorten the sprays towards the walls.
+function pembertonTrees(fit) {
+  fit(43182, -54802, 46169, "143,34,9,51,46,26,26,61,31,30,48,20,18,17,16,15,13",
+    [41,26,26,26,61,31,30,48]);
+  fit(43183, -54203, 46247, "304,80,22,37,50,52,52,34,46,61,35,20,17,16,14,11,9",
+    [37,50,52,43,34,46,61,35]);
+}
+
 // At 19 Cogswell, 325 vegetation returns within 17 ft and 13–35 ft
 // above the datum sit a median 7.63 ft south of the estimated root.
 // Limit each reach to the 95th percentile above 8.5 ft after the lean.
@@ -574,7 +613,8 @@ function decaturTrees(fit) {
 export function courtTree(inventory, yards, surveyed) {
   if (!current || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123") return surveyed;
   const lofts = fitCourt(inventory, surveyed, porter, "porter", porterTrees);
-  const court = fitCourt(inventory, lofts, bellis, "bellis", bellisTrees);
+  const terrace = fitCourt(inventory, lofts, eastPemberton, "pemberton", pembertonTrees);
+  const court = fitCourt(inventory, terrace, bellis, "bellis", bellisTrees);
   const rowHouses = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
   const shape = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
   const i = 39981, record = inventory?.records?.[i];
