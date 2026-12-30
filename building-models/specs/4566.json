@@ -14,7 +14,7 @@
   "x_axis_deg": -65.28762749786819,
   "z0_navd88_ft": 18.241433333333156
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -66,11 +66,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "c98e4c67636dcd7acf40a8d0469c1ed58b42fdf1",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -89,6 +89,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -118,8 +124,8 @@
   },
   "parts_by_source": {
    "laser": 18,
-   "guess": 123,
-   "photo": 74
+   "guess": 130,
+   "photo": 81
   }
  },
  "gate": {
@@ -129,20 +135,29 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    1.1748420034024778,
-    -0.710002401249039,
-    0.8503660785898616,
-    -48.822079329896724,
-    -24.716928715413424,
-    4.868974605636886,
-    1057.513589638943
+    1.1750374817096731,
+    -0.7098993364057054,
+    0.8502279124240092,
+    -48.837143959002,
+    -24.73202219481608,
+    4.869688523185519,
+    1058.0861324966731
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 7.320301295710055,
-   "renamed": {}
+   "median_px": 7.311990498189651,
+   "renamed": {},
+   "eye_ft": 5.3,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.726,
+    "outline_after": 0.726,
+    "wire_before": 0.592,
+    "wire_after": 0.592
+   }
   }
  },
  "spec": {
@@ -152,13 +167,16 @@
    "Each turret roof is an eight-sided pyramid fitted to about 125 laser points, with a middle miss of 0.1 ft, and a flatter skirt at the eave. The peaks are 36.4 ft up.",
    "Walls sit about 1.2 ft inside the turret eaves. Windows on slanted turret walls were measured on those walls in the photo and entered in feet.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9728.jpg (SHA-256 1fb85edd02fa2dd6a8cafa5361f926f1f32b7adecc8c81d84d3d2d90b3ad6beb, date unknown), corners missed by a median 7.3 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "Each set of eight surveyed roof slopes now meets at its own 36.4 ft peak. The earlier rounded intercepts left tiny extra faces at the tips. The pitch, eaves and two laser centers are unchanged.",
+   "The street photograph shows short high lights in all four blue doors, paired on the two broad leaves. The dark center divider panels and brass-colored mail slots follow that view."
   ],
   "unresolved": [
    "No photo shows the left side, the back or the taller rear block. Windows there and on the far left turret wall are guesses.",
    "The right side is seen almost edge on. No window could be read there, so those drawn are guesses.",
    "A tree hides part of the right turret and the middle gable. The two narrower doors are partly hidden by the divider and the turret, so their widths are what shows.",
-   "The flat main roof sinks about 0.8 ft toward the middle in the laser; the model keeps it flat."
+   "The flat main roof sinks about 0.8 ft toward the middle in the laser; the model keeps it flat.",
+   "The small fittings and the depth of the rail, panels and glazing are approximate. The leaves partially hidden by the returns retain only their visible widths."
   ],
   "colors": {
    "wood": "#a3aaa6",
@@ -167,7 +185,11 @@
    "metal": "#2d2d30",
    "door": "#4a70b0",
    "asphalt": "#b0a597",
-   "deck": "#8a8a80"
+   "deck": "#8a8a80",
+   "mail": "#c7a063",
+   "doorTrim": "#45689e",
+   "porchInset": "#455269",
+   "doorBlue": "#5578b9"
   },
   "paint": [
    {
@@ -767,7 +789,7 @@
       [
        -1.0607,
        -1.0607,
-       33.43
+       33.43004
       ],
       [
        -0.0,
@@ -777,7 +799,7 @@
       [
        1.0607,
        -1.0607,
-       69.917
+       69.91812
       ],
       [
        1.5,
@@ -787,7 +809,7 @@
       [
        1.0607,
        1.0607,
-       39.37
+       39.36996
       ],
       [
        0.0,
@@ -797,7 +819,7 @@
       [
        -1.0607,
        1.0607,
-       2.883
+       2.88188
       ]
      ]
     },
@@ -1329,7 +1351,7 @@
       [
        -1.0607,
        -1.0607,
-       3.732
+       3.73044
       ],
       [
        -0.0,
@@ -1339,7 +1361,7 @@
       [
        1.0607,
        -1.0607,
-       40.006
+       40.00638
       ],
       [
        1.5,
@@ -1349,7 +1371,7 @@
       [
        1.0607,
        1.0607,
-       69.068
+       69.06956
       ],
       [
        0.0,
@@ -1359,7 +1381,7 @@
       [
        -1.0607,
        1.0607,
-       32.794
+       32.79362
       ]
      ]
     },
@@ -2047,7 +2069,8 @@
      741,
      534,
      919
-    ]
+    ],
+    "glass_from": 0.775
    },
    {
     "type": "door",
@@ -2061,7 +2084,8 @@
      736,
      587,
      919
-    ]
+    ],
+    "glass_from": 0.775
    },
    {
     "type": "door",
@@ -2075,7 +2099,8 @@
      724,
      702,
      919
-    ]
+    ],
+    "glass_from": 0.775
    },
    {
     "type": "door",
@@ -2089,7 +2114,8 @@
      711,
      772,
      919
-    ]
+    ],
+    "glass_from": 0.775
    },
    {
     "type": "fill",
@@ -2372,6 +2398,230 @@
      15.3,
      21.9
     ]
+   },
+   {
+    "type": "block",
+    "name": "leaf mullion 1",
+    "area": [
+     -19.872,
+     -19.719,
+     4.917,
+     5.063
+    ],
+    "z": [
+     8.545,
+     9.555
+    ],
+    "material": "doorBlue",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "letter opening 1",
+    "area": [
+     -19.867,
+     -19.791,
+     4.579,
+     5.241
+    ],
+    "z": [
+     6.24,
+     6.405
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "letter shadow 1",
+    "area": [
+     -19.894,
+     -19.856,
+     4.634,
+     5.186
+    ],
+    "z": [
+     6.293,
+     6.364
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "handle 1",
+    "area": [
+     -19.957,
+     -19.795,
+     6.249,
+     6.371
+    ],
+    "z": [
+     6.385,
+     6.705
+    ],
+    "material": "mail",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "handle 2",
+    "area": [
+     -19.957,
+     -19.795,
+     1.069,
+     1.191
+    ],
+    "z": [
+     6.365,
+     6.685
+    ],
+    "material": "mail",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leaf mullion 3",
+    "area": [
+     -19.872,
+     -19.719,
+     -2.768,
+     -2.622
+    ],
+    "z": [
+     8.458,
+     9.465
+    ],
+    "material": "doorBlue",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "letter opening 3",
+    "area": [
+     -19.867,
+     -19.791,
+     -3.026,
+     -2.364
+    ],
+    "z": [
+     6.16,
+     6.325
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "letter shadow 3",
+    "area": [
+     -19.894,
+     -19.856,
+     -2.971,
+     -2.419
+    ],
+    "z": [
+     6.213,
+     6.284
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "handle 3",
+    "area": [
+     -19.957,
+     -19.795,
+     -1.741,
+     -1.619
+    ],
+    "z": [
+     6.305,
+     6.625
+    ],
+    "material": "mail",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "letter opening 4",
+    "area": [
+     -19.867,
+     -19.791,
+     -6.141,
+     -5.479
+    ],
+    "z": [
+     6.13,
+     6.295
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "letter shadow 4",
+    "area": [
+     -19.894,
+     -19.856,
+     -6.086,
+     -5.534
+    ],
+    "z": [
+     6.183,
+     6.254
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "handle 4",
+    "area": [
+     -19.957,
+     -19.795,
+     -6.421,
+     -6.299
+    ],
+    "z": [
+     6.275,
+     6.595
+    ],
+    "material": "mail",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch center lower inset",
+    "area": [
+     -21.531,
+     -21.49,
+     -0.757,
+     0.022
+    ],
+    "z": [
+     3.887,
+     5.658
+    ],
+    "material": "porchInset",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch center upper inset",
+    "area": [
+     -21.531,
+     -21.49,
+     -0.757,
+     0.022
+    ],
+    "z": [
+     6.073,
+     10.551
+    ],
+    "material": "porchInset",
+    "from": "photo"
    }
   ],
   "fill": false,

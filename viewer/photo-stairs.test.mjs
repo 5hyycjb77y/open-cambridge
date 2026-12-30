@@ -30,6 +30,7 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
+    [4076, "Allston St", "walks"], [4566, "River St", "walks"], [4971, "Green St", "parking"],
     [5351, "Spring St", "walks"], [6097, "Willow St", "walks"], [6209, "Marcella St", "walks"],
     [6239, "Lincoln St", "walks"], [6328, "Marcella St", "walks"], [6367, "Crawford St", "drives"],
     [6735, "Carlisle St", "walks"], [6898, "Harding St", "walks"], [6945, "Norfolk St", "walks"],
@@ -120,18 +121,19 @@ test("the direct views on Meadow, Putnam, Lincoln and River keep the facades in 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [1295, 1653, 3658, 3767, 3839, 3858, 3940, 4039, 4041, 4043, 4059, 4060,
+    [1295, 1653, 3658, 3767, 3839, 3858, 3940, 4039, 4041, 4043, 4059, 4060, 4076,
       4082, 4087, 4105, 4107, 4130, 4149, 4150, 4161, 4162, 4166, 4179, 4188,
-      4212, 4259, 4322, 4349, 4354, 4362, 4388, 4413, 4435, 4499, 4544, 4560,
+      4212, 4259, 4322, 4349, 4354, 4362, 4388, 4413, 4435, 4499, 4544, 4560, 4566,
       4578, 4580, 4593, 4594, 4617, 4618, 4636, 4642, 4651, 4653, 4657, 4659,
       4661, 4672, 4679, 4682, 4699, 4705, 4730, 4737, 4806, 4820, 4846, 4848,
-      4851, 4857, 4860, 4863, 4874, 4897, 4911, 4934, 4944, 4958, 4964, 4981,
-      5191, 5195, 5215, 5242, 5260, 5303, 5312, 5331, 5346, 5351, 5371, 5406,
-      5420, 5458, 5538, 5545, 5555, 5558, 5565, 5619, 5642, 5665, 5694, 5699,
-      5705, 5740, 5743, 5746, 5777, 5788, 5907, 5939, 6086, 6097, 6107, 6137,
-      6183, 6209, 6234, 6239, 6247, 6271, 6273, 6328, 6367, 6395, 6423, 6442,
-      6491, 6499, 6578, 6654, 6716, 6735, 6764, 6779, 6799, 6826, 6854, 6860,
-      6873, 6880, 6898, 6924, 6945, 6973, 6974, 8012, 8108, 8189, 8192, 18071]);
+      4851, 4857, 4860, 4863, 4874, 4897, 4911, 4934, 4944, 4958, 4964, 4971,
+      4981, 5191, 5195, 5215, 5242, 5260, 5303, 5312, 5331, 5346, 5351, 5371,
+      5406, 5420, 5458, 5538, 5545, 5555, 5558, 5565, 5619, 5642, 5665, 5694,
+      5699, 5705, 5740, 5743, 5746, 5777, 5788, 5907, 5939, 6086, 6097, 6107,
+      6137, 6183, 6209, 6234, 6239, 6247, 6271, 6273, 6328, 6367, 6395, 6423,
+      6442, 6491, 6499, 6578, 6654, 6716, 6735, 6764, 6779, 6799, 6826, 6854,
+      6860, 6873, 6880, 6898, 6924, 6945, 6973, 6974, 8012, 8108, 8189, 8192,
+      18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);
@@ -171,6 +173,10 @@ test("the packed bottom treads meet the mapped surface, including both corners",
   const yardFlights = new Map([
     [4580, [[.8, .45, 1797.988, -5262.087, 1795.038, -5265.745],
       [1.175, .475, 1768.34, -5238.955, 1764.762, -5243.392]]],
+    [4971, [[-0.015, 0.619, 1162.343, -4145.968, 1160.269, -4148.911],
+      [0.06, 0.607, 1105.486, -4104.784, 1103.7, -4107.318],
+      [0.13, 0.664, 1141.464, -4127.945, 1143.671, -4129.501],
+      [0.165, 0.657, 1126.589, -4117.459, 1128.795, -4119.014]]],
     [4934, [[.885, .529, 353.008, -4238.704, 352.634, -4235.324]]],
     [6209, [[1.085, .594, 6161.18, -2415.593, 6157.624, -2414.092]]],
     [6367, [[-1.255, 0.514, 1354.576, -2360.515, 1351.831, -2365.624],
@@ -386,6 +392,7 @@ test("the packed bottom treads meet the mapped surface, including both corners",
 
 test("measured stairs connect to their mapped sidewalks or driveways", () => {
   for (const [row, layer, id, type] of [
+    [4076, "walks", 2717, 1],
     [5351, "walks", 384, 1], [6209, "walks", 2364, 1], [6239, "walks", 2326, 1],
     [6735, "walks", 536, 1], [6966, "drives", 7465, 1],
     [5699, "walks", 451, 1],
@@ -458,6 +465,21 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
     });
     assert.equal(pathFor({ ...streets, [layer]: [] }), undefined);
     assert.equal(pathFor(streets, house.with(0, "another house")), undefined);
+  }
+});
+
+test("the Green Street passage joins the two surveyed ends of the drive", () => {
+  const house = byRow.get(4971);
+  const study = photoPaths.find(([n]) => n === 4971)[1];
+  const [pad] = study.pavers;
+  assert.ok(study.asphalt);
+  assert.ok(study.onCourt(streets));
+  for (const id of [275, 280]) {
+    const ring = streets.parking[id];
+    assert.ok(pad.filter(([x, y]) => insidePolygon(ring, x*10, y*10)).length >= 2);
+    const parking = streets.parking.with(id, [ring[0].map(x => x + 1)]);
+    assert.ok(!study.onCourt({ ...streets, parking }));
+    assert.equal(houseStreetView(house, { ...streets, parking }), undefined);
   }
 });
 
@@ -1352,6 +1374,8 @@ test("the William Street brick stops at the cream sill", () => {
 test("secondary siding keeps the measured colors and changes courses at the recorded heights", () => {
   const extras = ["boards", "cedar", "scallop", "buffBrick", "ashlar"];
   for (const [row, bands] of [
+    [4566, [["brick", "#74483f", -2.07, 2.4]]],
+    [4971, [["boards", "#9b9d99", 3.8, 13.5]]],
     [6073, [["wall", "#b3ae9e", -2.35, 1.7]]],
     [6898, [["wall", "#c8c2b0", -1.935, 7.45], ["boards", "#77797a", 26.50, 35.745]]],
     [4082, [["ashlar", "#bcbcb0", -2.64, 13.90]]],
