@@ -220,6 +220,8 @@ export function paths(streets, lots, ground, walk, x, y, range) {
         if (study.patio) {
           paving.kind = 1;
           paving.plane([study.patio.flat().map(v => v*10)], pathHeight, concrete, study.axis);
+          for (const stone of study.stones ?? [])
+            paving.plane([stone.flat().map(v => v*10)], pathHeight, concrete, study.axis);
         }
         if (study.gravel) {
           const { frame, stations, tint } = study.gravel;

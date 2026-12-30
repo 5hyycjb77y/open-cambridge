@@ -2,6 +2,7 @@
 // keeps the original City tiles. See custom-rows.mjs for protected drawings.
 import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
+import details from "../walk/house-details/index.json" with { type: "json" };
 
 export const tiles = index.tiles;
 const kinds = { panel: "metal", concrete: "stone" };
@@ -18,11 +19,28 @@ export function houseLook(b) {
   }
   return looks.get(b[4]);
 }
-// This describes the *saved* shape. Openings drawn in Walk come from
-// the viewer's own wall layout, even on a photo-read house.
+// These rear houses share a parcel with the building in the assessor
+// photos. Match the actual drawing before describing its evidence.
+const rearHouses = new Map([
+  [368, ["c445f5464e26", "56½ Howard Street"]],
+  [5153, ["8900532dbc35", "529 Franklin Street"]],
+  [3924, ["cea367908a6f", "147 Hamilton Street"]],
+]);
+
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
+  const rear = rearHouses.get(b[4]), detail = details.rows[b[4]];
+  if (rear && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
+      detail?.id === b[0] && detail.spec === rear[0]) {
+    const roof = b[4] === 3924
+      ? " The gable is uncertain. Of 95 scan points set aside to check the fit, 46 fall within a foot of the roof. Higher returns may be trees."
+      : "";
+    const openings = measured ? " The windows and doors are illustrative." : " Walk estimates the openings.";
+    return rear[1] + " is the rear house. The parcel photos show a different building. " +
+      "This illustration uses City aerial views and the 2021 laser scan." + roof + openings +
+      " Choose Geometry for the City reference.";
+  }
   const caution = !Number.isFinite(look.roofError) ? " This roof needs a laser comparison."
     : look.roofError > 0.5 ? " Check the roof. The median difference from the scan is " + look.roofError + " ft." : "";
   if (measured) return "Illustrated shape from the City footprint and 2021 laser scan." + caution +

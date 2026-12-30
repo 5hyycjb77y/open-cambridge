@@ -75,8 +75,17 @@ const jay = [4815, "1dd83c26f52f", [[484.156, -4614.260, 1.058]], pathHeight];
 // risers descend from the back landing to the lower lawn.
 const kelly = [4413, "948740ad9f69", [[770.918, -5686.984, .113]], .39];
 const franklin = [5062, "595aa621965e", [[299.404, -3807.032, -.143]], .31];
+// 56½ Howard. Anchor the covered flight at the drive. The rear
+// risers follow Walk's shallower change of grade in walk_details.py.
+const howard = [368, "155f2478b17b", [[382.148, -4375.605, .981]], .33];
+// 147 Hamilton and 529 Franklin each have two short flights to the lawn.
+const hamilton = [3924, "c3b927da3dec", [[1250.907, -6761.098, .146], [1270.311, -6776.872, .139]], .31];
+const franklinGarden = [5153, "61ee9eecc94a", [[202.736, -3594.303, .319], [216.993, -3578.565, .398]], .31];
 const stairGrades = [
   decatur,
+  howard,
+  hamilton,
+  franklinGarden,
   kelly,
   franklin,
   // 37-R Jefferson. Seven risers down to the existing asphalt drive.
@@ -168,6 +177,47 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // The end of drive 855 faces the flight under the short arm of
+  // the porch. The dense planting stops short of the railing.
+  [368, {
+    onCourt: streets => streets.drives?.[855]?.[0]?.join() ===
+      "3824,-43781,3833,-43780,3837,-43809,3262,-43886,3255,-43819,3326,-43819,3735,-43770,3734,-43761,3820,-43747",
+    view: [379.792, -4376.721, 390.812, -4376.191, 307.229, -4391.822],
+    pavers: [],
+    shrubs: [[382.92,4370.502,3.46,5.57], [382.381,4368.221,4.32,5.21],
+      [382.141,4365.593,4.18,4.96], [382.138,4363.303,3.816,4.74]],
+  }],
+  // The Unit 3 survey (143 Hamilton, BZA 109095, p. 51) distinguishes
+  // four square stones from the walk beside the hedge. Approximate the
+  // joints and vary the top of the hedge with the 2021 returns.
+  [3924, {
+    onCourt: streets => streets.drives?.[242]?.[0]?.join() === "12217,-68200,12109,-68117,12217,-67975,12321,-68053",
+    view: [1227.328, -6803.027, 1250.726, -6778.448, 1205.74, -6831.589],
+    pavers: [],
+    axis: [.624801, .780784],
+    patio: [[1222.643,-6798.204], [1242.501,-6772.943], [1240.574,-6771.418],
+      [1220.648,-6796.745], [1221.7,-6797.5]],
+    stones: [
+      [[1242.567,-6772.715], [1243.864,-6771.093], [1242.211,-6769.77], [1240.914,-6771.392]],
+      [[1244.084,-6770.818], [1245.382,-6769.196], [1243.729,-6767.874], [1242.431,-6769.495]],
+      [[1245.584,-6768.944], [1246.881,-6767.323], [1245.228,-6766], [1243.931,-6767.622]],
+      [[1247.075,-6767.081], [1248.373,-6765.459], [1246.72,-6764.136], [1245.422,-6765.758]],
+    ],
+    shrubs: [
+      [1225.58,6797.542,3.58,4.06], [1226.858,6795.388,3.58,3.84], [1228.593,6793.2,3.58,4.231],
+      [1230.095,6791.021,3.58,4.457], [1231.876,6789.133,3.58,4.49], [1233.452,6787.084,3.58,4.498],
+      [1235.058,6785.019,3.58,4.486], [1236.624,6782.957,3.58,4.584], [1238.307,6780.933,3.58,4.56],
+      [1240.053,6778.961,3.58,4.367], [1241.59,6776.625,3.58,4.341],
+    ],
+  }],
+  // 529 Franklin faces the garden. The narrow passage back to the
+  // sidewalk runs beside the separate street house at 533. Stand
+  // toward the steps so the trailing camera clears the wall at 5136.
+  [5153, {
+    onCourt: streets => streets.walks?.[3631]?.[0]?.slice(18, 22).join() === "277,-35924,2422,-36889",
+    view: [217.854, -3585.138, 203.888, -3585.126, 174.964, -3680.357],
+    pavers: [],
+  }],
   // At 508–510 Franklin the drive goes around both covers. Continue
   // the brick to the red door. Stay inside the gap at the surveyed
   // drive edge. The low planting below the sash is estimated from G-3.2.
@@ -593,8 +643,9 @@ function fitCourt(inventory, shape, homes, variant, apply) {
     const record = inventory?.records?.[i], source = shape(i);
     if (record?.[5] !== (cityId ?? -i - 1) || (cityId === undefined && !record[6]?.yard) ||
         record[0] !== x || record[1] !== y ||
-        source?.near || source?.lean || source?.row?.join() !== profile) return;
-    const fitted = { ...source, variant, near: limits.concat(Array(8).fill(0)) };
+        source?.near || source?.lean || source?.facade || source?.row?.join() !== profile) return;
+    const fitted = { ...source, variant };
+    if (limits) fitted.near = limits.concat(Array(8).fill(0));
     if (lean) fitted.lean = lean;
     trees.set(i, fitted);
     return fitted;
@@ -729,6 +780,24 @@ function franklinTrees(fit) {
     [42,41,32,30,28,40,36,32]);
 }
 
+// Normals from the yard estimates to the nearest edge of the projected
+// model hull in survey feet. Ease the limit above the fascia or gable.
+// At Hamilton leave a foot above the peak for the wide distant leaves.
+function howardTree(fit) {
+  const tree = fit(51643, 4540, -43875, "266,60,10,89,0,0,85,67,62,37,49,18,18,16,20,20,16");
+  if (tree) tree.facade = [[-.89486, .44635, 30.5, 16]];
+}
+function hamiltonTree(fit) {
+  const tree = fit(53178, 12833, -67718, "382,75,12,62,69,95,82,61,52,94,87,20,18,14,13,12,10");
+  if (tree) tree.facade = [[-.89171, .45262, 8.9, 26]];
+}
+function gardenTrees(fit) {
+  const deck = fit(51084, 1995, -36124, "100,37,9,24,17,14,23,27,17,18,21,17,15,16,15,15,20");
+  if (deck) deck.facade = [[-.70755, .70666, 8.5, 20]];
+  const rear = fit(51086, 1507, -35767, "293,64,12,49,48,68,60,68,51,59,78,20,15,18,14,14,11");
+  if (rear) rear.facade = [[.91258, -.40889, 31.35, 25]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -743,7 +812,10 @@ export function courtTree(inventory, yards, surveyed) {
   const garden = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
   const drive = fitCourt(inventory, garden, [jay], "jay", jayTrees);
   const road = fitCourt(inventory, drive, [kelly], "kelly", kellyTree);
-  const shape = fitCourt(inventory, road, [franklin], "franklin", franklinTrees);
+  const landing = fitCourt(inventory, road, [franklin], "franklin", franklinTrees);
+  const wing = fitCourt(inventory, landing, [howard], "howard", howardTree);
+  const gable = fitCourt(inventory, wing, [hamilton], "hamilton", hamiltonTree);
+  const shape = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
