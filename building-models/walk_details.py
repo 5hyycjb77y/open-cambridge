@@ -47,6 +47,11 @@ DANA_STEPS = (6654, "399-7", "6ccc1e35d711")
 PLEASANT_HOOD = (4863, "604-1", "901b9552c321")
 THORNDIKE_SASH = (5743, "465-21", "57fda73efe73")
 THORNDIKE_RECESS = (5740, "458-33", "e3ffc321ee7b")
+TREMONT_VIOLET = (5331, "462-33", "da723ae02105")
+OTIS_HOOD = (6137, "449-5", "ea09a1f73e1f")
+WINDSOR_LIGHTS = (6499, "418-11", "5945759eeb58")
+WINDSOR_GARDEN = (6826, "392-10", "b9378f14ca4d")
+TREMONT_GREEN = (6924, "381-13", "45f85c698c6a")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -532,6 +537,158 @@ def thorndike_entry(key, name, vertices, faces):
         mesh = cut.to_mesh()
         return mesh.vert_properties[:, :3], mesh.tri_verts
     return vertices, faces
+
+
+def porch_woodwork(key):
+    """Street photographs, in the saved local frames. Depths, moulding
+    profiles and hardware are estimates. Keep the original glass rectangles.
+    """
+    if key == TREMONT_VIOLET:
+        # 3–5 Tremont. Violet scallops hang from a white shelf. The
+        # vertical pairs of panels are on the right return, not a third leaf.
+        # A white corner board, narrow brackets above the bay, and
+        # varnished cap rails on the two white balustrades.
+        yield "#ecece8", build.box(-29.235, -28.75, 11.26, 11.724, 11.14, 32.99)
+        yield "#e6e6ea", build.box(-29.419, -29.05, 1.57, 11.921, 32.883, 33.106)
+        for x, first, last, count in ((-30.02, 2.65, 11.75, 10), (-32.56, -8.11, -1.11, 8)):
+            for y in np.linspace(first, last, count):
+                yield "#ebeae8", build.box(x, x+.68, y-.166, y+.166, 33.82, 34.28)
+                yield "#e0e0dd", build.box(x+.093, x+.541, y-.128, y+.128, 33.68, 33.94)
+        for y in (3.4, 11.5):
+            cap = build.outline([(-33.44, 2.919), (-29.403, 5.644), (-29.403, 5.791), (-33.44, 3.066)])
+            yield "#b18654", build.Manifold.extrude(cap, .247).rotate([90, 0, 0]).translate([0, y+.123, 0])
+        lilac, plum = "#726ca5", "#514879"
+        yield "#efeeeb", build.box(-31.6, -30.95, 2.27, 12.04, 11.15, 11.33)
+        for center in (3.57, 5.96, 8.35, 10.74):
+            skirt = [(center + 1.195, 11.22), (center - 1.195, 11.22)]
+            skirt += [(center - 1.195*np.cos(t), 11.13 - .34*np.sin(t)) for t in np.linspace(0, np.pi, 11)]
+            yield lilac, build.Manifold.extrude(build.outline(skirt), .14).rotate([90, 0, 90]).translate([-31.41, 0, 0])
+        for y in np.linspace(2.02, 12.28, 31):
+            yield "#edece9", build.box(-31.69, -31.26, y-.077, y+.077, 12.42, 12.73)
+        for y in (3.68, 4.51):
+            for low, high in ((3.14, 5.29), (5.84, 8.04), (8.59, 10.73)):
+                yield lilac, build.box(-29.36, -29.28, y-.218, y+.218, low, high)
+                yield plum, build.box(-29.377, -29.31, y-.20, y+.20, low+.04, high-.04)
+        for a, b in ((5.4, 8.1), (9, 11)):
+            for z in (3.45, 5.12):
+                yield plum, build.box(-28.938, -28.88, a+.34, b-.34, z, z+1.07)
+                yield lilac, build.box(-28.96, -28.92, a+.423, b-.423, z+.094, z+.976)
+            y = b-.23
+            yield "#9e8049", build.box(-29.067, -28.89, y-.08, y+.08, 5.77, 6.01)
+        yield "#48404b", build.box(-29.02, -28.92, 6.22, 7.29, 3.89, 4.09)
+        yield "#363233", build.box(-29.89, -29.26, 8.51, 8.71, 9.41, 9.6)
+        yield "#c3b79b", build.Manifold.cylinder(.44, .108, .236, 10).translate([-29.81, 8.61, 9.07])
+        return
+    if key == OTIS_HOOD:
+        # 184–186 Otis. Dark, stepped corbels under the cream fascia
+        # and twin letter boxes across a single, divided side panel.
+        red = "#6d3935"
+        # The hairline red paint runs outside the cream window casing.
+        for x, a, b, low, top in ((-26.86, 5.58, 9.06, 24.84, 30.4),
+                                  (-26.86, 5.38, 8.89, 14.42, 19.92),
+                                  (-28.86, -6.09, -2.62, 25.17, 30.61),
+                                  (-28.86, -6.27, -2.71, 14.72, 20.39),
+                                  (-28.86, -6.31, -2.68, 4.65, 10.31)):
+            yield red, build.box(x-.049, x+.16, a-.082, a+.016, low+.03, top-.024)
+            yield red, build.box(x-.049, x+.16, b-.016, b+.082, low+.03, top-.024)
+            yield red, build.box(x-.073, x+.15, a-.098, b+.098, top-.047, top+.059)
+            yield "#ece5d6", build.box(x-.148, x+.08, a-.12, b+.12, low-.075, low+.055)
+        outline = [(-28.78, 11.34), (-28.78, 11.09), (-28.53, 11.09),
+                   (-28.53, 10.85), (-28.26, 10.85), (-28.13, 10.44),
+                   (-27.72, 10.26), (-27.52, 10.00), (-27.51, 9.76),
+                   (-27.26, 9.57), (-27.26, 9.29), (-26.84, 9.29), (-26.84, 11.34)]
+        for y in (3.99, 11.47):
+            yield red, build.Manifold.extrude(build.outline(outline), .33).rotate([90, 0, 0]).translate([0, y+.165, 0])
+            yield "#804a43", build.box(-28.97, -26.72, y-.264, y+.264, 11.16, 11.35)
+        yield "#efe6ce", build.box(-29.24, -28.97, 3.76, 12.54, 11.38, 11.545)
+        yield "#e0dacc", build.box(-26.686, -26.56, 4.07, 6.12, 2.32, 11.19)
+        for y in (4.62, 5.54):
+            for low, high in ((2.73, 4.25), (4.69, 10.82)):
+                yield red, build.box(-26.77, -26.65, y-.353, y+.353, low, high)
+                yield "#a9a59b", build.box(-26.785, -26.71, y-.272, y+.272, low+.11, high-.11)
+        for z in (5.29, 6.56):
+            yield "#2e2a29", build.box(-27.13, -26.71, 4.32, 5.83, z, z+.42)
+            yield "#4c4242", build.box(-27.22, -26.98, 4.26, 5.89, z+.38, z+.5)
+        yield "#dbd7cb", build.box(-26.444, -26.38, 6.91, 9.09, 2.8, 4.83)
+        yield "#4c302d", build.box(-26.531, -26.39, 8.63, 9.06, 5.16, 5.32)
+        return
+    if key == WINDSOR_LIGHTS:
+        # 442–448 Windsor. Photo 1 shows two pairs of narrow leaves.
+        # Keep a clear border on both sides of each ten-light sash.
+        # The narrow white fascia follows the jogs in the flat roof.
+        outline = [(-23.69, -23.05), (-27.55, -19.32), (-27.55, -11.79),
+                   (-24.9, -9.127), (-24.9, 9.082), (-27.55, 11.69),
+                   (-27.55, 19.51), (-23.7, 23.3)]
+        for (x, y), (u, v) in zip(outline, outline[1:]):
+            dx, dy = u-x, v-y
+            length = np.hypot(dx, dy)
+            ang = np.degrees(np.arctan2(dy, dx))
+            band = build.box(-.047, length+.047, -.23, .074, 33.864, 34.689)
+            yield "#ebeae7", band.rotate([0, 0, ang]).translate([x, y, 0])
+        red = "#582628"
+        for a, b, low, high in ((2.11, 6.11, 5.237, 10.01), (-5.79, -1.93, 5.413, 9.96)):
+            mid = (a+b)/2
+            yield red, build.box(-22.866, -22.745, mid-.132, mid+.132, low-1.24, high+.13)
+            for y in ((a+.5+mid-.132)/2, (b-.5+mid+.132)/2):
+                yield red, build.box(-22.815, -22.75, y-.03, y+.03, low-.02, high+.02)
+            for z in np.linspace(low, high, 6)[1:-1]:
+                yield red, build.box(-22.816, -22.714, a+.47, b-.47, z-.033, z+.033)
+            yield "#c7b99b", build.box(-22.967, -22.85, mid-.12, mid+.036, 6.76, 6.925)
+            yield "#4b4242", build.box(-23.14, -22.96, mid-.74, mid+.74, high+1.14, high+1.69)
+            yield "#e9e7e1", build.box(-23.165, -23.12, mid-.67, mid+.67, high+1.21, high+1.62)
+        for y, z in ((7.42, 7.64), (.87, 7.64), (-.63, 7.64), (.87, 6.25), (-.63, 6.25), (-7.08, 7.64)):
+            yield "#e8e8e5", build.box(-23.48, -22.97, y-.607, y+.607, z-.37, z+.37)
+            yield "#b6bec0", build.box(-23.55, -23.18, y-.626, y+.626, z+.244, z+.401)
+        return
+    if key == WINDSOR_GARDEN:
+        # 473–475 Windsor. Pale bead around the high light of the dark door.
+        rake = [(-11.53, 18.04), (-.55, 26.24), (10.43, 18.07),
+                (10.43, 17.41), (-.55, 25.54), (-11.53, 17.38)]
+        yield "#d8d9d5", build.Manifold.extrude(build.outline(rake), .19).rotate([90, 0, 90]).translate([-20.716, 0, 0])
+        for y in (10.82, 12.83):
+            yield "#cbc9bc", build.box(-6.562, -6.478, y-.055, y+.055, 5.37, 8.33)
+        for z in (5.441, 8.262):
+            yield "#cbc9bc", build.box(-6.558, -6.489, 10.765, 12.885, z-.054, z+.054)
+        yield "#bf9848", build.box(-6.655, -6.469, 10.453, 10.62, 5.087, 5.31)
+        for y in (9.98, 13.872):
+            yield "#292a2e", build.box(-7.21, -6.67, y-.301, y+.301, 6.31, 7.26)
+            yield "#454449", build.box(-7.31, -7.16, y-.327, y+.327, 7.17, 7.33)
+            yield "#36353a", build.box(-7.24, -6.69, y-.095, y+.095, 8.151, 8.378)
+            yield "#b6ad9a", build.Manifold.cylinder(.426, .106, .17, 8).translate([-7.18, y, 7.874])
+        # Brick gate piers, with the walk left open. The porch and street
+        # views do not establish gate swings or the obscured inner return.
+        for y in (10.33, 14.32, 15.995):
+            yield "#974d3b", build.box(-19.59, -18.82, y-.361, y+.361, -.51, 4.06)
+            for z in (1.224, 1.876, 2.528, 3.18, 3.832):
+                yield "#aa7663", build.box(-19.606, -18.801, y-.374, y+.374, z-.023, z+.023)
+            yield "#b6ada0", build.box(-19.669, -18.749, y-.436, y+.436, 3.99, 4.185)
+        yield "#974d3b", build.box(-19.53, -18.899, 14.52, 15.74, -.51, 2.58)
+        for y in (10.074, 13.798):
+            for x, z in ((-11.20, 1.122), (-9.526, 2.24)):
+                yield "#373436", build.box(x-.064, x+.064, y-.064, y+.064, z-.406, z+2.766)
+            rail = build.outline([(-11.309, 3.76), (-9.51, 4.873), (-6.66, 4.873),
+                                  (-6.66, 5.024), (-9.551, 5.024), (-11.309, 3.929)])
+            yield "#353134", build.Manifold.extrude(rail, .117).rotate([90, 0, 0]).translate([0, y+.058, 0])
+        return
+    if key == TREMONT_GREEN:
+        # 76–80 Tremont. Curved knees under the three arms on the visible
+        # porch. Leave the opposite, unseen porch's square brackets alone.
+        gable = [(-18.33, 21.338), (-6.72, 30.532), (7.193, 30.532), (18.82, 21.417),
+                 (18.82, 20.77), (7.02, 29.94), (-6.55, 29.94), (-18.33, 20.684)]
+        yield "#eeede5", build.Manifold.extrude(build.outline(gable), .213).rotate([90, 0, 90]).translate([-27.022, 0, 0])
+        for y in (-17.182, 17.487):
+            yield "#efece6", build.box(-26.504, -26.103, y-.221, y+.221, -.15, 21.63)
+        # Two green boards and the pale sill separating them from the yellow.
+        yield "#ecebe3", build.box(-26.638, -26.34, -17.36, 17.66, 14.57, 14.849)
+        yield "#617455", build.box(-26.465, -26.36, -17.1, 17.37, 13.41, 13.483)
+
+        def knee(r):
+            return [(20.287-r*np.cos(t), 8.831+r*np.sin(t)) for t in np.linspace(0, np.pi/2, 15)]
+        profile = build.outline(knee(2.61) + knee(2.355)[::-1])
+        for x in (-18.9, -10.2, -1.8):
+            yield "#79895e", build.Manifold.extrude(profile, .27).rotate([90, 0, 90]).translate([x-.135, 0, 0])
+            yield "#879967", build.box(x-.238, x+.238, 20.97, 21.37, 10.71, 11.3)
+        yield "#859564", build.box(-19.57, -1.24, 21.064, 21.418, 11.29, 11.708)
 
 
 def entrance_edges(key):
@@ -1199,7 +1356,7 @@ def pack(row, compact=False, fit_grid=False):
         for m in windsor_course():
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     site = (row, saved["building_id"], digest)
-    for paint, edge in chain(entrance_edges(site), pleasant_roofs(site)):
+    for paint, edge in chain(entrance_edges(site), pleasant_roofs(site), porch_woodwork(site)):
         mesh = edge.to_mesh()
         groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
     profiles = porch_profiles(*site)
