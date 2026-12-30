@@ -77,7 +77,9 @@ import { allstonCourt, drawAllstonCourt } from "./neighborhood-east-allston-cour
 import { elmBay, drawElmBay } from "./neighborhood-east-elm-bay.mjs";
 import { elmPorch, drawElmPorch } from "./neighborhood-east-elm-porch.mjs";
 import { clifton, drawClifton } from "./neighborhood-east-clifton.mjs";
+import { griswold, drawGriswold } from "./neighborhood-east-griswold.mjs";
 export const studies = {
+  ...griswold,
   ...clifton,
   ...broadwayCourt,
   ...decatur,
@@ -153,6 +155,7 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (griswold[f.row]) return drawGriswold(f, pen);
   if (clifton[f.row]) return drawClifton(f, pen);
   if (broadwayCourt[f.row]) return drawBroadwayCourt(f, pen);
   if (decatur[f.row]) return drawDecatur(f, pen);
