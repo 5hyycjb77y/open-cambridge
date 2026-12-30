@@ -8,6 +8,8 @@ import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
+import { perryPath } from "./neighborhood-east-perry-path.mjs";
+import { pearlYard } from "./neighborhood-east-pearl-yard.mjs";
 import { putnamCourt } from "./neighborhood-east-putnam.mjs";
 import { prince } from "./neighborhood-east-prince.mjs";
 import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
@@ -157,6 +159,19 @@ const fits = new Map([
 // For inventory trees, also check the seed, species and original
 // eight-way limits. The absence of those limits is part of the check.
 const clearances = new Map([
+  // The roof access box at Perry is higher than the main roof.
+  [53222, [4298, "14498,-59666,28.8", "288,72,35,53,44,55,48,41,51,50,52,20,19,18,16,16,18",
+    [[.6087, .7934, 16.01, 45.1]]]],
+  [53223, [4298, "14278,-59217,32.1", "321,72,9,71,51,70,55,58,67,58,52,18,20,20,18,18,16",
+    [[.7934, -.6087, 30.23, 44.9]]]],
+  // The first tree grazes the corner of the screened rear porch.
+  // The other two face one wall each.
+  [52088, [3860, "6643,-69720,23.4", "234,57,27,20,59,53,44,55,41,55,54,20,20,18,16,15,17",
+    [[.85809234, .51349541, 22.61, 34.5]]]],
+  [52089, [3860, "6868,-69706,17.2", "172,59,28,14,19,34,25,25,19,33,30,17,17,13,16,20,18",
+    [[.6254411, .78027138, 6.11, 34.5]]]],
+  [52090, [3860, "6996,-69345,13.2", "132,38,12,43,42,16,17,38,44,10,7,20,18,9,13,9,7",
+    [[.78027138, -.6254411, 3.433, 34.5]]]],
   // The tree in the court reaches past both faces of the corner
   // glazing. Limit only the diagonal toward that corner.
   [54024, [4172, "20214,-61757,7.6", "76,28,8,20,13,15,23,14,16,19,23,20,13,11,0,0,0",
@@ -204,9 +219,10 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = putnamCourt[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  const study = perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  const variant = putnamCourt[row] ? "putnam-bay" : prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
+  const variant = perryPath[row] ? "perry-path" : pearlYard[row] ? "pearl-yard" :
+    putnamCourt[row] ? "putnam-bay" : prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
   return { ...shape, facade, variant };
 }
