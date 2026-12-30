@@ -636,6 +636,9 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // 9 Hamlin. Look toward the gable from Hamlin, clear of 107 Webster.
+  ["5352.bin?v=2f1e066f9001", [[5225.537, -3119.312, 5200.697, -3102.212, 10.25],
+    streets => streets.walks?.[410]?.[0]?.slice(72, 76).join() === "52183,-30945,51952,-31775"]],
   // 6–8 Gilmore. Face the red entry beside the low glass blocks.
   ["4672.bin?v=f76f97d3ea37", [[160.219, -4950.42, 184.494, -4945.478, 12.1],
     streets => streets.walks?.[2647]?.[0]?.slice(114, 118).join() === "1779,-49906,1647,-48663"]],
@@ -806,6 +809,14 @@ export function fitCogswellBed(inventory, shapes, yards, streets, buildings) {
 // The parcel addresses face other buildings. These courts give a
 // clear view of the rear house and a straight walk out to the road.
 const rearViews = new Map([
+  // 429 Franklin. The lot center faces 423 instead of the porch behind it.
+  [5000, ["b6e75bccdd57", "drives", 7371,
+    "8129,-39663,8149,-39634,8172,-39651,8194,-39620,8315,-39709,8218,-39869,8183,-39845,8136,-39913,8130,-39909,7870,-40289,7742,-40199,7777,-40090,7823,-39992,7971,-39706,7817,-39597,7936,-39425,7998,-39472,7991,-39481,8112,-39563,8090,-39594,8113,-39610,8094,-39638",
+    [797.23, -3995.07, 816.579, -3957.634, 768.679, -4040.819]]],
+  // 53 Eighth. Look past the pale house at the street, down the shared drive.
+  [5658, ["0981bbdfc3b8", "drives", 1556,
+    "68733,-28679,68281,-28602,68304,-28498,68473,-28528,68471,-28543,68748,-28591",
+    [6841.361, -2858.039, 6825.516, -2847.718, 6893.39, -2866.341]]],
   // 377-A and 379-A Cardinal Medeiros. Face the raised canopy from the lane.
   [6073, ["0fd769ef3002", "drives", 1771,
     "60745,-25655,60850,-25395,61017,-25466,60916,-25709,61376,-25900,61380,-25891,61431,-25916,61382,-26036,60608,-25714,60610,-25706,59987,-25437,60144,-25088,60257,-25132,60143,-25412",
@@ -1293,6 +1304,11 @@ const lobbyGlass = new Map([
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Hamlin. Estimate the newer teal from the 2023 and 2024
+  // elevations. At Eighth St the painted lower story sits
+  // below the rows of cedar shingles seen in photo-0.
+  ["5352.bin?v=2f1e066f9001", ["491-9", { "#43bfc3": "boards" }]],
+  ["5658.bin?v=0981bbdfc3b8", ["472-8", { "#cdb98a": "cedar" }]],
   // Cardinal Medeiros. The two lane views show the masonry coursing
   // on the low return below the six meters, continuing around the corner.
   ["6073.bin?v=0fd769ef3002", ["435-8", { "#b3ae9e": "stripStone" }]],
