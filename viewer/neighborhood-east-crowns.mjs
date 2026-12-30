@@ -14,6 +14,7 @@ import { brookline } from "./neighborhood-east-brookline.mjs";
 import { perryPath } from "./neighborhood-east-perry-path.mjs";
 import { pearlYard } from "./neighborhood-east-pearl-yard.mjs";
 import { riceGable } from "./neighborhood-east-rice-gable.mjs";
+import { elmBay } from "./neighborhood-east-elm-bay.mjs";
 import { elmGable } from "./neighborhood-east-elm-gable.mjs";
 import { franklinCorner } from "./neighborhood-east-franklin-corner.mjs";
 import { allstonCourt } from "./neighborhood-east-allston-court.mjs";
@@ -207,6 +208,9 @@ const clearances = new Map([
     [[-0.95690481, -0.29040176, 8.74, 20.5]]]],
   [55908, [6279, "41324,-23589,20.6", "206,53,15,32,44,45,45,37,43,46,46,20,18,15,17,18,16",
     [[-0.41414949, -0.91020888, 9.29, 21.14]]]],
+  // 229 Elm. Only the house side of the yard tree at the rear corner.
+  [56181, [6727, "42857,-20880,7", "70,28,7,17,11,18,16,15,17,14,18,20,18,17,16,15,13",
+    [[.41123294, .91153029, 7.48, 23.82]]]],
   // Rear corners of 321 Elm. Fit the side facing the parapet.
   [56207, [993, "44847,-14353,16.6", "166,47,10,39,38,28,38,21,37,30,33,0,18,20,18,15,16",
     [[.84162542,.54006171,15.43,30.77]]]],
@@ -291,11 +295,11 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = franklinCorner[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? decatur[row];
+  const study = franklinCorner[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmBay[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? decatur[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
   const variant = franklinCorner[row] ? "franklin-corner" :
     clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
-    riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
+    riceGable[row] ? "rice-gable" : elmBay[row] ? "elm-bay" : elmGable[row] ? "elm-gable" :
     perryPath[row] ? "perry-path" : pearlYard[row] ? "pearl-yard" :
     putnamCourt[row] ? "putnam-bay" :
     rollins[row] ? "rollins-court" :

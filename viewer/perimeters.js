@@ -105,7 +105,14 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
           stop = Math.min(count, Math.ceil(end / step));
         for (let i = begin; i < stop; i++) fn((i + 0.5) * step, step, i);
       }
-      if (kind === "FENCE" || kind === "GUARDRAIL") {
+      if (kind === "FENCE" && path.horizontalBoards) {
+        // The six boards on Elm belong to the fence batch. Selecting a
+        // house through them should work just as it does through pickets.
+        for (let i = 0; i <= 4; i++)
+          box(.195 + i * (len - .39) / 4, 1.801, .161, 3.602, .152, 0x303034, .041);
+        for (let i = 0; i < 6; i++)
+          box(len / 2, .668 + .53 * i, len - .5, .324, .087, i % 2 ? 0xe4b47e : 0xdba272, -.043);
+      } else if (kind === "FENCE" || kind === "GUARDRAIL") {
         const guard = kind === "GUARDRAIL",
           w = guard ? 0.41 : postW;
         function upright(t) {
