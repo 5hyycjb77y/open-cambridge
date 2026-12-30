@@ -98,11 +98,11 @@ test("bikes, docks and pillars have real-world sizes", () => {
   assert.ok(size(pillarGeometry())[1] < 8.5);
 });
 
-async function renderedStation(t, noFit = false) {
+async function renderedStation(t, noFit = false, status = {}) {
   const place = { station_id: "fixture", region_id: "8", lat: 42.37, lon: -71.1, capacity: 9 };
   const [x, y] = local(place.lon, place.lat);
   const report = { station_id: place.station_id, num_bikes_available: 4, num_docks_available: 5,
-    is_installed: 1, last_reported: Math.floor(Date.now() / 1000) };
+    is_installed: 1, is_renting: 1, last_reported: Math.floor(Date.now() / 1000), ...status };
   t.mock.method(globalThis, "fetch", async url => ({
     ok: true, json: () => ({ data: { stations: [url === STATIONS_URL ? place : report] } }),
   }));
@@ -166,4 +166,46 @@ test("a blocked station keeps a visible, pickable marker without any dock or pil
   assert.equal(layer.pick(ray).station.id, "fixture");
   layer.visible = false;
   assert.equal(layer.pick(ray), null);
+});
+
+test("every dock and the terminal can lend a bike without changing live reports", async t => {
+  const { layer, x, y, meshes } = await renderedStation(t);
+  assert.equal(layer.pickups.length, 10);
+  assert.equal(layer.pickups[0].slot, 0);
+  const point = layer.pickups.at(-1);
+  assert.equal(point.slot, 3, "at the empty end, use the last available bike");
+  assert.equal(point.id, "fixture");
+  assert.ok(Math.hypot(x - point.x, y - point.y) < 12);
+  const ready = meshes.find(m => m.count === 4);
+  layer.borrowBike(point);
+  assert.ok(layer.update(x, y));
+  assert.equal(ready.count, 3);
+  assert.equal(layer.station("fixture").bikes, 4);
+  assert.equal(layer.station("fixture").docks, 5);
+  layer.borrowBike(point);
+  assert.equal(layer.update(x, y), false);
+  layer.update(x + 1500, y);
+  layer.update(x, y);
+  assert.equal(ready.count, 3);
+  layer.borrowBike();
+  layer.update(x, y);
+  assert.equal(ready.count, 4);
+  t.mock.method(Date, "now", () => new Date().getTime() + SILENT_MS + 1);
+  assert.equal(layer.pickups.length, 0, "even between frames, expired reports can't start a ride");
+});
+
+test("a station marker works too, unless the layer is off", async t => {
+  const { layer } = await renderedStation(t, true);
+  assert.equal(layer.pickups.length, 1);
+  layer.visible = false;
+  assert.equal(layer.pickups.length, 0);
+});
+
+for (const [condition, status] of [
+  ["empty", { num_bikes_available: 0, num_bikes_disabled: 2 }],
+  ["closed", { is_renting: 0 }],
+  ["stale", { last_reported: 1 }],
+]) test("no loan when a station is " + condition, async t => {
+  const { layer } = await renderedStation(t, false, status);
+  assert.equal(layer.pickups.length, 0);
 });

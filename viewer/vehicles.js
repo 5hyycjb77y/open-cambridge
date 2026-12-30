@@ -298,16 +298,24 @@ export function bodyGeometry(shape, close = false) {
   return withHubs((g) => (shape === "truck" ? freight(g, rng("truck"), false, true) : car(g, rng("car"), shape)));
 }
 
+// Curbside illustrations and the same car in Drive share this choice.
+function finishOf(random) {
+  const color = choose(random, paint), variant = Math.floor(random() * 4);
+  return { color, variant, kind: ["sedan", "suv", "fastback", "sedan"][variant] };
+}
+export function parkedFinish(id) {
+  return finishOf(rng("car/" + id));
+}
+
 // Wrapped body cross sections, roof pillars and glazing keep the silhouette
 // legible at a low camera angle and from the intersection overview.
 function car(g, random, shape, detailed = true) {
   const { face, box, end, side, tube } = g;
-  const chosen = choose(random, paint),
-    rolled = Math.floor(random() * 4),
+  const { color: chosen, variant: rolled, kind } = finishOf(random),
     body = shape ? PAINT_MARK : chosen,
     variant = shape ? { sedan: 0, wagon: 3 }[shape] ?? 1 : rolled;
   if (!shape && detailed)
-    return coachwork(g, ["sedan", "suv", "fastback", "sedan"][rolled], chosen, wheel);
+    return coachwork(g, kind, chosen, wheel);
   const pickup = shape === "pickup", van = shape === "van";
   const high = variant === 1 || variant === 2,
     wagon = variant !== 0,

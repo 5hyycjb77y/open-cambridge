@@ -66,7 +66,7 @@ function heading(line, station, reverse, bus) {
   return Math.atan2(c - a, e - b);
 }
 
-// Same positions for a background walker and for the camera that follows.
+// Same positions for a background walker and for the neighbor on a shared walk.
 export function travelPath(leg, start = 0) {
   const { line, reverse, seconds, title, bus } = leg, speed = line.length / seconds;
   const duration = seconds - start;
@@ -144,7 +144,7 @@ export function* dailyLifeSteps({ routes, story }, streetAt = () => "") {
     if (b >= 1440) midnight++;
   }
   // Let Walk handle input and paint while the index is being built. Only the
-  // completed index is visible to the street and the Follow a neighbor panel.
+  // completed index is visible to the street and the Walk with a neighbor panel.
   let built = 0;
   for (const [kind, home, destination, xy] of routes) {
     const line = track(xy), n = tally[kind] ?? 0;
