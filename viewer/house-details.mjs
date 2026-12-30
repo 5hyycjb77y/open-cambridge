@@ -633,8 +633,8 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
-  // Look along River Street past the parked truck and toward the porch.
-  ["4642.bin?v=4edf55c50015", [[976.987, -5097.112, 996.3, -5050.09, 17],
+  // Look along River Street past the parked truck and under the leaves in first person.
+  ["4642.bin?v=4edf55c50015", [[976.987, -5097.112, 996.3, -5050.09, 17, 10],
     streets => streets.trees?.[4089]?.join() === "10177,-50584,11.7"]],
   // The view from the parcel centre puts the walker behind the
   // street pole. Frame all three doors from the Windsor Street line.

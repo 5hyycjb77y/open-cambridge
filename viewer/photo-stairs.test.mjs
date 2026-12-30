@@ -81,7 +81,10 @@ test("the photo links face the intended building from the mapped street", () => 
     const road = nav.nearest(x, y, { dx: tx - x, dy: ty - y, maxDist: 4 });
     assert.equal(nav.sample(road).name, name);
     // Face the River Street porch from beyond the long curbside truck.
-    if (row === 4642) assert.ok(x < 985 && tx > x && ty > y);
+    if (row === 4642) {
+      assert.ok(x < 985 && tx > x && ty > y);
+      assert.deepEqual(houseStreetView(b, streets).slice(4), [17, 10]);
+    }
     assert.ok(road.dist < .1);
     assert.ok(b[3].some(ring => insidePolygon(ring, 10 * tx, 10 * ty)));
     assert.equal(createWalls(B.filter(h => h !== b)).reach(x, y, tx - x, ty - y), 1);
@@ -92,9 +95,9 @@ test("the photo links face the intended building from the mapped street", () => 
   assert.equal(houseStreetView(byRow.get(5565), { ...streets, perimeters: {} }), undefined);
 });
 
-test("the direct views on Meadow, Putnam and Lincoln keep the low facades in frame in both camera modes", () => {
+test("the direct views on Meadow, Putnam, Lincoln and River keep the facades in frame in both camera modes", () => {
   const views = B.map(b => [b[4], houseStreetView(b, streets)]).filter(([, view]) => view?.length > 5);
-  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[1295, 16.8, 9.1], [1653, 14.35, 7.65], [3767, 17.2, 10]]);
+  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[1295, 16.8, 9.1], [1653, 14.35, 7.65], [3767, 17.2, 10], [4642, 17, 10]]);
   const house = B.find(b => b[4] === 3767);
   const walks = streets.walks.slice();
   walks[51] = [walks[51][0].with(22, 0)];
