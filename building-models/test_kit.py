@@ -41,6 +41,44 @@ def house(d):
 
 
 class Kit(unittest.TestCase):
+    def test_screened_panes_in_both_walk_layouts(self):
+        from close_review import screened_panes
+        from walk_details import SCALE, align, deltas
+
+        # The glass faces along (.6, .8). Two adjacent boards between
+        # one and four inches out nearly cover it. A parallel pane on
+        # the other side and a pane above remain clear.
+        glass = [[10, -8, 3, .6, .8, 4, 5], [10, -8, 3, -.6, -.8, 4, 5],
+                 [10, -8, 9, .6, .8, 4, 5]]
+
+        def board(left, right, depth, end=None):
+            end = depth if end is None else end
+            return [[10 - .8 * t + .6 * d, -8 + .6 * t + .8 * d, h]
+                    for t, d, h in [(left, depth, 3), (right, end, 3), (right, end, 8), (left, depth, 8)]]
+
+        def check(expected, *boards):
+            v = np.rint(np.concatenate(boards) * SCALE).astype("<i2")
+            f = np.concatenate([np.array([0, 1, 2, 0, 2, 3]) + i * 4 for i in range(len(boards))]).astype("<u4")
+            for compact in (False, True):
+                item = dict(vertices=len(v), panes=len(glass), groups=[["trim", 0, len(f) // 3]])
+                if compact:
+                    item["layout"] = "delta16"
+                    body = align(deltas(v.T)) + align(deltas(f))
+                else:
+                    body = align(v.tobytes()) + f.tobytes()
+                self.assertEqual(screened_panes(body + np.array(glass, "<f4").tobytes(), item), expected)
+
+        left = board(-3, 0, .1)
+        check([dict(pane=0, fraction=.975)], left, board(0, 1.9, .3))
+        # The two sides of the same half-width shutter are counted once.
+        check([], left, board(-2, 0, .2))
+        check([], board(-2, 2, 0), board(-2, 2, 1.0))
+        # A pitched return crosses both sides of the depth interval.
+        # Clipping only its bounding box would flag both panes.
+        check([], board(-2, 2, -1, 1))
+        check([dict(pane=0, fraction=.928)], board(-2, 2, .1, .725))
+        self.assertEqual(screened_panes(b"", dict(panes=0)), [])
+
     def test_sealed_window_inside_a_stepped_wall(self):
         from close_review import sealed_glass
 
