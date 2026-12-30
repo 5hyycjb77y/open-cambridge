@@ -65,7 +65,9 @@ import { rollins, drawRollins } from "./neighborhood-east-rollins.mjs";
 import { corcoran, drawCorcoran } from "./neighborhood-east-corcoran.mjs";
 import { riceGable, drawRiceGable } from "./neighborhood-east-rice-gable.mjs";
 import { elmGable, drawElmGable } from "./neighborhood-east-elm-gable.mjs";
+import { amoryCourt, drawAmoryCourt } from "./neighborhood-east-amory-court.mjs";
 export const studies = {
+  ...amoryCourt,
   ...elmGable,
   ...riceGable,
   ...corcoran,
@@ -129,6 +131,7 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (amoryCourt[f.row]) return drawAmoryCourt(f, pen);
   if (corcoran[f.row]) return drawCorcoran(f, pen);
   if (perryPath[f.row]) return drawPerryPath(f, pen);
   if (pearlYard[f.row]) return drawPearlYard(f, pen);
