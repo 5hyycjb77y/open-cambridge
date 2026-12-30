@@ -8,6 +8,9 @@ import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
 import { prince } from "./neighborhood-east-prince.mjs";
+import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
+import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
+import { lopezBays } from "./neighborhood-east-lopez-bays.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { tremont } from "./neighborhood-east-tremont.mjs";
 import { courtside } from "./neighborhood-east-courtside.mjs";
@@ -149,7 +152,26 @@ const fits = new Map([
 // One-sided clearances for the court trees. Each limit is a horizontal
 // unit normal toward a wall, the gap in feet and the height where the
 // branches can start to reach over it. Keep the open side of the tree.
+// For inventory trees, also check the seed, species and original
+// eight-way limits. The absence of those limits is part of the check.
 const clearances = new Map([
+  // Hamilton's front corner, long porch, court canopy and blank return.
+  [12108, [3870, "13746,-69494,26.4", "264,43,10,59,37,49,45,38,30,47,64,20,9,16,15,14,11",
+    [[0.99684596, 0.07936071, 16.53, 25.4]], 17022, "Quercus palustris", "59,37,49,45,38,29,47,64,0,0,0,0,64,64,0,0"]],
+  [53168, [3870, "14338,-69638,23.8", "238,62,7,53,30,45,49,47,50,49,43,15,13,20,17,18,14",
+    [[-0.78301831, 0.62199866, 15.08, 14.189], [-0.78301831, 0.62199866, 21.58, 24.35]]]],
+  [53171, [3870, "14524,-69228,33.8", "338,69,7,67,50,61,87,63,53,71,82,20,17,14,15,14,8",
+    [[-0.78301831, 0.62199866, 7.02, 13.30], [-0.78301831, 0.62199866, 14.49, 22.626], [-0.9139185, -0.40589774, 23.089, 30.151]]]],
+  [53172, [3870, "14045,-69224,10.9", "109,33,7,20,29,33,26,22,39,23,17,10,12,20,8,8,8",
+    [[0.78301831, -0.62199866, 5.68, 22.145]]]],
+  // Clear the low porch before the higher street wall on Otis.
+  [1482, [5764, "84953,-27379,16.1", "161,32,12,43,55,63,68,29,16,13,43,20,10,13,10,12,9",
+    [[-0.17389087, -0.98476493, 7.619, 14.31], [-0.17389087, -0.98476493, 12.51, 34.75]], 2018, "Styphnolobium japonicum", "43,55,63,68,29,16,13,43,0,0,0,28,28,0,0,0"]],
+  // Lopez bay and opposite corner of the passage.
+  [3340, [4340, "19053,-59039,25", "250,43,19,21,12,18,39,39,38,35,32,20,20,19,19,16,10",
+    [[0.623769, 0.78160875, 10.29, 36.112]], 4597, "Fraxinus americana"]],
+  [54044, [4340, "20011,-58885,12.9", "129,36,8,49,17,22,45,32,32,17,31,20,15,15,14,11,10",
+    [[-0.78160875, 0.623769, 22.197, 36.12]]]],
   // Room for the back return at 212–214 Erie, then the bay cornice.
   [52126, [4078, "8553,-64106,41.7", "417,77,12,86,60,74,110,85,59,99,99,20,19,17,15,14,12",
     [[.79333963, -.60877929, 20.32, 39]]]],
@@ -163,13 +185,15 @@ const clearances = new Map([
     [[-.86465042, -.50237401, 2.24, 9], [-.62499134, -.78063168, 2.01, 21]]]],
 ]);
 
-function besideWall([row, position, size, facade], i, point, shape, buildings, terrainEnabled) {
-  if (point.join() !== position || shape?.seed !== -i - 1 || shape.scientific !== "" ||
-      shape.near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
+function besideWall([row, position, size, facade, seed, species = "", near], i, point, shape, buildings, terrainEnabled) {
+  if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
+      shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = prince[row] ?? bayHouse[row];
+  const study = prince[row] ?? bayHouse[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  return { ...shape, facade, variant: prince[row] ? "prince-court" : "erie-bay" };
+  const variant = prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
+    hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
+  return { ...shape, facade, variant };
 }
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {

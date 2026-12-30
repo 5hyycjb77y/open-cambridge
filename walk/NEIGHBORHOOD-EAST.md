@@ -8,6 +8,49 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Hamilton, Otis and Lopez streets
+
+Checked December 30, 2026. Match the [City address points](../data/addresses.csv) to the footprint first. At these three sites, a parcel photo centers a different building. The illustrations combine the 2010 walls, [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417), [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) and [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer). Geometry keeps the original shells. The neighboring drawings and automatic fallback remain available.
+
+### [115 and 117 Hamilton Street](../walk.html?light=day#F_762436_2956072~row-3870) · 3870 / 710-16
+
+Points 16614 and 1503 are on the same gabled house on [97-75](https://gis.cambridgema.gov/blockmaps/Block_97.pdf). The [Historical Commission view](https://cdash.cambridgema.gov/s/cdash/item/97118) shows the three-part picture window, the small attic window and a porch opening beside the shingled front. The [drawing](../viewer/neighborhood-east-hamilton-gable.mjs) follows the porch roof back to the taller wall. A second shelter facing the brick court follows the scan and the glimpse at the left edge of the lot photographs. The steps, door details, planting and obscured openings are estimates. The closest trim clears the separate house at 113 (3874) by 16.85 ft with City walls and 12.07 ft with its saved model.
+
+### [64 Otis Street](../walk.html?light=day#F_769497_2960205~row-5764) · 5764 / 471-11
+
+Point 9533 lies beside the porch, about six feet outside the old wall. The dominant bay in the parcel photo belongs to 62 (5702) on [24-78](https://gis.cambridgema.gov/blockmaps/Block_24.pdf). Its nearest separation from the new trim is 2.46 ft with City walls and 3.92 ft with the model. The [inventory picture](https://cdash.cambridgema.gov/s/cdash/item/449) guides the column spacing, railings and sash arrangement under the tree. [Permit 182101](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=182101) identifies two front windows each on the first and third floors. Their sizes, the door and the steps are estimates. The [drawing](../viewer/neighborhood-east-otis-dormers.mjs) leaves both ends of fence 2891 in place and opens 6.92 ft for the flight to the sidewalk.
+
+The wide shed dormer over the side path is in the scan. The smaller dormer between the stacks appears in the 2024 view and 2026 aerial. It accounts for 18 of the 408 common check returns below. Their median discrepancy increased from 0.36 to 2.07 ft against the earlier scan. For the other 390 the median fell from 0.50 to 0.05 ft. The illustration retains the later dormer and the existing aerial roof color.
+
+### [35 Lopez Street](../walk.html?light=day#F_762942_2957138~row-4340) · 4340 / 675-13
+
+Point 8274 on [94-87](https://gis.cambridgema.gov/blockmaps/Block_94.pdf) and the City views identify the paired bays and two short brown roofs. The parcel photo shows 47. The [drawing](../viewer/neighborhood-east-lopez-bays.mjs) keeps the entire plan, main roof and the 2.67 ft gap facing 47 (14018). That side stays blank. Only eight porch vertices change height. Three triangles split at existing vertices to close the seams. At the rear the mapped steps reach a low landing and a single hooded door. The covered entrance, lower windows, roof details, panels and landing heights are approximate.
+
+### Comparing these three drawings
+
+The window checks project Walk glass onto marks on the same City views used for placement. Each sighting counts once. Repeated views are useful for checking perspective. They do not provide independent accuracy estimates.
+
+| Building and views | Window observations | Mean intersection over union | Median / largest corner miss |
+| --- | ---: | ---: | ---: |
+| Hamilton, five views | 12 | 0.701 | 10.92 / 23.12 px |
+| Otis, side and rear roofs and walls | 13 | 0.8745 | 4.61 / 29.46 px |
+| Lopez, bays, stair and rear | 48 | 0.694 | 7.03 / 29.94 px |
+
+Ten additional windows in the Hamilton archive photo averaged 0.664 overlap. Otis has a foreshortened lower wing. Five more observations across three angles gave 0.65–0.85 overlap, with one corner 65 px away. The side passage at Lopez is visible only at a steep angle. Eleven marks in the 2023 view averaged 0.677 and eight in 2024 averaged 0.683. One 2023 corner missed by 87 px. The two marks for the front door include its lower panels, so they are compared separately with the full door. It gave 0.743 overlap straight on and only 0.225 from above. The smaller door light is an estimate.
+
+The roof check reserves one in three local three-foot cells, using the same split as the rear courts below. Differences are absolute distances in feet from the highest triangle over each return. The footprint is inset 1.25 ft. The two columns of errors cover only points under both roofs.
+
+| Site | Returns in check cells | Under both | City median → Illustrated median | City 95th → Illustrated 95th |
+| --- | ---: | ---: | ---: | ---: |
+| Hamilton | 310 | 310 | 2.012 → 0.054 | 10.794 → 8.599 |
+| Otis | 433 | 408 | 0.485 → 0.054 | 1.715 → 3.200 |
+| Lopez, building class | 12 | 12 | 7.881 → 7.881 | 15.127 → 15.127 |
+| Lopez, porch only, vegetation classes | 20 | 20 | 1.163 → 0.048 | 1.877 → 0.404 |
+
+The Lopez building returns are sparse and some fall well below the roof. The separate porch sample uses classes 4 and 5 only within the two visible roof planes. Its largest remaining discrepancy is 5.64 ft. The classification and the distorted views limit the precision of the fit.
+
+Seven illustrated crowns receive local limits facing these walls, including the rear Hamilton porch during the distant leaf transition. Their positions and inventory records stay unchanged.
+
 ## 5634 / 466-4 · [322 Harvard Street](../walk.html?light=day#F_762160_2960097~row-5634)
 
 Checked December 30, 2026. Three separate buildings share the address label on [116-65](https://gis.cambridgema.gov/blockmaps/Block_116.pdf). The parcel photos show the dormered building at 326 across the driveway. [Point 825](../data/addresses.csv) places 322 by the side steps of the green gable. The Historical Commission’s [inventory](https://cdash.cambridgema.gov/s/cdash/item/23455) and [exterior view](https://cdash.cambridgema.gov/s/cdash/item/23454) identify the front columns, the tall lower windows and the side entrance. A [2023 permit](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=244576) describes replacing the porch decking in place and adding a step.

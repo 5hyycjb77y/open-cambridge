@@ -18,7 +18,22 @@ import { mansard } from "./neighborhood-east-mansard.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
-const studies = { ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
+const studies = { ...otisDormers, ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("The steps at 64 Otis reach the sidewalk between two retained runs of fence", () => {
+  const [{ id, path }] = gates.filter(g => g.row === 5764);
+  const apply = gateOpenings(new Set([5764]), gates);
+  const [a, b] = apply(id, "FENCE", path);
+  assert.equal(id, 2891);
+  assert.deepEqual(a.slice(0, 2), path.slice(0, 2));
+  assert.deepEqual(b.slice(-2), path.slice(-2));
+  const gap = Math.hypot(a[2] - b[0], a[3] - b[1]) / 10;
+  assert.ok(gap > 6.9 && gap < 7);
+  assert.equal(apply(id, "FENCE", path.with(2, path[2] + 1)), undefined);
+  assert.equal(apply(id, "WALL", path), undefined);
+  assert.equal(gateOpenings(new Set([5702]), gates)?.(id, "FENCE", path), undefined);
+});
 
 test("The two low walls beside the split stair at 190 Prospect stop at the garden path", () => {
   const cuts = gates.filter(g => g.row === 5577);
