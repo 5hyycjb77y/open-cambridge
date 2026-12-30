@@ -2,7 +2,7 @@ import * as T from "three";
 
 // Transparent diamond mesh for the chain-link fences.
 const textures = new Map();
-function chain(n) {
+export function chain(n) {
   if (textures.has(n)) return textures.get(n);
   const period = n / 2,
     data = new Uint8Array(n * n * 4);

@@ -22,6 +22,11 @@ const entryFor = (b) => {
 };
 export const isMeasured = (b) => !!entryFor(b);
 export const detailFor = (b) => entryFor(b) && loaded.get(b[4]);
+// The City maps the terrace balustrade at 20 Sacramento St as two fences.
+// The model draws that balustrade, so leave out the same two runs.
+const terrace = new Map([[12121, "-15606,16305,-15490,16311,-15487,16247"], [13605, "-15985,15977,-15991,16312,-15733,16306"]]);
+export const modeledFence = (id, kind, path) =>
+  kind === "FENCE" && index.rows[10350]?.file === "10350.bin?v=5083a45f7158" && terrace.get(id) === path.join();
 
 // Centre of the foot of each measured flight in Walk feet, and the grade
 // there in the model's local Z. The laser and Walk's smoother terrain can
@@ -101,7 +106,11 @@ const pearl = [3811, "9f8717c4eaee", [[853.237, -7080.837, -.371], [855.768, -70
 // from a shared landing. Sample both sides of each bottom tread.
 const sixth = [5571, sixthVersion, [[7160.702, -2916.699, .064], [7160.068, -2920.098, .064],
   [7145.008, -2913.639, -.181], [7144.35, -2917.165, -.181]], .31, true];
+// The converted garage has a low sill on the shared Maple drive.
+// Split the crossfall between the two ends of the level threshold.
+const maple = [775, "0076f2f32ad5", [[2030.740, -2206.700, .59], [2033.785, -2208.500, .59]], .33, true];
 const stairGrades = [
+  maple,
   // 28–30 Winter. Set the porch on the brick passage. The short rear
   // stair meets the higher lawn at the side of the new deck.
   [6860, "60f7bbebbdb5", [[8454.478, -1971.028, 1.567]], pathHeight],
@@ -210,6 +219,20 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // A1 places the walls inside Walk's old garage outline. A2 shows
+  // the asphalt meeting the sill. Join both exposed edges of the
+  // drive under the eaves, stopping before the garden.
+  [775, {
+    onCourt: streets => streets.drives?.[1951]?.[0]?.join() ===
+      "20043,-21793,20120,-21763,20207,-21628,20411,-21747,20293,-21948,20461,-22047,20409,-22141,20239,-22041,20196,-22115,19885,-21913,19906,-21877,19686,-21746,19676,-21710,19229,-21430,19282,-21343",
+    view: [2020.426, -2195.180, 2027.182, -2208.944, 1914.502, -2134.131],
+    axis: [.860835, -.508884],
+    asphalt: true,
+    pavers: [
+      [[2019.565,-2211.442], [2023.864,-2203.979], [2040.879,-2214.029],
+        [2040.429,-2214.779], [2024.420,-2205.323], [2020.471,-2212.055]],
+    ],
+  }],
   // D1775, survey sheet on p.16. Fit the brick to the porch stair
   // and return around the window well. Estimate the far edge in the
   // passage, leaving 400-23 and the mapped retaining wall alone.
@@ -943,6 +966,14 @@ function hubbardTree(fit) {
   if (tree) tree.facade = [[-.21499, .97662, 9.76, 14]];
 }
 
+// The new Maple fascia is 7.84 ft from the yard point. The first
+// medium vegetation returns over the plan start at 12.6 ft. Leave
+// room above the hip for the higher sprays.
+function mapleTree(fit) {
+  const tree = fit(54182, 20263, -22419, "100,32,8,22,26,25,26,19,28,32,15,18,15,20,19,18,18");
+  if (tree) tree.facade = [[.508884, .860835, 7.73, 11]];
+}
+
 // Face the two successive corners of the stepped roof at 12 Perry.
 // The 86 medium and high vegetation returns within 11 ft of this yard
 // estimate in 2021 reach 3.04 ft toward that line, clear of the transoms.
@@ -988,7 +1019,8 @@ export function courtTree(inventory, yards, surveyed) {
   const drive = fitCourt(inventory, garden, [jay], "jay", jayTrees);
   const road = fitCourt(inventory, drive, [kelly], "kelly", kellyTree);
   const landing = fitCourt(inventory, road, [franklin], "franklin", franklinTrees);
-  const wing = fitCourt(inventory, landing, [howard], "howard", howardTree);
+  const withMaple = fitCourt(inventory, landing, [maple], "maple", mapleTree);
+  const wing = fitCourt(inventory, withMaple, [howard], "howard", howardTree);
   const gable = fitCourt(inventory, wing, [hamilton], "hamilton", hamiltonTree);
   const rear = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
   const withPrince = fitCourt(inventory, rear, [prince], "prince", princeTree);
@@ -1102,6 +1134,14 @@ const mansards = new Map([
   ["5303.bin?v=4bca6488af6b", ["441-42", "#8d6660", .10, .16]],
   ["5337.bin?v=ee8d06619dc4", ["503-14", "#4b4848", .10, .16]],
 ]);
+// The mansards at 20 and 13 Sacramento St rise 4 to 17 feet per
+// foot. Shingle those sides too, from this level up. The upright
+// edges stay painted, and other models keep the usual limit of .23.
+const steepRoofs = new Map([
+  ["10350.bin?v=5083a45f7158", ["214-18", "#66686b", .05]],
+  ["10490.bin?v=1ff6aca07bdd", ["190-41", "#77808a", .05]],
+  ["10493.bin?v=421026ffea5e", ["190-40", "#77808a", .05]],
+]);
 
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
@@ -1122,6 +1162,7 @@ export function readDetail(data, entry, scale = index.scale) {
     : new Uint32Array(data, start, triangles * 3);
   const glass = new Float32Array(data, at, entry.panes * 7);
   const mansard = current && mansards.get(entry.file);
+  const steep = current && steepRoofs.get(entry.file);
   const [X, Y] = entry.origin;
   // Keep the indexed source. On a block of measured houses hundreds of
   // thousands of triangles used to retain three separate JS points each.
@@ -1145,6 +1186,7 @@ export function readDetail(data, entry, scale = index.scale) {
       finish,
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
       stripStone,
+      steepest: steep?.[0] === entry.id && steep?.[1] === paint ? steep[2] : .23,
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard[1] === paint ? mansard : undefined,
       get faces() {
         return Array.from({ length: count }, (_, i) =>
@@ -1285,7 +1327,7 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         // Local coordinates keep adjacent courses together after rounding.
         const local = tri.map(([x, y, z]) => [x - X, y - Y, z]);
         put("roof", tri, [slate, slate, slate], residentialRoofUV(local));
-      } else if (kind === "roof" && level > .23) {
+      } else if (kind === "roof" && level > group.steepest) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
       } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "stucco")) {

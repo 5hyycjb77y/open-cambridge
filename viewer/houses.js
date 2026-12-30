@@ -28,6 +28,8 @@ export { fallback };
 import { chimneyRow, finishParts, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
 import { detailFor, detailsNear, drawDetailSteps, isMeasured, measuredApproach } from "./house-details.mjs";
 import { prospectTiles } from "./prospect-tiles.mjs";
+import { parkFiles } from "./alden-park.mjs";
+import { fieldFiles } from "./sacramento-field.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -68,7 +70,7 @@ export async function ensureTiles(x, y, plain = false, extraTile) {
   );
   if (!plain && extraTile) needed.push(["walk/", extraTile, models]);
   const result = await Promise.allSettled([
-    ...(plain ? [] : detailsNear(x, y)),
+    ...(plain ? [] : [...detailsNear(x, y), ...parkFiles(x, y), ...fieldFiles(x, y)]),
     ...needed.map(([folder, t, into]) => {
       const id = folder + t.id;
       if (!tiles.has(id))
