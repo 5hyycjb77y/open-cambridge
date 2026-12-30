@@ -110,6 +110,15 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
     assert.equal(fittedPeak(changed,true),undefined);
     assert.equal(needsFittedRoof(changed,true),false);
   }
+  // Building 5 has a separate parapet above the 42.115 ft deck.
+  // With the drawing off, restore the original 86.6 ft coping.
+  const five = B.find(b => b[4] === 18014);
+  assert.equal(needsFittedRoof(five,true),true);
+  assert.equal(fittedPeak(five,true),86.6);
+  assert.equal(cityFallback(five).form,"inset");
+  checkCoping(five,cityFallback(five),86.6);
+  assert.equal(fittedPeak(five),46);
+  assert.equal(dimensions(cityFallback(five,districtStudy(five))).h,42.115);
   // At 14 Antrim the original estimate was a gable. Preserve it when
   // the courtyard drawing is off, including its old 30.7 ft peak.
   const rear = B.find(b => b[4] === 5903);
@@ -121,5 +130,5 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:568, inset:526, study:70, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:568, inset:525, study:71, mansard:4, shed:1, gambrel:2});
 });
