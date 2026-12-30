@@ -1,10 +1,11 @@
 // The ordinary eight-way reaches on these tight lots can
 // grow branches through these walls and the railings of the open balconies.
 // Check the inventory position, diameter, growth seed, species, size and
-// original crowding limits. The last column gives the new horizontal caps
+// original crowding limits. After those come the new horizontal caps
 // in half feet, counterclockwise from east. Keep the eight shade heights.
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
+import { place } from "./neighborhood-east-place.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
 import { fairmont } from "./neighborhood-east-fairmont.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
@@ -62,6 +63,14 @@ const fits = new Map([
     "78,23,12,26,19,23,29,25,20,23,26,19,20,17,17,16,14", undefined, [16, 9, 19, 29, 25, 20, 23, 26]]],
   [53673, [4405, "15681,-57061,7.5", -53674, "",
     "75,32,8,17,16,16,12,17,17,14,11,0,13,20,19,18,0", undefined, [9, 16, 16, 12, 17, 17, 4, 3]]],
+  // The front step on Inman Place and the wraparound deck at the back.
+  // The last tuple leans the upper branches away from the gable.
+  [54484, [5654, "21540,-28672,12.9", -54485, "",
+    "129,38,8,42,20,22,33,32,29,23,29,20,20,14,13,12,8", undefined, [18, 12, 10, 18, 17, 19, 15, 19], [-0.9, -1.79, 11]]],
+  [54488, [5654, "21797,-28335,12.8", -54489, "",
+    "128,49,19,28,25,26,15,15,12,12,25,20,16,20,13,14,10", undefined, [28, 25, 26, 15, 13, 8, 9, 22], [1.91, 3.78, 20]]],
+  [54489, [5654, "21605,-28228,13.8", -54490, "",
+    "138,44,21,28,24,27,30,28,29,26,31,17,13,18,20,20,14", undefined, [28, 24, 27, 30, 28, 29, 16, 12]]],
   // Keep the west deck and the wall beside it clear at Elm.
   [55894, [5753, "39369,-27915,29.9", -55895, "",
     "299,69,7,45,43,47,74,27,7,62,74,17,20,11,17,18,17", undefined, [30, 38, 47, 74, 27, 7, 62, 74]]],
@@ -70,12 +79,16 @@ const fits = new Map([
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const fit = fits.get(i);
   if (!fit) return shape;
-  const [row, position, seed, species, size, near, reach] = fit;
+  const [row, position, seed, species, size, near, reach, lean] = fit;
   const b = buildings?.get(row);
-  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ?? carriage[row] ?? elm[row];
+  const study = place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ?? carriage[row] ?? elm[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
-  if (near === undefined) return { ...shape, near: [...reach, ...Array(8).fill(0)], variant: "rear-courts" };
+  if (near === undefined) {
+    const fitted = { ...shape, near: [...reach, ...Array(8).fill(0)], variant: "rear-courts" };
+    if (lean) fitted.lean = lean;
+    return fitted;
+  }
   return { ...shape, near: [...reach, ...shape.near.slice(8)], variant: "auburn-court" };
 }
