@@ -51,6 +51,14 @@ export const photoPaths = [
     pavers: [],
     patio: [[1435.305, -5091.277], [1428.184, -5085.515], [1424.039, -5090.637], [1431.19, -5096.361]],
   }],
+  // The walk at 7 Decatur lines up with the concrete flight behind the fence.
+  [4166, {
+    street: [1886.178, -6213.564, 1916.326, -6191.304, 16.0],
+    onCourt: edge("walks", 2895, 4, [18810, -61848, 19278, -62224]),
+    axis: [0.60594, 0.79551],
+    pavers: [],
+    patio: [[1910.441, -6203.338], [1906.853, -6200.605], [1904.393, -6203.835], [1907.914, -6206.655]],
+  }],
   // The brick at 199 Hamilton wraps the toes of the two angled flights.
   [4041, {
     street: [861.985, -6555.427, 878.414, -6532.661, 15],

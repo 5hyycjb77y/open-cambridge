@@ -141,7 +141,7 @@ import { jfkPark, nearPark } from "./jfk-park.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houseLook, modelNote } from "./house-models.mjs";
+import { houseAddress, houseLook, modelNote } from "./house-models.mjs";
 import { courtPaving, courtTree, fitCogswellBed, houseCourt, houseSeats, houseStreetView } from "./house-details.mjs";
 import { photoGates } from "./photo-gates.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, hasCloseDetail, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
@@ -5723,11 +5723,15 @@ async function reportEvidence(panel, b, p) {
   review.href = "verify/?q=%23" + b[4];
   review.className = "reviewRow";
 }
+function buildingAddress(b, parcel) {
+  return districtStudy(b)?.address || (!state.plain && houseAddress(b, parcel));
+}
+
 let doors = new Map();
 function showAddresses() {
   const el = $("lotAddresses"), p = P[chosen?.[5][0]?.[0]];
   if (el && p) {
-    const door = districtStudy(chosen)?.address || p[0];
+    const door = buildingAddress(chosen, p) || p[0];
     el.innerHTML = addressList(doors.get(p[2]), door, clean);
   }
 }
@@ -5739,7 +5743,7 @@ function describe(b) {
   setWalk(false);
   const p = P[b[5][0]?.[0]],
     // A park parcel can hold several buildings, each with its own door number.
-    door = districtStudy(b)?.address,
+    door = buildingAddress(b, p),
     site = door || p?.[0] || "Structure " + b[0],
     model = b[6],
     material = b[7];

@@ -24,6 +24,10 @@ const cuts = [
   // Trim the end beside the steps at 45–47 William.
   { row: 4661, id: 18157, path: [13402, -50212, 13504, -50298, 13541, -50256],
     segment: 0, from: 0, to: .05905 },
+  // On Decatur the front path crosses the continuous survey line.
+  // Allow for the width of the concrete flight and its two returns.
+  { row: 4166, id: 12823, path: [18958, -61966, 19108, -62085, 19222, -62182, 19239, -62189, 19313, -62088, 19591, -61739, 19850, -61407],
+    segment: 0, from: .566, to: .842 },
   // At 543 Putnam the line runs through the blue porch stair in
   // photo-0. Allow for the newels and keep both garden returns.
   { row: 3658, id: 17087, path: [9628, -75152, 9795, -74944, 10126, -74548, 10354, -74733, 10310, -74785],
