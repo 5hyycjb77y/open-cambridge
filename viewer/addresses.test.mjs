@@ -123,6 +123,23 @@ test("a building card counts a named pair only when both addresses are present",
   }
 });
 
+test("Valentine keeps each unit number intact when a card names a pair", () => {
+  const doors = addressesByLot(addresses).get("F_762788_2956715"), same = s => s;
+  for (const [first, second, street] of [
+    ["15-1", "15-2", "Valentine St"], ["15-3", "15-4", "Valentine St"],
+    ["15-5", "15-6", "Valentine St"], ["16", "18", "Decatur St"],
+  ]) {
+    const title = first + " and " + second + " " + street;
+    const rest = doors.filter(s => s !== first + " " + street && s !== second + " " + street);
+    assert.equal(rest.length, doors.length - 2);
+    assert.equal(buildingAddressList(doors, title, same), addressList(rest, title, same));
+    const partial = [...rest, first + " " + street];
+    assert.equal(buildingAddressList(partial, title, same), addressList(partial, title, same));
+  }
+  for (const single of ["15 Valentine St", "15-1 Valentine St", "15-2 Valentine St", "15-1–15-2 Valentine St"])
+    assert.equal(buildingAddressList(doors, single, same), addressList(doors, single, same));
+});
+
 test("a missing number lists its neighbors, then one missing or added digit", () => {
   const doors = createSearch(
     ["101", "105", "109", "111", "131", "1103", "1030", "13", "903"].map((n, i) => [n + " Test St", "1-" + i, "F_" + i]));
