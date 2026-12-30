@@ -739,6 +739,40 @@ class Kit(unittest.TestCase):
                 np.testing.assert_allclose(side_grade(4439, post + suffix, v)[:, 2], v[:, 2] + delta)
                 self.assertIs(side_grade(4162, name + suffix, v), v)
 
+    def test_perry_steps_keep_the_landing_and_the_two_rail_heights(self):
+        from walk_details import perry_grade
+
+        site = (4355, "676-25", "5dd990662826")
+        for prefix, a, b, top, foot, walk in (
+            ("mid deck ", -11.098, -8.881, 1.901, -.14, .16),
+            ("end deck ", 12.002, 14.919, 1.908, -.486, -.104),
+        ):
+            steps = np.array([[a, 0, z] for z in np.linspace(foot, top, 5)])
+            source = steps.copy()
+            draw = perry_grade(site, prefix + "stairs", steps)
+            np.testing.assert_allclose(draw[:, 2], np.linspace(walk, top, 5))
+            np.testing.assert_array_equal(draw[:, :2], steps[:, :2])
+            rail = np.array([[a, 0, 3], [(a + b) / 2, 0, 4], [b, 0, 5]])
+            shift = draw[1, 2] - source[1, 2]
+            for i in ("0", "1"):
+                r = perry_grade(site, prefix + "handrail " + i, rail)
+                np.testing.assert_allclose(r[:, 2] - rail[:, 2], [shift, shift / 2, 0])
+                for end in ("newel ", "button "):
+                    post = perry_grade(site, prefix + end + i, rail)
+                    np.testing.assert_allclose(post[:, 2] - rail[:, 2], shift)
+            for key in ("surface", "post 1", "return", "garden"):
+                self.assertIs(perry_grade(site, prefix + key, steps), steps)
+            for other in ((0, *site[1:]), (4355, "old", site[2]), (*site[:2], "old")):
+                self.assertIs(perry_grade(other, prefix + "stairs", steps), steps)
+            np.testing.assert_array_equal(steps, source)
+        for part in ("curve ", "nose "):
+            for i in range(2):
+                v = perry_grade(site, part + str(i), steps)
+                np.testing.assert_allclose(v[:, 2] - steps[:, 2], -.105 * (i + 1))
+        for part in ("turning stone", "court tread", "covered nosing", "lower bluestone"):
+            self.assertIs(perry_grade(site, part, steps), steps)
+        np.testing.assert_array_equal(steps, source)
+
     def test_norfolk_lower_flight_meets_the_flat_sidewalk_in_walk(self):
         from walk_details import norfolk_grade
 
