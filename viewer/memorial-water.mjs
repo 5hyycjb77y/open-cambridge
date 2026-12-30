@@ -9,7 +9,7 @@ import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import park from "../walk/memorial-park.json" with { type: "json" };
 import { currentScale, downwind, grid, lookConditions, surfaceField } from "../river/conditions.mjs";
 
-let slopes, mask, local, surface;
+let slopes, mask, local, surface, survey;
 
 // Sum travelling wave trains into one periodic slope field. Integer
 // wavenumbers and a phase table give matching derivatives across the seam.
@@ -77,14 +77,30 @@ function waveSlopes() {
 
 // In the absence of a mirror pass, intersect reflected rays with two
 // diffuse layers. R is a soft band around the shore itself. G marks tree
-// cover. 16 ft/cell, east and south from (-6144, 0) in Three coordinates.
+// cover. Walk includes the City's ponds and streams at the same 16 ft
+// resolution. The river-only pages retain their smaller texture.
+export function setWaterSurvey(water, trees = []) {
+  if (survey?.water === water) return;
+  survey = { water, trees };
+  if (mask) {
+    mask.dispose();
+    mask = null;
+  }
+  if (local) {
+    mask = shoreMask();
+    local.uniforms.shore.value = mask;
+    local.uniforms.shoreBox.value = mask.userData.box;
+    local.uniforms.cityWater.value = true;
+  }
+}
+
 function shoreMask() {
-  const w = 1152,
-    h = 672,
-    edge = new Uint8Array(w * h * 2);
-  function brush(east, north, channel, radius) {
-    const u = (east + 6144) / 16 - 0.5,
-      v = -north / 16 - 0.5;
+  const w = survey ? 1728 : 1152, h = survey ? 1344 : 672;
+  const west = survey ? -13824 : -6144, north = survey ? 10240 : 0;
+  const edge = new Uint8Array(w * h * 2);
+  function brush(east, latitude, channel, radius) {
+    const u = (east - west) / 16 - 0.5,
+      v = (north - latitude) / 16 - 0.5;
     for (let x = Math.max(0, Math.ceil(u - radius)); x <= Math.min(w - 1, u + radius); x++)
       for (let y = Math.max(0, Math.ceil(v - radius)); y <= Math.min(h - 1, v + radius); y++) {
         const i = (x + y * w) * 2 + channel;
@@ -115,7 +131,17 @@ function shoreMask() {
   trace(shores.east, true);
   for (const [x, y, dbh] of [...park.trees, ...park.illustrative])
     brush(x / 10, y / 10, 1, 1.3 + Math.min(1, dbh / 27));
+  if (survey) {
+    for (const poly of survey.water) for (const ring of poly) {
+      const points = [];
+      for (let i = 0; i < ring.length; i += 2) points.push([ring[i] / 10, ring[i + 1] / 10]);
+      if (points.length) trace([...points, points[0]], false);
+    }
+    for (const [x, y, size] of survey.trees)
+      brush(x / 10, y / 10, 1, 1 + Math.min(2, (size || 11) / 16));
+  }
   const t = new T.DataTexture(edge, w, h, T.RGFormat);
+  t.userData.box = new T.Vector4(west, -north, w * 16, h * 16);
   t.minFilter = t.magFilter = T.LinearFilter;
   t.needsUpdate = true;
   return t;
@@ -150,12 +176,14 @@ const fragmentShader = `
   // x = selected basin height in local feet, y = summer optics enabled.
   uniform vec2 mirrorPlane, mirrorScale;
   uniform sampler2D surfaceMap;
-  uniform vec4 surfaceBox;
+  uniform vec4 surfaceBox, shoreBox;
+  uniform bool cityWater;
   uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
   uniform float reflection, time, current, riverClear;
   varying vec3 waterPosition;
   vec2 shoreAt(vec2 p) {
-    return texture2D(shore,(p+vec2(6144.,0.))/vec2(18432.,10752.)).rg;
+    vec2 uv = (p-shoreBox.xy)/shoreBox.zw;
+    return texture2D(shore,uv).rg * step(0.,min(uv.x,uv.y)) * step(max(uv.x,uv.y),1.);
   }
   void main() {
     vec3 eye = waterPosition - cameraPosition;
@@ -265,7 +293,9 @@ const fragmentShader = `
     }
     // Rough patches show more of the dark water and less of the low sky.
     vec3 pigment = mix(water,light*vec3(.51,.63,.71),(.22+.54*fresnel)*(1.-.2*paw*min(1.,chop)));
-    if (mirrorPlane.y>.5) {
+    // Keep the same pigment as the planar reflection fades to the sky.
+    // Changing the mirror budget must not recolor the entire reservoir.
+    if (cityWater || mirrorPlane.y>.5) {
       // Deep green light in the water, neutral highlights at low angles.
       // Use the broader swell normal for Fresnel to avoid sparkling holes
       // in dark reflections where little ripples tip away from the camera.
@@ -323,6 +353,8 @@ export function riverWater(view) {
   const uniforms = T.UniformsUtils.merge([T.UniformsLib.fog, T.UniformsLib.lights]);
   uniforms.slopes = { value: (slopes ??= waveSlopes()) };
   uniforms.shore = { value: (mask ??= shoreMask()) };
+  uniforms.shoreBox = { value: mask.userData.box };
+  uniforms.cityWater = { value: !!survey && !view };
   uniforms.time = view?.time ?? { value: 0 };
   Object.assign(uniforms, (surface ??= riverSurface()));
   uniforms.riverClear = clear;

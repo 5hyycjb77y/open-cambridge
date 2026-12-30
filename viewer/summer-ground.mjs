@@ -4,7 +4,8 @@ import * as T from "three";
 import { aerialAsphalt } from "./aerial-surface.mjs";
 import { Batch } from "./ground.js";
 import { aerialTurf, lawnShader } from "./memorial-lawn.mjs";
-import { isCharles, riverWater } from "./memorial-water.mjs";
+import { riverWater } from "./memorial-water.mjs";
+import { basins, mirrorTiles } from "./shoreline.mjs";
 import { visibleWater, cropMirror } from "./summer-mirror.mjs";
 import { reflectCamera, clipBelowStreet } from "./rain.js";
 
@@ -177,39 +178,37 @@ export function summerGround(pavement, compact, redraw) {
   }
 }
 
-// Ground normally folds inland water into the curb batch. Keep the very
-// same polygons, offsets and 690-foot loading radius, giving them their
-// own material so they can participate in the Charles reflection pass.
-const outlines = new WeakMap();
-function regions(water) {
-  if (!outlines.has(water)) {
-    const rivers = water.filter(isCharles);
-    const items = water.map(poly => {
-      const ring = poly[0], box = new T.Box2(), at = new T.Vector2();
-      for (let i=0; i<ring.length; i+=2)
-        box.expandByPoint(at.set(ring[i]*.1,ring[i+1]*.1));
-      return {poly,box,river:isCharles(poly)};
-    });
-    outlines.set(water,{rivers,items});
-  }
-  return outlines.get(water);
-}
-
+// Standard keeps the original blue material. A dedicated water batch
+// lets both finishes draw whole basins independently of pavement tiles.
 const pondName = "Open water below bridges";
-export function summerPonds(group, water, x, y, bank, haveCharles) {
-  const {rivers,items} = regions(water);
-  const useCharles = bank && haveCharles;
-  const at = new T.Vector2(x,y);
-  let ponds;
-  for (const {poly,box,river} of items) {
-    if ((useCharles && river) || box.distanceToPoint(at)>690) continue;
-    ponds ??= new Batch({mat:riverWater(),w:1,h:1});
-    ponds.plane(poly,bank ? -4.5 : -.13);
-    if (!river) group.userData.pondMotion = true;
+const blue = new T.Color(0x517f93);
+export function summerPonds(group, water, x, y, bank, haveCharles, still = null, terrain = null) {
+  const useCharles = bank && haveCharles, rivers = [];
+  const at = new T.Vector2(x, y), offset = bank ? -4.5 : -.13;
+  const batches = new Map();
+  for (const { poly, box, river } of basins(water)) {
+    const separate = useCharles && river;
+    if (separate && !terrain) { rivers.push(poly); continue; }
+    const near = box.distanceToPoint(at) <= 690;
+    if (!terrain && !near) continue;
+    const name = separate ? "Charles River" : pondName;
+    if (!batches.has(name)) {
+      const mat = separate ? riverWater() : still ?? riverWater();
+      batches.set(name, { batch: new Batch({ mat, w: 1, h: 1 }), tiles: [] });
+    }
+    const { batch, tiles } = batches.get(name);
+    const h = offset + (terrain?.enabled ? terrain.waterAt(poly[0][0] / 10, poly[0][1] / 10) : 0);
+    batch.plane(poly, h, !separate && still ? blue : undefined);
+    if (terrain) tiles.push(...mirrorTiles(poly, h));
+    if (near && !river && !still) group.userData.pondMotion = true;
   }
-  // This batch goes through the normal worker or inline terrain drape.
-  if (ponds) ponds.mount(group,pondName);
-  return useCharles ? rivers : [];
+  for (const [name, { batch, tiles }] of batches) {
+    if (!batch.ix.length) continue;
+    batch.mount(group, name);
+    const mesh = group.children.at(-1);
+    if (terrain) mesh.geometry.userData.waterTiles = tiles;
+  }
+  return rivers;
 }
 
 // Opt-in diagnostics for local profiling. The time is CPU submission,
