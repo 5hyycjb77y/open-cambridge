@@ -1,4 +1,5 @@
-import { overBridge } from "./bu-bridge.mjs";
+import { approachJoin } from "./harvard-deck.mjs";
+import { nearBridge, overBridge } from "./bu-bridge.mjs";
 import { eliot, eliotBridge } from "./eliot-bridge.mjs";
 import { weeks, weeksBridge } from "./weeks-bridge.mjs";
 import { western, westernBridge } from "./western-bridge.mjs";
@@ -40,5 +41,16 @@ export function walkSurface(surface) {
   field.land = Object.create(decks.land, {
     elevationAt: { value: (x, y) => at(x, y).land.elevationAt(x, y) },
   });
+  // A 25 ft cell near an abutment can straddle a steeply curved earth fill.
+  // Include the whole cell even if only one corner reaches that fill.
+  field.refineBank = field.land.refineBank = (x, y, floor) => {
+    // Only Longfellow cuts roads down through the continuous ground fill.
+    if (floor) return longfellow.near(x, y, 100);
+    return approachJoin(x, y) || nearBridge(x, y, 100) || riverCrossings.some(([span]) => span.near(x, y, 100));
+  };
+  // The paths join most bridge approaches at grade. At Eliot and Longfellow
+  // the riverside path stays under the deck, as do the lawns.
+  field.land.pathElevationAt = (x, y) => eliot.near(x, y, 150) || longfellow.near(x, y, 150)
+    ? field.land.elevationAt(x, y) : field.elevationAt(x, y);
   return field;
 }

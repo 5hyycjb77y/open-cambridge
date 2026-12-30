@@ -38,3 +38,20 @@ The [offline builder](../viewer/build-greenway.mjs) reads the existing ride plus
 The fitted approaches use the existing deck profiles at surface crossings, with separate treatments for the BU junction and Eliot tunnel. The basin wall and Harvard Bridge retain their own profiles. Grades between samples and the width of each transition are illustrative. This is unsuitable for navigation or accessibility measurements.
 
 Run `node viewer/build-greenway.mjs` to regenerate the short runs of lattice heights in hundredths of a foot. Run `python3.13 street_build.py` to rebuild Walk and its worker. Run `node --test viewer/greenway.test.mjs` for the full centerline and two tracks five feet to either side, sampled at one-foot intervals. Inspect `walk.html?bike=1#riverbend` in both directions and compare with `memorial=0` to remove the illustrated waterfront.
+
+## River path surfaces in Walk
+
+The buff pedestrian track by the [Basin shelters](../walk.html?light=day#point=4943,-7788) follows the gravel finish described above. The original City footpath and that finish used to share the same elevation, so bits of concrete and dark slab joints could appear through the gravel as the camera moved. In illustrated waterfront blocks, the City footpath base now sits 0.35 ft above grade. The lawn reaches 0.31 ft, the gravel reaches 0.365 ft and the sidewalk reaches 0.39 ft. These small separations control the drawing.
+
+At bridge approaches, a wide lawn triangle can span a steep bank while a narrower pavement triangle follows its slope. Walk now cuts these surfaces on the same five-foot grid near the embankments and the inland end of the Harvard Bridge approach. It keeps the regular 25-foot terrain grid elsewhere. The paths follow the surface approaches except at the Eliot and Longfellow underpasses. The navigation profiles and river level are unchanged.
+
+Run `node --test viewer/river-path-clearance.test.mjs` to check the rendered triangles on a two-foot grid. The test covers 114 windows along the mapped Charles, including both banks wherever City path geometry exists. It checks the base surfaces before individual curb ramps and street fixtures. A grid sample can miss smaller details.
+
+| Surface pair | Samples | Samples with less than 0.005 ft clearance before | After |
+| --- | ---: | ---: | ---: |
+| Footpath above ground | 323,233 | 196 | 0 |
+| Sidewalk above ground | 384,079 | 382 | 0 |
+| Gravel above ground | 67,761 | 104 | 0 |
+| Gravel above footpath base | 67,751 | 67,697 | 0 |
+
+The counts in the second column use the updated meshes. Retriangulating the edges moved one sample between the footpath and sidewalk counts. The gravel checks cover overlapping areas of the same track.

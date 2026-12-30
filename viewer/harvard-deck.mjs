@@ -35,6 +35,12 @@ export const nearDeck = (x, y) => {
 };
 const onDeck = (t, d) => Math.abs(d - 2) < 43 && t < LANDFALL;
 
+// The join between the measured ground and the Cambridge approach.
+export function approachJoin(x, y) {
+  const [t, d] = station(x, y);
+  return Math.abs(t - INLAND) < 40 && Math.abs(d) < 740;
+}
+
 // True where the walk uses street level in place of the leveled river.
 export function raisedAt(x, y) {
   const [t, d] = station(x, y);

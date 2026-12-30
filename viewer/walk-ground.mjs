@@ -22,7 +22,7 @@ export function groundJobs(createWorker) {
       center: [x, y], raised: terrain.raised,
       tile: terrain.window(x, y),
       meshes: targets.map(mesh => ({
-        ...serializeGround(mesh.geometry), low: belowDeck(mesh.name),
+        ...serializeGround(mesh.geometry), name: mesh.name, low: belowDeck(mesh.name),
       })),
     });
     if (!pending) return;
