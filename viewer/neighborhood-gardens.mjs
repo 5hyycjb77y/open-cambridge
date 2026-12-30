@@ -51,6 +51,32 @@ export const courts = new Map([
       [-5928.1, -1203.8, 5.444, 1.923],
     ],
   }],
+  // Two short beds below the sash in the 1997 Pilgrim Street view.
+  // The address walk runs between them. All street trees stay in place.
+  [4299, {
+    trees: [],
+    shrubs: [
+      [2460.49, -5947.95, 2.58, 2.09], [2461.61, -5948.74, 1.74, 1.42],
+      [2473.28, -5958.35, 1.74, 1.42], [2475.05, -5959.71, 2.16, 2.23],
+      [2484.48, -5969.23, 1.9, 1.79], [2485.84, -5970.57, 1.87, 1.65],
+      [2488.58, -5972.4, 2.07, 1.89], [2490.85, -5974.15, 1.89, 1.54],
+      [2497.11, -5979.14, 2.29, 1.66],
+    ],
+  }],
+  // Low planting between the stair light and the screened wall at
+  // 3 Brookline Place. The four City trees keep their own locations.
+  [4256, {
+    trees: [],
+    shrubs: [
+      [2410.97, -6098.59, 1.89, 1.07], [2411.81, -6097.63, 1.61, 1.28],
+      [2412.70, -6096.33, 2.02, 0.98], [2414.04, -6094.93, 1.93, 1.19],
+      [2414.79, -6093.70, 1.44, 1.04], [2415.67, -6090.27, 1.98, 1.88],
+      [2416.79, -6088.68, 2.17, 1.56], [2418.01, -6087.21, 1.95, 1.69],
+      [2418.97, -6086.10, 1.64, 1.26], [2419.78, -6084.83, 1.78, 1.53],
+      [2422.40, -6081.47, 1.89, 1.28], [2423.89, -6079.59, 2.18, 1.67],
+      [2425.19, -6077.91, 1.63, 1.13], [2426.04, -6076.90, 1.28, 1.05],
+    ],
+  }],
   // Three clusters on the Marsh Post lawn. Heights, eight reaches
   // and six widths from marsh_post.py. Trunks and diameters estimated.
   [6069, {
