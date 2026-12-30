@@ -169,6 +169,10 @@ async function timeCentral(browser) {
       await delayedCourt(browser, "#F_757412_2967765~row-18067", "-2_1", "77-7");
       await delayedCourt(browser, "#F_757412_2967765~row-18068", "-2_1", "77-86");
       await delayedCourt(browser, "#F_757564_2967688~row-18071", "-2_1", "84-1");
+      // The original links opened the right cards behind a wall at
+      // 7 Inman Place and facing the house next door at 6 Tremont.
+      await delayedCourt(browser, "#F_763181_2960180~row-5654", null, "473-8");
+      await delayedCourt(browser, "#F_764414_2959818~row-5303", "1_-2", "441-42");
       // At 14 Antrim the canopy can hide the entrance even if the card opens.
       await delayedCourt(browser, "#F_763374_2960287~row-5903", null, "368-7");
       return;
