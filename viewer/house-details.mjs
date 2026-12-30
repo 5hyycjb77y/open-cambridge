@@ -645,6 +645,15 @@ const frontageViews = new Map([
   // 228–230 Western. Keep both bays in view.
   ["4705.bin?v=3c87d6079abf", [[265.61, -4827.08, 266.506, -4870.565, 11.8],
     streets => streets.walks?.[2647]?.[0]?.slice(120, 124).join() === "2834,-48489,2809,-48474"]],
+  // Willow. Look past the curbside tree to the entry on the left of the porch.
+  ["6097.bin?v=a383dbd8b995", [[5206.983, -2561.672, 5179.06, -2546.047, 15.5],
+    streets => streets.walks?.[2340]?.[0]?.slice(30, 34).join() === "52006,-25417,51883,-25707"]],
+  // Marcella. Keep the arched entrance in view beside the curved bay.
+  ["6328.bin?v=ecaf0adeb39d", [[6202.233, -2413.522, 6201.774, -2385.133, 14.8],
+    streets => streets.walks?.[2366]?.[0]?.slice(76, 80).join() === "62137,-24105,62117,-24087"]],
+  // 1 Harding. Face the dark door around the corner from Cambridge Street.
+  ["6898.bin?v=53c440ea0cbb", [[5784.99, -1966.049, 5765.797, -1944.356, 11.4],
+    streets => streets.walks?.[2152]?.[0]?.slice(86, 90).join() === "57739,-19515,57718,-19659"]],
   // Look along River Street past the parked truck and under the leaves in first person.
   ["4642.bin?v=4edf55c50015", [[976.987, -5097.112, 996.3, -5050.09, 17, 10],
     streets => streets.trees?.[4089]?.join() === "10177,-50584,11.7"]],
@@ -797,6 +806,14 @@ export function fitCogswellBed(inventory, shapes, yards, streets, buildings) {
 // The parcel addresses face other buildings. These courts give a
 // clear view of the rear house and a straight walk out to the road.
 const rearViews = new Map([
+  // 377-A and 379-A Cardinal Medeiros. Face the raised canopy from the lane.
+  [6073, ["0fd769ef3002", "drives", 1771,
+    "60745,-25655,60850,-25395,61017,-25466,60916,-25709,61376,-25900,61380,-25891,61431,-25916,61382,-26036,60608,-25714,60610,-25706,59987,-25437,60144,-25088,60257,-25132,60143,-25412",
+    [6055.333, -2565.777, 6047.078, -2552.59, 6163.145, -2606.713]]],
+  // 339 Norfolk. Look between the street house and the yard hedge.
+  [6966, ["d619e2fd9668", "drives", 7465,
+    "41585,-19434,41394,-19346,41425,-19281,41617,-19361",
+    [4144.002, -1932.343, 4108.458, -1910.264, 4178.536, -1947.022]]],
   // The two middle pairs on 94-38 share a through drive. Return west to
   // Valentine from the first, east to Decatur from the second.
   [valentine[1][0], [valentine[1][1], "drives", 349, valentineDrive,
@@ -889,6 +906,8 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     if (row === 5555) seat.skirtLimit = -.84;
     // Exclude the casing of Gilmore’s low glass block from the footing.
     if (row === 4672) seat.skirtLimit = -.2;
+    // Keep the front basement sash on the rear house clear of the skirt.
+    if (row === 6073) seat.skirtLimit = -.5;
     if (row === 1949) seat.skirtLimit = -.03;
     // The recessed bottom panels otherwise cast two gray foundation
     // strips down the door. Only the stone and wall reach the ground.
@@ -1274,6 +1293,12 @@ const lobbyGlass = new Map([
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Cardinal Medeiros. The two lane views show the masonry coursing
+  // on the low return below the six meters, continuing around the corner.
+  ["6073.bin?v=0fd769ef3002", ["435-8", { "#b3ae9e": "stripStone" }]],
+  // 1 Harding. Pale stone courses below the gray siding and a
+  // darker run of horizontal boards on the upper return.
+  ["6898.bin?v=53c440ea0cbb", ["361-28", { "#c8c2b0": "stripStone", "#77797a": "boards" }]],
   // On Prince the large blocks wrap the two bays at the ground floor.
   // The lintels and the bands between the brick stories stay smooth.
   ["4082.bin?v=1038bc67c604", ["693-24", { "#bcbcb0": "ashlar" }]],
@@ -1386,6 +1411,8 @@ function readDeltas(bytes, offset, target, stride) {
 // Absolute vertical component of the face normal on each slate skirt.
 // Exclude the cornice and dormers, particularly the arched ones on Inman.
 const mansards = new Map([
+  // Only the dark skirt between the four Spring Street dormers.
+  ["5351.bin?v=247ef10b0069", ["504-16", "#4b4a4b", .13, .17]],
   // Pleasant and Magazine. Only the steep skirts take slate courses.
   ["4354.bin?v=d5ac115fff57", ["682-4", "#57515b", .10, .16]],
   ["4682.bin?v=82cdb6d364e1", ["627-10", "#565761", .10, .22]],
