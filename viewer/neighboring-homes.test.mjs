@@ -68,12 +68,30 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.deepEqual(reviewed[wing].slice(1), [[model, gap, digest(model)]]);
     assert.ok(!details[model]);
   }
+  // 391 clears the two older models. Its gap to the new deck is under
+  // one foot, so the existing reviews cannot clear the whole lot.
+  assert.deepEqual(reviewed[391].slice(1).map(([n]) => n), [5055, 5069]);
+  assert.ok(!separateBuildings(byRow.get(391), new Set([5055, 5069, 5062]), digest, parts));
   for (const n of [4338, 5571, 15735]) assert.ok(selected.has(n));
-  for (const n of [368, 782, 820, 825, 1295, 3778, 3924, 4162, 4413, 4917, 5062, 5153, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  for (const n of [368, 782, 820, 825, 1295, 3778, 3924, 4162, 4917, 5153, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
   for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
+});
+
+test("Kelly and Franklin have their own doors alongside the previous models", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const close = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [n, id, sides] of [[4413, "670-7", ["front"]], [5062, "562-3", ["right", "back"]]]) {
+    const { spec } = JSON.parse(readFileSync("building-models/specs/" + n + ".json"));
+    assert.deepEqual(spec.parts.filter(p => p.type === "door").map(p => p.wall), sides);
+    assert.equal(models[n][0], id);
+    assert.equal(close[n].id, id);
+    assert.ok(!rows.includes(n) && !reviewed[n]);
+  }
+  for (const [n, id] of [[3463, "670-14"], [5055, "562-4"], [5069, "562-2"]])
+    assert.equal(models[n][0], id);
 });
 
 test("The new Porter end model leaves the Regent houses and shed clear", () => {

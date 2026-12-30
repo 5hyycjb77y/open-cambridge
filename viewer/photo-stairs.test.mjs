@@ -26,6 +26,7 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
+    [4413, "Kelly Rd", "trees"],
     [5191, "Lee St", "walks"], [5565, "Seventh St", "drives"],
     [5642, "Elm St", "perimeters"], [5907, "Harvard St", "walks"],
     [6086, "Trowbridge St", "walks"], [6271, "Murdock St", "drives"],
@@ -58,7 +59,7 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [5191, 5215, 5303, 5538, 5558, 5565, 5619, 5642, 5665, 5694, 5746, 5788,
+    [4413, 5191, 5215, 5303, 5538, 5558, 5565, 5619, 5642, 5665, 5694, 5746, 5788,
       5907, 6086, 6183, 6247, 6271, 6273, 6395, 6423, 6442, 6578, 6716, 6764,
       6779, 6854, 6873, 6880, 6973, 6974, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
@@ -410,6 +411,8 @@ test("secondary siding keeps the measured colors and changes courses at the reco
     [5749, [["boards", "#c6ccd6", 13.8, 19.54]]],
     [6779, [["wall", "#44616c", -1.47, 12.62]]],
     [6974, [["brick", "#7a3b35", -2.19, 2.05]]],
+    [4413, [["scallop", "#bca693", 22.37, 32.615]]],
+    [5062, [["cedar", "#445f7c", 4.795, 18.81]]],
     [3696, [["brick", "#8a4a3a", -1.695, 2.6]]],
     [5565, [["buffBrick", "#a08a70", -1.835, 9.62]]],
     [5498, [["brick", "#96504a", -2.065, 2.7], ["scallop", "#587058", 20.2, 28.8]]],

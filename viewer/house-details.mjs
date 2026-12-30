@@ -71,8 +71,14 @@ const decatur = [216, "b7dfec3b150f", [[1726.878, -6203.433, .047], [1696.202, -
 // 25 Jay. The landing to the right of the three lights steps down
 // parallel to the wall. Seat the last tread on the court paving.
 const jay = [4815, "1dd83c26f52f", [[484.156, -4614.260, 1.058]], pathHeight];
+// Six stone risers to the Kelly Road walk. On Franklin the six wooden
+// risers descend from the back landing to the lower lawn.
+const kelly = [4413, "948740ad9f69", [[770.918, -5686.984, .113]], .39];
+const franklin = [5062, "595aa621965e", [[299.404, -3807.032, -.143]], .31];
 const stairGrades = [
   decatur,
+  kelly,
+  franklin,
   // 37-R Jefferson. Seven risers down to the existing asphalt drive.
   [936, "1c39f96fbe3b", [[5978.186, -1669.299, .425]], .33],
   jay,
@@ -161,6 +167,19 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // At 508–510 Franklin the drive goes around both covers. Continue
+  // the brick to the red door. Stay inside the gap at the surveyed
+  // drive edge. The low planting below the sash is estimated from G-3.2.
+  [5062, {
+    onCourt: streets => streets.drives?.[1059]?.[0]?.join() ===
+      "3002,-37738,2989,-37732,2940,-37843,2969,-37856,2922,-37965,2923,-38006,2828,-37976,2811,-37963,2948,-37647,2940,-37643,2972,-37573,3057,-37609",
+    axis: [-.40218, -.91556],
+    pavers: [
+      [[304.375,-3769.074], [297.088,-3785.663], [294.689,-3784.609], [294,-3784.3],
+        [298.9,-3773.2], [300.2,-3773.8], [302.556,-3768.274]],
+    ],
+    shrubs: [[305.559,3764.539,1.05,.89], [304.627,3766.554,.94,.72], [304.291,3767.313,1.1,1.05]],
+  }],
   // 37-R is behind the street house. The City drive polygon follows
   // the flight and wraps around the small landing at the door.
   [936, {
@@ -418,6 +437,9 @@ const frontageViews = new Map([
     streets => streets.walks?.[5672]?.[0]?.slice(0, 4).join() === "31797,-20946,31675,-21171"]],
   ["6873.bin?v=1a92df3adb19", [[7880.594, -1944.011, 7906.049, -1950.57, 12],
     streets => streets.trees?.[816]?.join() === "78979,-19562,7.7"]],
+  // Look between the two crowns to see the red door and the fan above it.
+  ["4413.bin?v=948740ad9f69", [[777.11, -5665.821, 770.83, -5697.473, 16.1],
+    streets => streets.trees?.[4618]?.join() === "7831,-56912,11"]],
 ]);
 
 // Direct links only. Centre an entrance or bay from the mapped street
@@ -559,9 +581,10 @@ export function houseSeats(byRow, active, terrain, site, seats) {
 function fitCourt(inventory, shape, homes, variant, apply) {
   if (!homes.every(([row, version]) => index.rows[row]?.file === row + ".bin?v=" + version)) return shape;
   const trees = new Map();
-  function fit(i, x, y, profile, limits, lean) {
+  function fit(i, x, y, profile, limits, lean, cityId) {
     const record = inventory?.records?.[i], source = shape(i);
-    if (!record?.[6]?.yard || record[0] !== x || record[1] !== y || record[5] !== -i - 1 ||
+    if (record?.[5] !== (cityId ?? -i - 1) || (cityId === undefined && !record[6]?.yard) ||
+        record[0] !== x || record[1] !== y ||
         source?.near || source?.lean || source?.row?.join() !== profile) return;
     const fitted = { ...source, variant, near: limits.concat(Array(8).fill(0)) };
     if (lean) fitted.lean = lean;
@@ -681,6 +704,23 @@ function jayTrees(fit) {
     [18,16,14,25,22,32,30,21], [-1,-2.5,12]);
 }
 
+// The linden is 7.7 ft from the projecting bay. Its lowest south-west
+// returns within the crown are 17.9 ft above the datum. Clear the bay
+// and its glazing even on distant cards. Keep the street side intact.
+function kellyTree(fit) {
+  fit(4618, 7831, -56912, "110,32,5,22,22,14,15,15,15,30,23,0,20,18,18,10,8",
+    [22,22,14,15,15,6,14,23], undefined, 6452);
+}
+
+// The two yard estimates reach across the canvas over the rear landing
+// and the shingled garden wall. Shorten only the sprays facing the house.
+function franklinTrees(fit) {
+  fit(51073, 2898, -38182, "113,27,8,37,33,40,36,35,39,38,37,15,14,18,20,20,16",
+    [37,31,26,36,35,39,38,37]);
+  fit(51689, 3381, -37809, "115,28,10,42,41,32,33,35,40,36,32,17,20,18,17,13,14",
+    [42,41,32,30,28,40,36,32]);
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -693,7 +733,9 @@ export function courtTree(inventory, yards, surveyed) {
   const court = fitCourt(inventory, terrace, bellis, "bellis", bellisTrees);
   const rowHouses = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
   const garden = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
-  const shape = fitCourt(inventory, garden, [jay], "jay", jayTrees);
+  const drive = fitCourt(inventory, garden, [jay], "jay", jayTrees);
+  const road = fitCourt(inventory, drive, [kelly], "kelly", kellyTree);
+  const shape = fitCourt(inventory, road, [franklin], "franklin", franklinTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
@@ -709,6 +751,9 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Kelly's gable above the clapboards and the shingled drive side at Franklin.
+  ["4413.bin?v=948740ad9f69", ["670-7", { "#bca693": "scallop" }]],
+  ["5062.bin?v=595aa621965e", ["562-3", { "#445f7c": "cedar" }]],
   // The scalloped bands stop at the corners of the projecting Webster bay.
   ["5746.bin?v=d9bfcae92c2c", ["463-5", { "#cbc5b8": "scallop" }]],
   // Brick behind the Thorndike porch and below the clapboards on Winter.
