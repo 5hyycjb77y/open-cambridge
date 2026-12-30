@@ -14,7 +14,7 @@
   "x_axis_deg": -125.18289489909135,
   "z0_navd88_ft": 9.350375000000074
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -73,11 +73,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "c98e4c67636dcd7acf40a8d0469c1ed58b42fdf1",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -96,6 +96,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -125,8 +131,8 @@
   },
   "parts_by_source": {
    "laser": 39,
-   "photo": 188,
-   "guess": 272
+   "photo": 200,
+   "guess": 276
   }
  },
  "gate": {
@@ -136,20 +142,29 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    -1.7133118783884178,
-    2.416443994390482,
-    -2.649722993938695,
-    -106.59886257010902,
-    38.58271047425231,
-    6.175631125950485,
-    1390.5497920272314
+    0.9953156774137364,
+    -1.4037443298038899,
+    1.5392713373498588,
+    -106.5942408612874,
+    38.57857760473433,
+    6.175293256981353,
+    1390.440181094603
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 6.655407595518486,
-   "renamed": {}
+   "median_px": 6.655813051923712,
+   "renamed": {},
+   "eye_ft": 5.0,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.76,
+    "outline_after": 0.76,
+    "wire_before": 0.681,
+    "wire_after": 0.681
+   }
   }
  },
  "spec": {
@@ -160,12 +175,15 @@
    "The July 2020 photo in the 2021 set shows the same front from the left, with leaves over much of it. It was used only to check.",
    "The roof dips to a drain in the middle of each half, by about 1.5 ft. The model uses one flat level for each half.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/8957.jpg (SHA-256 80b98825d99f48cecdcb1bc75e6747767bb25f6227290b8c3414d48cd6526dfa, date unknown), corners missed by a median 6.7 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The narrow sash on the right as you enter the drive is visible above the gray base in the first photo. The siding now has an opening through it at the same spot as the masonry behind it. The light is positioned by eye from the wall in shadow, outside the camera box count.",
+   "The two street views together show nine lights over two recessed panels and three lights in each sidelight at the left porch. The tree in front of the other entry hides most of that door."
   ],
   "unresolved": [
    "Only the street front and part of the passage wall are in the photos. Windows on the sides, the back and the court are guesses. Those walls are drawn as brick; they may be clapboard like the passage.",
    "Trees hide the right entry, the second-floor right window of the right-hand wall in part, and the lower windows of two bays. The right entry copies the left one, and a car hides the foot of its steps, so those are a guess. Windows on bay sides that face away from the camera are guesses copied from the sides that show.",
-   "The rear porches, ledges and steps come from the laser's heights and the City outline. Their posts, rails and doors are guesses. A stair the City maps at the right rear corner was not modeled, because the laser shows no height for it."
+   "The rear porches, ledges and steps come from the laser's heights and the City outline. Their posts, rails and doors are guesses. A stair the City maps at the right rear corner was not modeled, because the laser shows no height for it.",
+   "The depths of the left door mouldings and widths of its glazing bars are estimates. The obscured right leaf retains the earlier simplified design."
   ],
   "colors": {
    "brick": "#80543d",
@@ -179,7 +197,8 @@
    "concrete": "#a9a79f",
    "rail": "#5b332b",
    "deck": "#8b8378",
-   "glass": "#3a4650"
+   "glass": "#3a4650",
+   "panelShade": "#bcbeba"
   },
   "photos": {
    "photo-0": {
@@ -2045,7 +2064,7 @@
     "from": "photo"
    },
    {
-    "type": "block",
+    "type": "mass",
     "name": "passage siding right",
     "area": [
      -29.9,
@@ -2053,12 +2072,10 @@
      -4.6,
      -4.35
     ],
-    "z": [
-     3.8,
-     13.5
-    ],
     "material": "siding",
-    "from": "photo"
+    "from": "photo",
+    "base": 3.8,
+    "top": 13.5
    },
    {
     "type": "block",
@@ -4251,6 +4268,262 @@
     ],
     "trim": "sill",
     "sill": "soldier"
+   },
+   {
+    "type": "block",
+    "name": "left door bar 1",
+    "area": [
+     -29.935,
+     -29.839,
+     25.42,
+     27.38
+    ],
+    "z": [
+     8.796,
+     8.878
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sidelight a bar 1",
+    "area": [
+     -30.278,
+     -30.19,
+     28.477,
+     29.179
+    ],
+    "z": [
+     8.797,
+     8.877
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sidelight b bar 1",
+    "area": [
+     -30.278,
+     -30.19,
+     23.921,
+     24.66
+    ],
+    "z": [
+     8.797,
+     8.877
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left door bar 2",
+    "area": [
+     -29.935,
+     -29.839,
+     25.42,
+     27.38
+    ],
+    "z": [
+     9.786,
+     9.868
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sidelight a bar 2",
+    "area": [
+     -30.278,
+     -30.19,
+     28.477,
+     29.179
+    ],
+    "z": [
+     9.787,
+     9.867
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sidelight b bar 2",
+    "area": [
+     -30.278,
+     -30.19,
+     23.921,
+     24.66
+    ],
+    "z": [
+     9.787,
+     9.867
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left door upright 1",
+    "area": [
+     -29.933,
+     -29.838,
+     26.045,
+     26.123
+    ],
+    "z": [
+     7.8,
+     10.827
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left door upright 2",
+    "area": [
+     -29.933,
+     -29.838,
+     26.677,
+     26.755
+    ],
+    "z": [
+     7.8,
+     10.827
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry recess 1",
+    "area": [
+     -30.226,
+     -30.161,
+     28.447,
+     29.205
+    ],
+    "z": [
+     5.074,
+     7.191
+    ],
+    "material": "panelShade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry field 1",
+    "area": [
+     -30.256,
+     -30.212,
+     28.505,
+     29.147
+    ],
+    "z": [
+     5.142,
+     7.122
+    ],
+    "material": "door",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left entry recess 2",
+    "area": [
+     -29.926,
+     -29.861,
+     26.585,
+     27.409
+    ],
+    "z": [
+     5.074,
+     7.191
+    ],
+    "material": "panelShade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry field 2",
+    "area": [
+     -29.956,
+     -29.912,
+     26.643,
+     27.351
+    ],
+    "z": [
+     5.142,
+     7.122
+    ],
+    "material": "door",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left entry recess 3",
+    "area": [
+     -29.926,
+     -29.861,
+     25.39,
+     26.217
+    ],
+    "z": [
+     5.074,
+     7.191
+    ],
+    "material": "panelShade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry field 3",
+    "area": [
+     -29.956,
+     -29.912,
+     25.448,
+     26.159
+    ],
+    "z": [
+     5.142,
+     7.122
+    ],
+    "material": "door",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left entry recess 4",
+    "area": [
+     -30.226,
+     -30.161,
+     23.722,
+     24.393
+    ],
+    "z": [
+     5.074,
+     7.191
+    ],
+    "material": "panelShade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left entry field 4",
+    "area": [
+     -30.256,
+     -30.212,
+     23.78,
+     24.335
+    ],
+    "z": [
+     5.142,
+     7.122
+    ],
+    "material": "door",
+    "from": "guess"
    }
   ],
   "fill": false,
