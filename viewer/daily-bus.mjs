@@ -1,7 +1,7 @@
 // A single fictional coach. It never registers with the live MBTA layer.
 // Share the detailed bus and its sun, sky and reflected building silhouettes.
 import * as T from "three";
-import { busGeometry, destinationBoard } from "./fleet-detail.mjs";
+import { BUS_REAR_SIGN, busGeometry, destinationBoard } from "./fleet-detail.mjs";
 import { fleetNumber, fleetPaint } from "./fleet-glass.mjs";
 import { onRoad, yawFor } from "./walk-trains.js";
 
@@ -15,9 +15,9 @@ export function dailyBus(environment) {
   const front = new T.Mesh(panel, destinationBoard("75  HARVARD"));
   front.position.set(0, 8.31, 19.928);
   const rear = new T.Mesh(panel, destinationBoard("75"));
-  rear.position.set(0, 7.76, -19.96);
+  rear.position.set(BUS_REAR_SIGN.x, BUS_REAR_SIGN.y, BUS_REAR_SIGN.z);
   rear.rotation.y = Math.PI;
-  rear.scale.x = .45;
+  rear.scale.set(BUS_REAR_SIGN.w / 7.33, BUS_REAR_SIGN.h / .91, 1);
   const side = new T.Mesh(panel, front.material);
   side.rotation.y = -Math.PI / 2;
   side.position.set(-4.44, 8.08, 11.34);

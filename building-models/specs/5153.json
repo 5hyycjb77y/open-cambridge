@@ -1,0 +1,3705 @@
+{
+ "address": "529-533 Franklin St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5153,
+ "lot": "121-32",
+ "building_id": "515-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761192.7565575517,
+   2959415.587303997
+  ],
+  "x_axis_deg": 65.86546479262344,
+  "z0_navd88_ft": 9.809691666666696
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9210.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "51f4afad0a235afe67f3d13a5a4ddf7e0b1b78bfe22f40c8fc3696a716e56eb0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9210",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "be8fea1225920034dbbd3cc628c144c66867cdbe",
+   "local_edits": false,
+   "fingerprint": "ad4a144a8b08"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 519,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.99,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 519,
+   "covered": 0.925,
+   "median_ft": 0.43,
+   "bias_ft": -0.43,
+   "within_1ft": 0.792,
+   "over_3ft": 0.046
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 736,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 89,
+   "guess": 60
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "529 Franklin St",
+  "notes": [
+   "City address point 24973 places 529 Franklin in building 515-25 at the back of lot 121-32. The front house on the lot has its own drawing. Keep the two separate. The parcel photograph is of the street house.",
+   "Use the 2021 USGS slopes, wall returns and the mapped deck and stair. The long ridge slopes slightly in plan. The shorter ridge runs out to the blue cross gable. Inset each face under its own eaves. The roof lights appear on both City flights. Lower returns beneath three lights and the raised collars support those locations.",
+   "No assessor camera. Use the City 2023 and 2024 oblique views to compare the eaves and reproject the garden windows onto two separate walls. Both show a white diamond in each wing, the quarter arch beside a wide pair and the little sash above. The arch rises toward the pair with two diagonal divisions inside. The blue paint, light edges, wood door and dark timber deck are approximate. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035",
+   "The City deck takes a diagonal across the garden. At the notch facing the sliding doors, the returns descend from 3.12 ft at the deck through 2.53, 1.94 and 1.28 ft toward the lawn. Put the landing 3.15 ft above the local datum, the stair foot near .32 ft and the top rail near 5.81. Five rises give the best match to the sampled tread heights."
+  ],
+  "unresolved": [
+   "Infer the thin fascia, small pipes, drip edge, casing depth and sill trim. The projecting entry casts a deep shadow. Use the orange door and two roof levels at the inside corner, with approximate support and jambs. The lower edge of the broad glass behind the deck rail is unclear.",
+   "The exact muntins and glazing, rail infill and supports are illustrative. Foliage obscures most of the two end walls and the rear. Leave unverified openings off those walls."
+  ],
+  "colors": {
+   "wall": "#926955",
+   "shingle": "#a3674f",
+   "leaf": "#955d48",
+   "roof": "#787e82",
+   "metal": "#435150",
+   "charcoal": "#262f33",
+   "sky": "#506571",
+   "trim": "#ede7d8",
+   "frame": "#e8e6dc",
+   "door": "#965026",
+   "concrete": "#908476",
+   "zinc": "#b8bab7",
+   "soffit": "#b9bdba",
+   "steel": "#7b7c76",
+   "patio": "#917361",
+   "dark": "#343330",
+   "iron": "#483d36",
+   "lamp": "#edddba",
+   "wood": "#285893",
+   "ridge": "#646b74",
+   "blue": "#22477f",
+   "deck": "#926a50",
+   "board": "#97755d",
+   "rail": "#745341"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "foundation",
+    "area": [
+     -21.122,
+     19.217000000000002,
+     -7.519,
+     9.365
+    ],
+    "top": 1.746,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "gable base",
+    "area": [
+     2.557,
+     20.267,
+     -10.647,
+     0.265
+    ],
+    "top": 1.719,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "garden house",
+    "area": [
+     -21.065,
+     19.17,
+     -7.45,
+     9.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.09142
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.692,
+     0.673,
+     0.615,
+     1.238
+    ],
+    "thick": 0.385,
+    "base": 1.702,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "diamond gable",
+    "area": [
+     2.62,
+     20.218,
+     -10.598,
+     0.42
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.04397
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       30.9871
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.346,
+     0.717,
+     0.024,
+     0.813
+    ],
+    "thick": 0.406,
+    "base": 1.659,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "tree side board",
+    "area": [
+     -21.757,
+     19.843,
+     9.742,
+     9.926
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.0534
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.262
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "tree side drip",
+    "area": [
+     -21.785,
+     19.874,
+     9.708,
+     9.961
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1394
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.348
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "court board",
+    "area": [
+     -21.757,
+     2.181,
+     -8.705,
+     -8.527
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.0534
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.262
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "court drip",
+    "area": [
+     -21.785,
+     2.212,
+     -8.739,
+     -8.492
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1394
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.348
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "garden end board",
+    "area": [
+     2.274,
+     20.935,
+     -11.435,
+     -11.231
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.006
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       30.9491
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "garden end drip",
+    "area": [
+     2.246,
+     20.966,
+     -11.469,
+     -11.196
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.092
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       31.0351
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "lane end board",
+    "area": [
+     -21.775,
+     -21.608,
+     -8.688,
+     9.915
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.0534
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.262
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "lane end drip",
+    "area": [
+     -21.803,
+     -21.577,
+     -8.722,
+     9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1394
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.348
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "rear end board",
+    "area": [
+     19.692,
+     19.862,
+     -0.09,
+     9.915
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.0534
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.262
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rear end drip",
+    "area": [
+     19.664,
+     19.893,
+     -0.124,
+     9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1394
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.348
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "outer eave board",
+    "area": [
+     20.781,
+     20.943,
+     -11.411,
+     0.26
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.006
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       30.9491
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "outer eave drip",
+    "area": [
+     20.753,
+     20.974,
+     -11.445,
+     0.295
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.092
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       31.0351
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "entry eave board",
+    "area": [
+     2.26,
+     2.424,
+     -11.411,
+     -8.41
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.006
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       30.9491
+      ]
+     ]
+    },
+    "thick": 0.444,
+    "material": "blue",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "entry eave drip",
+    "area": [
+     2.232,
+     2.455,
+     -11.445,
+     -8.375
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.092
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       31.0351
+      ]
+     ]
+    },
+    "thick": 0.105,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "main ridge",
+    "area": [
+     -21.785,
+     19.875,
+     0.487,
+     0.837
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1644
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.373
+      ]
+     ]
+    },
+    "thick": 0.094,
+    "material": "ridge",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "return ridge",
+    "area": [
+     11.326,
+     11.748,
+     -11.451,
+     0.178
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.119
+      ],
+      [
+       -0.55711,
+       -0.01428,
+       31.0621
+      ]
+     ]
+    },
+    "thick": 0.127,
+    "material": "ridge",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rear gutter",
+    "area": [
+     -21.661,
+     19.791,
+     9.851,
+     10.122
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       24.9734
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.182
+      ]
+     ]
+    },
+    "thick": 0.27,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear spout",
+    "area": [
+     -20.498,
+     -20.306,
+     9.278,
+     9.486
+    ],
+    "z": [
+     0.841,
+     18.52
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear spout drop",
+    "area": [
+     -20.499,
+     -20.308,
+     9.28,
+     10.0885
+    ],
+    "z": [
+     18.35,
+     18.512
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear spout saddle 1",
+    "area": [
+     -20.52,
+     -20.284,
+     9.262,
+     9.502
+    ],
+    "z": [
+     2.45,
+     2.545
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear spout saddle 2",
+    "area": [
+     -20.52,
+     -20.284,
+     9.262,
+     9.502
+    ],
+    "z": [
+     10.235,
+     10.33
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear spout saddle 3",
+    "area": [
+     -20.52,
+     -20.284,
+     9.262,
+     9.502
+    ],
+    "z": [
+     18.02,
+     18.115
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "court gutter",
+    "area": [
+     -21.661,
+     0.427,
+     -8.892,
+     -8.623
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       24.9734
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.182
+      ]
+     ]
+    },
+    "thick": 0.27,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "court spout",
+    "area": [
+     -20.498,
+     -20.306,
+     -7.656,
+     -7.448
+    ],
+    "z": [
+     0.841,
+     18.52
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court spout drop",
+    "area": [
+     -20.499,
+     -20.308,
+     -8.8595,
+     -7.45
+    ],
+    "z": [
+     18.35,
+     18.512
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court spout saddle 1",
+    "area": [
+     -20.52,
+     -20.284,
+     -7.672,
+     -7.432
+    ],
+    "z": [
+     2.45,
+     2.545
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court spout saddle 2",
+    "area": [
+     -20.52,
+     -20.284,
+     -7.672,
+     -7.432
+    ],
+    "z": [
+     10.235,
+     10.33
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court spout saddle 3",
+    "area": [
+     -20.52,
+     -20.284,
+     -7.672,
+     -7.432
+    ],
+    "z": [
+     18.02,
+     18.115
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 1 flashing",
+    "area": [
+     -15.101,
+     -12.957,
+     3.8115,
+     6.9285
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.4614
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.67
+      ]
+     ]
+    },
+    "thick": 0.49,
+    "material": "zinc",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 1 rim",
+    "area": [
+     -14.966,
+     -13.092,
+     3.9465,
+     6.7935
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.5464
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.755
+      ]
+     ]
+    },
+    "thick": 0.164,
+    "material": "charcoal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 1 cap",
+    "area": [
+     -14.824,
+     -13.234,
+     4.0885,
+     6.6515
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.5714
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.78
+      ]
+     ]
+    },
+    "thick": 0.123,
+    "material": "sky",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 2 flashing",
+    "area": [
+     -15.161,
+     -12.965,
+     -4.3325,
+     -2.0715
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.2714
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.48
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "zinc",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 2 rim",
+    "area": [
+     -15.026,
+     -13.1,
+     -4.1975,
+     -2.2065
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.3564
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.565
+      ]
+     ]
+    },
+    "thick": 0.164,
+    "material": "charcoal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 2 cap",
+    "area": [
+     -14.884,
+     -13.242,
+     -4.0555,
+     -2.3485
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.3814
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.59
+      ]
+     ]
+    },
+    "thick": 0.123,
+    "material": "sky",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 3 flashing",
+    "area": [
+     -7.9235,
+     -5.4365,
+     -5.0055,
+     -1.4745
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.2314
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.44
+      ]
+     ]
+    },
+    "thick": 0.26,
+    "material": "zinc",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 3 rim",
+    "area": [
+     -7.7885,
+     -5.5715,
+     -4.8705,
+     -1.6095
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.3164
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.525
+      ]
+     ]
+    },
+    "thick": 0.164,
+    "material": "charcoal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 3 cap",
+    "area": [
+     -7.6465,
+     -5.7135,
+     -4.7285,
+     -1.7515
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.3414
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.55
+      ]
+     ]
+    },
+    "thick": 0.123,
+    "material": "sky",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 4 flashing",
+    "area": [
+     6.085,
+     8.543,
+     -9.41,
+     -7.038
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.474
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "zinc",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 4 rim",
+    "area": [
+     6.22,
+     8.408,
+     -9.275,
+     -7.173
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.559
+      ]
+     ]
+    },
+    "thick": 0.164,
+    "material": "charcoal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "light 4 cap",
+    "area": [
+     6.362,
+     8.266,
+     -9.133,
+     -7.315
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5892,
+       0.02059,
+       18.584
+      ]
+     ]
+    },
+    "thick": 0.123,
+    "material": "sky",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "tall flue flashing",
+    "area": [
+     -3.055,
+     -0.371,
+     7.325,
+     10.009
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1824
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.391
+      ]
+     ]
+    },
+    "thick": 0.155,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "tall flue throat",
+    "at": [
+     [
+      -1.713,
+      8.667
+     ]
+    ],
+    "d": 1.342,
+    "z": [
+     19.7617,
+     23.0477
+    ],
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "tall flue lip",
+    "at": [
+     [
+      -1.713,
+      8.667
+     ]
+    ],
+    "d": 1.429,
+    "z": [
+     22.9107,
+     23.0707
+    ],
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "tall flue bore",
+    "at": [
+     [
+      -1.713,
+      8.667
+     ]
+    ],
+    "d": 1.265,
+    "z": [
+     23.0597,
+     23.0867
+    ],
+    "material": "dark",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "vent pipe flashing",
+    "area": [
+     11.702,
+     12.22,
+     5.979,
+     6.497
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0007,
+       -0.60227,
+       25.1824
+      ],
+      [
+       -0.00795,
+       0.62225,
+       24.391
+      ]
+     ]
+    },
+    "thick": 0.155,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "vent pipe throat",
+    "at": [
+     [
+      11.961,
+      6.238
+     ]
+    ],
+    "d": 0.259,
+    "z": [
+     21.2151,
+     22.1161
+    ],
+    "material": "charcoal",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "vent pipe lip",
+    "at": [
+     [
+      11.961,
+      6.238
+     ]
+    ],
+    "d": 0.346,
+    "z": [
+     21.9791,
+     22.1391
+    ],
+    "material": "charcoal",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "vent pipe bore",
+    "at": [
+     [
+      11.961,
+      6.238
+     ]
+    ],
+    "d": 0.182,
+    "z": [
+     22.1281,
+     22.1551
+    ],
+    "material": "dark",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "recess roof",
+    "area": [
+     0.476,
+     2.816,
+     -10.855,
+     -7.42
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.063,
+       0.044,
+       19.478
+      ]
+     ]
+    },
+    "thick": 0.314,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry base",
+    "area": [
+     0.645,
+     2.718,
+     -10.659,
+     -7.37
+    ],
+    "top": 1.656,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "entry return",
+    "area": [
+     0.701,
+     2.708,
+     -10.626,
+     -7.338
+    ],
+    "top": {
+     "planes": [
+      [
+       0.108,
+       0.031,
+       11.605
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.347,
+     0.018,
+     0.092,
+     0.357
+    ],
+    "base": 1.317,
+    "thick": 0.298,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door step",
+    "area": [
+     0.258,
+     0.741,
+     -10.509,
+     -7.535
+    ],
+    "z": [
+     3.081,
+     3.251
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "garden entry",
+    "wall": "front",
+    "at": 0.701,
+    "box": [
+     -10.594,
+     -7.508,
+     3.19,
+     10.455
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch plate",
+    "area": [
+     0.805,
+     0.96,
+     -8.258,
+     -8.116
+    ],
+    "z": [
+     5.969,
+     6.549
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch handle",
+    "area": [
+     0.692,
+     0.845,
+     -8.252,
+     -7.899
+    ],
+    "z": [
+     6.205,
+     6.314
+    ],
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "light",
+    "area": [
+     0.432,
+     0.714,
+     -9.479,
+     -8.821
+    ],
+    "z": [
+     10.503,
+     10.812
+    ],
+    "material": "lamp",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "diamond above the steps",
+    "wall": "right",
+    "at": -7.45,
+    "box": [
+     -10.187,
+     -3.51,
+     7.649,
+     14.582
+    ],
+    "style": "diamond",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower diamond",
+    "wall": "right",
+    "at": -10.598,
+    "box": [
+     4.224,
+     10.234,
+     3.478,
+     9.682
+    ],
+    "style": "diamond",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "quarter light",
+    "wall": "right",
+    "at": -10.598,
+    "box": [
+     4.298,
+     9.238,
+     11.175,
+     18.571
+    ],
+    "style": "quarter-arch",
+    "from": "photo"
+   },
+   {
+    "type": "fence",
+    "name": "chord",
+    "line": [
+     [
+      4.524,
+      -10.476
+     ],
+     [
+      8.979,
+      -10.476
+     ]
+    ],
+    "style": "wall",
+    "z": [
+     [
+      13.404,
+      18.191
+     ],
+     [
+      13.701,
+      18.488
+     ]
+    ],
+    "material": "frame",
+    "thick": 0.149,
+    "from": "photo"
+   },
+   {
+    "type": "fence",
+    "name": "branch",
+    "line": [
+     [
+      6.357,
+      -10.476
+     ],
+     [
+      8.997,
+      -10.476
+     ]
+    ],
+    "style": "wall",
+    "z": [
+     [
+      15.35,
+      11.336
+     ],
+     [
+      15.647,
+      11.633
+     ]
+    ],
+    "material": "frame",
+    "thick": 0.149,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper pair",
+    "wall": "right",
+    "at": -10.598,
+    "box": [
+     9.504,
+     18.317,
+     13.249,
+     18.523
+    ],
+    "style": "casement",
+    "panes": 2,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "peak light",
+    "wall": "right",
+    "at": -10.598,
+    "box": [
+     10.217,
+     12.541,
+     19.17,
+     21.414
+    ],
+    "style": "casement",
+    "panes": 1,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "deck slider",
+    "wall": "right",
+    "at": -10.598,
+    "box": [
+     11.392,
+     18.039,
+     3.185,
+     10.305
+    ],
+    "style": "casement",
+    "panes": 2,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lane pair",
+    "wall": "right",
+    "at": -7.45,
+    "box": [
+     -17.96,
+     -12.352,
+     5.324,
+     10.831
+    ],
+    "style": "casement",
+    "panes": 2,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high strip",
+    "wall": "right",
+    "at": -7.45,
+    "box": [
+     -18.347,
+     -12.526,
+     16.093,
+     18.226
+    ],
+    "style": "casement",
+    "panes": 1,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "above the hood",
+    "wall": "right",
+    "at": -7.45,
+    "box": [
+     -2.294,
+     0.438,
+     12.579,
+     16.423
+    ],
+    "style": "casement",
+    "panes": 1,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry light",
+    "wall": "right",
+    "at": -7.45,
+    "box": [
+     -2.085,
+     0.297,
+     8.176,
+     10.975
+    ],
+    "style": "casement",
+    "panes": 1,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "end light",
+    "wall": "back",
+    "at": 20.218,
+    "box": [
+     -6.252,
+     -2.571,
+     9.097,
+     10.682
+    ],
+    "style": "casement",
+    "panes": 1,
+    "post": 0.226,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "slider grip",
+    "area": [
+     14.496,
+     14.612,
+     -10.884,
+     -10.693
+    ],
+    "z": [
+     5.683,
+     6.895
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "slider sill",
+    "area": [
+     11.312,
+     18.149,
+     -10.997,
+     -10.48
+    ],
+    "z": [
+     3.121,
+     3.279
+    ],
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pair rail",
+    "area": [
+     -17.533,
+     -12.843,
+     -7.322,
+     -7.187
+    ],
+    "z": [
+     8.201,
+     8.352
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck edge",
+    "area": [
+     [
+      -0.128,
+      -7.418
+     ],
+     [
+      0.725,
+      -7.418
+     ],
+     [
+      0.725,
+      -10.672
+     ],
+     [
+      2.722,
+      -10.661
+     ],
+     [
+      2.727,
+      -10.539
+     ],
+     [
+      19.702,
+      -10.539
+     ],
+     [
+      19.702,
+      -18.694
+     ],
+     [
+      17.187,
+      -18.694
+     ],
+     [
+      17.187,
+      -15.869
+     ],
+     [
+      13.296,
+      -15.869
+     ],
+     [
+      13.296,
+      -18.797
+     ],
+     [
+      4.524,
+      -18.797
+     ],
+     [
+      -0.128,
+      -15.114
+     ]
+    ],
+    "z": [
+     2.685,
+     3.115
+    ],
+    "material": "rail",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "board 1",
+    "area": [
+     [
+      19.702,
+      -18.694
+     ],
+     [
+      17.187,
+      -18.694
+     ],
+     [
+      17.187,
+      -18.304
+     ],
+     [
+      19.702,
+      -18.304
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 1b",
+    "area": [
+     [
+      13.296,
+      -18.797
+     ],
+     [
+      4.524,
+      -18.797
+     ],
+     [
+      3.9013,
+      -18.304
+     ],
+     [
+      13.296,
+      -18.304
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 2",
+    "area": [
+     [
+      19.702,
+      -18.291
+     ],
+     [
+      17.187,
+      -18.291
+     ],
+     [
+      17.187,
+      -17.783
+     ],
+     [
+      19.702,
+      -17.783
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 2b",
+    "area": [
+     [
+      13.296,
+      -18.291
+     ],
+     [
+      3.8849,
+      -18.291
+     ],
+     [
+      3.2432,
+      -17.783
+     ],
+     [
+      13.296,
+      -17.783
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 3",
+    "area": [
+     [
+      19.702,
+      -17.77
+     ],
+     [
+      17.187,
+      -17.77
+     ],
+     [
+      17.187,
+      -17.262
+     ],
+     [
+      19.702,
+      -17.262
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 3b",
+    "area": [
+     [
+      13.296,
+      -17.77
+     ],
+     [
+      3.2268,
+      -17.77
+     ],
+     [
+      2.5851,
+      -17.262
+     ],
+     [
+      13.296,
+      -17.262
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 4",
+    "area": [
+     [
+      19.702,
+      -17.249
+     ],
+     [
+      17.187,
+      -17.249
+     ],
+     [
+      17.187,
+      -16.741
+     ],
+     [
+      19.702,
+      -16.741
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 4b",
+    "area": [
+     [
+      13.296,
+      -17.249
+     ],
+     [
+      2.5687,
+      -17.249
+     ],
+     [
+      1.9271,
+      -16.741
+     ],
+     [
+      13.296,
+      -16.741
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 5",
+    "area": [
+     [
+      19.702,
+      -16.728
+     ],
+     [
+      17.187,
+      -16.728
+     ],
+     [
+      17.187,
+      -16.22
+     ],
+     [
+      19.702,
+      -16.22
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 5b",
+    "area": [
+     [
+      13.296,
+      -16.728
+     ],
+     [
+      1.9106,
+      -16.728
+     ],
+     [
+      1.269,
+      -16.22
+     ],
+     [
+      13.296,
+      -16.22
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 6",
+    "area": [
+     [
+      19.702,
+      -16.207
+     ],
+     [
+      17.187,
+      -16.207
+     ],
+     [
+      17.187,
+      -15.869
+     ],
+     [
+      13.296,
+      -15.869
+     ],
+     [
+      13.296,
+      -16.207
+     ],
+     [
+      1.2526,
+      -16.207
+     ],
+     [
+      0.6109,
+      -15.699
+     ],
+     [
+      19.702,
+      -15.699
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 7",
+    "area": [
+     [
+      19.702,
+      -15.686
+     ],
+     [
+      0.5945,
+      -15.686
+     ],
+     [
+      -0.0472,
+      -15.178
+     ],
+     [
+      19.702,
+      -15.178
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 8",
+    "area": [
+     [
+      19.702,
+      -15.165
+     ],
+     [
+      -0.0636,
+      -15.165
+     ],
+     [
+      -0.128,
+      -15.114
+     ],
+     [
+      -0.128,
+      -14.657
+     ],
+     [
+      19.702,
+      -14.657
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 9",
+    "area": [
+     [
+      19.702,
+      -14.644
+     ],
+     [
+      -0.128,
+      -14.644
+     ],
+     [
+      -0.128,
+      -14.136
+     ],
+     [
+      19.702,
+      -14.136
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 10",
+    "area": [
+     [
+      19.702,
+      -14.123
+     ],
+     [
+      -0.128,
+      -14.123
+     ],
+     [
+      -0.128,
+      -13.615
+     ],
+     [
+      19.702,
+      -13.615
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 11",
+    "area": [
+     [
+      19.702,
+      -13.602
+     ],
+     [
+      -0.128,
+      -13.602
+     ],
+     [
+      -0.128,
+      -13.094
+     ],
+     [
+      19.702,
+      -13.094
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 12",
+    "area": [
+     [
+      19.702,
+      -13.081
+     ],
+     [
+      -0.128,
+      -13.081
+     ],
+     [
+      -0.128,
+      -12.573
+     ],
+     [
+      19.702,
+      -12.573
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 13",
+    "area": [
+     [
+      19.702,
+      -12.56
+     ],
+     [
+      -0.128,
+      -12.56
+     ],
+     [
+      -0.128,
+      -12.052
+     ],
+     [
+      19.702,
+      -12.052
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 14",
+    "area": [
+     [
+      19.702,
+      -12.039
+     ],
+     [
+      -0.128,
+      -12.039
+     ],
+     [
+      -0.128,
+      -11.531
+     ],
+     [
+      19.702,
+      -11.531
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 15",
+    "area": [
+     [
+      19.702,
+      -11.518
+     ],
+     [
+      -0.128,
+      -11.518
+     ],
+     [
+      -0.128,
+      -11.01
+     ],
+     [
+      19.702,
+      -11.01
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 16",
+    "area": [
+     [
+      0.725,
+      -10.672
+     ],
+     [
+      2.722,
+      -10.661
+     ],
+     [
+      2.727,
+      -10.539
+     ],
+     [
+      19.702,
+      -10.539
+     ],
+     [
+      19.702,
+      -10.997
+     ],
+     [
+      -0.128,
+      -10.997
+     ],
+     [
+      -0.128,
+      -10.489
+     ],
+     [
+      0.725,
+      -10.489
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 17",
+    "area": [
+     [
+      0.725,
+      -10.476
+     ],
+     [
+      -0.128,
+      -10.476
+     ],
+     [
+      -0.128,
+      -9.968
+     ],
+     [
+      0.725,
+      -9.968
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 18",
+    "area": [
+     [
+      0.725,
+      -9.955
+     ],
+     [
+      -0.128,
+      -9.955
+     ],
+     [
+      -0.128,
+      -9.447
+     ],
+     [
+      0.725,
+      -9.447
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 19",
+    "area": [
+     [
+      0.725,
+      -9.434
+     ],
+     [
+      -0.128,
+      -9.434
+     ],
+     [
+      -0.128,
+      -8.926
+     ],
+     [
+      0.725,
+      -8.926
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 20",
+    "area": [
+     [
+      0.725,
+      -8.913
+     ],
+     [
+      -0.128,
+      -8.913
+     ],
+     [
+      -0.128,
+      -8.405
+     ],
+     [
+      0.725,
+      -8.405
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 21",
+    "area": [
+     [
+      0.725,
+      -8.392
+     ],
+     [
+      -0.128,
+      -8.392
+     ],
+     [
+      -0.128,
+      -7.884
+     ],
+     [
+      0.725,
+      -7.884
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "board",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "board 22",
+    "area": [
+     [
+      0.725,
+      -7.418
+     ],
+     [
+      0.725,
+      -7.871
+     ],
+     [
+      -0.128,
+      -7.871
+     ],
+     [
+      -0.128,
+      -7.418
+     ]
+    ],
+    "z": [
+     3.044,
+     3.151
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "notch post 1",
+    "area": [
+     13.021,
+     13.279,
+     -16.1,
+     -15.842
+    ],
+    "z": [
+     0.001,
+     5.938
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "notch rail 1",
+    "line": [
+     [
+      13.15,
+      -15.986,
+      3.131
+     ],
+     [
+      13.15,
+      -18.538,
+      3.113
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "notch post 2",
+    "area": [
+     17.222,
+     17.48,
+     -16.1,
+     -15.842
+    ],
+    "z": [
+     0.001,
+     5.938
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "notch rail 2",
+    "line": [
+     [
+      17.351,
+      -15.986,
+      3.131
+     ],
+     [
+      17.351,
+      -18.538,
+      3.113
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "garden flight",
+    "wall": "front",
+    "at": -0.117,
+    "span": [
+     -15.094,
+     -11.208
+    ],
+    "count": 5,
+    "z": 3.151,
+    "to": 0.319,
+    "run": 1.207,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "slider steps",
+    "wall": "right",
+    "at": -15.851,
+    "span": [
+     13.283,
+     17.213
+    ],
+    "count": 5,
+    "z": 3.151,
+    "to": 0.398,
+    "run": 0.969,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 1",
+    "area": [
+     -0.16,
+     0.196,
+     -15.189,
+     -14.833
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 2",
+    "area": [
+     4.434,
+     4.79,
+     -18.823,
+     -18.467
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 3",
+    "area": [
+     8.658,
+     9.014,
+     -18.823,
+     -18.467
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 4",
+    "area": [
+     12.983,
+     13.339,
+     -18.823,
+     -18.467
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 5",
+    "area": [
+     17.158,
+     17.514,
+     -18.715,
+     -18.359
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 6",
+    "area": [
+     19.365,
+     19.721,
+     -18.715,
+     -18.359
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 7",
+    "area": [
+     19.365,
+     19.721,
+     -14.753,
+     -14.397
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 8",
+    "area": [
+     19.365,
+     19.721,
+     -10.914,
+     -10.558
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck pier 9",
+    "area": [
+     -0.16,
+     0.196,
+     -11.36,
+     -11.004
+    ],
+    "z": [
+     -0.473,
+     5.945
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck balusters 1",
+    "line": [
+     [
+      0.018,
+      -15.011,
+      3.151
+     ],
+     [
+      4.612,
+      -18.645,
+      3.151
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck balusters 2",
+    "line": [
+     [
+      4.612,
+      -18.645,
+      3.151
+     ],
+     [
+      8.836,
+      -18.645,
+      3.151
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck balusters 3",
+    "line": [
+     [
+      8.836,
+      -18.645,
+      3.151
+     ],
+     [
+      13.161,
+      -18.645,
+      3.151
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck balusters 5",
+    "line": [
+     [
+      17.336,
+      -18.537,
+      3.151
+     ],
+     [
+      19.543,
+      -18.537,
+      3.151
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck balusters 6",
+    "line": [
+     [
+      19.543,
+      -18.537,
+      3.151
+     ],
+     [
+      19.543,
+      -14.575,
+      3.151
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck balusters 7",
+    "line": [
+     [
+      19.543,
+      -14.575,
+      3.151
+     ],
+     [
+      19.543,
+      -10.736,
+      3.151
+     ]
+    ],
+    "h": 2.72,
+    "material": "rail",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "flight newel 1",
+    "area": [
+     -4.8295,
+     -4.5405,
+     -15.1155,
+     -14.8265
+    ],
+    "z": [
+     -0.353,
+     3.801
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "handrail 1",
+    "line": [
+     [
+      -4.687,
+      -14.971,
+      0.843
+     ],
+     [
+      0.007,
+      -14.971,
+      3.151
+     ]
+    ],
+    "h": 2.721,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "flight newel 2",
+    "area": [
+     -4.8295,
+     -4.5405,
+     -11.4155,
+     -11.1265
+    ],
+    "z": [
+     -0.353,
+     3.801
+    ],
+    "material": "rail",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "handrail 2",
+    "line": [
+     [
+      -4.687,
+      -11.271,
+      0.843
+     ],
+     [
+      0.007,
+      -11.271,
+      3.151
+     ]
+    ],
+    "h": 2.721,
+    "from": "photo"
+   }
+  ]
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     19.5,
+     9.5
+    ],
+    [
+     19.5,
+     -6.0
+    ],
+    [
+     20.8,
+     -6.0
+    ],
+    [
+     20.8,
+     -10.9
+    ],
+    [
+     19.7,
+     -10.9
+    ],
+    [
+     2.7,
+     -10.8
+    ],
+    [
+     1.7,
+     -10.7
+    ],
+    [
+     0.7,
+     -10.7
+    ],
+    [
+     0.7,
+     -7.8
+    ],
+    [
+     -0.1,
+     -7.8
+    ],
+    [
+     -21.5,
+     -7.9
+    ],
+    [
+     -21.5,
+     9.5
+    ],
+    [
+     19.5,
+     9.5
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -46.3,
+     -20.4
+    ],
+    [
+     -58.5,
+     -20.6
+    ],
+    [
+     -58.5,
+     -18.4
+    ],
+    [
+     -71.1,
+     -18.5
+    ],
+    [
+     -74.4,
+     -13.7
+    ],
+    [
+     -74.6,
+     -5.9
+    ],
+    [
+     -72.2,
+     -1.9
+    ],
+    [
+     -72.3,
+     8.5
+    ],
+    [
+     -30.6,
+     9.2
+    ],
+    [
+     -30.1,
+     -20.2
+    ],
+    [
+     -46.3,
+     -20.4
+    ]
+   ],
+   [
+    [
+     -40.2,
+     -46.3
+    ],
+    [
+     -40.5,
+     -27.4
+    ],
+    [
+     -27.6,
+     -27.4
+    ],
+    [
+     -20.9,
+     -27.6
+    ],
+    [
+     -17.6,
+     -27.8
+    ],
+    [
+     -5.3,
+     -27.8
+    ],
+    [
+     -5.2,
+     -52.1
+    ],
+    [
+     -22.2,
+     -52.2
+    ],
+    [
+     -22.2,
+     -46.3
+    ],
+    [
+     -40.2,
+     -46.3
+    ]
+   ],
+   [
+    [
+     14.5,
+     -94.7
+    ],
+    [
+     14.4,
+     -98.5
+    ],
+    [
+     10.1,
+     -102.2
+    ],
+    [
+     4.5,
+     -102.1
+    ],
+    [
+     0.9,
+     -97.8
+    ],
+    [
+     0.9,
+     -95.7
+    ],
+    [
+     -3.0,
+     -99.8
+    ],
+    [
+     -5.7,
+     -96.9
+    ],
+    [
+     -5.3,
+     -79.4
+    ],
+    [
+     0.4,
+     -79.5
+    ],
+    [
+     0.6,
+     -66.9
+    ],
+    [
+     -1.3,
+     -66.9
+    ],
+    [
+     -1.2,
+     -60.2
+    ],
+    [
+     1.9,
+     -60.2
+    ],
+    [
+     2.1,
+     -51.8
+    ],
+    [
+     7.7,
+     -51.9
+    ],
+    [
+     7.8,
+     -45.8
+    ],
+    [
+     19.5,
+     -46.1
+    ],
+    [
+     18.5,
+     -94.8
+    ],
+    [
+     14.5,
+     -94.7
+    ]
+   ],
+   [
+    [
+     -8.9,
+     19.5
+    ],
+    [
+     -22.0,
+     19.5
+    ],
+    [
+     -22.3,
+     22.8
+    ],
+    [
+     -34.9,
+     22.8
+    ],
+    [
+     -34.9,
+     17.4
+    ],
+    [
+     -34.9,
+     15.6
+    ],
+    [
+     -41.7,
+     15.6
+    ],
+    [
+     -69.7,
+     15.6
+    ],
+    [
+     -69.7,
+     19.0
+    ],
+    [
+     -73.0,
+     22.1
+    ],
+    [
+     -73.1,
+     28.5
+    ],
+    [
+     -69.5,
+     31.7
+    ],
+    [
+     -69.5,
+     33.5
+    ],
+    [
+     -69.5,
+     35.1
+    ],
+    [
+     -38.6,
+     35.1
+    ],
+    [
+     -8.9,
+     35.2
+    ],
+    [
+     -8.9,
+     19.5
+    ]
+   ],
+   [
+    [
+     -25.2,
+     42.0
+    ],
+    [
+     -34.2,
+     42.0
+    ],
+    [
+     -37.0,
+     42.0
+    ],
+    [
+     -37.0,
+     40.9
+    ],
+    [
+     -38.1,
+     40.9
+    ],
+    [
+     -69.4,
+     40.9
+    ],
+    [
+     -69.4,
+     43.8
+    ],
+    [
+     -72.3,
+     47.3
+    ],
+    [
+     -72.3,
+     53.6
+    ],
+    [
+     -69.2,
+     56.8
+    ],
+    [
+     -69.2,
+     59.5
+    ],
+    [
+     -36.8,
+     59.5
+    ],
+    [
+     -36.8,
+     57.9
+    ],
+    [
+     -18.5,
+     57.9
+    ],
+    [
+     -18.5,
+     42.1
+    ],
+    [
+     -25.2,
+     42.0
+    ]
+   ],
+   [
+    [
+     103.2,
+     -21.3
+    ],
+    [
+     103.0,
+     -26.7
+    ],
+    [
+     102.7,
+     -33.7
+    ],
+    [
+     67.4,
+     -32.0
+    ],
+    [
+     67.9,
+     -20.0
+    ],
+    [
+     64.4,
+     -19.9
+    ],
+    [
+     64.7,
+     -12.6
+    ],
+    [
+     64.8,
+     -9.4
+    ],
+    [
+     68.4,
+     -9.6
+    ],
+    [
+     68.4,
+     -8.0
+    ],
+    [
+     86.4,
+     -8.7
+    ],
+    [
+     86.4,
+     -7.9
+    ],
+    [
+     103.8,
+     -8.6
+    ],
+    [
+     103.2,
+     -21.3
+    ]
+   ],
+   [
+    [
+     104.1,
+     6.2
+    ],
+    [
+     77.0,
+     7.2
+    ],
+    [
+     73.6,
+     7.3
+    ],
+    [
+     73.6,
+     8.3
+    ],
+    [
+     73.9,
+     14.9
+    ],
+    [
+     70.0,
+     15.0
+    ],
+    [
+     70.1,
+     18.4
+    ],
+    [
+     65.1,
+     18.5
+    ],
+    [
+     61.9,
+     18.7
+    ],
+    [
+     62.2,
+     25.4
+    ],
+    [
+     62.2,
+     26.4
+    ],
+    [
+     62.4,
+     31.1
+    ],
+    [
+     74.5,
+     30.7
+    ],
+    [
+     74.6,
+     32.0
+    ],
+    [
+     103.0,
+     31.0
+    ],
+    [
+     105.0,
+     30.9
+    ],
+    [
+     104.8,
+     27.3
+    ],
+    [
+     104.7,
+     23.9
+    ],
+    [
+     104.2,
+     8.3
+    ],
+    [
+     104.1,
+     6.2
+    ]
+   ],
+   [
+    [
+     -40.5,
+     -27.4
+    ],
+    [
+     -40.2,
+     -46.3
+    ],
+    [
+     -40.4,
+     -46.3
+    ],
+    [
+     -41.3,
+     -46.3
+    ],
+    [
+     -41.3,
+     -48.3
+    ],
+    [
+     -67.9,
+     -48.4
+    ],
+    [
+     -67.9,
+     -45.7
+    ],
+    [
+     -70.4,
+     -43.9
+    ],
+    [
+     -70.4,
+     -38.4
+    ],
+    [
+     -67.7,
+     -34.9
+    ],
+    [
+     -67.7,
+     -33.3
+    ],
+    [
+     -69.7,
+     -33.1
+    ],
+    [
+     -69.7,
+     -28.1
+    ],
+    [
+     -69.7,
+     -26.9
+    ],
+    [
+     -67.7,
+     -26.9
+    ],
+    [
+     -67.7,
+     -26.2
+    ],
+    [
+     -46.4,
+     -26.2
+    ],
+    [
+     -40.5,
+     -26.2
+    ],
+    [
+     -40.5,
+     -27.4
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -28.803,
+    27.974,
+    38
+   ],
+   "y": [
+    -26.727,
+    17.122,
+    30
+   ],
+   "hundredths": [
+    "2 -1 -5 -8 -10 -9 -7 -6 -4 -2 1 4 8 12 15 19 22 25 28 31 33 35 37 37 30 17 8 14 27 37",
+    "7 7 4 0 -2 -3 -1 1 3 6 9 12 15 18 21 24 27 29 31 34 36 38 39 39 32 18 7 12 25 34",
+    "15 16 15 12 9 6 7 10 13 15 18 20 23 25 28 30 32 34 35 37 39 41 42 42 36 20 7 9 20 29",
+    "22 24 25 24 19 14 13 17 20 22 24 26 28 30 32 34 35 37 39 40 42 43 44 44 39 24 9 7 16 25",
+    "27 29 31 32 29 23 20 22 25 27 28 30 32 34 35 37 38 40 41 42 43 44 45 45 40 28 13 7 14 21",
+    "30 32 34 36 35 31 28 28 29 30 32 33 35 36 37 39 40 41 41 42 43 43 44 44 41 31 16 9 12 17",
+    "33 34 36 37 37 35 33 32 32 33 35 36 37 37 38 39 39 40 40 41 41 42 42 42 41 32 18 10 10 13",
+    "34 35 36 37 38 37 36 34 33 34 36 37 38 38 38 38 39 39 39 40 40 40 41 41 40 32 19 10 8 10",
+    "34 35 36 37 38 38 38 36 34 34 36 38 38 38 39 39 39 39 39 40 40 40 40 40 39 32 19 10 8 8",
+    "35 35 36 37 38 38 38 36 34 33 36 38 38 39 39 39 39 40 40 40 40 40 40 40 39 33 20 11 8 7",
+    "36 36 36 36 37 38 38 36 33 32 35 37 37 38 38 38 39 39 39 39 40 40 40 40 39 32 20 10 7 5",
+    "37 36 36 36 37 38 37 35 32 31 34 36 36 37 37 37 37 37 38 38 38 38 39 39 38 32 20 9 4 2",
+    "38 37 36 36 37 38 37 35 32 31 33 35 36 36 36 36 36 36 36 36 37 37 37 37 36 32 22 9 1 -2",
+    "39 38 37 37 37 37 37 35 31 31 33 35 35 35 35 35 35 35 35 35 35 35 35 35 35 31 22 7 -3 -7",
+    "40 39 38 37 37 37 37 35 32 31 33 35 35 34 34 34 33 33 33 32 32 32 32 32 31 27 16 1 -9 -14",
+    "41 41 39 38 37 37 37 36 34 33 33 34 33 33 32 32 31 31 31 30 30 30 29 29 28 21 9 -5 -16 -21",
+    "43 42 40 39 38 38 38 37 36 34 33 32 31 30 29 29 29 28 28 27 26 26 26 26 24 16 3 -11 -21 -26",
+    "44 43 42 40 39 38 38 38 36 35 33 31 29 27 26 25 25 24 23 22 21 21 21 21 18 9 -4 -16 -25 -29",
+    "46 45 43 41 39 38 38 37 36 34 32 29 27 25 23 21 20 19 18 17 17 16 16 15 11 2 -11 -22 -29 -32",
+    "48 46 44 42 40 38 38 37 36 33 31 28 26 23 21 19 17 15 14 13 12 12 11 10 6 -4 -18 -28 -35 -37",
+    "50 47 44 41 40 40 40 38 36 33 31 28 25 23 20 18 15 13 11 10 8 7 7 5 2 -9 -24 -35 -41 -43",
+    "52 48 44 41 40 41 42 40 37 34 32 29 26 23 20 18 15 12 10 8 6 4 3 1 -3 -13 -28 -40 -46 -47",
+    "54 49 44 40 41 43 43 42 39 36 33 30 27 24 21 18 16 13 10 7 5 2 0 -2 -6 -16 -31 -43 -48 -48",
+    "55 50 43 40 42 45 45 43 41 38 35 32 29 26 23 20 17 14 11 8 5 3 0 -2 -6 -16 -31 -44 -49 -50",
+    "56 49 42 40 43 47 47 45 42 39 36 33 30 27 25 22 19 16 13 10 7 4 2 0 -4 -13 -27 -41 -49 -51",
+    "58 49 41 40 44 48 49 47 44 41 38 35 32 29 26 23 20 17 14 11 9 6 4 3 -1 -9 -23 -38 -48 -53",
+    "58 49 41 40 45 50 51 49 46 43 40 37 34 31 28 25 22 19 16 13 10 7 6 5 2 -6 -20 -35 -47 -54",
+    "58 49 42 42 46 52 55 53 49 45 41 38 35 32 29 26 24 21 17 14 11 9 9 8 6 -2 -17 -32 -44 -52",
+    "60 52 45 44 48 54 58 59 56 50 45 41 37 34 31 28 25 22 18 15 12 11 12 13 11 4 -11 -27 -41 -50",
+    "62 56 49 45 47 52 58 63 63 58 51 45 40 36 33 30 26 23 18 15 14 15 17 19 19 13 -2 -20 -37 -48",
+    "64 59 51 45 44 49 56 64 70 68 62 53 45 39 35 31 27 23 19 17 17 19 21 24 26 22 8 -11 -30 -41",
+    "64 59 52 47 45 47 54 64 73 76 72 63 53 45 39 34 29 25 22 21 22 23 24 27 31 30 17 -3 -20 -31",
+    "59 56 53 51 50 50 54 63 72 77 76 69 61 55 50 45 39 35 33 31 28 26 26 30 36 35 22 3 -13 -22",
+    "52 52 53 55 54 53 55 61 69 72 71 68 65 67 68 66 62 58 53 45 36 29 28 32 37 35 22 4 -8 -14",
+    "46 48 53 56 55 52 52 56 61 64 64 63 66 72 79 82 82 78 69 55 40 30 27 31 33 29 17 5 -2 -4",
+    "38 41 47 50 49 45 42 44 48 53 56 58 60 67 75 82 85 82 71 53 36 25 23 26 26 21 12 5 4 5",
+    "25 28 34 37 36 32 29 29 33 40 46 50 52 56 63 71 76 73 62 46 30 20 17 19 19 13 5 3 5 9",
+    "15 18 22 25 23 20 19 19 23 31 39 44 46 48 53 60 66 64 55 41 27 17 13 15 14 7 -1 -2 3 8"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -21.8,
+   -19.73,
+   -2.04,
+   20.97,
+   10.12,
+   24.87
+  ],
+  "sqft": {
+   "blue": 167.7,
+   "board": 225.5,
+   "charcoal": 56.3,
+   "concrete": 2450.5,
+   "dark": 2.6,
+   "deck": 341.2,
+   "door": 50.4,
+   "frame": 156.1,
+   "glass": 423.7,
+   "lamp": 1.0,
+   "metal": 227.2,
+   "rail": 524.8,
+   "ridge": 56.4,
+   "roof": 2437.3,
+   "sky": 41.7,
+   "trim": 252.6,
+   "wood": 5245.0,
+   "zinc": 106.0
+  }
+ }
+}

@@ -2,6 +2,7 @@
 // keeps the original City tiles. See custom-rows.mjs for protected drawings.
 import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
+import details from "../walk/house-details/index.json" with { type: "json" };
 
 export const tiles = index.tiles;
 const kinds = { panel: "metal", concrete: "stone" };
@@ -18,13 +19,147 @@ export function houseLook(b) {
   }
   return looks.get(b[4]);
 }
-// This describes the *saved* shape. Openings drawn in Walk come from
-// the viewer's own wall layout, even on a photo-read house.
+// City address points 33009 and 11286 distinguish the street and
+// rear houses. The shared parcel uses the rear address for both.
+function decaturFront(b) {
+  return b[4] === 4166 && b[0] === "684-2" && index.snapshot === "cambridge-2026-12-23" &&
+    details.rows[4166]?.id === b[0] && details.rows[4166].file === "4166.bin?v=33a516f98c72";
+}
+
+// Points 24412 and 25682 share one footprint. They do not tell us
+// which door is which. Points 8149 and 32729 identify the rear houses.
+const courtHouses = new Map([
+  [655, {
+    id: "368-68", spec: "e01d086ba563", lot: "114-92", loc: "F_763527_2960410", address: "2 and 3 Farrell Way",
+    note: "The two doors share one red stair. The City points do not assign a number to each door. " +
+      "A Historical Commission photo shows this front. The parcel photos show the yellow house.",
+    estimates: "The side landings and roof fittings are estimates.",
+  }],
+  [3887, {
+    id: "711-13", spec: "855b39d3c972", lot: "102-45", loc: "F_761488_2956084", address: "462 Putnam Ave",
+    note: "The house behind 460 has two three-story bays facing the drive. The 2021 scan measures the overhangs at several heights. " +
+      "The illustration follows the upper roof and shows the lower porch separately.",
+    estimates: "The entry and hidden windows are estimates from City views.",
+  }],
+  [5644, {
+    id: "453-11", spec: "a2b044992143", lot: "116-119", loc: "F_761242_2960152", address: "10-2 Ellery St",
+    note: "This mansard stands behind the cottage. City views show four dormers facing the court and three above the garden bay. " +
+      "The 2021 scan gives their roof heights.",
+    estimates: "The sheltered door and garden stair are estimates.",
+  }],
+]);
+
+function courtHouse(b) {
+  const info = courtHouses.get(b[4]), detail = details.rows[b[4]];
+  if (info && b[2] === "BLDG" && index.snapshot === "cambridge-2026-12-23" && b[0] === info.id &&
+      detail?.id === b[0] && detail.spec === info.spec && houseLook(b)?.passed === false) return info;
+}
+
+export function houseAddress(b, parcel) {
+  if (b[2] === "BLDG" && parcel?.[1] === "94-61" && parcel[2] === "F_762935_2956837" &&
+      decaturFront(b) && houseLook(b)) return "7 Decatur St";
+  const info = courtHouse(b);
+  if (info && info.lot === parcel?.[1] && info.loc === parcel[2]) return info.address;
+  // The two Amory parcel labels belong to the houses at the street.
+  // Tie the rear labels to the City points and the reviewed drawings.
+  if (index.snapshot !== "cambridge-2026-12-23" || b[2] !== "BLDG" || !parcel) return;
+  const detail = details.rows[b[4]];
+  if (b[4] === 782 && b[0] === "394-15" && parcel[1] === "110-46" && parcel[2] === "F_764213_2960811" &&
+      detail?.id === b[0] && detail.spec === "1657db3b92c7" && houseLook(b)) return "118 Amory St";
+  if (b[4] === 825 && b[0] === "374-39" && parcel[1] === "110-93" && parcel[2] === "F_764107_2960916" &&
+      detail?.id === b[0] && detail.spec === "84bfc8f324be" && houseLook(b)) return "123–125 Amory St";
+}
+
+// These houses share a parcel with the building in the assessor
+// photos. Match the actual drawing before describing its evidence.
+const sharedLots = new Map([
+  [368, ["c445f5464e26", "56½ Howard Street"]],
+  [5153, ["8900532dbc35", "529 Franklin Street"]],
+  [3924, ["cea367908a6f", "147 Hamilton Street"]],
+  [4162, ["a061468ce771", "64 Prince Street"]],
+  [4439, ["eb7948101c1b", "14½ Cottage Street"]],
+]);
+
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
+  const info = courtHouse(b);
+  if (info) return info.note + " " + (measured ? info.estimates : "Walk estimates the openings.") +
+    " Choose Geometry for the City reference.";
+  if (b[4] === 775 && b[0] === "362-13" && index.snapshot === "cambridge-2026-12-23" &&
+      details.rows[775]?.spec === "62620e19d288" && !look.passed) {
+    return "The garage behind 12 Maple Avenue became an accessory apartment under permit 202041. " +
+      "The 2021 scan predates the conversion. The new roof height is uncertain. " +
+      (measured ? "The doors and windows follow the plans in BZA-204121. " : "Walk estimates the openings. ") +
+      "Choose Geometry for the City reference.";
+  }
+  if (b[4] === 6860 && b[0] === "400-16" && index.snapshot === "cambridge-2026-12-23" &&
+      details.rows[6860]?.spec === "38f42f36abab" && !look.passed) {
+    return "28 and 30 Winter Street share this gable. The 2024 survey and 2025 passage photo show the side porch. " +
+      "The chimney in the 2021 scan is gone in the 2026 aerial. The parcel photo shows another building. " +
+      (measured ? "The openings are illustrative. " : "Walk estimates the openings. ") +
+      "The City address points do not identify individual doors. Choose Geometry for the City reference.";
+  }
+  // The original laser surface is still useful for the ridge and gable ends.
+  // It predates the broad dormers and the solar panels on the later house.
+  if (b[4] === 2542 && b[0] === "107-20" && index.snapshot === "cambridge-2026-12-23" &&
+      details.rows[2542]?.spec === "14bd431d49a6" && !look.passed && look.roofError === 2.08) {
+    return "37-A Hubbard Avenue is behind 37. Check the roof. The dormers in the 2022 photos and the panels in the 2023 and 2026 aerials postdate the 2021 scan. " +
+      "The median difference is 2.08 feet across 557 roof points and 1.97 feet for the 190 set aside for review. " +
+      (measured ? "The windows and doors are illustrative." : "Walk estimates the openings.") +
+      " Choose Geometry for the City reference.";
+  }
+  const shared = sharedLots.get(b[4]), detail = details.rows[b[4]];
+  if (index.snapshot === "cambridge-2026-12-23" && !look.passed && detail?.id === b[0]) {
+    if (b[4] === 3811 && detail.spec === "c0ab32f2dc7d") {
+      return "This is the rear house at 252 Pearl Street. The drive leads to the entry under the upper floor. " +
+        "The illustration uses 2016 and 2025 photos and the 2021 laser scan. " +
+        (measured ? "The sheltered door and unseen windows are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+    if (b[4] === 5571 && detail.spec === "69732f7ed936") {
+      return "61-A and 61-B Sixth Street share this building behind the street house. " +
+        "City views and the 2021 laser scan show two balconies and a common lower landing. " +
+        (measured ? "The balcony doors and rail spacing are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+    if (b[4] === 782 && detail.spec === "1657db3b92c7") {
+      return "118 Amory Street stands behind 116. The 2024 photo shows two entrances, one beneath the wood landing. " +
+        "The 2021 laser scan gives the slopes of the main roof and the smaller canopy. " +
+        (measured ? "The step count and partly hidden windows are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+    if (b[4] === 825 && detail.spec === "84bfc8f324be") {
+      return "The City places both 123 and 125 Amory Street here, behind 119. City views show a covered stair at one end and open balconies at the other. " +
+        "The roof edges overlap in the 2021 scan. " +
+        (measured ? "The sheltered doors are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+  }
+  if (b[4] === 4355 && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
+      detail?.id === b[0] && detail.spec === "5dd990662826") {
+    const openings = measured ? "The recessed court doors and hidden windows are estimates." : "Walk estimates the openings.";
+    return "12 Perry Street is the long gabled building. The parcel photos show the neighboring mansard. " +
+      "This illustration uses 2016 and 2019 photographs, City views and the 2021 laser scan. " +
+      openings + " Choose Geometry for the City reference.";
+  }
+  if (shared && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
+      detail?.id === b[0] && detail.spec === shared[0]) {
+    const roof = b[4] === 3924
+      ? " The gable is uncertain. Of 95 scan points set aside to check the fit, 46 fall within a foot of the roof. Higher returns may be trees."
+      : "";
+    const openings = measured ? " The windows and doors are illustrative." : " Walk estimates the openings.";
+    const position = b[4] === 4162 ? "is the front house" : "is the rear house";
+    return shared[1] + " " + position + ". The parcel photos show a different building. " +
+      "This illustration uses City aerial views and the 2021 laser scan." + roof + openings +
+      " Choose Geometry for the City reference.";
+  }
   const caution = !Number.isFinite(look.roofError) ? " This roof needs a laser comparison."
     : look.roofError > 0.5 ? " Check the roof. The median difference from the scan is " + look.roofError + " ft." : "";
+  if (measured && decaturFront(b))
+    return "The construction photo shows three window openings at 7 Decatur Street. " +
+      "The 2021 laser scan gives the roof and stair heights. Finishes, the door and other windows " +
+      "are estimates from 2023 and 2024 City views. Choose Geometry for the City reference.";
   if (measured) return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
     " Street details use photo measurements. Hidden openings, including some doors, and colors are estimates. Choose Geometry for the City reference.";
   return "Illustrated shape from the City footprint and 2021 laser scan." + caution +

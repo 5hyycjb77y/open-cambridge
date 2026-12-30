@@ -8,7 +8,7 @@ import { studies } from "./studies.mjs";
 import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
 import { sites, footprint, links } from "./identity.mjs";
 import { readCity } from "../context.js";
-import { districts } from "../districts.mjs";
+import { districtStudy, districts } from "../districts.mjs";
 import { selectPilot } from "../pilot.js";
 import { isAvenueStudy } from "../avenue.mjs";
 import { fitWestBuilding } from "../circuit-west.mjs";
@@ -106,8 +106,11 @@ export function availableForDrawing(B, P) {
     if (row) records.push(Number(row[1]));
   }
   const pilot = new Set(selectPilot(0, 0, Infinity).map(t => t.id));
+  // Some first-time district studies replace an existing automatic
+  // facade. Keep its tested fallback when districts or terrain are off.
+  // housesSteps already chooses just one of the two for each building.
+  const drawings = new Map(districts.flatMap(d => Object.entries(d.studies)));
   const skip = new Set([
-    ...districts.flatMap(d => Object.keys(d.studies).map(Number)),
     ...bank.map(r => r[0]), ...decks.map(r => r.row),
     ...Object.values(reserved).flat(),
     ...protectedSites(B, P), ...records, ...Object.keys(mechanicals).map(Number),
@@ -115,6 +118,8 @@ export function availableForDrawing(B, P) {
   ]);
   return b => {
     const [id, , , , row] = b;
+    const art = drawings.get(String(row));
+    if (art && (!art.keepAutomatic || studies[row] || b[2] !== "BLDG" || districtStudy(b) !== art)) return false;
     if (skip.has(row) || pilot.has(id) || isAvenueStudy(b) || squareBuilding(b) ||
         atlasColor(b) || fitWestBuilding(b) !== b || isFoundry(b) || landmarkFor(b)) return false;
     return true;

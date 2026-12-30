@@ -235,6 +235,11 @@ export function summerSky(refresh) {
       vec3 sky=texture2D(skyMap,uv).rgb;
       sky=1.-exp(-sky*1.68);
       if(dot(sky,sky)<.00001)sky=vec3(.19,.37,.68);
+      #ifdef USE_CAMBRIDGE_SKY
+        // Preserve the bright photographed cloud field above the clear air.
+        float clouds = smoothstep(.28,.78,min(sky.r,min(sky.g,sky.b)));
+        sky=clearSky(sky,r,sunVector,.77*(1.-.91*clouds));
+      #endif
       float sun=max(0.,dot(sunVector,r));
       sky=mix(airColor,sky,smoothstep(0.,.22,r.y));
       sky+=smoothstep(0.,.12,r.y)*vec3(1.,.82,.6)*(.19*pow(sun,12.)+.28*pow(sun,200.)+smoothstep(.99987,.99998,sun));

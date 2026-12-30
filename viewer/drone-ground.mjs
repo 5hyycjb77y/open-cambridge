@@ -6,6 +6,7 @@ import * as T from "three";
 import { runSlices } from "./slices.mjs";
 import { graphics } from "./summer-preview.mjs";
 import { aerialFinish } from "./aerial-surface.mjs";
+import { joinAerial, lowerBanks } from "./shoreline.mjs";
 export { aerialFinish };
 
 const MOVE = 420;
@@ -22,7 +23,7 @@ export function bounds(ring) {
   return [w, s, e, n];
 }
 
-function sheet(terrain, across, down, size, under, cell, summer, buildings) {
+function sheet(terrain, across, down, size, under, cell, summer, buildings, water) {
   const canvas = document.createElement("canvas"), k = size / Math.max(across, down);
   canvas.width = Math.round(across * k);
   canvas.height = Math.round(down * k);
@@ -94,6 +95,7 @@ function sheet(terrain, across, down, size, under, cell, summer, buildings) {
       if (i % 2000 === 1999) yield;
       heights[i] = level.call(terrain, x + p.getX(i), y - p.getZ(i)) - under;
     }
+    lowerBanks(heights, geometry, x, y, water, terrain, under);
     // Publish the picture, its heights and its place together.
     for (let i = 0; i < p.count; i++) p.setY(i, heights[i]);
     p.needsUpdate = true;
@@ -111,14 +113,26 @@ export function farGround(streets, water, terrain, compact = false, summer = fal
     .map(([shapes, color]) => [shapes.map((poly) => [bounds(poly[0]), poly]), color]);
   const trees = streets.trees ?? [], group = new T.Group();
   const [west, south, east, north] = [-15500, -11500, 14500, 11500];
-  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60, summer, buildings), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150, summer, buildings);
+  let elevation = terrain.enabled;
+  const under = 5.6;
+  const near = sheet(terrain, 4800, 4800, 2048, under, 60, summer, buildings, water);
+  const all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150, summer, buildings, water);
+  const join = joinAerial(near.mesh, all.mesh, terrain, water, under);
   group.name = "Ground from the air";
   group.add(near.mesh, all.mesh);
   let at = null, busy = false, whole = false;
   return {
     group,
     async update(x, y) {
-      if (busy || (at && whole && Math.hypot(x - at[0], y - at[1]) <= MOVE)) return;
+      if (busy) return;
+      // A parked drone can switch between measured and level terrain.
+      // Retire the old heights even if the camera hasn't moved.
+      if (elevation !== terrain.enabled) {
+        elevation = terrain.enabled;
+        at = null;
+        whole = false;
+      }
+      if (at && whole && Math.hypot(x - at[0], y - at[1]) <= MOVE) return;
       busy = true;
       const close = !at || Math.hypot(x - at[0], y - at[1]) > MOVE;
       try {
@@ -129,6 +143,7 @@ export function farGround(streets, water, terrain, compact = false, summer = fal
           await runSlices(all.draw(layers, trees, (west + east) / 2, (south + north) / 2), () => true);
           whole = true;
         }
+        if (whole) join();
       } finally {
         busy = false;
       }

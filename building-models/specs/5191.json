@@ -14,7 +14,7 @@
   "x_axis_deg": 145.0085654019325,
   "z0_navd88_ft": 35.59704166666674
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -66,17 +66,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "2d8f3be98d36f4bd544f2e55a6c63b0c37d5c198",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -104,33 +112,39 @@
   },
   "parts_by_source": {
    "laser": 19,
-   "photo": 43,
-   "guess": 155
+   "photo": 61,
+   "guess": 117
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "a door 9.0 ft tall"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    -1.8182653240119715,
-    2.421404466013054,
-    -2.747914261056773,
-    -86.02679902401222,
-    23.65966851981166,
-    7.120309252241225,
-    1251.7952419214903
+    0.980196195953127,
+    -1.344176215436445,
+    1.4680702768120888,
+    -76.42762533215314,
+    22.487719617157666,
+    10.541215699720942,
+    1067.3037110185628
    ],
    "size": [
     1600,
     1069
    ],
-   "median_px": 8.58503491731541,
-   "renamed": {}
+   "median_px": 6.2813696820840335,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.771,
+    "outline_after": 0.774,
+    "wire_before": 0.654,
+    "wire_after": 0.688
+   }
   }
  },
  "spec": {
@@ -138,14 +152,15 @@
   "notes": [
    "Match: the photo shows a wide yellow gabled house with the number 5 over an enclosed entry. The laser has the same gable with a clipped peak, the flat-roofed left dormer with a raised skylight on it, and a chimney at the dormer front corner. The City outline has the entry in the same place.",
    "The chimney and skylight stand 12 ft behind the front wall and land within about 10 pixels of their laser places in a separate camera solution.",
-   "Four camera marks are window corners. Their height is an average of the left and right windows from that first solution, on the assumption that the rows are level."
+   "The camera uses the outer fascia and the two bottom corners of the enclosed entry in place of the earlier assumption about the lower windows. Heights estimated from the scan at the small flat roof and treads. The two low corners are less certain than the roof.",
+   "City of Cambridge 2023 and 2024 oblique views, https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035 (checked Dec 30, 2026). Both views show blue siding around the same enclosed entry. Use the later blue, white surround and muted green-gray canopy. The archived photo supplies the window measurements and timber pattern."
   ],
   "unresolved": [
-   "Only the front is visible. Windows and shutters on the left, right and back walls and on the rear blocks are guesses.",
+   "Only the front is measured from the photo. Windows on the left, right, back and rear blocks are guesses. The later front shows no shutters on the left. Omitted them on the less certain right, too. Blue and green hues are estimates.",
    "A tree hides most of the upper left window. Its position is copied from the window below. Another tree hides the right eave.",
-   "The entry door measures about 9 ft tall including its lower panels. It is a tall pair of doors, so the gate flag is accepted. The panels under the sidelights and the timber truss over the door are simplified.",
+   "The heights of the lower panels, threshold and small handles are approximate. Foliage and a fence obscure the foot of the steps.",
    "The right dormer and second skylight are known only from the laser. Their siding color is copied from the left dormer.",
-   "The roof brackets and the board along the sloping eaves are left out."
+   "The small front brackets follow the visible ends in photo-0, fitted under the sloping roof. Profile and depth are simplified. The far corner behind the tree is uncertain."
   ],
   "corners": {
    "A.fl": [
@@ -332,32 +347,25 @@
       37.8
      ],
      [
-      640,
-      636,
-      -29,
-      15.1,
-      10.05
+      1086,
+      573,
+      -32.6,
+      -4.5,
+      13.35
      ],
      [
-      1178,
-      644,
-      -29,
-      -12.15,
-      10.05
+      1047,
+      840,
+      -31.5,
+      -3.4,
+      2.05
      ],
      [
-      710,
-      775,
-      -29,
-      11.95,
-      3.55
-     ],
-     [
-      1108,
-      778,
-      -29,
-      -8.55,
-      3.55
+      850,
+      840,
+      -31.5,
+      6.6,
+      2.05
      ]
     ],
     "edges": [
@@ -617,7 +625,7 @@
     ],
     "top": 12.9,
     "material": "trim",
-    "roof": "roof",
+    "roof": "slate",
     "overhang": 1.1,
     "note": "enclosed glazed entry on the City porch outline",
     "from": "photo"
@@ -627,13 +635,16 @@
     "name": "entry steps",
     "wall": "front",
     "at": -31.5,
-    "z": 2.4,
+    "z": 2.08,
     "span": [
      -3,
      6.2
     ],
     "count": 4,
-    "from": "photo"
+    "from": "photo",
+    "run": 1.09,
+    "to": 0.35,
+    "material": "concrete"
    },
    {
     "type": "block",
@@ -671,10 +682,10 @@
     "type": "block",
     "name": "window hood",
     "area": [
-     -30.1,
+     -30.12,
      -28.9,
-     -1.9,
-     5
+     -0.59,
+     5.21
     ],
     "z": [
      21.2,
@@ -682,16 +693,424 @@
     ],
     "material": "trim",
     "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "vestibule doors",
+    "wall": "front",
+    "at": -31.5,
+    "px": [
+     "photo-0",
+     905,
+     637,
+     997,
+     827
+    ],
+    "glass_from": 0.37,
+    "from": "photo"
+   },
+   {
+    "name": "door meeting rail",
+    "type": "block",
+    "area": [
+     -31.46,
+     -31.18,
+     1.65,
+     1.82
+    ],
+    "z": [
+     2.14,
+     10.42
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "left push plate",
+    "type": "block",
+    "area": [
+     -31.5,
+     -31.25,
+     1.84,
+     2.1
+    ],
+    "z": [
+     4.32,
+     5.52
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "name": "right push plate",
+    "type": "block",
+    "area": [
+     -31.5,
+     -31.25,
+     1.37,
+     1.63
+    ],
+    "z": [
+     4.32,
+     5.52
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "name": "left skirt panel",
+    "type": "block",
+    "area": [
+     -31.54,
+     -31.48,
+     4.55,
+     6.12
+    ],
+    "z": [
+     2.83,
+     3.87
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "right skirt panel",
+    "type": "block",
+    "area": [
+     -31.54,
+     -31.48,
+     -2.54,
+     -1.1
+    ],
+    "z": [
+     2.83,
+     3.86
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "king post",
+    "type": "block",
+    "area": [
+     -31.66,
+     -31.48,
+     1.63,
+     1.91
+    ],
+    "z": [
+     10.82,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "left stile",
+    "type": "block",
+    "area": [
+     -31.66,
+     -31.48,
+     3.82,
+     4.19
+    ],
+    "z": [
+     10.82,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "right stile",
+    "type": "block",
+    "area": [
+     -31.66,
+     -31.48,
+     -0.73,
+     -0.38
+    ],
+    "z": [
+     10.82,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "vestibule braces",
+    "area": [
+     -31.64,
+     -31.47,
+     -0.28,
+     3.84
+    ],
+    "top": {
+     "gable": "x",
+     "at": 1.78,
+     "z": 12.7,
+     "slope": 0.8
+    },
+    "thick": 0.3,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "hood lintel",
+    "type": "block",
+    "area": [
+     -29.38,
+     -28.9,
+     0.17,
+     4.63
+    ],
+    "z": [
+     20.71,
+     21.31
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 1",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     22.423,
+     22.717
+    ],
+    "z": [
+     23.33,
+     24.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 2",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     18.903,
+     19.197
+    ],
+    "z": [
+     25.31,
+     26.08
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 3",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     15.323,
+     15.617
+    ],
+    "z": [
+     27.33,
+     28.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 4",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     11.953,
+     12.247
+    ],
+    "z": [
+     29.23,
+     30.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 5",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     8.283,
+     8.577
+    ],
+    "z": [
+     31.29,
+     32.06
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 6",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     5.243,
+     5.537
+    ],
+    "z": [
+     32.1,
+     32.87
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 7",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     2.213,
+     2.507
+    ],
+    "z": [
+     32.1,
+     32.87
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 8",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     -0.977,
+     -0.683
+    ],
+    "z": [
+     32.1,
+     32.87
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 9",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     -3.847,
+     -3.553
+    ],
+    "z": [
+     31.89,
+     32.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 10",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     -7.867,
+     -7.573
+    ],
+    "z": [
+     29.61,
+     30.38
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 11",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     -11.677,
+     -11.383
+    ],
+    "z": [
+     27.45,
+     28.22
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "eave bracket 12",
+    "type": "block",
+    "area": [
+     -30.71,
+     -28.92,
+     -15.287,
+     -14.993
+    ],
+    "z": [
+     25.41,
+     26.18
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "hood knee 1",
+    "type": "block",
+    "area": [
+     -29.94,
+     -28.9,
+     -0.22,
+     0.0
+    ],
+    "z": [
+     20.36,
+     21.29
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "hood knee 2",
+    "type": "block",
+    "area": [
+     -29.94,
+     -28.9,
+     4.55,
+     4.7700000000000005
+    ],
+    "z": [
+     20.36,
+     21.29
+    ],
+    "material": "trim",
+    "from": "photo"
    }
   ],
   "colors": {
-   "wood": "#e9d98f",
+   "wood": "#405674",
    "trim": "#e6e9ec",
    "frame": "#2b2e2d",
    "door": "#2b2e2d",
    "roof": "#4b4d50",
-   "slate": "#3b3e42",
-   "shutter": "#232625"
+   "slate": "#5e706d",
+   "shutter": "#232625",
+   "metal": "#b9bdb6",
+   "frame on front entry*": "#e6e9ec",
+   "deck": "#b7ae9e",
+   "concrete": "#bfb29e",
+   "trim on vestibule braces": "#cdd1ce",
+   "trim on king post": "#cdd1ce"
   },
   "openings": [
    {
@@ -749,7 +1168,6 @@
       544
      ]
     ],
-    "shutters": true,
     "door": []
    },
    {
@@ -768,15 +1186,13 @@
       772
      ]
     ],
-    "door": [
-     [
-      907,
-      634,
-      996,
-      830
-     ]
-    ],
-    "style": "casement"
+    "door": [],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     1,
+     3
+    ]
    },
    {
     "on": "front skylight 1",
@@ -800,7 +1216,7 @@
      10.9,
      12.3
     ],
-    "color": "#d9c679",
+    "color": "#e1ded3",
     "wall": "front"
    }
   ],

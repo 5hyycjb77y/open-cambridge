@@ -3,7 +3,7 @@ import { castBronze, reliefKey } from "./valve-reliefs.mjs";
 import { studies, site, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import * as T from "three";
 import { createTerrain, drapeGeometry } from "./terrain.js";
 import { artLinks, cardFor, CATEGORIES, existed, family, filterItems, lead, longDate, mapItems, poemStatus, renderCard,
@@ -412,8 +412,9 @@ test("the street view fetches the layer only when it is asked for", () => {
   assert.ok(!/^import[^;]*public-art/m.test(source));
   const [, module] = /artModule = "([^"]+)"/.exec(source);
   assert.ok(bundle.includes(module), "the bundle names the same module");
-  // The records and the drawing code stay out of the bundle and the page.
-  assert.ok(!bundle.includes("public-art.json") && !bundle.includes("artVerse") && !page.includes("public-art"));
+  // The records and the drawing code stay out of the bundle, its packs and the page.
+  const packs = readdirSync(new URL("../walk/packs/", import.meta.url)).map((f) => read("walk/packs/" + f)).join("\n");
+  assert.ok(!(bundle + packs).includes("public-art.json") && !(bundle + packs).includes("artVerse") && !page.includes("public-art"));
   assert.ok(page.includes('id="publicArt"'));
   assert.ok(!/from "three"/.test(read("viewer/walk-public-art.js")));
 });

@@ -34,8 +34,12 @@ void main() {
   vec3 dir = normalize(ray);
   float h = max(dir.y, 0.);
   float air = 1. - exp(-3.2 * h);
-  vec3 sky = mix(airColor, mix(low, high, air), smoothstep(0., .085, h));
+  vec3 sky = mix(low, high, air);
   float g = max(0., dot(dir, towardSun));
+  #ifdef USE_CAMBRIDGE_SKY
+    sky = clearSky(sky, dir, towardSun, .83);
+  #endif
+  sky = mix(airColor, sky, smoothstep(0., .085, h));
   float sunset = 1. - smoothstep(.02, .28, towardSun.y);
   float daylight = 1. - nightFactor;
   sky += halo * daylight * pow(g, 5.) * (.18 + .23 * sunset);

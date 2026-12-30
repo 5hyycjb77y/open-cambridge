@@ -2,6 +2,7 @@
 // paths and sidewalks. Do not remove a gate or bridge a void to make a fit.
 import { Color } from "three";
 import { Batch } from "../ground.js";
+import { gravelLayer } from "../district-gravel.mjs";
 import { entryClearance, entryObstacles, insideRing } from "../entry.js";
 import { visibleRuns } from "../perimeters.js";
 import { local, point } from "./frame.mjs";
@@ -197,10 +198,11 @@ export function circleWalk(streets, parcel, lines, {frame,stair}, next) {
   return strips;
 }
 
-export function paths(streets, lots, ground, walk, x, y, range) {
+export function paths(streets, lots, ground, walk, x, y, range, grass) {
   const paving = new Batch(walk);
+  let lawn;
   paving.alignSlabs = true;
-  let court, turnaround, cottage;
+  let court, turnaround, cottage, loose;
   let lines;
   function nearby() {
     // Distance is to the nearest point of the building box. Include
@@ -212,10 +214,38 @@ export function paths(streets, lots, ground, walk, x, y, range) {
     add(b, faces, site, study, next) {
       if (study?.pavers) {
         if (!study.onCourt(streets)) return false;
+        // The older drive at 37-A Hubbard extends under the garden.
+        // Keep the grass between the drive at .33 and the stepping stones.
+        if (study.lawn && grass)
+          (lawn ??= new Batch(grass)).plane([study.lawn.flat().map(v => v*10)], .343);
         paving.types ??= new Array(paving.pos.length/3).fill(0);
-        paving.kind = 2;
-        const brick = new Color(0xc58e74);
-        for (const pad of study.pavers) paving.plane([pad.flat().map(v => v*10)], pathHeight, brick, study.axis);
+        paving.kind = study.asphalt ? 3 : 2;
+        const finish = new Color(study.asphalt ? 0x66625f : 0xc58e74);
+        for (const pad of study.pavers) paving.plane([pad.flat().map(v => v*10)], pathHeight, finish, study.axis);
+        if (study.courses) study.courses(paving, pathHeight, concrete);
+        else if (study.patio) {
+          paving.kind = 1;
+          paving.plane([study.patio.flat().map(v => v*10)], pathHeight, concrete, study.axis);
+          // At 46 Pleasant the stone court is darker than the street approach.
+          const tint = study.stoneTint;
+          if (tint != null) paving.kind = -1;
+          const stoneColor = tint == null ? concrete : new Color(tint);
+          for (const stone of study.stones ?? []) {
+            if (stone === study.inlay?.pad) {
+              // Draw the checks instead of laying a second surface over the stone.
+              paving.kind = -1;
+              for (const [tone, tiles] of study.inlay.tiles) {
+                const color = new Color(tone);
+                for (const tile of tiles) paving.plane([tile.flat().map(v => v*10)], pathHeight, color, study.axis);
+              }
+              paving.kind = 1;
+            } else paving.plane([stone.flat().map(v => v*10)], pathHeight, stoneColor, study.axis);
+          }
+        }
+        if (study.gravel) {
+          const { frame, stations, tint } = study.gravel;
+          (loose ??= gravelLayer()).writer(frame)(stations, tint);
+        }
         paving.kind = 0;
         return true;
       }
@@ -272,6 +302,11 @@ export function paths(streets, lots, ground, walk, x, y, range) {
       }
     },
     finish() {
+      if (lawn?.ix.length) {
+        lawn.mount(ground, "Illustrated house lawn");
+        this.lawn = ground.children.at(-1);
+      }
+      if (loose) this.gravel = loose.mount(ground);
       if (turnaround && cottage?.p===turnaround) {
         const {study,p,next}=cottage;
         const lines=[...visibleRuns(streets.perimeters,study.frame.X,study.frame.Y,75)];

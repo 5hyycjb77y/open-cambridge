@@ -4,7 +4,7 @@
 // The probe uses only Walk's public controls, never injected rendering code.
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
-const base = new URL(process.argv.slice(2).find(arg => arg !== "--phone") || "http://127.0.0.1:8000/");
+const base = new URL(process.argv.slice(2).find(arg => !arg.startsWith("--")) || "http://127.0.0.1:8000/");
 const phone = process.argv.includes("--phone");
 const viewport = phone ? { width: 390, height: 844 } : { width: 1280, height: 800 };
 const device = phone ? { isMobile: true, hasTouch: true, deviceScaleFactor: 3 } : {};
@@ -14,7 +14,7 @@ const samples = [
   ["Hancock", "1117,-3212"],
 ];
 
-async function open(browser, link, reducedMotion, delayTrees = false) {
+async function open(browser, link, reducedMotion, delayTrees = false, delayedHouse) {
   const page = await browser.newPage({ viewport, reducedMotion, ...device });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -23,9 +23,38 @@ async function open(browser, link, reducedMotion, delayTrees = false) {
     await new Promise(resolve => setTimeout(resolve, 420));
     await route.continue();
   });
+  let delayed = false;
+  if (delayedHouse) await page.route("**/walk/house-models/" + delayedHouse + ".bin*", async route => {
+    delayed = true;
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    await route.continue();
+  });
   await page.goto(new URL("walk.html?light=day" + link, base).href);
   await page.locator("#cover").waitFor({ state: "hidden" });
+  if (delayedHouse) assert.ok(delayed, "Expected a request for " + delayedHouse);
   return { page, errors };
+}
+
+async function delayedCourt(browser, link, tile, id) {
+  const { page, errors } = await open(browser, link, "reduce", false, tile);
+  try {
+    // The link opens the right card even when the camera faces the wrong house.
+    // Close it and select the building again through the middle of the view.
+    const card = page.locator("#detail");
+    await card.waitFor({ state: "visible" });
+    await page.locator("#close").click();
+    await card.waitFor({ state: "hidden" });
+    await page.waitForFunction(() => !document.querySelector("#scene").hasAttribute("aria-busy"));
+    const x = viewport.width / 2, y = viewport.height / 2;
+    if (phone) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await card.waitFor({ state: "visible", timeout: 5000 });
+    const ids = await page.locator("#parcel dt").filter({ hasText: "Building ID" })
+      .evaluateAll(labels => labels.map(label => label.nextElementSibling.textContent));
+    assert.ok(ids.includes(id), link + " selected " + ids.join(", "));
+    assert.deepEqual(errors, []);
+    console.log(link, "selected", id, tile ? "with delayed house tile" : "from the direct link");
+  } finally { await page.close(); }
 }
 
 async function fixedView(browser, street, point, delayTrees) {
@@ -133,6 +162,31 @@ async function timeCentral(browser) {
   console.log(phone ? "Phone • 390 × 844, 3×, touch" : "Desktop • 1280 × 800");
   const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   try {
+    if (process.argv.includes("--courts")) {
+      // The street approach can face a neighboring house before the rear model loads.
+      await delayedCourt(browser, "#F_762767_2956238~row-3918", "0_-3", "707-2");
+      await delayedCourt(browser, "#F_766990_2961328~row-936", "2_-1", "367-21");
+      // The street house at 22 masks the rear house at 20 Decatur.
+      await delayedCourt(browser, "#F_762732_2956802~row-216", "0_-3", "691-12");
+      await delayedCourt(browser, "#F_761544_2958048~row-4675", "0_-3", "629-13");
+      await delayedCourt(browser, "#F_755335_2969237~row-18049", "-3_2", "49-17");
+      // The two houses behind the street row share a tile and an L-shaped drive.
+      await delayedCourt(browser, "#F_757412_2967765~row-18067", "-2_1", "77-7");
+      await delayedCourt(browser, "#F_757412_2967765~row-18068", "-2_1", "77-86");
+      await delayedCourt(browser, "#F_757564_2967688~row-18071", "-2_1", "84-1");
+      // The original links opened the right cards behind a wall at
+      // 7 Inman Place and facing the house next door at 6 Tremont.
+      await delayedCourt(browser, "#F_763181_2960180~row-5654", null, "473-8");
+      await delayedCourt(browser, "#F_764414_2959818~row-5303", "1_-2", "441-42");
+      // The parcel labels on Columbia and Mason refer to different entrances.
+      await delayedCourt(browser, "#F_765292_2960312~row-5904", null, "434-22");
+      await delayedCourt(browser, "#F_757760_2962252~row-1169", null, "307-1");
+      // At the back of 102 Inman, the doors of 102-R face the court.
+      await delayedCourt(browser, "#F_763913_2960806~row-778", null, "374-49");
+      // At 14 Antrim the canopy can hide the entrance even if the card opens.
+      await delayedCourt(browser, "#F_763374_2960287~row-5903", null, "368-7");
+      return;
+    }
     for (const sample of samples) await fixedView(browser, ...sample);
     // Repeated taps can outrun the independent tree worker. Capture
     // immediately when the scene reports ready, with no extra settling.

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Color, Group, Raycaster, Vector3 } from "three";
+import { dailyBus } from "./daily-bus.mjs";
+import { BUS_REAR_SIGN } from "./fleet-detail.mjs";
+import { Color, Group, Matrix4, Mesh, Raycaster, Vector3 } from "three";
 import { local } from "./rail.js";
 import { BUS, badgeText, glide, headingFor, onStreet, stopStatus, walkBuses } from "./walk-buses.js";
 import { carGeometry } from "./walk-trains.js";
@@ -271,6 +273,37 @@ test("live buses swap models, signs and picking targets as the viewer moves", as
     assert.equal(buses.pick(ray)?.vehicle.id, close + distant ? "bus" : undefined);
     buses.update(x + offset, y);
     assert.equal(buses.changed, false);
+  }
+});
+
+test("both rear route numbers face out and sit clear of the upper right sign recess", async t => {
+  const { x, y, buses } = await liveBus(t);
+  buses.update(x, y);
+  const near = buses.group.children.find(m => m.userData.buses && m.count);
+  const pose = new Matrix4();
+  near.getMatrixAt(0, pose);
+  const live = buses.group.children.find(m => m.isMesh && !m.isInstancedMesh &&
+    m.visible && m.material.map?.image.text === "1");
+  const coach = dailyBus();
+  const rear = coach.group.children.find(m => m.material?.map?.image.text === "75");
+  rear.updateMatrix();
+
+  const body = new Mesh(near.geometry);
+  const sign = BUS_REAR_SIGN;
+  for (const [board, transform] of [[live, pose.invert().multiply(live.matrix)], [rear, rear.matrix]]) {
+    const p = board.geometry.attributes.position;
+    const corners = Array.from({ length: p.count }, (_, i) => new Vector3().fromBufferAttribute(p, i).applyMatrix4(transform));
+    const center = new Vector3().setFromMatrixPosition(transform);
+    assert.ok(center.distanceTo(new Vector3(sign.x, sign.y, sign.z)) < .001);
+    assert.ok(new Vector3(0, 0, 1).transformDirection(transform).z < -.999);
+    for (const point of corners) {
+      assert.ok(point.x < 0 && point.y > 8.45);
+      assert.ok(Math.abs(Math.abs(point.x - center.x) - sign.w / 2) < .001);
+      assert.ok(Math.abs(Math.abs(point.y - center.y) - sign.h / 2) < .001);
+      const ray = new Raycaster(new Vector3(point.x, point.y, -21), new Vector3(0, 0, 1));
+      const [backing] = ray.intersectObject(body);
+      assert.ok(backing && backing.point.z > point.z && backing.point.z - point.z < .05);
+    }
   }
 });
 

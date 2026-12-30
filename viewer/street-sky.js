@@ -78,6 +78,9 @@ void main(){
   float daylight = 1. - nightFactor;
   float sun = daylight * (1. - smoothstep(.08,.47,cloudBias)) * (1. - dusk);
   vec3 sky = mix(low,high,sqrt(h));
+  #ifdef USE_CAMBRIDGE_SKY
+    sky = clearSky(sky, dir, towardSun, .78);
+  #endif
   // Project onto the same 800 m deck as the wind. A rounded denominator
   // limits aliasing at the horizon without stretching the whole sky.
   float altitude = clamp(cameraPosition.y / 2625., 0., .85);

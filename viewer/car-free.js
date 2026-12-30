@@ -145,3 +145,10 @@ export async function carFreeLayer() {
   }
   return { data, state, draw, hit };
 }
+
+export const nearSquare = (x, y, feet = 1000) => Math.hypot(x - CENTER[0], y - CENTER[1]) < feet;
+// Keep the selected scenario for the return to Illustrated. Geometry shows
+// only the existing streets regardless of the selection or shared link.
+export function visiblePlaza(square, plain, x, y) {
+  return !plain && square && nearSquare(x, y, 1700) ? square : null;
+}

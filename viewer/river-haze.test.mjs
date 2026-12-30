@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { lakeDistance, riverDistance } from "./memorial-layer.mjs";
+import { lakeDistance, riverDistance } from "./memorial-bounds.mjs";
 import { corridorWeight } from "./walk-visibility.mjs";
 import { openAir } from "./river-haze.mjs";
 import { riverDaylight } from "./river-daylight.mjs";

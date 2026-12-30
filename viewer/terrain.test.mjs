@@ -778,14 +778,14 @@ test("a measured house stays live while staging, keeps its skirt and can change 
   finish.mat.userData.shared = true;
   const source = new T.BoxGeometry(7, 3.1, 2).translate(10, -1.05, -10).toNonIndexed().attributes.position.array;
   const original = source.slice(), placements = buildingSite(b, terrain, null);
-  const build = (previous, positions = source, rise = 0) => {
+  const build = (previous, positions = source, rise = 0, skirtLimit) => {
     const group = new T.Group(), geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.BufferAttribute(positions, 3));
     const step = new T.Mesh(geo, finish.mat);
     step.userData.rows = new Uint32Array(12).fill(7);
     step.userData.measuredRow = 7;
     group.add(step);
-    const sites = new Map([[b, { ...placements, base: placements.base + rise }]]);
+    const sites = new Map([[b, { ...placements, base: placements.base + rise, skirtLimit }]]);
     seatBuildings(group, terrain, {
       previous, sites, find: row => row === 7 && b, mats: { brick: finish, solid: finish },
       appearances: new Map([[b, { footing: new T.Color() }]]),
@@ -809,6 +809,13 @@ test("a measured house stays live while staging, keeps its skirt and can change 
   dispose(old);
   assert.equal(trim(next), live);
   assert.equal(disposed, 0);
+  // A lower court can expose lattice below the usual cutoff. Same
+  // elevation and geometry, but the old skirt would cover the slats.
+  const open = build(next, source, 0, -2.7);
+  publishReused(open);
+  assert.notEqual(trim(open), live);
+  assert.equal(open.getObjectByName("Foundations"), undefined);
+  assert.equal(trim(next), live);
   const changed = build(next, source.slice());
   publishReused(changed);
   assert.notEqual(trim(changed), live);

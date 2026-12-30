@@ -7,9 +7,11 @@ import earcut from "earcut";
 import ground from "../walk/memorial-ground.json" with { type: "json" };
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import park from "../walk/memorial-park.json" with { type: "json" };
+import { isCharles } from "./charles.mjs";
 import { currentScale, downwind, grid, lookConditions, surfaceField } from "../river/conditions.mjs";
 
-let slopes, mask, local, surface;
+export { isCharles };
+let slopes, mask, local, surface, survey;
 
 // Sum travelling wave trains into one periodic slope field. Integer
 // wavenumbers and a phase table give matching derivatives across the seam.
@@ -45,6 +47,12 @@ function waveSlopes() {
     const l = Math.hypot(u, v);
     return [u, v, 79 * k, u / l, v / l];
   });
+  // Tileable, low-frequency fields for wind patches. Store the second
+  // field in the spare alpha channel of the existing slope texture.
+  const windPatch = (x, y) => T.MathUtils.clamp(128
+    + 34 * table[(x + 2 * y) & 255] + 31 * table[(2 * x - y + 57) & 255]
+    + 28 * table[(3 * x + y + 127) & 255] + 22 * table[(x - 4 * y + 191) & 255]
+    + 17 * table[(4 * x + 5 * y + 33) & 255] + 12 * table[(7 * x - 3 * y) & 255], 0, 255);
   for (let y = 0; y < n; y++)
     for (let x = 0; x < n; x++) {
       let dx = 0,
@@ -58,13 +66,8 @@ function waveSlopes() {
       const j = 4 * (x + y * n);
       data[j] = T.MathUtils.clamp(128 + dx * 29, 0, 255);
       data[j + 1] = T.MathUtils.clamp(128 + dy * 16, 0, 255);
-      // A lower-frequency modulation breaks up bands of uniform wind.
-      data[j + 2] =
-        128 +
-        37 * table[(x + 2 * y) & 255] +
-        46 * table[(2 * x - y) & 255] +
-        25 * table[(3 * x + 5 * y) & 255];
-      data[j + 3] = 255;
+      data[j + 2] = windPatch(x, y);
+      data[j + 3] = windPatch(y + 91, x + 113);
     }
   const t = new T.DataTexture(data, n, n);
   t.minFilter = T.LinearMipmapLinearFilter;
@@ -77,14 +80,35 @@ function waveSlopes() {
 
 // In the absence of a mirror pass, intersect reflected rays with two
 // diffuse layers. R is a soft band around the shore itself. G marks tree
-// cover. 16 ft/cell, east and south from (-6144, 0) in Three coordinates.
+// cover. Walk includes the City's ponds and streams at the same 16 ft
+// resolution. The river-only pages retain their smaller texture.
+export function setWaterSurvey(water, trees = []) {
+  if (survey?.water === water) return;
+  survey = { water, trees };
+  refreshShore();
+}
+// Walk draws inland ponds before it has the park's own riverbank lines. Trace
+// the shore again once they are in.
+export function refreshShore() {
+  if (mask) {
+    mask.dispose();
+    mask = null;
+  }
+  if (local) {
+    mask = shoreMask();
+    local.uniforms.shore.value = mask;
+    local.uniforms.shoreBox.value = mask.userData.box;
+    local.uniforms.cityWater.value = !!survey;
+  }
+}
+
 function shoreMask() {
-  const w = 1152,
-    h = 672,
-    edge = new Uint8Array(w * h * 2);
-  function brush(east, north, channel, radius) {
-    const u = (east + 6144) / 16 - 0.5,
-      v = -north / 16 - 0.5;
+  const w = survey ? 1728 : 1152, h = survey ? 1344 : 672;
+  const west = survey ? -13824 : -6144, north = survey ? 10240 : 0;
+  const edge = new Uint8Array(w * h * 2);
+  function brush(east, latitude, channel, radius) {
+    const u = (east - west) / 16 - 0.5,
+      v = (north - latitude) / 16 - 0.5;
     for (let x = Math.max(0, Math.ceil(u - radius)); x <= Math.min(w - 1, u + radius); x++)
       for (let y = Math.max(0, Math.ceil(v - radius)); y <= Math.min(h - 1, v + radius); y++) {
         const i = (x + y * w) * 2 + channel;
@@ -106,7 +130,7 @@ function shoreMask() {
       }
     }
   }
-  for (const path of ground.bank) {
+  for (const path of ground.bank ?? []) {
     const p = [];
     for (let i = 0; i < path.length; i += 2) p.push([path[i] / 10, path[i + 1] / 10]);
     trace(p, false);
@@ -115,7 +139,17 @@ function shoreMask() {
   trace(shores.east, true);
   for (const [x, y, dbh] of [...park.trees, ...park.illustrative])
     brush(x / 10, y / 10, 1, 1.3 + Math.min(1, dbh / 27));
+  if (survey) {
+    for (const poly of survey.water) for (const ring of poly) {
+      const points = [];
+      for (let i = 0; i < ring.length; i += 2) points.push([ring[i] / 10, ring[i + 1] / 10]);
+      if (points.length) trace([...points, points[0]], false);
+    }
+    for (const [x, y, size] of survey.trees)
+      brush(x / 10, y / 10, 1, 1 + Math.min(2, (size || 11) / 16));
+  }
   const t = new T.DataTexture(edge, w, h, T.RGFormat);
+  t.userData.box = new T.Vector4(west, -north, w * 16, h * 16);
   t.minFilter = t.magFilter = T.LinearFilter;
   t.needsUpdate = true;
   return t;
@@ -150,12 +184,14 @@ const fragmentShader = `
   // x = selected basin height in local feet, y = summer optics enabled.
   uniform vec2 mirrorPlane, mirrorScale;
   uniform sampler2D surfaceMap;
-  uniform vec4 surfaceBox;
+  uniform vec4 surfaceBox, shoreBox;
+  uniform bool cityWater;
   uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
-  uniform float reflection, time, current, riverClear;
+  uniform float reflection, time, current, riverClear, rippleGain;
   varying vec3 waterPosition;
   vec2 shoreAt(vec2 p) {
-    return texture2D(shore,(p+vec2(6144.,0.))/vec2(18432.,10752.)).rg;
+    vec2 uv = (p-shoreBox.xy)/shoreBox.zw;
+    return texture2D(shore,uv).rg * step(0.,min(uv.x,uv.y)) * step(max(uv.x,uv.y),1.);
   }
   void main() {
     vec3 eye = waterPosition - cameraPosition;
@@ -168,16 +204,22 @@ const fragmentShader = `
     float open = mix(.55,here.b,step(.1,here.a));
     // Gusts cross the water with the wind and leave darker, rougher patches.
     vec2 along = breeze.xy, across = vec2(along.y,-along.x);
-    vec2 blown = p-along*breeze.z*2.3*time;
-    float gust = texture2D(slopes,vec2(dot(blown,across)*.0017,dot(blown,along)*.0027)).b;
-    float paw = smoothstep(.42,.8,gust);
+    vec2 wind = vec2(dot(p,across),dot(p,along));
+    vec2 blown = wind - vec2(0.,breeze.z*2.3*time);
+    vec4 reach = texture2D(slopes,blown*vec2(.00113,.00183)) - .5;
+    // Turn the short gusts across the broader field. Both bend the
+    // wave trains so adjacent repeats no longer line up down the basin.
+    vec2 turn = mat2(.905,-.425,.425,.905)*blown*vec2(.00391,.00591);
+    vec2 gustDetail = texture2D(slopes,turn + .21*reach.ba).ba - .5;
+    float gust = clamp(.5 + .96*reach.b + .71*gustDetail.y,0.,1.);
+    float paw = smoothstep(.30,.77,gust);
+    wind += 15.*reach.ba + 2.7*gustDetail;
     // A sheltered bank stays smooth. Waves grow with the wind and the distance it has to work.
     float air = breeze.z*mix(.3,1.,open)*(.72+.6*gust);
-    float chop = clamp(sqrt((.0012+.0051*air)/.0265),.1,1.75);
-    float swell = clamp(air*.2*(.25+.95*open),.04,2.1);
+    float chop = clamp(sqrt((.0012+.0051*air)/.0265)*rippleGain*mix(.76,1.22,paw),.06,1.75);
+    float swell = clamp(air*.2*(.25+.95*open)*rippleGain,.02,2.1);
     // Each layer keeps the speed that gravity gives waves of its length. Two copies
     // of the short waves take turns riding the current, so neither stretches.
-    vec2 wind = vec2(dot(p,across),dot(p,along));
     float beat = time*.0625, u = fract(beat), v = fract(beat+.5);
     vec2 drift = vec2(dot(flow,across),dot(flow,along))*16.;
     vec2 cross = mat2(.93,-.36,.36,.93)*wind;
@@ -185,10 +227,14 @@ const fragmentShader = `
     vec3 a = texture2D(slopes,wind/82.-vec2(-.0075,.073)*time).rgb;
     vec3 b = mix(texture2D(slopes,(cross-crossDrift*u)/27.-vec2(.012,.087)*time).rgb,
                  texture2D(slopes,(cross-crossDrift*v)/27.+vec2(.37,.61)-vec2(.012,.087)*time).rgb,abs(2.*u-1.));
-    vec3 c = texture2D(slopes,wind/9.5-vec2(-.032,.139)*time).rgb;
+    // Fine ripples cross the longer waves from the opposite side.
+    const mat2 capillary = mat2(.913,.408,-.408,.913);
+    vec3 c = texture2D(slopes,capillary*wind/9.5-vec2(-.032,.139)*time).rgb;
+    vec2 fine = (c.rg-.5)*capillary;
     vec2 tilt = (b.rg-.5)*.224;
     tilt = mat2(.93,.36,-.36,.93)*tilt;
-    vec2 slope = (a.rg-.5)*.19*swell+(tilt+(c.rg-.5)*.14*(.7+.6*paw))*chop;
+    // Long ripples still catch light beyond the last mip of the short waves.
+    vec2 slope = ((a.rg-.5)*.19 + reach.rg*.078)*swell + (tilt+fine*.14*(.7+.6*paw))*chop;
     slope = across*slope.x+along*slope.y;
     vec3 N = normalize(vec3(slope.x,1.,slope.y));
     vec3 ray = reflect(eye,N);
@@ -207,7 +253,7 @@ const fragmentShader = `
     float lit = getShadowMask();
     float edge = shoreAt(p).r;
     vec3 water = mix(vec3(.016,.078,.092),vec3(.034,.145,.174),
-                     clamp(.32+(a.b-.5)*.44+(b.b-.5)*.23+slope.y*1.6,0.,1.));
+                     clamp(.32+reach.a*.37+gustDetail.x*.29+(a.b-.5)*.12+slope.y*1.6,0.,1.));
     water *= daylight * (.53+.47*lit) * (1.-.43*edge);
     // Crests break here and there once the wind passes about 15 mph.
     float crest = smoothstep(6.6,12.,air)*smoothstep(.63,.8,a.g*.6+b.g*.4)*smoothstep(.5,.68,c.b*.5+c.g*.5);
@@ -227,7 +273,8 @@ const fragmentShader = `
         // water, rather than a ray at infinity. This keeps the feet of
         // bridge piers and narrow racing shells registered to the waterline.
         vec3 flatRay = vec3(eye.x,-eye.y,eye.z);
-        vec3 offset = (ray-flatRay)*min(.135*range,6.5);
+        float ripple = smoothstep(.32,.93,chop)*(.37+.63*paw);
+        vec3 offset = (ray-flatRay)*(min(.13*range,6.5)+min(.093*range,32.)*ripple);
         vec4 reflectedPoint = h + mirrorVP*vec4(offset,0.);
         uv = .5+.5*reflectedPoint.xy/max(.05,reflectedPoint.w);
         vec2 rim = min(uv,1.-uv);
@@ -265,14 +312,16 @@ const fragmentShader = `
     }
     // Rough patches show more of the dark water and less of the low sky.
     vec3 pigment = mix(water,light*vec3(.51,.63,.71),(.22+.54*fresnel)*(1.-.2*paw*min(1.,chop)));
-    if (mirrorPlane.y>.5) {
+    // Keep the same pigment as the planar reflection fades to the sky.
+    // Changing the mirror budget must not recolor the entire reservoir.
+    if (cityWater || mirrorPlane.y>.5) {
       // Deep green light in the water, neutral highlights at low angles.
       // Use the broader swell normal for Fresnel to avoid sparkling holes
       // in dark reflections where little ripples tip away from the camera.
       float angle = clamp(-eye.y + dot(-eye.xz,slope)*.36,0.,1.);
       float specular = .165+.79*pow(1.-angle,3.65);
       vec3 deep = water*vec3(.69,.56,.39);
-      pigment = mix(deep,light*vec3(.93,.974,1.),specular*(1.-.07*paw*min(1.,chop)));
+      pigment = mix(deep,light*vec3(.93,.974,1.),specular*(1.-.16*paw*min(1.,chop)));
     }
     pigment = mix(pigment,vec3(.72,.79,.8)*daylight*(.45+.55*lit),crest*.62);
     // Broad diffuse shimmer under the sun and broken pinprick reflections.
@@ -300,6 +349,7 @@ function riverSurface() {
     surfaceMap: { value: map },
     surfaceBox: { value: new T.Vector4(grid.west, -grid.north, grid.width * grid.cell, grid.height * grid.cell) },
     breeze: { value: new T.Vector3() },
+    rippleGain: { value: 1 },
     current: { value: 0 },
   };
   setSurface(s, lookConditions("day"));
@@ -309,12 +359,22 @@ function setSurface(s, { wind, from, flow }) {
   const [east, north] = downwind(from);
   s.breeze.value.set(east, -north, wind);
   s.current.value = currentScale(flow);
-  s.surfaceMap.value.image.data.set(surfaceField(from));
-  s.surfaceMap.value.needsUpdate = true;
+  // A change of hour, speed or flow needs only the uniforms. Rebuild
+  // the basin's shelter map when the wind turns to a new degree.
+  const map = s.surfaceMap.value, bearing = Math.round(from);
+  if (map.userData.bearing === bearing) return;
+  map.userData.bearing = bearing;
+  map.image.data.set(surfaceField(from));
+  map.needsUpdate = true;
 }
 // Takes the result of typical(), lookConditions() or live().
-export function setRiverConditions(conditions) {
+export function setRiverConditions(conditions, light) {
   surface ??= riverSurface();
+  // Art-direct only the visible water. Leave the wind and current shared
+  // with the boats intact, and give live readings their unscaled response.
+  const { hour = 13 } = conditions;
+  const midday = T.MathUtils.smoothstep(hour, 8, 12) * (1 - T.MathUtils.smoothstep(hour, 14, 17.5));
+  surface.rippleGain.value = !light || light === "live" || light === "rain" ? 1 : .42 + .76 * midday;
   setSurface(surface, conditions);
 }
 
@@ -323,6 +383,8 @@ export function riverWater(view) {
   const uniforms = T.UniformsUtils.merge([T.UniformsLib.fog, T.UniformsLib.lights]);
   uniforms.slopes = { value: (slopes ??= waveSlopes()) };
   uniforms.shore = { value: (mask ??= shoreMask()) };
+  uniforms.shoreBox = { value: mask.userData.box };
+  uniforms.cityWater = { value: !!survey && !view };
   uniforms.time = view?.time ?? { value: 0 };
   Object.assign(uniforms, (surface ??= riverSurface()));
   uniforms.riverClear = clear;
@@ -347,27 +409,6 @@ export function riverWater(view) {
     local = material;
   }
   return material;
-}
-
-// Match the main Water polygon by extent, independent of array order.
-// Nearby ponds retain their ordinary map finish.
-const tested = new WeakMap();
-export function isCharles(poly) {
-  if (tested.has(poly)) return tested.get(poly);
-  const ring = poly[0];
-  let west = Infinity,
-    east = -Infinity,
-    south = Infinity,
-    north = -Infinity;
-  for (let i = 0; i < ring.length; i += 2) {
-    west = Math.min(west, ring[i]);
-    east = Math.max(east, ring[i]);
-    north = Math.max(north, ring[i + 1]);
-    south = Math.min(south, ring[i + 1]);
-  }
-  const matches = west < -55000 && east > 90000 && north > -20000 && south < -90000;
-  tested.set(poly, matches);
-  return matches;
 }
 
 // The opposite shore can extend beyond both the ordinary mesh culling
