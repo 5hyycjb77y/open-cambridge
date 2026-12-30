@@ -683,6 +683,10 @@ const frontageViews = new Map([
   // Look between the two crowns to see the red door and the fan above it.
   ["4413.bin?v=948740ad9f69", [[777.11, -5665.821, 770.83, -5697.473, 16.1],
     streets => streets.trees?.[4618]?.join() === "7831,-56912,11"]],
+  // From Lincoln Lane, aim over the walker to keep the low brick wall
+  // centered. In first person, look below the short hip.
+  ["1653.bin?v=31414c9fc6ca", [[-7001.414, 425.059, -7020.741, 462.412, 14.35, 7.65],
+    streets => streets.walks?.[798]?.[0]?.slice(0, 6).join() === "-69975,4141,-71329,4353,-71433,4375"]],
 ]);
 
 // Direct links only. Centre an entrance or bay from the mapped street
@@ -1159,6 +1163,16 @@ function carriageTrees(fit) {
   if (end) end.facade = [[-.353760, -.935336, 9.91, 22]];
 }
 
+// The low leaf cards meet the short hip toward Lincoln Lane and
+// the long eave along Fayerweather. Release each limit above the
+// eave so the canopy still shades the roof.
+function fayerweatherTrees(fit) {
+  const lane = fit(39814, -70343, 4430, "185,55,12,27,27,33,39,25,33,38,38,20,16,13,11,16,15");
+  if (lane) lane.facade = [[.207524, .978230, 13.62, 12.1]];
+  const street = fit(39816, -69999, 4545, "297,70,15,56,49,56,63,53,45,71,51,20,17,16,13,12,8");
+  if (street) street.facade = [[-.978230, .207524, 16.8, 12]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -1168,7 +1182,8 @@ export function courtTree(inventory, yards, surveyed) {
   if (!current || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123") return surveyed;
   const lofts = fitCourt(inventory, surveyed, porter, "porter", porterTrees);
   const terrace = fitCourt(inventory, lofts, eastPemberton, "pemberton", pembertonTrees);
-  const court = fitCourt(inventory, terrace, bellis, "bellis", bellisTrees);
+  const fayerweather = fitCourt(inventory, terrace, [[1653, "31414c9fc6ca"]], "fayerweather", fayerweatherTrees);
+  const court = fitCourt(inventory, fayerweather, bellis, "bellis", bellisTrees);
   const rowHouses = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
   const garden = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
   const drive = fitCourt(inventory, garden, [jay], "jay", jayTrees);
@@ -1228,6 +1243,9 @@ const photoFinishes = new Map([
   // Kelly's gable above the clapboards and the shingled drive side at Franklin.
   ["4413.bin?v=948740ad9f69", ["670-7", { "#bca693": "scallop" }]],
   ["5062.bin?v=595aa621965e", ["562-3", { "#445f7c": "cedar" }]],
+  // The three walls away from Fayerweather St have vertical fir
+  // siding (Cambridge Historical Commission, L-103, p. 7).
+  ["1653.bin?v=31414c9fc6ca", ["238-31", { "#796452": "fir" }]],
   // Cream brick around the two high round windows at 8 Tremont.
   ["5346.bin?v=460006c541cc", ["441-40", { "#c9b697": "buffBrick" }]],
   // Short horizontal stone courses below the white gable on Norfolk.
@@ -1359,6 +1377,7 @@ export function readDetail(data, entry, scale = index.scale) {
     return {
       kind, paint, indices,
       finish,
+      fir: kind === "wall" && swatch === "fir",
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
       stripStone: stripStone || finish === "ashlar",
       steepest: steep?.[0] === entry.id && steep?.[1] === paint ? steep[2] : .23,
@@ -1430,6 +1449,16 @@ function normal([p, q, r]) {
 function wallUV(tri, [nx, ny], width = 8.3, height = 9) {
   const len = Math.hypot(nx, ny) || 1;
   return tri.map(([x, y, z]) => [(x * ny - y * nx) / len / width, (z - .52) / height]);
+}
+// Use the house axes for continuous board joints across the small
+// triangles around each light, including the two returns into the garden.
+function firUV(tri, [nx, ny], X, Y) {
+  const east = .978230, south = .207524;
+  const end = Math.abs(nx * south + ny * east) > .9;
+  return tri.map(([x, y, z]) => {
+    const along = end ? (x - X) * east - (y - Y) * south : (x - X) * south + (y - Y) * east;
+    return [z / 8.3, along / 13];
+  });
 }
 // The outside face at 35 West starts 48.3 ft to the right of the
 // survey origin. Keep the window reveals, coping and court in flat paint.
@@ -1519,7 +1548,8 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "ashlar" || kind === "stucco")) {
         // On Seventh about fourteen narrow courses span one window.
         // Four courses per repeat in the gray ashlar texture.
-        const uv = group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);
+        const uv = group.fir && n[0] < .9 ? firUV(tri, n, X, Y) :
+          group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);
         let surface = kind, faceTint = tint;
         if (hamilton) {
           const low = Math.min(tri[0][2], tri[1][2], tri[2][2]);

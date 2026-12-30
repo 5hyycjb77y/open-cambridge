@@ -31,6 +31,13 @@ function decaturFront(b) {
 // At 94-38 the numbered site plan (CHC 92009) agrees with points
 // 32683–88 on Valentine and 31012 and 27731 at the Decatur end.
 const courtHouses = new Map([
+  [1653, {
+    id: "238-31", spec: "97f2e3f2c59b", lot: "236-120", loc: "F_753953_2963501", address: "45-A Fayerweather St",
+    note: "The former garage beside 45 has five skylights toward the garden and one toward the street. " +
+      "Permit 120142 describes the approved work as a home office renovation. " +
+      "The City address point falls in the passage and does not locate a door.",
+    estimates: "The garden glazing is estimated. The parcel photo shows only part of this roof.",
+  }],
   [655, {
     id: "368-68", spec: "e01d086ba563", lot: "114-92", loc: "F_763527_2960410", address: "2 and 3 Farrell Way",
     note: "The two doors share one red stair. The City points do not assign a number to each door. " +
