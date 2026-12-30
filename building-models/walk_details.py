@@ -81,6 +81,97 @@ def pane(v, f, middle, outward=None):
     return [*(u * np.array([-n[1], n[0]]) + d * n), v[:, 2].min(), *n, np.ptp(along), np.ptp(v[:, 2])]
 
 
+def packed_rails(row, saved, digest):
+    """Only the checked, uncut runs on Union, West, Elm and Tremont."""
+    if (row, saved.get("building_id"), digest) not in {
+        (5558, "443-40", "a71a2c84b528"),
+        (5722, "464-7", "18f38d1498bd"),
+        (6716, "391-17", "e06aff688227"),
+        (6974, "377-21", "c2d56eac52e3"),
+    }:
+        return {}
+    return {p["name"]: p for p in saved["spec"]["parts"] if p["type"] == "rail"}
+
+
+def rail_mesh(part):
+    # The solid union spans dozens of uprights with thin triangles that
+    # can fold on the 1/200 ft grid. Keep the same bars and their hidden
+    # joints. The model, contact checks and GLB still use the union.
+    points, faces, n = [], [], 0
+    for bar in build.rail_members(part):
+        mesh = bar.to_mesh()
+        points.append(mesh.vert_properties[:, :3])
+        faces.append(mesh.tri_verts + n)
+        n += len(points[-1])
+    return np.concatenate(points), np.concatenate(faces)
+
+
+def stable_diagonals(v, faces):
+    """Keep flat trim facing out on the 1/200 ft grid, without moving a vertex."""
+    q = np.round(v * SCALE)
+
+    def normal(t):
+        return np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+
+    def facing(f):
+        return (normal(v[f]) * normal(q[f])).sum(axis=1)
+
+    # A thin corner can fold across a long diagonal when the two ends
+    # round in opposite directions. Try the other diagonal of the same
+    # flat quadrilateral. Never cross a crease or a material boundary.
+    bad = np.flatnonzero(facing(faces) <= 0)
+    if not len(bad):
+        return faces
+    faces = faces.copy()
+    for i in bad:
+        best, match = 0, None
+        for k in range(3):
+            a, b, c = np.roll(faces[i], k)
+            for j in np.flatnonzero((faces == a).any(axis=1) & (faces == b).any(axis=1)):
+                if j == i:
+                    continue
+                d = next(p for p in faces[j] if p != a and p != b)
+                n, other = normal(v[faces[[i, j]]])
+                length = np.linalg.norm(other)
+                if n @ other <= .99999 * np.linalg.norm(n) * length:
+                    continue
+                if abs((v[c] - v[a]) @ other) > .00001 * length:
+                    continue
+                if np.any((faces == c).any(axis=1) & (faces == d).any(axis=1)):
+                    continue
+                new = np.array([[c, a, d], [c, d, b]])
+                # Reject a concave patch, a zero area or a new reversal.
+                if (normal(v[new]) @ other).min() <= 1e-8 * length:
+                    continue
+                score = min(facing(new))
+                if score > best:
+                    best, match = score, (j, new)
+        if match is not None:
+            j, new = match
+            faces[[i, j]] = new
+    return faces
+
+
+def norfolk_grade(name, vertices):
+    """Seat the lower flight at 300 Norfolk without sinking the street door."""
+    # The scan rises .49 ft along the brick sidewalk from the door to
+    # the stair. Walk loses that rise. Keep the landing at 8 ft, distribute
+    # the drop over twelve risers and leave each metal tread level.
+    if name.startswith("lower tread "):
+        v = np.array(vertices, float)
+        step = int(name.split()[-1])
+        v[:, 2] += 8 * (1 - step / 12) - v[:, 2].max()
+    elif name.startswith(("lower stringer ", "lower rail bar ")) or name == "end upright 4":
+        v = np.array(vertices, float)
+        # The top of each stringer is at Y 2.2. Translate the terminal
+        # upright as one piece and keep the rail height above the steel.
+        fraction = 1 if name == "end upright 4" else np.clip((v[:, 1] - 2.2) / 9.4, 0, 1)
+        v[:, 2] -= .49 * fraction
+    else:
+        return vertices
+    return v
+
+
 def jay_grade(name, vertices):
     """Meet the pavement at 33 Jay in Walk, leaving the survey and GLB alone."""
     # The scanned walk is 1.83 ft above the patio. Walk's sidewalk is
@@ -261,6 +352,15 @@ def pack(row, compact=False):
     )
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
     normals = opening_normals(saved["spec"], saved["frame"])
+    rails = packed_rails(row, saved, digest)
+    # Window jambs at Prospect, fascia at Columbia and porch lattice
+    # at Union. Only these checked revisions use the diagonal repair.
+    trim = (row, saved.get("building_id"), digest) in {
+        (6779, "403-7", "d5bcd6448398"),
+        (6880, "391-5", "2b9696561477"),
+        (5558, "443-40", "a71a2c84b528"),
+    }
+    norfolk = row == 6423 and saved["building_id"] == "385-1" and digest == "01e1d9c3428e"
     jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
     montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
     otis = row == 6247 and saved["building_id"] == "423-18" and digest == "e6238d149696"
@@ -270,7 +370,11 @@ def pack(row, compact=False):
     for name, material, _, v, f in built["parts"]:
         if material == "ground":
             continue
-        if jay:
+        if name in rails:
+            v, f = rail_mesh(rails[name])
+        elif norfolk:
+            v = norfolk_grade(name, v)
+        elif jay:
             v = jay_grade(name, v)
         elif montgomery:
             v = montgomery_grade(name, v)
@@ -283,6 +387,8 @@ def pack(row, compact=False):
         elif amory and name == "front rake":
             v, f = amory_rake(v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
+        if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
+            f = stable_diagonals(v - [*middle, 0], f)
         if material == "glass" and (flat := pane(v, f, middle, normals.get(name))):
             panes.append(flat)
             continue
