@@ -1,0 +1,688 @@
+{
+ "address": "392 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7442,
+ "lot": "82-61",
+ "building_id": "347-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765424.3519804323,
+   2961486.5767996605
+  ],
+  "x_axis_deg": -23.739733816347087,
+  "z0_navd88_ft": 9.973733333333215
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/183804.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:34:31 GMT",
+    "sha256": "18cbfa3ff9ca6b3d34126cee5d868c75d7f8f24919beec1b4a4c9656ef6859ef"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/183804",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "617"
+     ],
+     [
+      "Year Built",
+      "1898"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "7662289f8837459355329b22b1f85751ca7b9eea",
+   "local_edits": false,
+   "fingerprint": "93031f8b978e"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6.3-astra",
+   "thinking": "persistent",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1216,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1216,
+   "covered": 1.0,
+   "median_ft": 0.31,
+   "bias_ft": -0.07,
+   "within_1ft": 0.99,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1482,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 74,
+   "photo": 99
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2256146910410677,
+    -0.6405315202848993,
+    0.9315798376457924,
+    -51.01807334207741,
+    -26.279841506895092,
+    8.084092539425725,
+    1184.5468464709713,
+    0.02
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.193847634878483,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.672,
+    "outline_after": 0.736,
+    "wire_before": 0.68,
+    "wire_after": 0.71,
+    "matched_edges": 155,
+    "edge_median_px": 3.38,
+    "mark_median_before": 6.27,
+    "mark_median_after": 7.19
+   }
+  }
+ },
+ "spec": {
+  "title": "392 Norfolk St",
+  "notes": [
+   "Three floors under hipped cornice, narrow landing turns along front. Entrance hood elevation informed by laser returns and width estimated from photo."
+  ],
+  "unresolved": [
+   "Nearest roof corner extrapolated from visible eave lines. Sign and shrubs obscure two lower windows. Right return spacing is uncertain near the rear."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.6,
+    16.5,
+    34.7
+   ],
+   "A.fr": [
+    -24.6,
+    -16.5,
+    34.5
+   ],
+   "A.bl": [
+    24.4,
+    16.5,
+    34.7
+   ],
+   "A.br": [
+    24.4,
+    -16.5,
+    34.5
+   ],
+   "A.r0": [
+    -8.7,
+    0.4,
+    41.8
+   ],
+   "A.r1": [
+    8.5,
+    0.4,
+    41.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      236,
+      204,
+      "A.fl"
+     ],
+     [
+      1298,
+      510,
+      "A.br"
+     ],
+     [
+      975,
+      1129,
+      -23.8,
+      -15.7,
+      3.3
+     ],
+     [
+      1296,
+      1071,
+      23.8,
+      -15.7,
+      3.3
+     ],
+     [
+      145,
+      718,
+      -26.5,
+      14.55,
+      12.95
+     ],
+     [
+      270,
+      710,
+      -26.5,
+      8.05,
+      12.95
+     ],
+     [
+      1029,
+      -62,
+      "A.fr"
+     ]
+    ],
+    "edges": [
+     [
+      289,
+      247,
+      148,
+      970,
+      "A.fl"
+     ],
+     [
+      1003,
+      53,
+      983,
+      1113,
+      "A.fr"
+     ],
+     [
+      1275,
+      532,
+      1292,
+      1071,
+      "A.br"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -23.8,
+      15.7
+     ],
+     [
+      23.8,
+      15.7
+     ],
+     [
+      23.8,
+      -15.7
+     ],
+     [
+      -23.8,
+      -15.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.442,
+       41.8
+      ],
+      [
+       0.0,
+       -0.442,
+       42.17
+      ],
+      [
+       0.442,
+       0.0,
+       45.61
+      ],
+      [
+       -0.442,
+       0.0,
+       45.52
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "hip roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": 10.6,
+    "z": 3.05,
+    "span": [
+     -27,
+     -23.75
+    ],
+    "count": 6,
+    "run": 1.0,
+    "back": 2.5,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -27,
+     -23.7,
+     10.6,
+     15.6
+    ],
+    "z": [
+     "ground",
+     3.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -26.5,
+     -23.5,
+     8.05,
+     14.55
+    ],
+    "z": [
+     12.45,
+     12.95
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "front cornice",
+    "wall": "front",
+    "at": -23.8,
+    "span": [
+     -15.1,
+     15.3
+    ],
+    "every": 5.95,
+    "width": 0.32,
+    "out": 0.8,
+    "z": [
+     33.2,
+     34.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "right cornice",
+    "wall": "right",
+    "at": -15.7,
+    "span": [
+     -23.1,
+     23.1
+    ],
+    "every": 5.95,
+    "width": 0.34,
+    "out": 0.8,
+    "z": [
+     33.2,
+     34.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing guard",
+    "line": [
+     [
+      -27,
+      15.6,
+      3.1
+     ],
+     [
+      -27,
+      10.6,
+      3.1
+     ]
+    ],
+    "h": 2.75,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step guard",
+    "line": [
+     [
+      -27,
+      10.6,
+      3.1
+     ],
+     [
+      -27,
+      5.6,
+      0.45
+     ]
+    ],
+    "h": 2.75,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "landing posts",
+    "at": [
+     [
+      -26.95,
+      15.54
+     ],
+     [
+      -26.95,
+      10.6
+     ]
+    ],
+    "z": [
+     2.95,
+     5.9
+    ],
+    "square": true,
+    "d": 0.15,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "step post",
+    "at": [
+     [
+      -27,
+      5.62
+     ]
+    ],
+    "z": [
+     -0.4,
+     3.32
+    ],
+    "square": true,
+    "d": 0.15,
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#304968",
+   "trim": "#f4ebd8",
+   "frame": "#f5f0e5",
+   "roof": "#575455",
+   "door": "#802923",
+   "deck": "#b6afa2"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      298,
+      244,
+      370,
+      372
+     ],
+     [
+      430,
+      192,
+      518,
+      338
+     ],
+     [
+      638,
+      121,
+      729,
+      282
+     ],
+     [
+      826,
+      62,
+      926,
+      234
+     ],
+     [
+      260,
+      485,
+      319,
+      636
+     ],
+     [
+      388,
+      443,
+      485,
+      622
+     ],
+     [
+      597,
+      398,
+      704,
+      599
+     ],
+     [
+      802,
+      356,
+      923,
+      571
+     ],
+     [
+      346,
+      747,
+      450,
+      927
+     ],
+     [
+      561,
+      732,
+      677,
+      932
+     ],
+     [
+      782,
+      722,
+      910,
+      990
+     ]
+    ],
+    "door": [
+     [
+      188,
+      820,
+      260,
+      1023
+     ]
+    ]
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1051,
+      169,
+      1090,
+      356
+     ],
+     [
+      1151,
+      303,
+      1175,
+      462
+     ],
+     [
+      1199,
+      416,
+      1220,
+      532
+     ],
+     [
+      1236,
+      464,
+      1254,
+      582
+     ],
+     [
+      1263,
+      511,
+      1278,
+      612
+     ],
+     [
+      1047,
+      437,
+      1090,
+      644
+     ],
+     [
+      1153,
+      560,
+      1180,
+      716
+     ],
+     [
+      1202,
+      622,
+      1223,
+      762
+     ],
+     [
+      1239,
+      663,
+      1255,
+      775
+     ],
+     [
+      1264,
+      682,
+      1281,
+      801
+     ],
+     [
+      1046,
+      769,
+      1087,
+      999
+     ],
+     [
+      1138,
+      820,
+      1166,
+      1004
+     ],
+     [
+      1172,
+      837,
+      1198,
+      1009
+     ],
+     [
+      1214,
+      858,
+      1233,
+      1010
+     ],
+     [
+      1246,
+      874,
+      1263,
+      1018
+     ],
+     [
+      1268,
+      885,
+      1287,
+      1017
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1044,
+      1118,
+      1079,
+      1183
+     ],
+     [
+      1136,
+      1097,
+      1162,
+      1158
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.2
+    ],
+    "color": "#82786e"
+   }
+  ],
+  "fill": true
+ }
+}

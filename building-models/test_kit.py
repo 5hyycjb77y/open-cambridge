@@ -1533,10 +1533,96 @@ class Kit(unittest.TestCase):
             self.assertIs(secondary_flight(key, "entry steps", v, faces)[0], v)
             self.assertIs(secondary_flight((*key[:2], "later"), name, v, faces)[0], v)
 
+    def test_paired_lights_are_inside_the_measured_backs(self):
+        import walk_details as w
+
+        for key, leaves, holes, fittings in (
+            (w.WINDSOR_OVALS, [(1.64, 4.34, 5.22, 11.17), (-3.64, -1.18, 5.05, 11.32)], 1, 3),
+            (w.THORNDIKE_FANS, [(.34, 2.84, 3.82, 11.08), (-2.64, -.27, 3.39, 11.02)], 4, 11),
+        ):
+            row, city, version = key
+            for i, (a, b, low, top) in enumerate(leaves, 1):
+                name = f"front A door {i}"
+                sheet = w.glazed_leaf(key, a, b, low, top)
+                self.assertEqual(len(sheet.to_polygons()), holes + 1)
+                plain = build.outline([(a, low), (b, low), (b, top), (a, top)])
+                light = plain - sheet
+                u, z, v, h = light.bounds()
+                self.assertGreater(light.area(), 1)
+                self.assertTrue(a + .4 < u < v < b - .4 and low + .5 < z < h < top - .4)
+                original = np.array([[0., a, low], [.22, b, top]])
+                verts, faces = w.rounded_lights(key, name, original, None)
+                self.assertGreater(len(faces), 12)
+                np.testing.assert_allclose([verts.min(axis=0), verts.max(axis=0)], original, atol=.00001)
+                trim = list(w.entrance_joinery(*key, name, original))
+                self.assertEqual(len(trim), fittings)
+                for _, vertex, _ in trim:
+                    self.assertLess(vertex[:, 0].min(), 0)
+                    self.assertGreater(vertex[:, 0].max(), 0)
+                    # No plate, overlay or raised oval covers a light.
+                    from shapely.geometry import MultiPoint
+                    if key == w.WINDSOR_OVALS and len(vertex) > 8:
+                        # The convex hull fills the oval, so check the actual inside edge.
+                        y, z = vertex[:, 1:].T
+                        self.assertTrue(np.all(((y - (a + b)/2)/.54)**2 + ((z - top + 2.34)/1.56)**2 > 1))
+                    else:
+                        self.assertTrue(all(MultiPoint(vertex[:, 1:]).convex_hull.disjoint(Polygon(p))
+                                            for p in light.to_polygons()))
+                for other in ((0, city, version), (row, "", version), (row, city, "changed")):
+                    self.assertIs(w.rounded_lights(other, name, original, None)[0], original)
+                    self.assertEqual(list(w.entrance_joinery(*other, name, original)), [])
+                self.assertIs(w.rounded_lights(key, "side door", original, None)[0], original)
+
+    def test_porch_iron_connects_to_the_two_uprights(self):
+        import walk_details as w
+
+        for key, name, width, count in (
+            (w.SECKEL_CANOPY, "porch post 3", .4, 18),
+            (w.WINDSOR_OVALS, "porch posts 4", .45, 16),
+        ):
+            row, city, version = key
+            post = np.array([[0., -width/2, 3.], [width, width/2, 11.]])
+            members = list(w.iron_pier(key, name, post))
+            self.assertEqual(len(members), count)
+            union = build.total(members)
+            self.assertEqual(len(union.decompose()), 1)
+            self.assertGreater(union.volume(), 0)
+            self.assertLess(union.volume(), width * width * 8 / 3)
+            self.assertTrue(union.bounding_box()[2] <= 3 and union.bounding_box()[5] >= 11)
+            self.assertEqual(list(w.iron_pier(key, "porch posts 5", post)), [])
+            for other in ((0, city, version), (row, "", version), (row, city, "changed")):
+                self.assertEqual(list(w.iron_pier(other, name, post)), [])
+
+    def test_side_flights_keep_their_own_landings_and_runs(self):
+        import walk_details as w
+
+        for key, name, landing, old, new in (
+            (w.SECKEL_CANOPY, "steps 1", 2.94, 1.06, .32),
+            (w.WINDSOR_OVALS, "bottom court steps", 4.57, .44, -.29),
+            (w.THORNDIKE_FANS, "stoop foot", 3.1, 1.92, 1.1),
+        ):
+            row, city, version = key
+            points = np.array([[0., 0., -3.], [1., 2., old], [2., 5., landing]])
+            v, f = w.secondary_flight(key, name, points, None)
+            if key == w.THORNDIKE_FANS:
+                self.assertGreater(len(f), 12)
+                np.testing.assert_allclose(np.unique(v[:, 2]), [-3, new + 2/3, landing - 2/3], atol=.00001)
+                np.testing.assert_allclose(np.unique(v[:, 1]), [-16.96, -16.10, -15.04], atol=.00001)
+                np.testing.assert_allclose(np.unique(v[:, 0]), [10.9, 14.8], atol=.00001)
+            else:
+                np.testing.assert_allclose(v[:, :2], points[:, :2])
+                np.testing.assert_allclose(v[1:, 2], [new, landing])
+            self.assertEqual(points[1, 2], old)
+            self.assertIs(w.secondary_flight(key, "porch steps", points, None)[0], points)
+            for other in ((0, city, version), (row, "", version), (row, city, "changed")):
+                self.assertIs(w.secondary_flight(other, name, points, None)[0], points)
+
     def test_photo_hoods_and_porch_details_check_all_three_identifiers(self):
         from walk_details import porch_woodwork
 
         for row, city, version, count in (
+            (3940, "704-32", "68c41bd3c662", 7),
+            (5705, "465-28", "95efc0a19dd5", 10),
             (5331, "462-33", "da723ae02105", 101),
             (6137, "449-5", "ea09a1f73e1f", 40),
             (6499, "418-11", "5945759eeb58", 39),

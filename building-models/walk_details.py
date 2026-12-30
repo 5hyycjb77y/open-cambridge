@@ -52,6 +52,10 @@ OTIS_HOOD = (6137, "449-5", "ea09a1f73e1f")
 WINDSOR_LIGHTS = (6499, "418-11", "5945759eeb58")
 WINDSOR_GARDEN = (6826, "392-10", "b9378f14ca4d")
 TREMONT_GREEN = (6924, "381-13", "45f85c698c6a")
+PEARL_GABLE = (3940, "704-32", "68c41bd3c662")
+SECKEL_CANOPY = (5406, "503-2", "334788d8b3e2")
+WINDSOR_OVALS = (5699, "459-14", "2c3968a029da")
+THORNDIKE_FANS = (5705, "465-28", "95efc0a19dd5")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -332,6 +336,24 @@ def fit_flight(vertices, landing, measured, lawn):
 
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
+    if key == SECKEL_CANOPY and name == "steps 1":
+        # 10–16 Seckel. Walk puts the rear apron just .32 ft above the
+        # base set by the stairs on opposite ends of the front porch.
+        return fit_flight(vertices, 2.94, 1.06, .32), faces
+    if key == WINDSOR_OVALS and name == "bottom court steps":
+        # 370–372 Windsor. The front walk sits above the grass. Keep
+        # the turn and the entire upper flight of the gallery in place.
+        return fit_flight(vertices, 4.57, .44, -.29), faces
+    if key == THORNDIKE_FANS and name == "stoop foot":
+        # 89–91 Thorndike. The short side walk is at 39.35 + .356 ft
+        # against a base of 38.60. Keep the landing, width and .86 ft
+        # tread depth. Add one rise to span the extra .82 ft in Walk.
+        floor = vertices[:, 2].min()
+        stair = build.total([
+            build.box(10.9, 14.8, -15.24 - .86 * i, -15.04, floor, 3.1 - 2 * i / 3)
+            for i in (1, 2)
+        ]).to_mesh()
+        return stair.vert_properties[:, :3], stair.tri_verts
     if key == DANA_STEPS:
         # 45–47 Dana. The walk rises .54 ft across the three posts in
         # photo 10867. Carry the crossfall through the bottom tread and
@@ -433,6 +455,65 @@ def geometry(data, entry):
     return v, f.reshape(-1, 3)
 
 
+def iron_pier(key, name, v):
+    """Replace only the square placeholder posts in the two porch photos."""
+    if key == SECKEL_CANOPY:
+        prefix, count = "porch post ", 3
+    elif key == WINDSOR_OVALS:
+        prefix, count = "porch posts ", 4
+    else:
+        return
+    if name not in (prefix + str(i + 1) for i in range(count)):
+        return
+
+    # The paired black uprights run to the soffit. Approximate the pattern
+    # between them, crossed diamonds on Seckel and scrolls on Windsor.
+    x, a, base = v.min(axis=0)
+    back, b, head = v.max(axis=0)
+    face, mid = (x + back) / 2, (a + b) / 2
+    span = (b - a) / 2 - .032
+    for y in (mid - span, mid + span):
+        yield build.box(face - .068, face + .068, y - .044, y + .044, base, head)
+    for z in (base + .045, head - .045):
+        yield build.box(x, back, a - .027, b + .027, z - .05, z + .05)
+
+    if key == SECKEL_CANOPY:
+        for z in np.linspace(base + .57, head - .57, 7):
+            for s in (-1, 1):
+                yield build.hull([[face + d, mid + t * span, z + s * t * .45 + h]
+                                  for t in (-1, 1) for d in (-.04, .04) for h in (-.069, .069)])
+    else:
+        for z in np.linspace(base + .63, head - .63, 6):
+            for sign in (-1, 1):
+                def curl(r):
+                    return [(mid + sign * r * np.cos(t), z + sign * (.26 + 2.2 * r * np.sin(t)))
+                            for t in np.linspace(0, 1.49 * np.pi, 11)]
+
+                loop = build.outline(curl(.171) + curl(.125)[::-1])
+                yield build.Manifold.extrude(loop, .08).rotate([90, 0, 90]).translate([face - .04, 0, 0])
+
+
+def paired_lights(key, name):
+    return key in (WINDSOR_OVALS, THORNDIKE_FANS) and name in ("front A door 1", "front A door 2")
+
+
+def glazed_leaf(key, a, b, bottom, top):
+    """Door section in y and z. Each light sits inside its existing backing pane."""
+    leaf = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
+    mid = (a + b) / 2
+    if key == WINDSOR_OVALS:
+        # Photo-0, centers around (805,645) and (985,648).
+        return leaf - build.outline([(mid + .54 * np.cos(t), top - 2.34 + 1.56 * np.sin(t))
+                                     for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)])
+    # 89 and 91 Thorndike have three narrow spokes over a level rail.
+    # Four cuts keep the solid hub at the base of each fan.
+    for i in range(4):
+        angle = np.linspace(i * np.pi / 4 + .038, (i + 1) * np.pi / 4 - .038, 6)
+        leaf -= build.outline([(mid + .746 * r * np.cos(t), top - 1.74 + 1.078 * r * np.sin(t))
+                               for r, steps in ((1, angle), (.19, angle[::-1])) for t in steps])
+    return leaf
+
+
 def rounded_lights(key, name, vertices, faces):
     """Replace the rectangular cut in the leaf. Keep the glass, opening and frame."""
     pleasant = key == PLEASANT_PAIR and name in (
@@ -440,6 +521,12 @@ def rounded_lights(key, name, vertices, faces):
     william = key == WILLIAM_ENTRY and name == "front door"
     storm = ((key == PLEASANT_PLACE and name == "front entry surround door 1") or
              (key == PLEASANT_GARDEN and name == "entry door"))
+    if paired_lights(key, name):
+        x, a, bottom = vertices.min(axis=0)
+        back, b, top = vertices.max(axis=0)
+        solid = build.Manifold.extrude(glazed_leaf(key, a, b, bottom, top), back - x)
+        mesh = solid.rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
+        return mesh.vert_properties, mesh.tri_verts
     if not (pleasant or william or storm):
         return vertices, faces
     x, a, bottom = vertices.min(axis=0)
@@ -543,6 +630,29 @@ def porch_woodwork(key):
     """Street photographs, in the saved local frames. Depths, moulding
     profiles and hardware are estimates. Keep the original glass rectangles.
     """
+    if key == PEARL_GABLE:
+        # White bargeboards, boxed ends and a pale surround around the bay.
+        ridge = (33.2 - 32.05) / (.618 + .602)
+        for y0, y1, slope, constant in ((-14.8, ridge, .602, 32.05), (ridge, 15.6, -.618, 33.2)):
+            yield "#e7e6df", build.hull([[x, y, slope * y + constant + z]
+                                         for x in (-28.695, -28.46) for y in (y0, y1) for z in (-.686, -.056)])
+        for y in (-13.3, 13.86):
+            yield "#d9d9d5", build.box(-27.186, -26.94, y - .124, y + .124, 3.04, 23.34)
+        for y in (5.25, 11.55):
+            yield "#efeee9", build.box(-28.785, -28.49, y - .139, y + .139, 3.61, 13.2)
+        yield "#d3d0c8", build.box(-28.98, -28.57, 5.09, 11.71, 12.68, 13.18)
+        return
+
+    if key == THORNDIKE_FANS:
+        # The street photo shows two mailboxes on each side, the right
+        # ones stacked against the casing. A pale cornice rims the hood.
+        for y, z in ((4.58, 7.59), (5.82, 7.59), (-4.72, 8.41), (-4.72, 7.17)):
+            yield "#373333", build.box(-34.5, -33.95, y - .58, y + .58, z - .319, z + .319)
+            yield "#605750", build.box(-34.57, -34, y - .62, y + .62, z + .22, z + .38)
+        for x, z in ((-38.54, 12.59), (-38.44, 12.27)):
+            yield "#ede8dc", build.box(x, -37.8, -6.54, 6.55, z, z + .184)
+        return
+
     if key == TREMONT_VIOLET:
         # 3–5 Tremont. Violet scallops hang from a white shelf. The
         # vertical pairs of panels are on the right return, not a third leaf.
@@ -871,7 +981,7 @@ def entrance_joinery(row, building_id, digest, name, v):
     red = key in (PLEASANT_WING, PLEASANT_WING_REPAIR) and name == "front door"
     gilmore = key == GILMORE_FRONT and name == "front door"
     garden = key == PLEASANT_GARDEN and name == "entry door"
-    if not (hamilton or tremont or brookline or norfolk or paired or red or gilmore or garden):
+    if not (hamilton or tremont or brookline or norfolk or paired or red or gilmore or garden or paired_lights(key, name)):
         return
     face, left, foot = v.min(axis=0)
     _, right, head = v.max(axis=0)
@@ -882,6 +992,27 @@ def entrance_joinery(row, building_id, digest, name, v):
         mesh = solid.to_mesh()
         return color, mesh.vert_properties, mesh.tri_verts
 
+    if paired_lights(key, name):
+        if key == THORNDIKE_FANS:
+            # The kick plates stop below a pair of tall recessed fields.
+            for y in (mid - .212 * width, mid + .212 * width):
+                for z, h in ((foot + 2.49, 3.01), (head - 2.59, .61)):
+                    yield plate("#50646a", .033, y, z, .356 * width, h)
+                    yield plate("#829ea3", .056, y, z, .31 * width, h - .108)
+            yield plate("#997745", .041, mid, foot + .41, width - .18, .697)
+        else:
+            # The pale Windsor doors have a narrow raised oval moulding.
+            def rim(pad):
+                return build.outline([(mid + (.54 + pad) * np.cos(t), head - 2.34 + (1.56 + pad) * np.sin(t))
+                                      for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)])
+
+            band = build.Manifold.extrude(rim(.104) - rim(.012), .074)
+            mesh = band.rotate([90, 0, 90]).translate([face - .068, 0, 0]).to_mesh()
+            yield "#efeee6", mesh.vert_properties, mesh.tri_verts
+        edge = left + .15 if name.endswith("2") else right - .15
+        yield plate("#403733", .082, edge, foot + 3.07, .117, .49)
+        yield plate("#b39461", .19, edge, foot + 3, .147, .143)
+        return
     if gilmore:
         # Recessed lower panels and a brass latch below the window.
         for y in (mid - .216 * width, mid + .216 * width):
@@ -1361,6 +1492,13 @@ def pack(row, compact=False, fit_grid=False):
         groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
     profiles = porch_profiles(*site)
     for name, material, _, v, f in built["parts"]:
+        if site in (SECKEL_CANOPY, WINDSOR_OVALS) and name.startswith("porch post"):
+            pier = list(iron_pier(site, name, v))
+            if pier:
+                for member in pier:
+                    wire = member.to_mesh()
+                    groups.setdefault(("paint", color[material]), []).append((turn(wire.vert_properties, saved["frame"]), wire.tri_verts))
+                continue
         if profiles:
             prefix, _, piece = name.rpartition(" ")
             if prefix in profiles and piece.isdecimal():
@@ -1394,7 +1532,7 @@ def pack(row, compact=False, fit_grid=False):
             v, f = thorndike_sash(name, v, f)
         elif site == THORNDIKE_RECESS:
             v, f = thorndike_entry(site, name, v, f)
-        elif site in (DANA_STEPS, PLEASANT_CENTER) or row in (4087, 4578, 4730):
+        elif site in (DANA_STEPS, PLEASANT_CENTER, SECKEL_CANOPY, WINDSOR_OVALS, THORNDIKE_FANS) or row in (4087, 4578, 4730):
             v, f = secondary_flight(site, name, v, f)
         elif laurel:
             v = laurel_grade(name, v)
