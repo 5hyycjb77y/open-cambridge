@@ -283,7 +283,7 @@ export function isAvenueStudy(b) {
 // avoids a white hole at the end of the block without a second city mesh load.
 // On ordinary streets haze hides low walls first. Carry just the taller
 // silhouettes past the geometry tiles so they don't appear against the sky.
-export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0, modelFor, displayHeight = illustrationHeight, displayColor }, corridor = false) {
+export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0, modelFor, roofFor, displayHeight = illustrationHeight, displayColor }, corridor = false) {
   const radius = corridor ? (mobile ? 1320 : 1970) : (mobile ? 1150 : 1500);
   // At the Avenue's lower haze density, distant towers still silhouette
   // against the sky. Carry those simple walls to the camera's far plane.
@@ -307,7 +307,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     // A stepped tower is recognizable well beyond the trim and glazing
     // range. Use its actual survey silhouette whenever its tile is in
     // memory. No extra tile requests, wall analysis or window geometry.
-    const model = h >= 55 && modelFor?.(b[4]);
+    const model = (h >= 55 && modelFor?.(b[4])) || roofFor?.(b, h);
     plan.push({ b, h, model });
     if (model) capacity += model.index.length;
     else for (const [ring] of b[3]) capacity += 3 * ring.length;
@@ -407,9 +407,9 @@ export function avenueLayer(options) {
   return finishNow(avenueLayerSteps(options));
 }
 
-export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, overlap = 0, skylineRange, modelFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor }) {
+export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, overlap = 0, skylineRange, modelFor, roofFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor }) {
   const lines = axis(streets);
-  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, skylineRange, modelFor, displayHeight, displayColor }, !facadesOnly);
+  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, skylineRange, modelFor, roofFor, displayHeight, displayColor }, !facadesOnly);
   // Buildings on the Avenue can still be seen from side streets well
   // beyond the loading radius for traffic, lane paint and park furniture.
   let life, brookTrees, bridge;

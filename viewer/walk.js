@@ -168,6 +168,7 @@ import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph,
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
+import { roofLevels } from "./roof-levels.mjs";
 import { bostonSteps } from "./boston.mjs";
 import { neighborhood, neighborSteps } from "./neighbors.mjs";
 import { clear, haze } from "./river-haze.mjs";
@@ -1739,6 +1740,7 @@ function farCity(s) {
       range: flying ? droneRange() : streetRange(),
       settings: () => skylineStyle(state, terrain.enabled),
       onChange: () => { if (beyond.parent) dirty = true; },
+      roofFor: (b, height) => !state.plain && roofLevels(b, height),
       heightOf: b => distantHeight(b, state, bankPeaks, terrain.enabled),
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
     }), () => true).catch(console.error);
@@ -2610,6 +2612,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const context = {
     all: nearby, near: loaded ? [...loaded] : group, x, y, group: h,
     mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline,
+    roofFor: state.plain ? undefined : roofLevels,
     modelFor(row) {
       const b = byRow.get(row);
       if (state.districts && drawnOnFootprint(b, districtStudy(b, terrain.enabled))) return;
