@@ -23,7 +23,7 @@ export const sodenCourt = {
     upper: true, section: true, groundSection: "piers", frontWidth: 9.83,
     brickAxis: [-.1026,.99472], minW: 1.95, minH: 3, displayShape: bay, roof: 0x3f4349,
     address: "28 and 30 Soden Street",
-    courtView: [962, -4287, 938, -4286], courtHeight: 10.3,
+    courtView: [962, -4287, 938, -4282], courtHeight: 9.2,
     exteriorSource: {
       label: "30 Soden Street · 2019 listing, MLS PIN 72552058",
       url: "https://www.redfin.com/MA/Cambridge/30-Soden-St-02139/unit-2/home/190693071",

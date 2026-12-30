@@ -17,7 +17,7 @@ export const rollins = {
     requiresTerrain: true, keepAutomatic: true, upper: true, section: true, groundSection: "piers",
     minH: 2.6, minW: 1.75, frontWidth: 47.94, brickAxis: [-.77911,.62689],
     displayShape: bays, roof: slate, address: "7, 8 and 9 Rollins Court",
-    courtView: [2071, -5946, 2084, -5930], courtHeight: 12.4,
+    courtView: [2071, -5946, 2091, -5933], courtHeight: 9.8,
     exteriorSource: {
       label: "9 Rollins Court · 2017 listing, MLS PIN 72178505",
       url: "https://www.redfin.com/MA/Cambridge/9-Rollins-Ct-02139/unit-9/home/116477838",
