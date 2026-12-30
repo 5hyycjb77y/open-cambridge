@@ -1,0 +1,3503 @@
+{
+ "address": "125 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17475,
+ "lot": "94-58",
+ "building_id": "684-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763041.9429945924,
+   2956770.5540367356
+  ],
+  "x_axis_deg": 141.32366997239058,
+  "z0_navd88_ft": 8.562975000000046
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4968.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:51:44 GMT",
+    "sha256": "aea07b3ea830e537c90847d0170c78b553f034b0a8d6977aebd7489048402ffd"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/194629.jpg",
+    "taken": "2019-04-30",
+    "server_date": "Wed, 24 Feb 2021 20:20:32 GMT",
+    "sha256": "3eae9d492f3eab819375611423677d21af03e3db9bec34f0daef04a43a9df4e3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4968",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 460,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.04,
+   "within_1ft": 0.885,
+   "over_3ft": 0.115,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 460,
+   "covered": 1.0,
+   "median_ft": 0.35,
+   "bias_ft": 0.35,
+   "within_1ft": 0.885,
+   "over_3ft": 0.111
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1068,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 37,
+   "photo": 130,
+   "guess": 28
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7385513870501065,
+    1.3975896494602864,
+    -1.7026849594783928,
+    44.6941077460032,
+    26.965843664719014,
+    6.570849242298533,
+    1279.8687629566386
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.736462102826494,
+   "renamed": {},
+   "eye_ft": 5.7
+  },
+  "photo-1": {
+   "cam": [
+    1.171716562693257,
+    0.8173474392434612,
+    -1.049498876029574,
+    43.66272260847521,
+    -27.670819092465077,
+    7.624207719141703,
+    749.0900558122612
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.683819815664979,
+   "renamed": {},
+   "eye_ft": 5.9,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.995,
+    "outline_after": 0.995,
+    "wire_before": 0.758,
+    "wire_after": 0.758
+   }
+  }
+ },
+ "spec": {
+  "title": "125 Brookline St",
+  "notes": [
+   "Both photos show the courtyard side, northwest, which is the back of this plan. Unit 1 is the northeast half and unit 3 the southwest half.",
+   "photo-1 is stamped 30 April 2019. The date of photo-0 is unknown. It shows unit 3 still unfinished.",
+   "The laser fixes the walls, the roof, the garage deck, the wall bumps above the deck, the cedar box on the side of unit 1 and all four flights of steps. The box roof returns were filed as class 18, so the draft missed them.",
+   "The gate calls the unit 1 transom an odd size. It is one light about 6 ft wide over the door and sidelight, as both photos show."
+  ],
+  "unresolved": [
+   "The Brookline St side is in neither photo. The upper bays, open entries and steps there come from the laser. Its doors and windows, wall colors and garage wall are guesses. A street photo would settle them.",
+   "The outer end walls are seen almost edge on. The far ends of their panels are uncertain by about 2 ft, and there may be more windows.",
+   "The upper slot window on the outer side wall of unit 3 shows only as an edge in photo-0. Its place along the wall and its width are uncertain by several feet, and its height by about 1 to 2 ft.",
+   "The upper slot window on the outer side wall of unit 1 shows only as a dark near edge in photo-1. That edge gives its height, to about half a foot. Its width is a guess.",
+   "A dark strip low on the outer side wall of unit 1 in photo-1 is drawn as a basement window. It could be another kind of opening, and its place and width are uncertain by several feet.",
+   "The unit 3 door is measured from both photos. They disagree by about 0.3 ft on its edges.",
+   "Basement windows sit in sunken window wells. The wells, their low walls and the planters are not modeled, so only the upper part of each window is shown.",
+   "Laser returns about 4 ft up beside the unit 3 side wall, near x -4 to -1, are left out. They may be shrubs or equipment.",
+   "The low window by the deck on unit 1 is partly hidden by the railing. How people reach the deck is unknown.",
+   "The step and deck railings have thin horizontal cables in the photos, but the kit draws upright bars.",
+   "The laser returns on the cedar box roof fall about 1 ft toward its outer edge. photo-1 shows a level top, which the model follows.",
+   "Small vents, lights and house number plates are left out.",
+   "Windows in one frame are drawn as separate fixed lights, so the shared bars are only as wide as the photo shows.",
+   "The seams of the metal bay and the brown nosings on the courtyard steps are not drawn.",
+   "The unit 3 courtyard landing height comes from the laser and photo-0. The photo puts the flight about 0.3 ft farther from unit 1 than the laser does, so its ends lie between the two. The raised paved patio beside it is not modeled as its own part, so the right side of the flight shows about 1 ft more than in the photo."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.0,
+    -6.8,
+    27.2
+   ],
+   "A.fr": [
+    -12.0,
+    -25.0,
+    27.2
+   ],
+   "A.bl": [
+    9.0,
+    -6.8,
+    27.2
+   ],
+   "A.br": [
+    9.0,
+    -25.0,
+    27.2
+   ],
+   "B.fl": [
+    -12.0,
+    5.3,
+    10.8
+   ],
+   "B.fr": [
+    -12.0,
+    -6.8,
+    10.8
+   ],
+   "B.bl": [
+    9.0,
+    5.3,
+    10.8
+   ],
+   "B.br": [
+    9.0,
+    -6.8,
+    10.8
+   ],
+   "C.fl": [
+    -12.0,
+    25.5,
+    26.8
+   ],
+   "C.fr": [
+    -12.0,
+    5.3,
+    26.8
+   ],
+   "C.bl": [
+    9.0,
+    25.5,
+    26.8
+   ],
+   "C.br": [
+    9.0,
+    5.3,
+    26.8
+   ],
+   "D.fl": [
+    9.0,
+    -9.6,
+    27.1
+   ],
+   "D.fr": [
+    9.0,
+    -25.0,
+    27.1
+   ],
+   "D.bl": [
+    17.0,
+    -9.6,
+    27.1
+   ],
+   "D.br": [
+    17.0,
+    -25.0,
+    27.1
+   ],
+   "E.fl": [
+    9.0,
+    -3.0,
+    27.2
+   ],
+   "E.fr": [
+    9.0,
+    -9.6,
+    27.2
+   ],
+   "E.bl": [
+    17.0,
+    -3.0,
+    27.2
+   ],
+   "E.br": [
+    17.0,
+    -9.6,
+    27.2
+   ],
+   "F.fl": [
+    9.0,
+    25.0,
+    26.8
+   ],
+   "F.fr": [
+    9.0,
+    5.0,
+    26.8
+   ],
+   "F.bl": [
+    15.5,
+    25.0,
+    26.8
+   ],
+   "F.br": [
+    15.5,
+    5.0,
+    26.8
+   ],
+   "G.fl": [
+    -16.0,
+    26.0,
+    3.9
+   ],
+   "G.fr": [
+    -16.0,
+    5.5,
+    3.9
+   ],
+   "G.bl": [
+    -12.0,
+    26.0,
+    3.9
+   ],
+   "G.br": [
+    -12.0,
+    5.5,
+    3.9
+   ],
+   "G.r0": [
+    -14.0,
+    8.1,
+    26.2
+   ],
+   "G.r1": [
+    -14.0,
+    23.4,
+    26.2
+   ],
+   "c1.fl": [
+    -5.7,
+    5.3,
+    20.6
+   ],
+   "c1.fr": [
+    -5.7,
+    3.4,
+    20.6
+   ],
+   "c1.bl": [
+    -1.7,
+    5.3,
+    20.6
+   ],
+   "c1.br": [
+    -1.7,
+    3.4,
+    20.6
+   ],
+   "c2.fl": [
+    -3.7,
+    -3.4,
+    27.5
+   ],
+   "c2.fr": [
+    -3.7,
+    -7.0,
+    27.5
+   ],
+   "c2.bl": [
+    -1.3,
+    -3.4,
+    27.5
+   ],
+   "c2.br": [
+    -1.3,
+    -7.0,
+    27.5
+   ],
+   "c3.fl": [
+    -12.1,
+    -3.4,
+    27.5
+   ],
+   "c3.fr": [
+    -12.1,
+    -6.8,
+    27.5
+   ],
+   "c3.bl": [
+    -8.6,
+    -3.4,
+    27.5
+   ],
+   "c3.br": [
+    -8.6,
+    -6.8,
+    27.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      103,
+      348,
+      17.1,
+      -25,
+      27.4
+     ],
+     [
+      480,
+      235,
+      17.1,
+      -3.1,
+      27.5
+     ],
+     [
+      690,
+      199,
+      16.5,
+      5.0,
+      27.2
+     ],
+     [
+      907,
+      148,
+      15.6,
+      11.9,
+      27.1
+     ],
+     [
+      1431,
+      11,
+      15.5,
+      25.4,
+      27.0
+     ],
+     [
+      535,
+      1029,
+      9.2,
+      -4.7,
+      1.55
+     ],
+     [
+      1521,
+      468,
+      -15.5,
+      25.9,
+      25.9
+     ],
+     [
+      1498,
+      306,
+      -1.4,
+      25.9,
+      26.8
+     ],
+     [
+      1543,
+      1096,
+      -15.2,
+      25.3,
+      0.2
+     ]
+    ],
+    "edges": [
+     [
+      726,
+      252,
+      697,
+      636,
+      15,
+      4.9
+     ],
+     [
+      905,
+      160,
+      871,
+      1058,
+      15.6,
+      11.9
+     ],
+     [
+      1434,
+      25,
+      1474,
+      615,
+      15.6,
+      25.4
+     ],
+     [
+      485,
+      292,
+      452,
+      639,
+      15,
+      -4.7
+     ],
+     [
+      134,
+      379,
+      44,
+      938,
+      15.7,
+      -24.8
+     ],
+     [
+      1519,
+      540,
+      1541,
+      970,
+      -15.2,
+      25.3
+     ]
+    ],
+    "align": false
+   },
+   "photo-1": {
+    "marks": [
+     [
+      347,
+      44,
+      17.1,
+      -25,
+      27.4
+     ],
+     [
+      800,
+      131,
+      17.1,
+      -3.1,
+      27.5
+     ],
+     [
+      919,
+      169,
+      16.5,
+      5,
+      27.2
+     ],
+     [
+      1016,
+      187,
+      16.5,
+      11.9,
+      27.2
+     ]
+    ],
+    "edges": [
+     [
+      350,
+      90,
+      335,
+      635,
+      15.7,
+      -24.8
+     ],
+     [
+      754,
+      175,
+      773,
+      403,
+      15,
+      -4.7
+     ],
+     [
+      905,
+      200,
+      933,
+      424,
+      15,
+      4.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "U1 core",
+    "area": [
+     [
+      -13,
+      -24.8
+     ],
+     [
+      9.3,
+      -24.8
+     ],
+     [
+      9.3,
+      -4.7
+     ],
+     [
+      -13,
+      -4.7
+     ]
+    ],
+    "top": 26.6,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U1 back siding",
+    "area": [
+     9,
+     15.7,
+     -24.8,
+     -11.1
+    ],
+    "top": 26.6,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U1 entry",
+    "area": [
+     9,
+     12.6,
+     -11.4,
+     -4.7
+    ],
+    "top": 14.6,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "U1 metal bay",
+    "area": [
+     9,
+     15,
+     -11.4,
+     -4.7
+    ],
+    "top": 26.6,
+    "base": 14.4,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "U1 front wall A",
+    "area": [
+     -15.2,
+     -12.5,
+     -17.3,
+     -4.7
+    ],
+    "top": 26.6,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U1 front wall B",
+    "area": [
+     -15.2,
+     -12.5,
+     -24.8,
+     -22.8
+    ],
+    "top": 26.6,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U1 front bay",
+    "area": [
+     -17,
+     -12.5,
+     -22.8,
+     -17.3
+    ],
+    "top": 26.6,
+    "base": 15.2,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U1 roof slab",
+    "area": [
+     [
+      -17.1,
+      -22.9
+     ],
+     [
+      -17.1,
+      -17.2
+     ],
+     [
+      -15.5,
+      -17.2
+     ],
+     [
+      -15.5,
+      -3.2
+     ],
+     [
+      17.1,
+      -3.2
+     ],
+     [
+      17.1,
+      -25.1
+     ],
+     [
+      -15.5,
+      -25.1
+     ],
+     [
+      -15.5,
+      -22.9
+     ]
+    ],
+    "top": 27.35,
+    "base": 26.4,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U1 side bump",
+    "area": [
+     -4.9,
+     2.6,
+     -5,
+     -3.4
+    ],
+    "top": 20.9,
+    "base": 10.5,
+    "material": "wall",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "U1 side bump cap",
+    "area": [
+     -5,
+     2.7,
+     -5,
+     -3.3
+    ],
+    "z": [
+     20.1,
+     21
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "U1 cedar box",
+    "area": [
+     -11.5,
+     -3.9,
+     -27.4,
+     -24.5
+    ],
+    "top": 16.6,
+    "base": 4.3,
+    "material": "wood",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "U1 landing",
+    "area": [
+     12.4,
+     15.95,
+     -11.3,
+     -4.7
+    ],
+    "z": [
+     4.8,
+     5.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U1 landing band",
+    "area": [
+     12.4,
+     15.8,
+     -11.3,
+     -4.72
+    ],
+    "z": [
+     3.5,
+     4.85
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U1 landing base",
+    "area": [
+     12.4,
+     15.7,
+     -11.3,
+     -4.75
+    ],
+    "z": [
+     "ground",
+     3.55
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U1 front landing",
+    "area": [
+     -17.6,
+     -12.8,
+     -22.8,
+     -17.3
+    ],
+    "z": [
+     "ground",
+     4.8
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 core",
+    "area": [
+     -13,
+     9.3,
+     4.9,
+     25.3
+    ],
+    "top": 26.3,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 back siding",
+    "area": [
+     -1.5,
+     15.6,
+     11.7,
+     25.3
+    ],
+    "top": 26.75,
+    "material": "wall",
+    "roof": "roof",
+    "overhang": 0,
+    "lip": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 entry",
+    "area": [
+     9,
+     12.4,
+     4.9,
+     12
+    ],
+    "top": 14.2,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "U3 cedar bay",
+    "area": [
+     9,
+     15,
+     4.9,
+     12
+    ],
+    "top": 26.3,
+    "base": 13.8,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "U3 front wall A",
+    "area": [
+     -15.2,
+     -12.5,
+     4.9,
+     16.7
+    ],
+    "top": 26.3,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 front wall B",
+    "area": [
+     -15.2,
+     -12.5,
+     21.9,
+     25.3
+    ],
+    "top": 26.3,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 front bay",
+    "area": [
+     -17.2,
+     -12.5,
+     16.7,
+     21.9
+    ],
+    "top": 26.3,
+    "base": 14.9,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 roof slab entry side",
+    "area": [
+     -15.5,
+     16.5,
+     5.0,
+     11.8
+    ],
+    "top": 27.0,
+    "base": 26,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 roof slab street side",
+    "area": [
+     [
+      -17.5,
+      16.6
+     ],
+     [
+      -17.5,
+      22
+     ],
+     [
+      -15.5,
+      22
+     ],
+     [
+      -15.5,
+      25.9
+     ],
+     [
+      -1.4,
+      25.9
+     ],
+     [
+      -1.4,
+      11.5
+     ],
+     [
+      -15.5,
+      11.5
+     ],
+     [
+      -15.5,
+      16.6
+     ]
+    ],
+    "top": 26.8,
+    "base": 25.9,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "U3 side bump",
+    "area": [
+     -5.6,
+     -1.6,
+     3.7,
+     5.2
+    ],
+    "top": 20.9,
+    "base": 10.5,
+    "material": "wall",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "U3 side bump cap",
+    "area": [
+     -5.7,
+     -1.5,
+     3.6,
+     5.2
+    ],
+    "z": [
+     20.1,
+     21
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "U3 landing",
+    "area": [
+     11.9,
+     15.75,
+     4.9,
+     11.8
+    ],
+    "z": [
+     4.02,
+     4.22
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 landing band",
+    "area": [
+     11.9,
+     15.6,
+     4.92,
+     11.8
+    ],
+    "z": [
+     3.0,
+     4.07
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 landing base",
+    "area": [
+     11.9,
+     15.5,
+     4.95,
+     11.8
+    ],
+    "z": [
+     "ground",
+     3.05
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 front landing",
+    "area": [
+     -17.9,
+     -12.8,
+     16.7,
+     21.9
+    ],
+    "z": [
+     "ground",
+     4.0
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "garage",
+    "area": [
+     -12.1,
+     9,
+     -5,
+     5.2
+    ],
+    "top": 10.6,
+    "material": "wall",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "garage fascia",
+    "area": [
+     8.9,
+     9.2,
+     -4.7,
+     4.9
+    ],
+    "z": [
+     10.2,
+     11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage fascia street",
+    "area": [
+     -12.3,
+     -12,
+     -4.7,
+     4.9
+    ],
+    "z": [
+     10.2,
+     11
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "garage door",
+    "wall": "back",
+    "at": 9,
+    "box": [
+     -4.0,
+     3.7,
+     1.6,
+     9.2
+    ],
+    "glass": false,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail",
+    "line": [
+     [
+      8.9,
+      -4.75,
+      10.5
+     ],
+     [
+      8.9,
+      4.95,
+      10.5
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail street",
+    "line": [
+     [
+      -12,
+      -4.75,
+      10.5
+     ],
+     [
+      -12,
+      4.95,
+      10.5
+     ]
+    ],
+    "h": 3.6,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "U1 cedar panel",
+    "area": [
+     15.6,
+     15.78,
+     -22.35,
+     -16.4
+    ],
+    "z": [
+     17.4,
+     23.7
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U1 side navy panel",
+    "area": [
+     2,
+     13.8,
+     -24.88,
+     -24.7
+    ],
+    "z": [
+     6.1,
+     14.0
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 navy panel",
+    "area": [
+     15.5,
+     15.68,
+     17.1,
+     22.95
+    ],
+    "z": [
+     16.7,
+     22.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 side cedar panel",
+    "area": [
+     2,
+     14.1,
+     25.2,
+     25.38
+    ],
+    "z": [
+     5.1,
+     13.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 navy apron",
+    "area": [
+     15.5,
+     15.68,
+     17.05,
+     25.36
+    ],
+    "z": [
+     2.75,
+     5.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 navy apron side",
+    "area": [
+     2,
+     15.68,
+     25.2,
+     25.38
+    ],
+    "z": [
+     2.75,
+     5.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U1 meter",
+    "area": [
+     13.4,
+     14.6,
+     -25.2,
+     -24.7
+    ],
+    "z": [
+     4.2,
+     6.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "U3 meter",
+    "area": [
+     9.85,
+     10.95,
+     4.5,
+     5.0
+    ],
+    "z": [
+     3.8,
+     6.25
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 upper left",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     369.0,
+     154.0,
+     408.5,
+     258.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 upper left lower",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     368.0,
+     256.0,
+     408.5,
+     305.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 upper right",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     543.5,
+     177.5,
+     605.0,
+     278.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 upper right lower",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     546.0,
+     274.0,
+     607.5,
+     322.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 bay slot",
+    "wall": "back",
+    "at": 15,
+    "px": [
+     "photo-1",
+     676.5,
+     203.5,
+     714.0,
+     294.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner light 1",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     344.0,
+     387.5,
+     402.5,
+     435.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner light 2",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     341.0,
+     433.0,
+     402.5,
+     550.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner light 3",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     332.5,
+     548.0,
+     402.5,
+     602.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner light 4",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     401.5,
+     389.0,
+     549.0,
+     550.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner light 5",
+    "wall": "back",
+    "at": 15.7,
+    "px": [
+     "photo-1",
+     401.5,
+     548.0,
+     552.5,
+     602.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner side 1",
+    "wall": "right",
+    "at": -24.8,
+    "box": [
+     13.8,
+     15.45,
+     12.2,
+     14
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner side 2",
+    "wall": "right",
+    "at": -24.8,
+    "box": [
+     13.8,
+     15.45,
+     8,
+     12.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 corner side 3",
+    "wall": "right",
+    "at": -24.8,
+    "box": [
+     13.8,
+     15.45,
+     6.1,
+     8
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "U1 door",
+    "wall": "back",
+    "at": 12.6,
+    "px": [
+     "photo-0",
+     375.7,
+     723.6,
+     413.7,
+     920.4
+    ],
+    "glass_from": 0.12,
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 sidelight",
+    "wall": "back",
+    "at": 12.6,
+    "px": [
+     "photo-0",
+     437.0,
+     721.3,
+     467.4,
+     837.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 sidelight lower",
+    "wall": "back",
+    "at": 12.6,
+    "px": [
+     "photo-0",
+     424.9,
+     839.9,
+     460.7,
+     902.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 transom",
+    "wall": "back",
+    "at": 12.6,
+    "px": [
+     "photo-0",
+     378.0,
+     661.9,
+     496.9,
+     711.1
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 transom side",
+    "wall": "left",
+    "at": -4.7,
+    "px": [
+     "photo-0",
+     500.1,
+     661.0,
+     539.9,
+     719.1
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 basement window",
+    "wall": "back",
+    "at": 15.7,
+    "box": [
+     -16.6,
+     -12.2,
+     0.9,
+     3.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 box light",
+    "wall": "back",
+    "at": -3.9,
+    "px": [
+     "photo-1",
+     274.0,
+     446.5,
+     296.0,
+     483.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 box light lower",
+    "wall": "back",
+    "at": -3.9,
+    "px": [
+     "photo-1",
+     272.0,
+     481.5,
+     296.0,
+     552.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 side slot upper",
+    "wall": "right",
+    "at": -24.8,
+    "box": [
+     0,
+     2.4,
+     20.0,
+     24.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 side slot",
+    "wall": "right",
+    "at": -24.8,
+    "box": [
+     0,
+     2,
+     6.1,
+     14
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 side basement window",
+    "wall": "right",
+    "at": -24.8,
+    "box": [
+     2,
+     4.5,
+     1.1,
+     3.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U1 deck window",
+    "wall": "left",
+    "at": -4.7,
+    "box": [
+     3.2,
+     4.8,
+     11.1,
+     13.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 upper left",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     975.3,
+     268.5,
+     1079.5,
+     420.1
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 upper left lower",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     970.8,
+     417.0,
+     1079.5,
+     486.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 upper right",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1327.1,
+     199.0,
+     1408.0,
+     374.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 upper right lower",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1334.1,
+     368.3,
+     1418.7,
+     451.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 slot",
+    "wall": "back",
+    "at": 15,
+    "px": [
+     "photo-0",
+     794.3,
+     309.6,
+     843.6,
+     453.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner light 1",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1079.33,
+     620.01,
+     1362.18,
+     891.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner light 2",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1079.67,
+     880.64,
+     1367.08,
+     991.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner light 3",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1348.02,
+     601.61,
+     1464.09,
+     686.93
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner light 4",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1352.38,
+     690.88,
+     1478.38,
+     896.1
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner light 5",
+    "wall": "back",
+    "at": 15.6,
+    "px": [
+     "photo-0",
+     1362.18,
+     891.6,
+     1485.54,
+     1000.86
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner side 1",
+    "wall": "left",
+    "at": 25.3,
+    "box": [
+     14.1,
+     15.35,
+     11.25,
+     13.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner side 2",
+    "wall": "left",
+    "at": 25.3,
+    "box": [
+     14.1,
+     15.35,
+     7.1,
+     11.25
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 corner side 3",
+    "wall": "left",
+    "at": 25.3,
+    "box": [
+     14.1,
+     15.35,
+     5.12,
+     7.1
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "U3 door",
+    "wall": "back",
+    "at": 12.4,
+    "box": [
+     8.05,
+     11.1,
+     4.6,
+     11.45
+    ],
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 sidelight",
+    "wall": "back",
+    "at": 12.4,
+    "px": [
+     "photo-0",
+     762.7,
+     729.7,
+     806.9,
+     866.8
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 sidelight lower",
+    "wall": "back",
+    "at": 12.4,
+    "px": [
+     "photo-0",
+     754.5,
+     871.8,
+     800.6,
+     953.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 transom",
+    "wall": "back",
+    "at": 12.4,
+    "box": [
+     5.1,
+     11.5,
+     12.0,
+     13.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 transom side",
+    "wall": "right",
+    "at": 4.9,
+    "px": [
+     "photo-1",
+     867.5,
+     435.0,
+     895.0,
+     467.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 basement window",
+    "wall": "back",
+    "at": 15.6,
+    "box": [
+     12.6,
+     17.7,
+     0.4,
+     2.65
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "U3 side slot",
+    "wall": "left",
+    "at": 25.3,
+    "box": [
+     -1.9,
+     0.4,
+     19.3,
+     24.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "U1 street door",
+    "wall": "front",
+    "at": -13,
+    "box": [
+     -21.5,
+     -18.5,
+     4.8,
+     11.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "U3 street door",
+    "wall": "front",
+    "at": -13,
+    "box": [
+     17.8,
+     20.8,
+     4.0,
+     11.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U1 street bay slot",
+    "wall": "front",
+    "at": -17,
+    "box": [
+     -21,
+     -19.2,
+     18.9,
+     23.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U3 street bay slot",
+    "wall": "front",
+    "at": -17.2,
+    "box": [
+     18.4,
+     20.2,
+     18.5,
+     23.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U1 street up 1",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     -15.4,
+     -12.6,
+     17.4,
+     23.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U1 street low 1",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     -15.4,
+     -12.6,
+     6.5,
+     13
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U1 street up 2",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     -9.4,
+     -6.6,
+     17.4,
+     23.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U1 street low 2",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     -9.4,
+     -6.6,
+     6.5,
+     13
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U3 street up 1",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     6.799999999999999,
+     9.6,
+     16.799999999999997,
+     23.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U3 street low 1",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     6.799999999999999,
+     9.6,
+     5.9,
+     12.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U3 street up 2",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     12.0,
+     14.8,
+     16.799999999999997,
+     23.0
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "U3 street low 2",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     12.0,
+     14.8,
+     5.9,
+     12.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "U1 steps",
+    "wall": "back",
+    "at": 15.9,
+    "z": 5.0,
+    "span": [
+     -10.6,
+     -5.6
+    ],
+    "count": 5,
+    "run": 0.95,
+    "to": 1.9,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "U3 steps",
+    "wall": "back",
+    "at": 15.7,
+    "z": 4.22,
+    "span": [
+     5.25,
+     9.85
+    ],
+    "count": 5,
+    "run": 0.92,
+    "to": 1.55,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "U1 street steps",
+    "wall": "front",
+    "at": -17.6,
+    "z": 4.8,
+    "span": [
+     -23.3,
+     -19.6
+    ],
+    "count": 7,
+    "run": 0.88,
+    "to": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "U3 street steps",
+    "wall": "front",
+    "at": -17.9,
+    "z": 4.0,
+    "span": [
+     16.7,
+     20
+    ],
+    "count": 7,
+    "run": 0.88,
+    "to": 0,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "U1 step rail right 1",
+    "line": [
+     [
+      19.5,
+      -5.7,
+      2.2
+     ],
+     [
+      15.8,
+      -5.7,
+      4.7
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "U1 step rail right 2",
+    "line": [
+     [
+      15.8,
+      -5.7,
+      4.7
+     ],
+     [
+      15.8,
+      -4.8,
+      4.7
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "U1 step rail right 3",
+    "line": [
+     [
+      15.8,
+      -4.8,
+      4.7
+     ],
+     [
+      12.8,
+      -4.8,
+      4.7
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "U1 step rail left 1",
+    "line": [
+     [
+      19.5,
+      -10.5,
+      2.2
+     ],
+     [
+      15.8,
+      -10.5,
+      4.7
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "U3 step rail left 1",
+    "line": [
+     [
+      19.2,
+      5.35,
+      1.75
+     ],
+     [
+      15.6,
+      5.35,
+      3.88
+     ]
+    ],
+    "from": "photo",
+    "h": 3.24
+   },
+   {
+    "type": "rail",
+    "name": "U3 step rail left 2",
+    "line": [
+     [
+      15.6,
+      5.35,
+      3.88
+     ],
+     [
+      12.3,
+      5.0,
+      3.88
+     ]
+    ],
+    "from": "photo",
+    "h": 3.24
+   },
+   {
+    "type": "rail",
+    "name": "U3 step rail right 1",
+    "line": [
+     [
+      19.2,
+      9.75,
+      1.75
+     ],
+     [
+      15.6,
+      9.75,
+      3.88
+     ]
+    ],
+    "from": "photo",
+    "h": 3.24
+   },
+   {
+    "type": "rail",
+    "name": "U3 step rail right 2",
+    "line": [
+     [
+      15.6,
+      9.75,
+      3.88
+     ],
+     [
+      15.6,
+      11.6,
+      3.88
+     ]
+    ],
+    "from": "photo",
+    "h": 3.24
+   },
+   {
+    "type": "block",
+    "name": "U3 corner post",
+    "area": [
+     15.3,
+     15.68,
+     25.08,
+     25.38
+    ],
+    "z": [
+     5.1,
+     13.2
+    ],
+    "material": "frame",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#65656a",
+   "wall": "#a09c92",
+   "trim": "#3c3a3e",
+   "frame": "#2f2c2e",
+   "door": "#a4502a",
+   "roof": "#8b8b89",
+   "panel": "#474a58",
+   "metal": "#9a9c9e",
+   "deck": "#8c7a6c",
+   "concrete": "#b9b4aa",
+   "panel on U1 cedar panel": "#a3572f",
+   "panel on U3 side cedar panel": "#a3572f",
+   "door on garage door": "#c2b5a4",
+   "deck on U1 steps": "#a39e92",
+   "deck on U3 steps": "#a39e92",
+   "deck on U? street steps": "#a39e92",
+   "concrete on U? landing base": "#c9c8c4"
+  },
+  "paint": [
+   {
+    "on": "U1 core",
+    "z": [
+     -5,
+     3.45
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U1 back siding",
+    "z": [
+     -5,
+     3.45
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U1 front wall A",
+    "z": [
+     -5,
+     3.45
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U1 front wall B",
+    "z": [
+     -5,
+     3.45
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U1 entry",
+    "z": [
+     -5,
+     3.55
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U1 entry",
+    "z": [
+     3.55,
+     15
+    ],
+    "color": "#474a58"
+   },
+   {
+    "on": "U1 metal bay",
+    "z": [
+     14,
+     28
+    ],
+    "color": "#a5a294"
+   },
+   {
+    "on": "U1 cedar box",
+    "z": [
+     4,
+     18
+    ],
+    "color": "#a3572f"
+   },
+   {
+    "on": "U1 front bay",
+    "z": [
+     14,
+     28
+    ],
+    "color": "#a5a294"
+   },
+   {
+    "on": "U3 core",
+    "z": [
+     -5,
+     2.75
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U3 back siding",
+    "z": [
+     -5,
+     2.75
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U3 front wall A",
+    "z": [
+     -5,
+     2.75
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U3 front wall B",
+    "z": [
+     -5,
+     2.75
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U3 core",
+    "z": [
+     2.75,
+     28
+    ],
+    "color": "#a09c92"
+   },
+   {
+    "on": "U3 front wall A",
+    "z": [
+     2.75,
+     28
+    ],
+    "color": "#a09c92"
+   },
+   {
+    "on": "U3 front wall B",
+    "z": [
+     2.75,
+     28
+    ],
+    "color": "#a09c92"
+   },
+   {
+    "on": "U3 entry",
+    "z": [
+     -5,
+     3.1
+    ],
+    "color": "#c9c8c4"
+   },
+   {
+    "on": "U3 entry",
+    "z": [
+     3.1,
+     15
+    ],
+    "color": "#474a58"
+   },
+   {
+    "on": "U3 cedar bay",
+    "z": [
+     13,
+     28
+    ],
+    "color": "#a3572f"
+   },
+   {
+    "on": "U3 front bay",
+    "z": [
+     13,
+     28
+    ],
+    "color": "#a3572f"
+   }
+  ],
+  "blank": [
+   "front A",
+   "front B",
+   "front C",
+   "front D",
+   "front E",
+   "front F",
+   "front G",
+   "front bay 1",
+   "front U1 core",
+   "front U1 back siding",
+   "front U1 entry",
+   "front U1 metal bay",
+   "front U1 front wall A",
+   "front U1 front wall B",
+   "front U1 front bay",
+   "front U1 roof slab",
+   "front U1 side bump",
+   "front U1 cedar box",
+   "front U3 core",
+   "front U3 back siding",
+   "front U3 entry",
+   "front U3 cedar bay",
+   "front U3 front wall A",
+   "front U3 front wall B",
+   "front U3 front bay",
+   "front U3 roof slab entry side",
+   "front U3 roof slab street side",
+   "front U3 side bump",
+   "front garage",
+   "back A",
+   "back B",
+   "back C",
+   "back D",
+   "back E",
+   "back F",
+   "back G",
+   "back bay 1",
+   "back U1 core",
+   "back U1 back siding",
+   "back U1 entry",
+   "back U1 metal bay",
+   "back U1 front wall A",
+   "back U1 front wall B",
+   "back U1 front bay",
+   "back U1 roof slab",
+   "back U1 side bump",
+   "back U1 cedar box",
+   "back U3 core",
+   "back U3 back siding",
+   "back U3 entry",
+   "back U3 cedar bay",
+   "back U3 front wall A",
+   "back U3 front wall B",
+   "back U3 front bay",
+   "back U3 roof slab entry side",
+   "back U3 roof slab street side",
+   "back U3 side bump",
+   "back garage",
+   "left A",
+   "left B",
+   "left C",
+   "left D",
+   "left E",
+   "left F",
+   "left G",
+   "left bay 1",
+   "left U1 core",
+   "left U1 back siding",
+   "left U1 entry",
+   "left U1 metal bay",
+   "left U1 front wall A",
+   "left U1 front wall B",
+   "left U1 front bay",
+   "left U1 roof slab",
+   "left U1 side bump",
+   "left U1 cedar box",
+   "left U3 core",
+   "left U3 back siding",
+   "left U3 entry",
+   "left U3 cedar bay",
+   "left U3 front wall A",
+   "left U3 front wall B",
+   "left U3 front bay",
+   "left U3 roof slab entry side",
+   "left U3 roof slab street side",
+   "left U3 side bump",
+   "left garage",
+   "right A",
+   "right B",
+   "right C",
+   "right D",
+   "right E",
+   "right F",
+   "right G",
+   "right bay 1",
+   "right U1 core",
+   "right U1 back siding",
+   "right U1 entry",
+   "right U1 metal bay",
+   "right U1 front wall A",
+   "right U1 front wall B",
+   "right U1 front bay",
+   "right U1 roof slab",
+   "right U1 side bump",
+   "right U1 cedar box",
+   "right U3 core",
+   "right U3 back siding",
+   "right U3 entry",
+   "right U3 cedar bay",
+   "right U3 front wall A",
+   "right U3 front wall B",
+   "right U3 front bay",
+   "right U3 roof slab entry side",
+   "right U3 roof slab street side",
+   "right U3 side bump",
+   "right garage"
+  ],
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "U1 upper left": [
+    -23.94,
+    -22.26,
+    19.25,
+    23.57
+   ],
+   "U1 upper left lower": [
+    -23.87,
+    -22.24,
+    17.27,
+    19.15
+   ],
+   "U1 upper right": [
+    -16.32,
+    -13.56,
+    19.32,
+    23.71
+   ],
+   "U1 upper right lower": [
+    -16.34,
+    -13.54,
+    17.29,
+    19.21
+   ],
+   "U1 bay slot": [
+    -9.21,
+    -7.52,
+    19.42,
+    23.82
+   ],
+   "U1 corner light 1": [
+    -24.64,
+    -22.4,
+    12.07,
+    13.8
+   ],
+   "U1 corner light 2": [
+    -24.69,
+    -22.34,
+    7.81,
+    12.07
+   ],
+   "U1 corner light 3": [
+    -24.86,
+    -22.32,
+    5.96,
+    7.92
+   ],
+   "U1 corner light 4": [
+    -22.47,
+    -16.56,
+    7.72,
+    13.86
+   ],
+   "U1 corner light 5": [
+    -22.38,
+    -16.48,
+    5.74,
+    7.88
+   ],
+   "U1 door": [
+    -10.76,
+    -7.66,
+    4.93,
+    11.8
+   ],
+   "U1 sidelight": [
+    -7.6,
+    -5.53,
+    7.77,
+    11.8
+   ],
+   "U1 sidelight lower": [
+    -7.55,
+    -5.53,
+    5.62,
+    7.65
+   ],
+   "U1 transom": [
+    -11.04,
+    -4.74,
+    12.08,
+    14.12
+   ],
+   "U1 transom side": [
+    10.48,
+    12.73,
+    12.09,
+    13.81
+   ],
+   "U1 box light": [
+    -26.58,
+    -25.19,
+    12.0,
+    14.22
+   ],
+   "U1 box light lower": [
+    -26.59,
+    -25.01,
+    7.9,
+    12.1
+   ],
+   "U3 upper left": [
+    14.13,
+    17.01,
+    18.29,
+    23.05
+   ],
+   "U3 upper left lower": [
+    14.08,
+    17.01,
+    16.56,
+    18.83
+   ],
+   "U3 upper right": [
+    22.97,
+    24.44,
+    18.21,
+    22.82
+   ],
+   "U3 upper right lower": [
+    22.95,
+    24.56,
+    16.4,
+    18.61
+   ],
+   "U3 slot": [
+    8.06,
+    9.95,
+    18.59,
+    23.37
+   ],
+   "U3 corner light 1": [
+    17.0,
+    23.0,
+    7.08,
+    13.2
+   ],
+   "U3 corner light 2": [
+    17.0,
+    23.0,
+    5.1,
+    7.08
+   ],
+   "U3 corner light 3": [
+    23.0,
+    25.12,
+    11.25,
+    13.2
+   ],
+   "U3 corner light 4": [
+    23.0,
+    25.12,
+    7.08,
+    11.25
+   ],
+   "U3 corner light 5": [
+    23.0,
+    25.12,
+    5.1,
+    7.08
+   ],
+   "U3 sidelight": [
+    6.05,
+    7.81,
+    7.23,
+    11.22
+   ],
+   "U3 sidelight lower": [
+    6.03,
+    7.73,
+    4.81,
+    7.03
+   ],
+   "U3 transom side": [
+    10.68,
+    12.29,
+    11.74,
+    13.75
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -16.9,
+     -19.6
+    ],
+    [
+     -16.9,
+     -17.3
+    ],
+    [
+     -15.4,
+     -17.3
+    ],
+    [
+     -15.4,
+     -16.2
+    ],
+    [
+     -15.4,
+     -5.2
+    ],
+    [
+     -15.4,
+     -3.2
+    ],
+    [
+     -13.9,
+     -3.2
+    ],
+    [
+     -12.1,
+     -3.2
+    ],
+    [
+     -12.4,
+     5.0
+    ],
+    [
+     -14.1,
+     5.1
+    ],
+    [
+     -15.8,
+     5.3
+    ],
+    [
+     -15.8,
+     16.7
+    ],
+    [
+     -17.5,
+     16.7
+    ],
+    [
+     -17.5,
+     20.0
+    ],
+    [
+     -17.5,
+     21.9
+    ],
+    [
+     -15.8,
+     21.9
+    ],
+    [
+     -15.8,
+     25.8
+    ],
+    [
+     -10.0,
+     25.8
+    ],
+    [
+     -0.5,
+     25.5
+    ],
+    [
+     15.4,
+     25.1
+    ],
+    [
+     15.5,
+     22.1
+    ],
+    [
+     15.4,
+     11.9
+    ],
+    [
+     16.5,
+     11.9
+    ],
+    [
+     16.5,
+     9.2
+    ],
+    [
+     16.5,
+     5.1
+    ],
+    [
+     9.2,
+     5.0
+    ],
+    [
+     9.2,
+     -3.1
+    ],
+    [
+     17.1,
+     -3.1
+    ],
+    [
+     17.1,
+     -4.9
+    ],
+    [
+     17.1,
+     -6.3
+    ],
+    [
+     17.1,
+     -11.1
+    ],
+    [
+     17.2,
+     -24.9
+    ],
+    [
+     -13.8,
+     -25.0
+    ],
+    [
+     -15.4,
+     -25.0
+    ],
+    [
+     -15.4,
+     -23.5
+    ],
+    [
+     -15.4,
+     -22.7
+    ],
+    [
+     -16.9,
+     -22.8
+    ],
+    [
+     -16.9,
+     -19.6
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -17.3,
+     50.5
+    ],
+    [
+     -17.3,
+     52.0
+    ],
+    [
+     -15.5,
+     52.0
+    ],
+    [
+     -15.5,
+     55.6
+    ],
+    [
+     -11.6,
+     55.6
+    ],
+    [
+     -11.6,
+     57.4
+    ],
+    [
+     -4.6,
+     57.5
+    ],
+    [
+     -4.6,
+     55.5
+    ],
+    [
+     16.5,
+     55.6
+    ],
+    [
+     16.5,
+     53.9
+    ],
+    [
+     16.5,
+     41.6
+    ],
+    [
+     16.5,
+     37.7
+    ],
+    [
+     16.2,
+     35.2
+    ],
+    [
+     -10.0,
+     35.1
+    ],
+    [
+     -15.5,
+     35.1
+    ],
+    [
+     -15.5,
+     46.0
+    ],
+    [
+     -15.5,
+     47.1
+    ],
+    [
+     -17.2,
+     47.1
+    ],
+    [
+     -17.3,
+     50.5
+    ]
+   ],
+   [
+    [
+     52.0,
+     37.5
+    ],
+    [
+     51.9,
+     41.7
+    ],
+    [
+     53.2,
+     41.9
+    ],
+    [
+     53.2,
+     44.0
+    ],
+    [
+     53.2,
+     54.4
+    ],
+    [
+     53.2,
+     55.2
+    ],
+    [
+     68.8,
+     55.5
+    ],
+    [
+     73.3,
+     55.7
+    ],
+    [
+     73.3,
+     57.9
+    ],
+    [
+     79.9,
+     58.0
+    ],
+    [
+     80.0,
+     55.9
+    ],
+    [
+     84.5,
+     55.9
+    ],
+    [
+     84.5,
+     50.0
+    ],
+    [
+     84.5,
+     47.1
+    ],
+    [
+     84.6,
+     35.3
+    ],
+    [
+     79.2,
+     35.3
+    ],
+    [
+     52.0,
+     35.2
+    ],
+    [
+     52.0,
+     37.5
+    ]
+   ],
+   [
+    [
+     51.6,
+     -24.7
+    ],
+    [
+     51.6,
+     -10.8
+    ],
+    [
+     51.6,
+     -6.8
+    ],
+    [
+     51.6,
+     -4.7
+    ],
+    [
+     51.5,
+     -2.9
+    ],
+    [
+     60.2,
+     -2.9
+    ],
+    [
+     60.2,
+     4.2
+    ],
+    [
+     51.8,
+     4.1
+    ],
+    [
+     51.8,
+     6.8
+    ],
+    [
+     51.8,
+     7.7
+    ],
+    [
+     51.9,
+     11.5
+    ],
+    [
+     51.9,
+     13.8
+    ],
+    [
+     52.0,
+     24.1
+    ],
+    [
+     52.0,
+     25.5
+    ],
+    [
+     79.3,
+     25.8
+    ],
+    [
+     84.2,
+     25.8
+    ],
+    [
+     84.4,
+     20.4
+    ],
+    [
+     84.5,
+     16.6
+    ],
+    [
+     84.7,
+     4.1
+    ],
+    [
+     82.8,
+     4.1
+    ],
+    [
+     82.9,
+     -2.9
+    ],
+    [
+     84.3,
+     -2.9
+    ],
+    [
+     84.5,
+     -16.5
+    ],
+    [
+     84.5,
+     -19.8
+    ],
+    [
+     84.6,
+     -24.6
+    ],
+    [
+     51.6,
+     -24.7
+    ]
+   ],
+   [
+    [
+     38.5,
+     -59.8
+    ],
+    [
+     32.0,
+     -59.9
+    ],
+    [
+     31.8,
+     -49.9
+    ],
+    [
+     31.8,
+     -47.6
+    ],
+    [
+     33.9,
+     -47.6
+    ],
+    [
+     38.4,
+     -47.6
+    ],
+    [
+     38.4,
+     -49.0
+    ],
+    [
+     40.2,
+     -49.0
+    ],
+    [
+     46.7,
+     -48.9
+    ],
+    [
+     46.6,
+     -46.8
+    ],
+    [
+     46.5,
+     -38.4
+    ],
+    [
+     65.3,
+     -38.2
+    ],
+    [
+     65.9,
+     -83.6
+    ],
+    [
+     46.8,
+     -83.8
+    ],
+    [
+     46.8,
+     -81.8
+    ],
+    [
+     46.7,
+     -78.1
+    ],
+    [
+     46.6,
+     -68.9
+    ],
+    [
+     46.5,
+     -61.2
+    ],
+    [
+     38.6,
+     -61.3
+    ],
+    [
+     38.5,
+     -59.8
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -30.18,
+    26.7,
+    38
+   ],
+   "y": [
+    -34.4,
+    32.9,
+    45
+   ],
+   "hundredths": [
+    "7 8 9 12 14 15 15 16 18 22 27 29 25 20 17 16 15 14 13 12 13 14 14 14 12 10 10 10 9 8 7 6 5 4 4 3 3 1 0 -1 -2 -5 -6 -7 -7",
+    "8 10 12 14 16 17 17 18 21 25 29 30 27 22 19 17 16 16 15 14 15 15 15 14 13 11 11 12 11 10 9 8 8 8 7 5 4 2 1 0 0 -1 -4 -6 -8",
+    "11 13 16 17 18 19 21 23 26 29 31 32 29 25 22 20 19 20 20 19 19 19 18 17 15 14 13 14 14 13 13 13 14 14 13 9 7 4 2 2 4 4 1 -5 -8",
+    "16 19 21 21 22 23 25 29 32 34 35 34 31 29 28 26 26 27 27 26 26 25 23 21 19 18 16 15 14 15 17 20 22 24 21 16 11 7 4 3 6 8 4 -2 -6",
+    "22 25 27 28 28 28 28 31 35 37 36 34 32 32 33 33 34 35 35 34 33 31 27 25 23 21 18 16 14 14 17 22 27 30 28 22 15 9 4 3 5 7 4 -2 -6",
+    "28 31 34 35 34 32 29 29 32 35 35 34 32 34 38 40 41 42 42 41 39 34 29 25 23 21 20 19 18 17 18 22 27 30 29 24 16 8 3 1 1 1 -1 -5 -7",
+    "39 41 41 40 38 34 30 29 30 32 34 35 35 39 44 47 49 50 51 48 44 38 33 28 25 24 25 26 25 24 23 23 25 25 24 20 14 6 2 -1 -3 -5 -6 -7 -8",
+    "53 52 47 42 39 36 33 32 32 33 34 36 39 43 47 51 54 57 59 57 53 48 43 38 34 33 34 34 33 31 27 23 20 18 15 12 8 4 1 -2 -5 -6 -6 -6 -5",
+    "61 59 51 44 41 38 38 38 38 38 38 38 41 45 49 53 57 61 65 66 64 61 58 55 51 47 44 42 39 35 29 23 18 13 9 6 5 3 1 -2 -4 -5 -4 0 4",
+    "60 58 51 45 43 43 45 46 46 45 42 41 42 46 50 54 59 64 69 73 74 73 73 71 66 58 52 48 44 38 32 26 20 15 10 8 7 6 5 1 -1 -1 3 10 16",
+    "51 52 48 45 45 48 52 54 52 50 46 42 43 46 51 55 60 66 73 79 83 85 86 84 76 67 59 54 49 43 37 32 27 22 18 14 13 13 13 12 10 12 18 26 31",
+    "44 47 46 43 45 50 55 56 54 51 46 42 43 47 51 57 63 70 78 86 92 96 96 93 84 74 66 60 54 49 44 39 34 29 25 21 18 20 25 30 32 35 41 49 53",
+    "43 46 45 43 44 50 56 57 54 49 44 42 43 48 53 60 67 75 83 92 99 104 104 100 91 81 73 68 63 57 52 46 41 36 30 25 21 23 34 49 59 65 70 76 79",
+    "44 47 46 43 45 52 59 61 58 51 45 42 45 50 57 64 72 80 88 96 104 109 110 105 97 88 81 76 73 68 63 57 51 45 38 32 26 27 39 61 81 90 92 96 99",
+    "43 46 45 43 46 53 62 66 63 55 47 45 47 53 61 68 77 85 93 101 108 114 115 111 103 94 88 84 82 79 75 71 65 59 52 45 38 36 46 70 93 102 103 105 107",
+    "41 43 42 42 45 53 62 67 65 58 51 48 50 57 65 73 81 89 97 104 112 118 120 116 109 100 95 91 89 87 85 82 79 74 68 61 55 50 56 77 99 106 106 106 108",
+    "37 39 39 39 42 48 57 64 64 59 53 51 54 61 69 77 85 92 100 108 116 122 125 122 115 107 102 99 96 94 92 90 88 86 82 78 71 66 69 84 102 107 106 106 108",
+    "37 38 38 37 36 38 47 59 64 60 55 52 56 64 72 80 88 96 104 112 119 126 129 127 121 114 109 106 104 101 99 97 95 94 92 90 86 82 82 92 103 106 104 104 107",
+    "36 39 39 35 29 26 35 54 63 61 56 54 59 67 76 84 92 100 108 116 123 129 133 132 127 120 116 113 111 109 106 104 102 100 99 98 97 95 94 98 103 103 100 101 104",
+    "35 39 40 35 26 21 32 53 63 61 56 56 62 70 79 88 96 104 112 120 127 133 137 137 133 127 123 120 118 116 114 111 109 107 105 104 103 103 102 103 103 100 97 97 99",
+    "35 39 42 38 28 25 36 55 64 61 57 58 65 73 82 91 100 108 116 124 130 136 141 142 139 134 130 128 125 123 121 118 116 114 112 110 108 107 106 104 102 98 95 96 97",
+    "37 41 44 41 33 32 43 58 64 61 58 60 68 76 85 94 103 112 120 127 134 140 145 147 145 140 137 135 133 130 128 126 123 121 119 117 114 112 109 105 101 98 96 96 97",
+    "41 45 48 46 42 43 52 61 64 61 59 63 71 79 88 97 106 115 123 131 138 143 149 152 150 147 144 142 140 137 135 133 130 128 126 123 120 117 113 107 101 99 97 96 96",
+    "47 51 55 56 56 58 62 65 63 61 61 65 74 82 91 100 109 118 127 135 141 146 152 156 156 154 151 149 147 144 142 139 137 134 131 128 125 121 116 108 100 98 97 96 96",
+    "52 57 63 67 70 73 72 69 64 62 62 68 77 86 95 104 113 122 130 138 145 149 155 160 162 160 158 155 152 149 146 143 140 136 132 128 124 120 116 108 99 96 96 96 97",
+    "57 64 72 77 81 82 78 72 66 63 65 71 80 89 98 107 116 125 134 142 148 152 157 162 165 164 161 158 154 151 146 142 137 131 125 118 113 112 113 107 98 95 96 97 98",
+    "65 73 82 87 89 85 77 71 67 64 67 73 82 91 100 110 119 129 138 146 150 153 156 161 163 163 160 155 150 144 138 131 124 116 107 99 96 101 108 105 98 94 96 97 99",
+    "74 84 93 96 94 85 73 67 65 64 66 73 82 91 101 112 123 135 146 153 155 154 155 157 159 158 155 148 139 130 121 112 103 93 83 76 76 90 103 104 97 94 95 97 98",
+    "83 95 104 104 97 85 72 65 62 59 60 67 78 88 101 115 130 146 159 165 161 155 154 155 156 155 150 139 126 113 101 90 79 69 59 52 57 78 98 101 97 94 94 96 98",
+    "90 103 112 109 96 79 66 59 54 49 48 55 69 84 101 119 138 158 174 177 166 156 154 154 155 154 147 132 115 98 83 70 58 46 36 32 42 69 93 99 96 94 94 96 97",
+    "97 111 119 110 88 65 50 43 39 36 36 42 55 72 92 115 141 167 185 184 169 157 155 155 154 152 143 123 101 81 65 51 38 27 19 17 31 61 87 95 93 91 91 94 96",
+    "107 121 126 110 79 48 31 25 24 25 28 34 43 57 79 108 142 175 193 188 169 158 155 154 152 150 140 118 88 62 44 31 21 13 7 7 22 53 82 92 90 87 87 90 93",
+    "115 129 132 111 73 37 19 14 14 17 23 30 37 49 73 111 152 186 199 188 169 158 155 152 150 149 143 123 88 51 28 18 12 6 3 3 18 48 78 89 88 85 85 88 92",
+    "117 132 135 112 70 33 16 11 12 14 20 27 33 47 77 123 167 195 200 186 168 157 154 151 149 148 146 132 97 51 23 13 8 4 2 3 18 47 74 86 86 84 85 88 91",
+    "117 132 136 114 73 35 17 13 13 15 19 25 32 51 88 138 179 200 199 184 166 157 153 150 148 148 148 138 104 57 24 11 7 5 3 5 19 46 73 84 84 83 84 86 89",
+    "123 140 145 126 87 48 25 20 21 25 31 37 46 67 109 157 191 204 198 181 164 155 151 148 146 147 148 141 110 63 27 13 9 8 7 9 21 50 77 86 83 80 80 82 83",
+    "135 154 163 149 116 76 48 41 45 54 66 76 84 103 139 177 200 206 196 178 162 153 148 145 143 145 148 143 118 75 35 17 13 13 12 14 29 60 85 89 82 76 75 76 78",
+    "143 164 177 171 145 106 76 68 75 89 107 120 127 140 165 190 205 205 195 178 161 152 146 142 141 144 147 145 125 84 42 20 16 16 16 18 36 70 91 90 81 74 72 73 75"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -23.18,
+   -27.4,
+   -1.58,
+   19.7,
+   25.9,
+   27.35
+  ],
+  "sqft": {
+   "concrete": 352.2,
+   "concrete on U? landing base": 290.4,
+   "deck": 108.3,
+   "deck on U1 steps": 140.2,
+   "deck on U3 steps": 119.1,
+   "deck on U? street steps": 239.2,
+   "door": 190.8,
+   "door on garage door": 123.8,
+   "frame": 523.0,
+   "glass": 1256.1,
+   "metal": 17.6,
+   "panel": 528.6,
+   "panel on U1 cedar panel": 79.4,
+   "panel on U3 side cedar panel": 203.3,
+   "roof": 2930.2,
+   "trim": 2865.4,
+   "wall": 3622.7,
+   "wall on U3 back siding 11": 736.2,
+   "wood": 5067.2,
+   "wood on U1 back siding 2": 393.6,
+   "wood on U1 cedar box 8": 297.8,
+   "wood on U1 core 1": 1326.3,
+   "wood on U1 entry 5": 153.9,
+   "wood on U1 entry 6": 296.9,
+   "wood on U1 front bay 9": 282.0,
+   "wood on U1 front wall A 3": 222.0,
+   "wood on U1 front wall B 4": 58.1,
+   "wood on U1 metal bay 7": 394.5,
+   "wood on U3 cedar bay 19": 417.4,
+   "wood on U3 core 10": 1279.7,
+   "wood on U3 core 14": 2934.3,
+   "wood on U3 entry 17": 146.6,
+   "wood on U3 entry 18": 302.9,
+   "wood on U3 front bay 20": 279.1,
+   "wood on U3 front wall A 12": 189.3,
+   "wood on U3 front wall A 15": 772.3,
+   "wood on U3 front wall B 13": 71.2,
+   "wood on U3 front wall B 16": 305.7
+  }
+ }
+}

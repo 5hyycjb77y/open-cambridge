@@ -1,0 +1,3697 @@
+{
+ "address": "47 Concord Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17496,
+ "lot": "227-90",
+ "building_id": "201-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756981.2015418469,
+   2964275.190886859
+  ],
+  "x_axis_deg": 31.74560168941601,
+  "z0_navd88_ft": 33.66134999999997
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/60/01.jpg",
+    "taken": "",
+    "server_date": "Mon, 06 Aug 2018 20:20:52 GMT",
+    "sha256": "4ae6cded7c9ffc06c4e0f4098c735d58eb05c0a965c721cf533975675102957e"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/19168.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:01:32 GMT",
+    "sha256": "247f8ec3578ae2f3743a6960ea6cddc1c666d3908e779450c13de8112604a409"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19168",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      "Private College, University"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "SLATE-CLAY"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "136,712"
+     ],
+     [
+      "Year Built",
+      "1974"
+     ],
+     [
+      "Style",
+      "GYMNASIUM"
+     ],
+     [
+      "Occupancy",
+      "Private College, University"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "41,246"
+     ],
+     [
+      "Year Built",
+      "1950"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 13186,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 0.996,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 13186,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.15,
+   "within_1ft": 0.999,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 24500,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 109,
+   "guess": 61
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill -4.5 ft above the ground"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4172557636403067,
+    0.5427803777375306,
+    -0.5296988579143858,
+    120.78886108320457,
+    -161.7002998767139,
+    -0.39695651045409924,
+    1368.5294167301429
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.6603234647895464,
+   "renamed": {},
+   "eye_ft": 5.9,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.667,
+    "outline_after": 0.658,
+    "wire_before": 0.584,
+    "wire_after": 0.607
+   }
+  }
+ },
+ "spec": {
+  "title": "47 Concord Ave",
+  "notes": [
+   "photo-0 is stamped 08/06/2018 and was taken from the street off the east corner. photo-1 shows another building beside an observatory dome and was not used.",
+   "The street front in the photo is the southeast side, called right in this file. The kit's frame put its front on the southwest end.",
+   "The drafted roof was replaced: a gable roof with its ridge at 36.6 ft and its street eave at 6 ft, and a flat deck at about 12 ft on the northwest that the laser labels as ground.",
+   "The end walls that flare past the eave are longer than the City outline. Their ends come from laser returns along the same slope and from the photo."
+  ],
+  "unresolved": [
+   "The dark strip under the white band is in deep shade. It is modeled as a row of glass between posts about 5 ft apart, above a brick wall. Six bays were read in the photo and the rest continue the spacing as guesses. The sill, at about -0.6 ft, was read where the dark strip turns to brick just left of the entrance. It is good to about 0.5 ft, and a chain-link fence covers it elsewhere.",
+   "The laser shows a sunken, sloping approach at the west end of the street side. The three doors there are guesses, copied from the east entrance.",
+   "The other three sides have no photo, so they are left without windows or doors. Site photos of the northeast, northwest and southwest sides would settle this.",
+   "The material of the deck and its parapet is a guess. Any fence or court equipment on the deck is not modeled.",
+   "The gate stops on the sill of the right-hand entry door. The photo shows flat brick paving down to the door sills, and the laser has paving at about -4.9 ft just outside. The laser returns nearest that door are the higher ground behind the end wall, so the modeled ground rises there. It hides about the lower 2.5 ft of that door, and up to about 2 ft of the foot of the brick wall under the glass.",
+   "The laser shows a third sloping end wall at the north corner, which the City outline leaves out. The photo shows its tip.",
+   "The chain-link fences, the brick paving, the red sign over the right-hand door and the paper notices are not modeled.",
+   "The copper trim, downspout and board on the west flared wall are copied from the east one."
+  ],
+  "corners": {
+   "A.fl": [
+    -54.3,
+    108.2,
+    -19.9
+   ],
+   "A.fr": [
+    -54.3,
+    -101.9,
+    6.1
+   ],
+   "A.bl": [
+    46.3,
+    108.2,
+    -19.9
+   ],
+   "A.br": [
+    46.3,
+    -101.9,
+    6.1
+   ],
+   "A.r0": [
+    -54.3,
+    -28.4,
+    36.6
+   ],
+   "A.r1": [
+    46.3,
+    -28.4,
+    36.6
+   ],
+   "B.fl": [
+    46.3,
+    15.3,
+    18.9
+   ],
+   "B.fr": [
+    46.3,
+    -101.9,
+    6.0
+   ],
+   "B.bl": [
+    66.2,
+    15.3,
+    18.9
+   ],
+   "B.br": [
+    66.2,
+    -101.9,
+    6.0
+   ],
+   "B.r0": [
+    46.3,
+    -28.6,
+    36.5
+   ],
+   "B.r1": [
+    66.2,
+    -28.6,
+    36.5
+   ],
+   "c1.fl": [
+    -43.4,
+    13.2,
+    22.7
+   ],
+   "c1.fr": [
+    -43.4,
+    10.8,
+    22.7
+   ],
+   "c1.bl": [
+    -40.1,
+    13.2,
+    22.7
+   ],
+   "c1.br": [
+    -40.1,
+    10.8,
+    22.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1287,
+      656,
+      102.5,
+      -112.0,
+      1.95
+     ],
+     [
+      1321,
+      650,
+      103.5,
+      -111.0,
+      2.35
+     ],
+     [
+      1151,
+      576,
+      92.5,
+      -101.9,
+      6.05
+     ],
+     [
+      495,
+      459,
+      -54.2,
+      -28.4,
+      36.6
+     ],
+     [
+      1287,
+      858,
+      102.5,
+      -112.0,
+      -5.4
+     ],
+     [
+      1408,
+      639,
+      66.3,
+      30.5,
+      12.4
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "gym",
+    "area": [
+     [
+      -54.2,
+      -96.3
+     ],
+     [
+      88.6,
+      -96.3
+     ],
+     [
+      88.5,
+      -76.1
+     ],
+     [
+      66.4,
+      -54.5
+     ],
+     [
+      66.2,
+      14.9
+     ],
+     [
+      -71.6,
+      14.9
+     ],
+     [
+      -71.6,
+      13.0
+     ],
+     [
+      -54.3,
+      3.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.35
+      ],
+      [
+       0,
+       -0.415,
+       25.02
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "eave",
+    "area": [
+     [
+      87.9,
+      -95.8
+     ],
+     [
+      87.9,
+      -96.3
+     ],
+     [
+      93.2,
+      -101.6
+     ],
+     [
+      93.2,
+      -101.9
+     ],
+     [
+      -58.0,
+      -101.9
+     ],
+     [
+      -53.4,
+      -97.0
+     ],
+     [
+      -53.4,
+      -95.8
+     ]
+    ],
+    "base": 2.15,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.35
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "buttress west",
+    "area": [
+     -57.1,
+     -53.8,
+     -30.4,
+     -26.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.35
+      ],
+      [
+       0,
+       -0.415,
+       25.02
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "buttress east",
+    "area": [
+     66,
+     69.4,
+     -30.1,
+     -26.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.35
+      ],
+      [
+       0,
+       -0.415,
+       25.02
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "deck",
+    "area": [
+     [
+      -71.6,
+      14.5
+     ],
+     [
+      46,
+      14.5
+     ],
+     [
+      46.4,
+      108.4
+     ],
+     [
+      36,
+      108.4
+     ],
+     [
+      36,
+      109.8
+     ],
+     [
+      -72,
+      109.8
+     ]
+    ],
+    "top": 12.25,
+    "material": "concrete",
+    "roof": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck parapet",
+    "area": [
+     -72,
+     36,
+     108.7,
+     109.8
+    ],
+    "z": [
+     11,
+     13.9
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "fascia strip",
+    "area": [
+     -57,
+     92.6,
+     -102.05,
+     -101.7
+    ],
+    "z": [
+     5.4,
+     5.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper eave",
+    "area": [
+     [
+      -52.5,
+      -97.2
+     ],
+     [
+      87.7,
+      -97.2
+     ],
+     [
+      92.5,
+      -102.05
+     ],
+     [
+      -57.1,
+      -102.05
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.45
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 1",
+    "area": [
+     86.35,
+     86.45,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 2",
+    "area": [
+     84.5,
+     84.6,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 3",
+    "area": [
+     82.65,
+     82.75,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 4",
+    "area": [
+     80.8,
+     80.9,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 5",
+    "area": [
+     78.95,
+     79.05,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 6",
+    "area": [
+     77.1,
+     77.2,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 7",
+    "area": [
+     75.25,
+     75.35,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 8",
+    "area": [
+     73.4,
+     73.5,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 9",
+    "area": [
+     71.55,
+     71.65,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 10",
+    "area": [
+     69.7,
+     69.8,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 11",
+    "area": [
+     67.85,
+     67.95,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 12",
+    "area": [
+     66.0,
+     66.1,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 13",
+    "area": [
+     64.15,
+     64.25,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 14",
+    "area": [
+     62.3,
+     62.4,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 15",
+    "area": [
+     60.45,
+     60.55,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 16",
+    "area": [
+     58.6,
+     58.7,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 17",
+    "area": [
+     56.75,
+     56.85,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 18",
+    "area": [
+     54.9,
+     55.0,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 19",
+    "area": [
+     53.05,
+     53.15,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 20",
+    "area": [
+     51.2,
+     51.3,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 21",
+    "area": [
+     49.35,
+     49.45,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 22",
+    "area": [
+     47.5,
+     47.6,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 23",
+    "area": [
+     45.65,
+     45.75,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 24",
+    "area": [
+     43.8,
+     43.9,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 25",
+    "area": [
+     41.95,
+     42.05,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 26",
+    "area": [
+     40.1,
+     40.2,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 27",
+    "area": [
+     38.25,
+     38.35,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 28",
+    "area": [
+     36.4,
+     36.5,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 29",
+    "area": [
+     34.55,
+     34.65,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 30",
+    "area": [
+     32.7,
+     32.8,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 31",
+    "area": [
+     30.85,
+     30.95,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 32",
+    "area": [
+     29.0,
+     29.1,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 33",
+    "area": [
+     27.15,
+     27.25,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 34",
+    "area": [
+     25.3,
+     25.4,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 35",
+    "area": [
+     23.45,
+     23.55,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 36",
+    "area": [
+     21.6,
+     21.7,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 37",
+    "area": [
+     19.75,
+     19.85,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 38",
+    "area": [
+     17.9,
+     18.0,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 39",
+    "area": [
+     16.05,
+     16.15,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 40",
+    "area": [
+     14.2,
+     14.3,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 41",
+    "area": [
+     12.35,
+     12.45,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 42",
+    "area": [
+     10.5,
+     10.6,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 43",
+    "area": [
+     8.65,
+     8.75,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 44",
+    "area": [
+     6.8,
+     6.9,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 45",
+    "area": [
+     4.95,
+     5.05,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 46",
+    "area": [
+     3.1,
+     3.2,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 47",
+    "area": [
+     1.25,
+     1.35,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 48",
+    "area": [
+     -0.6,
+     -0.5,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 49",
+    "area": [
+     -2.45,
+     -2.35,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 50",
+    "area": [
+     -4.3,
+     -4.2,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 51",
+    "area": [
+     -6.15,
+     -6.05,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 52",
+    "area": [
+     -8.0,
+     -7.9,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 53",
+    "area": [
+     -9.85,
+     -9.75,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 54",
+    "area": [
+     -11.7,
+     -11.6,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 55",
+    "area": [
+     -13.55,
+     -13.45,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 56",
+    "area": [
+     -15.4,
+     -15.3,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 57",
+    "area": [
+     -17.25,
+     -17.15,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 58",
+    "area": [
+     -19.1,
+     -19.0,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 59",
+    "area": [
+     -20.95,
+     -20.85,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 60",
+    "area": [
+     -22.8,
+     -22.7,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 61",
+    "area": [
+     -24.65,
+     -24.55,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 62",
+    "area": [
+     -26.5,
+     -26.4,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 63",
+    "area": [
+     -28.35,
+     -28.25,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 64",
+    "area": [
+     -30.2,
+     -30.1,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 65",
+    "area": [
+     -32.05,
+     -31.95,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 66",
+    "area": [
+     -33.9,
+     -33.8,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 67",
+    "area": [
+     -35.75,
+     -35.65,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 68",
+    "area": [
+     -37.6,
+     -37.5,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 69",
+    "area": [
+     -39.45,
+     -39.35,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 70",
+    "area": [
+     -41.3,
+     -41.2,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 71",
+    "area": [
+     -43.15,
+     -43.05,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 72",
+    "area": [
+     -45.0,
+     -44.9,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 73",
+    "area": [
+     -46.85,
+     -46.75,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 74",
+    "area": [
+     -48.7,
+     -48.6,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "copper seam 75",
+    "area": [
+     -50.55,
+     -50.45,
+     -102.0,
+     -97.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.55
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north fin",
+    "area": [
+     64.8,
+     66.3,
+     14.5,
+     30.5
+    ],
+    "z": [
+     "ground",
+     19.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.415,
+       25.02
+      ]
+     ]
+    },
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "fin east",
+    "area": [
+     [
+      88.39,
+      -95.89
+     ],
+     [
+      103.5,
+      -111.0
+     ],
+     [
+      102.51,
+      -111.99
+     ],
+     [
+      87.4,
+      -96.88
+     ]
+    ],
+    "z": [
+     "ground",
+     9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       47.95
+      ]
+     ]
+    },
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "fin east trough",
+    "area": [
+     [
+      88.59,
+      -96.11
+     ],
+     [
+      103.49,
+      -111.01
+     ],
+     [
+      102.52,
+      -111.98
+     ],
+     [
+      87.62,
+      -97.08
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.1
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fin east lip outer",
+    "area": [
+     [
+      88.68,
+      -96.02
+     ],
+     [
+      103.73,
+      -111.06
+     ],
+     [
+      103.39,
+      -111.4
+     ],
+     [
+      88.35,
+      -96.35
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.43
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fin east lip inner",
+    "area": [
+     [
+      87.86,
+      -96.84
+     ],
+     [
+      102.91,
+      -111.88
+     ],
+     [
+      102.57,
+      -112.22
+     ],
+     [
+      87.53,
+      -97.17
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.43
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fin east board",
+    "area": [
+     [
+      91.92,
+      -101.26
+     ],
+     [
+      102.58,
+      -111.92
+     ],
+     [
+      102.45,
+      -112.05
+     ],
+     [
+      91.8,
+      -101.39
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       47.95
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fin east downspout",
+    "area": [
+     [
+      103.11,
+      -111.32
+     ],
+     [
+      103.36,
+      -111.57
+     ],
+     [
+      103.06,
+      -111.86
+     ],
+     [
+      102.81,
+      -111.62
+     ]
+    ],
+    "z": [
+     -5.0,
+     1.99
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fin west",
+    "area": [
+     [
+      -53.69,
+      -96.28
+     ],
+     [
+      -67.6,
+      -111.0
+     ],
+     [
+      -66.58,
+      -111.96
+     ],
+     [
+      -52.68,
+      -97.24
+     ]
+    ],
+    "z": [
+     "ground",
+     9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       47.95
+      ]
+     ]
+    },
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "fin west trough",
+    "area": [
+     [
+      -53.89,
+      -96.51
+     ],
+     [
+      -67.59,
+      -111.01
+     ],
+     [
+      -66.6,
+      -111.95
+     ],
+     [
+      -52.9,
+      -97.45
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.1
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "fin west lip outer",
+    "area": [
+     [
+      -53.99,
+      -96.42
+     ],
+     [
+      -67.82,
+      -111.06
+     ],
+     [
+      -67.48,
+      -111.39
+     ],
+     [
+      -53.64,
+      -96.75
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.43
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "fin west lip inner",
+    "area": [
+     [
+      -53.14,
+      -97.21
+     ],
+     [
+      -66.98,
+      -111.86
+     ],
+     [
+      -66.63,
+      -112.19
+     ],
+     [
+      -52.8,
+      -97.54
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       48.43
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "fin west board",
+    "area": [
+     [
+      -57.08,
+      -101.75
+     ],
+     [
+      -66.66,
+      -111.89
+     ],
+     [
+      -66.52,
+      -112.02
+     ],
+     [
+      -56.94,
+      -101.88
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.415,
+       47.95
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "fin west downspout",
+    "area": [
+     [
+      -67.2,
+      -111.31
+     ],
+     [
+      -67.44,
+      -111.56
+     ],
+     [
+      -67.14,
+      -111.85
+     ],
+     [
+      -66.9,
+      -111.6
+     ]
+    ],
+    "z": [
+     -5.0,
+     1.99
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 1",
+    "area": [
+     83.55,
+     84.05,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -4.3,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 2",
+    "area": [
+     75.15,
+     75.65,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 3",
+    "area": [
+     70.1,
+     70.6,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 4",
+    "area": [
+     65.0,
+     65.5,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 5",
+    "area": [
+     60.15,
+     60.65,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 6",
+    "area": [
+     55.15,
+     55.65,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 7",
+    "area": [
+     50.3,
+     50.8,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 8",
+    "area": [
+     45.25,
+     45.75,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 9",
+    "area": [
+     40.5,
+     41.0,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 10",
+    "area": [
+     35.25,
+     35.75,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 11",
+    "area": [
+     29.35,
+     29.85,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 12",
+    "area": [
+     24.25,
+     24.75,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 13",
+    "area": [
+     19.15,
+     19.65,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 14",
+    "area": [
+     14.05,
+     14.55,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 15",
+    "area": [
+     8.95,
+     9.45,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 16",
+    "area": [
+     3.8499999999999996,
+     4.35,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 17",
+    "area": [
+     -1.25,
+     -0.75,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 18",
+    "area": [
+     -6.35,
+     -5.85,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 19",
+    "area": [
+     -11.45,
+     -10.95,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 20",
+    "area": [
+     -16.55,
+     -16.05,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 21",
+    "area": [
+     -21.65,
+     -21.15,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 22",
+    "area": [
+     -26.75,
+     -26.25,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 23",
+    "area": [
+     -31.85,
+     -31.35,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 24",
+    "area": [
+     -36.95,
+     -36.45,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "set-back post 25",
+    "area": [
+     -42.05,
+     -41.55,
+     -96.5,
+     -96.1
+    ],
+    "z": [
+     -0.6,
+     2.3
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door 1",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     935.4,
+     662.2,
+     983.4,
+     777.9
+    ],
+    "snap": false,
+    "trim": "none",
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 2",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     985.9,
+     662.2,
+     1041.3,
+     781.6
+    ],
+    "snap": false,
+    "trim": "none",
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 3",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     1047.4,
+     663.4,
+     1096.6,
+     786.5
+    ],
+    "snap": false,
+    "trim": "none",
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back glazing 1",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     443.1,
+     657.9,
+     484.9,
+     695.6
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back glazing 2",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     487.4,
+     657.9,
+     529.2,
+     697.3
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back glazing 3",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     531.7,
+     657.9,
+     571.1,
+     698.8
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back glazing 4",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     573.6,
+     657.9,
+     620.3,
+     700.7
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back glazing 5",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     622.8,
+     657.9,
+     669.6,
+     702.6
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back glazing 6",
+    "wall": "right",
+    "at": -96.3,
+    "px": [
+     "photo-0",
+     672.0,
+     657.9,
+     723.7,
+     704.7
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "set-back glazing east",
+    "wall": "right",
+    "at": -96.3,
+    "centers": [
+     62.83,
+     67.8,
+     72.88
+    ],
+    "width": 4.6,
+    "z": [
+     -0.6,
+     2.05
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "set-back glazing west",
+    "wall": "right",
+    "at": -96.3,
+    "centers": [
+     27.05,
+     21.95,
+     16.85,
+     11.75,
+     6.65,
+     1.55,
+     -3.55,
+     -8.65,
+     -13.75,
+     -18.85,
+     -23.95,
+     -29.05,
+     -34.15,
+     -39.25
+    ],
+    "width": 4.6,
+    "z": [
+     -0.6,
+     2.05
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "west door 1",
+    "wall": "right",
+    "at": -96.3,
+    "box": [
+     -52.1,
+     -49.1,
+     -8.0,
+     -1.0
+    ],
+    "trim": "none",
+    "glass_from": 0.12,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "west door 2",
+    "wall": "right",
+    "at": -96.3,
+    "box": [
+     -48.8,
+     -45.8,
+     -8.0,
+     -1.0
+    ],
+    "trim": "none",
+    "glass_from": 0.12,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "west door 3",
+    "wall": "right",
+    "at": -96.3,
+    "box": [
+     -45.5,
+     -42.5,
+     -8.0,
+     -1.0
+    ],
+    "trim": "none",
+    "glass_from": 0.12,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#85594b",
+   "trim": "#d5d3cd",
+   "roof": "#8a7a6f",
+   "metal": "#8fc4b1",
+   "door": "#2b2a2b",
+   "frame": "#2c2b2a",
+   "concrete": "#8f8d88"
+  },
+  "blank": [
+   "front gym",
+   "back gym",
+   "left gym",
+   "right gym",
+   "right eave",
+   "front eave",
+   "back eave",
+   "left deck",
+   "front deck",
+   "back deck",
+   "front buttress west",
+   "left buttress west",
+   "right buttress west",
+   "back buttress east",
+   "left buttress east",
+   "right buttress east"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "entry door 1": [
+    76.53,
+    79.95,
+    -4.09,
+    2.29
+   ],
+   "entry door 2": [
+    79.91,
+    83.59,
+    -4.07,
+    2.32
+   ],
+   "entry door 3": [
+    83.79,
+    86.86,
+    -4.11,
+    2.29
+   ],
+   "set-back glazing 1": [
+    29.65,
+    35.22,
+    -0.61,
+    2.24
+   ],
+   "set-back glazing 2": [
+    35.28,
+    40.49,
+    -0.61,
+    2.28
+   ],
+   "set-back glazing 3": [
+    40.55,
+    45.18,
+    -0.6,
+    2.31
+   ],
+   "set-back glazing 4": [
+    45.23,
+    50.33,
+    -0.6,
+    2.34
+   ],
+   "set-back glazing 5": [
+    50.39,
+    55.17,
+    -0.6,
+    2.37
+   ],
+   "set-back glazing 6": [
+    55.21,
+    60.12,
+    -0.6,
+    2.41
+   ]
+  },
+  "footprint": [
+   [
+    [
+     46.4,
+     108.4
+    ],
+    [
+     46.0,
+     14.8
+    ],
+    [
+     53.5,
+     14.8
+    ],
+    [
+     66.2,
+     15.0
+    ],
+    [
+     66.4,
+     -26.4
+    ],
+    [
+     69.4,
+     -26.4
+    ],
+    [
+     69.5,
+     -30.0
+    ],
+    [
+     66.3,
+     -30.1
+    ],
+    [
+     66.4,
+     -54.5
+    ],
+    [
+     88.5,
+     -76.1
+    ],
+    [
+     88.6,
+     -96.2
+    ],
+    [
+     93.9,
+     -101.4
+    ],
+    [
+     76.1,
+     -101.5
+    ],
+    [
+     -43.8,
+     -101.9
+    ],
+    [
+     -44.7,
+     -101.9
+    ],
+    [
+     -57.3,
+     -101.9
+    ],
+    [
+     -59.0,
+     -101.9
+    ],
+    [
+     -53.9,
+     -96.5
+    ],
+    [
+     -54.1,
+     -30.4
+    ],
+    [
+     -57.1,
+     -30.4
+    ],
+    [
+     -57.1,
+     -26.9
+    ],
+    [
+     -54.2,
+     -26.9
+    ],
+    [
+     -54.3,
+     3.0
+    ],
+    [
+     -71.6,
+     13.0
+    ],
+    [
+     -71.6,
+     14.5
+    ],
+    [
+     -72.0,
+     107.8
+    ],
+    [
+     -18.0,
+     108.1
+    ],
+    [
+     -17.2,
+     108.1
+    ],
+    [
+     2.2,
+     108.3
+    ],
+    [
+     19.0,
+     108.3
+    ],
+    [
+     32.6,
+     108.4
+    ],
+    [
+     33.4,
+     108.4
+    ],
+    [
+     46.4,
+     108.4
+    ]
+   ]
+  ],
+  "neighbors": [],
+  "ground": {
+   "x": [
+    -79.0,
+    110.73,
+    127
+   ],
+   "y": [
+    -119.22,
+    116.8,
+    158
+   ],
+   "hundredths": [
+    "-505 -482 -455 -431 -403 -372 -345 -323 -310 -305 -305 -305 -301 -291 -279 -265 -248 -229 -209 -189 -167 -144 -119 -93 -68 -45 -23 0 21 41 63 83 101 119 140 160 181 202 224 248 272 297 323 350 376 401 428 456 483 508 535 566 598 630 660 690 720 751 778 803 827 849 869 887 903 918 930 940 950 959 968 976 983 989 994 998 1002 1007 1014 1022 1029 1038 1047 1056 1064 1074 1083 1092 1100 1106 1109 1111 1112 1113 1114 1115 1120 1128 1135 1141 1146 1148 1150 1150 1150 1149 1147 1144 1141 1141 1143 1145 1144 1143 1143 1144 1145 1146 1147 1148 1149 1149 1148 1144 1140 1137 1135 1133 1132 1131 1128 1125 1121 1116 1110 1104 1097 1090 1083 1074 1062 1049 1044 1041 1029 1002 969 942 921 908 908 907 894 871 828 769 718 693",
+    "-510 -485 -457 -431 -401 -367 -337 -316 -305 -302 -303 -302 -297 -288 -275 -261 -244 -225 -205 -185 -162 -139 -113 -87 -62 -38 -15 7 28 50 71 90 107 126 146 166 187 208 230 254 278 303 330 356 382 408 436 465 491 516 544 576 608 638 667 695 725 755 782 807 830 852 871 889 905 919 931 942 951 960 969 977 983 990 995 999 1004 1008 1015 1022 1030 1039 1047 1056 1064 1074 1084 1093 1101 1107 1111 1113 1115 1117 1117 1118 1121 1128 1134 1138 1142 1144 1145 1145 1145 1145 1144 1142 1142 1143 1146 1147 1147 1145 1144 1144 1145 1147 1148 1149 1150 1150 1149 1146 1143 1141 1139 1138 1137 1136 1135 1132 1130 1126 1121 1117 1111 1104 1097 1089 1080 1071 1068 1065 1050 1020 986 962 942 928 930 939 934 909 858 788 728 698",
+    "-515 -489 -458 -429 -397 -360 -329 -310 -302 -301 -301 -299 -293 -284 -270 -255 -238 -220 -200 -179 -156 -132 -107 -81 -55 -29 -4 19 41 62 82 100 117 136 155 175 195 216 239 263 287 312 339 366 392 419 447 476 502 527 557 589 620 648 676 703 732 761 787 812 834 855 874 892 907 921 934 944 953 961 969 977 984 991 996 1002 1006 1011 1017 1024 1032 1040 1047 1055 1064 1074 1084 1093 1102 1109 1114 1117 1120 1122 1123 1123 1125 1131 1135 1137 1139 1141 1142 1142 1143 1144 1143 1142 1144 1146 1149 1150 1149 1147 1146 1146 1147 1148 1150 1151 1153 1153 1151 1148 1146 1145 1144 1144 1144 1144 1143 1143 1142 1140 1137 1135 1131 1125 1119 1114 1109 1103 1099 1093 1074 1040 1008 989 975 966 977 994 983 941 878 801 735 702",
+    "-524 -499 -465 -429 -392 -356 -328 -312 -305 -303 -301 -297 -291 -280 -266 -250 -233 -215 -196 -174 -150 -126 -102 -75 -48 -21 5 29 51 71 92 110 127 145 164 184 204 225 248 271 295 321 348 375 402 429 457 485 511 538 569 601 630 658 685 712 739 765 791 815 838 859 877 894 909 924 936 946 954 962 970 977 984 991 997 1003 1008 1013 1018 1024 1031 1039 1045 1053 1061 1071 1080 1090 1101 1110 1116 1121 1125 1128 1129 1130 1132 1136 1139 1140 1141 1142 1143 1144 1145 1145 1144 1144 1146 1148 1151 1152 1151 1150 1149 1149 1151 1152 1154 1155 1156 1156 1154 1151 1149 1149 1149 1149 1150 1151 1152 1153 1153 1152 1152 1151 1149 1145 1142 1140 1138 1132 1126 1116 1095 1064 1036 1023 1016 1018 1034 1038 991 919 852 787 732 702",
+    "-536 -517 -483 -440 -397 -361 -336 -321 -313 -307 -303 -297 -289 -278 -262 -245 -228 -210 -190 -168 -144 -120 -96 -70 -43 -15 10 34 56 77 98 117 134 152 172 192 211 232 255 279 303 329 356 383 410 437 464 492 519 547 579 610 639 666 692 719 744 769 794 818 840 860 878 895 910 924 935 945 954 961 969 976 983 990 996 1003 1008 1013 1018 1023 1029 1035 1041 1048 1056 1065 1074 1086 1099 1111 1120 1126 1132 1136 1139 1140 1141 1143 1145 1146 1146 1146 1147 1148 1149 1149 1149 1148 1149 1151 1154 1155 1154 1154 1153 1154 1156 1158 1159 1160 1161 1160 1159 1157 1156 1156 1156 1156 1157 1158 1159 1161 1162 1162 1162 1162 1162 1161 1160 1160 1159 1154 1146 1136 1121 1099 1080 1070 1069 1076 1082 1046 945 847 789 750 719 701",
+    "-545 -534 -507 -464 -417 -377 -349 -332 -320 -312 -305 -297 -288 -275 -259 -241 -223 -204 -183 -161 -137 -114 -90 -66 -39 -12 13 36 58 80 102 122 140 159 179 198 218 239 263 287 311 337 363 390 417 444 471 498 526 556 586 617 645 672 699 725 749 773 797 820 841 860 878 894 909 921 932 942 951 959 966 974 980 987 994 1001 1007 1012 1016 1019 1024 1030 1036 1042 1050 1058 1068 1082 1100 1117 1129 1138 1144 1150 1152 1153 1154 1155 1155 1156 1157 1156 1156 1157 1158 1158 1157 1156 1157 1158 1160 1161 1161 1160 1161 1163 1164 1165 1166 1167 1167 1167 1166 1166 1166 1166 1166 1166 1165 1166 1167 1169 1170 1170 1170 1170 1172 1172 1172 1172 1172 1169 1163 1157 1150 1140 1130 1123 1121 1126 1115 1041 901 782 730 713 704 698",
+    "-550 -546 -529 -494 -450 -406 -369 -342 -325 -315 -307 -297 -286 -272 -255 -237 -217 -197 -176 -154 -131 -108 -85 -61 -35 -10 14 38 60 83 105 125 144 164 184 205 226 247 271 295 320 346 372 397 424 451 479 505 533 563 593 623 651 678 704 729 753 776 800 821 841 860 878 894 907 919 929 939 947 955 963 971 978 984 991 998 1004 1009 1012 1015 1019 1024 1029 1036 1044 1052 1063 1080 1104 1129 1145 1154 1159 1163 1165 1166 1167 1167 1167 1168 1169 1168 1168 1169 1169 1169 1168 1167 1167 1167 1168 1170 1170 1169 1170 1171 1172 1172 1173 1173 1173 1173 1173 1173 1173 1175 1175 1173 1173 1173 1174 1175 1176 1177 1176 1176 1176 1177 1177 1178 1179 1178 1176 1173 1171 1169 1166 1161 1158 1155 1133 1046 890 753 695 686 689 691",
+    "-553 -552 -543 -521 -487 -445 -398 -358 -332 -318 -308 -297 -284 -270 -253 -234 -213 -193 -171 -148 -125 -102 -80 -56 -32 -8 15 39 62 85 107 128 148 169 191 212 234 257 280 305 329 355 381 406 432 459 486 513 541 571 601 629 656 682 708 733 757 780 802 823 842 861 878 893 906 917 927 936 943 951 960 968 974 980 987 994 1000 1004 1007 1011 1014 1018 1024 1031 1039 1048 1059 1080 1110 1139 1158 1166 1170 1171 1172 1174 1175 1175 1176 1176 1177 1176 1176 1176 1176 1176 1176 1175 1174 1174 1175 1175 1176 1176 1176 1177 1177 1176 1176 1177 1177 1177 1177 1177 1177 1178 1178 1177 1177 1178 1178 1180 1181 1182 1182 1180 1179 1180 1180 1181 1183 1184 1184 1183 1182 1182 1181 1178 1173 1166 1138 1048 890 742 676 666 672 677",
+    "-555 -554 -549 -537 -517 -484 -435 -385 -348 -327 -312 -297 -282 -268 -252 -233 -213 -191 -169 -145 -121 -99 -76 -54 -31 -7 16 40 63 86 109 130 152 174 197 219 242 266 290 314 339 364 389 414 441 468 495 521 549 578 608 636 662 687 712 737 760 783 805 825 844 862 880 894 906 916 925 933 940 948 957 965 971 976 983 989 995 1000 1004 1008 1012 1016 1022 1029 1036 1044 1057 1081 1115 1145 1164 1173 1175 1175 1176 1177 1179 1179 1179 1179 1180 1180 1180 1179 1179 1179 1180 1179 1178 1178 1178 1178 1178 1179 1179 1179 1179 1179 1179 1179 1179 1179 1179 1179 1179 1180 1180 1179 1179 1180 1181 1182 1184 1185 1185 1183 1182 1182 1182 1183 1184 1186 1187 1186 1186 1186 1184 1182 1178 1169 1138 1046 886 735 661 648 653 659",
+    "-555 -552 -548 -541 -531 -511 -472 -423 -380 -352 -328 -303 -281 -265 -250 -232 -212 -191 -168 -144 -121 -98 -75 -53 -30 -6 17 40 64 87 110 133 156 179 203 227 251 275 299 324 348 373 398 423 450 477 503 529 556 585 614 641 667 692 717 741 763 786 808 827 846 865 882 895 906 915 924 931 938 945 954 961 967 973 980 986 991 997 1002 1008 1013 1017 1023 1030 1036 1043 1058 1085 1119 1150 1168 1176 1177 1177 1177 1179 1180 1180 1180 1181 1181 1182 1181 1181 1180 1181 1181 1181 1180 1180 1179 1179 1180 1180 1180 1180 1180 1180 1180 1180 1181 1181 1181 1181 1181 1180 1180 1181 1181 1182 1183 1184 1185 1186 1186 1185 1184 1184 1185 1185 1186 1187 1187 1187 1187 1187 1186 1183 1180 1172 1138 1041 879 726 648 631 635 640",
+    "-554 -548 -542 -538 -534 -524 -502 -468 -433 -404 -368 -322 -284 -263 -247 -230 -210 -189 -165 -142 -120 -98 -75 -52 -29 -6 17 40 64 88 111 135 159 184 209 234 259 284 309 333 358 383 407 433 459 486 512 538 565 592 619 646 673 698 723 746 769 792 813 832 850 868 884 897 907 915 923 930 936 943 951 959 965 970 977 983 989 995 1003 1010 1016 1020 1025 1032 1038 1047 1064 1092 1125 1154 1171 1177 1178 1177 1177 1179 1181 1181 1181 1182 1183 1183 1183 1182 1181 1182 1182 1182 1182 1181 1181 1181 1181 1181 1180 1180 1181 1181 1181 1181 1181 1182 1183 1183 1182 1181 1181 1182 1182 1183 1184 1185 1186 1186 1186 1186 1186 1186 1187 1187 1188 1188 1188 1188 1188 1188 1187 1185 1183 1174 1133 1023 853 703 631 617 620 625",
+    "-550 -542 -534 -531 -530 -526 -518 -506 -494 -478 -435 -367 -302 -263 -242 -225 -206 -185 -163 -140 -119 -97 -75 -51 -29 -6 16 39 63 88 112 137 163 188 214 239 265 290 315 341 367 392 416 441 467 493 519 545 573 599 625 652 678 704 729 754 778 800 820 838 856 873 888 900 909 917 924 930 936 943 950 957 962 967 974 981 988 995 1004 1012 1018 1023 1028 1034 1042 1054 1074 1102 1132 1159 1174 1178 1178 1178 1178 1180 1181 1181 1181 1182 1183 1183 1182 1182 1182 1182 1182 1183 1183 1183 1183 1182 1182 1181 1180 1180 1181 1181 1182 1182 1182 1183 1184 1184 1184 1182 1182 1183 1184 1184 1185 1186 1187 1187 1187 1187 1187 1188 1188 1188 1189 1190 1191 1190 1190 1189 1187 1186 1184 1173 1120 989 808 670 615 606 609 612",
+    "-545 -536 -528 -522 -520 -519 -520 -527 -544 -554 -526 -447 -346 -271 -235 -216 -198 -179 -159 -137 -116 -95 -72 -50 -28 -6 16 40 64 89 114 140 166 191 216 242 268 293 318 345 372 398 422 447 473 498 524 551 578 604 630 657 684 710 736 761 785 807 827 845 862 878 893 906 914 921 927 931 937 944 951 956 961 965 972 980 988 996 1004 1012 1019 1025 1029 1036 1047 1063 1085 1111 1139 1162 1176 1180 1180 1180 1180 1181 1181 1180 1180 1181 1181 1181 1181 1181 1181 1182 1183 1183 1183 1184 1184 1184 1183 1181 1180 1180 1181 1181 1182 1182 1183 1184 1185 1185 1185 1184 1183 1184 1185 1185 1186 1187 1188 1188 1187 1188 1188 1189 1189 1190 1191 1192 1193 1192 1191 1189 1188 1187 1184 1171 1110 960 770 645 605 599 599 600",
+    "-543 -534 -524 -516 -510 -509 -514 -534 -571 -613 -618 -544 -406 -287 -229 -206 -188 -171 -152 -131 -110 -90 -68 -46 -24 -3 19 42 66 92 117 142 168 193 217 242 268 294 320 347 374 400 425 450 475 501 527 553 579 606 633 661 689 716 741 767 791 814 834 851 867 884 900 913 921 926 930 934 939 946 952 958 961 965 972 980 988 996 1004 1012 1018 1024 1030 1039 1054 1074 1096 1121 1146 1167 1178 1182 1182 1182 1182 1182 1181 1180 1180 1181 1181 1180 1180 1181 1181 1181 1183 1184 1184 1184 1185 1185 1184 1182 1180 1181 1182 1182 1182 1182 1183 1184 1185 1185 1185 1184 1184 1184 1185 1185 1186 1187 1188 1189 1189 1189 1190 1190 1190 1191 1192 1194 1194 1194 1192 1190 1188 1187 1184 1171 1110 953 753 631 597 593 591 590",
+    "-544 -536 -525 -514 -504 -500 -506 -531 -580 -643 -677 -621 -468 -314 -231 -197 -179 -161 -142 -122 -103 -83 -62 -40 -19 3 25 48 71 95 120 144 169 194 218 242 268 294 321 348 375 401 426 452 477 503 528 554 581 608 636 664 692 720 746 771 795 818 839 856 872 888 905 918 926 930 933 937 941 947 953 958 961 965 970 978 985 992 1001 1009 1016 1022 1029 1041 1059 1081 1104 1128 1152 1171 1181 1184 1184 1184 1183 1183 1182 1181 1181 1181 1181 1181 1181 1181 1181 1182 1183 1184 1185 1185 1186 1186 1184 1183 1182 1182 1182 1182 1182 1183 1183 1184 1185 1186 1185 1184 1184 1184 1184 1185 1186 1187 1188 1189 1189 1190 1191 1191 1191 1191 1193 1194 1195 1195 1193 1191 1189 1187 1184 1172 1109 946 741 620 590 586 584 583",
+    "-545 -536 -525 -513 -502 -494 -498 -525 -580 -653 -707 -679 -539 -369 -255 -201 -175 -156 -135 -114 -95 -75 -55 -34 -13 8 31 53 74 96 120 144 169 194 219 244 269 296 323 351 377 403 428 454 479 504 530 557 584 611 638 666 693 720 745 770 793 816 836 854 871 888 905 919 927 931 934 937 941 945 951 954 956 959 964 971 978 985 994 1004 1012 1019 1028 1043 1062 1085 1108 1132 1155 1174 1184 1186 1186 1185 1184 1184 1183 1182 1182 1182 1182 1182 1182 1182 1182 1183 1183 1184 1185 1186 1187 1186 1186 1185 1184 1184 1183 1184 1184 1184 1184 1185 1185 1186 1185 1184 1184 1184 1185 1186 1186 1186 1187 1189 1189 1190 1190 1191 1191 1192 1193 1194 1195 1195 1194 1191 1188 1187 1184 1171 1102 931 726 612 584 581 580 580",
+    "-545 -536 -523 -511 -500 -492 -496 -523 -579 -654 -718 -714 -603 -440 -305 -231 -194 -166 -137 -112 -92 -73 -55 -34 -13 9 31 53 73 94 117 142 168 195 222 248 273 300 326 353 380 405 430 454 479 504 531 558 585 611 637 664 691 716 739 761 783 805 826 845 864 883 901 916 925 930 933 936 940 945 949 951 952 952 956 963 971 979 988 999 1009 1019 1031 1048 1067 1088 1110 1133 1156 1175 1185 1188 1187 1186 1186 1185 1184 1183 1182 1183 1183 1183 1183 1183 1183 1184 1184 1184 1186 1187 1188 1188 1187 1187 1186 1186 1185 1185 1185 1185 1184 1185 1185 1186 1185 1185 1185 1185 1186 1186 1186 1186 1187 1188 1189 1189 1189 1189 1191 1192 1193 1193 1194 1195 1194 1191 1188 1186 1184 1170 1102 931 727 611 581 578 578 578",
+    "-544 -534 -522 -509 -498 -494 -500 -526 -580 -650 -716 -729 -646 -500 -370 -292 -243 -195 -149 -119 -98 -80 -61 -40 -18 4 25 46 67 90 114 140 168 197 225 252 278 304 330 355 381 405 429 453 477 503 529 556 583 608 632 657 682 707 730 751 772 793 814 834 855 875 894 911 924 931 936 941 945 949 953 955 955 954 956 960 968 978 988 999 1010 1023 1038 1055 1074 1093 1114 1136 1157 1175 1185 1188 1188 1187 1187 1186 1186 1185 1184 1183 1183 1184 1185 1184 1184 1184 1184 1185 1187 1189 1189 1189 1188 1187 1187 1187 1187 1187 1186 1185 1184 1185 1186 1186 1186 1186 1186 1186 1186 1186 1186 1186 1187 1188 1188 1188 1188 1189 1190 1192 1193 1193 1194 1195 1194 1192 1189 1186 1184 1173 1116 959 750 618 580 576 576 576",
+    "-543 -533 -520 -507 -498 -497 -506 -531 -580 -646 -709 -731 -668 -546 -437 -361 -290 -217 -163 -132 -111 -92 -70 -47 -25 -3 17 39 62 87 113 141 170 199 227 254 279 305 331 355 379 403 427 451 476 502 528 555 580 603 625 648 672 696 720 742 763 783 804 825 846 866 887 906 922 934 941 947 952 957 960 964 965 966 965 967 972 981 993 1004 1016 1028 1043 1061 1080 1099 1119 1140 1160 1177 1186 1189 1189 1188 1188 1188 1188 1187 1185 1183 1183 1185 1186 1185 1184 1184 1185 1186 1188 1189 1189 1189 1189 1187 1187 1187 1187 1187 1187 1185 1185 1186 1186 1186 1186 1186 1187 1186 1186 1186 1187 1187 1186 1187 1188 1189 1189 1189 1190 1192 1194 1194 1194 1195 1195 1193 1191 1188 1186 1177 1127 978 764 621 577 572 573 574",
+    "-543 -535 -522 -509 -502 -502 -511 -534 -582 -645 -708 -733 -686 -589 -492 -398 -301 -220 -172 -146 -124 -101 -78 -54 -32 -10 11 34 59 86 114 143 172 200 227 253 279 304 329 353 377 400 424 449 475 501 527 552 576 598 619 640 663 686 710 733 755 775 796 816 837 858 878 899 917 933 945 953 959 965 969 973 977 979 979 979 981 988 998 1010 1022 1034 1047 1063 1082 1102 1122 1143 1163 1179 1188 1190 1190 1189 1189 1190 1189 1188 1186 1184 1184 1185 1186 1186 1185 1185 1186 1188 1189 1189 1189 1189 1188 1187 1187 1187 1187 1187 1187 1186 1186 1187 1187 1187 1187 1187 1187 1187 1186 1187 1187 1187 1186 1187 1188 1190 1190 1190 1190 1192 1194 1195 1195 1195 1195 1194 1192 1190 1188 1177 1119 961 748 611 572 570 572 573",
+    "-545 -539 -529 -518 -511 -512 -518 -540 -586 -650 -714 -745 -711 -622 -510 -389 -283 -217 -181 -157 -133 -108 -83 -60 -38 -16 7 33 59 88 116 145 172 199 226 251 277 302 326 350 373 397 422 448 474 500 525 548 570 592 613 634 655 677 700 724 746 767 788 808 829 849 870 891 911 929 945 956 965 972 977 982 986 990 993 994 994 997 1004 1015 1027 1040 1052 1066 1082 1101 1121 1143 1164 1180 1189 1191 1191 1191 1191 1191 1191 1189 1187 1185 1185 1185 1185 1186 1186 1186 1188 1190 1190 1189 1189 1189 1189 1188 1187 1186 1187 1187 1187 1187 1187 1188 1188 1188 1188 1188 1188 1187 1187 1187 1187 1186 1186 1187 1188 1189 1190 1190 1191 1193 1194 1195 1195 1196 1196 1194 1193 1191 1189 1175 1107 936 726 601 568 568 570 572",
+    "-548 -544 -538 -530 -525 -523 -526 -544 -590 -655 -723 -758 -723 -620 -482 -353 -265 -218 -190 -164 -138 -112 -89 -66 -43 -20 6 33 61 90 118 145 172 198 224 250 275 300 323 347 370 395 421 447 473 498 521 543 565 586 607 628 649 670 692 715 738 760 780 800 820 841 862 882 903 923 941 956 968 976 984 990 995 999 1003 1006 1008 1010 1013 1021 1032 1045 1058 1071 1084 1100 1119 1140 1161 1179 1189 1191 1192 1193 1193 1192 1191 1190 1189 1188 1187 1186 1186 1187 1187 1188 1189 1191 1190 1190 1190 1190 1190 1189 1187 1187 1187 1188 1188 1187 1187 1188 1189 1189 1189 1189 1189 1188 1188 1188 1187 1187 1187 1187 1188 1188 1189 1190 1191 1193 1194 1194 1196 1197 1197 1196 1194 1192 1190 1175 1102 925 716 596 567 567 570 572",
+    "-549 -548 -543 -536 -531 -526 -525 -539 -581 -648 -718 -751 -700 -574 -428 -319 -258 -223 -195 -168 -141 -117 -94 -71 -47 -21 6 35 64 92 119 145 171 197 223 249 273 297 320 343 368 393 420 446 471 494 516 537 558 579 600 621 642 663 685 707 729 752 774 793 813 833 853 874 895 915 935 953 967 979 988 996 1002 1007 1012 1016 1020 1023 1025 1030 1038 1050 1062 1076 1089 1103 1119 1137 1157 1176 1188 1192 1194 1194 1195 1194 1193 1191 1190 1190 1189 1188 1187 1188 1188 1188 1189 1190 1190 1190 1191 1192 1192 1191 1189 1188 1189 1189 1189 1188 1188 1188 1189 1189 1189 1190 1189 1189 1188 1188 1188 1188 1188 1188 1189 1189 1189 1190 1192 1193 1193 1194 1196 1197 1197 1197 1196 1194 1191 1177 1104 924 709 590 565 568 572 573",
+    "-550 -547 -539 -528 -519 -511 -507 -516 -552 -612 -680 -705 -638 -503 -378 -300 -257 -227 -198 -170 -145 -121 -98 -74 -48 -21 8 38 65 92 118 144 170 197 222 246 270 293 316 341 366 393 419 444 467 489 510 531 552 573 594 615 636 657 678 699 721 744 766 787 806 825 845 866 886 907 927 947 964 979 990 1000 1008 1015 1020 1025 1030 1034 1037 1041 1046 1055 1067 1080 1093 1107 1121 1137 1155 1174 1187 1193 1195 1196 1196 1195 1194 1193 1191 1191 1191 1190 1189 1189 1189 1189 1189 1189 1190 1191 1191 1192 1193 1192 1189 1189 1191 1191 1190 1189 1188 1189 1189 1189 1190 1190 1190 1189 1189 1189 1189 1189 1189 1189 1190 1190 1190 1191 1193 1193 1194 1195 1196 1197 1197 1197 1197 1196 1193 1180 1113 937 716 590 563 566 571 574",
+    "-548 -543 -529 -510 -491 -478 -471 -477 -502 -546 -599 -616 -550 -437 -345 -292 -258 -228 -199 -173 -149 -125 -101 -75 -48 -18 11 39 65 91 117 143 170 195 220 243 266 289 313 339 366 392 417 440 462 483 504 525 546 567 588 609 630 651 672 693 714 736 758 781 801 820 838 858 878 899 919 939 959 976 990 1002 1012 1020 1027 1033 1038 1043 1048 1052 1056 1062 1072 1084 1098 1111 1125 1140 1156 1174 1189 1195 1197 1197 1197 1196 1195 1194 1192 1192 1192 1192 1191 1190 1190 1189 1189 1190 1191 1191 1192 1193 1193 1192 1190 1190 1192 1192 1192 1190 1189 1190 1190 1189 1190 1191 1191 1191 1190 1190 1189 1189 1190 1190 1190 1191 1192 1192 1193 1193 1194 1196 1198 1198 1198 1198 1198 1197 1194 1183 1123 957 734 595 559 561 567 570",
+    "-547 -538 -518 -491 -464 -444 -434 -435 -446 -469 -501 -509 -464 -389 -329 -289 -257 -228 -201 -176 -152 -127 -102 -74 -45 -16 12 38 63 90 116 143 169 193 217 239 262 286 312 338 365 390 413 435 456 477 498 519 540 561 582 603 624 645 666 687 708 729 751 773 795 815 833 851 870 890 911 932 952 971 988 1002 1013 1023 1032 1040 1045 1051 1056 1062 1067 1072 1079 1089 1101 1115 1129 1144 1160 1177 1191 1197 1198 1198 1197 1197 1196 1195 1193 1193 1193 1193 1192 1191 1191 1190 1191 1192 1192 1192 1193 1194 1194 1192 1191 1191 1192 1192 1192 1191 1191 1191 1190 1190 1191 1192 1192 1192 1192 1192 1191 1191 1191 1191 1191 1192 1193 1194 1194 1194 1195 1198 1201 1201 1200 1200 1200 1198 1195 1183 1124 958 734 592 552 553 559 564",
+    "-546 -535 -511 -479 -448 -423 -409 -405 -406 -413 -423 -425 -402 -361 -321 -287 -256 -228 -203 -179 -154 -129 -101 -72 -42 -15 11 36 62 89 116 142 166 190 212 235 259 285 311 338 362 386 407 429 450 471 492 513 534 555 576 597 618 638 659 680 701 722 744 765 787 809 829 847 864 883 903 923 944 964 983 999 1013 1024 1035 1044 1052 1058 1064 1070 1076 1082 1087 1095 1106 1119 1133 1148 1163 1179 1192 1198 1199 1199 1198 1197 1197 1195 1194 1193 1194 1193 1193 1193 1193 1192 1192 1193 1194 1193 1193 1194 1195 1193 1192 1192 1192 1192 1192 1192 1192 1192 1191 1191 1191 1192 1192 1192 1193 1193 1193 1193 1193 1192 1193 1194 1195 1196 1196 1196 1197 1200 1202 1202 1202 1202 1201 1199 1197 1185 1121 949 722 582 544 545 553 558",
+    "-545 -533 -507 -473 -440 -414 -399 -392 -389 -388 -389 -388 -376 -349 -316 -285 -256 -230 -206 -181 -156 -128 -98 -69 -41 -16 9 35 62 89 115 140 163 186 208 232 257 284 310 335 358 380 402 423 444 464 485 506 527 548 569 590 611 632 653 674 695 716 737 758 780 802 823 843 860 877 895 915 936 956 976 995 1011 1024 1036 1047 1056 1064 1071 1076 1083 1090 1096 1103 1111 1122 1136 1151 1166 1182 1194 1199 1199 1199 1199 1198 1197 1196 1195 1194 1194 1194 1194 1195 1194 1194 1194 1195 1195 1194 1194 1195 1195 1194 1193 1193 1194 1193 1193 1193 1193 1193 1193 1193 1193 1194 1194 1194 1194 1194 1194 1194 1194 1194 1194 1195 1197 1198 1198 1197 1198 1201 1202 1203 1203 1203 1202 1201 1200 1188 1121 939 705 568 535 539 547 554",
+    "-544 -532 -505 -470 -436 -411 -396 -388 -383 -381 -380 -378 -367 -343 -313 -284 -257 -232 -208 -182 -154 -125 -95 -67 -42 -18 8 35 62 88 113 136 159 181 204 230 257 283 308 331 353 374 395 416 437 458 479 500 521 542 563 584 605 626 647 668 689 710 731 752 773 795 817 838 857 874 890 908 928 948 968 988 1006 1022 1036 1048 1059 1069 1077 1083 1089 1096 1104 1111 1118 1127 1139 1153 1169 1184 1195 1199 1200 1200 1200 1199 1198 1197 1197 1196 1196 1196 1196 1197 1196 1196 1195 1196 1196 1196 1195 1196 1196 1196 1195 1195 1195 1194 1194 1194 1195 1195 1195 1195 1195 1196 1197 1197 1196 1196 1195 1195 1195 1195 1195 1196 1198 1199 1199 1198 1200 1202 1203 1203 1203 1203 1203 1203 1202 1191 1122 935 695 557 527 532 541 548",
+    "-543 -532 -506 -470 -435 -410 -395 -387 -381 -377 -376 -374 -363 -339 -311 -284 -259 -235 -209 -181 -151 -121 -94 -68 -44 -19 8 35 61 86 110 132 154 177 203 230 256 281 304 326 347 368 389 410 431 452 473 494 515 536 557 578 599 620 641 662 683 704 725 746 767 788 809 831 852 871 887 903 921 940 960 981 1000 1018 1034 1047 1059 1071 1081 1089 1096 1102 1110 1118 1126 1134 1144 1156 1171 1185 1196 1200 1201 1201 1201 1201 1200 1199 1198 1198 1198 1198 1199 1199 1199 1198 1197 1197 1197 1197 1197 1197 1198 1197 1196 1196 1195 1194 1194 1195 1196 1196 1197 1197 1196 1197 1198 1198 1198 1198 1196 1195 1196 1196 1196 1196 1198 1200 1200 1199 1201 1203 1204 1204 1204 1204 1204 1204 1203 1192 1123 933 689 550 520 524 533 539",
+    "-543 -533 -507 -471 -436 -411 -396 -387 -379 -374 -373 -370 -359 -337 -311 -286 -261 -236 -207 -177 -147 -120 -95 -71 -46 -19 8 35 60 83 105 127 150 175 202 229 254 277 299 320 341 362 383 404 425 446 467 488 509 530 551 572 593 614 635 656 677 698 719 740 761 782 803 824 846 866 885 901 917 934 953 973 993 1012 1030 1045 1058 1071 1082 1093 1101 1108 1115 1123 1132 1140 1149 1160 1173 1187 1197 1201 1202 1203 1203 1203 1202 1200 1199 1199 1199 1200 1202 1202 1201 1200 1199 1198 1199 1199 1199 1199 1200 1199 1198 1197 1195 1195 1195 1195 1196 1197 1198 1198 1197 1198 1198 1199 1199 1199 1197 1196 1196 1197 1197 1197 1198 1200 1201 1201 1202 1203 1205 1205 1205 1205 1205 1205 1204 1191 1120 932 692 551 517 519 525 530",
+    "-545 -534 -508 -471 -437 -413 -397 -387 -378 -372 -370 -367 -357 -337 -312 -288 -262 -234 -203 -174 -146 -122 -98 -73 -46 -19 8 33 56 78 100 123 148 175 202 227 250 272 293 314 335 356 377 398 419 440 461 482 503 524 545 566 587 607 628 649 670 691 712 733 754 775 796 817 839 860 881 899 915 930 947 965 985 1005 1024 1041 1056 1070 1082 1094 1105 1113 1121 1128 1137 1145 1155 1165 1177 1188 1197 1201 1203 1204 1205 1205 1203 1202 1200 1199 1200 1202 1203 1204 1203 1201 1200 1200 1200 1200 1200 1200 1201 1201 1199 1197 1196 1195 1195 1195 1197 1198 1199 1199 1198 1199 1199 1199 1199 1199 1198 1197 1197 1198 1199 1199 1199 1201 1202 1202 1203 1204 1205 1207 1207 1206 1206 1206 1204 1191 1122 939 703 558 516 514 519 522",
+    "-546 -535 -509 -470 -435 -411 -395 -384 -376 -370 -369 -366 -357 -338 -314 -289 -260 -230 -200 -172 -148 -125 -100 -74 -46 -19 6 30 52 73 95 121 148 175 200 223 245 266 287 308 329 350 371 392 413 433 454 475 496 517 538 559 580 601 622 643 664 685 706 727 748 769 790 811 832 853 875 895 913 929 944 960 978 997 1017 1036 1053 1068 1081 1094 1106 1117 1126 1133 1141 1150 1159 1170 1180 1191 1198 1202 1203 1205 1205 1205 1204 1204 1202 1200 1201 1203 1205 1205 1204 1203 1202 1201 1201 1201 1200 1201 1201 1201 1200 1198 1197 1196 1196 1196 1198 1199 1200 1200 1199 1200 1200 1200 1200 1199 1198 1197 1198 1200 1201 1200 1200 1201 1202 1203 1204 1205 1207 1209 1209 1208 1206 1206 1205 1192 1120 934 699 555 514 511 514 516",
+    "-546 -535 -508 -469 -432 -405 -390 -380 -373 -369 -368 -366 -358 -340 -315 -287 -256 -226 -199 -174 -151 -127 -101 -73 -46 -21 3 25 46 68 93 121 147 173 196 217 238 259 280 301 322 343 364 385 406 427 448 469 490 511 532 553 574 595 616 637 658 679 700 721 742 763 784 805 826 847 868 889 910 927 943 957 973 990 1010 1029 1048 1065 1079 1093 1106 1118 1129 1138 1146 1154 1163 1173 1184 1193 1199 1202 1204 1204 1205 1205 1205 1205 1204 1203 1204 1205 1206 1206 1206 1205 1204 1204 1204 1203 1202 1201 1201 1201 1200 1200 1199 1198 1197 1198 1200 1201 1201 1201 1200 1200 1201 1201 1201 1199 1198 1197 1198 1201 1202 1201 1201 1202 1203 1204 1206 1207 1209 1212 1213 1210 1207 1207 1206 1192 1112 915 681 546 511 509 512 513",
+    "-545 -534 -508 -468 -429 -401 -385 -377 -371 -368 -367 -367 -360 -340 -313 -282 -252 -225 -200 -178 -154 -128 -100 -73 -47 -24 -2 19 41 66 93 120 145 169 190 211 232 253 274 295 316 337 358 379 400 421 442 463 484 505 526 547 568 589 610 631 652 673 694 715 736 757 778 799 820 841 862 883 904 924 942 956 970 986 1003 1022 1042 1060 1076 1091 1104 1118 1130 1141 1150 1158 1167 1176 1186 1195 1200 1203 1204 1204 1205 1206 1207 1207 1206 1206 1207 1208 1209 1208 1207 1206 1206 1206 1206 1205 1203 1202 1202 1202 1201 1201 1201 1199 1198 1199 1201 1203 1203 1202 1201 1200 1201 1201 1201 1200 1199 1198 1199 1202 1203 1203 1203 1204 1205 1206 1207 1208 1211 1214 1215 1213 1210 1208 1208 1191 1104 900 668 540 508 508 511 514",
+    "-544 -534 -508 -468 -428 -399 -383 -375 -371 -368 -367 -367 -359 -338 -308 -278 -251 -227 -204 -180 -154 -127 -100 -74 -51 -29 -8 14 39 66 93 118 141 163 184 205 226 247 268 289 310 331 352 373 394 415 436 457 478 499 520 541 562 583 604 625 646 667 688 709 730 751 771 792 813 834 855 876 898 919 939 956 970 984 999 1016 1035 1054 1072 1088 1102 1116 1130 1142 1153 1162 1170 1179 1189 1197 1201 1203 1205 1205 1206 1208 1209 1209 1208 1208 1209 1210 1211 1210 1209 1208 1207 1207 1207 1206 1204 1204 1204 1204 1204 1204 1203 1201 1200 1201 1203 1204 1204 1204 1202 1201 1201 1202 1202 1202 1201 1200 1201 1203 1204 1204 1203 1205 1207 1208 1208 1209 1212 1214 1215 1215 1212 1211 1209 1191 1099 890 660 535 504 504 509 513",
+    "-544 -534 -508 -468 -429 -399 -382 -375 -371 -369 -367 -365 -355 -333 -304 -277 -253 -230 -207 -181 -154 -127 -101 -77 -56 -35 -13 11 39 66 91 114 136 157 178 199 220 241 262 283 304 325 346 367 388 409 430 451 472 493 514 535 556 577 597 618 639 660 681 702 723 744 765 786 807 828 849 870 891 912 933 953 970 985 998 1013 1029 1047 1066 1084 1100 1114 1128 1142 1154 1165 1174 1183 1191 1198 1202 1204 1206 1207 1208 1210 1210 1211 1210 1210 1211 1212 1213 1212 1211 1210 1208 1208 1208 1207 1206 1206 1206 1206 1207 1206 1205 1203 1202 1203 1204 1205 1205 1205 1204 1203 1203 1204 1204 1203 1203 1202 1203 1205 1206 1205 1204 1205 1208 1209 1209 1210 1212 1214 1215 1215 1214 1213 1211 1190 1092 876 645 525 497 497 502 506",
+    "-543 -533 -507 -469 -431 -402 -384 -375 -371 -368 -366 -362 -351 -329 -303 -279 -256 -234 -208 -181 -153 -128 -104 -82 -62 -41 -16 11 39 64 87 109 130 151 172 193 214 235 256 277 298 319 340 361 382 402 423 444 465 486 507 528 549 570 591 612 633 654 675 696 717 738 759 780 801 822 843 864 885 906 927 948 967 984 999 1012 1026 1042 1060 1078 1096 1112 1126 1140 1154 1166 1177 1186 1194 1200 1204 1206 1207 1209 1210 1211 1212 1212 1212 1213 1213 1214 1214 1213 1212 1211 1210 1210 1209 1208 1207 1207 1208 1209 1209 1209 1207 1206 1205 1205 1205 1206 1206 1206 1205 1205 1205 1206 1205 1205 1204 1204 1205 1206 1207 1207 1206 1207 1209 1211 1212 1212 1213 1213 1214 1215 1215 1214 1211 1190 1091 871 635 512 480 477 483 488",
+    "-544 -533 -508 -470 -434 -406 -387 -377 -371 -368 -366 -361 -349 -328 -305 -283 -260 -235 -208 -180 -155 -131 -109 -89 -68 -44 -16 11 37 60 82 103 124 145 166 187 208 228 249 270 291 312 333 354 375 396 417 438 459 480 501 522 543 564 585 606 627 648 669 690 711 732 753 774 795 816 837 858 879 900 921 942 962 982 999 1013 1026 1039 1055 1072 1090 1108 1123 1138 1152 1166 1178 1189 1197 1203 1205 1207 1209 1210 1211 1212 1213 1214 1214 1214 1215 1216 1215 1214 1213 1212 1212 1211 1210 1209 1208 1208 1209 1210 1211 1210 1209 1208 1207 1206 1206 1206 1207 1207 1206 1206 1206 1207 1207 1206 1205 1205 1205 1207 1208 1209 1209 1209 1211 1212 1214 1214 1215 1214 1215 1215 1215 1214 1212 1194 1105 893 640 486 435 429 436 444",
+    "-544 -535 -510 -473 -437 -409 -391 -380 -373 -369 -367 -363 -350 -330 -309 -286 -262 -235 -207 -181 -158 -136 -116 -95 -71 -44 -16 10 33 55 76 96 117 138 159 180 201 222 243 264 285 306 327 348 369 390 411 432 453 474 495 516 537 558 579 600 621 642 663 684 705 726 747 768 789 810 831 852 873 894 914 935 956 977 996 1013 1027 1040 1053 1068 1085 1103 1120 1135 1149 1164 1178 1190 1200 1205 1207 1208 1210 1211 1213 1214 1214 1215 1215 1215 1215 1216 1216 1216 1215 1214 1214 1212 1211 1209 1209 1209 1211 1211 1212 1211 1210 1208 1207 1207 1207 1207 1208 1208 1207 1207 1207 1207 1208 1207 1206 1206 1207 1207 1209 1210 1211 1211 1213 1214 1215 1216 1217 1217 1217 1217 1216 1215 1213 1200 1125 923 641 438 363 352 360 369",
+    "-544 -536 -512 -475 -440 -413 -394 -383 -376 -372 -369 -364 -352 -334 -313 -288 -261 -234 -208 -184 -163 -143 -123 -99 -71 -43 -18 6 27 48 69 90 111 132 153 174 195 216 237 258 279 300 321 342 363 384 405 426 447 468 489 510 531 552 573 594 615 636 657 678 699 720 740 761 782 803 824 845 866 887 908 929 950 971 992 1011 1027 1041 1054 1067 1081 1098 1115 1131 1147 1161 1175 1189 1201 1208 1209 1210 1211 1212 1214 1215 1215 1215 1215 1215 1216 1216 1217 1218 1217 1216 1215 1214 1213 1212 1211 1211 1212 1212 1212 1211 1210 1208 1208 1208 1208 1208 1208 1208 1209 1208 1208 1209 1208 1208 1207 1208 1208 1210 1211 1212 1212 1213 1214 1215 1216 1217 1218 1218 1219 1219 1217 1216 1214 1203 1134 926 611 374 287 276 283 289",
+    "-544 -535 -512 -476 -441 -414 -395 -383 -376 -373 -371 -366 -356 -338 -315 -288 -261 -235 -211 -190 -170 -150 -126 -99 -71 -45 -21 0 21 42 63 84 105 126 147 168 189 210 231 252 273 294 315 336 357 378 399 420 441 462 483 504 525 546 566 587 608 629 650 671 692 713 734 755 776 797 818 839 860 881 902 923 944 965 986 1006 1025 1042 1055 1068 1080 1095 1111 1127 1143 1158 1172 1187 1200 1209 1211 1211 1212 1213 1214 1216 1216 1216 1215 1216 1216 1217 1218 1218 1218 1217 1216 1216 1215 1214 1213 1213 1213 1213 1212 1211 1210 1209 1208 1208 1209 1209 1209 1209 1209 1209 1209 1209 1209 1209 1208 1208 1210 1212 1214 1214 1214 1215 1216 1216 1217 1217 1218 1219 1219 1219 1218 1216 1214 1203 1134 908 560 315 236 227 231 234",
+    "-545 -536 -513 -479 -443 -414 -393 -380 -374 -373 -372 -370 -359 -340 -315 -288 -262 -238 -217 -197 -177 -154 -127 -98 -72 -48 -27 -6 15 36 57 78 99 120 141 162 183 204 225 246 267 288 309 330 351 372 392 413 434 455 476 497 518 539 560 581 602 623 644 665 686 707 728 749 770 791 812 833 854 875 896 917 938 959 980 1000 1021 1040 1056 1069 1082 1094 1108 1123 1139 1155 1170 1184 1198 1208 1211 1212 1213 1214 1215 1216 1216 1215 1215 1215 1216 1217 1218 1218 1218 1217 1217 1217 1217 1216 1215 1215 1214 1214 1214 1213 1212 1211 1210 1210 1210 1210 1210 1208 1208 1208 1209 1210 1210 1210 1209 1209 1211 1214 1215 1216 1217 1217 1217 1217 1217 1218 1219 1219 1219 1219 1218 1216 1213 1204 1140 909 542 290 214 206 208 210",
+    "-546 -537 -515 -481 -445 -414 -391 -376 -371 -372 -375 -373 -361 -340 -314 -289 -265 -243 -224 -205 -181 -154 -126 -99 -76 -54 -33 -12 9 30 51 72 93 114 135 156 177 197 218 239 260 281 302 323 344 365 386 407 428 449 470 491 512 533 554 575 596 617 638 659 680 701 722 743 764 785 806 827 848 869 890 911 932 953 974 994 1015 1035 1054 1070 1084 1096 1108 1121 1136 1152 1167 1181 1195 1205 1211 1213 1214 1214 1215 1217 1216 1215 1214 1215 1217 1218 1219 1219 1219 1219 1219 1219 1218 1217 1216 1216 1215 1215 1215 1215 1214 1213 1212 1212 1211 1211 1210 1208 1208 1208 1210 1211 1211 1211 1210 1211 1213 1215 1216 1217 1218 1218 1218 1217 1218 1219 1219 1220 1220 1219 1218 1216 1214 1206 1148 927 560 297 211 200 201 203",
+    "-545 -537 -516 -484 -448 -416 -390 -375 -370 -373 -377 -374 -362 -340 -315 -292 -270 -251 -232 -209 -182 -153 -126 -103 -81 -60 -39 -18 3 23 44 65 86 107 128 149 170 191 212 233 254 275 296 317 338 359 380 401 422 443 464 485 506 527 548 569 590 611 632 653 674 695 716 737 758 779 800 821 842 863 884 904 925 946 967 988 1009 1030 1050 1068 1084 1098 1110 1122 1135 1149 1164 1179 1192 1203 1210 1213 1214 1215 1217 1218 1217 1215 1214 1215 1217 1218 1219 1220 1220 1221 1221 1220 1219 1218 1218 1217 1216 1215 1215 1215 1215 1214 1213 1212 1211 1211 1210 1209 1208 1209 1211 1212 1213 1213 1213 1214 1215 1217 1217 1218 1218 1219 1218 1218 1218 1218 1220 1221 1221 1219 1218 1217 1214 1203 1135 901 538 288 210 200 201 203",
+    "-543 -536 -517 -487 -452 -420 -394 -377 -373 -376 -379 -377 -363 -342 -319 -297 -278 -259 -237 -209 -181 -154 -130 -108 -87 -67 -46 -25 -4 17 38 59 80 101 122 143 164 185 206 227 248 269 290 311 332 353 374 395 416 437 458 479 500 521 542 563 584 605 626 647 668 689 709 730 751 772 793 814 835 856 877 898 919 940 961 982 1003 1024 1044 1064 1083 1099 1112 1124 1136 1148 1162 1176 1190 1201 1208 1212 1214 1216 1218 1220 1219 1217 1215 1216 1217 1218 1219 1220 1220 1220 1220 1220 1219 1219 1218 1217 1216 1215 1215 1214 1214 1213 1213 1212 1211 1210 1210 1209 1209 1210 1212 1213 1214 1215 1216 1216 1216 1217 1218 1218 1218 1218 1219 1219 1219 1219 1220 1221 1221 1219 1218 1217 1214 1196 1102 834 476 262 206 201 203 205",
+    "-543 -536 -519 -490 -456 -424 -400 -384 -379 -380 -383 -379 -365 -345 -324 -306 -287 -264 -237 -208 -181 -157 -135 -115 -94 -73 -52 -31 -10 11 32 53 74 95 116 137 158 179 200 221 242 263 284 305 326 347 368 389 410 431 452 473 494 515 535 556 577 598 619 640 661 682 703 724 745 766 787 808 829 850 871 892 913 934 955 976 997 1018 1039 1059 1079 1097 1113 1126 1138 1150 1162 1175 1188 1200 1207 1212 1215 1217 1219 1220 1220 1218 1217 1216 1217 1218 1219 1219 1220 1219 1219 1219 1219 1219 1218 1216 1215 1215 1215 1214 1212 1212 1212 1211 1210 1210 1210 1209 1209 1210 1211 1213 1214 1215 1217 1217 1216 1217 1218 1218 1218 1218 1218 1219 1220 1220 1220 1220 1219 1218 1218 1217 1213 1193 1087 807 452 253 205 203 205 206",
+    "-543 -538 -522 -494 -460 -429 -407 -393 -387 -387 -388 -383 -369 -351 -333 -314 -292 -265 -236 -209 -184 -163 -142 -121 -100 -79 -58 -37 -16 5 26 47 68 89 110 131 152 173 194 215 236 257 278 299 320 341 361 382 403 424 445 466 487 508 529 550 571 592 613 634 655 676 697 718 739 760 781 802 823 844 865 886 907 928 949 970 991 1012 1033 1053 1074 1094 1112 1127 1141 1152 1164 1176 1188 1199 1207 1212 1215 1217 1219 1220 1220 1218 1217 1216 1217 1217 1218 1219 1219 1219 1218 1218 1218 1218 1217 1216 1216 1215 1214 1213 1212 1212 1212 1210 1210 1211 1210 1209 1208 1209 1210 1212 1213 1214 1216 1216 1216 1216 1217 1217 1217 1217 1217 1218 1219 1219 1220 1219 1218 1218 1218 1217 1213 1193 1090 812 458 256 206 203 205 207",
+    "-544 -539 -525 -498 -464 -435 -414 -402 -395 -394 -393 -388 -376 -359 -341 -319 -293 -264 -236 -212 -190 -169 -148 -127 -106 -85 -64 -43 -22 -1 20 41 62 83 104 125 146 167 187 208 229 250 271 292 313 334 355 376 397 418 439 460 481 502 523 544 565 586 607 628 649 670 691 712 733 754 775 796 817 838 859 880 901 922 943 964 985 1006 1026 1047 1068 1089 1108 1126 1142 1155 1166 1178 1189 1200 1208 1213 1216 1218 1220 1220 1220 1218 1217 1215 1216 1216 1217 1217 1217 1217 1217 1218 1217 1216 1215 1216 1216 1215 1213 1212 1211 1211 1211 1210 1210 1210 1210 1208 1208 1208 1209 1211 1212 1213 1215 1215 1215 1215 1216 1216 1215 1215 1216 1217 1217 1218 1219 1219 1218 1217 1216 1215 1212 1192 1086 802 446 249 205 203 205 207",
+    "-544 -539 -525 -500 -468 -440 -420 -407 -401 -399 -399 -394 -384 -368 -347 -320 -291 -263 -239 -217 -196 -175 -154 -133 -112 -91 -70 -49 -28 -8 13 34 55 76 97 118 139 160 181 202 223 244 265 286 307 328 349 370 391 412 433 454 475 496 517 538 559 580 601 622 643 664 685 706 727 748 769 790 811 832 853 873 894 915 936 957 978 999 1020 1041 1062 1083 1103 1123 1141 1156 1169 1181 1192 1201 1209 1213 1216 1218 1219 1219 1219 1218 1216 1215 1214 1215 1215 1215 1215 1214 1215 1216 1216 1214 1213 1214 1215 1214 1212 1211 1210 1210 1209 1208 1209 1209 1209 1208 1207 1208 1208 1210 1211 1212 1213 1214 1214 1214 1214 1214 1214 1215 1215 1216 1217 1217 1219 1218 1217 1215 1214 1213 1210 1191 1085 799 440 245 204 203 205 207",
+    "-544 -539 -525 -500 -469 -442 -422 -409 -403 -402 -402 -400 -392 -374 -348 -319 -291 -266 -244 -223 -202 -181 -161 -140 -119 -98 -77 -56 -35 -14 7 28 49 70 91 112 133 154 175 196 217 238 259 280 301 322 343 364 385 406 427 448 469 490 511 532 553 574 595 616 637 658 679 699 720 741 762 783 804 825 846 867 888 909 930 951 972 993 1014 1035 1056 1077 1098 1118 1138 1156 1171 1183 1194 1204 1210 1213 1215 1216 1217 1217 1217 1217 1216 1215 1214 1214 1214 1215 1214 1214 1214 1214 1214 1212 1210 1212 1212 1212 1211 1210 1208 1208 1207 1207 1207 1208 1208 1207 1206 1207 1208 1209 1210 1211 1212 1212 1213 1213 1213 1213 1214 1215 1215 1216 1216 1217 1217 1217 1216 1214 1212 1211 1209 1191 1089 812 457 255 206 204 206 207",
+    "-543 -538 -524 -499 -469 -442 -421 -409 -404 -403 -405 -405 -396 -375 -346 -318 -293 -271 -250 -230 -209 -188 -167 -146 -125 -104 -83 -62 -41 -20 1 22 43 64 85 106 127 148 169 190 211 232 253 274 295 316 337 358 379 400 421 442 463 484 504 525 546 567 588 609 630 651 672 693 714 735 756 777 798 819 840 861 882 903 924 945 966 987 1008 1029 1050 1071 1092 1112 1133 1152 1170 1185 1197 1206 1211 1213 1214 1215 1215 1215 1215 1216 1215 1214 1214 1213 1213 1214 1214 1213 1213 1212 1211 1209 1208 1208 1209 1210 1210 1209 1207 1206 1206 1206 1206 1206 1206 1205 1205 1206 1208 1209 1210 1210 1210 1211 1212 1212 1212 1213 1214 1214 1214 1215 1215 1216 1216 1216 1215 1213 1211 1210 1208 1191 1097 839 493 275 211 205 206 207",
+    "-543 -538 -525 -499 -469 -441 -421 -410 -406 -405 -407 -406 -395 -373 -346 -321 -298 -278 -257 -236 -215 -194 -173 -152 -131 -110 -89 -68 -47 -26 -5 16 37 58 79 100 121 142 163 184 205 226 247 268 289 310 330 351 372 393 414 435 456 477 498 519 540 561 582 603 624 645 666 687 708 729 750 771 792 813 834 855 876 897 918 939 960 981 1002 1023 1044 1065 1086 1106 1127 1148 1167 1185 1199 1208 1212 1213 1214 1214 1214 1214 1214 1214 1214 1214 1213 1213 1212 1213 1213 1212 1211 1211 1210 1208 1206 1206 1207 1208 1208 1207 1205 1205 1205 1205 1205 1205 1205 1204 1203 1204 1206 1207 1209 1210 1210 1210 1212 1212 1211 1212 1213 1213 1213 1213 1214 1214 1215 1214 1214 1213 1211 1210 1208 1192 1105 861 520 290 215 206 207 207",
+    "-543 -538 -526 -501 -469 -441 -422 -413 -410 -408 -408 -405 -393 -372 -348 -326 -305 -284 -263 -242 -221 -200 -179 -158 -137 -116 -95 -74 -53 -32 -11 10 31 52 73 94 115 136 156 177 198 219 240 261 282 303 324 345 366 387 408 429 450 471 492 513 534 555 576 597 618 639 660 681 702 723 744 765 786 807 828 849 870 891 912 933 954 975 996 1016 1037 1058 1079 1100 1121 1142 1162 1182 1198 1209 1212 1213 1214 1215 1214 1214 1214 1214 1213 1213 1213 1213 1213 1213 1212 1211 1210 1209 1209 1207 1206 1205 1206 1206 1206 1204 1203 1203 1203 1203 1204 1204 1204 1203 1202 1202 1204 1206 1207 1209 1209 1210 1212 1211 1210 1210 1211 1211 1211 1212 1212 1213 1213 1213 1213 1213 1212 1210 1207 1189 1096 846 509 287 217 209 210 211",
+    "-543 -539 -527 -502 -470 -442 -424 -416 -413 -412 -409 -404 -393 -374 -353 -332 -311 -290 -269 -248 -227 -206 -185 -164 -143 -122 -101 -80 -59 -38 -17 3 24 45 66 87 108 129 150 171 192 213 234 255 276 297 318 339 360 381 402 423 444 465 486 507 528 549 570 591 612 633 654 675 696 717 738 759 780 801 822 843 863 884 905 926 947 968 989 1010 1031 1052 1073 1094 1115 1136 1157 1177 1195 1207 1211 1212 1214 1215 1215 1215 1215 1214 1212 1212 1213 1213 1213 1212 1211 1210 1208 1208 1207 1205 1204 1204 1204 1204 1203 1202 1201 1202 1202 1202 1202 1203 1203 1201 1200 1200 1202 1203 1205 1207 1208 1209 1211 1210 1209 1208 1208 1209 1209 1210 1211 1212 1212 1211 1211 1212 1211 1210 1206 1186 1083 823 494 287 225 221 223 225",
+    "-545 -541 -528 -503 -472 -445 -428 -420 -417 -415 -411 -406 -395 -378 -358 -338 -317 -296 -275 -254 -233 -212 -191 -170 -149 -128 -107 -86 -65 -44 -23 -2 19 40 61 81 102 123 144 165 186 207 228 249 270 291 312 333 354 375 396 417 438 459 480 501 522 543 564 585 606 627 648 669 690 711 732 753 774 795 815 836 857 878 899 920 941 962 983 1004 1025 1046 1067 1088 1109 1130 1151 1172 1191 1204 1209 1211 1212 1214 1215 1216 1215 1213 1211 1211 1212 1212 1211 1210 1209 1208 1207 1206 1205 1204 1203 1201 1201 1202 1201 1200 1200 1200 1200 1200 1201 1201 1200 1199 1198 1199 1200 1201 1202 1204 1206 1208 1209 1209 1208 1207 1207 1207 1207 1208 1209 1210 1210 1210 1210 1210 1209 1208 1205 1186 1088 841 521 310 243 239 243 246",
+    "-546 -542 -530 -507 -477 -451 -433 -424 -421 -418 -414 -408 -398 -382 -362 -341 -321 -300 -279 -258 -237 -216 -195 -174 -153 -132 -111 -90 -69 -48 -27 -6 15 36 57 78 98 119 140 161 182 203 224 245 266 287 308 329 350 371 392 413 434 455 476 497 518 538 559 580 601 622 643 664 685 706 727 748 769 790 811 832 853 874 895 916 937 958 978 999 1020 1041 1062 1083 1104 1125 1146 1167 1186 1200 1207 1209 1211 1213 1214 1215 1214 1212 1210 1210 1210 1210 1210 1208 1207 1205 1205 1205 1204 1204 1202 1200 1200 1201 1200 1199 1198 1198 1198 1199 1200 1200 1199 1197 1196 1197 1198 1199 1200 1202 1204 1205 1207 1208 1207 1206 1205 1205 1205 1206 1207 1208 1209 1208 1208 1208 1208 1207 1205 1187 1095 860 547 330 258 254 259 263",
+    "-546 -542 -532 -512 -484 -456 -438 -428 -424 -421 -416 -409 -398 -381 -360 -339 -318 -297 -276 -255 -234 -213 -193 -172 -151 -130 -109 -88 -67 -46 -25 -4 17 38 58 79 100 121 142 163 184 205 226 247 268 289 310 330 351 372 393 414 435 456 477 498 519 540 561 582 602 623 644 665 686 707 728 749 770 791 812 833 854 874 895 916 937 958 979 1000 1021 1042 1063 1084 1105 1125 1146 1167 1185 1198 1205 1208 1210 1212 1213 1213 1212 1211 1209 1208 1208 1208 1208 1207 1206 1204 1204 1204 1204 1203 1201 1199 1199 1199 1199 1197 1196 1196 1197 1197 1198 1198 1197 1196 1195 1196 1197 1197 1199 1200 1202 1203 1205 1206 1205 1205 1205 1205 1204 1205 1205 1206 1207 1207 1207 1206 1206 1206 1204 1185 1087 837 518 318 261 261 268 273",
+    "-546 -542 -533 -515 -488 -461 -441 -430 -426 -422 -416 -407 -393 -373 -351 -329 -308 -287 -266 -245 -224 -203 -182 -162 -141 -120 -99 -78 -57 -36 -15 6 27 47 68 89 110 131 152 173 194 215 236 256 277 298 319 340 361 382 403 424 445 466 486 507 528 549 570 591 612 633 654 675 695 716 737 758 779 800 821 842 863 884 904 925 946 967 988 1009 1030 1051 1072 1093 1113 1134 1155 1173 1187 1197 1203 1207 1209 1211 1213 1212 1210 1209 1208 1207 1206 1206 1206 1205 1204 1203 1202 1202 1202 1201 1199 1197 1197 1198 1198 1197 1196 1195 1195 1195 1196 1196 1196 1195 1194 1195 1196 1197 1198 1200 1201 1202 1204 1204 1203 1202 1203 1203 1204 1204 1204 1204 1205 1206 1206 1205 1204 1205 1204 1185 1085 822 488 299 259 263 271 276",
+    "-546 -542 -533 -515 -490 -464 -444 -433 -427 -423 -416 -405 -387 -364 -339 -316 -294 -273 -252 -231 -210 -189 -168 -147 -126 -105 -85 -64 -43 -22 -1 20 41 62 83 104 124 145 166 187 208 229 250 271 292 313 333 354 375 396 417 438 459 480 501 522 542 563 584 605 626 647 668 689 710 731 751 772 793 814 835 856 877 898 919 939 960 981 1002 1023 1044 1065 1086 1107 1127 1148 1166 1181 1190 1197 1202 1206 1208 1210 1211 1210 1209 1207 1206 1206 1205 1205 1204 1203 1202 1201 1200 1200 1199 1199 1197 1195 1196 1197 1197 1196 1195 1195 1194 1194 1194 1194 1194 1194 1193 1193 1195 1197 1198 1199 1200 1201 1202 1201 1200 1200 1200 1201 1202 1203 1202 1203 1204 1205 1205 1204 1203 1203 1202 1186 1096 846 509 308 260 263 271 275",
+    "-547 -543 -533 -515 -492 -467 -448 -435 -428 -424 -417 -403 -383 -356 -329 -303 -279 -258 -236 -216 -195 -174 -153 -132 -111 -90 -69 -48 -27 -7 14 35 56 77 98 119 140 161 182 202 223 244 265 286 307 328 349 370 391 411 432 453 474 495 516 537 558 579 599 620 641 662 683 704 725 746 767 788 808 829 850 871 892 913 934 955 976 997 1017 1038 1059 1080 1101 1122 1142 1160 1175 1185 1191 1196 1201 1204 1206 1208 1209 1208 1207 1206 1206 1205 1205 1204 1202 1201 1199 1199 1198 1198 1198 1198 1196 1194 1195 1196 1196 1195 1194 1193 1192 1192 1191 1192 1193 1193 1192 1192 1194 1196 1197 1198 1198 1199 1199 1198 1198 1198 1199 1199 1200 1201 1201 1202 1203 1203 1203 1203 1202 1201 1199 1184 1100 868 549 332 265 262 269 273",
+    "-549 -545 -534 -516 -493 -470 -450 -436 -429 -425 -418 -404 -381 -351 -321 -292 -266 -243 -221 -200 -179 -158 -137 -117 -96 -75 -54 -33 -12 9 30 51 71 92 113 134 155 176 197 218 239 260 280 301 322 343 364 385 406 427 448 469 489 510 531 552 573 594 615 636 657 678 698 719 740 761 782 803 824 845 866 887 907 928 949 970 991 1012 1033 1054 1075 1095 1116 1137 1155 1169 1179 1185 1189 1194 1199 1202 1204 1206 1207 1207 1206 1206 1205 1204 1203 1202 1201 1199 1197 1197 1198 1198 1198 1197 1195 1194 1194 1195 1195 1195 1194 1192 1191 1190 1190 1190 1191 1192 1191 1191 1192 1194 1196 1196 1197 1196 1196 1197 1198 1198 1198 1197 1197 1198 1199 1200 1201 1201 1202 1202 1201 1199 1197 1179 1087 853 548 335 264 260 267 272",
+    "-551 -547 -537 -518 -495 -471 -452 -438 -430 -426 -419 -405 -381 -349 -315 -284 -255 -230 -207 -185 -164 -143 -122 -101 -80 -59 -39 -18 3 24 45 66 87 108 129 150 170 191 212 233 254 275 296 317 338 359 379 400 421 442 463 484 505 526 547 567 588 609 630 651 672 693 714 735 756 776 797 818 839 860 881 902 923 944 965 985 1006 1027 1048 1069 1090 1111 1131 1149 1164 1173 1179 1184 1188 1193 1197 1200 1202 1204 1205 1206 1206 1205 1204 1202 1201 1201 1200 1198 1197 1197 1197 1197 1197 1196 1194 1192 1192 1193 1194 1194 1193 1192 1190 1189 1188 1189 1190 1190 1190 1190 1191 1193 1194 1195 1195 1195 1195 1196 1197 1198 1197 1196 1196 1197 1197 1198 1199 1200 1201 1200 1199 1198 1195 1175 1069 818 515 319 259 258 264 269",
+    "-552 -548 -537 -519 -495 -471 -452 -438 -430 -425 -419 -407 -384 -350 -313 -279 -247 -219 -193 -170 -149 -128 -107 -86 -65 -44 -23 -2 19 40 60 81 102 123 144 165 186 207 228 248 269 290 311 332 353 374 395 416 437 457 478 499 520 541 562 583 604 625 646 666 687 708 729 750 771 792 813 834 855 875 896 917 938 959 980 1001 1022 1043 1063 1084 1105 1125 1144 1158 1168 1174 1178 1183 1188 1192 1196 1199 1201 1202 1204 1205 1205 1204 1202 1201 1200 1199 1198 1196 1195 1195 1195 1195 1195 1194 1192 1191 1190 1191 1192 1193 1192 1190 1188 1187 1187 1188 1189 1189 1190 1190 1191 1192 1193 1194 1194 1193 1194 1195 1195 1196 1196 1196 1196 1196 1196 1197 1199 1200 1201 1200 1198 1197 1194 1172 1060 797 488 302 250 252 258 262",
+    "-551 -547 -536 -517 -493 -468 -447 -434 -427 -424 -419 -409 -387 -353 -314 -277 -242 -210 -182 -157 -134 -112 -91 -71 -50 -29 -8 13 34 55 76 97 118 138 159 180 201 222 243 264 285 306 327 347 368 389 410 431 452 473 494 515 536 556 577 598 619 640 661 682 703 724 744 765 786 807 828 849 870 891 912 933 953 974 995 1016 1037 1058 1079 1100 1120 1138 1153 1162 1168 1173 1177 1182 1188 1192 1195 1198 1200 1201 1202 1203 1203 1202 1201 1199 1198 1197 1196 1195 1193 1193 1193 1194 1194 1192 1191 1190 1189 1190 1191 1192 1191 1189 1187 1186 1186 1187 1189 1190 1190 1190 1191 1191 1192 1192 1192 1192 1193 1193 1193 1194 1195 1195 1194 1194 1195 1196 1198 1199 1199 1199 1198 1197 1194 1172 1059 792 476 287 239 242 250 253",
+    "-548 -544 -534 -515 -489 -463 -441 -428 -424 -422 -419 -411 -391 -356 -316 -277 -240 -205 -173 -145 -120 -98 -76 -55 -34 -13 8 28 49 70 91 112 133 154 175 196 216 237 258 279 300 321 342 363 384 405 425 446 467 488 509 530 551 572 593 614 634 655 676 697 718 739 760 781 802 823 843 864 885 906 927 948 969 990 1011 1032 1052 1073 1094 1114 1133 1147 1157 1163 1167 1172 1177 1183 1189 1193 1194 1197 1199 1199 1200 1201 1202 1201 1199 1198 1197 1196 1194 1193 1192 1191 1192 1192 1192 1191 1190 1189 1189 1190 1190 1191 1189 1187 1186 1186 1186 1187 1188 1189 1189 1190 1190 1190 1190 1190 1190 1190 1191 1192 1193 1193 1194 1195 1193 1193 1193 1195 1196 1197 1197 1197 1197 1197 1194 1170 1051 774 452 264 218 226 238 244",
+    "-546 -543 -533 -514 -488 -460 -438 -425 -421 -421 -419 -412 -393 -359 -318 -278 -240 -203 -168 -137 -109 -84 -61 -40 -19 2 23 44 65 86 106 127 148 169 190 211 232 253 274 295 315 336 357 378 399 420 441 462 483 504 524 545 566 587 608 629 650 671 692 712 733 754 775 796 817 838 859 880 901 921 942 963 984 1005 1026 1047 1068 1089 1109 1127 1142 1151 1157 1162 1167 1172 1178 1184 1190 1193 1194 1195 1197 1198 1199 1199 1199 1199 1198 1197 1196 1194 1193 1192 1191 1191 1191 1191 1191 1191 1189 1189 1189 1189 1190 1189 1188 1186 1186 1186 1186 1186 1187 1187 1188 1188 1189 1188 1188 1188 1188 1189 1190 1191 1192 1192 1193 1194 1192 1191 1191 1192 1194 1194 1194 1195 1195 1195 1192 1163 1030 734 408 224 184 199 220 231",
+    "-546 -543 -534 -516 -490 -463 -440 -426 -421 -421 -420 -413 -394 -360 -320 -279 -240 -202 -166 -131 -100 -72 -47 -25 -4 17 38 59 80 101 122 143 164 185 205 226 247 268 289 310 331 352 373 393 414 435 456 477 498 519 540 561 582 602 623 644 665 686 707 728 749 770 791 811 832 853 874 895 916 937 958 979 1000 1020 1041 1062 1083 1103 1122 1136 1146 1152 1156 1161 1167 1173 1179 1186 1191 1194 1194 1194 1195 1196 1197 1198 1197 1197 1196 1195 1194 1192 1191 1190 1191 1190 1189 1190 1191 1190 1188 1188 1189 1189 1189 1188 1187 1186 1185 1186 1186 1185 1185 1185 1186 1187 1188 1187 1186 1187 1186 1186 1188 1190 1191 1191 1192 1192 1191 1191 1191 1191 1192 1192 1193 1193 1193 1193 1189 1159 1019 715 382 188 140 159 190 209",
+    "-546 -544 -536 -518 -494 -469 -448 -432 -425 -423 -422 -414 -395 -361 -321 -279 -239 -201 -164 -128 -94 -63 -35 -11 11 33 54 74 95 116 137 158 179 200 221 242 263 283 304 325 346 367 388 409 430 451 472 492 513 534 555 576 597 618 639 660 681 701 722 743 764 785 806 827 848 869 889 910 931 952 973 994 1015 1036 1057 1077 1098 1116 1131 1140 1146 1151 1156 1161 1167 1174 1181 1187 1192 1193 1192 1192 1193 1194 1196 1197 1196 1196 1195 1194 1192 1191 1189 1189 1189 1189 1188 1189 1190 1189 1188 1187 1188 1188 1188 1187 1186 1185 1185 1185 1185 1185 1184 1184 1185 1187 1188 1187 1186 1186 1186 1185 1187 1189 1190 1189 1189 1190 1190 1190 1191 1191 1191 1191 1192 1192 1192 1191 1187 1160 1031 735 390 170 104 114 148 173",
+    "-546 -544 -537 -521 -500 -477 -457 -440 -432 -428 -425 -416 -396 -362 -321 -280 -238 -198 -162 -126 -91 -57 -26 1 26 48 69 90 111 132 153 173 194 215 236 257 278 299 320 341 361 382 403 424 445 466 487 508 529 550 570 591 612 633 654 675 696 717 738 759 779 800 821 842 863 884 905 926 947 968 988 1009 1030 1051 1072 1092 1111 1125 1135 1141 1146 1151 1156 1162 1169 1175 1182 1187 1189 1189 1190 1191 1192 1193 1194 1195 1195 1194 1193 1192 1191 1190 1189 1188 1188 1187 1187 1189 1189 1188 1187 1186 1187 1187 1187 1186 1186 1185 1185 1185 1185 1184 1184 1184 1185 1187 1187 1187 1187 1187 1186 1185 1186 1188 1188 1188 1187 1187 1188 1189 1190 1190 1191 1191 1192 1192 1191 1189 1186 1164 1046 758 399 162 83 82 106 128",
+    "-547 -545 -538 -523 -503 -482 -462 -447 -438 -434 -430 -419 -397 -362 -322 -280 -238 -197 -158 -122 -88 -54 -20 11 38 62 84 105 126 147 168 189 210 231 251 272 293 314 335 356 377 398 419 440 460 481 502 523 544 565 586 607 628 649 669 690 711 732 753 774 795 816 837 857 878 899 920 941 962 983 1004 1025 1046 1066 1087 1105 1120 1129 1135 1140 1145 1151 1157 1163 1170 1177 1181 1184 1184 1184 1187 1189 1191 1192 1193 1193 1193 1192 1191 1191 1191 1190 1188 1187 1186 1185 1186 1188 1188 1187 1186 1185 1185 1186 1186 1185 1185 1184 1184 1184 1184 1183 1183 1183 1184 1185 1186 1187 1187 1186 1185 1184 1184 1185 1186 1186 1186 1185 1186 1187 1189 1190 1191 1191 1191 1191 1189 1188 1186 1164 1052 765 396 155 75 65 75 88",
+    "-548 -546 -539 -525 -505 -484 -465 -452 -444 -439 -434 -423 -399 -363 -322 -281 -239 -197 -156 -118 -83 -50 -17 17 48 75 99 120 141 162 183 204 225 246 267 288 309 330 350 371 392 413 434 455 476 497 518 538 559 580 601 622 643 664 685 706 727 747 768 789 810 831 852 873 894 915 936 956 977 998 1019 1040 1061 1081 1100 1114 1124 1130 1135 1140 1146 1152 1158 1165 1171 1176 1178 1178 1178 1180 1184 1187 1190 1191 1191 1191 1191 1190 1189 1189 1189 1188 1187 1186 1185 1184 1185 1186 1187 1187 1186 1185 1185 1185 1184 1184 1184 1183 1182 1182 1182 1182 1182 1183 1183 1183 1184 1185 1186 1185 1184 1182 1182 1183 1184 1184 1184 1184 1184 1186 1188 1189 1190 1190 1190 1189 1187 1186 1185 1164 1051 758 383 146 70 57 58 61",
+    "-549 -547 -540 -527 -507 -485 -466 -454 -448 -443 -438 -426 -402 -365 -323 -281 -239 -197 -156 -115 -77 -44 -12 21 54 84 112 135 157 178 199 219 240 261 282 303 324 345 366 387 408 428 449 470 491 512 533 554 575 596 617 637 658 679 700 721 742 763 784 805 826 846 867 888 909 930 951 972 993 1014 1034 1055 1076 1094 1109 1118 1125 1129 1135 1140 1146 1153 1159 1166 1171 1173 1173 1172 1173 1176 1182 1186 1189 1190 1190 1190 1189 1188 1187 1187 1186 1186 1186 1185 1184 1184 1184 1185 1186 1186 1186 1185 1184 1184 1183 1183 1183 1181 1180 1180 1180 1181 1182 1182 1182 1182 1183 1184 1185 1184 1183 1182 1182 1182 1182 1183 1183 1183 1184 1185 1187 1188 1188 1188 1188 1187 1185 1185 1183 1164 1054 763 384 143 67 53 51 50",
+    "-550 -547 -541 -528 -508 -486 -468 -455 -449 -444 -439 -428 -404 -368 -325 -282 -240 -198 -156 -114 -74 -37 -4 26 58 91 121 148 171 193 214 235 256 277 298 318 339 360 381 402 423 444 465 486 506 527 548 569 590 611 632 653 674 695 715 736 757 778 799 820 841 862 883 904 924 945 966 987 1008 1029 1050 1070 1088 1103 1113 1119 1124 1129 1135 1141 1148 1154 1160 1165 1167 1167 1167 1167 1169 1174 1180 1185 1188 1189 1189 1188 1188 1187 1186 1185 1185 1185 1185 1185 1184 1183 1184 1184 1185 1185 1185 1185 1184 1183 1182 1182 1181 1180 1179 1179 1179 1180 1181 1181 1181 1181 1182 1183 1184 1183 1183 1182 1182 1182 1182 1183 1183 1184 1184 1185 1185 1185 1185 1186 1187 1186 1184 1183 1182 1165 1068 797 418 158 68 51 48 47",
+    "-550 -547 -541 -528 -509 -487 -470 -457 -450 -445 -440 -430 -407 -371 -328 -284 -241 -199 -156 -115 -73 -33 4 35 64 95 127 158 185 208 229 250 271 292 313 334 355 376 396 417 438 459 480 501 522 543 564 585 605 626 647 668 689 710 731 752 773 794 814 835 856 877 898 919 940 961 982 1002 1023 1044 1064 1083 1098 1107 1114 1119 1124 1130 1136 1142 1149 1155 1159 1161 1162 1161 1161 1163 1165 1171 1178 1184 1186 1187 1187 1187 1187 1187 1186 1185 1184 1184 1184 1184 1183 1182 1183 1184 1185 1185 1185 1184 1183 1181 1180 1180 1179 1179 1179 1179 1178 1179 1179 1180 1181 1181 1182 1182 1183 1183 1183 1182 1182 1182 1182 1183 1184 1184 1184 1184 1184 1184 1184 1185 1185 1185 1183 1182 1181 1167 1081 827 449 172 70 50 47 47",
+    "-549 -547 -541 -529 -509 -488 -472 -460 -452 -446 -442 -433 -411 -375 -332 -287 -243 -200 -157 -115 -73 -32 8 44 74 102 133 164 195 221 244 266 286 307 328 349 370 391 412 433 454 475 495 516 537 558 579 600 621 642 663 683 704 725 746 767 788 809 830 851 872 892 913 934 955 976 997 1018 1039 1059 1077 1092 1102 1108 1113 1119 1125 1131 1137 1144 1149 1154 1156 1156 1155 1155 1157 1159 1162 1168 1176 1183 1185 1186 1186 1186 1186 1186 1185 1185 1184 1183 1183 1182 1181 1181 1182 1183 1184 1185 1184 1183 1182 1180 1179 1179 1178 1178 1179 1179 1178 1178 1178 1178 1179 1180 1180 1181 1182 1182 1181 1180 1179 1180 1181 1182 1183 1184 1183 1183 1183 1182 1183 1183 1184 1183 1182 1181 1179 1168 1091 841 449 164 66 49 47 47",
+    "-548 -546 -541 -528 -509 -489 -473 -462 -454 -448 -443 -435 -415 -380 -337 -291 -247 -203 -159 -116 -74 -32 10 50 85 114 141 170 202 231 257 280 302 323 344 364 385 406 427 448 469 490 511 532 553 573 594 615 636 657 678 699 720 741 762 782 803 824 845 866 887 908 929 950 971 991 1012 1033 1053 1072 1087 1096 1103 1108 1114 1119 1125 1132 1138 1144 1148 1150 1150 1150 1150 1151 1153 1156 1159 1165 1175 1182 1185 1185 1185 1185 1185 1184 1184 1183 1183 1182 1181 1181 1180 1180 1181 1182 1183 1184 1184 1183 1181 1180 1179 1179 1178 1178 1178 1178 1177 1176 1176 1177 1178 1178 1178 1179 1180 1180 1179 1178 1178 1179 1180 1181 1182 1183 1182 1182 1182 1182 1182 1183 1183 1182 1181 1179 1178 1167 1091 831 423 139 53 44 45 47",
+    "-547 -546 -541 -528 -509 -490 -474 -463 -455 -450 -445 -437 -417 -384 -341 -296 -251 -206 -162 -118 -75 -33 10 51 91 125 154 180 208 239 268 294 317 338 359 380 401 422 443 463 484 505 526 547 568 589 610 631 651 672 693 714 735 756 777 798 819 840 860 881 902 923 944 965 986 1007 1028 1048 1066 1081 1091 1097 1103 1108 1114 1120 1127 1133 1138 1142 1144 1145 1144 1144 1145 1148 1150 1152 1156 1163 1174 1182 1184 1185 1185 1185 1185 1183 1182 1181 1181 1180 1180 1179 1179 1179 1179 1180 1181 1182 1183 1182 1181 1180 1180 1179 1178 1177 1177 1177 1176 1175 1175 1175 1176 1176 1176 1178 1179 1179 1178 1177 1177 1177 1178 1179 1180 1181 1181 1181 1182 1181 1182 1182 1182 1181 1180 1179 1177 1165 1090 838 439 146 49 38 43 46",
+    "-547 -546 -541 -528 -510 -491 -476 -465 -458 -454 -448 -438 -417 -383 -343 -300 -256 -211 -166 -121 -77 -34 9 51 92 132 166 194 219 246 276 305 330 353 374 395 416 437 458 479 500 521 541 562 583 604 625 646 667 688 709 730 750 771 792 813 834 855 876 897 918 939 959 980 1001 1022 1042 1061 1075 1085 1092 1097 1103 1109 1115 1121 1128 1133 1137 1139 1139 1138 1139 1140 1142 1144 1147 1149 1153 1162 1173 1181 1184 1184 1184 1184 1183 1181 1180 1179 1179 1179 1178 1178 1177 1177 1178 1178 1178 1180 1181 1181 1180 1179 1179 1179 1178 1177 1176 1176 1175 1175 1175 1174 1174 1174 1175 1176 1177 1178 1177 1177 1176 1176 1177 1177 1178 1180 1180 1181 1181 1180 1181 1181 1181 1180 1179 1177 1174 1164 1106 906 555 232 74 39 42 48",
+    "-546 -546 -541 -528 -510 -493 -479 -469 -463 -458 -452 -438 -414 -380 -341 -301 -259 -215 -170 -125 -80 -36 7 50 92 134 173 207 234 258 284 313 342 367 389 411 431 452 473 494 515 536 557 578 599 620 640 661 682 703 724 745 766 787 808 828 849 870 891 912 933 954 975 996 1016 1037 1055 1070 1080 1087 1092 1098 1104 1110 1116 1122 1127 1131 1133 1133 1133 1133 1134 1136 1139 1141 1143 1147 1153 1162 1173 1180 1183 1183 1183 1183 1182 1180 1179 1178 1178 1177 1176 1176 1175 1175 1176 1176 1176 1177 1178 1179 1178 1178 1178 1177 1177 1176 1175 1175 1175 1174 1174 1173 1172 1172 1173 1174 1175 1175 1175 1175 1175 1175 1176 1176 1177 1178 1178 1179 1178 1178 1179 1180 1180 1179 1177 1174 1172 1167 1133 1000 707 352 126 57 54 60",
+    "-547 -546 -540 -527 -511 -496 -484 -475 -469 -463 -454 -438 -412 -377 -338 -298 -258 -216 -174 -129 -85 -40 5 48 91 134 175 214 247 274 297 322 350 378 403 426 447 468 489 509 530 551 572 593 614 635 656 677 698 718 739 760 781 802 823 844 865 886 907 927 948 969 990 1011 1031 1050 1064 1075 1081 1087 1092 1098 1104 1111 1117 1122 1125 1127 1127 1127 1127 1128 1131 1133 1135 1137 1141 1146 1154 1164 1173 1180 1181 1181 1182 1181 1181 1179 1177 1176 1176 1175 1174 1173 1173 1173 1174 1175 1175 1175 1176 1176 1176 1176 1175 1175 1174 1174 1174 1174 1174 1173 1171 1170 1169 1169 1170 1171 1171 1173 1173 1173 1173 1174 1175 1175 1175 1175 1176 1175 1175 1175 1176 1177 1178 1176 1174 1171 1170 1167 1149 1057 805 454 213 128 109 102",
+    "-548 -546 -540 -527 -513 -500 -490 -481 -473 -466 -457 -439 -411 -375 -335 -295 -254 -214 -174 -132 -88 -44 1 45 89 132 175 216 255 288 313 336 360 388 415 440 462 483 504 525 546 567 588 608 629 650 671 692 713 734 755 776 796 817 838 859 880 901 922 943 964 985 1005 1026 1044 1059 1069 1076 1082 1087 1093 1099 1105 1111 1116 1119 1121 1121 1121 1121 1123 1125 1127 1130 1132 1135 1140 1147 1156 1165 1174 1179 1180 1180 1180 1180 1178 1177 1176 1175 1174 1173 1171 1171 1171 1172 1173 1173 1172 1172 1172 1173 1173 1173 1172 1172 1171 1171 1171 1171 1171 1169 1167 1166 1166 1166 1166 1167 1167 1168 1169 1169 1170 1171 1172 1173 1172 1171 1171 1170 1170 1170 1171 1172 1172 1170 1168 1166 1165 1163 1151 1082 877 585 380 286 230 192",
+    "-549 -547 -541 -528 -514 -502 -492 -482 -473 -465 -455 -437 -410 -373 -333 -292 -251 -211 -171 -130 -89 -47 -3 41 86 130 173 216 257 296 328 353 375 398 425 452 476 498 519 540 561 582 603 624 645 666 686 707 728 749 770 791 812 833 854 875 895 916 937 958 979 1000 1020 1039 1053 1064 1071 1076 1082 1088 1094 1100 1106 1110 1113 1115 1115 1115 1116 1117 1119 1122 1124 1126 1129 1133 1140 1148 1158 1167 1175 1178 1179 1179 1179 1177 1175 1174 1173 1172 1171 1169 1168 1167 1166 1167 1167 1167 1166 1166 1166 1167 1168 1168 1167 1166 1166 1166 1166 1166 1165 1163 1161 1160 1160 1160 1161 1161 1161 1161 1160 1161 1163 1165 1166 1166 1164 1163 1161 1160 1159 1158 1158 1159 1158 1156 1155 1154 1153 1152 1144 1096 956 750 586 473 374 307",
+    "-551 -548 -542 -530 -515 -502 -491 -480 -469 -460 -450 -435 -409 -373 -333 -291 -250 -208 -168 -127 -87 -46 -5 38 82 127 171 214 257 299 337 368 393 414 436 462 488 513 535 556 576 597 618 639 660 681 702 723 744 765 785 806 827 848 869 890 911 932 953 973 994 1015 1033 1048 1058 1065 1071 1077 1083 1089 1095 1100 1104 1107 1109 1110 1110 1110 1111 1113 1116 1118 1120 1122 1127 1133 1141 1150 1160 1169 1176 1178 1179 1178 1177 1173 1170 1169 1168 1166 1164 1162 1160 1158 1156 1156 1156 1156 1156 1156 1157 1158 1158 1158 1158 1158 1157 1157 1157 1156 1155 1153 1152 1151 1151 1151 1151 1151 1150 1150 1149 1150 1152 1153 1153 1153 1150 1148 1145 1143 1141 1139 1137 1137 1135 1133 1133 1133 1133 1132 1126 1100 1017 879 735 604 488 415",
+    "-552 -550 -544 -532 -517 -502 -488 -477 -467 -458 -448 -434 -410 -374 -333 -291 -249 -207 -166 -125 -84 -44 -3 38 80 123 168 212 255 298 340 378 409 433 453 474 499 525 549 571 592 613 634 654 675 696 717 738 759 780 801 822 843 863 884 905 926 947 968 989 1009 1028 1042 1053 1060 1066 1072 1077 1083 1089 1095 1099 1101 1103 1104 1104 1104 1105 1108 1111 1113 1114 1116 1120 1126 1134 1142 1151 1161 1171 1177 1179 1178 1176 1173 1167 1162 1160 1158 1156 1154 1152 1150 1147 1145 1145 1146 1146 1147 1148 1149 1149 1149 1149 1150 1149 1148 1147 1147 1146 1145 1145 1144 1144 1143 1142 1141 1141 1141 1141 1140 1140 1140 1140 1140 1139 1136 1133 1131 1128 1125 1122 1119 1117 1115 1113 1112 1113 1113 1111 1107 1093 1046 949 819 688 578 513",
+    "-553 -551 -545 -534 -519 -503 -489 -478 -469 -461 -452 -437 -411 -375 -334 -292 -249 -207 -166 -124 -82 -41 -1 40 81 122 165 208 253 296 339 381 418 449 473 492 513 537 562 586 607 628 649 670 691 712 733 753 774 795 816 837 858 879 900 921 941 962 983 1003 1022 1037 1047 1055 1061 1066 1072 1078 1084 1089 1093 1095 1097 1098 1098 1099 1100 1102 1105 1107 1108 1110 1114 1119 1126 1134 1143 1153 1163 1173 1179 1179 1177 1175 1169 1160 1152 1148 1146 1144 1143 1141 1139 1137 1136 1138 1140 1142 1144 1145 1145 1145 1145 1145 1146 1145 1143 1141 1141 1141 1141 1141 1140 1139 1139 1138 1137 1137 1137 1136 1135 1134 1134 1133 1132 1130 1127 1124 1121 1119 1117 1113 1108 1105 1102 1101 1100 1100 1099 1097 1093 1084 1054 984 877 761 661 598",
+    "-554 -551 -545 -535 -520 -506 -494 -484 -476 -468 -457 -440 -413 -375 -334 -291 -249 -207 -165 -124 -82 -40 1 42 83 124 165 207 250 294 337 380 422 459 490 513 531 552 575 599 622 644 664 685 706 727 748 769 790 811 831 852 873 894 915 936 957 978 998 1017 1031 1042 1049 1055 1061 1067 1073 1079 1084 1087 1089 1091 1092 1092 1093 1094 1097 1099 1102 1103 1104 1107 1112 1119 1126 1135 1143 1153 1163 1173 1179 1179 1177 1173 1166 1154 1143 1137 1134 1132 1131 1129 1127 1127 1129 1133 1137 1141 1144 1145 1144 1142 1142 1144 1145 1144 1142 1140 1139 1139 1140 1139 1137 1136 1137 1137 1137 1136 1136 1135 1134 1132 1130 1128 1126 1124 1121 1117 1113 1112 1111 1105 1098 1093 1090 1088 1087 1088 1089 1087 1082 1072 1049 1001 923 827 731 665",
+    "-554 -551 -545 -535 -522 -510 -501 -493 -485 -476 -463 -442 -413 -376 -334 -291 -248 -206 -164 -122 -81 -40 2 43 85 126 167 208 249 291 335 378 421 463 500 530 553 571 591 613 636 659 680 701 721 742 763 784 805 826 847 868 889 910 930 951 972 992 1011 1026 1037 1044 1050 1056 1062 1068 1073 1078 1081 1083 1085 1086 1086 1087 1088 1091 1094 1096 1097 1098 1101 1105 1112 1118 1126 1134 1142 1152 1164 1174 1179 1179 1176 1173 1165 1152 1140 1132 1126 1122 1119 1117 1116 1116 1120 1126 1133 1140 1145 1146 1141 1138 1139 1142 1143 1142 1142 1142 1140 1140 1140 1139 1137 1136 1138 1140 1140 1138 1135 1135 1134 1131 1128 1125 1124 1122 1119 1114 1110 1109 1105 1096 1084 1075 1069 1066 1067 1069 1072 1072 1066 1054 1033 999 946 871 784 718",
+    "-555 -551 -545 -536 -524 -514 -507 -501 -495 -485 -468 -444 -414 -376 -334 -290 -247 -204 -162 -120 -79 -38 4 44 86 127 168 209 250 292 333 376 419 462 504 541 571 593 611 630 651 673 695 716 737 758 779 799 820 841 862 883 904 925 946 967 987 1005 1021 1031 1039 1045 1051 1056 1062 1068 1072 1076 1077 1079 1080 1081 1081 1083 1085 1088 1090 1091 1092 1094 1098 1104 1111 1118 1124 1132 1141 1152 1165 1176 1180 1179 1177 1173 1165 1153 1141 1131 1122 1113 1106 1102 1101 1103 1110 1120 1130 1140 1145 1144 1138 1134 1135 1139 1139 1139 1142 1144 1143 1142 1142 1142 1141 1142 1146 1148 1147 1142 1135 1133 1132 1130 1127 1126 1127 1128 1126 1122 1117 1112 1103 1089 1072 1057 1046 1041 1040 1044 1047 1045 1039 1027 1008 983 947 893 822 765",
+    "-554 -551 -545 -535 -524 -517 -512 -508 -502 -492 -473 -446 -415 -377 -334 -291 -247 -204 -160 -117 -75 -33 8 48 89 129 170 211 252 293 334 376 418 461 504 545 582 611 633 651 669 689 710 732 752 773 794 815 836 857 878 898 919 940 961 981 1000 1015 1026 1033 1040 1045 1051 1057 1062 1067 1070 1071 1073 1074 1075 1076 1077 1080 1082 1085 1085 1085 1087 1091 1096 1103 1109 1115 1121 1129 1140 1152 1165 1177 1181 1180 1178 1174 1167 1156 1143 1131 1117 1103 1091 1084 1082 1087 1099 1114 1127 1137 1143 1141 1134 1129 1130 1132 1132 1133 1137 1142 1142 1142 1144 1146 1148 1151 1155 1158 1155 1145 1134 1129 1127 1126 1125 1127 1131 1134 1134 1131 1125 1116 1103 1085 1064 1044 1026 1015 1012 1015 1017 1013 1006 996 981 960 932 893 844 802",
+    "-553 -551 -545 -534 -524 -518 -514 -511 -506 -495 -475 -448 -416 -378 -336 -292 -248 -204 -161 -117 -74 -31 12 53 94 134 174 214 255 295 336 377 418 460 502 545 586 623 652 673 690 707 726 747 768 789 809 830 851 872 893 914 935 955 976 994 1010 1021 1028 1034 1040 1046 1052 1057 1061 1064 1065 1067 1068 1069 1070 1071 1074 1077 1079 1079 1079 1081 1084 1089 1094 1100 1105 1110 1117 1127 1137 1149 1163 1177 1182 1181 1179 1175 1169 1158 1145 1131 1114 1093 1076 1064 1062 1070 1087 1105 1121 1132 1137 1137 1130 1125 1124 1124 1123 1124 1128 1132 1135 1138 1141 1145 1148 1153 1157 1159 1156 1145 1132 1124 1121 1121 1122 1125 1130 1133 1134 1132 1126 1115 1100 1080 1057 1033 1010 993 986 988 992 988 979 967 953 933 908 878 844 818",
+    "-553 -551 -544 -534 -524 -518 -515 -511 -506 -495 -476 -450 -418 -380 -337 -294 -250 -206 -162 -118 -74 -30 13 56 99 140 181 221 261 300 340 380 420 461 502 544 586 627 664 692 713 730 746 764 784 804 825 846 866 887 908 929 950 970 989 1004 1015 1023 1029 1035 1041 1046 1051 1055 1058 1059 1061 1062 1063 1064 1066 1068 1071 1073 1073 1073 1074 1077 1081 1086 1091 1095 1099 1105 1113 1122 1130 1142 1160 1177 1183 1181 1178 1175 1170 1160 1147 1132 1111 1085 1061 1044 1040 1050 1071 1093 1111 1123 1131 1133 1127 1120 1117 1114 1112 1113 1116 1121 1125 1128 1130 1133 1138 1143 1148 1151 1149 1140 1128 1119 1116 1116 1118 1121 1124 1126 1126 1123 1116 1106 1091 1071 1048 1023 998 976 966 967 972 970 959 943 925 905 882 855 827 808",
+    "-553 -551 -545 -535 -524 -518 -514 -510 -504 -494 -476 -451 -420 -381 -339 -295 -252 -208 -164 -120 -76 -32 12 56 100 143 186 228 268 308 348 387 426 465 505 546 587 628 668 704 733 754 770 785 802 821 841 861 882 903 924 944 965 983 999 1010 1018 1024 1030 1035 1041 1046 1049 1052 1053 1054 1056 1057 1058 1060 1063 1065 1067 1067 1066 1067 1070 1074 1078 1082 1084 1087 1092 1098 1105 1110 1118 1134 1157 1177 1183 1181 1178 1175 1170 1160 1146 1128 1106 1078 1048 1025 1015 1025 1049 1075 1095 1111 1123 1126 1121 1113 1107 1103 1101 1102 1105 1109 1112 1114 1114 1116 1120 1126 1131 1135 1135 1129 1119 1111 1109 1111 1113 1114 1114 1114 1112 1108 1100 1090 1077 1058 1037 1013 988 966 953 951 954 951 939 921 901 880 855 828 801 783",
+    "-554 -552 -546 -536 -525 -517 -512 -507 -501 -490 -475 -451 -420 -382 -340 -296 -253 -209 -166 -122 -79 -35 9 54 98 142 186 230 273 315 356 396 435 474 512 551 590 630 671 710 746 774 794 809 824 840 858 878 898 918 939 959 978 993 1005 1012 1019 1024 1030 1036 1040 1043 1046 1047 1048 1049 1051 1052 1054 1057 1060 1061 1061 1060 1060 1063 1066 1070 1072 1074 1075 1078 1083 1086 1089 1092 1103 1123 1148 1169 1178 1178 1175 1172 1165 1153 1137 1117 1095 1067 1036 1007 993 1001 1025 1053 1077 1094 1108 1113 1109 1101 1096 1092 1090 1091 1093 1096 1097 1097 1096 1096 1099 1104 1109 1113 1113 1110 1103 1098 1098 1100 1100 1099 1098 1097 1095 1089 1081 1073 1062 1046 1027 1003 979 958 945 938 935 927 913 896 877 855 829 800 773 755",
+    "-554 -552 -548 -538 -525 -516 -509 -503 -497 -488 -474 -451 -420 -382 -340 -297 -254 -210 -167 -124 -80 -37 7 51 95 139 184 228 272 316 360 402 443 483 523 561 599 637 676 715 753 787 815 834 849 863 878 896 914 934 954 972 988 999 1007 1013 1019 1025 1030 1034 1038 1040 1041 1042 1043 1045 1046 1048 1051 1054 1055 1055 1053 1053 1055 1058 1061 1063 1063 1063 1064 1066 1068 1067 1067 1072 1084 1102 1126 1148 1160 1162 1161 1157 1146 1128 1109 1089 1069 1047 1020 991 975 982 1007 1035 1057 1074 1089 1095 1092 1087 1083 1080 1079 1078 1078 1080 1080 1079 1077 1076 1076 1080 1084 1087 1087 1085 1081 1078 1078 1078 1077 1075 1074 1075 1074 1069 1063 1056 1047 1034 1015 992 968 949 935 923 913 900 884 867 848 826 799 769 742 724",
+    "-555 -554 -549 -539 -526 -515 -506 -499 -493 -486 -473 -451 -420 -382 -340 -297 -254 -211 -168 -124 -81 -38 6 49 93 137 181 225 269 314 358 402 446 489 531 571 610 649 687 724 762 798 831 856 874 888 902 916 932 949 967 982 993 1001 1007 1013 1019 1024 1028 1031 1033 1034 1035 1036 1038 1039 1041 1044 1047 1048 1047 1046 1045 1046 1049 1052 1053 1051 1049 1048 1048 1048 1046 1044 1042 1046 1055 1070 1090 1110 1121 1123 1123 1119 1104 1080 1056 1037 1024 1013 998 975 960 967 993 1019 1038 1053 1066 1072 1072 1070 1067 1064 1063 1061 1059 1059 1059 1057 1055 1053 1052 1053 1055 1056 1056 1054 1052 1050 1050 1049 1047 1044 1043 1044 1046 1044 1040 1034 1026 1014 997 975 952 932 916 902 887 871 852 833 813 790 764 736 709 691",
+    "-558 -556 -551 -541 -528 -516 -505 -497 -491 -485 -473 -452 -422 -384 -341 -298 -254 -211 -168 -125 -82 -38 5 48 92 135 179 222 266 310 354 399 444 488 532 575 618 659 698 737 774 811 845 873 894 908 921 934 946 960 973 984 992 998 1004 1009 1014 1019 1021 1023 1024 1024 1025 1027 1028 1029 1031 1033 1035 1035 1034 1032 1033 1035 1037 1038 1037 1033 1031 1029 1028 1026 1023 1019 1017 1018 1022 1031 1044 1056 1061 1062 1062 1060 1046 1022 997 980 976 977 973 959 949 958 981 1003 1018 1030 1039 1045 1046 1046 1043 1040 1037 1033 1031 1029 1028 1026 1023 1021 1019 1018 1017 1017 1016 1014 1012 1012 1011 1011 1009 1006 1003 1004 1007 1008 1005 1000 993 982 968 948 926 906 889 874 858 839 818 795 773 751 726 701 676 658",
+    "-560 -557 -552 -543 -531 -518 -508 -500 -493 -487 -475 -455 -426 -388 -345 -301 -257 -213 -170 -126 -82 -39 4 47 91 134 177 221 264 308 352 396 440 484 529 574 618 662 705 746 786 823 857 883 900 913 925 935 946 956 966 974 980 985 990 994 998 1002 1004 1005 1004 1004 1005 1007 1008 1009 1010 1010 1011 1011 1010 1010 1011 1012 1013 1013 1011 1008 1006 1005 1003 1000 997 995 993 991 991 994 997 1001 1002 1001 1001 999 989 971 951 939 940 948 951 945 941 950 967 984 995 1002 1007 1009 1011 1010 1007 1002 998 993 989 986 984 981 978 975 972 970 967 965 964 963 963 963 962 962 961 959 956 956 957 957 956 953 947 938 926 911 892 874 857 842 824 803 780 756 733 710 688 666 643 626",
+    "-559 -557 -552 -543 -532 -522 -514 -506 -499 -491 -478 -458 -429 -393 -351 -308 -264 -220 -175 -130 -86 -42 2 46 90 133 177 220 263 307 350 394 437 481 525 570 614 659 704 747 789 826 856 876 888 896 905 913 923 931 939 946 951 956 960 963 966 969 972 972 970 970 972 973 974 974 975 975 976 977 977 976 976 977 977 977 976 973 971 970 969 966 964 962 960 958 956 955 954 953 953 953 953 951 945 934 921 913 916 924 929 928 928 936 947 957 964 966 966 966 966 963 959 953 948 942 936 931 927 924 921 918 915 911 908 906 905 906 906 906 906 906 906 904 902 900 898 898 898 896 892 886 876 864 850 835 821 805 786 764 740 717 694 672 651 629 608 593",
+    "-557 -556 -552 -544 -535 -527 -520 -514 -505 -494 -479 -456 -428 -393 -354 -314 -272 -228 -184 -139 -94 -49 -3 42 86 130 175 218 262 306 349 392 436 479 523 567 611 655 699 742 782 814 837 850 857 862 868 874 882 889 896 902 907 911 915 918 920 922 924 925 925 925 927 928 928 928 929 929 931 933 934 933 933 933 934 933 932 929 928 927 925 923 921 919 917 915 913 912 909 908 908 909 910 909 906 901 894 888 889 894 899 901 902 907 913 918 921 920 918 915 912 908 902 896 890 883 875 869 865 861 858 855 852 849 846 845 846 847 847 847 847 847 846 845 841 838 835 836 837 836 833 828 822 813 803 791 778 762 743 722 700 679 657 635 614 592 572 557",
+    "-556 -556 -553 -546 -538 -531 -526 -518 -508 -493 -475 -452 -422 -387 -350 -312 -274 -234 -192 -149 -105 -60 -14 32 78 123 169 214 258 303 347 391 434 478 522 565 609 652 694 733 766 789 803 810 814 818 822 827 831 836 842 848 853 857 860 862 864 866 868 871 872 873 874 875 876 876 876 877 879 882 883 883 883 884 884 884 882 879 878 877 875 873 871 869 868 866 865 863 862 860 860 862 864 865 865 862 858 853 852 854 857 859 861 862 865 867 867 865 862 857 853 848 842 836 829 821 813 807 802 799 795 792 789 787 785 786 786 787 787 787 788 788 786 783 779 774 771 772 774 773 772 770 766 760 752 742 731 716 699 679 660 640 619 598 576 554 533 520",
+    "-558 -557 -553 -547 -540 -534 -528 -518 -505 -488 -469 -447 -417 -380 -341 -304 -268 -232 -194 -154 -113 -70 -26 19 65 111 157 204 250 295 341 386 431 475 519 563 606 648 685 716 740 754 762 765 767 769 771 773 776 779 784 790 794 798 801 804 806 809 811 814 816 817 819 819 820 820 821 822 824 827 828 829 830 831 831 830 828 826 824 824 822 821 819 818 816 814 813 812 811 811 811 811 814 816 816 815 811 805 803 802 804 806 806 806 806 806 806 805 801 796 791 786 781 775 768 760 753 746 741 737 734 730 727 726 726 726 727 726 726 726 727 727 725 721 715 710 708 708 710 710 711 711 710 706 699 691 682 670 654 637 619 600 580 558 536 513 494 482",
+    "-561 -559 -554 -548 -542 -536 -529 -518 -503 -485 -467 -447 -417 -375 -331 -293 -257 -223 -188 -152 -114 -75 -34 9 53 98 144 190 236 283 329 376 422 467 513 558 600 637 667 688 703 712 716 717 717 716 716 717 719 722 726 731 736 739 742 745 749 752 754 756 757 759 760 761 761 762 763 764 766 769 771 773 775 776 775 773 771 770 770 769 768 767 766 764 762 760 758 757 758 758 757 757 758 759 759 758 754 748 744 743 744 745 743 741 741 742 743 741 737 732 726 722 718 713 706 698 691 686 681 676 673 670 667 666 667 667 667 665 665 665 666 665 662 658 652 647 644 643 643 645 648 650 651 649 645 640 633 622 609 593 577 559 539 517 495 473 454 443",
+    "-562 -560 -555 -551 -546 -541 -533 -521 -507 -490 -475 -455 -422 -374 -324 -281 -244 -210 -176 -142 -107 -71 -34 5 46 88 132 177 222 268 315 362 408 455 501 546 585 616 635 649 658 664 666 666 664 661 659 660 662 665 668 672 676 680 683 686 690 694 696 698 698 699 699 700 701 702 704 705 706 709 712 714 715 715 715 713 712 713 713 713 712 710 708 706 704 703 702 701 701 700 699 699 698 696 695 694 689 684 680 679 679 679 677 675 674 676 677 675 671 666 662 658 655 650 642 634 628 624 619 615 612 610 609 607 608 608 606 605 605 605 604 601 598 593 588 582 578 575 575 577 582 587 590 591 591 589 583 573 562 549 534 517 497 476 454 433 415 404",
+    "-562 -560 -557 -554 -551 -546 -537 -526 -513 -500 -486 -467 -430 -376 -320 -271 -230 -195 -162 -129 -95 -61 -27 9 46 85 125 167 211 255 301 347 393 440 485 526 560 582 593 601 607 611 612 611 608 603 601 601 604 607 609 612 616 620 622 626 630 633 635 637 637 635 635 636 638 640 641 642 644 647 649 650 650 650 650 650 651 652 654 653 652 649 646 644 643 644 644 643 641 639 638 636 633 630 628 624 619 615 613 612 611 610 609 608 608 609 609 607 605 601 598 595 591 586 579 571 565 559 555 553 552 551 549 548 548 547 546 545 545 545 543 538 532 527 521 515 510 507 506 508 515 523 528 533 536 537 533 524 514 503 489 473 455 435 414 394 377 367",
+    "-562 -560 -557 -555 -553 -548 -539 -528 -516 -505 -494 -477 -439 -378 -315 -262 -217 -179 -146 -114 -82 -48 -15 19 54 89 126 164 204 246 290 334 379 424 465 500 524 538 544 547 550 553 553 551 548 544 542 543 545 548 550 553 556 557 559 562 565 568 570 572 572 571 570 572 574 575 576 578 580 582 584 584 584 584 585 585 587 589 591 590 588 584 581 578 579 581 581 580 577 574 572 570 566 562 558 553 547 544 543 543 542 541 541 542 542 542 542 542 540 537 534 532 528 523 517 510 503 496 491 491 492 491 489 488 487 486 486 486 486 485 481 476 469 462 454 448 444 440 438 442 450 459 468 475 482 485 482 476 467 457 444 429 413 394 375 356 340 329",
+    "-561 -559 -557 -555 -552 -546 -538 -528 -517 -507 -495 -480 -444 -378 -306 -248 -202 -162 -128 -97 -67 -35 -1 32 66 100 134 170 206 244 284 325 366 406 439 464 479 486 488 489 491 491 489 487 485 483 482 484 486 488 489 492 493 493 493 495 498 500 503 505 506 506 506 507 509 510 511 513 515 516 517 517 518 519 521 521 522 524 525 524 520 517 513 511 512 514 515 513 510 507 504 500 496 492 487 481 476 473 472 471 472 474 476 477 477 477 478 479 477 473 470 469 466 461 455 448 441 433 428 429 431 431 429 428 427 427 426 425 425 424 421 415 408 400 392 386 382 377 375 379 388 399 409 419 427 432 432 427 420 411 399 385 370 354 337 320 305 294",
+    "-559 -557 -555 -553 -550 -544 -536 -528 -518 -508 -496 -480 -445 -375 -294 -227 -178 -140 -107 -76 -48 -19 13 46 79 113 147 180 214 249 284 318 352 382 404 419 427 429 429 429 429 427 424 421 420 420 421 423 425 426 428 429 429 427 426 428 430 432 435 438 440 441 441 440 440 441 444 447 449 450 451 452 454 455 457 457 457 458 458 455 450 447 444 442 443 445 445 444 441 438 435 430 426 422 417 411 406 403 402 402 404 408 410 412 413 414 415 415 412 408 407 406 403 399 393 387 380 372 368 368 370 370 370 369 369 368 366 366 365 365 363 357 349 341 333 328 324 320 319 324 333 344 355 365 373 378 379 377 372 365 354 342 328 315 301 286 273 264",
+    "-558 -555 -553 -551 -548 -543 -536 -528 -519 -508 -495 -478 -439 -366 -280 -202 -144 -106 -77 -50 -24 1 29 60 93 126 159 192 224 254 281 305 327 346 360 367 369 370 368 366 363 360 356 354 354 356 358 360 361 363 363 364 363 361 360 361 363 364 367 370 372 373 371 369 369 371 375 379 382 383 385 388 390 392 392 391 390 390 388 384 380 378 376 374 374 375 375 374 373 370 366 360 356 353 349 344 340 338 337 337 339 342 344 347 349 351 352 351 347 344 343 343 342 338 332 326 321 315 311 310 311 311 311 312 311 309 308 307 308 308 306 301 293 286 279 274 271 269 270 275 284 294 304 313 320 324 325 325 324 319 310 301 290 279 267 255 245 238",
+    "-557 -555 -552 -550 -548 -544 -537 -528 -518 -507 -494 -474 -429 -347 -254 -171 -106 -61 -33 -12 8 29 50 76 106 138 169 197 222 243 260 274 287 298 306 308 307 306 304 300 295 291 289 287 287 289 292 295 297 297 297 298 297 295 293 293 294 294 296 299 301 299 296 295 296 299 303 307 312 315 319 322 325 326 325 323 321 319 316 314 313 312 310 309 308 309 308 307 306 303 298 292 289 287 284 280 278 276 276 275 275 276 279 283 287 290 291 289 285 282 281 282 281 278 273 268 264 259 256 255 255 255 255 255 254 252 251 252 254 254 253 248 242 236 232 227 225 225 227 231 238 247 255 264 270 273 275 276 277 274 268 261 253 244 235 227 220 216",
+    "-557 -555 -552 -550 -548 -544 -537 -527 -517 -506 -493 -471 -419 -325 -218 -128 -60 -11 19 37 50 63 77 95 117 141 164 183 198 209 217 225 234 241 245 244 241 239 235 230 225 223 222 221 221 223 226 230 231 231 230 230 230 227 225 224 223 222 222 225 225 223 220 221 224 227 230 235 240 245 250 255 259 259 256 253 251 248 247 248 249 249 248 246 246 246 246 245 243 238 233 227 224 222 220 218 216 215 214 212 211 213 218 223 227 230 231 229 226 224 223 223 222 220 217 213 210 207 204 202 202 201 200 199 198 197 198 201 203 205 204 201 196 193 190 187 186 186 188 192 197 205 212 219 224 228 230 232 233 232 229 225 219 213 208 203 199 197",
+    "-558 -556 -554 -552 -550 -545 -538 -528 -518 -507 -494 -470 -413 -310 -189 -84 -12 33 62 78 85 91 96 104 114 126 137 145 153 159 164 170 175 180 181 179 175 171 166 161 157 155 156 156 156 159 163 166 166 164 163 162 160 157 154 152 151 149 150 151 152 150 150 151 155 159 163 167 172 177 182 187 191 190 187 184 181 181 182 184 186 186 185 185 186 186 186 185 182 176 170 165 161 159 158 156 155 155 153 151 151 154 160 165 169 172 173 172 171 170 169 167 166 166 165 164 161 158 156 154 154 152 150 147 146 146 150 153 157 159 160 158 155 154 153 152 151 152 153 157 162 169 176 181 184 187 190 193 195 195 193 190 187 185 183 182 180 180",
+    "-560 -558 -555 -553 -551 -547 -539 -530 -520 -510 -495 -468 -407 -301 -174 -62 11 49 72 86 91 91 90 90 91 93 94 96 100 106 110 113 115 117 117 114 109 105 99 93 90 89 90 91 92 96 100 103 101 99 96 94 90 86 83 80 79 79 80 82 84 84 85 86 89 94 98 102 106 110 114 119 122 122 119 114 113 114 117 120 122 122 122 124 126 126 126 125 122 116 110 105 101 98 97 97 97 97 96 95 96 100 106 111 114 116 118 119 119 120 119 117 117 118 119 119 117 115 113 112 110 107 103 101 100 102 106 110 115 118 120 120 119 118 119 119 119 120 122 125 131 137 142 146 149 153 156 158 159 160 160 159 158 158 159 160 160 160",
+    "-561 -558 -555 -554 -552 -548 -541 -533 -524 -512 -494 -462 -397 -292 -169 -65 0 32 51 62 67 67 63 58 53 49 46 45 48 52 55 56 55 55 53 49 43 38 33 27 23 22 23 24 27 32 37 38 36 33 30 26 22 18 15 13 13 14 15 18 20 22 22 22 24 27 32 36 40 43 47 51 54 55 52 48 48 51 54 57 58 59 61 63 65 66 66 66 63 58 52 47 44 41 41 42 43 44 44 45 47 51 57 63 66 69 71 73 75 75 75 73 74 76 78 78 77 77 76 75 72 68 65 63 63 65 70 75 79 83 85 87 87 86 87 89 90 91 93 96 100 104 108 112 116 120 123 124 125 127 128 130 131 133 135 137 139 140",
+    "-561 -558 -555 -553 -553 -549 -543 -536 -526 -511 -485 -442 -372 -275 -169 -84 -33 -6 10 21 28 28 22 14 6 -2 -7 -9 -5 -2 0 -1 -2 -5 -10 -16 -22 -28 -34 -40 -44 -46 -46 -44 -40 -35 -30 -28 -29 -32 -36 -41 -44 -46 -48 -49 -49 -47 -45 -42 -40 -40 -40 -41 -41 -38 -34 -30 -27 -23 -19 -14 -12 -12 -13 -14 -14 -11 -7 -4 -3 -1 2 4 6 8 10 10 8 3 -2 -6 -8 -9 -9 -7 -6 -3 0 2 5 10 16 23 27 31 34 36 38 39 39 37 38 40 41 42 43 44 44 44 42 39 36 35 36 39 43 48 52 55 57 58 58 58 59 61 62 64 66 68 71 73 75 80 85 88 90 91 92 95 99 103 106 109 113 117 120 121",
+    "-560 -557 -554 -553 -553 -551 -546 -539 -526 -503 -464 -407 -335 -253 -174 -114 -78 -57 -41 -29 -21 -21 -28 -38 -48 -58 -65 -65 -60 -56 -55 -56 -59 -63 -71 -78 -84 -91 -99 -106 -111 -114 -114 -113 -110 -104 -98 -95 -95 -97 -101 -106 -107 -108 -109 -109 -108 -106 -103 -102 -101 -102 -103 -103 -102 -100 -96 -93 -90 -86 -80 -75 -73 -73 -72 -71 -70 -68 -65 -61 -58 -55 -52 -49 -47 -45 -42 -41 -42 -45 -49 -52 -53 -53 -51 -49 -46 -42 -37 -33 -28 -22 -15 -8 -2 3 6 8 9 11 10 9 9 11 11 12 14 17 18 18 19 18 16 15 17 20 23 27 30 33 33 33 33 33 34 36 39 42 45 47 48 49 50 54 58 60 61 61 63 68 73 78 83 88 92 98 102 104",
+    "-559 -556 -554 -554 -555 -554 -549 -540 -521 -486 -432 -367 -302 -241 -191 -155 -130 -112 -97 -83 -74 -74 -82 -92 -102 -112 -119 -119 -114 -109 -108 -110 -114 -121 -129 -137 -143 -151 -160 -168 -175 -178 -179 -178 -176 -171 -166 -161 -159 -161 -165 -168 -169 -169 -170 -170 -169 -166 -163 -162 -162 -163 -164 -162 -159 -156 -153 -150 -147 -141 -135 -129 -126 -125 -123 -120 -118 -115 -113 -109 -104 -100 -96 -93 -91 -89 -87 -85 -85 -86 -88 -89 -89 -87 -85 -81 -77 -72 -66 -60 -53 -47 -40 -33 -26 -20 -17 -15 -13 -12 -13 -15 -15 -13 -12 -11 -9 -5 -3 -1 1 2 2 1 3 5 8 10 12 13 12 12 11 11 13 16 21 27 33 37 38 38 37 37 39 40 40 40 42 47 52 58 64 69 75 81 87 91",
+    "-558 -556 -554 -554 -556 -556 -549 -535 -507 -460 -400 -340 -290 -251 -222 -201 -183 -167 -152 -138 -130 -130 -136 -143 -151 -160 -166 -166 -162 -159 -158 -161 -167 -174 -182 -189 -197 -205 -214 -223 -230 -235 -238 -237 -235 -232 -228 -224 -221 -221 -224 -227 -228 -228 -229 -229 -228 -224 -221 -219 -218 -217 -216 -212 -207 -203 -200 -198 -194 -188 -182 -176 -172 -169 -164 -160 -157 -153 -150 -146 -140 -134 -128 -125 -124 -124 -123 -121 -120 -119 -118 -118 -116 -113 -109 -104 -99 -93 -87 -80 -74 -67 -61 -54 -47 -41 -36 -34 -32 -31 -32 -34 -35 -33 -31 -29 -27 -23 -19 -15 -12 -10 -9 -9 -8 -7 -5 -3 -3 -4 -5 -5 -5 -5 -3 2 9 20 30 37 39 38 33 30 28 28 28 29 31 34 39 45 50 55 61 68 75 80",
+    "-558 -556 -554 -554 -554 -552 -541 -518 -482 -434 -381 -336 -303 -279 -261 -246 -232 -218 -204 -192 -185 -184 -186 -190 -194 -199 -204 -204 -203 -202 -204 -208 -214 -222 -229 -235 -243 -252 -261 -268 -275 -282 -286 -287 -285 -283 -281 -278 -275 -273 -274 -276 -278 -280 -281 -280 -277 -274 -270 -266 -262 -259 -255 -249 -243 -238 -235 -234 -230 -226 -220 -215 -210 -204 -198 -193 -188 -183 -178 -173 -166 -159 -153 -149 -149 -150 -149 -148 -147 -144 -141 -138 -136 -132 -127 -121 -114 -108 -102 -96 -90 -83 -77 -71 -65 -58 -54 -51 -48 -46 -47 -49 -50 -49 -47 -44 -42 -38 -33 -28 -24 -21 -19 -18 -19 -19 -16 -14 -14 -17 -18 -17 -16 -15 -11 -5 4 18 32 41 45 42 35 27 24 23 24 25 27 30 34 39 42 45 51 59 67 72",
+    "-559 -557 -555 -553 -551 -544 -525 -494 -456 -415 -378 -349 -327 -310 -297 -286 -275 -264 -253 -243 -236 -234 -233 -233 -234 -236 -238 -238 -239 -240 -243 -249 -256 -264 -270 -275 -282 -291 -299 -306 -312 -318 -323 -324 -324 -323 -323 -321 -317 -315 -315 -316 -317 -319 -320 -319 -316 -312 -308 -302 -295 -289 -282 -275 -269 -264 -261 -259 -257 -252 -247 -242 -237 -231 -225 -218 -211 -206 -200 -194 -187 -179 -173 -169 -169 -170 -169 -167 -165 -162 -158 -154 -151 -146 -141 -134 -126 -119 -113 -108 -102 -97 -91 -85 -79 -73 -69 -65 -60 -57 -56 -58 -60 -62 -61 -58 -55 -51 -46 -41 -37 -34 -31 -30 -30 -30 -27 -24 -24 -25 -25 -24 -23 -20 -15 -8 1 15 29 39 44 41 33 26 22 23 26 28 30 32 35 37 39 41 46 54 61 66",
+    "-562 -560 -557 -555 -552 -540 -514 -477 -442 -410 -384 -364 -348 -337 -328 -321 -313 -304 -295 -287 -281 -278 -276 -274 -272 -272 -271 -271 -272 -275 -278 -285 -293 -299 -304 -307 -312 -320 -328 -336 -343 -347 -350 -351 -352 -353 -352 -350 -347 -345 -344 -344 -346 -347 -348 -346 -343 -339 -334 -327 -319 -311 -302 -295 -289 -283 -279 -277 -275 -272 -267 -261 -256 -252 -246 -239 -232 -226 -220 -213 -205 -198 -192 -190 -189 -189 -186 -183 -179 -175 -170 -165 -161 -156 -150 -142 -135 -129 -123 -118 -113 -109 -104 -98 -92 -87 -81 -76 -71 -67 -64 -65 -69 -73 -74 -72 -69 -66 -61 -56 -52 -48 -45 -43 -41 -37 -34 -32 -31 -30 -30 -29 -27 -24 -19 -13 -5 6 17 25 30 30 27 24 24 26 29 33 36 37 38 39 39 41 44 51 57 62",
+    "-566 -563 -561 -560 -558 -543 -513 -476 -443 -416 -395 -379 -369 -361 -355 -350 -344 -338 -331 -325 -320 -316 -313 -310 -307 -305 -303 -302 -304 -306 -310 -316 -324 -329 -331 -332 -335 -341 -349 -358 -365 -368 -369 -370 -370 -371 -371 -369 -367 -365 -364 -364 -365 -365 -365 -363 -359 -355 -350 -343 -335 -326 -318 -310 -304 -297 -292 -289 -288 -286 -282 -276 -272 -269 -264 -259 -253 -246 -239 -232 -224 -218 -214 -211 -209 -206 -202 -197 -191 -186 -180 -175 -169 -163 -155 -148 -142 -137 -132 -128 -123 -119 -114 -109 -105 -100 -95 -90 -86 -81 -77 -77 -81 -85 -87 -86 -83 -80 -75 -69 -63 -58 -53 -50 -45 -39 -35 -33 -32 -31 -31 -31 -30 -28 -24 -19 -13 -7 1 8 14 19 24 26 28 31 34 37 40 41 41 40 42 43 45 49 55 59",
+    "-570 -567 -565 -564 -560 -544 -515 -481 -450 -426 -409 -397 -389 -383 -378 -373 -369 -364 -360 -355 -351 -348 -345 -341 -337 -333 -329 -328 -330 -334 -338 -344 -351 -353 -353 -351 -352 -357 -364 -372 -378 -381 -382 -382 -382 -382 -381 -380 -378 -377 -377 -376 -376 -376 -374 -371 -367 -363 -358 -352 -345 -337 -330 -323 -315 -306 -298 -294 -293 -292 -290 -286 -283 -281 -278 -274 -269 -263 -256 -249 -242 -237 -232 -229 -225 -221 -216 -210 -203 -197 -190 -183 -176 -168 -161 -155 -149 -144 -139 -133 -128 -122 -118 -115 -113 -111 -108 -105 -101 -98 -95 -94 -96 -98 -98 -95 -91 -87 -80 -73 -65 -57 -52 -47 -42 -37 -33 -31 -29 -28 -29 -29 -29 -27 -25 -21 -17 -13 -7 0 9 16 24 30 36 40 42 44 44 43 41 41 44 46 47 49 53 55",
+    "-575 -571 -568 -565 -556 -536 -509 -481 -456 -436 -422 -414 -407 -402 -396 -391 -387 -384 -381 -377 -375 -373 -370 -365 -361 -355 -349 -345 -347 -351 -358 -365 -372 -375 -373 -371 -370 -372 -377 -382 -386 -389 -390 -390 -389 -388 -387 -386 -385 -384 -383 -382 -382 -381 -378 -375 -372 -368 -364 -359 -352 -345 -338 -329 -318 -307 -297 -292 -291 -292 -291 -289 -286 -284 -282 -280 -277 -272 -266 -260 -254 -248 -242 -238 -234 -230 -224 -217 -211 -204 -198 -190 -182 -174 -168 -161 -153 -145 -138 -132 -125 -119 -115 -114 -114 -115 -115 -113 -111 -110 -109 -107 -106 -105 -103 -98 -92 -86 -77 -68 -59 -52 -47 -43 -39 -35 -32 -30 -29 -28 -28 -28 -27 -25 -22 -20 -17 -13 -8 -1 8 15 23 32 40 47 50 50 48 45 43 43 45 47 47 48 49 48",
+    "-579 -576 -571 -565 -548 -522 -495 -474 -455 -441 -431 -425 -421 -416 -411 -406 -401 -398 -395 -393 -392 -391 -389 -385 -378 -369 -359 -353 -352 -357 -365 -375 -384 -389 -390 -390 -389 -388 -389 -391 -394 -395 -395 -394 -394 -392 -391 -390 -389 -388 -387 -386 -385 -383 -381 -378 -375 -371 -367 -363 -357 -349 -339 -328 -315 -302 -293 -288 -286 -287 -287 -286 -284 -282 -281 -280 -278 -274 -269 -263 -257 -251 -245 -240 -235 -230 -224 -217 -211 -205 -199 -192 -185 -178 -172 -163 -152 -141 -133 -125 -118 -113 -111 -111 -113 -114 -115 -115 -114 -114 -114 -112 -110 -108 -104 -98 -92 -84 -74 -65 -57 -52 -48 -44 -41 -38 -36 -35 -33 -31 -31 -30 -29 -27 -25 -22 -19 -15 -10 -4 4 10 17 26 36 43 47 47 45 42 39 39 39 39 40 39 37 34",
+    "-583 -580 -574 -564 -541 -510 -483 -464 -449 -438 -431 -428 -426 -423 -420 -416 -411 -407 -404 -403 -403 -404 -403 -398 -388 -375 -362 -354 -353 -357 -364 -375 -386 -395 -400 -403 -403 -402 -400 -400 -400 -398 -397 -396 -395 -394 -392 -392 -391 -389 -388 -386 -385 -383 -382 -379 -375 -371 -366 -360 -353 -343 -332 -321 -310 -300 -292 -287 -285 -284 -285 -285 -283 -282 -282 -281 -278 -274 -269 -263 -258 -252 -246 -240 -235 -228 -222 -215 -208 -202 -196 -191 -185 -179 -172 -161 -149 -138 -129 -122 -116 -113 -113 -113 -114 -117 -118 -117 -117 -117 -117 -116 -114 -111 -107 -101 -94 -86 -76 -68 -62 -60 -57 -53 -50 -49 -48 -47 -44 -40 -38 -37 -36 -36 -34 -32 -29 -26 -20 -14 -8 -1 5 13 22 29 31 31 28 24 22 22 20 19 19 20 16 11",
+    "-584 -581 -576 -563 -538 -504 -476 -456 -443 -434 -428 -426 -425 -424 -422 -418 -414 -410 -407 -408 -409 -410 -410 -404 -392 -376 -362 -354 -353 -356 -362 -372 -385 -396 -405 -410 -410 -408 -406 -405 -403 -399 -397 -396 -394 -392 -391 -390 -389 -387 -385 -384 -382 -381 -380 -377 -372 -367 -361 -353 -344 -334 -325 -317 -309 -300 -293 -289 -286 -285 -285 -285 -284 -284 -284 -283 -280 -275 -269 -263 -259 -254 -248 -241 -235 -229 -222 -214 -206 -200 -194 -189 -184 -179 -171 -160 -148 -139 -131 -123 -118 -116 -116 -117 -118 -121 -122 -121 -121 -121 -120 -119 -117 -115 -111 -105 -98 -90 -80 -72 -69 -70 -68 -62 -59 -60 -61 -59 -55 -50 -47 -45 -45 -45 -44 -43 -41 -38 -33 -27 -20 -14 -8 0 8 13 15 12 8 3 1 0 -1 -3 -3 -1 -5 -11"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -72.0,
+   -112.22,
+   -9.08,
+   103.73,
+   109.8,
+   36.69
+  ],
+  "sqft": {
+   "brick": 47488.4,
+   "concrete": 54901.0,
+   "door": 291.2,
+   "frame": 402.5,
+   "glass": 819.2,
+   "metal": 2155.8,
+   "roof": 33188.2,
+   "trim": 3612.1
+  }
+ }
+}
