@@ -47,6 +47,12 @@ function waveSlopes() {
     const l = Math.hypot(u, v);
     return [u, v, 79 * k, u / l, v / l];
   });
+  // Tileable, low-frequency fields for wind patches. Store the second
+  // field in the spare alpha channel of the existing slope texture.
+  const windPatch = (x, y) => T.MathUtils.clamp(128
+    + 34 * table[(x + 2 * y) & 255] + 31 * table[(2 * x - y + 57) & 255]
+    + 28 * table[(3 * x + y + 127) & 255] + 22 * table[(x - 4 * y + 191) & 255]
+    + 17 * table[(4 * x + 5 * y + 33) & 255] + 12 * table[(7 * x - 3 * y) & 255], 0, 255);
   for (let y = 0; y < n; y++)
     for (let x = 0; x < n; x++) {
       let dx = 0,
@@ -60,13 +66,8 @@ function waveSlopes() {
       const j = 4 * (x + y * n);
       data[j] = T.MathUtils.clamp(128 + dx * 29, 0, 255);
       data[j + 1] = T.MathUtils.clamp(128 + dy * 16, 0, 255);
-      // A lower-frequency modulation breaks up bands of uniform wind.
-      data[j + 2] =
-        128 +
-        37 * table[(x + 2 * y) & 255] +
-        46 * table[(2 * x - y) & 255] +
-        25 * table[(3 * x + 5 * y) & 255];
-      data[j + 3] = 255;
+      data[j + 2] = windPatch(x, y);
+      data[j + 3] = windPatch(y + 91, x + 113);
     }
   const t = new T.DataTexture(data, n, n);
   t.minFilter = T.LinearMipmapLinearFilter;
@@ -186,7 +187,7 @@ const fragmentShader = `
   uniform vec4 surfaceBox, shoreBox;
   uniform bool cityWater;
   uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
-  uniform float reflection, time, current, riverClear;
+  uniform float reflection, time, current, riverClear, rippleGain;
   varying vec3 waterPosition;
   vec2 shoreAt(vec2 p) {
     vec2 uv = (p-shoreBox.xy)/shoreBox.zw;
@@ -203,16 +204,22 @@ const fragmentShader = `
     float open = mix(.55,here.b,step(.1,here.a));
     // Gusts cross the water with the wind and leave darker, rougher patches.
     vec2 along = breeze.xy, across = vec2(along.y,-along.x);
-    vec2 blown = p-along*breeze.z*2.3*time;
-    float gust = texture2D(slopes,vec2(dot(blown,across)*.0017,dot(blown,along)*.0027)).b;
-    float paw = smoothstep(.42,.8,gust);
+    vec2 wind = vec2(dot(p,across),dot(p,along));
+    vec2 blown = wind - vec2(0.,breeze.z*2.3*time);
+    vec4 reach = texture2D(slopes,blown*vec2(.00113,.00183)) - .5;
+    // Turn the short gusts across the broader field. Both bend the
+    // wave trains so adjacent repeats no longer line up down the basin.
+    vec2 turn = mat2(.905,-.425,.425,.905)*blown*vec2(.00391,.00591);
+    vec2 gustDetail = texture2D(slopes,turn + .21*reach.ba).ba - .5;
+    float gust = clamp(.5 + .96*reach.b + .71*gustDetail.y,0.,1.);
+    float paw = smoothstep(.30,.77,gust);
+    wind += 15.*reach.ba + 2.7*gustDetail;
     // A sheltered bank stays smooth. Waves grow with the wind and the distance it has to work.
     float air = breeze.z*mix(.3,1.,open)*(.72+.6*gust);
-    float chop = clamp(sqrt((.0012+.0051*air)/.0265),.1,1.75);
-    float swell = clamp(air*.2*(.25+.95*open),.04,2.1);
+    float chop = clamp(sqrt((.0012+.0051*air)/.0265)*rippleGain*mix(.76,1.22,paw),.06,1.75);
+    float swell = clamp(air*.2*(.25+.95*open)*rippleGain,.02,2.1);
     // Each layer keeps the speed that gravity gives waves of its length. Two copies
     // of the short waves take turns riding the current, so neither stretches.
-    vec2 wind = vec2(dot(p,across),dot(p,along));
     float beat = time*.0625, u = fract(beat), v = fract(beat+.5);
     vec2 drift = vec2(dot(flow,across),dot(flow,along))*16.;
     vec2 cross = mat2(.93,-.36,.36,.93)*wind;
@@ -220,10 +227,14 @@ const fragmentShader = `
     vec3 a = texture2D(slopes,wind/82.-vec2(-.0075,.073)*time).rgb;
     vec3 b = mix(texture2D(slopes,(cross-crossDrift*u)/27.-vec2(.012,.087)*time).rgb,
                  texture2D(slopes,(cross-crossDrift*v)/27.+vec2(.37,.61)-vec2(.012,.087)*time).rgb,abs(2.*u-1.));
-    vec3 c = texture2D(slopes,wind/9.5-vec2(-.032,.139)*time).rgb;
+    // Fine ripples cross the longer waves from the opposite side.
+    const mat2 capillary = mat2(.913,.408,-.408,.913);
+    vec3 c = texture2D(slopes,capillary*wind/9.5-vec2(-.032,.139)*time).rgb;
+    vec2 fine = (c.rg-.5)*capillary;
     vec2 tilt = (b.rg-.5)*.224;
     tilt = mat2(.93,.36,-.36,.93)*tilt;
-    vec2 slope = (a.rg-.5)*.19*swell+(tilt+(c.rg-.5)*.14*(.7+.6*paw))*chop;
+    // Long ripples still catch light beyond the last mip of the short waves.
+    vec2 slope = ((a.rg-.5)*.19 + reach.rg*.078)*swell + (tilt+fine*.14*(.7+.6*paw))*chop;
     slope = across*slope.x+along*slope.y;
     vec3 N = normalize(vec3(slope.x,1.,slope.y));
     vec3 ray = reflect(eye,N);
@@ -242,7 +253,7 @@ const fragmentShader = `
     float lit = getShadowMask();
     float edge = shoreAt(p).r;
     vec3 water = mix(vec3(.016,.078,.092),vec3(.034,.145,.174),
-                     clamp(.32+(a.b-.5)*.44+(b.b-.5)*.23+slope.y*1.6,0.,1.));
+                     clamp(.32+reach.a*.37+gustDetail.x*.29+(a.b-.5)*.12+slope.y*1.6,0.,1.));
     water *= daylight * (.53+.47*lit) * (1.-.43*edge);
     // Crests break here and there once the wind passes about 15 mph.
     float crest = smoothstep(6.6,12.,air)*smoothstep(.63,.8,a.g*.6+b.g*.4)*smoothstep(.5,.68,c.b*.5+c.g*.5);
@@ -262,7 +273,8 @@ const fragmentShader = `
         // water, rather than a ray at infinity. This keeps the feet of
         // bridge piers and narrow racing shells registered to the waterline.
         vec3 flatRay = vec3(eye.x,-eye.y,eye.z);
-        vec3 offset = (ray-flatRay)*min(.135*range,6.5);
+        float ripple = smoothstep(.32,.93,chop)*(.37+.63*paw);
+        vec3 offset = (ray-flatRay)*(min(.13*range,6.5)+min(.093*range,32.)*ripple);
         vec4 reflectedPoint = h + mirrorVP*vec4(offset,0.);
         uv = .5+.5*reflectedPoint.xy/max(.05,reflectedPoint.w);
         vec2 rim = min(uv,1.-uv);
@@ -309,7 +321,7 @@ const fragmentShader = `
       float angle = clamp(-eye.y + dot(-eye.xz,slope)*.36,0.,1.);
       float specular = .165+.79*pow(1.-angle,3.65);
       vec3 deep = water*vec3(.69,.56,.39);
-      pigment = mix(deep,light*vec3(.93,.974,1.),specular*(1.-.07*paw*min(1.,chop)));
+      pigment = mix(deep,light*vec3(.93,.974,1.),specular*(1.-.16*paw*min(1.,chop)));
     }
     pigment = mix(pigment,vec3(.72,.79,.8)*daylight*(.45+.55*lit),crest*.62);
     // Broad diffuse shimmer under the sun and broken pinprick reflections.
@@ -337,6 +349,7 @@ function riverSurface() {
     surfaceMap: { value: map },
     surfaceBox: { value: new T.Vector4(grid.west, -grid.north, grid.width * grid.cell, grid.height * grid.cell) },
     breeze: { value: new T.Vector3() },
+    rippleGain: { value: 1 },
     current: { value: 0 },
   };
   setSurface(s, lookConditions("day"));
@@ -346,12 +359,22 @@ function setSurface(s, { wind, from, flow }) {
   const [east, north] = downwind(from);
   s.breeze.value.set(east, -north, wind);
   s.current.value = currentScale(flow);
-  s.surfaceMap.value.image.data.set(surfaceField(from));
-  s.surfaceMap.value.needsUpdate = true;
+  // A change of hour, speed or flow needs only the uniforms. Rebuild
+  // the basin's shelter map when the wind turns to a new degree.
+  const map = s.surfaceMap.value, bearing = Math.round(from);
+  if (map.userData.bearing === bearing) return;
+  map.userData.bearing = bearing;
+  map.image.data.set(surfaceField(from));
+  map.needsUpdate = true;
 }
 // Takes the result of typical(), lookConditions() or live().
-export function setRiverConditions(conditions) {
+export function setRiverConditions(conditions, light) {
   surface ??= riverSurface();
+  // Art-direct only the visible water. Leave the wind and current shared
+  // with the boats intact, and give live readings their unscaled response.
+  const { hour = 13 } = conditions;
+  const midday = T.MathUtils.smoothstep(hour, 8, 12) * (1 - T.MathUtils.smoothstep(hour, 14, 17.5));
+  surface.rippleGain.value = !light || light === "live" || light === "rain" ? 1 : .42 + .76 * midday;
   setSurface(surface, conditions);
 }
 

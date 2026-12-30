@@ -8,6 +8,8 @@ Wind and flow on the water, rowing crews and sailing dinghies in Walk. Everythin
 - `conditions.json` holds the usual flow by month and the usual wind by month and hour.
 - `conditions.mjs` turns those into waves, shelter behind the banks, gusts and surface drift. The fixed lights use a typical October hour. The Time Machine uses its own month and hour. Live uses the weather already loaded by Walk and the current USGS reading, asked for only near the river.
 
+In the illustrated Walk, broad wind patches bend the smaller ripples on the Charles and ponds. Morning and evening lights give smoother reflections, with more broken reflections near midday. Time Machine blends between these looks by local hour. This artistic adjustment leaves the wind and current used by the boats unchanged. Live Cambridge uses the wind response directly.
+
 To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-wind.csv`. The inputs are not in the repository.
 
 ## Rowing
