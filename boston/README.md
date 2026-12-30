@@ -27,13 +27,13 @@ A separate [aerial layer](DISTANCE.md) fills the view beyond this footprint with
 
 Newell Boathouse, the river bridges and the Museum of Science have their own models. Nothing here is drawn on top of them, and `../viewer/hand-drawn.test.mjs` checks that. A bridge added to `riverCrossings` is protected the same way.
 
-WHOOP's headquarters, the Citgo sign, BU's Center for Computing & Data Sciences, the Prudential Tower, the old John Hancock building and its beacon, the State House, the Custom House roof, Harvard Stadium, Baker Library's cupola, the Zakim Bridge and the Hatch Shell. Their details are simplified. Signs are redrawn from scratch and show where things are; they suggest no sponsorship.
+WHOOP's headquarters, the Citgo sign, BU's Center for Computing & Data Sciences, the Prudential Tower, the old John Hancock building and its beacon, the State House, the Custom House roof, Harvard Stadium, Baker Library, the BU West Campus towers, One Western Avenue, DoubleTree Suites and the former Genzyme plant, the Zakim Bridge and the Hatch Shell. Their details are simplified. Signs are redrawn from scratch and show where things are; they suggest no sponsorship.
 
 Finished after the scan, so placed from published descriptions:
 
 - **WHOOP**, One Kenmore Square: eight floors on the measured lot. The lettering's size and place are estimates.
 - **Citgo sign**: 60 feet square, moved in 2026 about 120 feet east and 30 feet higher. The new spot is worked out from those distances and the old sign's place in the scan.
-- **BU's Center for Computing & Data Sciences**: 305 feet and 19 floors. The offsets of its stacked boxes are by eye.
+- **BU's Center for Computing & Data Sciences**: The stepped envelope follows the City's 2019 project model. Its west and south screens follow photographs of the completed building.
 - **Winthrop Center**, **South Station Tower** and **Raffles Boston**: plain glass blocks at their published heights.
 
 The Zakim Bridge follows its mapped road. Its tower and cable sizes are approximate and have not been checked against drawings.
@@ -49,7 +49,7 @@ The Zakim Bridge follows its mapped road. Its tower and cable sizes are approxim
 | Citgo sign's move | [City of Boston](https://www.boston.gov/news/familiar-glow-returns-kenmore-square) and local reporting, November 2026 | Facts only |
 | Newer building heights | BU, WHOOP, Boston Planning Department and Skyscraper Center descriptions | Facts only |
 
-The Boston Planning Department's 3D city model was not used, because its download page states no license.
+The [landmark survey and exterior notes](river-exteriors.md) list the city models, dates, photo credits and limits for individual illustrations. The near-river background still uses the 2021 laser scan.
 
 ## High graphics from the river
 
