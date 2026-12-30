@@ -474,6 +474,8 @@ class Kit(unittest.TestCase):
         import walk_details
 
         for row, site, version, names, width, count in (
+            (4544, "641-8", "4939c4ded215", ["front porch wall door 1", "front porch wall door 2"], 4.16, 9),
+            (4730, "623-14", "31d738ece952", ["front door"], 2.7, 9),
             (6799, "381-16", "6d5e8980ac58", ["front door"], 3.4, 3),
             (3839, "716-3", "a4bc047179e6", ["door left", "door right"], 3.46, 12),
             (3858, "713-22", "ba6a1449e240", ["door 124", "door 126"], 2.31, 2),
@@ -1251,6 +1253,87 @@ class Kit(unittest.TestCase):
             (d / "solved.json").write_text(json.dumps(dict(cameras={"photo-0": dict(median_px=4)}, boxes=boxes, snapped_px=snapped)))
             gate.main(d)
             self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
+
+    def test_door_lights_fit_the_original_glass(self):
+        from walk_details import rounded_lights
+
+        for key, name, width, count in (
+            ((4544, "641-8", "4939c4ded215"), "front porch wall door 1", 4.17, 3),
+            ((4544, "641-8", "4939c4ded215"), "front porch wall door 2", 4.16, 3),
+            ((4636, "633-7", "814c583b1173"), "front door", 2.9, 1),
+        ):
+            door = build.box(-18.1, -17.88, 4, 4 + width, 3.4, 10).to_mesh().vert_properties
+            v, f = rounded_lights(key, name, door, None)
+            np.testing.assert_allclose(v.min(axis=0), door.min(axis=0))
+            np.testing.assert_allclose(v.max(axis=0), door.max(axis=0))
+            # A closed extrusion with one handle for each light.
+            self.assertEqual(len(f), 2 * len(v) - 4 + 4 * count)
+            inner = v[(v[:, 1] > 4.01) & (v[:, 1] < 3.99 + width)]
+            self.assertTrue(len(inner) >= 26 * count)
+            self.assertTrue(np.all(inner[:, 1:] > [4.4, 3.9]))
+            self.assertTrue(np.all(inner[:, 1:] < [3.6 + width, 9.6]))
+            self.assertIs(rounded_lights(key, "rear", door, None)[0], door)
+            self.assertIs(rounded_lights((*key[:2], "old"), name, door, None)[0], door)
+
+    def test_paired_porch_and_william_returns_are_versioned(self):
+        import walk_details as w
+
+        pair, william = (4544, "641-8", "4939c4ded215"), (4636, "633-7", "814c583b1173")
+        for row, site, version in (pair, william):
+            for bad in ((row + 1, site, version), (row, "other", version), (row, site, "old")):
+                self.assertFalse(w.porch_profiles(*bad))
+                self.assertFalse(list(w.entrance_edges(bad)))
+                self.assertFalse(list(w.entrance_rails(*bad)))
+        arches = w.porch_profiles(*pair)["arch corner"].vert_properties
+        for mid in (3.05, -3.25):
+            one = arches[abs(arches[:, 1] - mid) <= 3]
+            np.testing.assert_allclose(one.min(axis=0), [-24.25, mid - 2.95, 11.1], atol=1e-5)
+            np.testing.assert_allclose(one.max(axis=0), [-23.96, mid + 2.95, 13.29], atol=1e-5)
+        self.assertEqual(len(list(w.entrance_edges(pair))), 15)
+        edges = list(w.entrance_edges(william))
+        bars = list(w.entrance_rails(*william))
+        self.assertEqual(len(bars), 6)
+        for i in range(2):
+            cheek = edges[i][1].to_mesh().vert_properties
+            foot = bars[i * 3 + 2].vert_properties
+            self.assertGreater(foot[:, 1].min(), cheek[:, 1].min())
+            self.assertLess(foot[:, 1].max(), cheek[:, 1].max())
+            x = foot[:, 0].min()
+            self.assertLess(foot[:, 2].min(), 1.49 + (x + 36.5) * 3.59 / 6.94)
+
+    def test_kenwood_and_pleasant_keep_their_street_flights(self):
+        from walk_details import secondary_flight
+
+        faces = np.array([[0, 1, 2]])
+        for key, name, count, scan, lawn in (
+            ((4087, "693-23", "7f852033abd2"), "steps 1", 5, -.572, -.03),
+            ((4578, "642-7", "f10cbb55887e"), "steps 2", 3, .883, .48),
+        ):
+            v = np.column_stack([np.arange(count + 1), np.ones(count + 1), np.linspace(2.6, scan, count + 1)])
+            original = v.copy()
+            draw, f = secondary_flight(key, name, v, faces)
+            self.assertIs(f, faces)
+            np.testing.assert_array_equal(v, original)
+            np.testing.assert_array_equal(draw[:, :2], v[:, :2])
+            np.testing.assert_allclose(draw[:, 2], np.linspace(2.6, lawn, count + 1))
+            self.assertIs(secondary_flight(key, "entry steps", v, faces)[0], v)
+            self.assertIs(secondary_flight((*key[:2], "later"), name, v, faces)[0], v)
+
+    def test_pleasant_wing_step_count_preserves_the_run(self):
+        from walk_details import secondary_flight
+
+        key = (4730, "623-14", "31d738ece952")
+        v = np.array([[-8.4, 13.9, -2.493], [-4.2, 17.2, 4.568]])
+        stair, faces = secondary_flight(key, "side steps", v, None)
+        np.testing.assert_allclose(stair.min(axis=0), [-10, 13.9, -2.493])
+        np.testing.assert_allclose(stair.max(axis=0), [-4.2, 17.2, 5.2 - 4.97 / 8])
+        for i in range(1, 8):
+            tread = stair[np.isclose(stair[:, 2], 5.2 - 4.97 * i / 8)]
+            self.assertAlmostEqual(float(tread[:, 0].min()), -4.4 - .8 * i, places=5)
+        self.assertEqual(len(faces), 2 * len(stair) - 4)
+        for k in ((4730, "623-14", "later"), (4730, "other", key[2]), (4731, *key[1:])):
+            self.assertIs(secondary_flight(k, "side steps", v, None)[0], v)
+        self.assertIs(secondary_flight(key, "front steps", v, None)[0], v)
 
     def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
         from walk_details import laurel_grade
