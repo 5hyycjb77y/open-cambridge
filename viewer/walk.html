@@ -997,10 +997,15 @@
       body[data-riding=boat] #trafficPanel {display:none}
       #trafficBody {width:min(310px,100vw - 20px);max-height:calc(100dvh - 244px);overflow:auto;overscroll-behavior:contain;padding:2px 12px 12px}
       #trafficPanel button {padding:5px 9px;min-height:34px;font-size:13px}
-      #trafficPanel #trafficToggle {width:100%;min-height:44px;padding:8px 15px 8px 12px;gap:7px;border-radius:15px;font-size:14px}
+      #trafficHead {display:flex;align-items:center;gap:6px;padding:2px 8px 2px 0}
+      #trafficPanel #trafficToggle {flex:1;justify-content:flex-start;min-height:42px;padding:8px 12px;gap:7px;border-radius:15px;font-size:14px}
       #trafficToggle:after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
       #trafficToggle[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
-      #carClock {color:var(--pine);margin-left:auto;padding-left:4px;font-variant-numeric:tabular-nums}
+      #carClock,#trafficTime {color:var(--pine);font-variant-numeric:tabular-nums}
+      #carClock {padding-right:6px;font-size:14px}
+      #trafficTime {min-width:0;width:124px;height:34px;padding:3px 6px;font-size:14px;font-weight:600;
+        border:1px solid var(--edge);border-radius:9px;background:white;cursor:pointer}
+      #trafficTime:hover {border-color:var(--pine)}
       #trafficDate,#trafficTabs,#carPanel .carHead {display:flex;align-items:center;justify-content:space-between;gap:6px}
       #trafficDate select {flex:1;min-width:0;font:inherit;padding:6px 3px;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
       #trafficDate #carNow {background:#dfe9db;color:var(--pine)}
@@ -1064,6 +1069,7 @@
         #trafficBody {max-height:min(48dvh,100dvh - 246px)}
         #trafficPanel button {min-height:40px}
         #trafficDate select {min-height:40px}
+        #trafficTime {height:40px;width:136px;font-size:16px}
         body:has(#placeBar:not([hidden]),#liveWeather:not([hidden]),#timeMachine:not([hidden]) #skyFields[hidden]):not([data-riding]) #trafficPanel {top:166px}
         body:has(#turns:not([hidden])) #trafficPanel {display:none}
         body:has(#trafficPanel:not([hidden]) #trafficBody:not([hidden])) :is(#timeMachine,#liveWeather) {display:none}
@@ -2046,12 +2052,11 @@
       <button id="backToCity">City streets →</button>
     </div>
     <section id="trafficPanel" class="card" aria-label="Simulated traffic" hidden>
-      <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/>
-        </svg>
-        Traffic <b id="carClock"></b>
-      </button>
+      <div id="trafficHead">
+        <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">Traffic</button>
+        <input id="trafficTime" type="time" step="60" aria-label="Traffic time" title="Set traffic time">
+        <b id="carClock" hidden></b>
+      </div>
       <div id="trafficBody" hidden>
         <div id="trafficSchedule">
           <div id="trafficDate">

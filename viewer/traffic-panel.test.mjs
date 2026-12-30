@@ -116,3 +116,36 @@ test("only enabled layers get controls, and the Time Machine takes over while ac
   assert.equal($("trafficPanel").hidden, true);
   assert.equal(panel.expanded, false);
 });
+
+test("the visible time is editable while folded and from either tab, including midnight", t => {
+  const { $, panel, state, changes } = setup(t);
+  const time = $("trafficTime");
+  assert.equal(time.hidden, false);
+  assert.equal(time.valueAsNumber, 1050 * 60000);
+  for (const [kind, minute] of [[null, 0], ["car", 1439], ["bike", 574]]) {
+    if (kind) panel.open(kind);
+    time.valueAsNumber = minute * 60000;
+    time.onchange();
+    assert.equal(state.cars.minute, minute);
+    assert.equal(state.bikes.minute, minute);
+    assert.equal($("carRail").value, minute);
+    assert.equal(panel.expanded, !!kind);
+  }
+  document.activeElement = time;
+  time.valueAsNumber = NaN;
+  time.onchange();
+  assert.equal(changes.length, 3);
+  state.cars.minute++;
+  panel.update();
+  assert.ok(Number.isNaN(time.valueAsNumber));
+  document.activeElement = null;
+  time.onblur();
+  assert.equal(time.valueAsNumber, state.cars.minute * 60000);
+  state.ride = "bike";
+  panel.update();
+  assert.equal(time.hidden, true);
+  assert.equal($("carClock").hidden, false);
+  time.valueAsNumber = 0;
+  time.onchange();
+  assert.equal(changes.length, 3);
+});

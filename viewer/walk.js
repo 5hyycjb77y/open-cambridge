@@ -6538,7 +6538,7 @@ function controls(locate) {
       ($("walkerPanel").contains(e.target) && !/^([wasdv]|Escape)$/i.test(e.key)) ||
       skyMenu.isOpen ||
       ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
-      ([$("carDay"), $("riderMonth"), $("riderDay")].includes(e.target) && e.key !== "Escape") ||
+      ([$("trafficTime"), $("carDay"), $("riderMonth"), $("riderDay")].includes(e.target) && e.key !== "Escape") ||
       (e.target.type === "range" && e.key.startsWith("Arrow")) ||
       (e.target.type === "number" && e.key !== "Escape") ||
       (e.target === $("riverStop") && e.key !== "Escape") ||

@@ -66,7 +66,7 @@ Where Bluebikes alone exceed an estimate, the estimate is raised to match and no
 
 ## In Walk
 
-In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Open **Traffic** to pick a month, a day and a time. Choose **Bikes** if both traffic layers are on. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
+In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Click the time beside **Traffic** to set the hour and minute, or open **Traffic** to use the slider and pick a month and day. Choose **Bikes** if both traffic layers are on. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
 
 Fold **Traffic** at any time, including during a ride. Bikes keep moving and you can still select them on the street. Reopen it to see your ride controls or the list of bikes.
 
