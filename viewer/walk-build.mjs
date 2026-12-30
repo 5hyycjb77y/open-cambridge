@@ -12,6 +12,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync }
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
+import { buildRiverProfiles } from "./river-profiles-build.mjs";
 import { districtStudy } from "./districts.mjs";
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,6 +50,9 @@ export function tables(root = home) {
     OC_BANK_PEAKS: bank.filter((b) => missing.get(b[0]) === b[7]).map((b) => [b[0], top(b[5])]),
     OC_NEIGHBORS: neighbors(root),
     OC_BANK_ROWS: bank.map((b) => b[0]),
+    // A string define stays in the drawings pack. An object define would
+    // load the illustrated profiles on every visit, even in Geometry.
+    OC_RIVER_PROFILES: JSON.stringify(buildRiverProfiles(bank)),
     // Reuse the two existing Carleton studies at the Kendall station without
     // loading the whole river inventory inland or duplicating their heights.
     OC_CARLETON: bank.filter((b) => b[0] === 18211 || b[0] === 18213),

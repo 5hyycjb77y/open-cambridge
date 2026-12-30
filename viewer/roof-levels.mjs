@@ -1,6 +1,7 @@
 // Illustrated distant shells only. The City's loaded model, hand drawings,
 // Geometry view, flight clearance and street-level collisions stay separate.
 import earcut from "earcut";
+import { riverProfile } from "./river-houses.mjs";
 import profiles from "../walk/roof-levels/profiles.json" with { type: "json" };
 
 function signature(poly) {
@@ -45,7 +46,8 @@ function model(footprint, first, levels) {
 const cache = new WeakMap();
 export function roofLevels(b, height) {
   const entry = profiles[b[4]];
-  if (!entry || b[2] !== "BLDG" || b[9] || b[3].length !== 1) return;
+  if (!entry) return riverProfile(b, height);
+  if (b[2] !== "BLDG" || b[9] || b[3].length !== 1) return;
   const [id, date, hash, first, levels] = entry;
   if (b[0] !== id || b[6]?.[0] !== date || b[6][4] !== height ||
       levels.at(-1)[0] !== height || signature(b[3][0]) !== hash) return;
