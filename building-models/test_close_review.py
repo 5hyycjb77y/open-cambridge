@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -9,6 +10,42 @@ from unittest.mock import patch
 import close_review as review
 import identity
 import made
+
+
+class PackedPanes(unittest.TestCase):
+    @staticmethod
+    def check(*rows):
+        data = b"preceding geometry" + b"".join(struct.pack("<7f", *row) for row in rows)
+        return review.pane_overlaps(data, len(rows))
+
+    def test_gilmore_estimate_over_same_plane(self):
+        # 10 Gilmore, the two rectangles on the right wall. Projecting
+        # the narrower one onto the wider one gives a 1.08 by 2.54 ft lap.
+        a = (-7.837718, -9.370047, 6.7, .131282, -.991345, 1.08, 4.34)
+        b = (-7.837718, -9.370047, 5.3, .131282, -.991345, 1.98, 3.94)
+        result = self.check(a, b)
+        self.assertEqual(result, [dict(panes=[0, 1], width_ft=1.08, height_ft=2.54,
+                                      depth_ft=0.0, coplanar=True)])
+        self.assertEqual(self.check(b, a), result)
+
+    def test_different_depths_are_reported_separately(self):
+        a = (1, 0, 6, .6, .8, 3, 5)
+        # Two feet along the wall and .12 ft outward. Overlap is one
+        # foot horizontally and four vertically in the wall plane.
+        b = (1 - 1.6 + .072, 1.2 + .096, 7, .6, .8, 3, 5)
+        result = [dict(panes=[0, 1], width_ft=1, height_ft=4, depth_ft=.12, coplanar=False)]
+        self.assertEqual(self.check(a, b), result)
+        self.assertEqual(self.check(b, a), result)
+
+    def test_adjacent_lights_and_bay_returns_stay_clear(self):
+        first = (1, 0, 2, 0, -1, 2, 4)
+        self.assertEqual(self.check(), [])
+        self.assertEqual(self.check(first), [])
+        for second in ((3, 0, 2, 0, -1, 2, 4), (1, 0, 6, 0, -1, 2, 4),
+                       (1, 0, 5.95, 0, -1, 2, 4), (1, .4, 2, 0, -1, 2, 4),
+                       (1, 0, 2, 0, 1, 2, 4), (1, 0, 2, .6, -.8, 2, 4)):
+            with self.subTest(second=second):
+                self.assertEqual(self.check(first, second), [])
 
 
 class Recheck(unittest.TestCase):
