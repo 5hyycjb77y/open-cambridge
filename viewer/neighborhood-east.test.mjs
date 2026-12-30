@@ -64,7 +64,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
   for (const [n, id, w] of [
     [4256, "665-18", 19.45], [4290, "665-10", 24.31], [4299, "665-9", 22.92],
     [4317, "682-9", 14.43], [4878, "594-2", 28.04],
-    [4405, "660-24", 47.92], [5452, "488-1", 9.1],
+    [4405, "660-24", 47.92], [5452, "488-1", 9.1], [5753, "456-14", 28.135],
   ]) {
     const { b, frames, study, shape, size, display } = sites.get(n);
     assert.equal(b[0], id);
@@ -88,7 +88,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     assert.equal(study.displayShape(flipped, size), flipped);
   }
   assert.deepEqual(sites.get(4299).b[5], [[8959, 89.695], [12688, 10.305]]);
-  for (const n of [14014, 14030, 16582, 16583, 16584, 16588, 4285, 4868, 4384, 4389, 265, 5383, 5412]) assert.ok(!sites.has(n));
+  for (const n of [14014, 14030, 16582, 16583, 16584, 16588, 4285, 4868, 4384, 4389, 265, 5383, 5412, 5720]) assert.ok(!sites.has(n));
 });
 
 test("Direct links look past the other buildings on the same lot to distinct entrances", () => {
@@ -107,6 +107,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
   for (const [row, view] of [
     [4317, fair.study.courtView], [4878, franklin.study.streetView],
     [4405, sites.get(4405).study.courtView], [5452, sites.get(5452).study.streetView],
+    [5753, sites.get(5753).study.courtView],
   ]) {
     const [x, y, a, b] = view;
     for (const [u, v] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) assert.ok(!walls.inside(x + u, y + v));
@@ -156,18 +157,21 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [4256, [6020], 0], [4299, [5204, 5205, 5244], 4], [4290, [5215, 5217, 5218, 5231, 5232, 5233], 6],
     [4317, [51570, 51572], 0], [4878, [52816, 52817, 52824], 1],
     [4405, [53670, 53673], 0], [5452, [54811, 54815, 54819], 0],
+    [5753, [55894], 2],
   ]) {
     const { b, roof } = sites.get(row);
     const floor = buildingSite(b, terrain, streets).base;
     // At Franklin the kitchen porch is open under its own low roof.
     const decks = !count ? [] : trace(row).box.filter(({ args: [, , , w, h, depth] }) =>
-      w > 7 && h === (row === 4878 ? 0.33 : 0.54) && depth > 4);
+      row === 5753 ? h === 0.103 && depth === 12.5 :
+        w > 7 && h === (row === 4878 ? 0.33 : 0.54) && depth > 4);
     assert.equal(decks.length, count);
     const tops = roof.map(path => [Math.max(...path.map(p => p[2])), path]);
     const intersects = (x, y, z) => {
       for (const [top, path] of tops) if (z <= top && z <= roofHeight(x, y, path)) return true;
       for (const { f, args: [u, h, , w, , depth] } of decks) {
-        if (z < h || z > h + 8.5) continue;
+        const bottom = h + f.base;
+        if (z < bottom || z > bottom + (row === 5753 ? 3.18 : 8.5)) continue;
         const a = x - f.X, b = y - f.Y, d = a * f.v - b * f.u;
         if (Math.abs(a * f.u + b * f.v - u) < w / 2 && d >= 0 && d <= depth) return true;
       }
@@ -175,7 +179,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     };
     for (const i of trees) {
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
-      if ([4317, 4878, 4405, 5452].includes(row)) assert.equal(limits, undefined);
+      if ([4317, 4878, 4405, 5452, 5753].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
       assert.equal(fitted.variant, limits ? "auburn-court" : "rear-courts");
       assert.equal(fitted.row, source.row);
@@ -200,7 +204,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         return false;
       }
       assert.ok(hits(source, 0), "confirm original conflict " + i);
-      const levels = row === 4405 || row === 5452 ? [0, 1, 2] : [0, 1];
+      const levels = [4405, 5452, 5753].includes(row) ? [0, 1, 2] : [0, 1];
       for (const level of levels) assert.ok(!hits(fitted, level), "tree " + i + " at level " + level);
       assert.ok(hits(source, 0), "districts off must restore " + i);
       assert.ok(!hits(auburnTree(i, point, source, byRow, true), 0), "second visit " + i);
@@ -303,10 +307,43 @@ test("Perry keeps two separate sheds, the lower revised opening and the surveyed
   }
 });
 
+test("Elm opens the covered parking and door recess below separate soffits", () => {
+  const { b, display, frames, study, roof } = sites.get(5753);
+  assert.deepEqual(b[5], [[11290, 100]]);
+  assert.equal(exteriorSource(5753, study).url, "https://cdash.cambridgema.gov/s/cdash/item/92162");
+  assert.equal(display.vertices.length, 68 * 3);
+  assert.equal(display.index.length, 132 * 3);
+  const front = frames[0], near = trace(5753);
+  const plan = (u, d) => [front.X + u * front.u + d * front.v, front.Y + u * front.v - d * front.u];
+  const panel = (base, bearing) => frames.filter(f =>
+    Math.abs(f.base - base) < 0.01 && Math.abs(f.bearing - bearing) < 0.02);
+  assert.equal(panel(0, 53.3).length, 1);
+  const [wing] = panel(9.43, 112.93), [bay] = panel(10.13, 112.93);
+  assert.ok(Math.hypot(wing.X - plan(32.596, 0)[0], wing.Y - plan(32.596, 0)[1]) < 0.002);
+  const [X, Y] = plan(28.135, 3.105);
+  assert.ok(Math.hypot(bay.X - X, bay.Y - Y) < 0.002);
+  const lights = f => near.glass.filter(g => g.f.X === f.X && g.f.Y === f.Y);
+  assert.deepEqual(lights(wing).map(g => g.args.slice(3, 5)), [[2.79, 4.94], [1.27, 4.95], [2.86, 1.4]]);
+  assert.deepEqual(lights(bay).map(g => g.args.slice(3, 5)), [[2.78, 4.92], [2.79, 4.81]]);
+  assert.equal(panel(21.23, 292.93).length, 2);
+  for (const [u, d, top] of [[4, -16, 21.23], [41, -11, 21.23], [21, -11, 30.24], [30, 2, 30.24]]) {
+    const [x, y] = plan(u, d);
+    assert.ok(roof.some(t => Math.abs(roofHeight(x, y, t) - top) < 0.002));
+  }
+  const parking = [445, 446].flatMap(i => unpack(streets.parking[i][0]));
+  const [drive, walk] = near.apron;
+  assert.deepEqual(near.apron.map(a => a.args[3]), ["asphalt", "brick", "bed"]);
+  for (const [u, d] of [...drive.args[0].slice(3), ...walk.args[0].slice(6, 10)]) {
+    const [x, y] = plan(u, d);
+    assert.ok(parking.some(([a, b]) => Math.hypot(a - x, b - y) < 0.002));
+  }
+});
+
 test("The open porches and dormers have closed shells and walls behind each pane", () => {
   for (const [n, counts, labels] of [
     [4299, [48, 40], ["41"]], [4290, [61, 82], ["46", "48"]],
     [4317, [43, 19], ["25A"]], [4878, [47, 8], []], [4405, [37, 26], []],
+    [5753, [45, 0], ["141"]],
   ]) {
     const { display: { vertices, index }, faces, roof } = sites.get(n);
     const edges = new Set();
@@ -326,7 +363,7 @@ test("The open porches and dormers have closed shells and walls behind each pane
     assert.deepEqual(near.form.map(s => s.args), far.form.map(s => s.args));
     assert.ok(far.box.length < near.box.length);
     checkBacking(n, near, faces);
-    if (n === 4317 || n === 4878 || n === 4405) continue;
+    if (![4299, 4290].includes(n)) continue;
     // A run of solar panels must sit wholly above the high roof. Check
     // the actual points of the rotated front's ornament in world space.
     const high = n === 4299 ? 31.69 : 30.83;
