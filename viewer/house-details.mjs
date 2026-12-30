@@ -111,6 +111,8 @@ const stairGrades = [
   // Match the illustrated sills at Sciarappa, Winter and Murdock
   // (1.95, -.05 and .60 ft) to the pavement with a small lip.
   ...(current ? [
+    // The estimated door at 27 Prince starts .10 ft above the drive.
+    [4149, "407878216361", [[460.245, -6284.963, 0]], pathHeight, true],
     [6234, "448031284446", [[3575.112, -2415.07, .45]], pathHeight, true],
     [5694, "7b6e32c6db20", [[8217.093, -2811.285, 1.84]], pathHeight, true],
     [6973, "7ddb9da50efe", [[7943.362, -1872.812, -.12]], pathHeight, true],
@@ -421,6 +423,12 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // Centre the paired bays at 46 Prince. Approach 22 from the side of
+  // the street tree to avoid facing the neighbouring door at 4219.
+  ["4130.bin?v=80f6d63a2be9", [[379.287, -6252.183, 359.649, -6272.998, 15],
+    streets => streets.trees?.[19467]?.join() === "4059,-62470,3"]],
+  ["4188.bin?v=1f4a6ada7326", [[1062.742, -6101.474, 1054.234, -6137.544, 16],
+    streets => streets.trees?.[797]?.join() === "10775,-61331,23"]],
   ["3839.bin?v=6ee674e3293e", [[1517.94, -6977.738, 1535.64, -6996.406, 11.4],
     streets => streets.trees?.[11983]?.join() === "15174,-69993,7.6"]],
   ["6107.bin?v=83ea4a5c3ec7", [[4470.944, -2474.711, 4495.582, -2494.016, 11],
@@ -763,6 +771,11 @@ const photoFinishes = new Map([
   ["5346.bin?v=460006c541cc", ["441-40", { "#c9b697": "buffBrick" }]],
   // Short horizontal stone courses below the white gable on Norfolk.
   ["6799.bin?v=2e08db644930", ["381-16", { "#7d5a4c": "stripStone" }]],
+  // At 77 Magazine the two bay faces and the gable above the green
+  // porch have red clapboards. The side wall is lighter above the brick.
+  ["4259.bin?v=35be56d99901", ["670-33", { "#7d5f66": "boards", "#7a3a30": "brick" }]],
+  // The long band above the arched veranda on Chalk is clapboard.
+  ["4349.bin?v=53db8662da79", ["682-5", { "#c4b896": "boards" }]],
   // The scalloped bands stop at the corners of the projecting Webster bay.
   ["5746.bin?v=d9bfcae92c2c", ["463-5", { "#cbc5b8": "scallop" }]],
   // Brick behind the Thorndike porch and below the clapboards on Winter.
@@ -886,8 +899,13 @@ export function readDetail(data, entry, scale = index.scale) {
     const [x, y, low, u, v, width, height] = glass.subarray(i, i + 7);
     panes.push({ X: X + x, Y: Y + y, u, v, low, width, height });
   }
-  const materials = finishes && new Set(Object.values(finishes));
-  return { groups, panes, footing: entry.footing, siding: entry.siding, materials, X, Y, shape, scale, triangles };
+  // The two flared bays at 199 Hamilton have a scalloped skirt
+  // below square shingles, all in the same yellow as the clapboards.
+  const hamilton = current && entry.file === "4041.bin?v=671586fb2e50" && entry.id === "697-14";
+  const materials = hamilton ? new Set(["cedar", "scallop"]) : finishes && new Set(Object.values(finishes));
+  const chalk = current && entry.id === "682-5" && entry.file === "4349.bin?v=53db8662da79";
+  return { groups, panes, footing: entry.footing, siding: entry.siding, materials, hamilton, chalk,
+    X, Y, shape, scale, triangles };
 }
 
 async function load(row, entry) {
@@ -977,6 +995,10 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
     const kind = finish && surfaces[finish] ? finish : group.kind;
     const color = linear(paint);
     const tint = kind === group.kind ? surfaces[kind].tint : paintOver(paint, surfaces[kind].batch.mat).toArray();
+    const hamilton = detail.hamilton && kind === "wall" && paint === "#d2aa50" &&
+      surfaces.cedar && surfaces.scallop;
+    const shakes = hamilton && paintOver(paint, surfaces.cedar.batch.mat).toArray();
+    const scales = hamilton && paintOver(paint, surfaces.scallop.batch.mat).toArray();
     const tiles = surfaces.tiles?.paints.includes(paint) && surfaces.tiles;
     const slate = group.slate && paintOver(paint, surfaces.roof.batch.mat).toArray();
     if (kind === "paint" && !tiles) {
@@ -1006,7 +1028,19 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         // On Seventh about fourteen narrow courses span one window.
         // Four courses per repeat in the gray ashlar texture.
         const uv = group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);
-        put(kind, tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), uv);
+        let surface = kind, faceTint = tint;
+        if (hamilton) {
+          const low = Math.min(tri[0][2], tri[1][2], tri[2][2]);
+          const high = Math.max(tri[0][2], tri[1][2], tri[2][2]);
+          if (low === 12.2 && high === 13.8) {
+            surface = "scallop";
+            faceTint = scales;
+          } else if (high >= 15.5 && low >= 12.2) {
+            surface = "cedar";
+            faceTint = shakes;
+          }
+        }
+        put(surface, tri, tri.map(p => faceTint.map(v => v * wallTone(p[2]))), uv);
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
       } else if (kind === "buffBrick" && (!group.westReturn || onWestReturn(tri, n, X, Y))) {
@@ -1020,6 +1054,23 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
   if (count) lists.set("paint", {
     xyz: xyz.subarray(0, 3 * count), cols: cols.subarray(0, 3 * count), uv: uv.subarray(0, 2 * count),
   });
+  // At 30 Chalk the same clapboards line the back and front of
+  // the porch. Estimate shade under the enclosed upper story from
+  // the recess depth. Work in model feet before seating on terrain.
+  if (detail.chalk) {
+    for (const { xyz, cols } of lists.values()) {
+      for (let i = 0; i < xyz.length; i += 3) {
+        if (xyz[i+1] < 3.3 || xyz[i+1] > 11.45) continue;
+        const x = xyz[i] - X, y = -xyz[i+2] - Y;
+        const across = .7767 * x - .62987 * y, depth = 27.9 - .62987 * x - .7767 * y;
+        if (across < -11.3 || across > 3.7 || depth < .6 || depth > 8.6) continue;
+        const shade = 1 - .54 * Math.min(1, (depth - .6) / 6);
+        cols[i] *= shade;
+        cols[i+1] *= shade;
+        cols[i+2] *= shade;
+      }
+    }
+  }
   here.set(detail, { key, lists });
   return lists;
 }
