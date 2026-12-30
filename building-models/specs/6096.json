@@ -14,7 +14,7 @@
   "x_axis_deg": 153.65800463709897,
   "z0_navd88_ft": 27.16529999999991
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -66,11 +66,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "commit": "7045105a9dd181fc8a386de743c0798af964d9a6",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-29",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -83,6 +83,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -106,7 +112,7 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 3585,
+   "model_sqft": 3587,
    "assessor_sqft": null,
    "slice_ft": 11
   },
@@ -123,20 +129,32 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    1.1676452894522495,
-    -0.5633605686569656,
-    0.7852103228876154,
-    -65.19238395303014,
-    -44.70338851255242,
-    6.489360881840763,
-    1407.866218307414
+    1.1700004661044614,
+    -0.5656394958276153,
+    0.7800179599061966,
+    -65.92271302119599,
+    -45.435987399940885,
+    6.280579808359957,
+    1433.6136183848362,
+    -0.02251344578019993
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 4.740714755077297,
-   "renamed": {}
+   "median_px": 5.2829203816014525,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.66,
+    "outline_after": 0.688,
+    "wire_before": 0.553,
+    "wire_after": 0.561,
+    "matched_edges": 510,
+    "edge_median_px": 3.28,
+    "mark_median_before": 4.74,
+    "mark_median_after": 5.28
+   }
   }
  },
  "spec": {
@@ -144,7 +162,8 @@
   "notes": [
    "Match: the door in the photo is numbered 19, and 19 Trowbridge St is the only building on lot 134-14. The laser has the same flat roof and the same two three-story canted bays. Seven roof and porch corners at laser heights fit the photo with a median miss of 4.7 px of 1600. The laser scan of 2021 shows no change from the photo.",
    "Window boxes run from the top left to the bottom right corner of the trim, because the walls are seen at a slant.",
-   "The two lower windows of the far right wall stand behind a van. Their tops are seen and their sills are set like the floor above."
+   "The two lower windows of the far right wall stand behind a van. Their tops are seen and their sills are set like the floor above.",
+   "The three windows on the streetward slant of the right side bay follow its angled roof edge from the scan. Two upper openings show through the branches in photo 0. A van hides much of the bottom one. Its dimensions are estimates."
   ],
   "unresolved": [
    "The left and back walls and the rear half of the right wall are not in the photo. Their windows are guesses.",
@@ -758,9 +777,9 @@
      11.9
     ],
     "turn": [
-     5.88,
-     -25.86,
-     -80.0
+     -0.825,
+     -25.84,
+     60.7511737
     ],
     "from": "guess"
    },
@@ -776,9 +795,9 @@
      22.6
     ],
     "turn": [
-     5.88,
-     -25.86,
-     -80.0
+     -0.825,
+     -25.84,
+     60.7511737
     ],
     "from": "photo"
    },
@@ -794,9 +813,9 @@
      33.2
     ],
     "turn": [
-     5.88,
-     -25.86,
-     -80.0
+     -0.825,
+     -25.84,
+     60.7511737
     ],
     "from": "photo"
    },
