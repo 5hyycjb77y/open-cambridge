@@ -66,7 +66,7 @@ Where Bluebikes alone exceed an estimate, the estimate is raised to match and no
 
 ## In Walk
 
-In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Pick a month, a day and a time. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
+[Walk](../walk.html) shows simulated bikes by default on today's illustrated streets. Turn off **Display > Simulated bike traffic** or open `walk.html?riders=0` to hide them. Pick a month, a day and a time. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. Geometry, underground, network and alternative street designs hide the bikes.
 
 Pick a bike from the list to ride along with it, or click or tap one on the street to see where it is going and choose **Ride along**. The bike keeps to its own trip in real time. You start in third person behind the rider. Drag to look around, choose **Rider's view** to see through their eyes, or press **V** to switch views. You can get off anywhere. **Steer myself** hands the bike to you, with the same keys as **Bike**. Bike also works without picking anyone. A bike trip in [My commute](../walk/COMMUTE.md) uses this network and these lanes too.
 

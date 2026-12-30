@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createSearch } from "./addresses.mjs";
-import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
 const { P, B } = read("sites.dat");
@@ -104,18 +104,38 @@ test("returning to a plain Walk link resets the lighting, finishes, speed and cy
     bike: true, light: "golden", pace: "stroll", memorial: false, avenue: false, districts: false, textured: false, stopSigns: true, grade: false, textures: false,
   });
   assert.deepEqual(settings(""), {
-    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, districts: true, textured: true, stopSigns: false, grade: true, textures: true,
+    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, districts: true, textured: true, stopSigns: true, grade: true, textures: true,
   });
 });
 
-test("STOP signs require an explicit opt-in, independent of street surfaces and the camera", () => {
+test("Walk starts with street layers on and preserves explicit switches and simulation times", () => {
+  const query = new URLSearchParams();
+  for (const name of ["stops", "cars", "riders", "trains", "buses", "bikes", "art"]) {
+    assert.equal(layerValue(query, name), "1");
+    setLayer(query, name, "1");
+    assert.equal(query.has(name), false);
+    setLayer(query, name, "0");
+    assert.equal(layerValue(new URLSearchParams(query.toString()), name), "0");
+    setLayer(query, name, "1");
+    assert.equal(layerValue(query, name), "1");
+  }
+  for (const name of ["xray", "construction", "gj", "shops"]) {
+    assert.equal(layerValue(query, name), "0");
+  }
+  for (const [name, time] of [["cars", "weekday-780"], ["riders", "9-tuesday-495"]]) {
+    setLayer(query, name, time);
+    assert.equal(layerValue(query, name), time);
+  }
+});
+
+test("STOP signs default on, independent of street surfaces and the camera", () => {
   for (const camera of ["", "#crossing=ash", "#crossing=berkshire~roof", "#riverbend"]) {
     for (const surface of ["", "surfaces=basic"]) {
       for (const flag of ["", "0", "true", "1"]) {
         const query = new URLSearchParams(surface);
         if (flag) query.set("stops", flag);
         const settings = walkSettings(query, camera);
-        assert.equal(settings.stopSigns, flag === "1");
+        assert.equal(settings.stopSigns, !flag || flag === "1");
         assert.equal(settings.textured, !surface);
       }
     }

@@ -2,7 +2,7 @@
 
 Checked December 26, 2026. The [drawing data](approach-signs.json) places 297 estimated signs at 242 street pairs. These are selected historical controls with matching pavement evidence. The dates vary, the pole locations are inferred and many approaches are missing. Keep this layer out of routing, traffic replay, accessibility checks and any count of current City signs.
 
-The 297 signs are off by default. In **Walk → Display**, turn on **STOP signs (approximate)** or add `?stops=1` to a Walk URL. Try [Berkshire at Cambridge](../walk.html?light=day&stops=1#crossing=berkshire) or [Antrim at Broadway](../walk.html?light=day&stops=1#crossing=antrim). The **Detailed street surfaces** switch works independently. Geometry and the design and utility overlays always hide these signs.
+The 297 signs are on by default. In **Walk → Display**, turn off **STOP signs (approximate)** or add `?stops=0` to a Walk URL. Try [Berkshire at Cambridge](../walk.html?light=day&stops=1#crossing=berkshire) or [Antrim at Broadway](../walk.html?light=day&stops=1#crossing=antrim). The **Detailed street surfaces** switch works independently. Geometry and the design and utility overlays always hide these signs.
 
 ## What supports a sign
 

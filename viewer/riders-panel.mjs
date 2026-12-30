@@ -1,4 +1,5 @@
 // The switch, clock and panel for simulated bikes in Walk. Drawing is in walk-riders.js.
+import { setLayer } from "./links.mjs";
 import { toHash } from "../bikes/model.mjs";
 import { cambridgeTime, carDay, DAYS, MONTHS, readRiders, riderTime } from "./walk-riders.js";
 
@@ -15,8 +16,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
   function save(value) {
     saved = value;
     const url = new URL(location.href);
-    if (value) url.searchParams.set("riders", value);
-    else url.searchParams.delete("riders");
+    setLayer(url.searchParams, "riders", value ?? "0");
     history.replaceState(null, "", url);
   }
   function setTime({ month, day, minute }, keep = true) {

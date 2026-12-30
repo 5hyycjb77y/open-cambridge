@@ -4,7 +4,7 @@ Walk extends the ground finish from Mass Ave and Memorial Drive to neighborhood 
 
 ## Walk around Cambridge
 
-In **Walk → Display**, use **Detailed street surfaces** for pavement and ramp details. The separate **STOP signs (approximate)** switch is off by default. Turn it on or add `?stops=1` to a Walk URL to see 297 estimated signs. Geometry and the design and utility overlays hide these signs regardless of that setting.
+In **Walk → Display**, use **Detailed street surfaces** for pavement and ramp details. The separate **STOP signs (approximate)** switch is on by default. Turn it off or add `?stops=0` to a Walk URL to hide the 297 estimated signs. Geometry and the design and utility overlays hide these signs regardless of that setting.
 
 The following links reopen each camera in daylight. Antrim and Berkshire open with the signs enabled. Switch to **Geometry** to see the original city shapes or **Rooftops** to check how the corner fits the block.
 

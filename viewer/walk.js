@@ -102,7 +102,7 @@ import { streetscapeSteps } from "./intersection.js";
 import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
@@ -691,9 +691,8 @@ function showArtCard(items) {
 async function showPublicArt(on) {
   const request = ++artRequest;
   const url = new URL(location.href);
-  if (on) url.searchParams.set("art", "1");
-  else {
-    url.searchParams.delete("art");
+  setLayer(url.searchParams, "art", on ? "1" : "0");
+  if (!on) {
     // A work hash would turn the layer back on when reopening the link.
     if (publicArt && url.hash.startsWith("#art=")) {
       const { x, y } = at();
@@ -787,8 +786,7 @@ async function showBuses(on, persist = true) {
   if (on) busStatus();
   dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
-  if (on) url.searchParams.set("buses", "1");
-  else url.searchParams.delete("buses");
+  setLayer(url.searchParams, "buses", on ? "1" : "0");
   if (persist) history.replaceState(null, "", url);
   if (on) {
     busesLoading ??= walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
@@ -842,8 +840,7 @@ async function showGrandJunction(on) {
 function saveCars(value) {
   carsURL = value;
   const url = new URL(location.href);
-  if (value) url.searchParams.set("cars", value);
-  else url.searchParams.delete("cars");
+  setLayer(url.searchParams, "cars", value ?? "0");
   history.replaceState(null, "", url);
 }
 async function showCars(on, asked) {
@@ -1942,8 +1939,7 @@ async function showSquare(view, move = false) {
 }
 function showBikes(on) {
   const url = new URL(location.href);
-  if (on) url.searchParams.set("bikes", "1");
-  else url.searchParams.delete("bikes");
+  setLayer(url.searchParams, "bikes", on ? "1" : "0");
   history.replaceState(null, "", url);
   if (on) bikes ??= walkBikes(city, nav, buildingObstacles(B), roadway(streets.roads), terrain);
   if (bikes) bikes.visible = on;
@@ -1957,8 +1953,7 @@ function showBikes(on) {
 async function showTrains(on, persist = true) {
   const request = ++trainRequest;
   const url = new URL(location.href);
-  if (on) url.searchParams.set("trains", "1");
-  else url.searchParams.delete("trains");
+  setLayer(url.searchParams, "trains", on ? "1" : "0");
   if (persist) history.replaceState(null, "", url);
   if (on) {
     trainsLoading ??= walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
@@ -6909,17 +6904,18 @@ function controls(locate) {
     $("xray").checked = xray;
     // "art" was already the Illustrated button, so its checkbox has a longer name than its parameter.
     for (const name of ["trains", "buses", "shops", "art", "bikes", "gj"]) {
-      const control = $(name === "art" ? "publicArt" : name), on = params.get(name) === "1";
+      const control = $(name === "art" ? "publicArt" : name), on = layerValue(params, name) === "1";
       if (control.checked === on) continue;
       control.checked = on;
       control.onchange({ target: control });
     }
-    const asked = readCars(params.get("cars"));
-    if ($("cars").checked !== asked.on || (asked.on && params.get("cars") !== carsURL)) {
+    const value = layerValue(params, "cars");
+    const asked = readCars(value);
+    if ($("cars").checked !== asked.on || (asked.on && value !== carsURL)) {
       $("cars").checked = asked.on;
       $("cars").onchange({ target: $("cars"), asked });
     }
-    riders.restore(params.get("riders"));
+    riders.restore(layerValue(params, "riders"));
     if (trains?.visible && trains.xray !== xray) {
       trains.xray = xray;
       xrayGround(xray);
@@ -6975,8 +6971,7 @@ function controls(locate) {
   $("stopSigns").onchange = (e) => {
     state.stopSigns = e.target.checked;
     const url = new URL(location.href);
-    if (state.stopSigns) url.searchParams.set("stops", "1");
-    else url.searchParams.delete("stops");
+    setLayer(url.searchParams, "stops", state.stopSigns ? "1" : "0");
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };

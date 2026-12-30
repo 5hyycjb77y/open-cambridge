@@ -70,6 +70,18 @@ export function linkedBuilding(modes, byRow, lot) {
   return { token, building: lot >= 0 && namedOnLot(building, lot) ? building : undefined };
 }
 
+// A missing layer parameter means its default. Cars and riders can also
+// carry a simulation time instead of a simple on/off flag.
+const defaultLayers = new Set(["stops", "cars", "riders", "trains", "buses", "bikes", "art"]);
+export function layerValue(params, name) {
+  return params.get(name) ?? (defaultLayers.has(name) ? "1" : "0");
+}
+
+export function setLayer(params, name, value) {
+  if (value === layerValue(params, name)) return;
+  params.set(name, value);
+}
+
 // Use the same defaults on first load and when returning to an earlier street.
 export function walkSettings(params, hash = "") {
   return {
@@ -80,7 +92,7 @@ export function walkSettings(params, hash = "") {
     avenue: params.get("avenue") !== "0",
     districts: params.get("districts") !== "0",
     textured: params.get("surfaces") !== "basic",
-    stopSigns: params.get("stops") === "1",
+    stopSigns: layerValue(params, "stops") === "1",
     light: lightName(params.get("light") ?? (summerPreview || params.get("summer") === "1" ? "day" : null)),
     bike: riverbend(hash) ? params.get("bike") !== "0" : params.get("bike") === "1",
   };

@@ -7,7 +7,7 @@ import { carTime, walkLink } from "../traffic/model.mjs";
 import { bodyGeometry } from "./vehicles.js";
 import { closeCars, commuteCar, readCars, walkTraffic } from "./walk-traffic.js";
 
-test("traffic is opt-in, and map links preserve the simulation and local minute", () => {
+test("traffic links reject invalid times and preserve the simulation and local minute", () => {
   for (const input of [null, "", "0", "weekday", "sunday-1440", "weekday--1", "weekday-0-0", "saturday-9-x"]) {
     assert.deepEqual(readCars(input), { on: false });
   }
