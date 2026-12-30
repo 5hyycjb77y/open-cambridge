@@ -1,5 +1,5 @@
 /*! Part of Walk. The notice for code from Boston Drive is in walk/app.js. */
-import{Ed as E,Qd as Y,Ud as F,qc as A}from"./core.js?v=b4dc5b3b6a8f";var P=`
+import{Ed as E,Qd as Y,Ud as F,qc as A}from"./core.js?v=81c8e873b11d";var P=`
   #ifdef SCREENED_GLASS
   vec3 screenedPane(bool tinted,vec3 n,vec3 reflected,vec3 ray,vec2 at,vec2 size,float id,float pixel) {
     // The coarse reflection map assigns the height of the pavilion to

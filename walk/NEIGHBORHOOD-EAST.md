@@ -8,6 +8,26 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## 11 Hubbard Avenue, behind 13
+
+[Walk to the porch](../walk.html?light=day#F_757225_2966862~row-18123) · 18123 / 107-34 on 202-30. Look for the small 11 above the warm wood ceiling. The tall window straight ahead faces the drive. Turn left on the landing for the glazed door, sidelight, mailbox and vertical lamp. On the garden side a lower door opens below the stacked stair lights. A short cable rail follows the well beside the patio. Four sliding panels face the upper terrace.
+
+The [completed permit for the rear house](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1159835) uses the parcel address of 13 Hubbard Avenue. Address point 35539 for 11 is about 5.4 ft inside the rear outline. Point 2302 for 13 falls inside 107-35 at the street. These references and the photographed number distinguish the two. The existing drawing, stairs and direct link at [13 Hubbard](../walk.html?light=day#F_757225_2966862~row-18122) remain separate.
+
+### Checking the stepped roof and two entrances
+
+The 2026 aerial shows a pale flat roof with a cutout at the northwest corner and a lower projection toward the garden. Compare [MLS PIN 73537299](https://jillandco.com/ma-real-estate/cambridge/11-hubbard-avenue-mls-73537299), especially the stair and roof deck in photos 11–12, the patio in 20–22 and the porch in 23. The 2021 laser survey predates this building. The illustration estimates the high roof at 32.45 ft above the house seat, the terrace at 22.42 ft and the porch ceiling at 11.76 ft. Turning off terrain or district drawings brings back the 35.4 ft gable estimate. Geometry keeps the mapped outline.
+
+Fit the viewpoint of each photograph to the corners, posts and changes of level. Then project the window and door edges using the same viewpoint. The photographs also guided the dimensions, so the differences below describe the fit to those sources. No independent camera or laser check is claimed.
+
+| Photo | Width | Alignment marks | Median / largest difference | Opening marks | Median / largest difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 23, entrance | 842 px | 22 | 4.8 / 16.7 px | 18 | 7.1 / 16.9 px |
+| 21, garden from the west | 1,024 px | 10 | 1.9 / 23.1 px | 18 | 7.4 / 19.5 px |
+| 22, garden from the east | 1,024 px | 7 | 5.7 / 9.0 px | 9 | 13.9 / 31.7 px |
+
+The largest difference is at the head of the more distant wide window in photo 22. Its position is less certain than the nearer openings. The drawings also estimate windows on concealed walls, finishes, planting, frame depths, brick pattern and the rise to Walk’s ground. The mapped houses are 14.29 ft apart. The trim clears the drawing at 13 by 13.96 ft and the small building at 2537 by 6.94 ft. Two existing yard crowns have local limits at the roof, window well and photographed open patio. Their roots stay fixed.
+
 ## Two houses on Thingvalla Avenue
 
 Checked December 30, 2026. The City lists two new houses on 255-13. The permits distinguish [8 at the street](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1145170) from [10 at the rear](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1145171). City points 10898 and 35527 name the respective buildings but fall 0.32 and 1.05 ft outside their outlines. Neither locates a threshold. Walk retains the shared parcel and both permit notices.
