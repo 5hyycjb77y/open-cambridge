@@ -164,28 +164,12 @@ function lettering(lines, w, h, back, tone) {
   return new T.MeshLambertMaterial({ map });
 }
 
-// Match the haze of the trees on either side, and keep the building in view
-// from the Cambridge bank.
-function hazy(material) {
-  material.customProgramCacheKey = () => "newell-haze-" + !!material.map;
-  material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <fog_fragment>",
-      `
-      #ifdef USE_FOG
-        float haze = .54*smoothstep(130.,1800.,vFogDepth) + .37*smoothstep(1010.,3500.,vFogDepth);
-        gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor,haze);
-      #endif`,
-    );
-  };
-  return material;
-}
-
 function draw(group, ground) {
   const side = T.DoubleSide;
-  const shell = batch(hazy(new T.MeshLambertMaterial({ vertexColors: true, side, map: slates() })), "Newell slates"),
-    solid = batch(hazy(new T.MeshLambertMaterial({ vertexColors: true, side })), "Newell trim"),
-    panes = batch(hazy(new T.MeshStandardMaterial({ vertexColors: true, side, roughness: 0.24, metalness: 0.1 })), "Newell windows");
+  // Walk sets the scene fog for both banks, including drone height and rain.
+  const shell = batch(new T.MeshLambertMaterial({ vertexColors: true, side, map: slates() }), "Newell slates"),
+    solid = batch(new T.MeshLambertMaterial({ vertexColors: true, side }), "Newell trim"),
+    panes = batch(new T.MeshStandardMaterial({ vertexColors: true, side, roughness: 0.24, metalness: 0.1 }), "Newell windows");
   const earth = (s, t) => ground(...place(s, t));
   const block = (s0, s1, t0, t1, h0, h1, color, to = solid) => {
     to.poly([[s0, t0, h1], [s1, t0, h1], [s1, t1, h1], [s0, t1, h1]], color);
