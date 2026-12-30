@@ -8,6 +8,7 @@ import { amoryCourt } from "./neighborhood-east-amory-court.mjs";
 import { decatur } from "./neighborhood-east-decatur.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { clifton } from "./neighborhood-east-clifton.mjs";
+import { lancaster } from "./neighborhood-east-lancaster.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
@@ -180,6 +181,16 @@ const clearances = new Map([
   // west eave. Let the outer sprays return above each in turn.
   [52834, [376, "9499,-42304,29.9", "299,67,11,35,61,86,46,39,62,61,23,20,17,15,12,10,9",
     [[0.92244039, -0.38613951, 11.92, 14.84], [0.97786089, -0.20925603, 14.03, 19.47]]]],
+  // The low tree by the Lancaster carriage doors ends over the apron.
+  // Clear the west rake and both rear eaves without moving the trunks.
+  [48796, [2369, "-22838,28767,6.4", "64,17,9,28,36,18,21,30,32,13,15,20,15,18,17,15,12",
+    [[.02262201, .99974409, 8.58, 13.2]]]],
+  [48798, [2369, "-23059,28885,4.5", "45,16,9,10,15,17,17,16,13,17,17,20,20,18,14,13,9",
+    [[.99974409, -.02262201, 4.23, 14.3]]]],
+  [48803, [2369, "-22537,29191,35.4", "354,78,10,75,46,40,70,75,60,43,84,16,19,17,15,20,19",
+    [[-.98396054, -.17838625, 21.06, 17.35]]]],
+  [48804, [2369, "-23117,29234,19.3", "193,60,9,31,40,29,31,34,35,33,28,19,15,14,19,18,20",
+    [[.82381269, -.56686211, 12.94, 15.35]]]],
   // The roof access box at Perry is higher than the main roof.
   [53222, [4298, "14498,-59666,28.8", "288,72,35,53,44,55,48,41,51,50,52,20,19,18,16,16,18",
     [[.6087, .7934, 16.01, 45.1]]]],
@@ -291,10 +302,10 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = franklinCorner[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? decatur[row];
+  const study = franklinCorner[row] ?? lancaster[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? decatur[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
   const variant = franklinCorner[row] ? "franklin-corner" :
-    clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
+    lancaster[row] ? "lancaster" : clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
     riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
     perryPath[row] ? "perry-path" : pearlYard[row] ? "pearl-yard" :
     putnamCourt[row] ? "putnam-bay" :
