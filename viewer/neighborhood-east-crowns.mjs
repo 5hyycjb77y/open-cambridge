@@ -11,6 +11,7 @@ import { mansard } from "./neighborhood-east-mansard.mjs";
 import { carriage } from "./neighborhood-east-perry.mjs";
 import { franklin } from "./neighborhood-east-franklin.mjs";
 import { elm } from "./neighborhood-east-elm.mjs";
+import { antrim } from "./neighborhood-east-antrim.mjs";
 
 const fits = new Map([
   // The east rooms, front decks and rear corner of 41 Pilgrim.
@@ -65,6 +66,9 @@ const fits = new Map([
   // Keep the west deck and the wall beside it clear at Elm.
   [55894, [5753, "39369,-27915,29.9", -55895, "",
     "299,69,7,45,43,47,74,27,7,62,74,17,20,11,17,18,17", undefined, [30, 38, 47, 74, 27, 7, 62, 74]]],
+  // Only the three directions reaching the south gable of 14 Antrim.
+  [54493, [5903, "23550,-27046,25.7", -54494, "",
+    "257,66,15,50,43,48,42,51,45,43,44,19,7,20,20,18,14", undefined, [28, 13, 27, 42, 51, 45, 43, 44]]],
 ]);
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
@@ -72,7 +76,8 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach] = fit;
   const b = buildings?.get(row);
-  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ?? carriage[row] ?? elm[row];
+  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
+    carriage[row] ?? elm[row] ?? antrim[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;

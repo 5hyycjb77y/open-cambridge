@@ -84,7 +84,7 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   }
   // These outlines have authored exteriors and no City mesh. The
   // estimated gables and insets must stay out of the summer roof pass.
-  for (const row of [15609, 6415, 5866, 1037, 18011, 4703]) {
+  for (const row of [15609, 6415, 5866, 1037, 18011, 4703, 5903]) {
     const b = B.find(candidate => candidate[4] === row);
     const study = districtStudy(b);
     assert.ok(study, "authored exterior at " + row);
@@ -110,8 +110,16 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
     assert.equal(fittedPeak(changed,true),undefined);
     assert.equal(needsFittedRoof(changed,true),false);
   }
+  // At 14 Antrim the original estimate was a gable. Preserve it when
+  // the courtyard drawing is off, including its old 30.7 ft peak.
+  const rear = B.find(b => b[4] === 5903);
+  assert.equal(needsFittedRoof(rear,true),true);
+  assert.equal(fittedPeak(rear,true),30.7);
+  assert.equal(cityFallback(rear).form,"gable");
+  assert.ok(Math.abs(dimensions(cityFallback(rear)).h-30.7)<.001);
+  assert.equal(dimensions(cityFallback(rear,districtStudy(rear))).h,fittedPeak(rear));
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:572, inset:526, study:69, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:571, inset:526, study:70, mansard:4, shed:1, gambrel:2});
 });
