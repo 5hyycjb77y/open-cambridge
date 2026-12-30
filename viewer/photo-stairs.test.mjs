@@ -21,7 +21,7 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
-  assert.deepEqual(B.filter(b => houseStreetView(b, streets)), [house]);
+  assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b), [5538, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);

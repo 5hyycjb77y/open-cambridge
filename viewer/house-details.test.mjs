@@ -6,7 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { Box3, Group, MeshBasicMaterial, Ray, Triangle, Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, houseCourt, houseSeats, isMeasured, measuredApproach, readDetail } from "./house-details.mjs";
+import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, houseCourt, houseSeats, houseStreetView, isMeasured, measuredApproach, readDetail } from "./house-details.mjs";
 import { createNavigator } from "./navigation.mjs";
 import { createWalls, rejoin } from "./roam.mjs";
 import { insidePolygon } from "./footprint.mjs";
@@ -347,6 +347,61 @@ test("59 Montgomery keeps an octagonal light, open basement sashes and two level
       assert.ok(rise > .53 && rise < .69, String(rise));
     }
   }
+});
+
+test("18 Cogswell keeps its own half of the entrance and the bay on the opposite side", async () => {
+  const { streets, P, B } = await localCity();
+  const b = B.find(b => b[4] === 18071), d = readDetail(bytes(18071), index.rows[18071]);
+  const { frame, spec, gate } = JSON.parse(readFileSync(new URL("building-models/specs/18071.json", root)));
+  assert.equal(b[0], "84-1");
+  assert.equal(gate.pass, true);
+  assert.equal(d.panes.length, 13);
+  const bay = spec.parts.find(p => p.name === "canted bay");
+  const stair = spec.parts.find(p => p.name === "stone flight");
+  assert.ok(stair.span[1] < Math.min(...bay.area.map(p => p[1])));
+  const [x, y, tx, ty] = houseStreetView(b, streets);
+  const nav = createNavigator(streets.paths), road = nav.nearest(x, y);
+  assert.equal(nav.sample(road).name, "Cogswell Ave");
+  assert.ok(road.dist < .1);
+  assert.ok(b[3].some(poly => insidePolygon(poly, tx*10, ty*10)));
+  assert.equal(createWalls(B.filter(other => other !== b)).reach(x, y, tx-x, ty-y), 1);
+  assert.equal(houseStreetView(b, { ...streets, trees: [] }), undefined);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const seat = houseSeats(new Map([[18071, b]]), () => true, terrain, () => ({ bottom: 0 })).get(b);
+  const vertices = d.groups.flatMap(g => g.faces.flat());
+  function approach(data, building = b) {
+    const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+    const paving = paths(data, P, new Group(), material, x, y, 130);
+    const shrubs = [];
+    let pad;
+    measuredApproach(building, { shrubs, paving: { add(...args) {
+      pad = args[3].patio;
+      return paving.add(...args);
+    } } });
+    return { pad, shrubs, types: paving.finish()?.geometry.attributes.pavingType.array };
+  }
+  const { pad, shrubs, types } = approach(streets);
+  assert.deepEqual([...types], Array(pad.length).fill(1));
+  assert.equal(shrubs.length, 3);
+  for (const [u, z] of shrubs) assert.ok(!insidePolygon([pad.flat()], u, -z));
+  assert.ok(pad.some(([u, v]) => insidePolygon(streets.walks[1146], u*10, v*10)));
+  const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const toe = stair.at - stair.run * (stair.count - 1);
+  for (const side of stair.span) {
+    const X = d.X + toe*c - side*s, Y = d.Y + toe*s + side*c;
+    assert.ok(insidePolygon([pad.flat()], X, Y));
+    const edge = vertices.filter(([u, v]) => Math.hypot(u-X, v-Y) < .012);
+    const rise = seat.base + Math.max(...edge.map(p => p[2])) - terrain.elevationAt(X, Y) - pathHeight;
+    assert.ok(rise > .48 && rise < .68, String(rise));
+  }
+  for (const changed of [{ ...streets, perimeters: {} }, { ...streets, walks: [] }]) {
+    assert.equal(houseStreetView(b, changed), undefined);
+    const stale = approach(changed);
+    assert.deepEqual(stale.shrubs, []);
+    assert.equal(stale.types, undefined);
+  }
+  assert.equal(approach(streets, ["other", ...b.slice(1)]).types, undefined);
 });
 
 test("The court views face their own footprints and can return to the street", async () => {
