@@ -575,6 +575,36 @@ test("The rear houses at Allston and Elm keep their separate bays, entrances and
   for (const row of [3822, 3832, 3845, 6250, 6264]) assert.ok(!sites.has(row));
 });
 
+test("The garden sashes at 321 Elm stay clear across the terrace seam", () => {
+  // The two deck heights split a single flat wall. Include trim drawn
+  // from either side of the split, in the pane's coordinate system.
+  const garden = ({ f }) => Math.abs(f.bearing - 24.46) < .1 && f.w < 7;
+  for (const [dist, mobile] of [[35, false], [35, true], [320, false], [320, true]]) {
+    const { box, glass } = trace(993, dist, mobile);
+    const panes = glass.filter(garden);
+    assert.equal(panes.length, 2);
+    const trim = box.filter(garden);
+    const band = trim.find(({ f, args: [, y, , w] }) => f.w < 3 && w >= f.w && Math.abs(y - 10.361) < .01);
+    const top = band.args[1] + band.args[4];
+    assert.ok(trim.some(({ f, args: [x, y, , w, h] }) =>
+      f.w < 3 && f.w - x < .5 && w > .5 && Math.abs(y - top) < .01 && y + h > 21
+    ), "the exposed corner should meet the horizontal band");
+    for (const { f, args: [x, y, z, w, h] } of panes) {
+      assert.deepEqual([y, w, h], [2.734, 2.267, 4.789]);
+      const blockers = trim.filter(({ f: g, args: [a, b, d, width, height, depth] }) => {
+        const dx = g.X - f.X, dy = g.Y - f.Y;
+        const along = dx * f.u + dy * f.v + a;
+        const face = dx * f.v - dy * f.u + d;
+        // Inside the casing, above the meeting rail.
+        const level = f.base + y + .75 * h - g.base;
+        return b < level && level < b + height && face + depth / 2 > z &&
+          face - depth / 2 < z + .5 && Math.abs(along - x) < (width + w) / 2 - .15;
+      });
+      assert.equal(blockers.length, 0, "trim across the upper sash");
+    }
+  }
+});
+
 test("The courtyard gables on Elm and Rice keep their measured pitches and distinct entrances", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
   const coords = (f, x, d) => [f.X + f.u * x + f.v * d, f.Y + f.v * x - f.u * d];

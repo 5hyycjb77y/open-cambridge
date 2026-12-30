@@ -130,10 +130,11 @@ function pair(f, p, x, y, w, h, bar) {
 
 // The broad white bands turn the corners at the same level on all
 // three sides. The rear steps back twice at the deck edges.
-function bands(f, p, top) {
+const deckBand = [10.361, 1.046];
+function bands(f, p, top, stepAt) {
   for (const [level, h] of [
     [0.468, 0.506],
-    [10.361, 1.046],
+    deckBand,
     [20.042, 1.097],
   ]) {
     const z = level - f.base;
@@ -145,10 +146,16 @@ function bands(f, p, top) {
     }
   }
   if (f.base === 0) p.box(f.w / 2, -1.456, 0.057, f.w - 0.015, 1.932, 0.155, stone);
-  for (const a of [0.322, f.w - 0.318]) {
-    p.box(a, f.base ? 0 : 0.459, 0.081, 0.673, top - (f.base ? 0 : 0.512), 0.223, pearl);
-    if (f.fine)
-      p.box(a < 0.5 ? 0.082 : f.w - 0.082, f.base ? 0 : 0.488, 0.188, 0.177, top - (f.base ? 0 : 0.583), 0.137, frost);
+  for (const [edge, a] of [["start", 0.322], ["end", f.w - 0.318]]) {
+    // Below the deck the two wall pieces are flush. Run just the
+    // upper corner board down to the top of the continuous band.
+    if (edge === stepAt && top <= deck) continue;
+    const lift = edge === stepAt ? deckBand[0] + deckBand[1] - 0.459 : 0;
+    p.box(a, f.base ? 0 : 0.459 + lift, 0.081, 0.673, top - (f.base ? 0 : 0.512 + lift), 0.223, pearl);
+    if (f.fine) {
+      const x = edge === "start" ? 0.082 : f.w - 0.082;
+      p.box(x, f.base ? 0 : 0.488 + lift, 0.188, 0.177, top - (f.base ? 0 : 0.583 + lift), 0.137, frost);
+    }
   }
 }
 
@@ -378,12 +385,13 @@ export function drawElmGable(f, p) {
     if (facing(f, 24.46)) garden(f, p);
     else drive(f, p);
   } else if (f.w > 5) {
-    bands(f, p, deck);
-    if (facing(f, 24.46)) {
+    const gardenSide = facing(f, 24.46);
+    bands(f, p, deck, gardenSide ? "start" : undefined);
+    if (gardenSide) {
       // The left sash straddles the split in this wall below the two
       // terrace levels. Both frames are backed by the same flat face.
       pair({ ...f, w: lower - rear }, pivot(p, rear - upper, 0, 0), 30.521 - rear, 2.734, 2.267, 4.789, 0.472);
     } else window(f, p, lower - 32.055, 3.027, 2.562, 4.291);
-  } else bands(f, p, walk);
+  } else bands(f, p, walk, facing(f, 24.46) ? "end" : undefined);
   return true;
 }
