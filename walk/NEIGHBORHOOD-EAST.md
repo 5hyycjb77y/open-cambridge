@@ -8,6 +8,21 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Two approaches to the rear house on Columbia Street
+
+### 5904 / 434-22 · [299 Columbia Street](../walk.html?light=day#F_765292_2960312~row-5904)
+
+Checked December 30, 2026. [Point 6268](../data/addresses.csv) places 299 in the rear house on [79-17](https://gis.cambridgema.gov/blockmaps/Block_79.pdf). The [1964 inventory](https://cdash.cambridgema.gov/s/cdash/item/91672) identifies a two-story frame house with a front gable and a side entrance. The [City’s 2023 and 2024 views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show a second entry in the gable. Its blue door has two narrow lights. The steps turn across the wall and leave room for a low basement window.
+
+[The drawing](../viewer/neighborhood-east-columbia.mjs) keeps the four main corners of the 2010 solid. On the drive side, the short projection gives way to a covered platform about 15 ft long. The [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) locates the low pitch and the steps. The [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer/export?bbox=765152,2960211,765388,2960447&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image), [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=765152,2960211,765388,2960447&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=765152,2960211,765388,2960447&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) aerials help distinguish the two flights, the court and the small roof penetrations. The sheltered door and window, rear openings, posts, rails, finishes, vent sizes and paving edges are estimates. The number is a wayfinding cue.
+
+| Check | Result |
+| --- | --- |
+| Roof | Fitted the two pitches separately to 154 and 182 building returns. With one in three 3 ft squares reserved on a staggered grid, median absolute error against the main roof triangles falls from 0.31 to 0.06 ft for 192 reserved returns at least 1.25 ft inside the solid. The 95th percentile falls from 1.02 to 0.18 ft. |
+| Side porch | A robust fit used 58 returns, including one low outlier. The roof drops 0.86 ft over 6.71 ft. On 22 reserved returns, median absolute error is 0.04 ft and the maximum is 0.11 ft. Each flight ends at its own local grade. |
+| Openings | Used the visible wall spans, door sill and eaves to project the glass back onto the City views. Mean intersection over union for the two door lights, three front sashes and two side window groups was 0.79 in 2023 and 0.86 in 2024. Both views informed the placement. |
+| Clearance | New details stay at least 2.65 ft from the City solid at 303 and 6.66 ft from its replacement model (629). The court meets drive 1671 and stops short of 301 (15881). Geometry retains the original solid and approach. |
+
 ## The house on Inman Place
 
 ### 5654 / 473-8 · [7 Inman Place](../walk.html?light=day#F_763181_2960180~row-5654)
