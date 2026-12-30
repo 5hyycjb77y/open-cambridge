@@ -72,6 +72,7 @@ test("the distant skyline keeps the waterfront tower on its podium without reque
   }));
   const p = street.geometry.attributes.position;
   assert.equal(p.count, record[6].length);
+  assert.ok(street.geometry.attributes.uv.array.every(Number.isFinite));
   assert.equal(street.userData.rows.length, p.count / 3);
   assert.ok(street.userData.rows.every(row => row === b[4]));
   const tall = new Set();

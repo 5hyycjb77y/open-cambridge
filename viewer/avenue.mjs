@@ -329,7 +329,10 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     const col = new T.Color(study?.[2] ?? displayColor?.(b, h) ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
     if (model) {
       const { base } = dimensions(model);
-      const roof = roofPlan(b[3][0][0], b[4]);
+      // Some compact waterfront records carry only the survey triangles.
+      // Use a world-aligned tile when there is no footprint edge to follow.
+      const ring = b[3][0]?.[0];
+      const roof = ring?.length ? roofPlan(ring, b[4]) : (x,y) => [x/80, y/80];
       const { vertices: v, index } = model;
       for (let j = 0; j < index.length; j += 3) {
         if (j && !(j % 3072)) yield;
