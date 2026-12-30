@@ -6,20 +6,51 @@ python building-models/model.py start https://www.cambridgema.gov/propertydataba
 (read the photo into readings.json, see READING.md, then: batch.py apply readings.json --model ID --thinking LEVEL. Or edit spec.json by hand, see SPEC.md)
 python building-models/model.py finish building-models/work/9544
       solves the photo camera, builds the GLB, draws comparisons, scores against the laser, packages
-python building-models/model.py save building-models/work/9544 [--model ID --thinking LEVEL | --by-hand]
+python building-models/model.py save building-models/work/9544 [--with-build] [--model ID --thinking LEVEL | --by-hand]
       (the flags say who wrote or changed spec.json, if apply did not already record it)
       writes building-models/specs/9544.json, the small file to share in a pull request
 python building-models/model.py rebuild building-models/specs/9544.json [--reuse | --assessor-dir DIR]
       gathers the sources again and rebuilds the model from a shared file
 """
 
-import argparse, json, subprocess, sys, tempfile, time
+import argparse, contextlib, importlib, io, json, runpy, subprocess, sys, tempfile, time, traceback
 from pathlib import Path
 import identity, made
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 WORK = HERE / "work"
+
+
+def run(name, *args):
+    """Run one modeling script in-process with render.py installed so imports and views are reused."""
+    import render
+
+    t, out, failed = time.time(), io.StringIO(), False
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        try:
+            render.install()
+            if name == "solve":
+                render.remember_camera(Path(args[0]))
+            if name == "apply":
+                was, sys.argv = sys.argv, ["apply.py", *map(str, args)]
+                try:
+                    runpy.run_path(str(HERE / "apply.py"), run_name="__main__")
+                finally:
+                    sys.argv = was
+            else:
+                importlib.import_module(name).main(*args)
+        except SystemExit as e:
+            failed = e.code not in (None, 0)
+            if isinstance(e.code, str):
+                print(e.code)
+        except Exception:
+            failed = True
+            traceback.print_exc()
+    text = out.getvalue().strip()
+    if failed:
+        raise SystemExit(f"{name}.py stopped:\n{text}" if text else f"{name}.py stopped.")
+    return f"{text}\n[{name} {time.time() - t:.1f} s]\n" if text else f"[{name} {time.time() - t:.1f} s]\n"
 
 
 def step(name, *args):
@@ -59,10 +90,10 @@ def gather(target, assessor_dir, saved=None, property_id=None):
 
 def start(target, assessor_dir=None, property_id=None):
     d = gather(target, assessor_dir, property_id=property_id)
-    step("survey", d)
-    step("draft", d)
+    print(run("survey", d), flush=True)
+    print(run("draft", d), flush=True)
     if json.loads((d / "facts.json").read_text())["photos"]:
-        step("sheet", d)
+        print(run("sheet", d), flush=True)
         print(f"Next: read {d}/read.png as READING.md explains, or edit {d}/spec.json by hand")
     else:
         print(f"No assessment photo. Check {d}/spec.json by hand.")
@@ -71,7 +102,7 @@ def start(target, assessor_dir=None, property_id=None):
 
 def finish(d):
     for s in ("solve", "build", "look", "panes", "drape", "paint", "check", "gate", "pack"):
-        step(s, d)
+        print(run(s, d), flush=True)
     print(f"Review {d}/drape.png, {d}/paint.png, {d}/windows.png, {d}/compare.png and {d}/views.png")
 
 
@@ -86,6 +117,8 @@ def main(a):
         local.add_argument("--assessor-dir")
     if a[0] == "start":
         parser.add_argument("--property-id")
+    if a[0] == "save":
+        parser.add_argument("--with-build", action="store_true", help="Embed build inputs and shape summary for rebuild.py")
     if a[0] == "rebuild":
         local.add_argument("--reuse", action="store_true")
     args = parser.parse_args(a[1:])
@@ -100,6 +133,11 @@ def main(a):
         identity.require_row(json.loads((d / "facts.json").read_text()), identity.source_rows(REPO))
         made.sign(d, who)
         r = pack.record(d)
+        if args.with_build:
+            import rebuild
+
+            r["build"] = rebuild.inputs(d)
+            r["built"] = rebuild.size((d / "model.glb").read_bytes())
         for p in made.problems(r):
             print("Before sharing:", p)
         f = HERE / "specs" / f"{r['row']}.json"
@@ -123,7 +161,7 @@ def main(a):
             d = gather(f"row:{r['row']}", args.assessor_dir, r, pid)
         (d / "spec.json").write_text(json.dumps(r["spec"], indent=1))
         made.restore(d, r["made_with"])
-        step("survey", d)
+        print(run("survey", d), flush=True)
         finish(d)
 
 

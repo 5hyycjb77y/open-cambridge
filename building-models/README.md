@@ -52,6 +52,8 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 | Pass, or the reasons a person or stronger model should look | `gate.py` | no |
 | Offline viewer and shareable record | `pack.py` | no |
 
+`model.py` runs these steps in one process through `render.py`, which vectorizes `look.raster`, `check.top` and `solve.project`, caches rendered views across steps, and caches `solve.camera` solutions in `work/<row>/cameras.json` with bit-identical output. `rebuild.py` regenerates GLB files directly from saved records created with `model.py save --with-build` (no photo, lidar file or work folder needed) and stops if the bounding box or material areas drift.
+
 `batch.py` runs these for many buildings. `section.py`, `crop.py` and `probe.py` answer one question at a time: a slice through the laser, a zoomed photo with a pixel grid, and a pixel turned into feet.
 
 ## How the geometry is decided
@@ -106,7 +108,7 @@ Photos, laser points and built models stay in `work/`, which Git ignores. The as
 - Owner names and mailing addresses are never requested from the open data table or saved from the page.
 - Every part of a model says where it came from: `laser`, `photo`, `record`, `reported` or `guess`. Walls nobody has seen are guesses, and the viewer's **Show sources** button colors them.
 
-The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py`.
+The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py` and `.venv/bin/python building-models/test_render.py`.
 
 ## Show the models in Walk
 
