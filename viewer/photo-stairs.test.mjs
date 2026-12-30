@@ -29,6 +29,7 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
+    [5312, "Spring St", "walks"], [5420, "Webster Ave", "walks"],
     [5555, "Windsor St", "walks"], [5777, "Otis St", "walks"], [8192, "Irving Ter", "walks"],
     [4087, "Kenwood St", "roads"], [4435, "Kelly Rd", "walks"], [4544, "Pleasant St", "trees"],
     [4560, "Pleasant Pl", "walks"], [4594, "Jay St", "walks"], [4617, "River St", "walks"],
@@ -103,9 +104,9 @@ test("the 179 Prospect link looks past the street tree toward the porch", () => 
       4161, 4162, 4166, 4188, 4212, 4259, 4322, 4349, 4413, 4435, 4499,
       4544, 4560, 4578, 4593, 4594, 4617, 4636, 4657, 4659, 4661, 4679,
       4730, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4964, 4981, 5191,
-      5215, 5260, 5303, 5331, 5346, 5371, 5406, 5458, 5538, 5555, 5558,
-      5565, 5619, 5642, 5665, 5694, 5699, 5705, 5740, 5743, 5746, 5777,
-      5788, 5907, 5939, 6086, 6107,
+      5215, 5260, 5303, 5312, 5331, 5346, 5371, 5406, 5420, 5458, 5538,
+      5555, 5558, 5565, 5619, 5642, 5665, 5694, 5699, 5705, 5740, 5743,
+      5746, 5777, 5788, 5907, 5939, 6086, 6107,
       6137, 6183, 6234, 6247, 6271, 6273, 6395, 6423, 6442, 6491, 6499,
       6578, 6654, 6716, 6764, 6779, 6799, 6826, 6854, 6860, 6873, 6880,
       6924, 6973, 6974, 8108, 8192, 18071]);

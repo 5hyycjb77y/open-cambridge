@@ -55,6 +55,8 @@ export const photoPaths = [
   }],
   // 106–108 Spring. Short sill apron in front of the recesses.
   [5312, {
+    // Look back along Spring so both doors clear the sidewalk tree.
+    street: [7845.566, -3118.426, 7831.731, -3149.511, 9.5],
     onCourt: edge("walks", 380, 158, [78528, -31429, 78138, -31358]),
     axis: [-0.1804, -0.98359],
     pavers: [],
@@ -64,6 +66,8 @@ export const photoPaths = [
   // 120–126 Webster. A sliver of lawn remains between the surveyed
   // walk and one end of the shared stone flight.
   [5420, {
+    // Face the four doors between the two trees on Webster.
+    street: [5085.349, -3044.888, 5050.424, -3053.217, 10.2],
     onCourt: edge("walks", 2332, 32, [50654, -30744, 50577, -30404]),
     axis: [-0.97266, -0.23222],
     pavers: [],
