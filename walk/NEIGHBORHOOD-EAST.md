@@ -35,6 +35,23 @@ Many points under the roof outline fall far below it. The median error on the re
 The [2021 assessor mirror](https://housing.crschmidt.net/cambma-images-2021/16163.jpg) shows the west door and high window. The camera fit uses ten visible corners and eight vertical edges of the three boxes. It omits corners concealed by the projecting floors. The median corner error is 1.18 pixels in the 1024 by 768 image. Projecting the two drawn frames back into that view puts all eight frame corners within 2.4 pixels of the marks. The remaining four openings rely on the other photographs. This is a check of the visible faces only.
 
 The nearest rendered trim stays 6.29 ft from row 13025 and 13.50 ft from row 13002. Both neighbors retain their original shapes and trim. Two estimated tree crowns give way only toward the projecting corners. Their trunks stay in place. No photographs are distributed with the drawing.
+## The curved entrance behind 378 Broadway
+
+[Walk into the court](../walk.html?light=day#F_762742_2960403~row-5987) · 5987 / 448-2 on [115-103](https://gis.cambridgema.gov/blockmaps/Block_115.pdf) · checked December 30, 2026.
+
+Look along the white canopy. The metal edge follows a curve, but the glass below it turns in seven flat sections. The reflection turns with each panel. Above it the upper windows wrap two corners. The other side of the house faces the garden. Six rises lead up to a landing under the terrace.
+
+The [Historical Commission’s planning index](https://cdash.cambridgema.gov/s/cdash/item/10611) identifies the April 2007 proposal for a separate house behind the existing one. [City address point 7263](../data/addresses.csv) is at the street house, row 6036 / 448-12. The link here identifies the illustrated building by its own footprint. The street number describes the parcel only.
+
+The [2009 Cambridge TAB photographs](https://cdash.cambridgema.gov/s/cdash/item/10612) show the entry, the terrace with its inset railing, the garden windows and the stairs. The [2016 front photograph](https://www.redfin.com/MA/Cambridge/378-Broadway-02139/unit-2/home/21494454) resolves the darker mullions, upper corner glazing, cedar courses and ledgestone. [Later City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show pots at the entrance. The illustration estimates the obscured side and rear walls, glass divisions in shade, trim depths, rail spacing, pots and paving. No separate unit or route is inferred.
+
+### Comparing the drawing with the records
+
+- The [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) includes 689 building returns at least 1.25 ft inside the City plan. In coordinates from vertex 20 toward 23, with positive y into the building, use the 225 returns where `(floor(x/3) + 2 × floor(y/3)) mod 3 = 1` as a check. Compare the highest rendered surface at each point. The City mesh, previous automatic drawing and new illustration cover 214, 221 and 225 points respectively. Of the 225, 12, 11 and 183 are within one vertical foot. Some rays cross a deck, railing or lower roof beneath an overhang.
+- For the 214 points covered by all three, median absolute error is 1.37, 1.37 and 0.10 ft. The 90th percentiles are 9.66, 10.12 and 3.06 ft. The largest remaining miss in the full set is 14.33 ft.
+- Projecting the rendered glass onto 34 traced panes in the 2016 view raised mean intersection over union from 0.054 to 0.645. The fit improved for 33 panes, including all 20 at the entrance. A second camera fit using the straight roof edges gave 0.067 to 0.642, with the distant strip window improving as well. Both use the same source photo that guided the drawing.
+- The City outlines leave 11.26 ft to the street house. The existing 11.132 ft check against its saved model stays in place. With trim, the closest horizontal gap to that model rises from 7.55 to 9.38 ft. The nearest of the other three checked buildings is 640 at 3.64 ft. Three estimated crowns pull back on the building side only. Geometry retains the City solid and the ordinary treatment stays available with district illustrations off.
+
 ## The rear house at 9 Decatur Street
 
 [9 Decatur Street](../walk.html?light=day#F_762935_2956837~row-4186) · 4186 / 684-21 on [94-61](https://gis.cambridgema.gov/blockmaps/Block_94.pdf) · checked December 30, 2026.
