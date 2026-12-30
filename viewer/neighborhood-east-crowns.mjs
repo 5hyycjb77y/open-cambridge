@@ -6,6 +6,7 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { prince } from "./neighborhood-east-prince.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { tremont } from "./neighborhood-east-tremont.mjs";
 import { courtside } from "./neighborhood-east-courtside.mjs";
@@ -144,7 +145,29 @@ const fits = new Map([
     "257,66,15,50,43,48,42,51,45,43,44,19,7,20,20,18,14", undefined, [28, 13, 27, 42, 51, 45, 43, 44]]],
 ]);
 
+// One-sided clearances for the court trees. Each limit is a horizontal
+// unit normal toward a wall, the gap in feet and the height where the
+// branches can start to reach over it. Keep the open side of the tree.
+const clearances = new Map([
+  // Low screen between the sliders, then the roof behind it.
+  [51534, [4089, "4277,-64425,23.8", "238,61,8,50,34,58,45,39,45,50,46,20,19,16,17,14,13",
+    [[.62499134, .78063168, 13.28, 7.3], [.62499134, .78063168, 18.54, 26]]]],
+  // The low branches turn the corner beside the first stair.
+  [51536, [4089, "4639,-64081,25.6", "256,63,11,50,41,45,73,36,42,54,46,20,9,7,7,9,9",
+    [[-.86465042, -.50237401, 2.24, 9], [-.62499134, -.78063168, 2.01, 21]]]],
+]);
+
+function besideWall([row, position, size, facade], i, point, shape, buildings, terrainEnabled) {
+  if (point.join() !== position || shape?.seed !== -i - 1 || shape.scientific !== "" ||
+      shape.near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
+  const b = buildings?.get(row);
+  if (!b || districtStudy(b, terrainEnabled) !== prince[row]) return shape;
+  return { ...shape, facade, variant: "prince-court" };
+}
+
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
+  const clearance = clearances.get(i);
+  if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;

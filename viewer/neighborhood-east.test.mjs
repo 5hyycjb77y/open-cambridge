@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
+import { DataUtils, Vector3 } from "three";
+import { generateTrees } from "./green.js";
 import { courts } from "./neighborhood-gardens.mjs";
 import { glassBlock } from "./glass-blocks.mjs";
 import { auburnTree } from "./neighborhood-east-crowns.mjs";
@@ -69,6 +71,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     [4256, "665-18", 19.45], [4290, "665-10", 24.31], [4299, "665-9", 22.92],
     [1169, "307-1", 18.157],
     [5577, "462-20", 55.26], [5536, "462-23", 43.468], [5600, "462-16", 81.319],
+    [4089, "693-22", 40.54],
     [4579, "630-11", 23.954],
     [778, "374-49", 22.955],
     [4317, "682-9", 14.43], [4878, "594-2", 28.04],
@@ -120,6 +123,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [5577, sites.get(5577).study.streetView],
     [5536, sites.get(5536).study.streetView],
     [5600, sites.get(5600).study.courtView],
+    [4089, sites.get(4089).study.courtView],
     [4579, sites.get(4579).study.courtView],
     [778, sites.get(778).study.courtView],
     [4317, fair.study.courtView], [4878, franklin.study.streetView],
@@ -185,6 +189,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [5577, [9403,55376], 0],
     [5536, [760, 55554], 0],
     [5600, [55369, 55370, 55371, 55378, 55561], 0],
+    [4089, [51534, 51536], 0],
     [4579, [51012, 51014, 51015], 0],
   ]) {
     const { b, roof } = sites.get(row);
@@ -196,7 +201,11 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     assert.equal(decks.length, count);
     const tops = roof.map(path => [Math.max(...path.map(p => p[2])), path]);
     const front = sites.get(row).frames[0];
-    const additions = row === 5577 ? [
+    const additions = row === 4089 ? [
+      // Fascias and screens at the garden sliders, then the first landing.
+      [-9.29, 11.48, 25.5, 32.89, 6.38], [29.11, 50.12, 25.5, 32.55, 6.38],
+      [-9.54, -5.05, -4.33, .12, 9.07], [-19.1, 61.4, -.41, 0, 19.13],
+    ] : row === 5577 ? [
       [20.49, 35.17, -6.31, 0, 8.73], [20.547, 35.314, -2.22, 0, 20.016],
     ] : row === 5536 ? [
       // Steps, railings, columns and the overhanging porch roof.
@@ -257,6 +266,42 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
+      if (row === 4089) {
+        const { variant, facade, ...retained } = fitted;
+        assert.equal(variant, "prince-court");
+        assert.deepEqual(retained, source);
+        for (const [east, north, gap, h] of facade) {
+          assert.ok(Math.abs(Math.hypot(east, north) - 1) < 1e-6 && gap > 0 && h > 0);
+        }
+        for (const stale of [{ near: [] }, { lean: [1, 0, 5] }, { variant: "other" },
+          { facade: [] }, { seed: 1 }, { scientific: "Acer" }, { row: source.row.with(1, 50) }]) {
+          const edited = { ...source, ...stale };
+          assert.equal(auburnTree(i, point, edited, byRow, true), edited);
+        }
+        assert.equal(auburnTree(i, point.with(0, 0), source, byRow, true), source);
+        assert.equal(auburnTree(i, point, source, new Map(), true), source);
+        const X = point[0] / 10, Y = point[1] / 10, lift = terrain.elevationAt(X, Y) - floor;
+        function conflict(shape, level) {
+          const { wood, leaves } = generateTrees({ Vector3 }, [
+            [X, -Y, point[2], level === 2, "", i, shape, level],
+          ], 0, true, true);
+          for (const { pos, leafFade } of [wood, leaves]) {
+            const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
+            for (let p = 0, k = 0; p < pos.length; p += 3, k += 4) {
+              if (intersects(pos[p], -pos[p+2], pos[p+1] + lift)) return true;
+              if (leafFade && (level === 0 || fade(k+3)) &&
+                  intersects(pos[p]-fade(k), fade(k+2)-pos[p+2], pos[p+1]-fade(k+1)+lift)) return true;
+            }
+          }
+          return false;
+        }
+        for (const level of [0, 1, 2]) assert.ok(!conflict(fitted, level), "tree " + i + " at level " + level);
+        const plain = auburnTree(i, point, source, byRow, false);
+        assert.equal(plain, source);
+        assert.ok(conflict(plain, 0), "original conflict " + i);
+        assert.ok(!conflict(auburnTree(i, point, source, byRow, true), 0), "second visit " + i);
+        continue;
+      }
       assert.equal(fitted.variant, limits ? "auburn-court" : "rear-courts");
       if (row === 2811 && (i === 40761 || i === 40763)) {
         assert.deepEqual(fitted.row, source.row.with(2, i === 40761 ? 22 : 21));
