@@ -87,7 +87,7 @@ export function streetPose(index, seconds) {
     yaw: yaw + turn - Math.PI / 2,
     role,
     effort,
-    travel: (seconds + offset) * speed,
+    speed, travel: (seconds + offset) * speed,
     fade: role === "bike" ? clamp(Math.min(distance, length - distance) / 35) : 1,
   };
 }
@@ -209,6 +209,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
     const model = chosen ?? templates.get(key),
       g = model.geometry;
     if (vertices + g.attributes.position.count > max || count >= feet.count) return;
+    if (!chosen && role === "bike") point.bikeColor = model.bikeColor;
     if (point.gait) poseWalker(chosen.rig, point.gait);
     else if (point.ride) model.pose(point.ride.crank, 1, point.ride.wheel);
     else model.pose(travel / model.stride, effort);
@@ -295,7 +296,7 @@ export function streetsideLife(scene, mobile = false) {
     sphere = new T.Sphere();
   const range2 = (mobile ? 274 : 418) ** 2;
   const max = mobile ? 6 : 12;
-  const residents = [];
+  const residents = [], streetBikes = [];
   let active = false;
   function update(cam, seconds = 0, layers = {}) {
     const a = cam.position.x,
@@ -305,6 +306,7 @@ export function streetsideLife(scene, mobile = false) {
     const seen = [],
       spectators = [];
     function include(p, id, list, limit) {
+      if (p.role === "bike" && id === layers.omitBike) return;
       const d2 = (p.x - a) ** 2 + (p.y - b) ** 2;
       if (d2 > limit || d2 < 3.6) return;
       p.ground = layers.terrain?.elevationAt(p.x, p.y) ?? 0;
@@ -315,7 +317,7 @@ export function streetsideLife(scene, mobile = false) {
       p.fade *= clamp((d - 1.9) / 1.36) * clamp((Math.sqrt(limit) - d) / 47);
       if (p.fade > 0) list.push({ p, id, d2 });
     }
-    residents.length = 0;
+    residents.length = streetBikes.length = 0;
     layers.daily?.nearby(a, b, Math.sqrt(range2), layers.clock, (p, id) => {
       p.h = 0.39;
       include(p, id, seen, range2);
@@ -363,6 +365,10 @@ export function streetsideLife(scene, mobile = false) {
         if (companion) p.grip = [];
         if (draws.add(p, id, d2 < close * close)) {
           if (p.resident) residents.push(p);
+          if (p.role === "bike") streetBikes.push({
+            id, x: p.x, y: p.y, heading: -p.yaw, ground: p.ground + p.h,
+            speed: p.speed, color: p.bikeColor,
+          });
           if (companion) layers.onDog?.(p, id, companion);
         }
       }
@@ -377,6 +383,7 @@ export function streetsideLife(scene, mobile = false) {
     group,
     update,
     residents,
+    get streetBikes() { return group.visible ? streetBikes : []; },
     pick(ray, limit) {
       if (!group.visible) return;
       // The dynamic batch has no separate meshes per person.

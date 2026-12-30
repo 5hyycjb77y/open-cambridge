@@ -16,6 +16,7 @@ export const DOCK_FT = 2.5;
 const RANGE = 900, MOVED_FT = 60, ROW_DEPTH_FT = 6, STREET_FT = 400, ROAD_FT = 60, BADGE_FT = 3.4, BADGE_Y = 10.5;
 const PILLAR_FT = 3, CLEARANCE = 0.2; // includes the rear tire overhang
 const BLUE = "#1769aa", STEEL = "#8d9698", DARK = "#23282b", GREY = "#8b8f90";
+const BLUE_FRAME = parseInt(BLUE.slice(1), 16);
 
 // All City polygon rings use east/north tenths of a foot. A row overlaps a
 // polygon if its center is inside, or any edge intersects the rectangle. This
@@ -323,7 +324,14 @@ export function walkBikes(scene, nav, blocked, road, terrain) {
   const box = (w, h) => new T.Box3(new T.Vector3(-w / 2, 0, -ROW_DEPTH_FT / 2),
     new T.Vector3(w / 2, h, ROW_DEPTH_FT / 2));
   const pillarBox = box(PILLAR_FT, 7.8), fullBox = box(DOCK_FT, 4.3), emptyBox = box(DOCK_FT, 3.02);
-  let hills, nextExpiry = Infinity;
+  let hills, nextExpiry = Infinity, loan, pickups = [];
+  // Taking a bike changes only the illustration. The live count, station
+  // card and feed records always show the operator's unmodified report.
+  function borrowBike(point) {
+    if (loan === point) return;
+    loan = point;
+    drawnAt = null;
+  }
   // Redraw for movement, terrain changes, incoming reports and expiring counts.
   function update(x, y) {
     const now = Date.now();
@@ -334,6 +342,7 @@ export function walkBikes(scene, nav, blocked, road, terrain) {
     drawnAt = [x, y];
     const lists = { docks: [], pillars: [], ready: [], broken: [] };
     shown = [];
+    pickups = [];
     for (const s of stations) {
       if (Math.hypot(s.at[0] - x, s.at[1] - y) > RANGE) continue;
       if (reporting(s, now)) nextExpiry = Math.min(nextExpiry, s.measured + SILENT_MS + 1);
@@ -343,21 +352,31 @@ export function walkBikes(scene, nav, blocked, road, terrain) {
       badge.scale.set(BADGE_FT * 2, BADGE_FT, 1);
       badge.material = badgeMaterial(badgeText(s, now));
       badge.visible = true;
+      const available = s.renting && reporting(s, now) && s.bikes > 0;
+      function pickup(x, y, slot) {
+        if (available) pickups.push({ id: s.id, x, y, slot, heading: (row.heading ?? 0) + Math.PI / 2, color: BLUE_FRAME });
+      }
       if (row.marker) {
+        pickup(...row.at, 0);
         const base = hills ? terrain.elevationAt(...row.at) : 0;
         badge.position.set(row.at[0], base + BADGE_Y, -row.at[1]);
       } else {
         const { docks, ready, broken } = docked(s, now), start = -docks * DOCK_FT / 2;
         const pillar = dockFrame(row, start - PILLAR_FT / 2, PILLAR_FT, terrain);
         lists.pillars.push(pillar);
+        // Either the terminal or any part of a long station can start a
+        // simulated ride. A ready bike is always taken from a blue slot.
+        pickup(pillar.elements[12], -pillar.elements[14], 0);
+        const taken = loan?.id === s.id ? Math.min(loan.slot, ready - 1) : -1;
         boxes.push({ frame: pillar, inverse: pillar.clone().invert(), box: pillarBox });
         badge.position.set(0, BADGE_Y, -1).applyMatrix4(pillar);
         for (let i = 0; i < docks; i++) {
           const frame = dockFrame(row, start + (i + .5) * DOCK_FT, DOCK_FT, terrain);
           lists.docks.push(frame);
-          if (i < ready) lists.ready.push(frame);
-          else if (i < ready + broken) lists.broken.push(frame);
-          boxes.push({ frame, inverse: frame.clone().invert(), box: i < ready + broken ? fullBox : emptyBox });
+          pickup(frame.elements[12], -frame.elements[14], Math.min(i, ready - 1));
+          if (i !== taken && i < ready) lists.ready.push(frame);
+          else if (i >= ready && i < ready + broken) lists.broken.push(frame);
+          boxes.push({ frame, inverse: frame.clone().invert(), box: i !== taken && i < ready + broken ? fullBox : emptyBox });
         }
       }
       badge.updateMatrixWorld();
@@ -389,7 +408,8 @@ export function walkBikes(scene, nav, blocked, road, terrain) {
   }
 
   return {
-    group, update, pick,
+    group, update, pick, borrowBike,
+    get pickups() { return group.visible && drawnAt && Date.now() < nextExpiry ? pickups : []; },
     station(id) { return shown.find(item => item.station.id === id)?.station ?? null; },
     get error() { return error; },
     get count() { return shown.length; },

@@ -173,6 +173,8 @@ import { neighborhood, neighborSteps } from "./neighbors.mjs";
 import { clear, haze } from "./river-haze.mjs";
 import { isCharles } from "./memorial-water.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
+import { bikeExit, nearbyBike } from "./bike-entry.mjs";
+import { vehicleKey } from "./vehicle-key.mjs";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
@@ -1280,6 +1282,59 @@ function showDashboard(speed) {
   // Looking away from the road moves the dashboard out of view.
   $("carRig").style.transform = `translate3d(calc(-50% - ${(ride.orbit * innerWidth * 0.7).toFixed(0)}px), ${(ride.elevation * innerHeight * 0.8).toFixed(0)}px, 0)`;
 }
+// Walk up to a bike on the street or at a rack or Bluebikes station.
+// The Bike button still works anywhere, including with both layers off.
+let borrowedBike;
+function bikeWithinReach() {
+  if (!onFoot() || quadNear || kaiju || wardrobe || placeBusy || fall || motion.feet !== null ||
+      document.body.dataset.racing || timeMachine.fastForwarding || !$("carOffers").hidden) return;
+  const parked = district?.parking?.parkedBikes ?? [], live = riders.streetBikes, docks = bikes?.pickups ?? [];
+  const path = riders.shown ? [] : life?.streetBikes ?? [];
+  if (!parked.length && !live.length && !docks.length && !path.length) return;
+  return nearbyBike(at(), state.yaw, live, parked, docks, (x, y, dx, dy, ground) =>
+    walls.reach(x, y, dx, dy) === 1 &&
+    Math.abs(standingHeight(x, y) - (ground ?? terrain.elevationAt(x + dx, y + dy))) < 5, path);
+}
+function bikePrompt() {
+  const target = bikeWithinReach(), prompt = $("bikePrompt");
+  if (prompt.hidden === !!target) prompt.hidden = !target;
+  if (!target) return;
+  const blue = target.source === "station" || target.rider?.ride.kind === "bluebikes";
+  const action = $("bikeAction"), text = blue ? "Ride a Bluebike" : "Ride this bike";
+  if (action.textContent !== text) action.textContent = text;
+}
+function rideNearbyBike() {
+  const target = bikeWithinReach();
+  if (!target) return;
+  const { source, point, rider } = target;
+  trips?.close();
+  closeDetails();
+  clearTurn();
+  if (rider) {
+    getOn(rider);
+    if (!ride?.rider) return;
+    return steerMyself();
+  }
+  if (document.pointerLockElement) document.exitPointerLock();
+  hideTreeCard();
+  showTrainCard(null);
+  setBike(true);
+  borrowedBike = { source, point, color: point.color };
+  if (source === "path") {
+    // Memorial Drive's illustrated cyclists run independently of traffic.
+    foot = [point.x, point.y];
+    state.yaw = point.heading;
+    bike = { ...bike, speed: point.speed };
+    updateBikeUI();
+  }
+}
+// The loaded block can change while riding. Hide the borrowed frame only
+// while its rack is in this block, and restore it on every way out of Bike.
+function syncBikeLoan() {
+  bikes?.borrowBike(borrowedBike?.source === "station" ? borrowedBike.point : undefined);
+  const rack = borrowedBike?.source === "rack" ? borrowedBike.point.id : undefined;
+  if (district?.parking?.borrowBike(rack)) renderer.shadowMap.needsUpdate = true;
+}
 // Ride along with a simulated bike. Like the quad it counts as a car for the view and the exits, and
 // `ride.rider` marks what differs. The bike keeps to its own trip, and you look around.
 function getOn(o) {
@@ -1296,7 +1351,7 @@ function getOn(o) {
   offerCars(false);
   if (cars) cars.choose(null);
   if (!riders.board(o)) { riders.board(null); return notice("That bike has gone. Choose another."); }
-  ride = { car: true, rider: { mode: "bike" }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, zoom: 1, bike: createBikeState() };
+  ride = { car: true, rider: { mode: "bike", color: o.bikeColor }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, zoom: 1, bike: createBikeState() };
   document.body.dataset.riding = "rider";
   motion = createMotion();
   clearBike();
@@ -1305,7 +1360,7 @@ function getOn(o) {
   if (!ride?.rider) return;
   lastUI = 0;
   $("riderOut").focus({ preventScroll: true });
-  notice("Drag to look around. Choose Rider’s view or press V to switch cameras. Press Esc or Get off to walk from here.", 5000);
+  notice("Drag to look around. Choose Rider’s view or press V to switch cameras. Press F, Esc or Get off to walk from here.", 5000);
 }
 function riderSeat(seat) {
   setRiderView(cam, ride, seat);
@@ -1333,10 +1388,11 @@ function advanceRider(dt) {
 // From here the bike is yours, with the same keys as the Bike button.
 function steerMyself() {
   if (!ride?.rider) return;
-  const { speed } = ride.bike;
+  const { speed } = ride.bike, { color } = ride.rider;
   riders.release();
   getOut();
   setBike(true);
+  borrowedBike = { source: "rider", color };
   bike = { ...bike, speed };
   updateBikeUI();
 }
@@ -4124,6 +4180,7 @@ function draw() {
   } else if (companions) companions.group.visible = false;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, simulatedBikes: riders.shown, walker: chasing() || ride?.trip || ride?.rider ? [s.x, s.y] : null };
+    if (borrowedBike?.source === "path") areas.omitBike = borrowedBike.point.id;
     areas.dogFor = dogFor;
     areas.onDog = (point, id, breed) => companions.add(point, id, breed, {
       cam, height: (x,y) => terrain.elevationAt(x,y), reach: cameraReach, time: streetTime,
@@ -4251,10 +4308,12 @@ function followWalker(s) {
   const neighbor = ride?.resident;
   const role = riding ? "bike" : neighbor?.role ?? "walk";
   const look = neighbor ? neighbor.id : costumed && !riding ? beaver : walker.look;
-  if (person.look !== look || person.role !== role) {
+  const bikeColor = riding ? (trip ? ride.rider?.color : borrowedBike?.color) : undefined;
+  if (person.look !== look || person.role !== role || person.bikeColor !== bikeColor) {
     person.figure?.geometry.dispose();
-    const figure = neighbor ? streetFigure(role, (neighbor.id * 37) % 31 + 97, true) : streetFigure(role, 0, true, false, look);
-    Object.assign(person, { look, role, figure });
+    const figure = neighbor ? streetFigure(role, (neighbor.id * 37) % 31 + 97, true)
+      : streetFigure(role, 0, true, false, bikeColor ? { ...look, bikeColor } : look);
+    Object.assign(person, { look, role, figure, bikeColor });
   }
   person.group.visible = view.fade > 0;
   // Figures turn counterclockwise, the reverse of a compass heading.
@@ -4598,6 +4657,7 @@ function setBike(on, announce = true) {
     setWalk(false);
     if (!state.bike && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(thumbs.wants() ? 0.2 : 1.1)) turnToPath();
   }
+  if (!on) borrowedBike = undefined;
   state.bike = on;
   orbit = 0;
   clearBike();
@@ -4606,7 +4666,7 @@ function setBike(on, announce = true) {
     canvas.focus({ preventScroll: true });
     notice(thumbs.wants() ? "Hold Pedal to ride. Slide to steer." : $("pedal").offsetWidth
       ? "Hold Pedal to ride · Drag to steer · Hold Brake to stop"
-      : "W/S to pedal and brake · Shift to sprint · A/D to steer · " + (chasing() ? "Drag to look around" : "B for bell"), 4200);
+      : "W/S to pedal and brake · Shift to sprint · A/D to steer · " + (chasing() ? "Drag to look around" : "B for bell") + " · F to get off", 4200);
   }
   dirty = true;
 }
@@ -5070,6 +5130,7 @@ function frame() {
   tickCars(dt);
   riders.tick(dt);
   tickQuad(dt);
+  syncBikeLoan();
   if (!ride?.drone || !meetup?.waiting) advanceRide(dt);
   if (riding() && needsBlock(loadCenter(), anchor, pendingCenter, ridingReach)) loadBlock().catch(error);
   if (bikes?.visible && !localView) {
@@ -5084,6 +5145,7 @@ function frame() {
     if (bikes.error && !bikesFailure) notice("Live bike counts unavailable. Retrying automatically.");
     bikesFailure = !!bikes.error;
   }
+  bikePrompt();
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
   if (!localView && (streetMotion || poolMotion || wildMotion) && !document.hidden && !reducedMotion.matches) {
@@ -6573,9 +6635,16 @@ function controls(locate) {
         }
       }
     }
-    if (key(e) === "f" && !e.repeat) {
-      if (ride?.boat) leaveQuad();
-      else if (quadNear) boardQuad();
+    if (vehicleKey(e)) {
+      if (ride?.boat) return leaveQuad();
+      const exit = bikeExit(ride, cycling());
+      if (exit === "passenger") return getOut("Back on foot.");
+      if (exit === "bike") {
+        setBike(false);
+        return notice("Back on foot.");
+      }
+      if (quadNear) return boardQuad();
+      return rideNearbyBike();
     }
     if (key(e) === "v" && !e.repeat && ride?.boat) quadView();
     if (key(e) === "v" && !e.repeat && ride?.trip) return tripView();
@@ -6929,6 +6998,7 @@ function controls(locate) {
   }
   $("carOut").onclick = () => getOut("Back on foot.");
   $("quadBoard").onclick = boardQuad;
+  $("bikeEnter").onclick = rideNearbyBike;
   $("quadOut").onclick = () => getOut("Back on Riverside's dock.");
   $("quadView").onclick = () => {
     quadView();

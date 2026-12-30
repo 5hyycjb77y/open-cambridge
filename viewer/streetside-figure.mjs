@@ -502,9 +502,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     { form, bead, stitch, part } = model;
   const n = racing ? 22 : look ? 18 : detail ? 10 : 6,
     m = racing || look ? 12 : detail ? 7 : 4;
-  const wheels = ride
-    ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing, !!look)
-    : null;
+  let bikeColor;
+  if (ride) bikeColor = racing ? 0x15465c : look ? look.bikeColor ?? luggage
+    : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]);
+  const wheels = ride ? bicycle(model, bikeColor, detail, racing, !!look) : null;
   const w = build * (jog ? 0.95 : 1),
     armX = look === beaver ? .64 : (ride ? 0.558 : 0.532) * w * shape.shoulder;
   const hem = still ? -0.222 : 0.069;
@@ -1262,7 +1263,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   pose(0);
   // A chosen character walks, runs and jumps with walker-gait.mjs.
   const rig = look && { trunk, head, limbs, skirted, armX, contacts };
-  return { geometry, scale, stride: stride * scale, pose, contacts, rig, grip };
+  return { geometry, scale, stride: stride * scale, pose, contacts, rig, grip, bikeColor };
 }
 
 // The race jersey and number are original illustrations. Its map uses

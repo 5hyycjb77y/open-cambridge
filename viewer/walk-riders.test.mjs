@@ -175,9 +175,11 @@ test("Walk draws, picks and describes simulated bikes", async (t) => {
   assert.equal(bikes.pick({ x: 400, y: 400 }, cam, new Group(), { ...size, reach: 5000 }) === bikes.chosen, false, "you cannot select the bike you are on");
   // Steering it yourself takes it out of the simulation, and the rest ride on.
   const { id } = bikes.chosen;
+  assert.ok(bikes.streetBikes.some(o => o.id === id));
   bikes.release();
   for (let i = 0; i < 40; i++) { bikes.advance(1 / 15); bikes.update(...start.at, 1 / 15, true, cam); }
   assert.equal(bikes.ridden(), null);
+  assert.ok(bikes.streetBikes.every(o => o.id !== id));
   assert.ok(bikes.near > 5 && bikes.nearby(...start.at, cam, [], 999).every(({ o }) => o.id !== id));
   // Everyone else's trip ends in time, and so does a ride along.
   const other = bikes.nearby(...start.at, cam, [], 999).sort((a, b) => a.minutes - b.minutes)[0];

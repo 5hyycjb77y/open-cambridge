@@ -68,6 +68,10 @@ Where Bluebikes alone exceed an estimate, the estimate is raised to match and no
 
 In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Pick a month, a day and a time. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
 
+On foot, walk up to a simulated bike, a Memorial Drive path cyclist or a bike parked at an illustrated street rack. Press **F** or tap **Ride this bike** to start pedaling. Press **F** again to get off, including during a ride along or a bike commute.
+
+Turn on **Display > Bike share stations** and walk up to a terminal or dock. If the station is renting and reports bikes available, press **F** or tap **Ride a Bluebike**. This is a simulated ride. No rental starts and the live counts stay unchanged. Borrowed bikes reappear at the station or rack when you get off.
+
 Pick a bike from the list to ride along with it, or click or tap one on the street to see where it is going and choose **Ride along**. The bike keeps to its own trip in real time. You start in third person behind the rider. Drag to look around, choose **Rider's view** to see through their eyes, or press **V** to switch views. You can get off anywhere. **Steer myself** hands the bike to you, with the same keys as **Bike**. Bike also works without picking anyone. A bike trip in [My commute](../walk/COMMUTE.md) uses this network and these lanes too.
 
 `walk.html?riders=9-tuesday-495` opens a September Tuesday at 8:15 AM. `?riders=1` uses Cambridge's current time. Bikes follow the Time Machine, and disappear during fast sky playback. With simulated cars on too, both share one clock.

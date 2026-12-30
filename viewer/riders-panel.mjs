@@ -191,6 +191,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
   return {
     show, tick,
     get shown() { return shown(); },
+    get streetBikes() { return shown() ? bikes.streetBikes : []; },
     // What cars should start at when they join bikes already on the street.
     get carTime() { return shown() ? { day: carDay(bikes.time.day), minute: bikes.time.minute } : undefined; },
     sameTime: (day, minute) => shown() && day === carDay(bikes.time.day) && Math.abs(minute - bikes.time.minute) < 0.01,
