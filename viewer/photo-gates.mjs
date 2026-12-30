@@ -25,6 +25,10 @@ const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
 const otis = { row: 5777, id: 2891, path: [85202, -27481, 84307, -27338],
   segment: 0, from: .6815, to: .823 };
 const cuts = [
+  // 11 Magazine. The mapped return ends in the side stringer.
+  // Stop the illustrated timber post about six inches short of it.
+  { row: 4682, id: 15009, path: [17778, -49721, 17826, -49755, 17921, -49637],
+    segment: 1, from: .968, to: 1 },
   // 370–372 Windsor. Leave the garden run in place on both sides of
   // the common flight. Estimate a little room outside its iron rails.
   { row: 5699, id: 14092, segment: 5, from: .4255, to: .5295,
