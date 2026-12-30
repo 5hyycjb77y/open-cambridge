@@ -80,6 +80,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     [3778, "719-17", 13.13],
     [3870, "710-16", 19.55], [5764, "471-11", 25.36], [4340, "675-13", 14.939],
     [4078, "697-7", 14.165], [4089, "693-22", 40.54], [4106, "692-18", 20.26],
+    [3841, "713-26", 10.43], [6279, "385-54", 22.41],
     [993, "347-29", 19.38], [3049, "43-32", 17.61],
     [5693, "463-6", 14.41], [4917, "572-4", 9.83], [4316, "675-16", 47.932],
     [4579, "630-11", 23.954],
@@ -133,6 +134,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [4340, sites.get(4340).study.streetView],
     [5693, sites.get(5693).study.streetView], [4917, sites.get(4917).study.courtView],
     [4316, sites.get(4316).study.courtView],
+    [3841, sites.get(3841).study.courtView], [6279, sites.get(6279).study.courtView],
     [993, sites.get(993).study.courtView], [3049, sites.get(3049).study.courtView],
     [1169, sites.get(1169).study.streetView],
     [5577, sites.get(5577).study.streetView],
@@ -213,6 +215,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [5536, [760, 55554], 0],
     [5600, [55369, 55370, 55371, 55378, 55561], 0],
     [4298, [53222, 53223], 0], [3860, [52088, 52089, 52090], 0],
+    [3841, [52696, 52698, 53166], 0], [6279, [55905, 55906, 55908], 0],
     [993, [56207, 56483], 0], [3049, [45175], 0],
     [3778, [52079, 52686], 0],
     [4172, [54024], 0],
@@ -231,7 +234,13 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     assert.equal(decks.length, count);
     const tops = roof.map(path => [Math.max(...path.map(p => p[2])), path]);
     const front = sites.get(row).frames[0];
-    const additions = row === 993 ? [
+    const additions = row === 3841 ? [
+      // Low projection below the small light and the porch cover.
+      [-11.34, -8.67, 18.34, 24.93, 6.76], [1.1, 7.73, -4.423, 0, 11.49],
+    ] : row === 6279 ? [
+      // Outer posts and the upper edge over the lower porch.
+      [0.22, 22.13, -4.32, -4.12, 10.58], [.13, 22.26, -1.45, 0, 20.19],
+    ] : row === 993 ? [
       // The roof triangles do not include the rails over either terrace.
       [.92, 18.49, 25.96, 28.97, 23.84], [.92, 18.49, 28.9, 34.95, 15.33],
     ] : row === 3049 ? [
@@ -328,7 +337,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
-      const fitName = { 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
+      const fitName = { 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
       if (fitName) {
         const { variant, facade, ...retained } = fitted;
         assert.equal(variant, fitName);
@@ -363,7 +372,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
             const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
             // A distant leaf can span an entire porch even with every
             // corner clear. Check the triangles as the cards shrink.
-            if (leafFade && (side || (level === 2 && [993, 3049, 3778, 3870, 5764, 4340, 4298, 3860].includes(row)))) {
+            if (leafFade && (side || (level === 2 && [3841, 6279, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860].includes(row)))) {
               const frame = side ?? front;
               const bounds = boxes.map(([l, r, s, t, h, bottom = 0]) =>
                 new Box3(new Vector3(l, s, bottom), new Vector3(r, t, h)));
@@ -491,6 +500,78 @@ function closedShell(display) {
   }
   for (const e of edges) assert.ok(edges.has(e.split("/").reverse().join("/")));
 }
+
+test("The rear houses at Allston and Elm keep their separate bays, entrances and end walls", () => {
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const coords = (f, x, d) => [f.X + f.u * x + f.v * d, f.Y + f.v * x - f.u * d];
+  for (const [row, name, count, stations] of [
+    [3841, "145 Allston Street", 17, [
+      // Opposed slopes, shallow wing, back shed, three-sided bay.
+      [14.69, 21.74, 28.28], [7.87, 4.74, 28.05], [-6.15, 24.02, 12.27],
+      [7.19, 31.24, 20.92], [15.19, -1.62, 12.2],
+    ]],
+    [6279, "185½ Elm Street", 14, [
+      [9.46, 6.66, 23.72], [30.35, 12.82, 23.56], [16.12, -2.6, 11.89],
+    ]],
+  ]) {
+    const { b, display, faces, frames: [front], roof, study } = sites.get(row);
+    closedShell(display);
+    assert.equal(study.address, name);
+    assert.equal(study.keepAutomatic, true);
+    const base = buildingSite(b, terrain, streets).base;
+    const grade = (x, y) => terrain.elevationAt(x, y) - base;
+    const near = trace(row, 32, false, grade);
+    assert.equal(near.glass.length, count);
+    checkBacking(row, near, faces);
+    for (const [dist, mobile] of [[47, true], [310, true], [325, false]]) {
+      const away = trace(row, dist, mobile, grade);
+      assert.deepEqual(away.glass.map(g => g.args), near.glass.map(g => g.args));
+    }
+    for (const [x, d, expected] of stations) {
+      const [X, Y] = coords(front, x, -d);
+      const top = Math.max(...roof.map(t => roofHeight(X, Y, t)));
+      assert.ok(Math.abs(top - expected) < 0.06, row + " roof at " + [x, d] + " got " + top);
+    }
+    const treads = near.box.filter(({ args }) => args[4] === .091);
+    assert.equal(treads.length, 3);
+    const along = row === 6279;
+    const { f, args: [x, y, z, , h, depth] } = treads.at(-1);
+    const step = (depth - .07) / 2 - .034;
+    const foot = grade(...coords(f, x + (along ? step : 0), z + (along ? 0 : step))) + .39;
+    const rise = y + h - foot;
+    assert.ok(rise > .34 && rise < .67, row + " last riser " + rise);
+    for (const k of [1, 2]) {
+      const a = treads[k - 1].args, b = treads[k].args;
+      assert.ok(Math.abs(a[1] - b[1] - rise) < 1e-5);
+      assert.ok(along ? b[0] > a[0] && b[2] === a[2] : b[2] > a[2] && b[0] === a[0]);
+    }
+    if (along) {
+      // The shaded return inherits the old estimated centers only.
+      // Neither side of the paired sash shares glass with the other.
+      const panes = near.glass.filter(({ f }) => f.bearing > 23 && f.bearing < 26);
+      assert.deepEqual(panes.map(p => p.args[0]), [7.249, 18.307, 27.895, 30.835, 7.249, 18.307, 27.895, 30.835]);
+      assert.equal(near.glass.filter(({ f }) => f.bearing > 105 && f.bearing < 124).length, 0);
+      assert.equal(near.glass.filter(({ f }) => f.bearing > 286 && f.bearing < 304).length, 0);
+    }
+    // Check the full projected widths of the pitched boards as well as
+    // their centers. The back of the shed at Allston and both gable ends
+    // at Elm have very little room for a projecting sill or fascia.
+    const [X, Y] = along ? coords(front, 35.26, 0) : coords(front, 0, -33.74);
+    const [u, v] = along ? [-front.u, -front.v] : [front.v, -front.u];
+    for (const { f, args: [x, , z, w, h, depth, , tilt = 0, turn = 0] } of near.box) {
+      const [a, b] = coords(f, x, z);
+      const d = (a - X) * u + (b - Y) * v;
+      const across = f.u * u + f.v * v, outward = f.v * u - f.u * v;
+      const c = Math.cos(turn), s = Math.sin(turn);
+      const width = w * Math.abs(Math.cos(tilt)) + h * Math.abs(Math.sin(tilt));
+      const reach = (Math.abs(c * across - s * outward) * width + Math.abs(c * outward + s * across) * depth) / 2;
+      assert.ok(d - reach >= -.001 && (!along || d + reach <= 36.611), row + " trim at " + [x, z]);
+    }
+  }
+  assert.match(exteriorSource(3841, sites.get(3841).study).url, /73740$/);
+  assert.match(exteriorSource(6279, sites.get(6279).study).url, /92237$/);
+  for (const row of [3822, 3832, 3845, 6250, 6264]) assert.ok(!sites.has(row));
+});
 
 test("The courtyard gables on Elm and Rice keep their measured pitches and distinct entrances", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
