@@ -375,7 +375,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
   geo.setAttribute("uv", new T.BufferAttribute(uv.subarray(0, 2 * vertex), 2));
   yield;
   geo.setAttribute("normal", flatNormals(geo.attributes.position.array));
-  const material = shadeArchitecture(new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }));
+  const material = shadeArchitecture(new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }), "wall", "skyline");
   material.defines = { USE_UV: "" };
   const shade = material.onBeforeCompile;
   material.customProgramCacheKey = () => "oc-skyline";

@@ -13,6 +13,23 @@ Look at the nearest tree on [Aberdeen Avenue](https://burhanazeem.github.io/open
 
 Use the generated surface as illustration. A bark preset cannot identify a tree or establish its condition. Keep observations, records, geometry, selection and collisions independent of the finish.
 
+## Generic buildings in High graphics
+
+Start at [MIT on Massachusetts Avenue](../walk.html?quality=full&light=day#massave=mit). Fly toward Kendall Square and compare roofs at 200, 800 and 2,000 feet. Look for texture changes at block boundaries and shimmer where walls recede. Check the same view with illustrated surfaces disabled and in Geometry.
+
+[The material shader](../viewer/generic-materials.mjs) changes reflected light and relative brightness on existing city meshes. Generic skyline walls borrow brick or fine aggregate based on the illustrated palette. Pitched and flat roofs have separate grains. At street level, facade canvases retain their painted joints and windows. Roof colors, slopes, heights, selection and collisions still come from the existing viewer. A scan never establishes the material or condition of a particular property.
+
+The [shared texture](material-relief.webp) packs four 192-pixel repeats into a 512 × 512 WebP. Each has a 32-pixel wrapped border so coordinates near an edge still sample their own pattern through mip level five. The shader projects the repeats in feet, filters them at the pixel footprint and fades out fine grain before the wider weathering. It draws no extra faces. The original materials remain visible while the image loads.
+
+| Local source and [CC0](https://polyhaven.com/license) credit | Illustrated use |
+| --- | --- |
+| [Red Brick](https://polyhaven.com/a/red_brick) by Rob Tuytel, [Harvard study](../tour/harvard/README.md) | Twenty courses in 4.5 feet on warm skyline walls |
+| [Rocky Trail 02](https://polyhaven.com/a/rocky_trail_02) by Amal Kumar, [lighting study](../tour/light/README.md) | Mineral grain at 5 feet on masonry and 9 feet on flat roofs, plus a broader wash |
+| [Grey Roof 01](https://polyhaven.com/a/grey_roof_01) by Rob Tuytel, [lighting study](../tour/light/README.md) | Pitched skyline roofs at the same 19-foot repeat as the close shingle scan |
+| [Wood Peeling Paint Weathered](https://polyhaven.com/a/wood_peeling_paint_weathered) by Dimitrios Savva and Rob Tuytel, [lighting study](../tour/light/README.md) | Painted wood grain and filtered vertical streaks |
+
+The regular build uses the checked-in image. To regenerate and check it, run `python3 walk/bake-material-relief.py` with Pillow and NumPy. It reads the local WebPs, centers luminance and normal channels, then checks the decoded image for bias and edge continuity. Run `node --test viewer/generic-materials.test.mjs` to check the shared sampler and shader hooks.
+
 ## How the bark works
 
 [The baker](bake-bark.rs) grows a 512 × 512 height field from the [willow preset](https://github.com/xirtus/Matsynth/blob/758c3d01eb189a45f954a0d6c4a293e6d80fcc4f/presets/bark_willow.preset) (seed 7). It averages the field down to 128 × 128, emphasizes local relief and writes [one hex digit per sample](../viewer/bark-relief.mjs). That pattern supplies cracks at two scales for many kinds of illustrated trees. [The tree renderer](../viewer/green.js) combines it with the existing tint, grain and lichen on the cached 512 × 1024 canvas. [Memorial Drive](../viewer/memorial-park.mjs) reuses the canvas for its mottled plane trees.

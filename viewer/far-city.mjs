@@ -110,7 +110,7 @@ function drawRing(ring, height, emit, repeat) {
 }
 
 function finish(drawn) {
-  const material = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }));
+  const material = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), "wall", "skyline");
   material.defines = { USE_UV: "" };
   const shade = material.onBeforeCompile;
   material.customProgramCacheKey = () => "oc-far-city";
