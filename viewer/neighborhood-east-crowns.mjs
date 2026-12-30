@@ -7,6 +7,8 @@ import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
 import { fairmont } from "./neighborhood-east-fairmont.mjs";
+import { mansard } from "./neighborhood-east-mansard.mjs";
+import { carriage } from "./neighborhood-east-perry.mjs";
 import { franklin } from "./neighborhood-east-franklin.mjs";
 
 const fits = new Map([
@@ -47,6 +49,18 @@ const fits = new Map([
     "99,33,8,15,20,25,31,16,11,31,31,20,18,17,16,15,13", undefined, [15, 8, 12, 30, 16, 11, 31, 31]]],
   [52824, [4878, "11749,-43803,12.3", -52825, "",
     "123,30,11,31,37,46,36,26,36,49,33,19,20,19,18,15,15", undefined, [31, 37, 46, 36, 26, 36, 42, 33]]],
+  // Broadway's rear terrace, canted bay and entrance tower.
+  [54811, [5452, "26242,-30576,21", -54812, "",
+    "210,47,17,54,50,53,52,53,50,52,53,15,19,20,19,18,16", undefined, [50, 19, 18, 22, 26, 50, 50, 50]]],
+  [54815, [5452, "25805,-30282,18.2", -54816, "",
+    "182,55,15,30,39,29,30,32,35,35,26,20,20,19,16,13,9", undefined, [17, 23, 29, 30, 32, 35, 35, 16]]],
+  [54819, [5452, "25958,-30012,19.7", -54820, "",
+    "197,63,18,28,34,31,32,29,32,31,28,20,19,18,17,15,12", undefined, [10, 34, 31, 32, 29, 32, 25, 8]]],
+  // The two ends of the west gable at Perry.
+  [53670, [4405, "15562,-57358,7.8", -53671, "",
+    "78,23,12,26,19,23,29,25,20,23,26,19,20,17,17,16,14", undefined, [16, 9, 19, 29, 25, 20, 23, 26]]],
+  [53673, [4405, "15681,-57061,7.5", -53674, "",
+    "75,32,8,17,16,16,12,17,17,14,11,0,13,20,19,18,0", undefined, [9, 16, 16, 12, 17, 17, 4, 3]]],
 ]);
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
@@ -54,7 +68,7 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach] = fit;
   const b = buildings?.get(row);
-  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row];
+  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ?? carriage[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
