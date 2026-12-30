@@ -50,15 +50,17 @@ test("No selected rows in the reserve. Each elevation cites its public evidence"
   }
 });
 
-test("Mildred Hamilton keeps automatic housing only on the matching surveyed site",async()=>{
+test("Mildred Hamilton and the Prospect courts keep automatic housing only on matching surveyed sites",async()=>{
   const {B,P}=await localCity();
   const eligible=availableForDrawing(B,P);
-  const b=B.find(b=>b[4]===4579);
-  assert.ok(rows.includes(4579) && !studies[4579] && eligible(b));
-  for (const changed of [
-    b.with(0,"630-6"), b.with(2,"OUTBLDG"), b.with(5,[[8314,99.98]]),
-    b.with(1,b[1]+1), b.with(6,b[6].with(0,"2021-03-01")),
-  ]) assert.ok(!eligible(changed));
+  for (const n of [4579, 5536, 5577, 5600]) {
+    const b = B.find(b => b[4]===n);
+    assert.ok(rows.includes(n) && !studies[n] && eligible(b));
+    for (const changed of [
+      b.with(0,"630-6"), b.with(2,"OUTBLDG"), b.with(5,[[8314,99.98]]),
+      b.with(1,b[1]+1), b.with(6,b[6].with(0,"2021-03-01")),
+    ]) assert.ok(!eligible(changed));
+  }
   for (const n of [4591,2811]) assert.ok(!eligible(B.find(b=>b[4]===n)));
 });
 
