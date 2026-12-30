@@ -111,6 +111,21 @@ The lower decks, upper roof and two light objects are visible in the [2021](http
 
 I compared both roof surfaces at 244 building returns in a systematic spatial sample at least 1.25 ft inside the City outline. The median absolute difference fell from 0.97 to 0.07 ft and the 95th percentile from 7.94 to 1.33 ft. This comparison helped locate the deck edges. Returns near those edges can still land on the other level, with a maximum error of 9.72 ft.
 
+## The north gable on the Brickworks drive
+
+### 2823 / 59-32 · [310 Rindge Avenue](../walk.html?light=day#F_754230_2968134~row-2823)
+
+Checked December 30, 2026. [Address point 31333](../data/addresses.csv) is just outside the north gable of this detached building. The parcel label says 324 Rindge. The [2027 assessment roll](https://data.cambridgema.gov/resource/eey2-rv59.json?$select=pid,address,unit,exterior_numstories,exterior_floorlocation,condition_yearbuilt&$where=gisid%3D%27268A-40%27%20AND%20yearofassessment%3D2027&$order=unit&$limit=180) distinguishes 310/1 from the three units at 312. [Block 268A](https://gis.cambridgema.gov/blockmaps/Block_268A.pdf) includes lot 40 and the sliver on 47.
+
+The [City’s 2023 and 2024 views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show red brick, three groups of four windows on the drive, a pair beside a cabinet on the south wall and a shallow entrance canopy. The [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer/export?bbox=754134,2968211,754370,2968447&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026 aerials](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=754134,2968211,754370,2968447&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) show the chimney and its shadow. [The drawing](../viewer/neighborhood-east-rindge.mjs) estimates the door, east windows behind the trees, finishes and small fittings. The number helps locate the entrance.
+
+| Check | Result |
+| --- | --- |
+| Roof | Fitted east and west slopes to 466 and 629 [2021 laser returns](https://www.fisheries.noaa.gov/inport/item/69417), setting aside one in three 3 ft grid squares. At 508 building returns in those squares at least 1.25 ft inside the footprint, median absolute error fell from 0.66 to 0.05 ft and the 95th percentile from 1.26 to 0.25 ft. Eighteen low points near the west wall remain in those figures. The largest miss is 10.29 ft. |
+| West wall | Anchored each view to the eave and both wall ends. Projected the three actual glass rectangles and mullions back onto each view. The six rectangles had a mean overlap divided by union of 0.95 with the marked windows. Both views informed the drawing. |
+| Entrance | The hood falls from 9.54 to 8.87 ft above the Walk base. Both posts meet existing walk 1357. The nearest new trim is over 7.6 ft from the next City wall. |
+| Canopy | Two generated trees crossed the wall. The scan shows foliage high above the roof. The drawing raises their lowest branches and shortens one southwest reach, keeping both roots and heights. The roof, door hood and stack clear all three levels of branch and leaf detail. |
+
 ## Broadway and Perry Street
 
 Checked December 29, 2026. The Cambridge Historical Commission lists September 5, 2019 as the acceptance date for the Broadway views. The catalog records do not give the dates of photography.

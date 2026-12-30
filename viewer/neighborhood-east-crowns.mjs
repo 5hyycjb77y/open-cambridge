@@ -6,6 +6,7 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { rindge } from "./neighborhood-east-rindge.mjs";
 import { place } from "./neighborhood-east-place.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
 import { fairmont } from "./neighborhood-east-fairmont.mjs";
@@ -41,6 +42,13 @@ const fits = new Map([
     "98,29,18", "18,17,18,18,18,18,18,18,0,23,23,0,0,0,0,0", [18, 17, 18, 18, 9, 18, 18, 18]]],
   // The yard estimates have no species or neighbor limits. Keep their
   // measured heights, origins and seeds. Restrict just the illustration.
+  // At 310 Rindge the 2021 returns reach well over the roof. Raise
+  // the low sprays in the drawing instead of cutting off both crowns.
+  // The last value sets the local crown base, in feet above each root.
+  [40770, [2823, "-67246,53034,20.3", -40771, "",
+    "203,58,8,41,41,25,24,50,45,30,22,20,20,16,16,13,14", undefined, [41, 41, 25, 24, 50, 45, 30, 22], undefined, 22]],
+  [40771, [2823, "-67317,53443,24.5", -40772, "",
+    "245,55,8,52,54,59,61,44,55,60,56,20,14,14,16,14,12", undefined, [52, 54, 59, 61, 44, 50, 60, 56], undefined, 25.5]],
   // Fairmont's gable end and the corner beside the front steps.
   [51570, [4317, "5171,-59325,14.4", -51571, "",
     "144,48,11,34,25,10,8,34,9,17,30,20,18,19,18,16,16", undefined, [31.5, 15, 2, 1, 5, 9, 16, 30]]],
@@ -88,15 +96,16 @@ const fits = new Map([
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const fit = fits.get(i);
   if (!fit) return shape;
-  const [row, position, seed, species, size, near, reach, lean] = fit;
+  const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
   const b = buildings?.get(row);
-  const study = mason[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
+  const study = mason[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
     carriage[row] ?? elm[row] ?? antrim[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
   if (near === undefined) {
     const fitted = { ...shape, near: [...reach, ...Array(8).fill(0)], variant: "rear-courts" };
+    if (crownBase !== undefined) fitted.row = shape.row.with(2, crownBase);
     if (lean) fitted.lean = lean;
     return fitted;
   }
