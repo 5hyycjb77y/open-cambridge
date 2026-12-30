@@ -33,6 +33,19 @@ from walk import MASONRY, ORIGIN, ROOT
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "walk/house-details"
 SCALE = 200
+AUBURN_GABLE = (4580, "646-4", "29560ad575ed")
+CALLENDER_RAMP = (4857, "553-43", "7e04af25eaf2")
+SODEN = (4851, "572-44", "377f9e32bf49")
+FAIRMONT_BAYS = (4179, "689-7", "9f53295b00dc")
+KINNAIRD = (4651, "623-3", "bd1528be1461")
+GILMORE_BAY = (4672, "630-28", "ed158020a6be")
+WESTERN_ARCH = (4699, "630-12", "8ee4d12da936")
+WESTERN_PAIR = (4705, "630-10", "bd7a55f726ca")
+JAY_BAY = (4860, "578-29", "47376d7d4eec")
+HOWARD_PANELS = (4911, "553-15", "34c2a9d10309")
+HOWARD_BAY = (4934, "578-17", "fa4bf2a5fe14")
+FRANKLIN_PLACE = (4944, "558-24", "12b3eab0c0ec")
+CLINTON_PORCH = (5242, "506-10", "df5f780339fc")
 KENWOOD_DECK = (4087, "693-23", "7f852033abd2")
 PLEASANT_PLACE = (4560, "642-15", "7078f79eaa5f")
 RIVER_PORCH = (4617, "628-21", "8e03bc49c3c5")
@@ -341,6 +354,10 @@ def fit_flight(vertices, landing, measured, lawn):
 # For each flight: steps, rails, feet, axis and stations along the rail,
 # then number of rises, landing, surveyed foot and displayed foot.
 GARDEN_FLIGHTS = {
+    (4934, "578-17", "fa4bf2a5fe14"): [
+        # 80–86 Howard. The lawn is higher than the porch approach.
+        ("side entry steps", (), (), 0, 8.4, 5, 5, 3.0, .09, .355),
+    ],
     PLEASANT_OVAL: [
         # 88 Pleasant. The plainer stair turns down to the side lawn,
         # below the grade set by the pictured front door.
@@ -400,6 +417,29 @@ def garden_grade(flights, name, vertices):
 
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
+    if key == HOWARD_PANELS and name == "entry steps":
+        # 65–67 Howard. The saved guess runs across the sidewalk.
+        # Photo-0 shows a solid front screen. The reduced heights in
+        # the scan run down the left instead, 3.1 to .66 ft from the
+        # porch towards the tree pit. Estimate five rises in that run.
+        floor = vertices[:, 2].min()
+        steps = [build.box(-37.09, -33.22, -4.07, -3.9 + 1.14*i, floor, 3.1 - .488*i)
+                 for i in range(1, 5)]
+        mesh = build.total(steps).to_mesh()
+        return mesh.vert_properties[:, :3], mesh.tri_verts
+    if key == AUBURN_GABLE and name in ("steps 1", "steps 2"):
+        # The reconstruction used one shallow tread on each side of
+        # the wing. Both surveyed runs drop across the entire stair
+        # outline. Keep the estimated counts, no additional doorway.
+        floor = vertices[:, 2].min()
+        if name == "steps 1":
+            steps = [build.box(27.7, 32.4, 14.9, 16.2 + .875*i, floor, 2.6 - (2.6-.35)*i/5)
+                     for i in range(1, 5)]
+        else:
+            steps = [build.box(28.3, 34, -14.9 - i, -13.6, floor, 2.6 - (2.6-.7)*i/4)
+                     for i in range(1, 4)]
+        mesh = build.total(steps).to_mesh()
+        return mesh.vert_properties[:, :3], mesh.tri_verts
     if key == SECKEL_CANOPY and name == "steps 1":
         # 10–16 Seckel. Walk puts the rear apron just .32 ft above the
         # base set by the stairs on opposite ends of the front porch.
@@ -660,6 +700,51 @@ def glazed_leaf(key, a, b, bottom, top):
     return leaf
 
 
+def street_lights(key, name, face, a, b, bottom, top):
+    """Estimate the visible lights within the saved door and backing glass."""
+    mid = (a+b)/2
+
+    def rectangle(y, z, width, height):
+        return build.outline([(y-width/2, z), (y+width/2, z),
+                              (y+width/2, z+height), (y-width/2, z+height)])
+
+    if key == WESTERN_ARCH:
+        # 234–236 Western. Two small staggered lights clear of the
+        # left bracket in photo-0, three descending across the right.
+        if name == "entry door left":
+            lights = ((7.96, 7.55), (7.345, 7.04))
+        else:
+            lights = ((4.76, 8.02), (4.30, 7.61), (3.84, 7.2))
+        for y, z in lights:
+            face -= rectangle(y, z, .313, .72)
+    elif key == WESTERN_PAIR:
+        # 228–230. The two top panels are separate. The one at
+        # the right is darker. Its glazing follows the saved guess.
+        for y in (mid-.54, mid+.54):
+            face -= rectangle(y, 8.05, .556, .46)
+    elif key == GILMORE_BAY:
+        for y in (mid-.619, mid, mid+.619):
+            for z in (8.85, 9.475):
+                face -= rectangle(y, z, .542, .526)
+    elif key == JAY_BAY:
+        # 35–41 Jay. Two narrow vertical strips in each measured
+        # opening. Only the thin pale glazing bars cross them.
+        for y in (mid-.556, mid+.556):
+            face -= rectangle(y, bottom+.904, .645, 4.967)
+    elif key == HOWARD_BAY:
+        # The small high light in the side wing is clearer on
+        # p. 5 of the 2021 MLS 72894794 sheet than in photo-0.
+        face -= rectangle(mid, 8.047, 1.63, 1.209)
+    elif key == CLINTON_PORCH:
+        # 20 Clinton. Photo-1 shows two narrow round heads between
+        # the evergreens. Do not infer a second door behind the tree.
+        for y in (mid-.633, mid+.633):
+            cut = [(y+.328*np.cos(t), 10.497+.428*np.sin(t))
+                   for t in np.linspace(0, np.pi, 11)]
+            face -= build.outline(cut + [(y-.328, 7.185), (y+.328, 7.185)])
+    return face
+
+
 def rounded_lights(key, name, vertices, faces):
     """Replace the rectangular cut in the leaf. Keep the glass, opening and frame."""
     pleasant = key == PLEASANT_PAIR and name in (
@@ -673,16 +758,25 @@ def rounded_lights(key, name, vertices, faces):
         solid = build.Manifold.extrude(glazed_leaf(key, a, b, bottom, top), back - x)
         mesh = solid.rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
         return mesh.vert_properties, mesh.tri_verts
-    if not (pleasant or william or storm):
+    street = ((key == WESTERN_ARCH and name in ("entry door left", "entry door right")) or
+              (key == WESTERN_PAIR and name in ("entry door 1", "entry door 2")) or
+              (key == GILMORE_BAY and name == "entry door") or
+              (key == JAY_BAY and name in ("front A door 1", "front A door 2")) or
+              (key == HOWARD_BAY and name == "side entry door") or
+              (key == CLINTON_PORCH and name == "front door"))
+    if not (pleasant or william or storm or street):
         return vertices, faces
     x, a, bottom = vertices.min(axis=0)
     back, b, top = vertices.max(axis=0)
     face = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
-    if storm:
-        # Both the screen at Pleasant Place and the narrow storm light at 48 run low.
-        # The original high light concealed the bottom of the saved pane.
-        face -= build.outline([(a+.5, bottom+.71), (b-.5, bottom+.71),
-                               (b-.5, top-.5), (a+.5, top-.5)])
+    if street or storm:
+        if street:
+            face = street_lights(key, name, face, a, b, bottom, top)
+        else:
+            # Both the screen at Pleasant Place and the narrow storm light at 48 run low.
+            # The original high light concealed the bottom of the saved pane.
+            face -= build.outline([(a+.5, bottom+.71), (b-.5, bottom+.71),
+                                   (b-.5, top-.5), (a+.5, top-.5)])
         mesh = build.Manifold.extrude(face, back - x).rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
         return mesh.vert_properties, mesh.tri_verts
     if pleasant:
@@ -772,6 +866,171 @@ def thorndike_entry(key, name, vertices, faces):
     return vertices, faces
 
 
+def soden_landing(name, vertices):
+    """The two ends at 10 Soden meet different grades.
+
+    The north and south blocks in the file used the same estimated
+    height. The return on the right has hits near .4 ft along its
+    outer edge. In Walk the lawn there is 1.05 ft lower than on the
+    left. Continue the posts and opaque foot to that lower landing.
+    """
+    if name not in ("right landing", "right door casing", "right door",
+                    "right hood post 1", "right hood post 2"):
+        return vertices
+    v = np.array(vertices, float)
+    if name == "right landing":
+        v[v[:, 2] > 1, 2] = .265
+    else:
+        v[v[:, 2] < 1.45, 2] -= 1.085
+    return v
+
+
+def panel_moulding(x, y, low, high, width, lip=.083):
+    """Raised frame on a solid part of a street door, in local feet."""
+    a, b = y-width/2, y+width/2
+    return (build.box(x-.067, x+.046, a, b, low, high)
+            - build.box(x-.12, x+.12, a+lip, b-lip, low+lip, high-lip))
+
+
+def howard_rail():
+    """The short flared stairs at 80–86 Howard, leaving the way in open.
+
+    The left rail is visible at the edge of photo-0. The separate
+    side stair is clearer in the 2021 listing for 80 Howard, p. 5.
+    Estimate post spacing and return lengths against the treads.
+    """
+    white = "#e7e7e4"
+    for a, b, y, end, z, top, count in ((-36.77, -34.37, 10.895, -34.37, .586, 2.8, 5),
+                                     (5.21, 8.43, -14.46, 12.03, .813, 3, 7)):
+        for t, base in ((a, z), (b, top)):
+            yield white, build.box(t-.124, t+.124, y-.12, y+.12, base-.235, base+3.059)
+            yield white, build.box(t-.164, t+.164, y-.16, y+.16, base+3.015, base+3.107)
+        for left, right, bottom, high, n in [(a, b, z, top, count), (b, end, top, top, count)]:
+            if left == right:
+                continue
+            for rise in (.399, 2.878):
+                yield white, build.hull([[u, y+dy, v+rise+dz]
+                                         for u, v in ((left, bottom), (right, high))
+                                         for dy in (-.081, .081) for dz in (-.058, .058)])
+            for i in range(1, n):
+                u = left + (right-left)*i/n
+                v = bottom + (high-bottom)*i/n
+                yield white, build.box(u-.043, u+.043, y-.043, y+.043, v+.365, v+2.94)
+
+
+def callender_frame(vertices):
+    """5 Callender. The lower sashes either side of the lights on the
+    Community Center's FY27 project photo have narrow perimeter lights.
+    Fit their bars inside the measured openings, keeping the glazing.
+    """
+    x, a, bottom = np.min(vertices, axis=0)
+    end, b, top = np.max(vertices, axis=0)
+    frame = (build.box(x, end, a, b, bottom, top)
+             - build.box(x-.1, end+.1, a+.16, b-.16, bottom+.16, top-.16))
+    for y in (a+.24*(b-a), a+.615*(b-a)):
+        frame += build.box(x, end, y-.059, y+.059, bottom, top)
+    for z in (bottom+.213*(top-bottom), bottom+.792*(top-bottom)):
+        frame += build.box(x, end, a, b, z-.072, z+.072)
+    mesh = frame.to_mesh()
+    return mesh.vert_properties, mesh.tri_verts
+
+
+def callender_entry():
+    # The dark pair under the canopy shares a single glazed opening.
+    # Estimate the division and the two lights above the front ramp.
+    yield "#303136", build.box(-53.33, -53.086, 2.523, 2.677, 5.147, 12.086)
+    for y in (1.765, 3.435):
+        yield "#353638", build.box(-53.272, -53.087, y-.762, y+.762, 5.172, 7.961)
+        yield "#63605d", build.box(-53.312, -53.109, y-.762, y+.762, 7.942, 8.11)
+    yield "#d7d2c8", build.box(-53.506, -53.267, .79, 4.41, 12.122, 12.369)
+    for y in (18.062, 35.405):
+        yield "#272932", build.box(-54.029, -53.29, y-.64, y+.64, 14.761, 15.436)
+        yield "#9f9a90", build.box(-54.114, -53.97, y-.453, y+.453, 14.879, 15.283)
+
+
+def howard_porch():
+    """The recessed entrance and angled return at 80–86 Howard.
+
+    See MLS PIN 72138207, photo 1 (2017):
+    https://ssl.cdn-redfin.com/photo/52/bigphoto/207/72138207_1.jpg
+    Register the frontal view on the upper corners and the wood bay.
+    Estimate the widths, depths and sill heights. Only the two high
+    lights show above the van, so leave the lower leaves plain. These
+    three extra panes do not take part in the saved camera solve.
+    """
+    cream = "#e6e5dd"
+    for y in (9.92, 5.84):
+        frame = (build.box(-30.854, -30.32, y-1.792, y+1.792, 2.72, 10.654)
+                 - build.box(-31, -30.541, y-1.492, y+1.492, 2.751, 9.314))
+        yield cream, frame
+        yield "#f2eee7", panel_moulding(-30.887, y, 9.698, 10.585, 3.22)
+        leaf = (build.box(-30.731, -30.479, y-1.522, y+1.522, 2.762, 9.351)
+                - build.box(-31, -30.39, y-.853, y+.853, 7.43, 8.604))
+        yield "#333337", leaf
+        yield "#6c6960", panel_moulding(-30.77, y, 7.353, 8.681, 1.854, .08)
+        yield "glass", build.box(-30.664, -30.543, y-.871, y+.871, 7.419, 8.615)
+    # Follow the sloped underside of the porch roof.
+    yield "#e8d7bc", build.hull([[x, y, 11.49+.2*(x+35.3)+h]
+                                for x in (-32.94, -32.21) for y in (7.461, 8.248)
+                                for h in (-.159, .067)])
+
+    # Close the reentrant angle between the low bay and the wall at
+    # the entrance. Keep both original window openings and roof edges.
+    def diagonal(solid):
+        return solid.rotate([0, 0, -45]).translate([-37.25, -.8, 0])
+
+    face = build.outline([(-.074, -1.687), (-.074, 1.687),
+                          (.25, 1.687), (1.83, 0), (.25, -1.687)])
+    wall = build.Manifold.extrude(face, 12.664).translate([0, 0, -.51])
+    wall -= build.box(-.51, .43, -.844, .844, 4.606, 10.252)
+    yield cream, diagonal(wall)
+    yield "glass", diagonal(build.box(.087, .193, -.877, .877, 4.551, 10.274))
+    yield "#efede5", diagonal(build.box(-.12, .169, -.9, .9, 7.294, 7.441))
+    yield "#ecebe2", diagonal(build.box(-.244, .067, -1.088, 1.088, 4.376, 4.598))
+    for z, top in ((.06, 4.391), (10.62, 11.509)):
+        yield "#66605a", diagonal(build.box(-.094, .023, -.9, .9, z, top))
+
+
+def callender_ramp():
+    """Follow the three legs of the sidewalk approach at 5 Callender.
+
+    The mapped run at x -65.7 to -62.1 and the low returns along it
+    continue down from the two saved slopes. Level the turns across
+    both runs at the measured 1.36 and 3.13 ft. Estimate the thin
+    ironwork from the 2014 photo. Leave both turns open.
+    """
+    for left, right, profile in (
+        (-65.7, -62.1, [(9.3, 1.36), (13.6, 1.36), (27.9, .227), (28.6, .227)]),
+        (-62.1, -58.25, [(9.3, 1.36), (13.6, 1.36), (35, 3.13), (39.7, 3.13)]),
+        (-58.25, -53.3, [(9.1, 5), (10, 5), (35, 3.13), (39.7, 3.13)]),
+    ):
+        side = build.outline([*profile, (profile[-1][0], -1), (profile[0][0], -1)])
+        yield "#b3aea4", build.Manifold.extrude(side, right-left).rotate([90, 0, 90]).translate([left, 0, 0])
+
+    iron = "#313233"
+    for x, path in (
+        (-65.55, [(9.45, 1.36), (13.6, 1.36), (27.9, .227)]),
+        (-62.04, [(13.72, 1.37), (35, 3.13), (39.5, 3.13)]),
+        (-58.14, [(9.48, 5), (10, 5), (34.92, 3.14)]),
+    ):
+        for y, z in path:
+            yield iron, build.box(x-.063, x+.063, y-.063, y+.063, z-.15, z+3)
+        for (y, z), (end, top) in zip(path, path[1:]):
+            for h in (.33, 1.6, 2.94):
+                yield iron, build.hull([[x+dx, u, v+h+dz] for u, v in ((y, z), (end, top))
+                                        for dx in (-.055, .055) for dz in (-.052, .052)])
+            count = int(np.ceil((end-y) / (.49 if x > -62.1 else 4.4)))
+            for i in range(1, count):
+                a = y + (end-y)*i/count
+                b = z + (top-z)*i/count
+                yield iron, build.box(x-.031, x+.031, a-.031, a+.031, b-.055, b+2.96)
+    for y, left, right, z in ((9.45, -65.55, -58.2, 1.36), (39.5, -62.04, -54, 3.13)):
+        for h in (.33, 1.6, 2.94):
+            yield iron, build.box(left, right, y-.055, y+.055, z+h-.05, z+h+.05)
+        for x in np.linspace(left, right, 17 if z > 3 else 4)[1:]:
+            yield iron, build.box(x-.031, x+.031, y-.031, y+.031, z-.1, z+2.96)
+
+
 def porch_woodwork(key):
     """Street photographs, in the saved local frames. Depths, moulding
     profiles and hardware are estimates. Keep the original glass rectangles.
@@ -799,6 +1058,98 @@ def porch_woodwork(key):
             yield "#ede8dc", build.box(x, -37.8, -6.54, 6.55, z, z + .184)
         return
 
+    if key == CALLENDER_RAMP:
+        yield from callender_ramp()
+        yield from callender_entry()
+        return
+    if key == FAIRMONT_BAYS:
+        # The brass mail plate and transom rail of the dark leaf at
+        # the right. The shrub masks the foot of its neighbor.
+        yield "#b5a064", build.box(-28.954, -28.79, -2.75, -1.65, 6.30, 6.49)
+        yield "#25272a", build.box(-28.925, -28.83, -3.55, -.84, 9.76, 9.91)
+        return
+    if key == KINNAIRD:
+        # The mail slots are set into the two glazed storm doors.
+        for y, z in ((1.91, 6.3), (-3.01, 5.86)):
+            yield "#a89155", build.box(-15.896, -15.681, y-.535, y+.535, z, z+.19)
+        # The open ironwork on the right in photo-0 continues down
+        # the stair. Keep the landing rail and tie its end to the deck.
+        iron = "#373638"
+        yield iron, build.box(-19.32, -19.20, -4.56, -4.39, 3.38, 6.329)
+        yield iron, build.box(-24.073, -23.953, -4.362, -4.242, .979, 4.022)
+        for dz in (.458, 2.8):
+            yield iron, build.hull([[x, y+dy, z+dz+h]
+                                    for x, y, z in ((-24.041, -4.309, 1.163), (-19.23, -4.441, 3.497))
+                                    for dy in (-.049, .049) for h in (-.055, .055)])
+        for t in np.linspace(.1, .9, 9):
+            x, y, z = -24.041+4.811*t, -4.309-.132*t, 1.163+2.334*t
+            yield iron, build.box(x-.034, x+.034, y-.034, y+.034, z+.412, z+2.835)
+        return
+    if key == AUBURN_GABLE:
+        # Photo-1. Six raised panels, two sidelights with a projecting
+        # sill and a white rail below the fan. The solid dark leaf
+        # behind the new mouldings already covers the backing pane.
+        for y in (-.794, .374):
+            for lo, hi in ((4.045, 5.552), (6.031, 8.117), (8.443, 9.308)):
+                yield "#312f2e", panel_moulding(-34.7, y, lo, hi, .896)
+        for y in (-2.605, 2.214):
+            yield "#e9ebec", build.box(-34.994, -34.7, y-.447, y+.447, 6.861, 7.005)
+        yield "#e9ebec", build.box(-34.986, -34.58, -3.76, 2.939, 10.25, 10.59)
+        yield "#b5a482", build.box(-34.919, -34.641, .687, 1.135, 5.892, 6.014)
+        return
+    if key == WESTERN_ARCH:
+        # The narrow moulding projects in front of the cut scrolls.
+        angles = np.linspace(0, np.pi, 33)
+        edge = [(5.675+3.302*np.cos(t), 7+3.43*np.sin(t)) for t in angles]
+        edge += [(5.675+3.489*np.cos(t), 7+3.674*np.sin(t)) for t in angles[::-1]]
+        yield "#e6e3da", build.Manifold.extrude(build.outline(edge), .118).rotate(
+            [90, 0, 90]).translate([-24.43, 0, 0])
+        yield "#e2e0d9", build.box(-24.532, -24.314, 5.478, 5.872, 10.219, 10.859)
+        yield "#deddd8", build.box(-24.489, -24.355, 5.588, 5.762, 9.966, 10.35)
+        return
+    if key == WESTERN_PAIR:
+        # The narrow dark mouldings pick out three pairs on each leaf.
+        # Keep both openings through the small top pair.
+        for y in (2.7, -2.5):
+            for u in (y-.54, y+.54):
+                for lo, hi in ((3.24, 5.067), (5.605, 7.61), (7.952, 8.611)):
+                    yield "#382d35", panel_moulding(-25.3, u, lo, hi, .755, .091)
+        return
+    if key == JAY_BAY:
+        # The vertical lights run almost to the foot of both leaves.
+        for y in (.995, -2.16):
+            for u in (y-.556, y+.556):
+                yield "#ede9de", panel_moulding(-25.8, u, 5.861, 11.167, .889, .097)
+                for z in (7.018, 8.027, 9.044, 10.062):
+                    yield "#ede9de", build.box(-25.866, -25.724, u-.384, u+.384, z, z+.053)
+        return
+    if key == HOWARD_PANELS:
+        # Two rows of raised green panels above the old fence rail.
+        # The bottom is hidden. Keep the saved leaf below the rail.
+        for y in (-7.16, -6.35, -5.54):
+            for lo, hi in ((6.07, 7.101), (7.328, 8.285)):
+                yield "#17532f", panel_moulding(-28.1, y, lo, hi, .667, .062)
+        return
+    if key == HOWARD_BAY:
+        yield from howard_rail()
+        # Side entry only. The front door is hidden. Boarded surround,
+        # shallow paired panels and dark box in MLS 72894794, page 5.
+        for a, b in ((-14.61, -13.64), (-10.56, -10.32)):
+            yield "#b18a62", build.box(11.917, 12.175, a, b, 3.061, 10.356)
+        yield "#b18a62", build.box(11.915, 12.22, -14.61, -10.32, 10.2, 11.411)
+        yield "#363638", build.box(11.584, 12.02, -14.52, -13.79, 6.155, 7.239)
+        for y in (-12.626, -11.574):
+            yield "#55595e", panel_moulding(12.3, y, 3.734, 7.627, .775, .061)
+        return
+    if key == FRANKLIN_PLACE:
+        # 369 Franklin. The pale step in photo-0 is on the left of the
+        # courtyard screen. Returns along y 8 to 12 climb at x -36 to
+        # -34 and level off at 1.05 ft. Estimate one exposed tread above
+        # the higher Walk paving. Keep the opening behind the screen.
+        yield "#ad9181", build.box(-36.27, -34.84, 6.086, 12.712, -.353, .701)
+        yield "#b7a598", build.box(-35.07, -26.169, 6.068, 12.748, -.367, 1.047)
+        yield "#b7a598", build.box(-26.32, -15.85, -12.604, 7.709, -.367, 1.039)
+        return
     if key == TREMONT_VIOLET:
         # 3–5 Tremont. Violet scallops hang from a white shelf. The
         # vertical pairs of panels are on the right return, not a third leaf.
@@ -1248,7 +1599,7 @@ def porch_profiles(row, building_id, digest):
     """
     key = row, building_id, digest
     if key not in ((4212, "691-2", "c49eb1a040d4"), (4349, "682-5", "5c360610692c"),
-                    PLEASANT_PAIR, THORNDIKE_RECESS):
+                    GILMORE_BAY, WESTERN_ARCH, AUBURN_GABLE, PLEASANT_PAIR, THORNDIKE_RECESS):
         return {}
 
     def arc(mid, radius, base, rise, quarter=False):
@@ -1260,6 +1611,36 @@ def porch_profiles(row, building_id, digest):
         if side:
             return solid.rotate([90, 0, 0]).translate([0, end, 0]).to_mesh()
         return solid.rotate([90, 0, 90]).translate([start, 0, 0]).to_mesh()
+
+    if key == GILMORE_BAY:
+        # The band above the red door is open on both sides of
+        # the pendant. The 36 samples step along two concentric arcs.
+        band = arc(5.5, 3.51, 8.85, 2.1) + arc(5.5, 3.51, 9.246, 2.104)[::-1]
+        return {"entry arch": panel(band, -16.5, -16.15)}
+
+    if key == WESTERN_ARCH:
+        # The Western Avenue head is closed above the arch except for
+        # a four-petal cut at each outer corner. Estimate the small
+        # cuts from the frontal photograph, clear of the inner band.
+        edge = arc(5.675, 3.335, 7, 3.45)
+        head = build.outline(edge + [(9.01, 11), (2.34, 11)])
+        for center in (2.849, 8.501):
+            for dy in (-1, 1):
+                for dz in (-1, 1):
+                    head -= build.outline([(center+dy*(.181+.126*np.cos(t)+.053*np.sin(t)),
+                                            10.459+dz*(.181+.126*np.cos(t)-.053*np.sin(t)))
+                                           for t in np.linspace(0, 2*np.pi, 12, endpoint=False)])
+        arch = build.Manifold.extrude(head, .35).rotate([90, 0, 90]).translate([-24.35, 0, 0])
+        return {"entry arch": arch.to_mesh()}
+
+    if key == AUBURN_GABLE:
+        # Photo-1. The three heads are concentric in the brick arch.
+        # Keep the fanlight tinted as in the twelve short glass blocks.
+        return {
+            "arch stones": panel(arc(-.45, 4.9, 10.395, 3.71), -34.72, -34.5),
+            "fanlight frame": panel(arc(-.45, 3.35, 10.395, 2.01), -34.8, -34.5),
+            "fanlight glass": panel(arc(-.45, 2.95, 10.595, 1.56), -34.86, -34.5),
+        }
 
     if row == 5740:
         # 121 Thorndike. Carry the two curves through the 21 stepped
@@ -1663,6 +2044,36 @@ def pack(row, compact=False, fit_grid=False):
                 v, f = panel.vert_properties, panel.tri_verts
         if material == "ground":
             continue
+        if site == AUBURN_GABLE:
+            if name == "fanlight glass 1":
+                # A fan is not a rectangular pane in the Walk format.
+                paint = color["glass"]
+                groups.setdefault(("paint", paint), []).append((turn(v, saved["frame"]), f))
+                continue
+            if name in ("fanlight bar left", "fanlight bar right"):
+                # The two bars fan out from a short bottom rail.
+                slope = 1 if name.endswith("left") else -1
+                v = np.array(v, float)
+                v[:, 1] += slope * np.interp(v[:, 2], [10.6, 11.95], [-.58, .49])
+                v[v[:, 2] > 11, 2] += .11
+        if site == HOWARD_PANELS:
+            # The panel mouldings sit on a flat face above the porch.
+            # Retain the siding around the corner and on the lower bay.
+            if name in ("A", "over entry"):
+                front = np.all(np.abs(v[f, 0]+31.8) < .001, axis=1)
+                groups.setdefault(("paint", "#ebeae4"), []).append((turn(v, saved["frame"]), f[front]))
+                f = f[~front]
+            elif name.startswith("panel "):
+                material = "trim"
+        if site == CALLENDER_RAMP:
+            if name in ("front house window 4 frame", "front house window 5 frame"):
+                v, f = callender_frame(v)
+            elif name == "front door 1 frame":
+                material = "black"
+            if name in ("lower ramp", "upper ramp", "lower ramp rail", "upper ramp rail", "ramp end rail"):
+                continue
+            if name.startswith("step rail "):
+                material = "black"
         if site == PLEASANT_HOOD and name.startswith("entry hood posts "):
             material = "iron"
         if site in (WILLIAM_ENTRY, GILMORE_FRONT) and name == "front steps":
@@ -1687,7 +2098,7 @@ def pack(row, compact=False, fit_grid=False):
             v, f = thorndike_sash(name, v, f)
         elif site == THORNDIKE_RECESS:
             v, f = thorndike_entry(site, name, v, f)
-        elif site in (DANA_STEPS, PLEASANT_CENTER, SECKEL_CANOPY, WINDSOR_OVALS, THORNDIKE_FANS) or row in (4087, 4578, 4730):
+        elif site in (AUBURN_GABLE, HOWARD_PANELS, DANA_STEPS, PLEASANT_CENTER, SECKEL_CANOPY, WINDSOR_OVALS, THORNDIKE_FANS) or row in (4087, 4578, 4730):
             v, f = secondary_flight(site, name, v, f)
         elif laurel:
             v = laurel_grade(name, v)
@@ -1712,6 +2123,8 @@ def pack(row, compact=False, fit_grid=False):
             v = ellery_grade(site, name, v)
         elif flights:
             v = valentine_grade(flights, name, v)
+        elif site == SODEN:
+            v = soden_landing(name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)
@@ -1719,8 +2132,18 @@ def pack(row, compact=False, fit_grid=False):
             panes.append(flat)
             continue
         paint = color.get(material, color["wall"])
+        if site == KINNAIRD and name == "landing rail":
+            paint = "#373638"
+        if site == HOWARD_BAY and name == "side entry door":
+            paint = "#696e73"
+        if site == JAY_BAY and name.startswith(("step rail ", "porch rail ")):
+            paint = "#51525a"
         wall = material == "wood" if siding else material in WALLS and paint == look[2]
         kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if wall else "paint"
+        if site == FRANKLIN_PLACE and name == "brick body":
+            # Smooth salmon finish in photo-0, including the narrow
+            # jamb beside the stack of small side windows.
+            kind, paint = "paint", "#bf978e"
         if site == PLEASANT_CENTER and name in ("mansard main", "mansard wing", "mansard front"):
             # The 2023 restoration photographs show rounded slate courses
             # below the upper roof. Split the two steep slopes before
@@ -1732,6 +2155,14 @@ def pack(row, compact=False, fit_grid=False):
             groups.setdefault(("paint", "#62697c"), []).append((v, f[skirt]))
             f = f[~skirt]
         groups.setdefault((kind, paint), []).append((v, f))
+    if site == HOWARD_BAY:
+        for paint, piece in howard_porch():
+            mesh = piece.to_mesh()
+            v, f = turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts
+            if paint == "glass":
+                panes.append(pane(v, f, middle))
+            else:
+                groups.setdefault(("paint", paint), []).append((v, f))
     vertices, corners, listed, n = [], [], [], 0
     ordered = sorted(groups.items())
     grids = [(np.concatenate([v[f] for v, f in parts]) - [*middle, 0]) * SCALE for _, parts in ordered]
