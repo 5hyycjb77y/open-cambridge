@@ -34,6 +34,8 @@ import { mason, drawMason } from "./neighborhood-east-mason.mjs";
 import { rear, drawRear } from "./neighborhood-east-inman-rear.mjs";
 import { inman, drawInman } from "./neighborhood-east-inman.mjs";
 import { windsor, drawWindsor } from "./neighborhood-east-windsor.mjs";
+import { bayHouse, drawBayHouse } from "./neighborhood-east-erie-bay.mjs";
+import { erie, drawErie } from "./neighborhood-east-erie.mjs";
 import { prince, drawPrince } from "./neighborhood-east-prince.mjs";
 import { prospect, drawProspect } from "./neighborhood-east-prospect.mjs";
 import { tremont, drawTremont } from "./neighborhood-east-tremont.mjs";
@@ -61,6 +63,8 @@ export const studies = {
   ...brickworks,
   ...fairmont,
   ...windsor,
+  ...bayHouse,
+  ...erie,
   ...prince,
   ...prospect,
   ...tremont,
@@ -108,6 +112,8 @@ export function draw(f, pen, study) {
   if (brickworks[f.row]) return drawBrickworks(f, pen);
   if (fairmont[f.row]) return drawFairmont(f, pen);
   if (windsor[f.row]) return drawWindsor(f, pen);
+  if (bayHouse[f.row]) return drawBayHouse(f, pen);
+  if (erie[f.row]) return drawErie(f, pen);
   if (prince[f.row]) return drawPrince(f, pen);
   if (prospect[f.row]) return drawProspect(f, pen);
   if (tremont[f.row]) return drawTremont(f, pen);

@@ -53,7 +53,7 @@ test("No selected rows in the reserve. Each elevation cites its public evidence"
 test("Court drawings keep automatic housing only on matching surveyed sites",async()=>{
   const {B,P}=await localCity();
   const eligible=availableForDrawing(B,P);
-  for (const n of [4089, 4579, 5536, 5577, 5600]) {
+  for (const n of [4078, 4089, 4106, 4579, 5536, 5577, 5600]) {
     const b = B.find(b => b[4]===n);
     assert.ok(rows.includes(n) && !studies[n] && eligible(b));
     for (const changed of [
