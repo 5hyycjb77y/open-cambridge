@@ -8,6 +8,31 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Two houses at 85 Griswold Street
+
+On lot 267B-204, the [street house](../walk.html?light=day#F_749067_2968528~row-18001) is 18001 / 55-14. Look for the single skylight above the paired windows and the two short awning windows tipped out toward the street and drive. The [rear house](../walk.html?light=day#F_749067_2968528~row-18000) is 18000 / 55-15. Its entrance has four rises and a dormer with three tall lights. On the garden side a balcony sits on the projecting bay, one floor below the terrace cut into the roof.
+
+The City’s [street view](https://www.cambridgema.gov/propertydatabase/207574) and [driveway view](https://www.cambridgema.gov/propertydatabase/207575) were taken 26 seconds apart on June 4, 2025. The first photograph shows both entrances. “85 Unit 1” and “85 Unit 2” follow the photographed lettering. Completed permits [204528](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=204528) and [204527](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=204527) share the street address. Point 10595 stays on 55-14. There is no separate point on 55-15. Neither drawing assigns a new address or changes which building the parcel selects.
+
+### Comparing the two roof cuts and the garden bay
+
+The 2021 laser survey predates these buildings. Compare the roof breaks in the [City’s 2024 view](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) and the [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=748936,2968410,749186,2968660&bboxSR=2249&imageSR=2249&size=1200,1200&format=jpg&f=image) with the assessor photographs and [MLS PIN 73205225, frames 31–34](https://www.unitboston.com/listing/73205225/85-griswold-street-cambridge-ma-02138/). Frame 31 shows the sill behind the wood screen. Frame 33 shows the street house beyond the rear bay. Its longer dormer runs up to a terrace at the end of the gable.
+
+Align the eaves, corners, hoods and landings in each view, then project the drawn frames to compare them with marked openings. The table gives pixel distances at the stated image widths. Two obscured alignment marks in each of frames 32 and 33 were excluded. The photographs also guided the dimensions. These comparisons describe how closely the drawing follows those sources, without an independent camera or laser score.
+
+| View | Width | Alignment marks | Median / largest error | Frame corners | Median / largest error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| City 156842, street | 1,600 px | 33 | 3.46 / 16.27 | 24 | 2.56 / 5.55 |
+| City 156843, driveway | 1,600 px | 25 | 6.18 / 25.30 | 26 | 4.76 / 10.27 |
+| 31, rear entrance | 640 px | 24 | 3.94 / 14.44 | 28 | 8.66 / 18.13 |
+| 32, garden from the drive | 640 px | 18 | 3.64 / 21.51 | 14 | 3.56 / 5.54 |
+| 33, looking back toward the street | 640 px | 33 | 2.04 / 10.97 | 18 | 1.75 / 7.83 |
+| 34, garden steps | 640 px | 34 | 2.17 / 11.32 | 18 | 2.56 / 10.43 |
+
+The largest alignment discrepancy is at the rear dormer. The estimated ridges are 33.21 and 33.29 ft above the respective bases. With terrain or district drawings off, Walk keeps the earlier 25.9 ft gable estimates. The back flight of the street house, partly hidden walls, planting, screen lengths and paving joints are approximate. A single maple’s branches clear the street eave in Illustrated mode. Its trunk and inventory record stay fixed.
+
+The City outlines are 12.66 ft apart. The end of the rear screen reaches under the street house gutter in plan. The closest three-dimensional gap between the drawings is 0.91 ft at the screen end. The nearest other building checked, 12736, is 15.64 ft clear in plan.
+
 ## 11 Hubbard Avenue, behind 13
 
 [Walk to the porch](../walk.html?light=day#F_757225_2966862~row-18123) · 18123 / 107-34 on 202-30. Look for the small 11 above the warm wood ceiling. The tall window straight ahead faces the drive. Turn left on the landing for the glazed door, sidelight, mailbox and vertical lamp. On the garden side a lower door opens below the stacked stair lights. A short cable rail follows the well beside the patio. Four sliding panels face the upper terrace.
