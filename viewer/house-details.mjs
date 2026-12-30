@@ -64,6 +64,8 @@ const cogswell = [
 const decatur = [216, "b7dfec3b150f", [[1726.878, -6203.433, .047], [1696.202, -6222.827, -.193]], pathHeight];
 const stairGrades = [
   decatur,
+  // 37-R Jefferson. Seven risers down to the existing asphalt drive.
+  [936, "1c39f96fbe3b", [[5978.186, -1669.299, .425]], .33],
   // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
   // street stair and garage panels meet the flatter paving in walk_details.py.
   [4844, "7519dba0a0a3", [[495.427, -4519.298, -1.147]], pathHeight],
@@ -135,6 +137,13 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // 37-R is behind the street house. The City drive polygon follows
+  // the flight and wraps around the small landing at the door.
+  [936, {
+    onCourt: streets => streets.drives?.[7253]?.[0]?.join() ===
+      "59806,-16647,59810,-16622,59871,-16632,59857,-16685,59790,-17088,59813,-17118,59674,-17098,59735,-16739,59772,-16572,59787,-16575,59776,-16642",
+    view: [5974.241, -1676.588, 5980.591, -1659.468, 5965.393, -1727.932],
+  }],
   // 22 Decatur hides the rear house. Look down the mapped parking court
   // and continue the concrete strip to the stair under the curved hood.
   [216, {
