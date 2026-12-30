@@ -2728,7 +2728,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const paths = homes?.paving.finish();
   if (paths) paths.geometry = yield* drapeGeometrySteps(paths.geometry, terrain, [x, y]);
   const aprons = nextDistrict ? yield* nextDistrict.finishSteps() : null;
-  for (const mesh of [aprons, nextDistrict?.gravel, homes?.paving.gravel])
+  for (const mesh of [aprons, nextDistrict?.gravel, homes?.paving.gravel, homes?.paving.lawn])
     if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
   yield;
   if (street) yield* street.finishSteps();

@@ -9,6 +9,7 @@ import { paintOver } from "./house-models.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
+import { hubbardCourt } from "./homes/hubbard.mjs";
 import { pathHeight } from "./homes/grade.mjs";
 import { FACADE_SIZE } from "./facades.js";
 
@@ -86,7 +87,11 @@ const franklinGarden = [5153, "61ee9eecc94a", [[202.736, -3594.303, .319], [216.
 // the rendered yard surfaces separately in walk_details.py.
 const prince = [4162, "e098703b17a2", [[261.942, -6178.425, .005]], .39];
 const cottage = [4439, "f36804477612", [[1576.986, -5636.226, -.413]], pathHeight];
+// 37-A Hubbard. The wood step faces the court and the stone treads
+// meet the patio by the slider. Share the small grade difference.
+const hubbard = [2542, "4328a8d91433", [[-4057.256, 3943.96, 2.435], [-4075.488, 3963.919, 1.726]], pathHeight];
 const stairGrades = [
+  hubbard,
   decatur,
   howard,
   hamilton,
@@ -217,6 +222,7 @@ const approaches = new Map([
     shrubs: [[1578.964,5640.479,2.45,2.31], [1580.92,5642,2.86,2.74], [1582.724,5643.545,2.94,3.33],
       [1584.561,5645.1,2.8,3.07], [1586.02,5646.714,1.995,2.4]],
   }],
+  [2542, hubbardCourt],
   // The end of drive 855 faces the flight under the short arm of
   // the porch. The dense planting stops short of the railing.
   [368, {
@@ -864,6 +870,14 @@ function princeTree(fit) {
   if (tree) tree.facade = [[.09805, .99518, 10.23, 18]];
 }
 
+// 37-A Hubbard. The corner of the projecting well is 10.82 ft from
+// the yard point. Allow for its overhang. The first high vegetation
+// within 14 ft is at 18.9 ft in the house frame, above this lower roof.
+function hubbardTree(fit) {
+  const tree = fit(46114, -40384, 39345, "93,25,7,25,38,28,31,29,23,32,28,20,16,15,15,13,13");
+  if (tree) tree.facade = [[-.21499, .97662, 9.76, 14]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -882,7 +896,8 @@ export function courtTree(inventory, yards, surveyed) {
   const wing = fitCourt(inventory, landing, [howard], "howard", howardTree);
   const gable = fitCourt(inventory, wing, [hamilton], "hamilton", hamiltonTree);
   const rear = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
-  const shape = fitCourt(inventory, rear, [prince], "prince", princeTree);
+  const withPrince = fitCourt(inventory, rear, [prince], "prince", princeTree);
+  const shape = fitCourt(inventory, withPrince, [hubbard], "hubbard", hubbardTree);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
