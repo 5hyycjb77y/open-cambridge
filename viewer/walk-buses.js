@@ -14,7 +14,7 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 // - Distant buses have a route badge. Near buses use the destination boards.
 // - The generic 40 ft bus has a close exterior and a cheaper distance model.
 //   Door locations, livery and roof equipment are illustrative.
-import { busGeometry, busSign, destinationBoard } from "./fleet-detail.mjs";
+import { BUS_REAR_SIGN, busGeometry, busSign, destinationBoard } from "./fleet-detail.mjs";
 import { labelMaterials } from "./label-materials.mjs";
 import * as T from "three";
 import { reportedPattern } from "./bus.js";
@@ -136,7 +136,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
   const offsets = [
     new T.Matrix4().makeTranslation(0, 8.31, 19.928),
     new T.Matrix4().makeRotationY(-Math.PI / 2).scale(new T.Vector3(.93, .95, 1)).setPosition(-4.44, 8.08, 11.34),
-    new T.Matrix4().makeRotationY(Math.PI).scale(new T.Vector3(.45, 1, 1)).setPosition(0, 7.76, -19.96),
+    new T.Matrix4().makeRotationY(Math.PI).scale(new T.Vector3(BUS_REAR_SIGN.w / 7.33, BUS_REAR_SIGN.h / .91, 1)).setPosition(BUS_REAR_SIGN.x, BUS_REAR_SIGN.y, BUS_REAR_SIGN.z),
   ];
   function boardAt(i, text, matrix) {
     const material = signs.get(text);
