@@ -169,7 +169,7 @@ import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
 import { bostonSteps } from "./boston.mjs";
 import { neighborhood, neighborSteps } from "./neighbors.mjs";
-import { clear, haze } from "./river-haze.mjs";
+import { clear, haze, openAir } from "./river-haze.mjs";
 import { isCharles } from "./memorial-water.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
@@ -4055,22 +4055,13 @@ function draw() {
     const open = ride?.drone ? 1 : Math.max(pavingWeight.value, corridorWeight(90 + distanceToWater(cx, cy, 210)));
     city.fog.density = farDensity(city.fog.density, state.light, innerWidth < 700, open);
   }
-  // Looking across the roofs, thin the street's haze until it only softens the edge of the city.
-  if (ride?.drone) {
-    const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
-    city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
-  }
+  // Use one atmosphere for both banks. A cloud deck is not ground fog.
+  const poorVisibility = state.light === "rain" || !!(liveLook?.precipitation || liveLook?.foggy);
+  const airy = nearRiver && (CLEAR_AIR.has(state.light) || state.light === "time") && !poorVisibility;
+  const height = ride?.drone ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0;
+  const openWater = airy ? (boston?.on(cx, cy) ? 1 : 1 - Math.min(700, distanceToWater(cx, cy, 700)) / 700) : 0;
+  city.fog.density = openAir(city.fog.density, height, openWater, innerWidth < 700, poorVisibility);
   if (kaiju) city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * kaiju.size;
-  // From over the river or Boston, Cambridge shows through the same clear air as the skyline does.
-  const airy = nearRiver && (CLEAR_AIR.has(state.light) || (graphics === "full" && state.light === "time")) && !liveLook?.precipitation;
-  if (airy) {
-    // On foot, thin it only enough for the bridges to reach the far bank.
-    const reach = 400, out = boston?.on(cx, cy) ? 1 : 1 - Math.min(reach, distanceToWater(cx, cy, reach)) / reach;
-    const thin = !ride?.drone ? 0.0004 : innerWidth < 700 ? 0.00024 : 0.00013;
-    city.fog.density += (Math.min(city.fog.density, thin) - city.fog.density) * out;
-  }
-  if (ride?.drone && cam.position.y > 400)
-    city.fog.density = Math.min(city.fog.density, .88 / cam.position.y);
   if (overRiver) boston.update(city.fog.density, airy);
   neighbors.update({
     x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,

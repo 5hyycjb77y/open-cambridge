@@ -55,7 +55,7 @@ export function cloudTile() {
 const fragmentShader = `
 varying vec3 ray;
 uniform sampler2D field;
-uniform vec3 towardSun, high, low;
+uniform vec3 towardSun, high, low, airColor;
 uniform float warmth, humidity, coverage;
 uniform bool lite;
 vec2 spin(vec2 p) {return mat2(.8,.6,-.6,.8)*p;}
@@ -83,7 +83,10 @@ void main(){
   float air=1.-exp(-8.6*h);
   float forward=pow(mu,5.);
   col+=daylight*(.128+.119*humidity)*forward;
-  vec2 sky=dir.xz/(h+.08);
+  // A fixed, elevated layer seen from below. Avoid a singular projection
+  // at grazing angles and filter the last thin bands before the skyline.
+  vec2 sky=dir.xz/sqrt(h*h+.005);
+  sky=sky*(1.-clamp(cameraPosition.y/6800.,0.,.7))+cameraPosition.xz/6800.;
   vec2 wind=spin(sky)*vec2(.085,.392);
   vec4 curl=texture2D(field,wind*.48);
   vec4 fibre=texture2D(field,wind+curl.rg*.077);
@@ -105,14 +108,15 @@ void main(){
   float disc=smoothstep(.999958,.999984,mu);
   float lobe=.24*pow(mu,24.)+.57*pow(mu,170.)+.82*pow(mu,1720.);
   col+=daylight*(lobe*(1.+humidity*.55)+4.*disc)*(1.-c*.84);
-  col=mix(horizon,col,smoothstep(-.06,.004,dir.y));
+  col=mix(airColor,col,smoothstep(0.,.115,h));
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
 }`;
 
-export function riverDaylight(sun) {
+export function riverDaylight(sun, airColor) {
   const uniforms = {
     field: { value: cloudTile() },
+    airColor: { value: airColor },
     towardSun: { value: sun },
     high: { value: new T.Color() },
     low: { value: new T.Color() },
@@ -147,6 +151,7 @@ export function riverDaylight(sun) {
     const [top, horizon, tint, mist, clouds] = skies[name];
     uniforms.high.value.setHex(top);
     uniforms.low.value.setHex(horizon);
+    if (!airColor) uniforms.airColor.value = uniforms.low.value;
     uniforms.warmth.value = tint;
     uniforms.humidity.value = mist;
     uniforms.coverage.value = clouds;

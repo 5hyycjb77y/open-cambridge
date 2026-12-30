@@ -228,7 +228,7 @@ export function summerSky(refresh) {
     }`,
     fragmentShader:`varying vec3 ray;
     uniform sampler2D skyMap;
-    uniform vec3 sunVector;
+    uniform vec3 sunVector, airColor;
     void main(){
       vec3 r=normalize(ray);
       vec2 uv=vec2(.5+atan(r.z,r.x)/6.2831853,.5+asin(max(0.,r.y))/3.1415926);
@@ -236,9 +236,8 @@ export function summerSky(refresh) {
       sky=1.-exp(-sky*1.68);
       if(dot(sky,sky)<.00001)sky=vec3(.19,.37,.68);
       float sun=max(0.,dot(sunVector,r));
-      vec3 haze=vec3(.598,.698,.753);
-      sky=mix(haze,sky,smoothstep(-.08,.31,r.y));
-      sky+=vec3(1.,.82,.6)*(.19*pow(sun,12.)+.28*pow(sun,200.)+smoothstep(.99987,.99998,sun));
+      sky=mix(airColor,sky,smoothstep(0.,.22,r.y));
+      sky+=smoothstep(0.,.12,r.y)*vec3(1.,.82,.6)*(.19*pow(sun,12.)+.28*pow(sun,200.)+smoothstep(.99987,.99998,sun));
       gl_FragColor=vec4(sky,1.);
       #include <colorspace_fragment>
     }`

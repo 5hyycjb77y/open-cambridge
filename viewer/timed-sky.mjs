@@ -26,7 +26,7 @@ function sunlight(altitude) {
 
 const fragmentShader = `
 varying vec3 ray;
-uniform vec3 high, low, halo, towardSun;
+uniform vec3 high, low, halo, towardSun, airColor;
 uniform float sunRadius, nightFactor;
 uniform vec3 towardMoon, moonLight;
 uniform float moonRadius, moonFraction;
@@ -34,7 +34,7 @@ void main() {
   vec3 dir = normalize(ray);
   float h = max(dir.y, 0.);
   float air = 1. - exp(-3.2 * h);
-  vec3 sky = mix(low, high, air);
+  vec3 sky = mix(airColor, mix(low, high, air), smoothstep(0., .085, h));
   float g = max(0., dot(dir, towardSun));
   float sunset = 1. - smoothstep(.02, .28, towardSun.y);
   float daylight = 1. - nightFactor;

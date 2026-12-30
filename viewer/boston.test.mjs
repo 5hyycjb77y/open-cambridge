@@ -70,7 +70,7 @@ test("every surface has finite points, and nothing can be clicked", () => {
 });
 
 test("clear days open the view and rain closes it", () => {
-  boston.update(0.001, true);
+  boston.update(0.000105, true);
   assert.equal(clear.value, 1);
   const far = haze.value;
   boston.update(0.001, false);
@@ -108,9 +108,9 @@ test("High filters distant windows without adding a draw pass or changing the su
   boston.update(.001,true);
   const standard = haze.value;
   high.update(.001,true);
-  assert.ok(haze.value > 0 && haze.value < standard);
+  assert.equal(haze.value,standard);
   high.update(.001,false);
-  assert.equal(haze.value,.0004);
+  assert.equal(haze.value,.001);
 });
 
 test("river finishes stay on windowed triangles and use the existing wall batches", () => {

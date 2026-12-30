@@ -528,7 +528,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
     topAt(x, y) { return Math.max(groundAt(x, y), this.roofAt(x, y)); },
     // Clear air shows the skyline from the far side of the basin. Rain and mist still close in.
     update(density, bright) {
-      haze.value = bright ? (detailed ? 0.000044 : 0.000085) : Math.min(density, 0.0004);
+      haze.value = density;
       clear.value = bright ? 1 : 0;
     },
     tint(hex) { leaf.color.setHex(hex); },
