@@ -20,6 +20,10 @@ const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785]
 const pleasantGate = [9744, -51955, 9852, -51835, 9898, -51875];
 const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
 const cuts = [
+  // 11 Magazine. The mapped return ends in the side stringer.
+  // Stop the illustrated timber post about six inches short of it.
+  { row: 4682, id: 15009, path: [17778, -49721, 17826, -49755, 17921, -49637],
+    segment: 1, from: .968, to: 1 },
   // 370–372 Windsor. Leave the garden run in place on both sides of
   // the common flight. Estimate a little room outside its iron rails.
   { row: 5699, id: 14092, segment: 5, from: .4255, to: .5295,

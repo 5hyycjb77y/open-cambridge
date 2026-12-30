@@ -14,7 +14,7 @@
   "x_axis_deg": -39.317221940862325,
   "z0_navd88_ft": 16.43697499999997
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,11 +70,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "c338f8677f1105525eed8891ada6e06680cff7b8",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "7080689f0c3c"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -99,6 +99,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -106,10 +118,10 @@
   "model": {
    "returns": 627,
    "covered": 1.0,
-   "median_ft": 0.23,
-   "bias_ft": 0.21,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
    "within_1ft": 0.989,
-   "over_3ft": 0.006,
+   "over_3ft": 0.008,
    "inset_ft": 2.5
   },
   "walk_today": {
@@ -127,34 +139,44 @@
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 20,
-   "photo": 40,
-   "guess": 27
+   "laser": 24,
+   "photo": 103,
+   "guess": 35
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "almost no openings read"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    -1.2454796399317485,
-    2.33045583330115,
-    -2.834343864442859,
-    -40.287557016681625,
-    20.744686053352883,
-    6.602235424977477,
-    1198.430878825167
+    0.79077277952206,
+    -1.4111395965542959,
+    1.7752476812030111,
+    -42.856105646569965,
+    21.876761595394438,
+    5.0785630820689365,
+    1311.9234622149554,
+    -0.012751644522339995
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 2.726490200286529,
-   "renamed": {}
+   "median_px": 10.034696795790532,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.704,
+    "outline_after": 0.734,
+    "wire_before": 0.529,
+    "wire_after": 0.61,
+    "matched_edges": 608,
+    "edge_median_px": 5.15,
+    "mark_median_before": 8.94,
+    "mark_median_after": 10.03
+   }
   }
  },
  "spec": {
@@ -163,29 +185,38 @@
    "Match: the photo shows the number 88 beside the door. The mansard roof with its cornice at 16 ft, the bay on the right of the front, and the raised stoop with steps toward the street fit the laser and the City outline. The stoop was not used to fit the camera and lands where the City maps its steps.",
    "The laser gives the cornice height, the steep mansard sides, the shallow hipped top, a lower wing on the right and a one-story part at the back.",
    "The draft had a dormer at 54 ft over the rear. Those returns are tree branches, so it was removed.",
-   "In the photo a strip of siding above the door was missing and white sheathing showed. The model draws the wall as finished.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6239.jpg (SHA-256 6146b4d8c6301c3b9bd9f9e7c5decf4e22e31009cc3bebf99ba3140adf5da667, date unknown), corners missed by a median 2.7 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The old photo shows bare sheathing above the doorway. The later Cambridge views show the pale siding and a continuous band below the roof. The bright courses, stair color and band are estimates.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6239.jpg (SHA-256 6146b4d8c6301c3b9bd9f9e7c5decf4e22e31009cc3bebf99ba3140adf5da667, date unknown), corner error in the revised fit was 10.0 px at 1600 wide (median).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "Five image measurements include the narrow light projected onto the left sloping face of the bay and the two dark two-over-two sashes. The 2023 comparison view shows a third, narrow light on the far return. The street photo shows a glazed oval in the red paneled door.",
+   "Additional camera marks use the edge of the front landing, the mapped stair and the 2.72 to 2.76 ft cluster over its boards. The foot of the leaf is a separate step above the landing. Small posts and plain handrails run down the outside of the flight.",
+   "The shallow cap now follows the four fitted laser planes with 299, 231, 112 and 39 points. The steep lower slopes and undersides of the hoods are estimates.",
+   "The old street photograph shows pale risers and sloping handrails against the bare posts. The darker projecting treads, nosing depth and the wood tones are estimates.",
+   "Additional visual references checked 30 December 2026 at this footprint in the City of Cambridge GIS 2023 and 2024 comparison, Bluesky Geospatial and Esri ArcGIS Reality. The scenes help identify visible faces and materials. Dimensions in US survey feet use the scan and the photographs listed under sources. The oblique views are approximate. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "No photo shows the right side, the right wing or the back. Windows there are guesses.",
-   "The left wall is drawn with one boarded opening, seen at a sharp angle, so its width is approximate. A small vent or window behind it and a small side entry at the rear are seen but not drawn.",
-   "One dormer shows on the left roof slope. Others on the sides or back are not known.",
-   "The upper edge of the front dormers is cut by the photo's edge, so their height is approximate.",
-   "The stoop hand rails down the steps are not drawn. A sign and a shrub hide the right end of the front.",
-   "The photo has no date. The file date is 2019 and the laser scan is from 2021. The siding may have been repaired since.",
-   "The right slant of the front bay is hidden and drawn plain, which is not known to be true."
+   "The opposite wall, return flight and rear are obscured. The return entrance follows the stair only. Rear and side openings, the boarded return and the bottom panels of the bay are estimates.",
+   "The street view shows one side dormer and cuts into the upper hood. The cheek depth, brackets, coursing, latch, vent and hidden risers are approximate. The oval is represented by a rectangular light in the general model and shaped in the Walk detail.",
+   "There is no visible date on the older street photo. The file date is 2019. The roof survey is from 2021."
   ],
   "colors": {
-   "wood": "#c9b275",
-   "trim": "#e2dabd",
-   "frame": "#2a2c30",
-   "door": "#6e2820",
-   "roof": "#5d5b60",
-   "slate": "#4d4b50",
-   "brick": "#6b3a30",
-   "deck": "#8f7f68",
-   "dark": "#2f3135"
+   "wood": "#cfb77a",
+   "trim": "#e8e0c8",
+   "frame": "#25252a",
+   "door": "#6d2d20",
+   "roof": "#57515b",
+   "slate": "#58505a",
+   "brick": "#73392e",
+   "deck": "#978372",
+   "dark": "#2f3135",
+   "bay": "#dcd5b4",
+   "inset": "#bbac75",
+   "iron": "#414139",
+   "board": "#776e63",
+   "mail": "#99856b",
+   "brass": "#c39b58",
+   "ash": "#cbbfa6",
+   "nosing": "#887764"
   },
   "paint": [
    {
@@ -270,6 +301,27 @@
       -26.9,
       -4.5,
       13.3
+     ],
+     [
+      934,
+      1064,
+      -28.1,
+      10.05,
+      2.75
+     ],
+     [
+      1240,
+      1040,
+      -28.1,
+      3.75,
+      2.75
+     ],
+     [
+      741,
+      1025,
+      -24.14,
+      10.55,
+      2.75
      ]
     ],
     "edges": [
@@ -306,7 +358,12 @@
     "material": "wood",
     "roof": "roof",
     "from": "laser",
-    "overhang": 0
+    "overhang": 0,
+    "plinth": {
+     "to": 2.9,
+     "material": "brick",
+     "out": 0.062
+    }
    },
    {
     "type": "mass",
@@ -320,19 +377,19 @@
     "top": {
      "planes": [
       [
-       0,
-       0.444,
-       27.95
+       0.003,
+       0.435,
+       27.185
       ],
       [
-       0,
-       -0.444,
-       28.43
+       -0.002,
+       -0.435,
+       28.372
       ],
       [
-       0.444,
-       0,
-       34.0
+       0.434,
+       -0.005,
+       33.601
       ],
       [
        8,
@@ -370,7 +427,12 @@
     "material": "wood",
     "roof": "roof",
     "from": "laser",
-    "overhang": 0
+    "overhang": 0,
+    "plinth": {
+     "to": 2.95,
+     "material": "brick",
+     "out": 0.062
+    }
    },
    {
     "type": "mass",
@@ -385,8 +447,8 @@
      "planes": [
       [
        0,
-       0.15,
-       25.4
+       0.12,
+       25.157
       ],
       [
        8,
@@ -424,7 +486,12 @@
     "material": "wood",
     "roof": "roof",
     "from": "laser",
-    "overhang": 0.4
+    "overhang": 0.4,
+    "plinth": {
+     "to": 2.3,
+     "material": "brick",
+     "out": 0.062
+    }
    },
    {
     "type": "mass",
@@ -456,10 +523,15 @@
      ]
     ],
     "top": 13.4,
-    "material": "trim",
+    "material": "bay",
     "roof": "roof",
     "from": "laser",
-    "overhang": 0.9
+    "overhang": 0.9,
+    "plinth": {
+     "to": 2.93,
+     "material": "brick",
+     "out": 0.062
+    }
    },
    {
     "type": "block",
@@ -583,8 +655,8 @@
      ]
     ],
     "z": [
-     5.5,
-     5.8
+     5.38,
+     5.62
     ],
     "material": "trim",
     "from": "photo"
@@ -602,21 +674,21 @@
      6.0,
      12.4
     ],
-    "material": "dark",
+    "material": "board",
     "from": "photo"
    },
    {
     "type": "block",
     "name": "stoop",
     "area": [
-     -27.7,
-     -23.799999999999997,
-     3.9,
-     10.1
+     -28.1,
+     -23.76,
+     3.75,
+     10.46
     ],
     "z": [
-     2.7,
-     3.4
+     2.29,
+     2.75
     ],
     "material": "deck",
     "from": "photo"
@@ -625,41 +697,42 @@
     "type": "steps",
     "name": "stoop steps",
     "wall": "front",
-    "at": -27.7,
-    "z": 3.4,
+    "at": -28.1,
+    "z": 2.75,
     "span": [
-     4.0,
-     10.0
+     3.79,
+     10.14
     ],
-    "count": 6,
-    "run": 0.95,
-    "material": "deck",
-    "from": "photo"
+    "count": 5,
+    "run": 0.912,
+    "material": "ash",
+    "from": "photo",
+    "to": 0.179
    },
    {
     "type": "column",
     "name": "stoop posts",
     "at": [
      [
-      -27.5,
-      9.9
+      -27.94,
+      9.94
      ],
      [
-      -27.5,
-      4.1
+      -27.94,
+      3.98
      ],
      [
-      -24.2,
-      9.9
+      -24.24,
+      9.94
      ],
      [
-      -24.2,
-      4.1
+      -24.24,
+      3.98
      ]
     ],
     "z": [
-     -0.4,
-     6.7
+     -0.19,
+     6.14
     ],
     "d": 0.35,
     "square": true,
@@ -671,17 +744,17 @@
     "name": "stoop foot posts",
     "at": [
      [
-      -32.0,
-      9.9
+      -31.49,
+      9.94
      ],
      [
-      -32.0,
-      4.1
+      -31.49,
+      3.98
      ]
     ],
     "z": [
-     -0.4,
-     3.9
+     -0.16,
+     3.98
     ],
     "d": 0.35,
     "square": true,
@@ -692,14 +765,14 @@
     "type": "block",
     "name": "stoop top rail left",
     "area": [
-     -27.5,
-     -23.9,
-     9.780000000000001,
-     10.02
+     -27.96,
+     -24.2,
+     9.832,
+     10.048
     ],
     "z": [
-     6.1,
-     6.4
+     5.64,
+     5.82
     ],
     "material": "deck",
     "from": "photo"
@@ -708,14 +781,14 @@
     "type": "block",
     "name": "stoop top rail right",
     "area": [
-     -27.5,
-     -23.9,
-     3.9799999999999995,
-     4.22
+     -27.96,
+     -24.2,
+     3.872,
+     4.088
     ],
     "z": [
-     6.1,
-     6.4
+     5.64,
+     5.82
     ],
     "material": "deck",
     "from": "photo"
@@ -757,19 +830,21 @@
     "name": "dormer front left window",
     "wall": "front",
     "at": -24.4,
-    "box": [
-     5.55,
-     8.05,
-     17.0,
-     21.7
-    ],
     "trim": "none",
     "grid": [
      2,
      1
     ],
     "both": true,
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     886,
+     63,
+     981,
+     288
+    ],
+    "snap_limit_px": 4
    },
    {
     "type": "dormer",
@@ -808,19 +883,21 @@
     "name": "dormer front right window",
     "wall": "front",
     "at": -24.4,
-    "box": [
-     -4.65,
-     -2.15,
-     17.0,
-     21.7
-    ],
     "trim": "none",
     "grid": [
      2,
      1
     ],
     "both": true,
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1231,
+     215,
+     1302,
+     399
+    ],
+    "snap_limit_px": 4
    },
    {
     "type": "dormer",
@@ -881,11 +958,18 @@
     "from": "photo",
     "px": [
      "photo-0",
-     1275,
-     583,
-     1364,
-     866
-    ]
+     1276,
+     587,
+     1366,
+     865
+    ],
+    "snap_limit_px": 5,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "none"
    },
    {
     "type": "door",
@@ -895,29 +979,34 @@
     "from": "photo",
     "px": [
      "photo-0",
-     816,
-     582,
-     946,
-     976
-    ]
+     811,
+     584,
+     929,
+     978
+    ],
+    "snap_limit_px": 4,
+    "glass_from": 0.39
    },
    {
     "type": "window",
     "name": "side bay 1 side 1",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     6.1,
-     11.3
-    ],
     "turn": [
      -24.92,
      1.62,
      -33.46537934635526
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1144,
+     579,
+     1225,
+     861
+    ],
+    "measure_turn": true,
+    "trim": "none"
    },
    {
     "type": "fill",
@@ -984,27 +1073,1314 @@
     "wall": "left",
     "at": 10.8,
     "centers": [
-     21.7
+     22.88
     ],
-    "width": 1.9,
+    "width": 2.62,
     "z": [
-     5.0,
-     9.6
+     4.85,
+     11.35
     ]
    },
    {
-    "type": "fill",
-    "name": "right rear 5",
+    "type": "window",
+    "name": "short slant",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.625,
+     0.625,
+     5.69,
+     11.41
+    ],
+    "trim": "none",
+    "turn": [
+     -25.1,
+     -4.95,
+     46.8476
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay left border",
+    "area": [
+     [
+      -25.296,
+      0.959
+     ],
+     [
+      -24.458,
+      2.227
+     ],
+     [
+      -24.545,
+      2.285
+     ],
+     [
+      -25.383,
+      1.017
+     ]
+    ],
+    "z": [
+     3.56,
+     4.92
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay left field",
+    "area": [
+     [
+      -25.327,
+      1.068
+     ],
+     [
+      -24.57,
+      2.213
+     ],
+     [
+      -24.616,
+      2.243
+     ],
+     [
+      -25.373,
+      1.098
+     ]
+    ],
+    "z": [
+     3.635,
+     4.845
+    ],
+    "material": "inset",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay center border",
+    "area": [
+     [
+      -25.842,
+      -3.18
+     ],
+     [
+      -25.842,
+      -1.02
+     ],
+     [
+      -25.947,
+      -1.02
+     ],
+     [
+      -25.947,
+      -3.18
+     ]
+    ],
+    "z": [
+     3.56,
+     4.92
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay center field",
+    "area": [
+     [
+      -25.928,
+      -3.106
+     ],
+     [
+      -25.928,
+      -1.094
+     ],
+     [
+      -25.983,
+      -1.094
+     ],
+     [
+      -25.983,
+      -3.106
+     ]
+    ],
+    "z": [
+     3.635,
+     4.845
+    ],
+    "material": "inset",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay right border",
+    "area": [
+     [
+      -24.597,
+      -5.342
+     ],
+     [
+      -25.524,
+      -4.473
+     ],
+     [
+      -25.595,
+      -4.55
+     ],
+     [
+      -24.669,
+      -5.419
+     ]
+    ],
+    "z": [
+     3.56,
+     4.92
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay right field",
+    "area": [
+     [
+      -24.71,
+      -5.354
+     ],
+     [
+      -25.528,
+      -4.587
+     ],
+     [
+      -25.566,
+      -4.627
+     ],
+     [
+      -24.747,
+      -5.394
+     ]
+    ],
+    "z": [
+     3.635,
+     4.845
+    ],
+    "material": "inset",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay cap fillet",
+    "area": [
+     [
+      -23.86,
+      3.262
+     ],
+     [
+      -26.002,
+      0.24
+     ],
+     [
+      -26.002,
+      -4.32
+     ],
+     [
+      -24.29,
+      -5.832
+     ],
+     [
+      -23.78,
+      -5.832
+     ]
+    ],
+    "z": [
+     12.12,
+     12.19
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay drip",
+    "area": [
+     [
+      -23.86,
+      3.4
+     ],
+     [
+      -26.14,
+      0.24
+     ],
+     [
+      -26.14,
+      -4.32
+     ],
+     [
+      -24.29,
+      -5.97
+     ],
+     [
+      -23.78,
+      -5.97
+     ]
+    ],
+    "z": [
+     12.73,
+     12.87
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay shadow line",
+    "area": [
+     [
+      -23.86,
+      3.461
+     ],
+     [
+      -26.201,
+      0.24
+     ],
+     [
+      -26.201,
+      -4.32
+     ],
+     [
+      -24.29,
+      -6.031
+     ],
+     [
+      -23.78,
+      -6.031
+     ]
+    ],
+    "z": [
+     12.76,
+     12.84
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "drive vent",
+    "area": [
+     11.5,
+     14.56,
+     11.21,
+     11.47
+    ],
+    "z": [
+     9.74,
+     11.15
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent slat 0",
+    "area": [
+     11.61,
+     14.47,
+     11.41,
+     11.55
+    ],
+    "z": [
+     9.86,
+     10.02
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent slat 1",
+    "area": [
+     11.61,
+     14.47,
+     11.41,
+     11.55
+    ],
+    "z": [
+     10.19,
+     10.35
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent slat 2",
+    "area": [
+     11.61,
+     14.47,
+     11.41,
+     11.55
+    ],
+    "z": [
+     10.52,
+     10.68
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent slat 3",
+    "area": [
+     11.61,
+     14.47,
+     11.41,
+     11.55
+    ],
+    "z": [
+     10.85,
+     11.01
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 0",
+    "area": [
+     -22.7,
+     -22.38,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 0",
+    "area": [
+     -22.74,
+     -22.34,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 1",
+    "area": [
+     -19.568,
+     -19.248,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 1",
+    "area": [
+     -19.608,
+     -19.208,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 2",
+    "area": [
+     -16.436,
+     -16.116,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 2",
+    "area": [
+     -16.476,
+     -16.076,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 3",
+    "area": [
+     -13.303,
+     -12.985,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 3",
+    "area": [
+     -13.344,
+     -12.944,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 4",
+    "area": [
+     -10.171,
+     -9.853,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 4",
+    "area": [
+     -10.212,
+     -9.812,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 5",
+    "area": [
+     -7.04,
+     -6.72,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 5",
+    "area": [
+     -7.08,
+     -6.68,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 6",
+    "area": [
+     -3.908,
+     -3.589,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 6",
+    "area": [
+     -3.948,
+     -3.548,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 7",
+    "area": [
+     -0.775,
+     -0.457,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 7",
+    "area": [
+     -0.816,
+     -0.416,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 8",
+    "area": [
+     2.357,
+     2.675,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 8",
+    "area": [
+     2.316,
+     2.716,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 9",
+    "area": [
+     5.488,
+     5.808,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 9",
+    "area": [
+     5.448,
+     5.848,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 10",
+    "area": [
+     8.62,
+     8.939,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 10",
+    "area": [
+     8.58,
+     8.98,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 11",
+    "area": [
+     11.753,
+     12.072,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 11",
+    "area": [
+     11.712,
+     12.112,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 12",
+    "area": [
+     14.885,
+     15.204,
+     11.341,
+     11.659
+    ],
+    "z": [
+     14.14,
+     14.93
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return 12",
+    "area": [
+     14.844,
+     15.244,
+     11.26,
+     12.03
+    ],
+    "z": [
+     14.56,
+     14.86
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "conduit 0",
+    "at": [
+     [
+      -22.31,
+      11.6
+     ]
+    ],
+    "d": 0.102,
+    "z": [
+     1.5,
+     11.64
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "conduit tie 0",
+    "area": [
+     -22.381,
+     -22.239,
+     11.26,
+     11.67
+    ],
+    "z": [
+     3.53,
+     3.71
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "conduit 1",
+    "at": [
+     [
+      -21.76,
+      11.64
+     ]
+    ],
+    "d": 0.102,
+    "z": [
+     1.5,
+     11.12
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "conduit tie 1",
+    "area": [
+     -21.831,
+     -21.689,
+     11.26,
+     11.67
+    ],
+    "z": [
+     3.53,
+     3.71
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "meter",
+    "area": [
+     -22.69,
+     -21.46,
+     11.18,
+     11.88
+    ],
+    "z": [
+     3.89,
+     5.64
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "mailbox",
+    "area": [
+     -24.28,
+     -23.85,
+     9.88,
+     10.56
+    ],
+    "z": [
+     6.51,
+     7.66
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "mail slot",
+    "area": [
+     -24.31,
+     -24.17,
+     9.84,
+     10.61
+    ],
+    "z": [
+     7.33,
+     7.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "threshold",
+    "area": [
+     -24.48,
+     -23.71,
+     6.14,
+     9.63
+    ],
+    "z": [
+     2.68,
+     3.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red nosing",
+    "area": [
+     -24.54,
+     -23.76,
+     6.1,
+     9.67
+    ],
+    "z": [
+     3.33,
+     3.455
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "descending handrail 0",
+    "area": [
+     -31.56,
+     -27.84,
+     9.828,
+     10.052
+    ],
+    "thick": 0.244,
+    "top": {
+     "planes": [
+      [
+       0.604,
+       0,
+       22.714
+      ]
+     ]
+    },
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "descending handrail 1",
+    "area": [
+     -31.56,
+     -27.84,
+     3.868,
+     4.092
+    ],
+    "thick": 0.244,
+    "top": {
+     "planes": [
+      [
+       0.604,
+       0,
+       22.714
+      ]
+     ]
+    },
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 0",
+    "area": [
+     -28.204,
+     -27.677,
+     9.676,
+     10.204
+    ],
+    "z": [
+     6.034,
+     6.16
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cap bevel 0",
+    "area": [
+     -28.149,
+     -27.731,
+     9.73,
+     10.149
+    ],
+    "z": [
+     6.146,
+     6.251
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 1",
+    "area": [
+     -28.204,
+     -27.677,
+     3.716,
+     4.244
+    ],
+    "z": [
+     6.034,
+     6.16
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cap bevel 1",
+    "area": [
+     -28.149,
+     -27.731,
+     3.771,
+     4.189
+    ],
+    "z": [
+     6.146,
+     6.251
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 2",
+    "area": [
+     -24.503,
+     -23.976,
+     9.676,
+     10.204
+    ],
+    "z": [
+     6.034,
+     6.16
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cap bevel 2",
+    "area": [
+     -24.449,
+     -24.03,
+     9.73,
+     10.149
+    ],
+    "z": [
+     6.146,
+     6.251
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 3",
+    "area": [
+     -24.503,
+     -23.976,
+     3.716,
+     4.244
+    ],
+    "z": [
+     6.034,
+     6.16
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cap bevel 3",
+    "area": [
+     -24.449,
+     -24.03,
+     3.771,
+     4.189
+    ],
+    "z": [
+     6.146,
+     6.251
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 4",
+    "area": [
+     -31.753,
+     -31.226,
+     9.676,
+     10.204
+    ],
+    "z": [
+     3.874,
+     4.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cap bevel 4",
+    "area": [
+     -31.699,
+     -31.28,
+     9.73,
+     10.149
+    ],
+    "z": [
+     3.986,
+     4.091
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 5",
+    "area": [
+     -31.753,
+     -31.226,
+     3.716,
+     4.244
+    ],
+    "z": [
+     3.874,
+     4.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cap bevel 5",
+    "area": [
+     -31.699,
+     -31.28,
+     3.771,
+     4.189
+    ],
+    "z": [
+     3.986,
+     4.091
+    ],
+    "material": "mail",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "return landing",
+    "area": [
+     18.23,
+     22.89,
+     -9.84,
+     -7.43
+    ],
+    "z": [
+     1.94,
+     2.69
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard support 0",
+    "area": [
+     18.31,
+     18.59,
+     -9.62,
+     -9.34
+    ],
+    "z": [
+     -0.19,
+     2.22
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard support 1",
+    "area": [
+     22.57,
+     22.85,
+     -9.62,
+     -9.34
+    ],
+    "z": [
+     -0.19,
+     2.22
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "yard flight",
+    "at": -9.84,
+    "wall": "right",
+    "span": [
+     18.25,
+     22.85
+    ],
+    "count": 4,
+    "run": 0.83,
+    "z": 2.69,
+    "to": 0.48,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "rear wing door",
     "wall": "right",
     "at": -7.6,
-    "centers": [
-     21.7
+    "box": [
+     19.085,
+     21.975,
+     2.79,
+     9.63
     ],
-    "width": 1.9,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "dark nosing 1",
+    "area": [
+     -29.058,
+     -28.106,
+     3.778,
+     10.152
+    ],
     "z": [
-     5.0,
-     9.6
-    ]
+     2.172,
+     2.264
+    ],
+    "material": "nosing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark nosing 2",
+    "area": [
+     -29.97,
+     -29.018,
+     3.778,
+     10.152
+    ],
+    "z": [
+     1.658,
+     1.75
+    ],
+    "material": "nosing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark nosing 3",
+    "area": [
+     -30.882,
+     -29.93,
+     3.778,
+     10.152
+    ],
+    "z": [
+     1.143,
+     1.235
+    ],
+    "material": "nosing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark nosing 4",
+    "area": [
+     -31.794,
+     -30.842,
+     3.778,
+     10.152
+    ],
+    "z": [
+     0.629,
+     0.721
+    ],
+    "material": "nosing",
+    "from": "photo"
    }
   ],
   "fill": false,
