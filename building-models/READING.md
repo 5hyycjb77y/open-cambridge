@@ -38,7 +38,7 @@ Orange `bay N` areas are parts of the footprint in front of a wing: a bay window
 - Ground: when a wall corner's foot is in view, add it to `marks` as `[x, y, X, Y, Z]`, with `Z` the ground height there. Roof
   corners alone can fit well and still leave doors and steps feet too high or too low.
 - `material`: `wood`, `brick`, `concrete` (also stucco) or `stone`.
-- `colors`: hex for `wood` (or whichever material), `trim`, `frame` (the window sash), `door`, and `roof` if visible. Judge the sunlit color.
+- `colors`: hex for `wood` (or whichever material), `trim`, `frame` (the window sash), `door`, and `roof` if visible. Judge the sunlit color. For a single part or wildcard, `"MATERIAL on NAME"` (e.g. `"door on front A door 2"`) tints non-wall/non-roof/non-glass materials.
 - `paint`: `[{"on": "bay 1", "z": [9, 11.2], "color": "#b89c7c"}]` a stretch of wall in another color, between two heights
   in feet: a foundation, a band between floors. Start a foundation at -5. Add `"wall": "front"` to color one side only.
   Usually set after the first build, from `paint.png`. The projected photo is a check, never a texture for the model.

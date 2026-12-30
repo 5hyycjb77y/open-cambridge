@@ -572,6 +572,37 @@ class Kit(unittest.TestCase):
                 gather.city(path)
         self.assertFalse([k for k in gather.KEEP if "owner" in k.lower()])
 
+    def test_build_extensions(self):
+        with self.assertRaises(SystemExit):
+            build.tints({"wood on A": "#112233"})
+        self.assertEqual(build.tints({"door on front*": "#112233"}), [("door on front*", "door", "front*")])
+        narrow = build.fitted_window({"name": "w", "trim": "casing"}, [0, 0.9, 0, 2.0])
+        self.assertEqual(narrow["trim"], "none")
+        with self.assertRaises(SystemExit):
+            build.fitted_window({"name": "w", "trim": "none"}, [0, 0.2, 0, 2.0])
+        low_glass = build.fitted_door({"name": "d", "glass_from": 0.99}, [0, 3.0, 0, 6.0])
+        self.assertLessEqual(low_glass["glass_from"], 0.9)
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            house(d)
+            survey.main(d)
+            draft.main(d)
+            spec = json.load(open(d / "spec.json"))
+            spec["colors"] = {"door on front door": "#7a2b22", "trim on front*": "#eeeeee"}
+            spec["parts"] += [
+                dict(type="door", name="front door", wall="front", at=0, box=[-1.5, 1.5, 0, 7], turn=[-20, 0, 15], **{"from": "photo"}),
+                dict(type="fence", name="front fence", style="picket", line=[[-24, -6], [-24, 6]], h=3.0, **{"from": "photo"}),
+                dict(type="fence", name="yard wall", style="wall", line=[[-24, 6], [-24, 12]], h=2.5, cap=dict(h=0.3, out=0.1), **{"from": "photo"}),
+            ]
+            json.dump(spec, open(d / "spec.json", "w"))
+            solve.main(d)
+            build.main(d)
+            built = pickle.load(open(d / "parts.pkl", "rb"))
+            mats = {n: m for n, m, *_ in built["parts"]}
+            self.assertEqual(mats["front door"], "door on front door")
+            self.assertIn("front fence", mats)
+            self.assertIn("yard wall cap", mats)
+
 
 if __name__ == "__main__":
     unittest.main()

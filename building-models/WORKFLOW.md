@@ -42,11 +42,11 @@ View `DIR/drape.png`, `DIR/compare.png` and `DIR/views.png`. Fix `readings.json`
 6. Paint. `DIR/paint.png` straightens each wall beside the model, with its color at each height and a red bar where that differs. `DIR/paint.json` has the numbers. Correct `colors`, and add `paint` for a foundation or band you can see in the photo. A red bar over a shrub, shadow, car or snow is not paint.
 7. Window style. `DIR/windows.png` puts each window from the photo beside the same window in the model. Set `windows` for muntins and sash type, and `trim` and `frame` colors. `DIR/windows.json` has the colors measured from the photo: use them unless shade, glare or a branch spoiled them.
 
-`PY building-models/look.py DIR --zoom photo-0 u0 v0 u1 v1` compares a small region. Two rounds normally do it. Stop when the remaining differences are smaller than a window frame. A gate pass is not a review: look anyway.
+`PY building-models/look.py DIR --zoom photo-0 u0 v0 u1 v1` compares a small region. For a single-page contact sheet and text summary, run `PY building-models/review.py DIR` (add `--quick` to skip per-surface lidar scoring). Run `PY building-models/backs.py DIR` to sanity-check unphotographed sides, decks and railings. Two rounds normally do it. Stop when the remaining differences are smaller than a window frame. A gate pass is not a review: look anyway.
 
 ## 4. Complicated houses
 
-If the drafted roof is wrong, read `building-models/SPEC.md` and correct parts through `set`, `drop` and `parts` in the reading. `PY building-models/section.py DIR x:-10:-8 y:0:2` slices the laser, and `PY building-models/probe.py DIR photo-0 y=19 u,v` turns a pixel into feet. Check printed sizes: windows are 2.5 to 4 ft wide, a story is 9 to 12 ft. Put what you cannot explain in `unresolved`.
+If the drafted roof is wrong, read `building-models/SPEC.md` and correct parts through `set`, `drop` and `parts` in the reading. Helper tools take `DIR`: `section.py`, `laser.py` (`box`, `draw`, `score`), `low_roofs.py` (porch/bay roofs not labeled class 6), `photo.py` (`zoom`, `feet`, `wall`, `pixel`, `marks` leave-one-out), `probe.py`, and `part.py` (edit `DIR/reading.json`). Check printed sizes: windows are 2.5 to 4 ft wide, a story is 9 to 12 ft. Put what you cannot explain in `unresolved`.
 
 ## 5. Which model
 

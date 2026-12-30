@@ -54,7 +54,15 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 
 `model.py` runs these steps in one process through `render.py`, which vectorizes `look.raster`, `check.top` and `solve.project`, caches rendered views across steps, and caches `solve.camera` solutions in `work/<row>/cameras.json` with bit-identical output. `rebuild.py` regenerates GLB files directly from saved records created with `model.py save --with-build` (no photo, lidar file or work folder needed) and stops if the bounding box or material areas drift.
 
-`batch.py` runs these for many buildings. `section.py`, `crop.py` and `probe.py` answer one question at a time: a slice through the laser, a zoomed photo with a pixel grid, and a pixel turned into feet.
+`batch.py` runs these for many buildings. Additional single-question helpers all take a work folder `building-models/work/<row>`:
+
+- `section.py`, `crop.py`, `probe.py`: quick laser slice, gridded photo crop, and single-pixel back-projection.
+- `laser.py`: `box` (planes, levels and wall lines in a box or around a named part), `draw` (`laser.png` plan/front/side plot), and `score` (per-surface lidar report).
+- `low_roofs.py`: finds flat patches among non-building lidar classes (porch, bay and ell roofs often mislabeled as vegetation).
+- `photo.py`: `zoom` (up to six regions or named parts with model edges), `feet`, `wall` (projecting an opening onto any wall, including angled faces), `pixel`, and `marks` (leave-one-out camera refit).
+- `part.py`: inspects and edits `DIR/reading.json` (`list`, `show`, `set`, `add`, `drop`, `put`, `cut`).
+- `backs.py`: sanity-checks unphotographed walls, rear doors, decks, railings, steps and neighbor overlaps.
+- `review.py`: builds a combined `review.png` contact sheet and prints a one-page summary.
 
 ## How the geometry is decided
 
