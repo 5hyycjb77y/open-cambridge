@@ -127,6 +127,7 @@ import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, l
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
+import { regionView } from "./region.mjs";
 import { neighborhood } from "./towns.mjs";
 import { clear, haze, openAir } from "./river-haze.mjs";
 import { isCharles } from "./charles.mjs";
@@ -1727,6 +1728,7 @@ function spotFlight() {
   canvas.focus({ preventScroll: true });
   dirty = true;
 }
+let region, groundMap;
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
@@ -1830,6 +1832,7 @@ function flyOff(illustrate = true) {
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
   below ??= farGround(streets, water, terrain, innerWidth < 700, summerPreview, B);
+  if (groundMap) below.backdrop(groundMap);
   city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
@@ -4161,6 +4164,18 @@ function draw() {
     reach: ride?.drone || kaiju ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
     density: city.fog.density, river: overRiver && airy ? haze.value : city.fog.density, leaves: state.light === "autumn" ? 0xffb060 : 0xffffff,
   });
+  // The outer relief stays behind the local depth buffer, even when the
+  // drone looks beyond the normal clipping distance.
+  region ??= regionView(city, map => {
+    groundMap = map;
+    below?.backdrop(map);
+    dirty = true;
+  });
+  const regional = !state.plain && !localView && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
+  region.update(regional && (nearRiver || roof || !!ride?.drone),
+    ride?.drone ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0,
+    timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0),
+    state.light === "rain" || !!(liveLook?.precipitation || liveLook?.foggy));
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.

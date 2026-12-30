@@ -173,7 +173,7 @@ async function pair(relay) {
     assert.deepEqual(received(), { ...a, id: left.id });
     // One client flies above the old cutoff and back. The other must see
     // each altitude, even over the highest supported ground.
-    for (const z of [1999, 2000, 2001, 5200, 5370, 7200, 5200, 2001, 2000, 1999]) {
+    for (const z of [1999, 2000, 2001, 2170, 3000, 4000, 2170, 2001, 2000, 1999]) {
       a = { ...pose, mode: "drone", z };
       await until(() => received()?.z === z);
       assert.equal(received().mode, "drone");
@@ -201,7 +201,7 @@ async function pair(relay) {
 
 test("only drones get extra height and the ground floor stays bounded", () => {
   for (const mode of ["drive", "walk", "bike", "row", "drone"]) {
-    const max = mode === "drone" ? 7200 : 2000;
+    const max = mode === "drone" ? 4000 : 2000;
     const height = z => decode(encode({ ...sample, mode, z }), tick);
     assert.equal(height(max).z, max);
     assert.equal(height(max + .01), null);
