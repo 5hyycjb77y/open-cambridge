@@ -646,6 +646,39 @@ class Kit(unittest.TestCase):
         for part in ("rear post 1", "rear platform", "stair to drive", "garden flight"):
             self.assertIs(howard_grade(part, tread), tread)
 
+    def test_prince_and_cottage_keep_the_front_stairs_and_landing_heights(self):
+        from walk_details import side_grade
+
+        for row, name, count, top, old, foot in (
+            (4162, "side steps", 6, 3.232, .185, -.392),
+            (4439, "garden flight", 4, 2.061, .021, -.188),
+            (4439, "rear flight", 5, 2.766, .014, -.419),
+        ):
+            z = np.linspace(top, old, count + 1)
+            stairs = np.column_stack([z * 2, z - 5, z])
+            src = stairs.copy()
+            draw = side_grade(row, name, stairs)
+            np.testing.assert_allclose(draw[:, 2], np.linspace(top, foot, count + 1))
+            np.testing.assert_array_equal(draw[:, :2], stairs[:, :2])
+            np.testing.assert_array_equal(stairs, src)
+            for part in ("Prince steps", "court steps", "rear boards", "garden landing", "ell return"):
+                self.assertIs(side_grade(row, part, stairs), stairs)
+            self.assertIs(side_grade(0, name, stairs), stairs)
+
+    def test_cottage_rail_ends_follow_the_first_tread(self):
+        from walk_details import side_grade
+
+        for name, post, lower, upper, delta in (
+            ("garden rail", "garden outer", [-2.124, -16.477, .652], [.409, -16.477, 2.082], -.15675),
+            ("rear rail", "ell newel", [14.187, 12.327, .704], [14.187, 8.837, 2.768], -.3464),
+        ):
+            v = np.array([lower, upper, np.mean([lower, upper], axis=0)])
+            for suffix in (" 0", " 1"):
+                rail = side_grade(4439, name + suffix, v)
+                np.testing.assert_allclose(rail[:, 2] - v[:, 2], [delta, 0, delta / 2])
+                np.testing.assert_allclose(side_grade(4439, post + suffix, v)[:, 2], v[:, 2] + delta)
+                self.assertIs(side_grade(4162, name + suffix, v), v)
+
     def test_norfolk_lower_flight_meets_the_flat_sidewalk_in_walk(self):
         from walk_details import norfolk_grade
 

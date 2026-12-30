@@ -172,6 +172,40 @@ def howard_grade(name, vertices):
     return v
 
 
+def side_grade(row, name, vertices):
+    """Keep the front thresholds fixed while fitting the other flights to Walk."""
+    # 64 Prince. Walk falls .397 ft between sidewalk and lawn where
+    # the scan rises .18 ft. Distribute that change over all six rises.
+    if row == 4162 and name == "side steps":
+        top, foot, change = 3.232, .185, -.577
+    # 14½ Cottage. Relative to the court steps, the garden path rises
+    # .225 ft and the back lawn falls .006 ft. The original stairs
+    # reached .434 and .427 ft above the lower court respectively.
+    elif row == 4439 and name == "garden flight":
+        top, foot, change = 2.061, .021, -.209
+    elif row == 4439 and name == "rear flight":
+        top, foot, change = 2.766, .014, -.433
+    elif row == 4439:
+        # Drop the low end of each rail with the first tread. Keep
+        # the upper post, landing and the level return in place.
+        if name in ("garden rail 0", "garden rail 1", "garden outer 0", "garden outer 1"):
+            t = 1 if name.startswith("garden outer") else np.clip((.409 - vertices[:, 0]) / (.409 + 2.124), 0, 1)
+            change = -.209 * 3 / 4
+        elif name in ("rear rail 0", "rear rail 1", "ell newel 0", "ell newel 1"):
+            t = 1 if name.startswith("ell") else np.clip((vertices[:, 1] - 8.837) / (12.327 - 8.837), 0, 1)
+            change = -.433 * 4 / 5
+        else:
+            return vertices
+        v = np.array(vertices, float)
+        v[:, 2] += change * t
+        return v
+    else:
+        return vertices
+    v = np.array(vertices, float)
+    v[:, 2] += change * np.clip((top - v[:, 2]) / (top - foot), 0, 1)
+    return v
+
+
 def norfolk_grade(name, vertices):
     """Seat the lower flight at 300 Norfolk without sinking the street door."""
     # The scan rises .49 ft along the brick sidewalk from the door to
@@ -576,6 +610,10 @@ def pack(row, compact=False, fit_grid=False):
         (5558, "443-40", "a71a2c84b528"),
     }
     howard = row == 368 and saved["building_id"] == "578-22" and digest == "c445f5464e26"
+    side_steps = (row, saved["building_id"], digest) in {
+        (4162, "693-4", "b9bff8c9ed38"),
+        (4439, "660-14", "eb7948101c1b"),
+    }
     norfolk = row == 6423 and saved["building_id"] == "385-1" and digest == "01e1d9c3428e"
     jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
     montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
@@ -622,6 +660,8 @@ def pack(row, compact=False, fit_grid=False):
         if name in checked and name not in rails:
             local = turn(v, saved["frame"]) - [*middle, 0]
             v, f = fit_rail(checked[name], v, np.asarray(f), local)
+        if side_steps:
+            v = side_grade(row, name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)
