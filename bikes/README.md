@@ -66,7 +66,9 @@ Where Bluebikes alone exceed an estimate, the estimate is raised to match and no
 
 ## In Walk
 
-[Walk](../walk.html) shows simulated bikes by default on today's illustrated streets. Turn off **Display > Simulated bike traffic** or open `walk.html?riders=0` to hide them. Pick a month, a day and a time. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. Geometry, underground, network and alternative street designs hide the bikes.
+[Walk](../walk.html) shows simulated bikes by default on today's illustrated streets. Turn off **Display > Simulated bike traffic** or open `walk.html?riders=0` to hide them. Use the bike clock in Display to open **Traffic**. Choose **Bikes** to see the list. You can type an exact time or adjust the slider, month and day. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. Geometry, underground, network and alternative street designs hide the bikes.
+
+Fold **Traffic** at any time, including during a ride. Bikes keep moving and you can still select them on the street. Reopen it to see your ride controls or the list of bikes.
 
 On foot, walk up to a simulated bike, a Memorial Drive path cyclist or a bike parked at an illustrated street rack. Press **F** or tap **Ride this bike** to start pedaling. Press **F** again to get off, including during a ride along or a bike commute.
 
@@ -74,7 +76,7 @@ Turn on **Display > Bike share stations** and walk up to a terminal or dock. If 
 
 Pick a bike from the list to ride along with it, or click or tap one on the street to see where it is going and choose **Ride along**. The bike keeps to its own trip in real time. You start in third person behind the rider. Drag to look around, choose **Rider's view** to see through their eyes, or press **V** to switch views. You can get off anywhere. **Steer myself** keeps your ride camera and hands you the controls. Dismount to return to your walking view. Bike also works without picking anyone. A bike trip in [My commute](../walk/COMMUTE.md) uses this network and these lanes too.
 
-`walk.html?riders=9-tuesday-495` opens a September Tuesday at 8:15 AM. `?riders=1` uses Cambridge's current time. Bikes follow the Time Machine, and disappear during fast sky playback. With simulated cars on too, both share one clock.
+`walk.html?riders=9-tuesday-495` opens a September Tuesday at 8:15 AM. `?riders=1` uses Cambridge's current time. Bikes follow the Time Machine, and disappear during fast sky playback. With simulated cars on too, both share one clock. If an older link supplies conflicting times, bikes use the car time. The bike month still applies, and cars use the weekday, Saturday or Sunday pattern for the chosen day.
 
 `lanes.py` measures where bikes ride and writes `lanes.json.gz`:
 
