@@ -10,7 +10,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-import apply, build, check, draft, drape, gate, gather, identity, made, model, pack, paint, shorthand, solve, survey
+import apply, build, check, draft, drape, gate, gather, identity, look, made, model, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -604,6 +604,24 @@ class Kit(unittest.TestCase):
             sparse = result()
             self.assertNotIn("photos", sparse)
             self.assertEqual(sparse["why"], ["almost no openings read"])
+
+    def test_comparison_keeps_photo_edges_and_render_aligned_across_camera_sizes(self):
+        def row(h, w):
+            image = np.arange(h * w * 3, dtype=np.uint8).reshape(h, w, 3)
+            return image, image[::-1], image[:, ::-1]
+
+        a, b = row(7, 9), row(4, 13)
+        np.testing.assert_array_equal(look.comparison([a]), np.hstack(a))
+        np.testing.assert_array_equal(look.comparison([a, a]), np.vstack([np.hstack(a)] * 2))
+        for first, second in ((a, b), (b, a)):
+            sheet = look.comparison([first, second])
+            self.assertEqual(sheet.shape, (11, 39, 3))
+            for y, group in ((0, first), (len(first[0]), second)):
+                for i, image in enumerate(group):
+                    h, w = image.shape[:2]
+                    x = 13 * i
+                    np.testing.assert_array_equal(sheet[y:y + h, x:x + w], image)
+                    self.assertTrue(np.all(sheet[y:y + h, x + w:x + 13] == 255))
 
     def test_drape_keeps_every_pixel_at_different_photo_aspects(self):
         widths = [96, 90, 90, 90, 97, 90, 90, 90]
