@@ -50,3 +50,17 @@ test("the drawing builds with finite positions inside its plot", () => {
   });
   assert(points > 5000 && points < 200000, String(points));
 });
+
+test("the Newell roof, dock and windows preserve the shared weather and flight fog shader", () => {
+  const group = newellBoathouse(new T.Scene(), { elevationAt: () => 6 });
+  for (const name of ["Newell slates", "Newell trim", "Newell windows"]) {
+    const { material } = group.getObjectByName(name);
+    const template = material.isMeshStandardMaterial ? T.ShaderLib.standard : T.ShaderLib.lambert;
+    const shader = { fragmentShader: template.fragmentShader, uniforms: {} };
+    material.onBeforeCompile(shader);
+    // Walk changes FogExp2 density as the drone climbs or weather closes in.
+    // A local distance curve bypasses both changes, even with fog enabled.
+    assert.equal(material.fog, true, name);
+    assert.match(shader.fragmentShader, /#include <fog_fragment>/, name);
+  }
+});
