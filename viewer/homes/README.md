@@ -145,6 +145,15 @@ needed for an automatic comparison. The notes for 35 William and
 67 Kinnaird (4962) report May 16, 2016 and September 15, 2017 respectively.
 Both saved capture-date fields are empty.
 
+The later drawing of 64 Prince Street (4162) gives the street house
+its own entrance. Address point 9539 separates it from 62 behind it.
+At 14½ Cottage Street (4439), point 2563 identifies the rear house.
+The assignments of both houses to automatic detail ended with those
+drawings. Their former aerial samples for the sloping roofs were
+`6c6d6b` on 693-4 and `707374` on 660-14. Both new outlines use the
+2021 laser scan and City oblique views. The parcel photos show other
+buildings. The window and door positions remain illustrative.
+
 Row 4371 uses the parcel address 12 Perry Street. The [City address
 table](../../data/addresses.csv) lists 14 and 16 Perry Street for
 building 676-4. The photo notes identify number 16. See the individual

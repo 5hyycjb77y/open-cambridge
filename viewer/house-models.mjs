@@ -19,25 +19,28 @@ export function houseLook(b) {
   }
   return looks.get(b[4]);
 }
-// These rear houses share a parcel with the building in the assessor
+// These houses share a parcel with the building in the assessor
 // photos. Match the actual drawing before describing its evidence.
-const rearHouses = new Map([
+const sharedLots = new Map([
   [368, ["c445f5464e26", "56½ Howard Street"]],
   [5153, ["8900532dbc35", "529 Franklin Street"]],
   [3924, ["cea367908a6f", "147 Hamilton Street"]],
+  [4162, ["a061468ce771", "64 Prince Street"]],
+  [4439, ["eb7948101c1b", "14½ Cottage Street"]],
 ]);
 
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
-  const rear = rearHouses.get(b[4]), detail = details.rows[b[4]];
-  if (rear && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
-      detail?.id === b[0] && detail.spec === rear[0]) {
+  const shared = sharedLots.get(b[4]), detail = details.rows[b[4]];
+  if (shared && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
+      detail?.id === b[0] && detail.spec === shared[0]) {
     const roof = b[4] === 3924
       ? " The gable is uncertain. Of 95 scan points set aside to check the fit, 46 fall within a foot of the roof. Higher returns may be trees."
       : "";
     const openings = measured ? " The windows and doors are illustrative." : " Walk estimates the openings.";
-    return rear[1] + " is the rear house. The parcel photos show a different building. " +
+    const position = b[4] === 4162 ? "is the front house" : "is the rear house";
+    return shared[1] + " " + position + ". The parcel photos show a different building. " +
       "This illustration uses City aerial views and the 2021 laser scan." + roof + openings +
       " Choose Geometry for the City reference.";
   }
