@@ -23,6 +23,7 @@ with a larger brick or stucco section.
 """
 
 import json, pickle, struct, sys
+from itertools import chain
 from pathlib import Path
 import numpy as np
 import build, identity, made
@@ -38,6 +39,10 @@ RIVER_PORCH = (4617, "628-21", "8e03bc49c3c5")
 PLEASANT_PAIR = (4544, "641-8", "4939c4ded215")
 WILLIAM_ENTRY = (4636, "633-7", "814c583b1173")
 PLEASANT_WING = (4730, "623-14", "31d738ece952")
+PLEASANT_WING_REPAIR = (4730, "623-14", "207914414d6e")
+PLEASANT_GARDEN = (4578, "642-7", "77ab0d70c72a")
+PLEASANT_CENTER = (4593, "642-2", "4038075c3131")
+GILMORE_FRONT = (4659, "630-31", "f98e0903c10a")
 DANA_STEPS = (6654, "399-7", "6ccc1e35d711")
 PLEASANT_HOOD = (4863, "604-1", "901b9552c321")
 THORNDIKE_SASH = (5743, "465-21", "57fda73efe73")
@@ -342,11 +347,15 @@ def secondary_flight(key, name, vertices, faces):
         # Kenwood. Walk models a smaller drop from the deck to the rear
         # yard. Its lawn is at 8.89 + .31 ft against a 9.23 ft base.
         return fit_flight(vertices, 2.60, -.572, -.03), faces
+    if key == PLEASANT_CENTER and name == "yard steps":
+        # 46 Pleasant. The stone entry sets a base of 18.69 ft.
+        # The rear court meets the last riser at 18.48 + .356 ft.
+        return fit_flight(vertices, 3.72, .44, .15), faces
     if key == (4578, "642-7", "f10cbb55887e") and name == "steps 2":
         # 48 Pleasant. Keep the landing. The lawn at the side door is
         # 18.73 + .31 ft against a base of 18.56.
         return fit_flight(vertices, 2.60, .883, .48), faces
-    if key == PLEASANT_WING and name == "side steps":
+    if key in (PLEASANT_WING, PLEASANT_WING_REPAIR) and name == "side steps":
         # 27 Pleasant. The car hides the stair below the wing. The model
         # estimates six rises from +1.406 ft. Walk puts the foot at
         # 15.53 + .31 minus 15.61 = +.23 ft. Use the eight rises in
@@ -424,14 +433,15 @@ def rounded_lights(key, name, vertices, faces):
     pleasant = key == PLEASANT_PAIR and name in (
         "front porch wall door 1", "front porch wall door 2")
     william = key == WILLIAM_ENTRY and name == "front door"
-    storm = key == PLEASANT_PLACE and name == "front entry surround door 1"
+    storm = ((key == PLEASANT_PLACE and name == "front entry surround door 1") or
+             (key == PLEASANT_GARDEN and name == "entry door"))
     if not (pleasant or william or storm):
         return vertices, faces
     x, a, bottom = vertices.min(axis=0)
     back, b, top = vertices.max(axis=0)
     face = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
     if storm:
-        # The dark screen runs almost to the foot of the green door.
+        # Both the screen at Pleasant Place and the narrow storm light at 48 run low.
         # The original high light concealed the bottom of the saved pane.
         face -= build.outline([(a+.5, bottom+.71), (b-.5, bottom+.71),
                                (b-.5, top-.5), (a+.5, top-.5)])
@@ -526,6 +536,49 @@ def thorndike_entry(key, name, vertices, faces):
 
 def entrance_edges(key):
     """Profiles seen in the street photos, with estimated depths and post widths."""
+    if key == GILMORE_FRONT:
+        # 10 Gilmore. The blue-gray leaf sits deep behind the post.
+        # Keep the five estimated treads. Carry their concrete to the lip.
+        for i in range(5):
+            x, z = -22.3 - (i + 1) * .95, 3.2 - (i + 1) * .6426
+            yield "#aaa69a", build.box(x - .048, x + .08, -8.21, -4.89, z - .105, z + .012)
+        return
+    if key == PLEASANT_GARDEN:
+        # 48 Pleasant. The photograph shows white risers under the wood
+        # nosings, pairs of capped posts, two short lights and a mail slot.
+        for i in range(4):
+            x, z = -20.6 - i * .87, 2.55 - i * .5862
+            yield "#e0e4e3", build.box(x - .035, x + .04, -1.39, 4.99, z - .602, z - .065)
+            yield "#847251", build.box(x - .095, x + .06, -1.42, 5.02, z - .10, z + .01)
+        for y in (-1.4, 5):
+            for x, z in ((-23.1, 3.6), (-20.6, 5.7), (-18.72, 5.7)):
+                yield "#a58f6c", build.box(x - .15, x + .15, y - .15, y + .15, z - .59, z + .41)
+                yield "#887450", build.box(x - .17, x + .17, y - .17, y + .17, z + .21, z + .29)
+        for y in (-.85, 4.18):
+            yield "#62676b", build.box(-18.65, -18.41, y - .18, y + .18, 8.18, 8.69)
+            yield "#c7c8c4", build.Manifold.cylinder(.57, .19, .19, 12).translate([-18.68, y, 8.15])
+        yield "#7f7566", build.box(-18.53, -18.43, 3.42, 4.37, 4.44, 4.72)
+        yield "#343434", build.box(-18.56, -18.51, 3.47, 4.32, 4.53, 4.65)
+        return
+    if key == PLEASANT_CENTER:
+        # The Charles Hancock House, 2023 Cambridge Historical Commission
+        # awards, pp. 132 and 137. The right iron gate faces the platform
+        # lift. Keep the pale casings distinct from its dark sliding panels.
+        for i in range(6):
+            x, z = -18.039 - i * .919, 3.75 - (i + 1) * (3.98 / 7)
+            yield "#bdbdb6", build.box(x - .04, x + .055, -9.07, -5.60, z - .085, z + .006)
+        yield "#e3e1da", build.box(-11.68, -11.29, -19.50, -19.16, 3.79, 7.55)
+        yield "#aeaead", build.box(-15.99, -15.86, -17.48, -16.91, 6.32, 6.95)
+        yield "#414447", build.box(-16.04, -15.96, -17.32, -17.06, 6.51, 6.75)
+        for y in (-18.92, -17.1):
+            yield "#7e8087", build.box(-15.995, -15.91, y - .042, y + .042, .2, 8.87)
+        return
+    if key == PLEASANT_WING_REPAIR:
+        # 27 Pleasant. The red-brown wood edges interrupt the pale flight.
+        for i in range(11):
+            x, z = -24.9 - i * .57, 6.4 - i * .5675
+            yield "#704036", build.box(x - .055, x + .09, -3.22, 1.72, z - .087, z + .008)
+        return
     if key == PLEASANT_HOOD:
         # At 10–12 Pleasant the blue posts stand on the landing. One
         # lower concrete tread passes between the two short rail ends.
@@ -658,8 +711,10 @@ def entrance_joinery(row, building_id, digest, name, v):
     norfolk = key == (6799, "381-16", "6d5e8980ac58") and name == "front door"
     paired = key == PLEASANT_PAIR and name in (
         "front porch wall door 1", "front porch wall door 2")
-    red = key == PLEASANT_WING and name == "front door"
-    if not (hamilton or tremont or brookline or norfolk or paired or red):
+    red = key in (PLEASANT_WING, PLEASANT_WING_REPAIR) and name == "front door"
+    gilmore = key == GILMORE_FRONT and name == "front door"
+    garden = key == PLEASANT_GARDEN and name == "entry door"
+    if not (hamilton or tremont or brookline or norfolk or paired or red or gilmore or garden):
         return
     face, left, foot = v.min(axis=0)
     _, right, head = v.max(axis=0)
@@ -670,6 +725,17 @@ def entrance_joinery(row, building_id, digest, name, v):
         mesh = solid.to_mesh()
         return color, mesh.vert_properties, mesh.tri_verts
 
+    if gilmore:
+        # Recessed lower panels and a brass latch below the window.
+        for y in (mid - .216 * width, mid + .216 * width):
+            yield plate("#515962", .022, y, foot + .261 * height, .32 * width, .392 * height)
+            yield plate("#868b8e", .044, y, foot + .261 * height, .26 * width, .342 * height)
+        yield plate("#9d8354", .139, right - .21, foot + .43 * height, .16, .16)
+        return
+    if garden:
+        yield plate("#50545b", .038, right - .27, foot + .48 * height, .09, .56)
+        yield plate("#93948d", .112, right - .21, foot + .48 * height, .28, .075)
+        return
     if paired:
         # At 59 and 59½ the two brass kicks and mail slots face each
         # other. Each active leaf has two lower panels and two lights.
@@ -1028,6 +1094,60 @@ def fit_rail(part, vertices, faces, local):
     return rail_mesh(part)
 
 
+def pleasant_roofs(site):
+    """Later roof fittings for Illustrated Walk. Keep the roof surfaces used to check the 2021 scan."""
+    if site not in (PLEASANT_WING_REPAIR, PLEASANT_GARDEN):
+        return
+
+    # Cambridge GIS 3D comparison, 2023 and 2024. The roof lights
+    # appear in both views. The dark arrays only appear in the latter.
+    # Coordinates follow the individual planes in the saved drawings.
+    # The dividers and frame heights are estimates, not equipment data.
+    # https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035
+    def plate(plane, x0, x1, y0, y1, light=False):
+        a, b, c = plane
+        transform = ((1, 0, 0, 0), (0, 1, 0, 0), (a, b, 1, c))
+        edge, h = (.16, .35) if light else (.07, .145)
+        rim = build.box(x0, x1, y0, y1, -.04, h).transform(transform)
+        inset = build.box(x0 + edge, x1 - edge, y0 + edge, y1 - edge, h - .03, h + .04)
+        yield ("#b6b5ac" if light else "#2b2a31"), rim
+        yield ("#68838c" if light else "#32384a"), inset.transform(transform)
+
+    def bank(plane, x, y, w, h, nx, ny):
+        for i in range(nx):
+            for j in range(ny):
+                u, v = x + i * w, y + j * h
+                yield from plate(plane, u, u + w - .035, v, v + h - .035)
+
+    if site == PLEASANT_WING_REPAIR:
+        # 27 Pleasant. Leave the four central lights clear between
+        # the short middle bank and the taller room at the back.
+        flat = (0, 0, 25.25)
+        for x in (-3.55, 7.25):
+            for y in (-4.15, 2.75):
+                yield from plate(flat, x - 1.5, x + 1.5, y - 1.46, y + 1.46, light=True)
+        for x, y, rows in ((-24.42, -15.17, 4), (-15.55, -15.17, 4), (-6.22, -16.14, 3),
+                           (2.53, -19.46, 4), (11.19, -19.41, 3)):
+            yield from bank(flat, x, y, 5.17, 3.32, 1, rows)
+        yield from plate(flat, -.96, 4.17, -5.8, -2.61)
+        return
+
+    # 48 Pleasant. The two pitches turn ninety degrees at the wing.
+    # Leave the ridges, dormer, vent opening and valley exposed.
+    for slope, intercept, x, end in ((.6, 31.35, -15.35, -12.67), (-.6, 23.85, -5.35, -5.35)):
+        plane = (slope, 0, intercept)
+        yield from bank(plane, x, 12.75, 2.68, 5.91, 3, 1)
+        yield from plate(plane, end, end + 5.32, 9.06, 12.7)
+    north, south = (0, -.445, 26.26), (0, .445, 28.86)
+    yield from bank(north, 5.96, 4.26, 3.33, 5.24, 3, 1)
+    yield from bank(north, 2.63, -1.02, 3.33, 5.24, 2, 1)
+    yield from plate(north, 12.62, 15.91, -1.02, 4.18)
+    yield from bank(south, 2.63, -9.67, 3.33, 5.24, 4, 1)
+    yield from bank(south, 5.96, -14.95, 3.33, 5.24, 3, 1)
+    for first, last in ((-4.28, -2.38), (.69, 4.27)):
+        yield from plate((-.273, 0, 17.88), 18.41, 20.38, first, last, light=True)
+
+
 def pack(row, compact=False, fit_grid=False):
     saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
     digest = made.digest(json.dumps(saved["spec"], sort_keys=True).encode())
@@ -1079,7 +1199,7 @@ def pack(row, compact=False, fit_grid=False):
         for m in windsor_course():
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     site = (row, saved["building_id"], digest)
-    for paint, edge in entrance_edges(site):
+    for paint, edge in chain(entrance_edges(site), pleasant_roofs(site)):
         mesh = edge.to_mesh()
         groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
     profiles = porch_profiles(*site)
@@ -1095,7 +1215,7 @@ def pack(row, compact=False, fit_grid=False):
             continue
         if site == PLEASANT_HOOD and name.startswith("entry hood posts "):
             material = "iron"
-        if site == WILLIAM_ENTRY and name == "front steps":
+        if site in (WILLIAM_ENTRY, GILMORE_FRONT) and name == "front steps":
             material = "concrete"
         if material == "door":
             v, f = rounded_lights(site, name, v, f)
@@ -1117,7 +1237,7 @@ def pack(row, compact=False, fit_grid=False):
             v, f = thorndike_sash(name, v, f)
         elif site == THORNDIKE_RECESS:
             v, f = thorndike_entry(site, name, v, f)
-        elif site == DANA_STEPS or row in (4087, 4578, 4730):
+        elif site in (DANA_STEPS, PLEASANT_CENTER) or row in (4087, 4578, 4730):
             v, f = secondary_flight(site, name, v, f)
         elif laurel:
             v = laurel_grade(name, v)
@@ -1145,6 +1265,16 @@ def pack(row, compact=False, fit_grid=False):
         paint = color.get(material, color["wall"])
         wall = material == "wood" if siding else material in WALLS and paint == look[2]
         kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if wall else "paint"
+        if site == PLEASANT_CENTER and name in ("mansard main", "mansard wing", "mansard front"):
+            # The 2023 restoration photographs show rounded slate courses
+            # below the upper roof. Split the two steep slopes before
+            # rounding can tip a short horizontal edge into their range.
+            a, b, c = v[f].transpose(1, 0, 2)
+            cross = np.cross(b - a, c - a)
+            level = cross[:, 2] / np.linalg.norm(cross, axis=1)
+            skirt = (level > .08) & (level < .19)
+            groups.setdefault(("paint", "#62697c"), []).append((v, f[skirt]))
+            f = f[~skirt]
         groups.setdefault((kind, paint), []).append((v, f))
     vertices, corners, listed, n = [], [], [], 0
     ordered = sorted(groups.items())
