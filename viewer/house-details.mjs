@@ -969,7 +969,7 @@ const photoFinishes = new Map([
   // 502 Green, from the foundation up to the left return.
   ["5029.bin?v=c45f5b435886", ["558-11", { "#70403a": "brick", "#8a908b": "cedar", "#8b7d74": "boards" }]],
   // The lower bays at 231 Norfolk, gable at 364 Harvard and side of 381 Harvard.
-  ["5561.bin?v=377b16153873", ["441-33", { "#7f8766": "boards" }]],
+  ["5561.bin?v=bb7b49e4b293", ["441-33", { "#7f8766": "boards" }]],
   ["6140.bin?v=9549231d46f5", ["444-3", { "#adb091": "scallop" }]],
   ["6527.bin?v=30591b9f867a", ["366-25", { "#c49f75": "cedar" }]],
 ]);
