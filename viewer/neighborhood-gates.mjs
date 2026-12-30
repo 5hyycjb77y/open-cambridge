@@ -4,6 +4,14 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // Patio dividers at the even numbers of Mildred Hamilton Place.
+  // Only the last leg of 3330 reaches one of the low shed roofs.
+  ...[
+    [3330, 2, [3197, -52746, 3299, -52780, 3305, -52859, 3057, -52976]],
+    [5755, 0, [2799, -52061, 2617, -52128]],
+    [5756, 0, [2926, -52319, 2745, -52405]],
+    [14808, 0, [2680, -52266, 2860, -52184]],
+  ].map(([id, segment, path]) => ({ row: 4579, id, path, segment, from: 0, to: 1 })),
   // The approach to 4 Mason crosses the bend in this line. Keep
   // both existing porch openings farther along the run at 12 Mason.
   ...[

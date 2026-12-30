@@ -14,7 +14,7 @@
   "x_axis_deg": 155.24896773459938,
   "z0_navd88_ft": 11.745383333333468
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -50,17 +50,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "commit": "3bc851c6b5933a8a097c09dabeaf9ad8870987be",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -82,52 +90,63 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1354,
+   "model_sqft": 1351,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 26,
-   "photo": 49,
-   "guess": 4
+   "photo": 53,
+   "guess": 49
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "outline does not match the photo"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.2186923939612389,
-    -1.0951857695526128,
-    1.250935913227371,
-    -60.71487306058818,
-    -3.8399851825314557,
-    12.846187602863761,
-    1132.1150727479242
+    1.171078308907292,
+    -1.0426191843040484,
+    1.2480101893375006,
+    -56.255990418838735,
+    -4.25733610071734,
+    10.98755761247214,
+    1006.615413834,
+    0.008066139079632273
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 4.963244659200492,
-   "renamed": {}
+   "median_px": 15.148201050794572,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.529,
+    "outline_after": 0.599,
+    "wire_before": 0.538,
+    "wire_after": 0.556,
+    "matched_edges": 249,
+    "edge_median_px": 6.68,
+    "mark_median_before": 10.06,
+    "mark_median_after": 15.15
+   }
   }
  },
  "spec": {
   "title": "77 Tremont St",
   "notes": [
    "Match: number plates 75 and 77 beside the entry, and the City address list gives both numbers to this building. The angled bay at the left end, the straight wall to its right and the angled bay of the next house to the right all agree with City outlines and the laser.",
-   "The photo is undated, saved in 2019. The camera uses the foot of the left corner, two roof corners of the next house to the right, and five wall corners. It puts the eye about 13 ft up, which is too high for a person in the street, so depths are less certain than heights. A separate test with level siding lines moved most openings by less than half a foot.",
-   "The rear decks, their rails and the raised roof frames come from laser returns and City outlines."
+   "The undated photo saved in 2019 shows the brick line across the base, the full left reveal of the stair and the two roof turns of the house to the right. Use the visible corner lines and the foot of the stairs as additional constraints.",
+   "The rear decks, their rails and the raised roof frames come from laser returns and City outlines.",
+   "Use the exposed top right corner of the steps as a depth check. Six equal rises over the measured pavement lead to the estimated landing. The lamp hangs from the flat ceiling. Its reflection on the boards is not a second fixture."
   ],
   "unresolved": [
-   "The outline check scores 0.57 where 0.58 passes. Trees cover almost the whole top of the building in the photo, so there are few roof edges to compare. Wall corners, siding and openings line up by eye.",
-   "The three top floor bay windows are guesses, set at the height of the visible top floor pair. Only parts of their sills show through leaves. The tops of the visible top floor pair and of the left bay windows on the second floor are partly hidden too.",
-   "The right end of the photo misses the City wall by up to 1.5 ft at the ground, so the entry is drawn about 1 ft narrower than it looks. Entry depth and door position are estimates from a dark photo.",
+   "Leaves hide the roof line and most of the upper bay. Use the scan for the roof. The six lower bay openings were read on the three separate faces.",
+   "Only small portions of the top row show through the trees. All three upper bay openings are estimates based on the lower two floors. The upper edge of the two broad window groups and parts of the second row are obscured too.",
+   "A car hides the foot of the right stair wall. The cheek, tread overhangs, door depth and the ends of the rail grips are estimates. Eye height may be affected by the cropped roof.",
    "The left, right and back walls are unseen, not known to be blank. The laser has shelf-like returns about 1.5 ft deep on the right side near 6, 11, 16, 21, 26 and 31 ft. They could be a fire escape or shallow bays and are left out.",
    "The two raised roof frames are drawn as skylights because the laser also returned from inside the building below them. That use is inferred. Deck posts are guesses and the deck stairs are left out."
   ],
@@ -159,65 +178,109 @@
      [
       261,
       1062,
-      -24.5,
+      -24.4,
       14.1,
       -0.3
      ],
      [
-      1270,
-      101,
-      -23.2,
-      -17,
-      33.1
+      1272,
+      105,
+      -22.9,
+      -17.2,
+      33.2
      ],
      [
-      1470,
-      52,
-      -27.3,
-      -21.2,
-      32.95
+      1469,
+      51,
+      -27.2,
+      -21.3,
+      33.0
+     ],
+     [
+      960,
+      1128,
+      -24.5,
+      -7.2,
+      0.1
+     ],
+     [
+      958,
+      704,
+      -24.5,
+      -7.2,
+      12.2
+     ],
+     [
+      1210,
+      710,
+      -24.5,
+      -14.45,
+      12.2
+     ],
+     [
+      1176,
+      1005,
+      -20.5,
+      -13.86,
+      3.1
      ]
     ],
     "edges": [
      [
-      261,
-      1022,
-      304,
-      591,
-      -24.5,
+      258,
+      1015,
+      308,
+      390,
+      -24.4,
       14.1
      ],
      [
       378,
       1022,
-      415,
-      566,
+      409,
+      564,
       -26.7,
       9.7
      ],
      [
-      576,
-      976,
-      594,
-      642,
+      575,
+      931,
+      598,
+      562,
       -26.7,
       3.8
      ],
      [
-      729,
-      886,
-      738,
-      615,
+      731,
+      938,
+      744,
+      582,
       -24.5,
       0
      ],
      [
-      1252,
-      1040,
-      1230,
-      615,
+      1253,
+      1020,
+      1231,
+      651,
       -24.6,
       -15.6
+     ],
+     [
+      958,
+      705,
+      962,
+      1020,
+      -24.5,
+      -7.2
+     ],
+     [
+      1210,
+      710,
+      1224,
+      1020,
+      -24.5,
+      -14.45
      ]
     ]
    }
@@ -233,14 +296,14 @@
      ],
      [
       -21.8,
-      -14.1
+      -14.4
      ],
      [
       -21.8,
       -15.6
      ],
      [
-      -24.5,
+      -24.6,
       -15.6
      ],
      [
@@ -315,23 +378,23 @@
      ],
      [
       -21.8,
-      -14.1
+      -14.4
      ],
      [
       -21.8,
       -15.6
      ],
      [
-      -24.5,
+      -24.6,
       -15.6
      ],
      [
       -24.5,
-      -13.85
+      -14.45
      ],
      [
       -17.0,
-      -13.85
+      -13.62
      ],
      [
       -17.0,
@@ -359,11 +422,11 @@
    },
    {
     "type": "mass",
-    "name": "bay 1",
+    "name": "street bay 1",
     "area": [
      [
-      -24.3,
-      14.0
+      -24.38,
+      14.06
      ],
      [
       -26.7,
@@ -374,7 +437,7 @@
       3.8
      ],
      [
-      -24.3,
+      -24.4,
       0
      ]
     ],
@@ -432,7 +495,7 @@
     "area": [
      -20.5,
      -16.95,
-     -13.85,
+     -13.86,
      -7.2
     ],
     "z": [
@@ -606,12 +669,12 @@
     "area": [
      -24.5,
      -20.4,
-     -13.85,
+     -13.86,
      -7.2
     ],
     "z": [
      "ground",
-     0.27
+     0.6
     ],
     "material": "red",
     "from": "photo"
@@ -622,12 +685,12 @@
     "area": [
      -23.65,
      -20.4,
-     -13.85,
+     -13.86,
      -7.2
     ],
     "z": [
      "ground",
-     0.83
+     1.1
     ],
     "material": "red",
     "from": "photo"
@@ -638,12 +701,12 @@
     "area": [
      -22.8,
      -20.4,
-     -13.85,
+     -13.86,
      -7.2
     ],
     "z": [
      "ground",
-     1.4
+     1.6
     ],
     "material": "red",
     "from": "photo"
@@ -654,12 +717,12 @@
     "area": [
      -21.95,
      -20.4,
-     -13.85,
+     -13.86,
      -7.2
     ],
     "z": [
      "ground",
-     1.97
+     2.1
     ],
     "material": "red",
     "from": "photo"
@@ -670,12 +733,12 @@
     "area": [
      -21.1,
      -20.4,
-     -13.85,
+     -13.86,
      -7.2
     ],
     "z": [
      "ground",
-     2.53
+     2.6
     ],
     "material": "red",
     "from": "photo"
@@ -832,6 +895,446 @@
      ]
     ],
     "from": "laser"
+   },
+   {
+    "name": "deck 1 rail ends",
+    "type": "column",
+    "at": [
+     [
+      33.78,
+      5.2
+     ],
+     [
+      33.78,
+      -6.6
+     ],
+     [
+      25.4,
+      5.2
+     ],
+     [
+      25.4,
+      -6.6
+     ]
+    ],
+    "d": 0.23,
+    "z": [
+     3.38,
+     6.52
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "name": "deck 2 rail ends",
+    "type": "column",
+    "at": [
+     [
+      33.78,
+      9.4
+     ],
+     [
+      33.78,
+      -6.6
+     ],
+     [
+      25.4,
+      9.4
+     ],
+     [
+      25.4,
+      -6.6
+     ]
+    ],
+    "d": 0.23,
+    "z": [
+     13.58,
+     16.72
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "name": "deck 3 rail ends",
+    "type": "column",
+    "at": [
+     [
+      33.78,
+      4.8
+     ],
+     [
+      33.78,
+      -6.6
+     ],
+     [
+      25.4,
+      4.8
+     ],
+     [
+      25.4,
+      -6.6
+     ]
+    ],
+    "d": 0.23,
+    "z": [
+     23.380000000000003,
+     26.520000000000003
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 left sash 1",
+    "px": [
+     "photo-0",
+     309,
+     706,
+     370,
+     916
+    ],
+    "turn": [
+     -25.54,
+     11.88,
+     -28.0178935
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 left sash 2",
+    "px": [
+     "photo-0",
+     346,
+     410,
+     408,
+     565
+    ],
+    "turn": [
+     -25.54,
+     11.88,
+     -28.0178935
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 right sash 1",
+    "px": [
+     "photo-0",
+     609,
+     708,
+     709,
+     928
+    ],
+    "turn": [
+     -25.55,
+     1.9,
+     31.1849747
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 right sash 2",
+    "px": [
+     "photo-0",
+     631,
+     398,
+     720,
+     584
+    ],
+    "turn": [
+     -25.55,
+     1.9,
+     31.1849747
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "name": "step nose 1",
+    "type": "block",
+    "area": [
+     -24.584,
+     -24.45,
+     -13.842,
+     -7.212
+    ],
+    "z": [
+     0.496,
+     0.614
+    ],
+    "material": "stepnose",
+    "from": "photo"
+   },
+   {
+    "name": "step nose 2",
+    "type": "block",
+    "area": [
+     -23.733999999999998,
+     -23.599999999999998,
+     -13.842,
+     -7.212
+    ],
+    "z": [
+     0.996,
+     1.114
+    ],
+    "material": "stepnose",
+    "from": "photo"
+   },
+   {
+    "name": "step nose 3",
+    "type": "block",
+    "area": [
+     -22.884,
+     -22.75,
+     -13.842,
+     -7.212
+    ],
+    "z": [
+     1.496,
+     1.614
+    ],
+    "material": "stepnose",
+    "from": "photo"
+   },
+   {
+    "name": "step nose 4",
+    "type": "block",
+    "area": [
+     -22.034,
+     -21.9,
+     -13.842,
+     -7.212
+    ],
+    "z": [
+     1.996,
+     2.114
+    ],
+    "material": "stepnose",
+    "from": "photo"
+   },
+   {
+    "name": "step nose 5",
+    "type": "block",
+    "area": [
+     -21.184,
+     -21.05,
+     -13.842,
+     -7.212
+    ],
+    "z": [
+     2.496,
+     2.614
+    ],
+    "material": "stepnose",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "right stair grip",
+    "area": [
+     -24.43,
+     -20.15,
+     -13.805,
+     -13.655000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0.638,
+       0,
+       18.946
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "copper",
+    "from": "photo"
+   },
+   {
+    "name": "right grip bracket 0",
+    "type": "block",
+    "area": [
+     -24.26,
+     -24.16,
+     -14.49,
+     -13.7
+    ],
+    "z": [
+     3.27,
+     3.44
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "name": "right grip bracket 1",
+    "type": "block",
+    "area": [
+     -20.490000000000002,
+     -20.39,
+     -14.49,
+     -13.7
+    ],
+    "z": [
+     5.675,
+     5.845
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "left stair grip",
+    "area": [
+     -24.43,
+     -20.15,
+     -7.455,
+     -7.305
+    ],
+    "top": {
+     "planes": [
+      [
+       0.638,
+       0,
+       18.946
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "copper",
+    "from": "photo"
+   },
+   {
+    "name": "left grip bracket 0",
+    "type": "block",
+    "area": [
+     -24.26,
+     -24.16,
+     -7.41,
+     -7.11
+    ],
+    "z": [
+     3.27,
+     3.44
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "name": "left grip bracket 1",
+    "type": "block",
+    "area": [
+     -20.490000000000002,
+     -20.39,
+     -7.41,
+     -7.11
+    ],
+    "z": [
+     5.675,
+     5.845
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "name": "ceiling cup",
+    "type": "block",
+    "area": [
+     -22.9,
+     -22.25,
+     -10.14,
+     -9.54
+    ],
+    "z": [
+     11.74,
+     12.22
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "name": "porch light",
+    "type": "column",
+    "d": 0.49,
+    "at": [
+     [
+      -22.57,
+      -9.84
+     ]
+    ],
+    "z": [
+     11.42,
+     11.76
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high bay estimate left",
+    "turn": [
+     -25.54,
+     11.88,
+     -28.0178935
+    ],
+    "box": [
+     -1.62,
+     1.62,
+     25.75,
+     30.87
+    ],
+    "wall": "front",
+    "at": 0,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "high bay estimate right",
+    "turn": [
+     -25.55,
+     1.9,
+     31.1849747
+    ],
+    "box": [
+     -1.62,
+     1.62,
+     25.75,
+     30.87
+    ],
+    "wall": "front",
+    "at": 0,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "high bay estimate centre",
+    "box": [
+     5.27,
+     8.47,
+     25.75,
+     30.87
+    ],
+    "wall": "front",
+    "at": -26.7,
+    "from": "guess"
    }
   ],
   "colors": {
@@ -842,65 +1345,27 @@
    "roof": "#77777a",
    "red": "#6e2f2b",
    "deck": "#8a8782",
-   "glass": "#46545f"
+   "glass": "#46545f",
+   "lamp": "#ffe9ad",
+   "copper": "#b98950",
+   "dark": "#432a25",
+   "stepnose": "#914538"
   },
   "openings": [
    {
-    "on": "front bay 1",
+    "on": "front street bay 1",
     "px": [
      [
-      312,
-      707,
-      371,
-      917
-     ],
-     [
-      435,
+      436,
       702,
-      548,
-      924
-     ],
-     [
-      611,
-      709,
-      710,
-      929
-     ],
-     [
-      347,
-      411,
-      409,
-      567
+      546,
+      921
      ],
      [
       467,
       384,
-      569,
-      567
-     ],
-     [
-      632,
-      394,
-      720,
-      585
-     ],
-     [
-      385,
-      103,
-      428,
-      243
-     ],
-     [
-      489,
-      81,
-      593,
-      247
-     ],
-     [
-      645,
-      89,
-      744,
-      278
+      570,
+      566
      ]
     ],
     "door": []
@@ -909,16 +1374,16 @@
     "on": "front A",
     "px": [
      [
-      862,
-      408,
-      1088,
-      594
+      858,
+      403,
+      1090,
+      597
      ],
      [
-      869,
-      140,
-      1078,
-      291
+      862,
+      138,
+      1080,
+      292
      ]
     ],
     "panes": 2,
@@ -928,9 +1393,9 @@
     "on": "front ground",
     "px": [
      [
-      796,
-      766,
-      887,
+      794,
+      765,
+      888,
       855
      ]
     ],
@@ -948,7 +1413,7 @@
     "color": "#7a3b35"
    },
    {
-    "on": "bay 1",
+    "on": "street bay 1",
     "z": [
      -5,
      2.05

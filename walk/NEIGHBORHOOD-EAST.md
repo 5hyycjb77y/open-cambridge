@@ -111,6 +111,23 @@ The lower decks, upper roof and two light objects are visible in the [2021](http
 
 I compared both roof surfaces at 244 building returns in a systematic spatial sample at least 1.25 ft inside the City outline. The median absolute difference fell from 0.97 to 0.07 ft and the 95th percentile from 7.94 to 1.33 ft. This comparison helped locate the deck edges. Returns near those edges can still land on the other level, with a maximum error of 9.72 ft.
 
+## The even side of Mildred Hamilton Place
+
+### 4579 / 630-11 · [2–18 Mildred Hamilton Place](../walk.html?light=day#F_761249_2957706~row-4579)
+
+Checked December 30, 2026. One building on 126-173 contains all nine even-numbered [address points](../data/addresses.csv), including 26076 at No. 8. The parcel carries a River Street address. The odd numbers across the parking court and the model at 4591 keep their existing drawings.
+
+The [City’s 2023 and 2024 views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show grouped windows, white casings, red doors under projecting bays and a shallow hood over one central entrance. The [Housing Authority view](https://cambridge-housing.org/locations/river-howard-homes/) shows the other side of the court and helps identify shared finishes. The [drawing](../viewer/neighborhood-east-hamilton.mjs) includes the smaller garden roofs, four pale dividers on the surveyed fence lines and a low utility wing. The arrangement of the screened doors, exact partition heights, hidden windows and fittings are estimates. No apartment layout is inferred.
+
+| Check | Result |
+| --- | --- |
+| Roof | Fit the stepped ridges and eaves to [2021 laser returns](https://www.fisheries.noaa.gov/inport/item/69417). With one in three 3 ft squares held back on a staggered grid, 2,094 reserved building returns lie at least 1.25 ft inside the plan. Median absolute difference from the roof triangles fell from 2.50 to 0.05 ft. The 95th percentile fell from 4.15 to 0.18 ft. This includes large misses near vertical steps, up to 24.08 ft. |
+| Glazing | Projected five groups at the south end and four near the middle back onto both years of the City views. The 18 comparisons average 0.918 intersection over union. These same views guided placement. This checks nine of the 71 groups. |
+| Parking court | The connecting walk follows the edge of parking areas 1136 and 1138. The [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=761157,2957605,761393,2957841&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=761157,2957605,761393,2957841&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) aerials also guide the garden paving and the small caps on the east pitches. |
+| Room to fit | The new details clear both versions of 4591 by at least 20 ft. Three generated tree crowns reach less far toward the walls. Each keeps its original position and height. The mapped hedge stays in place. |
+
+Geometry keeps the original roof, tree shapes and fence runs. The automatic house treatment remains available when districts or terrain are off. Only one façade draws at a time.
+
 ## Brickworks garden and glass block
 
 ### 2811 / 59-49 · [312 Rindge Avenue](../walk.html?light=day#F_754230_2968134~row-2811)

@@ -508,6 +508,59 @@ class Kit(unittest.TestCase):
             pane = walk_details.pane(v, faces, np.zeros(2), normals["end glass"])
             np.testing.assert_allclose(pane, [-3, 3.5, 4, 1, 0, 5, 4])
 
+    def test_walk_trim_changes_a_folded_diagonal_but_not_a_crease(self):
+        import walk_details
+        # A thin triangle flips when its tip snaps to y=0.
+        v = np.array([[0, 0, 0], [200, 3.4, 0], [12.6, .34, 0], [185, -31, 0]]) / walk_details.SCALE
+        f = np.array([[0, 1, 2], [1, 0, 3]])
+        fixed = walk_details.stable_diagonals(v, f)
+        np.testing.assert_array_equal(fixed, [[2, 0, 3], [2, 3, 1]])
+        t = np.round(v[fixed] * walk_details.SCALE)
+        self.assertTrue((np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2] > 0).all())
+        np.testing.assert_array_equal(walk_details.stable_diagonals(v, fixed), fixed)
+        np.testing.assert_array_equal(walk_details.stable_diagonals(v, f[:1]), f[:1])
+        v[3, 2] = .1
+        np.testing.assert_array_equal(walk_details.stable_diagonals(v, f), f)
+
+    def test_walk_preserves_the_solid_bars_of_long_and_sloping_rails(self):
+        import walk_details
+        for end in ([20, -48.4, 19.15], [-33.5, -48.4, 17.85]):
+            part = dict(type="rail", name="edge", line=[[-36, -48.4, 19.15], end], h=3.3)
+            saved = dict(building_id="464-7", spec=dict(parts=[part]))
+            self.assertEqual(walk_details.packed_rails(5722, saved, "other"), {})
+            self.assertEqual(walk_details.packed_rails(5721, saved, "18f38d1498bd"), {})
+            stale = dict(saved, building_id="other")
+            self.assertEqual(walk_details.packed_rails(5722, stale, "18f38d1498bd"), {})
+            self.assertEqual(walk_details.packed_rails(5722, saved, "18f38d1498bd"), {"edge": part})
+            v, f = walk_details.rail_mesh(part)
+            self.assertEqual(len(f), 12 * (1 + int((end[0] + 36) / .42)))
+            bars = build.rail_members(part)
+            solid = build.as_mesh(build.total(bars))
+            np.testing.assert_allclose([v.min(0), v.max(0)], solid.bounds, atol=.0001)
+            for angle in (0, 24.1, -156.35):
+                x = walk_details.turn(v, dict(origin=walk_details.ORIGIN, x_axis_deg=angle))
+                a = x[f]
+                b = np.round(a * walk_details.SCALE)
+                normal = lambda t: np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+                self.assertTrue(np.all((normal(a) * normal(b)).sum(1) > 0))
+
+    def test_norfolk_lower_flight_meets_the_flat_sidewalk_in_walk(self):
+        from walk_details import norfolk_grade
+
+        tread = np.array([[-49.9, 10.37, .92], [-46.6, 10.37, 1.1], [-49.9, 11.27, 1.1]])
+        original = tread.copy()
+        for step in range(1, 12):
+            drawn = norfolk_grade(f"lower tread {step}", tread)
+            np.testing.assert_allclose(drawn[:, :2], tread[:, :2])
+            np.testing.assert_allclose(drawn[:, 2], 8 - step * 8 / 12 + np.array([-.18, 0, 0]))
+        np.testing.assert_array_equal(tread, original)
+        edge = np.array([[-50, 2.2, 8], [-50, 11.6, .6]])
+        for name in ("lower stringer wall", "lower rail bar 2"):
+            np.testing.assert_allclose(norfolk_grade(name, edge)[:, 2], [8, .11])
+        np.testing.assert_allclose(norfolk_grade("end upright 4", edge)[:, 2], [7.51, .11])
+        for name in ("street door", "middle landing", "upper tread 1", "end upright 3"):
+            self.assertIs(norfolk_grade(name, edge), edge)
+
     def test_compact_walk_layout(self):
         import walk_details
         # Same seven vertices and three triangles as the viewer's sample.

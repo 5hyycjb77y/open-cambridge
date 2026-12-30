@@ -99,6 +99,30 @@ def hull(p):
     return Manifold.hull_points(np.array(p, float))
 
 
+def rail_members(p):
+    """The two horizontal bars and the uprights, before the solid union."""
+    A, B = np.array(p["line"], float)
+    L = np.hypot(*(B - A)[:2])
+    u = (B - A)[:2] / L
+    nn = np.array([-u[1], u[0]])
+    h = p.get("h", 2.9)
+
+    def bar(a, b, z0, z1, w):
+        return hull(
+            [
+                np.r_[(A + (B - A) * t)[:2] + nn * k * w / 2, (A + (B - A) * t)[2] + z]
+                for t in (a, b)
+                for k in (-1, 1)
+                for z in (z0, z1)
+            ]
+        )
+
+    m = [bar(0, 1, h - 0.2, h, 0.28), bar(0, 1, 0.3, 0.48, 0.16)]
+    n = max(2, int(L / 0.42))
+    m += [bar(i / n - 0.05 / L, i / n + 0.05 / L, 0.35, h - 0.1, 0.1) for i in range(1, n)]
+    return m
+
+
 def outline(area):
     p = np.array(area, float)
     a = np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1])
@@ -569,26 +593,7 @@ class Building:
         )
 
     def rail(s, p):
-        A, B = np.array(p["line"], float)
-        L = np.hypot(*(B - A)[:2])
-        u = (B - A)[:2] / L
-        nn = np.array([-u[1], u[0]])
-        h = p.get("h", 2.9)
-
-        def bar(a, b, z0, z1, w):
-            return hull(
-                [
-                    np.r_[(A + (B - A) * t)[:2] + nn * k * w / 2, (A + (B - A) * t)[2] + z]
-                    for t in (a, b)
-                    for k in (-1, 1)
-                    for z in (z0, z1)
-                ]
-            )
-
-        m = [bar(0, 1, h - 0.2, h, 0.28), bar(0, 1, 0.3, 0.48, 0.16)]
-        n = max(2, int(L / 0.42))
-        m += [bar(i / n - 0.05 / L, i / n + 0.05 / L, 0.35, h - 0.1, 0.1) for i in range(1, n)]
-        s.add(p["name"], p.get("material", "trim"), p["from"], total(m))
+        s.add(p["name"], p.get("material", "trim"), p["from"], total(rail_members(p)))
 
     def lattice(s, p):
         (x0, y0), (x1, y1) = p["line"]
