@@ -2,6 +2,19 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Hamilton. A low hedge under the picture window, taller at the porch.
+  [3870, {
+    trees: [],
+    shrubs: [
+      [1391.850, -6951.591, 3.16, 3.4],
+      [1394.028, -6953.335, 3.66, 3.075],
+      [1395.987, -6954.968, 3.9, 2.73],
+      [1398.025, -6956.293, 3.64, 2.96],
+      [1400.014, -6958.234, 3.77, 2.67],
+      [1402.126, -6959.474, 3.712, 3.72],
+      [1403.633, -6961.055, 3.58, 4.64],
+    ],
+  }],
   // 322 Harvard. A tall flowering shrub masks the right half of the porch.
   [5634, {
     trees: [],

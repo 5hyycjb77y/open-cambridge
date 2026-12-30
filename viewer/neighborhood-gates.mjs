@@ -4,6 +4,8 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // Keep both ends of the Otis Street fence beside the porch stair.
+  { row: 5764, id: 2891, path: [85202, -27481, 84307, -27338], segment: 0, from: 0.3008, to: 0.3772 },
   // Low stone courses on Prospect. Retain the opening beside the stairs.
   { row: 5577, id: 5333, kind: "WALL", path: [31218, -29294, 31372, -28996], segment: 0, from: 0, to: 1 },
   { row: 5577, id: 5334, kind: "WALL", path: [31395, -28953, 31464, -28820], segment: 0, from: 0, to: 1 },
