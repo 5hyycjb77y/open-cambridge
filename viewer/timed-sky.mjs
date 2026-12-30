@@ -26,7 +26,7 @@ function sunlight(altitude) {
 
 const fragmentShader = `
 varying vec3 ray;
-uniform vec3 high, low, halo, towardSun;
+uniform vec3 high, low, halo, towardSun, airColor;
 uniform float sunRadius, nightFactor;
 uniform vec3 towardMoon, moonLight;
 uniform float moonRadius, moonFraction;
@@ -39,6 +39,7 @@ void main() {
   #ifdef USE_CAMBRIDGE_SKY
     sky = clearSky(sky, dir, towardSun, .83);
   #endif
+  sky = mix(airColor, sky, smoothstep(0., .085, h));
   float sunset = 1. - smoothstep(.02, .28, towardSun.y);
   float daylight = 1. - nightFactor;
   sky += halo * daylight * pow(g, 5.) * (.18 + .23 * sunset);

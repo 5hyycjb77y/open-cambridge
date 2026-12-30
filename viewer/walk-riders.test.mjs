@@ -14,7 +14,7 @@ const city = read(unzip("bikes/data.json.gz")), lanes = unzip("bikes/lanes.json.
 const TUESDAY = 1440, SEPTEMBER = 8, places = [[3109, -1623], [-1874, -1426], [2949, -5116]];
 const apart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-test("simulated bikes are opt-in, and links keep the month, day and time", () => {
+test("simulated bike links reject invalid times and keep the month, day and time", () => {
   for (const input of [null, "", "0", "9-tuesday", "13-tuesday-495", "0-tuesday-495", "9-weekday-495", "9-tuesday-1440", "9-tuesday--1"]) assert.deepEqual(readRiders(input), { on: false });
   assert.deepEqual(readRiders("1"), { on: true });
   assert.deepEqual(readRiders(riderTime({ month: 8, day: 1, minute: 495.7 })), { on: true, month: 8, day: 1, minute: 495 });

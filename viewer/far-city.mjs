@@ -6,6 +6,7 @@ import { distantTrees, crownSize, applyCrownViews } from "./distant-trees.mjs";
 import earcut from "earcut";
 import { fittedPeak } from "./summer-fallback.mjs";
 import { shadeArchitecture } from "./architecture.js";
+import { finishSkyline, roofPlan } from "./skyline-finish.mjs";
 import { farTiles } from "./far-tiles.mjs";
 
 const WIDE = 256;
@@ -120,13 +121,7 @@ function finish(drawn) {
     shader.vertexShader = "attribute float row; uniform sampler2D drawn;\n" + shader.vertexShader.replace("#include <fog_vertex>", `
       #include <fog_vertex>
       if (texelFetch(drawn, ivec2(int(row) % ${WIDE}, int(row) / ${WIDE}), 0).r > .5) gl_Position = vec4(2., 2., 2., 1.);`);
-    shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
-      #include <color_fragment>
-      vec2 coord = abs(fract(vUv) - .5);
-      float window = 1. - smoothstep(.21, .37, max(coord.x, coord.y));
-      float blur = smoothstep(.34, .94, length(fwidth(vUv)));
-      float tone = fract(sin(dot(floor(vUv), vec2(3.071, 1.13))) * 37.);
-      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.056, .082, .107) * (.61 + .77 * tone), mix(window, .3, blur) * step(.001, vUv.x + abs(vUv.y)));`);
+    finishSkyline(shader);
   };
   return material;
 }
@@ -191,7 +186,10 @@ export function* farCitySteps({
       const finish = roofColorOf?.(b);
       const flat = finish ?? flats[row % 4], pitched = finish ?? pitches[row % 4];
       const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
+      // Every flat deck lines up with the footprint, stepped or not.
+      let roof;
       const emit = (x, y, z, normal, part, u, v) => {
+        if (part === "roof") [u, v] = (roof ??= roofPlan(ring, row))(x, -z);
         const i = used++, j = 4 * i;
         indices[countIndex++] = i;
         points[3 * i] = x;

@@ -7,7 +7,29 @@ import route from "../walk/memorial-route.json" with { type: "json" };
 // beyond the Memorial Drive centerline. Index the outer water boundary
 // once, in feet. Skip whole runs of shoreline for each camera sample.
 export function riverDistance(water) {
-  const outer = water.find(isCharles)?.[0];
+  return shoreDistance(water.find(isCharles)?.[0]);
+}
+
+// Keep this separate from the Charles index. A view over a lake needs
+// clear air without requesting river landmarks or Boston on the ground.
+export function lakeDistance(water) {
+  const shores = [];
+  for (const poly of water) {
+    if (isCharles(poly)) continue;
+    const ring = poly[0];
+    let area = 0;
+    for (let i=0, j=ring.length-2; i<ring.length; j=i, i+=2)
+      area += ring[j]*ring[i+1]-ring[j+1]*ring[i];
+    // Twice area in square tenths of a foot. Exclude small garden ponds.
+    if (Math.abs(area) >= 200 * 10 * 43560) shores.push(shoreDistance(ring));
+  }
+  return (x,y,limit) => {
+    for (const distance of shores) limit = Math.min(limit, distance(x,y,limit));
+    return limit;
+  };
+}
+
+function shoreDistance(outer) {
   if (!outer) return () => Infinity;
   const ring = Float64Array.from(outer, v => v / 10), runs = [];
   for (let start = 0; start < ring.length; start += 128) {
