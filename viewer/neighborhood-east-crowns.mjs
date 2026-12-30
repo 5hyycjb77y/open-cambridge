@@ -292,18 +292,23 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const clearance = clearances.get(i);
-  if ((i === 52727 || i === 55401) && shape?.facade) {
+  if ((i === 52727 || i === 55401 || i === 51536) && shape?.facade) {
     // The opposite face was already limited by the photo pack at
-    // 199 Hamilton (4041, 671586fb2e50) or 104A Inman (6601, a1a1d3e63fee).
+    // 199 Hamilton, 104A Inman or 12 Prince. On Prince the neighboring
+    // stair and eave have separate clearances at different heights.
     // Combine only the exact single plane. Keep the incoming shape intact.
     const { facade, ...stock } = shape;
-    const other = i === 52727 ? [-.613204, -.789925, 23.56, 36.8] : [-.88598, .463724, 14.92, 36.8];
+    const other = i === 51536 ? [.840524, -.541774, 16.46, 47] :
+      i === 52727 ? [-.613204, -.789925, 23.56, 36.8] : [-.88598, .463724, 14.92, 36.8];
     if (!Array.isArray(facade) || facade.length !== 1 || !Array.isArray(facade[0]) ||
         facade[0].length !== 4 || !other.every((v, k) => facade[0][k] === v)) return shape;
     const fit = besideWall(clearance, i, point, stock, buildings, terrainEnabled);
     if (fit === stock) return shape;
-    const variant = i === 52727 ? "erie-hamilton" : "amory-inman";
-    return { ...fit, facade: [...facade, ...fit.facade], variant };
+    const variant = i === 51536 ? "prince-pair" : i === 52727 ? "erie-hamilton" : "amory-inman";
+    // At the narrow Prince gap, the street-facing cap must come last.
+    // Bending around the stair can push low leaves toward the other house.
+    const combined = i === 51536 ? [...fit.facade, ...facade] : [...facade, ...fit.facade];
+    return { ...fit, facade: combined, variant };
   }
   if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);

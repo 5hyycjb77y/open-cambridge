@@ -31,6 +31,10 @@ test("the photo links face the intended building from the mapped street", () => 
   for (const [row, name, layer] of [
     [5312, "Spring St", "walks"], [5420, "Webster Ave", "walks"],
     [5555, "Windsor St", "walks"], [5777, "Otis St", "walks"], [8192, "Irving Ter", "walks"],
+    [4082, "Prince St", "walks"], [4362, "Magazine St", "walks"], [4388, "Chalk St", "walks"],
+    [4618, "William St", "walks"], [4653, "Pleasant St", "drives"], [4897, "Franklin St", "walks"],
+    [5195, "Lee St", "walks"], [5545, "Webster Ave", "walks"],
+    [8012, "Cambridge St", "walks"], [8189, "Leonard Ave", "walks"],
     [4087, "Kenwood St", "roads"], [4435, "Kelly Rd", "walks"], [4544, "Pleasant St", "trees"],
     [4560, "Pleasant Pl", "walks"], [4594, "Jay St", "walks"], [4617, "River St", "walks"],
     [4636, "William St", "walks"], [4657, "Auburn St", "walks"], [4661, "William St", "trees"],
@@ -100,16 +104,16 @@ test("the direct views on Meadow, Putnam and Lincoln keep the low facades in fra
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [1295, 1653, 3658, 3767, 3839, 3858, 3940, 4041, 4043, 4059, 4087, 4105, 4107, 4130, 4149, 4150,
-      4161, 4162, 4166, 4188, 4212, 4259, 4322, 4349, 4413, 4435, 4499,
-      4544, 4560, 4578, 4593, 4594, 4617, 4636, 4657, 4659, 4661, 4679,
-      4730, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4964, 4981, 5191,
-      5215, 5260, 5303, 5312, 5331, 5346, 5371, 5406, 5420, 5458, 5538,
+    [1295, 1653, 3658, 3767, 3839, 3858, 3940, 4041, 4043, 4059, 4082, 4087, 4105, 4107, 4130, 4149, 4150,
+      4161, 4162, 4166, 4188, 4212, 4259, 4322, 4349, 4362, 4388, 4413, 4435, 4499,
+      4544, 4560, 4578, 4593, 4594, 4617, 4618, 4636, 4653, 4657, 4659, 4661, 4679,
+      4730, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4897, 4964, 4981, 5191, 5195,
+      5215, 5260, 5303, 5312, 5331, 5346, 5371, 5406, 5420, 5458, 5538, 5545,
       5555, 5558, 5565, 5619, 5642, 5665, 5694, 5699, 5705, 5740, 5743,
       5746, 5777, 5788, 5907, 5939, 6086, 6107,
       6137, 6183, 6234, 6247, 6271, 6273, 6395, 6423, 6442, 6491, 6499,
       6578, 6654, 6716, 6764, 6779, 6799, 6826, 6854, 6860, 6873, 6880,
-      6924, 6973, 6974, 8108, 8192, 18071]);
+      6924, 6973, 6974, 8012, 8108, 8189, 8192, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);
@@ -199,7 +203,11 @@ test("the packed bottom treads meet the mapped surface, including both corners",
       const edge = flight.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
       const top = Math.max(...edge.map(p => p[2]));
       const rise = base + top - terrain.elevationAt(X, Y) - height;
-      assert.ok(rise > .25 && rise < .8 && Math.abs(rise - (top - z)) < .22, row + " rise " + rise);
+      // The recessed floors at River and Cambridge and the aluminum
+      // sill on Franklin are thresholds. There is no stair in Walk here.
+      if (row === 4653 || row === 4897 || row === 8012) {
+        assert.ok(rise > .018 && rise < .14 && Math.abs(rise - (top - z)) < .05, row + " sill " + rise);
+      } else assert.ok(rise > .25 && rise < .8 && Math.abs(rise - (top - z)) < .22, row + " rise " + rise);
     }
     for (const [z, rise, u, v, east, north] of yardFlights.get(row) ?? []) {
       // The opposite Otis flights share a post with the deck above.
@@ -227,6 +235,18 @@ test("the packed bottom treads meet the mapped surface, including both corners",
           const i = X - v * f * width, j = Y + u * f * width;
           assert.ok(base + low - terrain.elevationAt(i, j) - lift(i, j) > .1);
         }
+      }
+    }
+    if (row === 8012) {
+      // The survey steps down behind the shade of a street tree.
+      // The outer pad follows Walk's flatter ground. Both lower
+      // corners of the door glazing should stay above the stone.
+      const { X, Y, u, v, low, width, height } = detailFor(b).panes[72];
+      assert.ok(Math.abs(height - 5.59) < .006);
+      assert.ok(Math.abs(low - .8) < .006);
+      for (const f of [-.5, .5]) {
+        const x = X - v * f * width, y = Y + u * f * width;
+        assert.ok(base + low - terrain.elevationAt(x, y) - pathHeight > .4);
       }
     }
     if (row === 3658) {
@@ -308,6 +328,10 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
     [1949, "lawns", 1762, 1], [5312, "walks", 380, 1], [5420, "walks", 2332, 1],
     [6601, "lawns", 3802, 1], [8192, "walks", 669, 1],
     [5331, "walks", 4624, 1], [6499, "walks", 2338, 1],
+    [4082, "walks", 88, 1], [4362, "walks", 3449, 1], [4388, "walks", 120, 1],
+    [4618, "walks", 3508, 1], [4653, "drives", 670, 1], [4897, "walks", 3543, 2],
+    [5195, "walks", 4755, 1], [5545, "walks", 410, 1],
+    [8012, "walks", 2069, 1], [8189, "walks", 4489, 1],
     [6826, "walks", 2325, 1], [6924, "walks", 2284, 1],
     [4679, "drives", 692, 1], [4806, "walks", 2576, 1], [4820, "walks", 2604, 1],
     [4846, "walks", 2618, 1], [4848, "walks", 254, 1], [4874, "drives", 830, 1],
@@ -356,7 +380,7 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
       return rings;
     }
     const rings = pathFor(streets);
-    assert.equal(rings.length, row === 4041 || row === 6924 ? 2 : 1);
+    assert.equal(rings.length, row === 4041 || row === 4618 || row === 6924 ? 2 : 1);
     for (const ring of rings)
       assert.ok(ring.filter(([u, v]) => insidePolygon(streets[layer][id], u * 10, v * 10)).length >= 2, row + " connection");
     ends.forEach(([u, v], i) => {
@@ -593,6 +617,32 @@ test("Seckel's two entrances use the sidewalk and the low stoop meets the drive"
     assert.ok(patch.filter(([x, y]) => insidePolygon(pavement, x * 10, y * 10)).length >= 2);
     for (const [j, [x, y]] of ends.entries())
       assert.equal(insidePolygon([patch.flat()], x, y), Math.floor(j / 2) === i);
+  }
+});
+
+test("the Franklin walk reaches the door through one gap between the two beds", () => {
+  const [id, kind, , path] = streets.perimeters.walls.find(([i, k]) => i === 795 && k === "RETWALL");
+  const open = () => photoGates(row => row === 4897);
+  const split = open();
+  const [a, b] = split(id, kind, path);
+  assert.deepEqual(a.slice(0, -2), path.slice(0, 38));
+  assert.deepEqual(b.slice(2), path.slice(38));
+  const [x, y] = a.slice(-2), dx = b[0] - x, dy = b[1] - y;
+  const length = Math.hypot(dx, dy);
+  assert.ok(length > 86 && length < 89);
+  for (const [u, v] of photoPaths.find(([n]) => n === 4897)[1].pavers[0]) {
+    const along = ((u * 10 - x) * dx + (v * 10 - y) * dy) / length;
+    assert.ok(along > 6 && along < length - 6);
+  }
+  assert.equal(split(id, kind, path.with(36, 0)), undefined);
+  assert.equal(split(id, "FENCE", path), undefined);
+  assert.equal(photoGates(() => false), undefined);
+  const row = index.rows[4897], version = row.file;
+  try {
+    row.file = "other";
+    assert.equal(open(), undefined);
+  } finally {
+    row.file = version;
   }
 });
 
@@ -1090,6 +1140,7 @@ test("the William Street brick stops at the cream sill", () => {
 test("secondary siding keeps the measured colors and changes courses at the recorded heights", () => {
   const extras = ["boards", "cedar", "scallop", "buffBrick", "ashlar"];
   for (const [row, bands] of [
+    [4082, [["ashlar", "#bcbcb0", -2.64, 13.90]]],
     [5312, [["ashlar", "#ac9986", -3.73, 14.15]]],
     [5420, [["boards", "#8a4a3c", -1.29, 13.1], ["boards", "#935346", -1.29, 13.1],
       ["boards", "#e2dfd6", -1.29, 26.155]]],
@@ -1144,6 +1195,22 @@ test("secondary siding keeps the measured colors and changes courses at the reco
       for (const key of extras) assert.equal(fallback[key], undefined);
     }
     assert.equal(size(drawPack(row)), size(drawn));
+  }
+});
+
+test("Prince ashlar follows the bay courses and Franklin keeps the panel seams", () => {
+  const { ashlar } = drawPack(4082, index.rows[4082], ["ashlar"]);
+  assert.equal(byRow.get(4082)[9]?.tone ?? 4082 % 4, 2);
+  for (let i = 0; i < ashlar.xyz.length / 3; i++)
+    assert.ok(Math.abs(6.5 * ashlar.uv[2 * i + 1] + .52 - ashlar.xyz[3 * i + 1]) < .001);
+  const row = 4897, entry = index.rows[row], fitted = drawPack(row);
+  assert.equal(fitted.wall, undefined);
+  for (const stale of [{ id: "other" }, { file: row + ".bin?v=new" }]) {
+    const old = drawPack(row, { ...entry, ...stale });
+    assert.ok(old.wall.xyz.length > 0);
+    assert.equal(fitted.paint.xyz.length, old.paint.xyz.length + old.wall.xyz.length);
+    assert.deepEqual(fitted.brick.xyz, old.brick.xyz);
+    assert.deepEqual(fitted.roof.xyz, old.roof.xyz);
   }
 });
 

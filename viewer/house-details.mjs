@@ -1246,10 +1246,22 @@ export function courtTree(inventory, yards, surveyed) {
   return j => j === i ? fitted : shape(j);
 }
 
+// The common entry glass at 348 Franklin and 1697 Cambridge faces
+// the lobby. Keep curtains, lamps and rooms behind the apartment lights.
+const lobbyGlass = new Map([
+  ["4897.bin?v=51a968d88934", ["594-1", 1148.252, -4351.903, .595, 2.87, 7.185]],
+  ["8012.bin?v=294e323dbb5a", ["320-11", 48.616, -987.85, .8, 3.72, 5.59]],
+]);
+
 // The pack stores small changes of material with the painted joinery.
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // On Prince the large blocks wrap the two bays at the ground floor.
+  // The lintels and the bands between the brick stories stay smooth.
+  ["4082.bin?v=1038bc67c604", ["693-24", { "#bcbcb0": "ashlar" }]],
+  // At Franklin the seams of the flat panels are in the mesh itself.
+  ["4897.bin?v=51a968d88934", ["594-1", { "#998b80": "paint" }]],
   // The lighter ashlar at the Spring Street entrance ends below the
   // clapboards. Keep the stone courses independent of the upper wall.
   ["5312.bin?v=c2c3ababfe03", ["507-6", { "#ac9986": "ashlar" }]],
@@ -1401,7 +1413,7 @@ export function readDetail(data, entry, scale = index.scale) {
     const stripStone = swatch === "stripStone" && (kind === "paint" || kind === "wall");
     let finish;
     if (kind === "paint") finish = stripStone ? "wall" : swatch;
-    if (kind === "wall" && (swatch === "stucco" || swatch === "cedar")) finish = swatch;
+    if (kind === "wall" && (swatch === "stucco" || swatch === "cedar" || swatch === "paint")) finish = swatch;
     if (kind === "brick" && swatch === "buffBrick") finish = swatch;
     n += count * 3;
     return {
@@ -1409,7 +1421,7 @@ export function readDetail(data, entry, scale = index.scale) {
       finish,
       fir: kind === "wall" && swatch === "fir",
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
-      stripStone: stripStone || finish === "ashlar",
+      stripStone: stripStone || (finish === "ashlar" && entry.id === "507-6"),
       steepest: steep?.[0] === entry.id && steep?.[1] === paint ? steep[2] : .23,
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard[1] === paint ? mansard : undefined,
       get faces() {
@@ -1422,6 +1434,13 @@ export function readDetail(data, entry, scale = index.scale) {
   for (let i = 0; i < glass.length; i += 7) {
     const [x, y, low, u, v, width, height] = glass.subarray(i, i + 7);
     panes.push({ X: X + x, Y: Y + y, u, v, low, width, height });
+  }
+  const lobby = current && lobbyGlass.get(entry.file);
+  if (lobby && lobby[0] === entry.id) {
+    const [, x, y, bottom, width, height] = lobby;
+    const light = panes.find(p => Math.hypot(p.X - x, p.Y - y, p.low - bottom,
+      p.width - width, p.height - height) < .01);
+    if (light) light.exterior = true;
   }
   // At 28–30 Winter the glass beside the open stair encloses the
   // porch, with a separate glazed door behind it. Reflect the sky here.
@@ -1577,9 +1596,11 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
       } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "ashlar" || kind === "stucco")) {
         // On Seventh about fourteen narrow courses span one window.
-        // Four courses per repeat in the gray ashlar texture.
+        // The Prince bays have much larger blocks, about four
+        // courses to the height of a sash. Their tile has five rows.
         const uv = group.fir && n[0] < .9 ? firUV(tri, n, X, Y) :
-          group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);
+          group.stripStone ? wallUV(tri, n, 4, 1.5) :
+          kind === "ashlar" ? wallUV(tri, n, 13, 6.5) : wallUV(tri, n);
         let surface = kind, faceTint = tint;
         if (hamilton) {
           const low = Math.min(tri[0][2], tri[1][2], tri[2][2]);

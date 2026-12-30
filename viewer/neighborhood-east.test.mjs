@@ -411,16 +411,17 @@ test("Close and street-distance branches clear the walls and open decks", () => 
           return false;
         }
         for (const level of [0, 1, 2]) assert.ok(!conflict(fitted, level), "tree " + i + " at level " + level);
-        if (i === 52727 || i === 55401) {
+        if (i === 52727 || i === 55401 || i === 51536) {
           const other = withPhotos(i);
-          const original = i === 52727 ? [[-.613204, -.789925, 23.56, 36.8]] : [[-.88598, .463724, 14.92, 36.8]];
+          const original = i === 51536 ? [[.840524, -.541774, 16.46, 47]] :
+            i === 52727 ? [[-.613204, -.789925, 23.56, 36.8]] : [[-.88598, .463724, 14.92, 36.8]];
           assert.deepEqual(other.facade, original);
           assert.equal(auburnTree(i, point, other, new Map(), true), other);
           assert.equal(auburnTree(i, point, other, byRow, false), other);
           assert.ok(conflict(other, 0));
           const both = auburnTree(i, point, other, byRow, true);
-          assert.deepEqual(both.facade, [...original, ...facade]);
-          assert.equal(both.variant, i === 52727 ? "erie-hamilton" : "amory-inman");
+          assert.deepEqual(both.facade, i === 51536 ? [...facade, ...original] : [...original, ...facade]);
+          assert.equal(both.variant, i === 51536 ? "prince-pair" : i === 52727 ? "erie-hamilton" : "amory-inman");
           assert.deepEqual(other.facade, original);
           assert.equal(auburnTree(i, point, both, byRow, true), both);
           for (const level of [0, 1, 2]) assert.ok(!conflict(both, level), "shared tree at level " + level);
@@ -435,6 +436,16 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         assert.ok(conflict(plain, i === 3340 || i === 56483 ? 2 : 0), "original conflict " + i);
         assert.ok(!conflict(auburnTree(i, point, source, byRow, true), 0), "second visit " + i);
         continue;
+      }
+      if (i === 52824) {
+        // 348 Franklin and the existing garden fit on the other side.
+        const other = withPhotos(i);
+        const both = auburnTree(i, point, other, byRow, true);
+        assert.deepEqual(other.facade, [[-.992527, .122029, 13.57, 50.8]]);
+        assert.deepEqual(both.facade, other.facade);
+        assert.deepEqual(both.near, fitted.near);
+        assert.equal(auburnTree(i, point, other, new Map(), true), other);
+        assert.equal(auburnTree(i, point, other, byRow, false), other);
       }
       assert.equal(fitted.variant, limits ? "auburn-court" : "rear-courts");
       if (row === 2811 && (i === 40761 || i === 40763)) {
