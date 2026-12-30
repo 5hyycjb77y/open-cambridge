@@ -288,6 +288,10 @@ function treeGeometry(T, curb, castShadows, canopy) {
       lean(wood.pos, stem, shape.lean);
       lean(leaves.pos, sprays, shape.lean);
     }
+    if (shape.facade) {
+      faceClearance(wood.pos, stem, x, z, shape.facade);
+      faceClearance(leaves.pos, sprays, x, z, shape.facade, fades, level);
+    }
     if (record >= 0) {
       (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
       (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
@@ -674,6 +678,42 @@ export function treeTransfers(buffers) {
   return Object.values(buffers).flatMap((batch) =>
     batch ? Object.values(batch).map((array) => array.buffer) : [],
   );
+}
+
+// Ease a branch toward a measured facade without moving its root.
+// For excess d beyond the start of the bend, keep reach*d/(reach+d).
+// The slope starts at one and stays positive. This avoids stacking all
+// the tips in one plane. Release the limit gradually above the eave.
+function faceClearance(pos, first, x, z, walls, fades, level) {
+  for (const [east, north, gap, height] of walls) {
+    const width = Math.min(7, gap * .5 + 2);
+    function inset(dx, y, dz) {
+      const reach = Math.min(width, .3 * y);
+      const d = dx * east - dz * north - gap + reach - Math.max(0, y - height) * .55;
+      return reach > 0 && d > 0 ? d * d / (reach + d) : 0;
+    }
+    for (let i = first, j = first / 3 * 4; i < pos.length; i += 3, j += 4) {
+      const dx = pos[i] - x, y = pos[i + 1], dz = pos[i + 2] - z;
+      const start = inset(dx, y, dz);
+      pos[i] -= east * start;
+      pos[i + 2] += north * start;
+      if (!fades) continue;
+      if (fades[j + 3]) {
+        // The shader and hit test subtract the fade vector. Keep all
+        // corners of a shrinking card aimed at the same fitted point.
+        const end = inset(dx - fades[j], y - fades[j + 1], dz - fades[j + 2]);
+        fades[j] -= east * (start - end);
+        fades[j + 2] += north * (start - end);
+      } else if (level === 0 && (pos.length - i) % 15 === 3) {
+        // The fifth vertex settles onto the four corners. Count from
+        // the end because the optional core precedes all close sprays.
+        for (const k of [0, 2]) {
+          const p = i + k;
+          fades[j + k] = pos[p] - (pos[p - 12] + pos[p - 9] + pos[p - 6] + pos[p - 3]) / 4;
+        }
+      }
+    }
+  }
 }
 
 export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {

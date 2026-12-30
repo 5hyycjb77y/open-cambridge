@@ -13,7 +13,17 @@ const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421,
 // 71 Tremont cross the edge of the stone steps. Estimate the end post
 // beside the bottom tread. Photo-0 shows the fence ending to its left.
 const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
+const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785];
 const cuts = [
+  // At 124–126 Hamilton center the board gate between the two doors.
+  { row: 3858, id: 14625, path: [13014, -69499, 12982, -69478, 13054, -69390, 13290, -69575, 13207, -69682, 13192, -69670],
+    segment: 2, from: .695, to: .834 },
+  // 12 Murdock. Leave the high post beside the walk and the return.
+  { row: 6234, id: 14191, path: [35659, -24086, 35607, -24177, 35613, -24183, 35572, -24266],
+    segment: 0, from: 0, to: .337 },
+  // The broad middle gate at 8 Tremont and the single gate at 6
+  // share a line. Each only opens for its own close-up drawing.
+  { row: 5346, id: 1172, path: tremontPair, segment: 0, from: .566, to: .627 },
   { row: 6854, id: 14188, path: tremont, segment: 0, from: 0, to: 1 },
   { row: 6854, id: 14188, path: tremont, segment: 1, from: 0, to: .025 },
   // At 134–136 Hancock the stair points along the fence. Allow a turn
@@ -36,7 +46,7 @@ const cuts = [
     segment: 1, from: .94, to: 1 },
   // 6 Tremont. The iron gate between the two posts in photo-0
   // is about as wide as the steps. Keep the long run on either side.
-  { row: 5303, id: 1172, path: [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785],
+  { row: 5303, id: 1172, path: tremontPair,
     segment: 0, from: .139, to: .185 },
   // Acorn. End the side rail beside the column as in photo-0.
   // The extra 1.8 feet would pass through the porch floor.
@@ -49,6 +59,8 @@ const cuts = [
     segment: 1, from: .495, to: .599 },
 ];
 const versions = new Map(stairs.map(([row, version]) => [row, version]));
+// The gate at 12 Murdock serves a low sill rather than a stair.
+versions.set(6234, "448031284446");
 const rows = new Set(cuts.map(cut => cut.row));
 
 export function photoGates(active, other) {

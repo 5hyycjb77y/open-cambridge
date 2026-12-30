@@ -9,6 +9,79 @@ function edge(layer, id, offset, line, ringIndex = 0) {
 }
 
 export const photoPaths = [
+  // The board gate on Hamilton opens opposite the pair of blue doors.
+  [3858, {
+    street: [1338.497, -6938.765, 1314.185, -6959.767, 12.5],
+    onCourt: edge("walks", 4916, 14, [13864, -70021, 13023, -69362]),
+    axis: [-0.62169, -0.78326],
+    pavers: [],
+    patio: [[1318.58, -6952.927], [1324.76, -6957.832], [1326.811, -6955.248], [1320.6, -6950.382]],
+  }],
+  // Lee. Estimate the walk below the enclosed entrance from the lowest tread.
+  [5260, {
+    street: [1423.58, -3347.212, 1382.486, -3328.449, 15],
+    onCourt: edge("walks", 4766, 14, [13867, -33621, 14330, -32941]),
+    axis: [-0.82176, 0.56983],
+    pavers: [],
+    patio: [[1391.131, -3330.196], [1387.382, -3335.604], [1399.289, -3343.86], [1402.981, -3338.413]],
+  }],
+  // The wide landing serves all three sets of double doors at 8 Tremont.
+  [5346, {
+    street: [3366.961, -3111.335, 3417.445, -3122.041, 17],
+    onCourt: edge("walks", 4631, 74, [33963, -30979, 33154, -32526]),
+    axis: [0.88473, -0.46611],
+    pavers: [],
+    patio: [[3400.99, -3128.066], [3411.85, -3107.451], [3395.637, -3098.91], [3384.835, -3119.554]],
+  }],
+  // Short landing between the Windsor porch and the sidewalk.
+  [5371, {
+    street: [4746.312, -3050.646, 4780.271, -3077.894, 12],
+    onCourt: edge("walks", 2330, 66, [47702, -30534, 47551, -31103]),
+    axis: [0.96569, -0.25971],
+    pavers: [],
+    patio: [[4768.495, -3076.477], [4770.051, -3070.692], [4765.763, -3069.539], [4764.237, -3075.331]],
+  }],
+  // Follow the front steps on Inman. The second flight ends on the grass.
+  [5939, {
+    street: [2575.261, -2653.983, 2539.756, -2652.079, 15],
+    onCourt: edge("walks", 5641, 94, [24634, -28279, 25624, -26372]),
+    axis: [-0.88974, 0.45646],
+    pavers: [],
+    patio: [[2551.034, -2651.301], [2548.665, -2655.919], [2551.931, -2657.594], [2554.344, -2653.0]],
+  }],
+  // 12 Murdock. Estimate the hidden threshold and the walk through the gate.
+  [6234, {
+    street: [3553.968, -2410.893, 3569.21, -2408.624, 9],
+    onCourt: edge("roads", 1600, 10, [35765, -23885, 35622, -24154]),
+    axis: [0.88885, -0.4582],
+    pavers: [],
+    patio: [[3574.56, -2416.839], [3576.178, -2413.701], [3565.734, -2408.317], [3564.099, -2411.446]],
+  }],
+  // The two glazed doors at the Murdock corner face the jog in the Hampshire sidewalk.
+  [6491, {
+    street: [3631.667, -2194.99, 3614.297, -2231.822, 10.5],
+    onCourt: edge("walks", 2256, 24, [36298, -22390, 36198, -22279]),
+    axis: [-0.869, 0.49481],
+    pavers: [],
+    patio: [[3621.3, -2233.933], [3615.068, -2227.336], [3616.053, -2225.606],
+      [3618.946, -2228.669], [3619.923, -2227.822], [3622.908, -2231.109]],
+  }],
+  // Narrow walk from the stone-faced Norfolk bay to the pavement.
+  [6799, {
+    street: [4148.665, -2014.331, 4110.933, -2023.737, 9.3],
+    onCourt: edge("walks", 2285, 72, [41057, -20629, 41492, -19651]),
+    axis: [-0.91278, 0.40846],
+    pavers: [],
+    patio: [[4118.083, -2020.024], [4116.033, -2024.606], [4121.747, -2027.163], [4123.779, -2022.573]],
+  }],
+  // 226 Brattle. Narrow the walk to the opening between the two surviving fence runs.
+  [8108, {
+    street: [-7946.224, -745.829, -7942.288, -803.951, 10.5],
+    onCourt: edge("walks", 1620, 48, [-78902, -7602, -79594, -7774]),
+    axis: [0.01281, -0.99992],
+    pavers: [],
+    patio: [[-7936.835, -790.88], [-7932.456, -790.824], [-7932.714, -770.625], [-7937.081, -771.711]],
+  }],
   // A narrow strip between the Webster steps and the sidewalk.
   [5746, {
     street: [5020.956, -2774.976, 5048.526, -2779.31, 15],
