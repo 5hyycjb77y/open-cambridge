@@ -3,7 +3,7 @@
 // climbs and turns, the right stick flies forward, back and sideways. Let go and it holds its place.
 export const CEILING = 400; // ft above the ground, the usual U.S. limit for small drones
 // Optional Walk simulation range. Keep the original low-altitude controls.
-export const AIR_CEILING = 5200;
+export const AIR_CEILING = 2000;
 export const GEAR = 0.4; // ft from the middle of the drone to its feet
 const RADIUS = 2, DECK = 4, G = 32.2;
 const PACE = {

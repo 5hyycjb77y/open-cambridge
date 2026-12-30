@@ -81,6 +81,7 @@ test("high flight reaches the illustrated ceiling, descends and stays below brid
   }
   const start = launch(0,0,10,0);
   const high = climb(start,true,flat);
+  assert.equal(AIR_CEILING,2000);
   assert.equal(high.z,10+AIR_CEILING);
   assert.ok(climb(high,false,flat).landed);
   assert.ok(climb(start,true,()=>({land:30,water:10})).z < 26);
