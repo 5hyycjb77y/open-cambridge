@@ -22,6 +22,12 @@ The baseline uses unique mapped tax parcels with a unique land-use join. Vacant 
 
 For a subset of condo buildings, every residential record describes one floor and gives a numeric floor location. All floors from 1 through the highest level are represented. The mapped peak above ground must fall between eight feet per level and thirteen feet per level plus twelve feet. This is a plausibility check on **documented residential levels**, which can exclude other spaces. Never substitute the story count of one unit for the number of stories in the building.
 
+## Illustrated skyline
+
+From a [drone above East Cambridge](../walk.html?light=day#point=5900,-3000), the skyline outside the detailed block uses simplified footprints. With surface textures enabled, [the skyline finish](../viewer/skyline-finish.mjs) aligns membrane seams with a long roof edge. A shared texture adds aggregate, weathering, patches, edge shadows and occasional equipment. These painted details and recessed window patterns are illustrative. They give no evidence of actual roof condition, equipment or building use.
+
+The texture uses progressively smaller filtered copies as you gain altitude. The rendered silhouettes, mapped heights and collision surfaces stay the same. When a detailed building loads, its own drawing replaces the skyline shell.
+
 ## Sources and verification
 
 The City publishes the [FY2027 parcel archive](https://www.cambridgema.gov/gis/gisdatadictionary/assessing/fy2027/assessing_parcelsfy2027), [Cambridge property data](https://data.cambridgema.gov/Assessing/Cambridge-Property-Database-FY2016-FY2027/eey2-rv59) and [address points](https://www.cambridgema.gov/gis/gisdatadictionary/address/address_addresspoints) under [Open Data Commons PDDL 1.0](https://opendatacommons.org/licenses/pddl/1.0/). The assessing CSV includes 30,255 rows on 12,831 distinct map-lot identifiers. Only 9,783 occur once. The builder reads the City archives in memory and retains no owner names, household contacts, addresses, tax amounts or unit identifiers. The address data provide only building and parcel identifiers with type and entry designations.

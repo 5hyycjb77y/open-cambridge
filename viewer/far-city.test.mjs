@@ -232,7 +232,10 @@ test("indexed walls retain both triangles, per-face normals, row numbers and roo
       const j = g.index.getX(i);
       assert.equal(row.getX(j), b[4]);
       assert.deepEqual(position.array.slice(3*j, 3*j + 3), new Float32Array([ref.x, ref.y + 7, ref.z]));
-      assert.deepEqual(uv.array.slice(2*j, 2*j + 2), new Float32Array([ref.u, ref.v]));
+      // Only the flat roof gets a print. The 40 ft north edge is the
+      // long direction and the 30 ft west edge is the cross direction.
+      const expectedUV = ref.n[1] === 1 ? [(-ref.z - 100) / 40, (130 - ref.x) / 30] : [ref.u, ref.v];
+      assert.deepEqual(uv.array.slice(2*j, 2*j + 2), new Float32Array(expectedUV));
       assert.deepEqual(normal.array.slice(4*j, 4*j + 3), new Int8Array(ref.n.map(x => Math.round(127 * x))));
     }
   }
