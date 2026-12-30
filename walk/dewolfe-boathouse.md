@@ -17,6 +17,12 @@ Photographs taken on December 26, 2026 record the street side: yellow clapboard 
 
 The December photographs do not cover the river face. A [BU photograph published February 2, 2017](https://www.bu.edu/today/close-ups/2017/snowy-boathouse/) shows five broad red doors with white arched surrounds, two narrower doors and the central glazing above the balcony. The [October 21, 2021 view](https://www.bu.edu/articles/2021/video-behind-the-scenes-at-bu-dewolfe-boathouse/) also shows five broad openings. [See the comparison](../evidence/records/dewolfe-boathouse-river-doors.json).
 
+## River access
+
+The yellow boathouse and its five red doors keep their original elevations. A [December 26, 2026 photograph from the BU Bridge](../evidence/photos/bu-bridge-rail-downstream.jpg) by [mterwiesch](../evidence/records/bu-bridge-rail-downstream.json) shows the lower float, a pale connection and narrow fingers below the boathouse at the right of the rail bridge. This view establishes their arrangement only.
+
+The illustrated landing slopes from the door sill to the water. Walk draws the Charles 4.5 ft below the water grid with the Memorial Drive landscape on, or 0.13 ft below it with that landscape off. The floats sit 1.05 ft above the active river surface and extend 0.25 ft into it. The outside edge leaves 2.9 ft to the [BU shell’s centerline](../river/crews.mjs) for the [shove off](../viewer/rowing-stroke.mjs). These are simulation dimensions. The slope, hinge locations and supports are estimates. Walking and drone landings follow the same boards only while the illustration is present.
+
 ## What is estimated
 
 - The five broad doors are drawn schematically. Their spacing, the balcony posts and the glazing are approximate. The interior bay count remains open. BU Today reported five in 2021, while [BU Athletics](https://goterriers.com/facilities/dewolfe-boathouse/15) and [the architect](https://www.arcusa.com/spaces/dewolfe-boathouse-boston-university) describe six. A current floor plan could settle this.

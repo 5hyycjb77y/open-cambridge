@@ -1942,7 +1942,11 @@ function farCity(s) {
   return true;
 }
 const pads = {};
+// A dock exists only while its surveyed building and landing are drawn.
+const dockHeight = (x, y) => !state.plain && state.districts && terrain.enabled ? district?.dockHeight?.(x, y) ?? null : null;
 const survey = (x, y) => {
+  const boards = dockHeight(x, y);
+  if (boards !== null) return neighbors.survey(x, y, { land: boards, water: boards, top: roofs.top(x, y) });
   let land = terrain.elevationAt(x, y);
   // A fitted shoreline can lift the dry corners of a water cell. It
   // isn't a bridge. Keep mapped decks, islands and dock boards intact.
@@ -4479,7 +4483,7 @@ function draw() {
 // Keep the river comparison at one elevation. Use a drawn landing
 // only in the block and mode in which the walker can see it.
 function standingHeight(x, y) {
-  const boards = !state.plain && state.districts ? landingHeight(x, y) : null;
+  const boards = !state.plain && state.districts ? landingHeight(x, y) ?? dockHeight(x, y) : null;
   if (boards !== null) return boards;
   const ground = ride?.trip ? tripGround(x, y) : terrain.elevationAt(x, y);
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
@@ -4588,6 +4592,7 @@ function followWalker(s) {
 // probe moving objects, boats or the water mesh for solid footing.
 let travelSurfaces, recovery, deckPatch, previousStep, fall, ripple, sink = 0;
 function dryDeck(x, y) {
+  if (dockHeight(x, y) !== null) return true;
   // A few road centerlines (including Alewife Brook) outlast their GIS pavement.
   if (nav.nearest(x, y, { maxDist: 4 })) return true;
   if (!solids || state.plain || !state.districts || !river?.visible) return false;

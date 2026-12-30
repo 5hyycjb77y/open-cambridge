@@ -399,6 +399,7 @@ export function districtLayer({
         // The street and the loading dock can differ by several feet.
         // Sample only when an entrance needs an explicit threshold.
         if (riseAt) f.rise = (a, d = 0) => riseAt(b, f.X + a * f.u + d * f.v, f.Y + a * f.v - d * f.u);
+        if (f.front) f.waterOffset = ground?.userData?.waterOffset;
         f.mobile = mobile;
         // A walker can be a whole stride closer than the loading point.
         // Let the individual studies budget their window bars and door
@@ -473,10 +474,16 @@ export function districtLayer({
           }
           if (bands.length) f.recess = returnBands(f, bands);
         } else if (!custom && !frontage(f, pen, study)) continue;
-        if (f.walkLevel) {
-          const { X, Y, u, v } = f;
+        if (f.walkLevel || (f.dockLevel && terrain)) {
+          const { X, Y, u, v, dockLevel } = f;
           const base = f.rise ? terrain.elevationAt(X, Y) - f.rise(0, 0) : 0;
-          terraces.push({ X, Y, u, v, level: f.walkLevel, base });
+          if (f.walkLevel) terraces.push({ X, Y, u, v, level: f.walkLevel, base });
+          // Unlike a terrace, the boat landing may be below the ground grid.
+          if (dockLevel) this.dockHeight = (east, north) => {
+            const a = east - X, b = north - Y;
+            const height = dockLevel(a * u + b * v, a * v - b * u);
+            return height == null ? null : base + height;
+          };
         }
         if (custom && study.canopy && f.front && roof?.length) openCanopy = true;
         const surface = f.tone != null || f.kind ? paint(f.tone ?? study.tone, f.kind ?? study.kind) : art;
