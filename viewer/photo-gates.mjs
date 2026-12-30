@@ -15,6 +15,15 @@ const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421,
 const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
 const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785];
 const cuts = [
+  // The paired Pleasant entrances share one flight.
+  { row: 4544, id: 3471, path: [7447, -53922, 7492, -53947, 7980, -53372, 7819, -53230, 7482, -52960],
+    segment: 1, from: .56457, to: .76085 },
+  // Auburn. Leave the side run by the driveway intact.
+  { row: 4657, id: 4199, path: [15676, -49870, 15434, -49675],
+    segment: 0, from: .74458, to: .88937 },
+  // Trim the end beside the steps at 45–47 William.
+  { row: 4661, id: 18157, path: [13402, -50212, 13504, -50298, 13541, -50256],
+    segment: 0, from: 0, to: .05905 },
   // At 543 Putnam the line runs through the blue porch stair in
   // photo-0. Allow for the newels and keep both garden returns.
   { row: 3658, id: 17087, path: [9628, -75152, 9795, -74944, 10126, -74548, 10354, -74733, 10310, -74785],
