@@ -1,4 +1,5 @@
 import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
+import { windsor, windsorElm } from "./neighborhood-east-windsor.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -405,6 +406,32 @@ function eachTreeVertex(item, check) {
     }
   }
 }
+
+test("the Windsor elm clears the paired entrance and switches back to the original crown", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const source = treeShapes(inventory, shapes)(8683), point = inventory.records[8683].slice(0, 3);
+  const fitted = windsorElm(source, point, windsor[5754]);
+  assert.equal(windsorElm(source, point, undefined), source);
+  assert.equal(windsorElm(source, point.with(1, 0), windsor[5754]), source);
+  assert.equal(source.row[11], 20);
+  assert.deepEqual(fitted.row, source.row.with(11, 15));
+  assert.equal(fitted.seed, source.seed);
+  function low(shape) {
+    let count = 0;
+    eachTreeVertex(toItem(point[0] / 10, -point[1] / 10, shape), (p, j) => {
+      const x = p[j] - 4860.276, y = 2763.48 - p[j + 2];
+      const a = -0.26481 * x - 0.9643 * y, d = -0.9643 * x + 0.26481 * y;
+      const steps = a > 4.75 && a < 11.55 && d >= 2 && d < 9.7;
+      const porch = a > 1.5 && a < 13.6 && d > 0 && d < 2.6;
+      if ((steps || porch) && p[j + 1] < 12.5) count++;
+    });
+    return count;
+  }
+  const original = low(source);
+  assert.ok(original > 0);
+  assert.equal(low(fitted), 0);
+  assert.equal(low(source), original);
+});
 
 test("the two illustrated BB&N crowns clear the athletic stair and Upper School", () => {
   // The appended index seeds the limb generator. Use the same full list
