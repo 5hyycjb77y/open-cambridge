@@ -27,6 +27,10 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
+    [4087, "Kenwood St", "roads"], [4435, "Kelly Rd", "walks"], [4544, "Pleasant St", "trees"],
+    [4560, "Pleasant Pl", "walks"], [4594, "Jay St", "walks"], [4617, "River St", "walks"],
+    [4636, "William St", "walks"], [4657, "Auburn St", "walks"], [4661, "William St", "trees"],
+    [4737, "Pleasant St", "trees"],
     [3658, "Putnam Ave", "trees"],
     [4041, "Hamilton St", "walks"], [4043, "Erie St", "walks"], [4059, "Valentine St", "walks"],
     [4107, "Magazine St", "walks"], [4130, "Prince St", "trees"], [4149, "Prince St", "drives"],
@@ -72,11 +76,12 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3839, 3858, 4041, 4043, 4059, 4107, 4130, 4149, 4161, 4188, 4212, 4259, 4322, 4349, 4413, 4499,
-      5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619,
-      5642, 5665, 5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247,
-      6271, 6273, 6395, 6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854,
-      6873, 6880, 6973, 6974, 8108, 18071]);
+    [3658, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161, 4188, 4212,
+      4259, 4322, 4349, 4413, 4435, 4499, 4544, 4560, 4594, 4617, 4636, 4657, 4661,
+      4737, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619, 5642, 5665,
+      5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247, 6271, 6273, 6395,
+      6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854, 6873, 6880, 6973, 6974,
+      8108, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);
@@ -186,7 +191,11 @@ test("the packed bottom treads meet the mapped surface, including both corners",
     } else if (row === 4107 || row === 4499) {
       assert.deepEqual(lifts, [pathHeight, pathHeight, .31, .31]);
       assert.equal(surface, .333);
-    } else if (row === 5939) {
+    } else if (row === 4657) {
+      // Auburn has separate flights onto the drive and the sidewalk.
+      assert.deepEqual(lifts, [.33, .33, .39, .39]);
+      assert.equal(surface, (.33 + .39) / 2);
+    } else if (row === 5939 || row === 4087 || row === 4636) {
       assert.deepEqual(lifts, [.31, .31, pathHeight, pathHeight]);
       assert.equal(surface, .333);
     } else assert.deepEqual(lifts, ends.map(() => surface), row + " surface");
@@ -195,6 +204,8 @@ test("the packed bottom treads meet the mapped surface, including both corners",
 
 test("measured stairs connect to their mapped sidewalks or driveways", () => {
   for (const [row, layer, id, type] of [
+    [4087, "roads", 1134, 1], [4435, "walks", 3474, 1], [4594, "walks", 210, 1],
+    [4636, "walks", 3510, 1],
     [4041, "walks", 4894, 2], [4043, "walks", 2797, 1], [4059, "walks", 2903, 1],
     [4107, "walks", 3434, 1], [4161, "walks", 2734, 1], [4212, "walks", 4914, 1],
     [4259, "walks", 3443, 1], [4322, "walks", 115, 1], [4349, "walks", 2740, 1],
@@ -211,11 +222,12 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
   ]) {
     const house = byRow.get(row);
     const [, , points, surface] = stairs.find(([n]) => n === row);
-    // Only the front flight at Inman, Magazine and Laurel meets a pad.
+    // For a house with two flights only the street side meets a pad.
+    const last = row === 5939 || row === 4087 || row === 4636;
     const front = row === 4107 || row === 4499;
-    const ends = row === 5939 ? points.slice(2) : front ? points.slice(0, 2) : points;
+    const ends = last ? points.slice(2) : front ? points.slice(0, 2) : points;
     const split = row === 6880 || row === 4041;
-    assert.equal(surface, split ? (pathHeight + .39) / 2 : row === 5939 || front ? .333 : pathHeight);
+    assert.equal(surface, split ? (pathHeight + .39) / 2 : last || front ? .333 : pathHeight);
     const [x, y] = ends[0];
     function pathFor(data, b = house) {
       const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
@@ -275,31 +287,57 @@ test("the shrubs flank the iron rails at 46 Prince and 38 Fairmont", () => {
   }
 });
 
-test("27 Prince meets the drive below the portico with a small lip", () => {
-  const b = B.find(b => b[4] === 4149);
-  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
-  terrain.enabled = true;
-  const houses = new Map([[4149, b]]);
-  const [x, y] = index.rows[4149].origin;
-  const study = photoPaths.find(([row]) => row === 4149)[1];
-  const draw = (data, house) => {
-    const paving = paths(data, P, new Group(), { w: 5, h: 5, mat: new MeshBasicMaterial() }, x, y, 150);
-    measuredApproach(house, { paving });
-    return paving.finish();
-  };
-  assert.deepEqual([...draw(streets, b).geometry.attributes.pavingType.array], [1, 1, 1, 1]);
-  assert.equal(draw({ ...streets, drives: [] }, b), undefined);
-  assert.equal(draw(streets, b.with(0, "other building")), undefined);
-  assert.ok(study.patio.slice(-2).every(([x, y]) => insidePolygon(streets.drives[339], x * 10, y * 10)));
-  assert.equal(houseSeats(houses, (_, close) => !close, terrain, () => ({})), undefined);
-  const { base } = houseSeats(houses, () => true, terrain, () => ({})).get(b);
-  const door = packed(4149).panes.find(p => p.low < 1 && p.height > 5);
-  for (const t of [-.5, 0, .5]) {
-    const x = door.X + .25 * door.u - door.v * t * door.width;
-    const y = door.Y + .25 * door.v + door.u * t * door.width;
-    assert.ok(insidePolygon([study.patio.flat()], x, y));
-    const lip = base + door.low - .5 - terrain.elevationAt(x, y) - pathHeight;
-    assert.ok(lip > 0 && lip < .2, "door sill " + lip);
+for (const [row, layer, id] of [[4149, "drives", 339], [4560, "walks", 174]]) {
+  test("the low door sill meets its paved approach at row " + row, () => {
+    const b = B.find(b => b[4] === row);
+    const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+    terrain.enabled = true;
+    const houses = new Map([[row, b]]);
+    const [x, y] = index.rows[row].origin;
+    const study = photoPaths.find(([n]) => n === row)[1];
+    const draw = (data, house) => {
+      const paving = paths(data, P, new Group(), { w: 5, h: 5, mat: new MeshBasicMaterial() }, x, y, 150);
+      measuredApproach(house, { paving });
+      return paving.finish();
+    };
+    assert.deepEqual([...draw(streets, b).geometry.attributes.pavingType.array], [1, 1, 1, 1]);
+    assert.equal(draw({ ...streets, [layer]: [] }, b), undefined);
+    assert.equal(draw(streets, b.with(0, "other building")), undefined);
+    assert.ok(study.patio.slice(-2).every(([x, y]) => insidePolygon(streets[layer][id], x * 10, y * 10)));
+    assert.equal(houseSeats(houses, (_, close) => !close, terrain, () => ({})), undefined);
+    const { base } = houseSeats(houses, () => true, terrain, () => ({})).get(b);
+    const door = packed(row).panes.find(p => p.low < 1 && p.height > 5);
+    for (const t of [-.5, 0, .5]) {
+      const x = door.X + .25 * door.u - door.v * t * door.width;
+      const y = door.Y + .25 * door.v + door.u * t * door.width;
+      assert.ok(insidePolygon([study.patio.flat()], x, y));
+      const lip = base + door.low - .5 - terrain.elevationAt(x, y) - pathHeight;
+      assert.ok(lip > 0 && lip < .2, "door sill " + lip);
+    }
+  });
+}
+
+test("the Pleasant and Auburn steps clear the fence and William keeps its return", () => {
+  for (const [row, id, width] of [[4544, 3471, 14.8], [4657, 4199, 4.5], [4661, 18157, .79]]) {
+    const path = streets.perimeters.fences.find(([i]) => i === id)[3];
+    const gate = photoGates(n => n === row);
+    const spans = gate(id, "FENCE", path);
+    assert.deepEqual(spans.at(-1).slice(-2), path.slice(-2));
+    const [x, y] = spans.length === 2 ? spans[0].slice(-2) : path;
+    const [a, b] = spans.at(-1);
+    assert.ok(Math.abs(Math.hypot(a - x, b - y) / 10 - width) < .02);
+    if (id === 18157) assert.deepEqual(spans[0].slice(2), path.slice(2));
+    else {
+      assert.deepEqual(spans[0].slice(0, 2), path.slice(0, 2));
+      const tread = stairs.find(([n]) => n === row)[2].slice(id === 4199 ? 2 : 0);
+      for (const [u, v] of tread) {
+        const t = ((10 * u - x) * (a - x) + (10 * v - y) * (b - y)) / Math.hypot(a - x, b - y);
+        assert.ok(t > 2 && t < width * 10 - 2, row + " clearance");
+      }
+    }
+    assert.equal(gate(id, "WALL", path), undefined);
+    assert.equal(gate(id, "FENCE", path.with(0, 0)), undefined);
+    assert.equal(photoGates(() => false, () => "same")(id, "FENCE", path), "same");
   }
 });
 
@@ -461,6 +499,7 @@ function detailBatches(row, detail, panels) {
 
 test("only the measured slate pitches pick up the mansard courses", () => {
   for (const [row, count, hex] of [
+    [4661, 69, "#7a6156"],
     [5303, 48, "#8d6660"], [5337, 25, "#4b4848"], [5371, 39, "#4d5157"], [5939, 36, "#7d7d82"],
   ]) {
     const entry = index.rows[row];
@@ -474,7 +513,9 @@ test("only the measured slate pitches pick up the mansard courses", () => {
       // Inman's shallower skirt already gets the general roof texture.
       const moved = row === 5939 ? 0 : 9 * count;
       assert.equal(slate.roof.xyz.length - fallback.roof.xyz.length, moved);
-      assert.equal(fallback.paint.xyz.length - slate.paint.xyz.length, moved);
+      // William also moves the 108 red foundation faces from paint to brick.
+      const brick = row === 4661 ? 108 * 9 : 0;
+      assert.equal(fallback.paint.xyz.length - slate.paint.xyz.length, moved + brick);
       assert.notDeepEqual(slate.roof.cols, fallback.roof.cols);
       assert.deepEqual(slate.wall, fallback.wall);
     }
@@ -603,12 +644,40 @@ test("33 Hancock keeps both painted courses in its clapboard batch", () => {
   }
 });
 
+test("Kelly and Pleasant have square shingles on the steep faces only", () => {
+  for (const [row, count, hex] of [[4435, 465, "#7a3a38"], [4544, 389, "#d2a23c"]]) {
+    const entry = index.rows[row], original = drawPack(row);
+    const drawn = drawPack(row, entry, ["cedar"]);
+    const color = new Color(hex).toArray();
+    assert.equal(drawn.cedar.xyz.length, 9 * count);
+    assert.ok(drawn.cedar.uv.every(Number.isFinite));
+    assert.ok(drawn.cedar.cols.every((v, i) =>
+      Math.abs(v - color[i % 3] * wallTone(drawn.cedar.xyz[i - i % 3 + 1])) < 1e-6));
+    assert.equal(drawn.wall, undefined);
+    assert.deepEqual(drawn.roof, original.roof);
+    assert.deepEqual(drawn.paint, original.paint);
+    for (const stale of [{ id: "other" }, { file: row + ".bin?v=other" }]) {
+      assert.deepEqual(drawPack(row, { ...entry, ...stale }, ["cedar"]), original);
+    }
+  }
+});
+
+test("the William Street brick stops at the cream sill", () => {
+  const entry = index.rows[4661], drawn = drawPack(4661);
+  const heights = drawn.brick.xyz.filter((_, i) => i % 3 === 1);
+  assert.equal(heights.length, 108 * 3);
+  assert.ok(Math.abs(Math.max(...heights) - 4.6) < .01);
+  assert.equal(drawPack(4661, { ...entry, id: "other" }).brick, undefined);
+  assert.equal(drawPack(4661, { ...entry, file: "missing" }).brick, undefined);
+});
+
 test("secondary siding keeps the measured colors and changes courses at the recorded heights", () => {
   const extras = ["boards", "cedar", "scallop", "buffBrick"];
   for (const [row, bands] of [
     [5749, [["boards", "#c6ccd6", 13.8, 19.54]]],
     [6779, [["wall", "#44616c", -1.47, 12.62]]],
     [6974, [["brick", "#7a3b35", -2.19, 2.05]]],
+    [4617, [["brick", "#7c3a36", -1.82, 4.2], ["cedar", "#85797b", 4.2, 27.5]]],
     [4413, [["scallop", "#bca693", 22.37, 32.615]]],
     [5062, [["cedar", "#445f7c", 4.795, 18.81]]],
     [3696, [["brick", "#8a4a3a", -1.695, 2.6]]],

@@ -20,11 +20,12 @@ const raw = treeShapes(inventory, shapes);
 const survey = courtTree(inventory, yards, raw);
 const fitted = photoCrowns(inventory, yards, survey);
 const ids = [
-  754, 755, 797, 804, 805, 1209, 3354, 3381, 3382, 3898, 4624,
-  4625, 4640, 4657, 5364, 6255, 7360, 16439, 19467, 37878, 50963, 51541,
-  51545, 51547, 51550, 51574, 51597, 52661, 52719, 52720, 52727, 52746, 52747,
-  53164, 53169, 53347, 53350, 53622, 53625, 53647, 53650, 53651, 54842, 54846,
-  55585, 55590, 55911, 55912,
+  754, 755, 797, 804, 805, 1209, 3354, 3381, 3382, 3898, 4127,
+  4136, 4137, 4196, 4624, 4625, 4640, 4657, 5364, 6255, 7360, 11416,
+  16439, 19467, 37878, 50963, 51537, 51541, 51545, 51547, 51550, 51574, 51597,
+  52190, 52193, 52203, 52206, 52661, 52719, 52720, 52727, 52746, 52747, 52761,
+  52778, 52781, 53164, 53169, 53269, 53270, 53347, 53350, 53622, 53625, 53647,
+  53650, 53651, 54842, 54846, 55585, 55590, 55911, 55912,
 ];
 
 function point(i, level, shape) {
@@ -73,13 +74,36 @@ test("the photo fits keep the surveyed trees and skip changed records", () => {
   }
 });
 
+test("the shared yard tree follows each house independently", () => {
+  const william = index.rows[4636], auburn = index.rows[4657];
+  const w = william.file, a = auburn.file;
+  const tree = () => photoCrowns(inventory, yards, survey)(53270);
+  try {
+    const both = tree().facade;
+    assert.equal(both.length, 2);
+    william.file = "replaced";
+    const second = tree().facade;
+    assert.equal(second.length, 1);
+    auburn.file = "replaced";
+    assert.deepEqual(tree(), survey(53270));
+    william.file = w;
+    const first = tree().facade;
+    assert.equal(first.length, 1);
+    assert.deepEqual([...first, ...second], both);
+  } finally {
+    william.file = w;
+    auburn.file = a;
+  }
+});
+
 // A wide leaf card can span an eave even with all its corners outside.
 // Test both directions against the delivered faces and panes, including
 // their actual heights on the terrain. Index in five-foot cells.
 function houseFaces(terrain) {
   const rows = [
-    216, 3658, 3858, 4041, 4043, 4059, 4107, 4161, 4188, 4212, 4259,
-    4322, 4349, 4499, 5260, 5371, 5939, 6234, 6491, 6799, 8108,
+    216, 3658, 3858, 4041, 4043, 4059, 4087, 4107, 4161, 4188, 4212,
+    4259, 4322, 4349, 4435, 4499, 4544, 4560, 4617, 4636, 4657, 4661,
+    4737, 5260, 5371, 5939, 6234, 6491, 6799, 8108,
   ];
   const houses = new Map(rows.map(n => [n, [index.rows[n].id, , "BLDG", , n]]));
   const seats = houseSeats(houses, () => true, terrain, () => ({ bottom: 0 }));
