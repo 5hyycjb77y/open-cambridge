@@ -47,3 +47,5 @@ Set `BROWSER=webkit` for a matching Playwright WebKit installation or `PHONE=1` 
 For a Chrome check of Walk’s block loading, run `node viewer/check-walk-streaming.cjs http://127.0.0.1:8000/`. It compares seven street views at the same camera position on either side of a block refresh, then measures animation frame gaps on a 4× walk through Central Square. The image check allows small changes in trees and distant trim. The timing check prints the result for comparison on the same device.
 
 Append `--courts` to test the links to 13 Jay and 59 Montgomery separately. The check delays each house tile by three seconds, closes the initial card and clicks the center of the view. It verifies the building ID on the reopened card. Add `--phone` to test a tap on a phone-sized screen.
+
+Use `--cards --phone` to tap a house where the “Check this lot” link will appear. The first tap should open the card and the second should follow the link. Use `--cards` alone for the mouse check.
