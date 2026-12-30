@@ -63,7 +63,8 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
     counts[form]=(counts[form]||0)+1;
     if (form==="inset") checkCoping(b,m);
     if (!needsFittedRoof(b)) continue;
-    assert.ok(!study);
+    assert.ok(!study, "Estimated roof conflicts with an authored exterior at row " + b[4] +
+      ". Regenerate with node viewer/summer-fit-roofs.mjs --write and check the affected forms.");
     assert.ok(Math.abs(dimensions(m).h-(b[1]||fittedPeak(b)))<.02, "peak "+b[4]);
     const [w,s,e,n]=b.box;
     for (let i=0;i<m.vertices.length;i+=3) {
