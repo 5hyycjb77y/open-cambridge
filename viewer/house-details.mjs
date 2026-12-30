@@ -22,6 +22,11 @@ const entryFor = (b) => {
 };
 export const isMeasured = (b) => !!entryFor(b);
 export const detailFor = (b) => entryFor(b) && loaded.get(b[4]);
+// The City maps the terrace balustrade at 20 Sacramento St as two fences.
+// The model draws that balustrade, so leave out the same two runs.
+const terrace = new Map([[12121, "-15606,16305,-15490,16311,-15487,16247"], [13605, "-15985,15977,-15991,16312,-15733,16306"]]);
+export const modeledFence = (id, kind, path) =>
+  kind === "FENCE" && index.rows[10350]?.file === "10350.bin?v=5083a45f7158" && terrace.get(id) === path.join();
 
 // Centre of the foot of each measured flight in Walk feet, and the grade
 // there in the model's local Z. The laser and Walk's smoother terrain can
@@ -1102,6 +1107,14 @@ const mansards = new Map([
   ["5303.bin?v=4bca6488af6b", ["441-42", "#8d6660", .10, .16]],
   ["5337.bin?v=ee8d06619dc4", ["503-14", "#4b4848", .10, .16]],
 ]);
+// The mansards at 20 and 13 Sacramento St rise 4 to 17 feet per
+// foot. Shingle those sides too, from this level up. The upright
+// edges stay painted, and other models keep the usual limit of .23.
+const steepRoofs = new Map([
+  ["10350.bin?v=5083a45f7158", ["214-18", "#66686b", .05]],
+  ["10490.bin?v=1ff6aca07bdd", ["190-41", "#77808a", .05]],
+  ["10493.bin?v=421026ffea5e", ["190-40", "#77808a", .05]],
+]);
 
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
@@ -1122,6 +1135,7 @@ export function readDetail(data, entry, scale = index.scale) {
     : new Uint32Array(data, start, triangles * 3);
   const glass = new Float32Array(data, at, entry.panes * 7);
   const mansard = current && mansards.get(entry.file);
+  const steep = current && steepRoofs.get(entry.file);
   const [X, Y] = entry.origin;
   // Keep the indexed source. On a block of measured houses hundreds of
   // thousands of triangles used to retain three separate JS points each.
@@ -1145,6 +1159,7 @@ export function readDetail(data, entry, scale = index.scale) {
       finish,
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
       stripStone,
+      steepest: steep?.[0] === entry.id && steep?.[1] === paint ? steep[2] : .23,
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard[1] === paint ? mansard : undefined,
       get faces() {
         return Array.from({ length: count }, (_, i) =>
@@ -1285,7 +1300,7 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         // Local coordinates keep adjacent courses together after rounding.
         const local = tri.map(([x, y, z]) => [x - X, y - Y, z]);
         put("roof", tri, [slate, slate, slate], residentialRoofUV(local));
-      } else if (kind === "roof" && level > .23) {
+      } else if (kind === "roof" && level > group.steepest) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
       } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "stucco")) {

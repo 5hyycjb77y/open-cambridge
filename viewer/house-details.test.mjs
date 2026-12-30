@@ -6,7 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { Box3, Group, MeshBasicMaterial, Ray, Triangle, Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, fitCogswellBed, houseCourt, houseSeats, houseStreetView, isMeasured, measuredApproach, readDetail } from "./house-details.mjs";
+import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, fitCogswellBed, houseCourt, houseSeats, houseStreetView, isMeasured, measuredApproach, modeledFence, readDetail } from "./house-details.mjs";
 import { createNavigator } from "./navigation.mjs";
 import { courtFoot, createWalls, rejoin } from "./roam.mjs";
 import { followCamera, RANGE } from "./walker.mjs";
@@ -1600,4 +1600,43 @@ test("an interrupted paint pass never publishes partial arrays", () => {
   assert.equal(painted, undefined);
   drawDetail(detail, +row, options);
   assert.equal(painted.xyz.length, count * 9);
+});
+
+test("only the Sacramento Street mansards are shingled on their steep sides, and their upright edges stay painted", () => {
+  const s = index.scale ?? 200;
+  // A side rising 7 in 1, as at 20 Sacramento St, and an upright fascia below it.
+  const shape = new Int16Array([[0, 0, 10], [0, 20, 10], [1, 20, 17], [0, 0, 9], [0, 20, 9]].flat().map((v) => v * s));
+  const corners = new Uint32Array([0, 1, 2, 3, 4, 1]);
+  const start = Math.ceil(shape.byteLength / 4) * 4, data = new Uint8Array(start + corners.byteLength);
+  data.set(new Uint8Array(shape.buffer));
+  data.set(new Uint8Array(corners.buffer), start);
+  const steep = (entry) => {
+    const detail = readDetail(data.buffer, { bytes: data.length, origin: [0, 0], vertices: 5, panes: 0, groups: [["roof", "#66686b", 2]], ...entry });
+    const drawn = {}, batch = (name) => ({ extend: (list) => { drawn[name] = list.xyz.length / 9; }, mat: { uuid: name } });
+    const surfaces = Object.fromEntries(["roof", "wall", "brick", "paint"].map((k) => [k, { batch: batch(k), tint: [1, 1, 1] }]));
+    drawDetail(detail, 0, { surfaces, linear: () => [1, 1, 1], pane() {} });
+    return drawn;
+  };
+  const { file, id } = index.rows[10350];
+  assert.deepEqual(steep({ file, id }), { roof: 1, paint: 1 });
+  // Another building, or a repacked file, keeps the usual limit.
+  assert.deepEqual(steep({ file, id: "other" }), { paint: 2 });
+  assert.deepEqual(steep({ file: "10350.bin?v=other", id }), { paint: 2 });
+  for (const row of [10350, 10490, 10493]) {
+    const f = readFileSync(new URL(`walk/house-details/${row}.bin`, root));
+    const { groups } = readDetail(f.buffer.slice(f.byteOffset, f.byteOffset + f.length), index.rows[row]);
+    assert.equal(groups.filter((g) => g.steepest === .05).length, 1);
+  }
+});
+
+test("the balustrade at 20 Sacramento St replaces the two City fences on the same line", () => {
+  const { fences, walls } = JSON.parse(gunzipSync(readFileSync(new URL("walk/ancillaries.json.gz", root))));
+  const hidden = [...fences, ...walls].filter(([id, kind, , path]) => modeledFence(id, kind, path));
+  assert.deepEqual(hidden.map(([id]) => id).sort((a, b) => a - b), [12121, 13605]);
+  const [a, b, c, d] = index.rows[10350].bbox;
+  for (const [, , , path] of hidden) for (let i = 0; i < path.length; i += 2) {
+    const x = path[i] / 10, y = path[i + 1] / 10;
+    assert.ok(x > a - 1 && x < c + 1 && y > b - 1 && y < d + 1);
+  }
+  assert.ok(!modeledFence(12121, "FENCE", [0, 0, 10, 10]));
 });

@@ -75,11 +75,11 @@ function preload(href) {
 
 export let housesSteps, ensureTiles, modelFor, skylinePaint, setFacadeSharpness, shellInputs,
   hasHouse, hasModel, hasOpenings, hasCloseDetail, houseAddress, houseLook, modelNote, courtPaving, courtTree,
-  fitCogswellBed, houseCourt, houseSeats, houseStreetView, photoGates;
+  fitCogswellBed, houseCourt, houseSeats, houseStreetView, modeledFence, photoGates;
 export const models = lazy(() => import("./packs/models.mjs"), (m) => ({
   housesSteps, ensureTiles, modelFor, skylinePaint, setFacadeSharpness, shellInputs,
   hasHouse, hasModel, hasOpenings, hasCloseDetail, houseAddress, houseLook, modelNote, courtPaving, courtTree,
-  fitCogswellBed, houseCourt, houseSeats, houseStreetView, photoGates,
+  fitCogswellBed, houseCourt, houseSeats, houseStreetView, modeledFence, photoGates,
 } = m), manifest.models);
 
 // Geometry draws none of these, but it builds its block with the same steps. The
@@ -103,7 +103,8 @@ export let serviceFinish, summerTurfSteps, summerBank, summerPlantingSteps, summ
   squareTrees, twinGlobe, prepareStata, useCampusModel, inTowerRange, westWalkSteps, groves,
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
   drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, downeySquare,
-  cambridgeCommon, nearCircle, jfkPark, nearPark, sheltersAt, railingRest, riverPath, matchingRailings,
+  cambridgeCommon, nearCircle, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps;
 export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
   gateOpenings, gates, courtPlantings, districtSeats, districtLayer, addLandmarks, landmarkFor,
@@ -118,7 +119,8 @@ export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
   squareTrees, twinGlobe, prepareStata, useCampusModel, inTowerRange, westWalkSteps, groves,
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
   drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, downeySquare,
-  cambridgeCommon, nearCircle, jfkPark, nearPark, sheltersAt, railingRest, riverPath, matchingRailings,
+  cambridgeCommon, nearCircle, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps,
 } = m), manifest.drawings);
 

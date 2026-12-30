@@ -153,6 +153,7 @@ import { labelMaterials } from "./label-materials.mjs";
 // These arrive in packs, after the first view asks for them (walk-packs.mjs).
 import * as packs from "./walk-packs.mjs";
 import {
+  aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
   cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, CONSISTS,
@@ -163,7 +164,7 @@ import {
   hasCloseDetail, hasHouse, hasModel, hasOpenings, houseAddress, houseCourt, houseLook, houseOpenings,
   houseSeats, housesSteps, houseStreetView, illustrateBankSteps, inTowerRange, isAvenueStudy,
   isNamedAvenueStudy, jfkPark, landmarkFor, localStreets, longyWall, lumber, matchingRailings,
-  modelFor, modelNote, moored, mountPilot, nearCircle, nearHiker, nearPark, neighborhoodMaterials,
+  modeledFence, modelFor, modelNote, moored, mountPilot, nearCircle, nearHiker, nearPark, neighborhoodMaterials,
   neighborSteps, oldPlaza, onAvenue, parkwayTraffic, pavePlaza, paveSquare, photoCrowns, photoGates,
   photoLinks, placeView, playBlast, playStep, prepareStata, publishSummerFacades, railingRest,
   rampGradeSteps, residentialFronts, riverParkSteps, riverPath, roofLevels, selectPilot,
@@ -2490,6 +2491,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
     frontages.park = nearPark(x, y);
+    frontages.alden = nearAlden(x, y);
+    frontages.field = nearField(x, y);
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
@@ -2576,13 +2579,14 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const showHomes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0";
   const districtGates = gateOpenings(frontages, gates);
   const yardGates = showHomes ? houseOpenings(group, P, modelFor, frontages, districtGates) : districtGates;
-  const openings = state.plain ? yardGates : photoGates(row => {
+  const closeModel = row => {
     const b = byRow.get(row);
     return b && group.includes(b) && hasCloseDetail(b, x, y, walkDetail.entry, force ? undefined : solids);
-  }, yardGates);
+  };
+  const openings = state.plain ? yardGates : photoGates(closeModel, yardGates);
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
-    (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
+    (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || (modeledFence(...run) && closeModel(10350)) || stationWork(frontages, ...run),
     railing ? (...run) => railingRest(...run) ?? openings?.(...run) : openings, stride);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
@@ -2669,6 +2673,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
     jfkPark(g, x, y, terrain);
+    aldenPark(g, x, y, terrain);
+    sacramentoField(g, x, y, terrain);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
@@ -4220,8 +4226,8 @@ function standingHeight(x, y) {
   if (boards !== null) return boards;
   const ground = ride?.trip ? tripGround(x, y) : terrain.elevationAt(x, y);
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
-    : !state.plain && state.districts && district?.terraces?.length
-      ? terraceLift(district.terraces, x, y, ground) : 0);
+    : !state.plain && state.districts
+      ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground), fieldLift(x, y)) : 0);
 }
 let onCampus, costumed = false;
 function syncCostume() {

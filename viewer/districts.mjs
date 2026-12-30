@@ -35,6 +35,8 @@ import * as saintJohn from "./district-st-john.mjs";
 import * as longfellow from "./district-longfellow.mjs";
 import * as skatingClub from "./district-skating-club.mjs";
 import { fences as parkFences, walls as parkWalls } from "./jfk-park.mjs";
+import { fences as aldenFences, walls as aldenWalls } from "./alden-park.mjs";
+import { fences as fieldFences } from "./sacramento-field.mjs";
 import { higherEd } from "./higher-ed/index.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
@@ -215,6 +217,10 @@ export function stationWork(sites, id, kind, path) {
   }
   if (kind?.endsWith("WALL") && sites?.get(5866) === civic.studies[5866] && civic.prisonWall(id, kind, path))
     return true;
+  if (kind?.endsWith("WALL") && sites?.alden && aldenWalls.has(id)) {
+    const wall = aldenWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (kind === "WALL" && civic.courtWalls.has(id) && sites?.get(17483) === civic.studies[17483]) {
     const wall = civic.courtWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
@@ -248,6 +254,8 @@ export function stationWork(sites, id, kind, path) {
   if (sites.common && commonFences.has(id)) fence = commonFences.get(id);
   if (longfellow.fences.has(id) && sites.get(8639)?.lattice) fence = longfellow.fences.get(id);
   if (sites.park && parkFences.has(id)) fence = parkFences.get(id);
+  if (sites.alden && aldenFences.has(id)) fence = aldenFences.get(id);
+  if (sites.field && fieldFences.has(id)) fence = fieldFences.get(id);
   if (churchFences.has(id) && sites.get(8513)?.railFence) fence = churchFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);

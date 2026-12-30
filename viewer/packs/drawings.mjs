@@ -49,3 +49,5 @@ export { aerialRoof } from "../aerial-roof.mjs";
 export { roofLevels } from "../roof-levels.mjs";
 export { bostonSteps } from "../boston.mjs";
 export { neighborSteps } from "../neighbors.mjs";
+export { aldenLift, aldenPark, nearAlden } from "../alden-park.mjs";
+export { fieldLift, nearField, sacramentoField } from "../sacramento-field.mjs";
