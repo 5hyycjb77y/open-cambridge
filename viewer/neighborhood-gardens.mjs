@@ -2,6 +2,22 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Mildred Hamilton Place. Tall clusters flank the recessed
+  // entrances on the west side of the even-numbered row.
+  [4579, {
+    trees: [],
+    shrubs: [
+      [282.640, -5357.445, 4.4, 3.254], [281.961, -5352.598, 4.6, 4.226],
+      [279.298, -5348.967, 4.64, 3.84], [279.236, -5344.673, 4.547, 3.174],
+      [277.397, -5341.225, 3.596, 2.669], [269.005, -5320.960, 4.069, 5.969],
+      [266.637, -5318.929, 4.866, 6.093], [267.652, -5317.004, 3.783, 4.857],
+      [241.397, -5267.461, 3.192, 4.595], [239.919, -5264.920, 3.377, 5.407],
+      [238.935, -5262.399, 3.14, 5.293], [238.003, -5260.024, 3.074, 4.409],
+      [233.288, -5249.820, 3.136, 2.974], [232.336, -5247.456, 3.074, 2.804],
+      [231.186, -5245.147, 3.112, 2.624], [226.183, -5234.374, 3.097, 4.562],
+      [225.186, -5232.101, 3.237, 5.635], [224.307, -5229.664, 2.935, 5.455],
+    ],
+  }],
   // 312 Rindge. Clipped planting in the two beds beside the gable
   // and around the lower wing, between the two paved approaches.
   // The extra crown marks the second of two clusters in the 2021 scan.
