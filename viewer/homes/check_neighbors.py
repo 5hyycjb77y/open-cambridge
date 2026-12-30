@@ -22,6 +22,7 @@ from roof_fit import HERE, models
 
 sys.path.insert(0, str(HERE.parents[1] / "building-models"))
 from walk import PARTS, model
+from walk_details import geometry
 
 
 def projection(points, faces):
@@ -46,9 +47,8 @@ def details(row):
     if not entry:
         return geo.Polygon()
     data = (HERE.parents[1] / f"walk/house-details/{row}.bin").read_bytes()
-    n, m = entry["vertices"], sum(group[2] for group in entry["groups"])
-    points = np.frombuffer(data, "<i2", 3*n).reshape(-1, 3)[:, :2] / index["scale"] + entry["origin"]
-    faces = np.frombuffer(data, "<u4", 3*m, (6*n + 3) // 4 * 4).reshape(-1, 3)
+    vertices, faces = geometry(data, entry)
+    points = vertices[:, :2] / index["scale"] + entry["origin"]
     return projection(points, faces)
 
 

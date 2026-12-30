@@ -45,6 +45,36 @@ const sample = (() => {
   return { data: data.buffer, entry };
 })();
 
+test("compact details preserve the same signed positions, winding, groups and glass on repeated reads", () => {
+  // Fixed output of test_compact_walk_layout. Both arrays need two bytes of padding.
+  const data = new ArrayBuffer(64 + 28), bytes = new Uint8Array(data);
+  bytes.set(Buffer.from("00000000a8005800a00060202000000008005c000000000000fd0002000f00f003030000000700f900000000" +
+    "000101fe0201010101000000ff00000000000000", "hex"));
+  bytes.set(new Uint8Array(sample.data, sample.data.byteLength - 28), 64);
+  const entry = { ...sample.entry, layout: "delta16", bytes: data.byteLength };
+  const expected = readDetail(sample.data, sample.entry);
+  const original = bytes.slice();
+  for (let i = 0; i < 2; i++) {
+    const detail = readDetail(data, entry);
+    assert.deepEqual(detail.shape, expected.shape);
+    assert.deepEqual(detail.panes, expected.panes);
+    assert.deepEqual(detail.groups.map(g => g.faces), expected.groups.map(g => g.faces));
+    assert.ok(detail.groups.every(g => g.indices instanceof Uint16Array));
+    assert.deepEqual(bytes, original);
+  }
+  assert.throws(() => readDetail(data, { ...entry, layout: "other" }), /layout/);
+  assert.throws(() => readDetail(data, { ...entry, vertices: 65537 }), /vertices/);
+  assert.throws(() => readDetail(data, { ...entry, panes: 0 }), /Bad house detail/);
+  assert.throws(() => readDetail(data.slice(0, -1), entry), /Incomplete/);
+  for (const offset of [42, 63]) {
+    const bad = bytes.slice();
+    bad[offset] = 1;
+    assert.throws(() => readDetail(bad.buffer, entry), /padding/);
+  }
+  bytes[44] = entry.vertices;
+  assert.throws(() => readDetail(data, entry), /index/);
+});
+
 test("Every measured house is complete and sits on its packed shape", () => {
   assert.deepEqual(readdirSync(new URL("walk/house-details/", root)).sort(), [...rows.map(([r]) => r + ".bin"), "index.json"].sort());
   for (const [row, entry] of rows) {

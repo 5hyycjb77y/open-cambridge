@@ -346,15 +346,40 @@ export function courtTree(inventory, yards, surveyed) {
   return j => j === i ? fitted : shape(j);
 }
 
+// The compact layout stores x, y and z separately, then corner indices.
+// Each section has a run of low bytes followed by its high bytes. Reset
+// the sum per axis and use 16-bit wraparound, including for negative steps.
+function readDeltas(bytes, offset, target, stride) {
+  const length = target.length;
+  let i = offset;
+  for (let axis = 0; axis < stride; axis++) {
+    let sum = 0;
+    for (let j = axis; j < length; j += stride, i++) {
+      sum = (sum + bytes[i] + (bytes[i + length] << 8)) & 65535;
+      target[j] = sum;
+    }
+  }
+  return target;
+}
+
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
-  const shape = new Int16Array(data, 0, entry.vertices * 3);
-  let at = Math.ceil(shape.byteLength / 4) * 4;
+  const compact = entry.layout === "delta16";
+  if (entry.layout !== undefined && !compact) throw Error("Unknown house detail layout");
+  if (compact && entry.vertices > 65536) throw Error("Too many vertices for delta16");
   const triangles = entry.groups.reduce((n, g) => n + g[2], 0);
-  const corners = new Uint32Array(data, at, triangles * 3);
-  at += corners.byteLength;
+  const bytes = new Uint8Array(data), align = n => Math.ceil(n / 4) * 4;
+  const start = align(entry.vertices * 6);
+  const end = start + triangles * (compact ? 6 : 12);
+  const at = align(end);
+  if (at + entry.panes * 28 !== data.byteLength) throw Error("Bad house detail");
+  for (let i = entry.vertices * 6; i < start; i++) if (bytes[i]) throw Error("Bad house detail padding");
+  for (let i = end; i < at; i++) if (bytes[i]) throw Error("Bad house detail padding");
+  const shape = compact ? readDeltas(bytes, 0, new Int16Array(entry.vertices * 3), 3)
+    : new Int16Array(data, 0, entry.vertices * 3);
+  const corners = compact ? readDeltas(bytes, start, new Uint16Array(triangles * 3), 1)
+    : new Uint32Array(data, start, triangles * 3);
   const glass = new Float32Array(data, at, entry.panes * 7);
-  if (at + glass.byteLength !== data.byteLength) throw Error("Bad house detail");
   const [X, Y] = entry.origin;
   // Keep the indexed source. On a block of measured houses hundreds of
   // thousands of triangles used to retain three separate JS points each.

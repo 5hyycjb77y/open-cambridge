@@ -447,6 +447,25 @@ class Kit(unittest.TestCase):
             pane = walk_details.pane(v, faces, np.zeros(2), normals["end glass"])
             np.testing.assert_allclose(pane, [-3, 3.5, 4, 1, 0, 5, 4])
 
+    def test_compact_walk_layout(self):
+        import walk_details
+        # Same seven vertices and three triangles as the viewer's sample.
+        v = np.array([[0, 0, 0], [0, 20, 0], [0, 20, 9], [0, 0, 9], [-3, 4, .5], [-3, 8, .5], [0, 8, .5]]) * 200
+        f = np.array([0, 1, 2, 0, 2, 3, 4, 5, 6])
+        entry = dict(layout="delta16", vertices=7, groups=[["paint", "", 1], ["wall", "", 2]], panes=0)
+        data = walk_details.align(walk_details.deltas(v.T)) + walk_details.align(walk_details.deltas(f))
+        self.assertEqual(data.hex(), "00000000a8005800a00060202000000008005c000000000000fd0002000f00f003030000000700f900000000"
+                                    "000101fe0201010101000000ff00000000000000")
+        vertices, faces = walk_details.geometry(data, entry)
+        np.testing.assert_array_equal(vertices, v)
+        np.testing.assert_array_equal(faces.ravel(), f)
+        with self.assertRaisesRegex(ValueError, "padding"):
+            walk_details.geometry(data[:-1] + b"\x01", entry)
+        with self.assertRaisesRegex(ValueError, "index"):
+            walk_details.geometry(data[:44] + b"\x07" + data[45:], entry)
+        with self.assertRaisesRegex(ValueError, "layout"):
+            walk_details.geometry(data, dict(entry, layout="other"))
+
     def test_walk_packs_a_model_with_or_without_glass(self):
         import walk_details
         square = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9]], float)
@@ -471,6 +490,16 @@ class Kit(unittest.TestCase):
                 (root / "work/1/parts.pkl").write_bytes(pickle.dumps(dict(colors={"stucco": plaster}, parts=parts)))
                 with patch.multiple(walk_details, HERE=root, ROOT=root):
                     data, entry = walk_details.pack(1)
+                    compact, small = walk_details.pack(1, compact=True)
+                self.assertNotIn("layout", entry)
+                self.assertEqual(small["layout"], "delta16")
+                self.assertLess(len(compact), len(data))
+                for key in ("groups", "origin", "vertices", "panes", "footing", "bbox"):
+                    self.assertEqual(entry[key], small[key])
+                for old, new in zip(walk_details.geometry(data, entry), walk_details.geometry(compact, small)):
+                    np.testing.assert_array_equal(old, new)
+                if entry["panes"]:
+                    self.assertEqual(data[-28*entry["panes"]:], compact[-28*entry["panes"]:])
                 corners = 12 * sum(g[2] for g in entry["groups"])
                 self.assertEqual(len(data), entry["bytes"])
                 self.assertEqual(len(data), -(-entry["vertices"] * 6 // 4) * 4 + corners + 28 * entry["panes"])
@@ -482,6 +511,17 @@ class Kit(unittest.TestCase):
             self.assertEqual(none["groups"], [["wall", build.COLORS["wood"], 2]])
             self.assertEqual((blank, none["groups"]), (data[:-28], one["groups"]))
             self.assertNotIn("siding", one)
+            # A refresh without the flag must keep a compact row compact.
+            out = root / "walk/house-details"
+            with patch.multiple(walk_details, HERE=root, ROOT=root, OUT=out), patch("builtins.print"):
+                walk_details.main(["1"])
+                self.assertEqual((out / "1.bin").read_bytes(), data)
+                walk_details.main(["--compact", "1"])
+                compact = (out / "1.bin").read_bytes()
+                self.assertEqual(walk_details.load()["1"]["layout"], "delta16")
+                self.assertLess(len(compact), len(data))
+                walk_details.main(["1"])
+                self.assertEqual((out / "1.bin").read_bytes(), compact)
             # A larger stucco base can carry the same clapboards as the
             # next house. Only the explicitly retained boards get courses.
             base = ("base", "stucco", None, square, faces)
