@@ -99,7 +99,13 @@ test("the river skyline follows measured wings, leaves both courts open and conf
       colors.add(c.getHex());
       tri.push([x, -y, z]);
       if (tri.length !== 3) return;
-      if (tower) assert.equal(covers(tri, ...court), false);
+      if (tower) {
+        assert.equal(covers(tri, ...court), false);
+        if (c.getHex() === 0xfff8e6 && z < 70) {
+          const xs = tri.map(p => p[0]), ys = tri.map(p => p[1]);
+          assert.ok(Math.max(...xs)-Math.min(...xs) < 5.4 && Math.max(...ys)-Math.min(...ys) < 5.4);
+        }
+      }
       const [a, b, c1] = tri;
       const l = b.map((v, i) => v-a[i]), r = c1.map((v, i) => v-a[i]);
       const dot = [n[0], -n[2], n[1]].reduce((sum, v, i) =>
@@ -177,13 +183,22 @@ test("waterfront trim stays inside each measured height and shares the existing 
     if (row === 5275) assert.ok(paint.has(0x972331) && paint.has(0x9c3935));
     if (row === 16589 || row === 4155) assert.ok(paint.has(0xd47848) && paint.has(0x486077));
     else assert.ok(paint.has(0x334550) && block.layer.includes(layers.slate));
+    let stem = 0;
     // In particular, the faces filling the clock dials and arch heads
     // should have real area all the way to the middle.
     for (let i = 0; i < block.index.length; i += 3) {
       const [a, b, c] = block.index.slice(i, i+3).map(j => 3*j);
+      // Only the face above the courtyard pediment shares this plane.
+      if (row === 5275 && [a, b, c].every(j =>
+        block.xyz[j+1] > 56 && block.xyz[j+1] < 74 &&
+        Math.abs((block.xyz[j]+1072.7)*34.16 - (block.xyz[j+2]-3374.54)*16.45) < .6)) {
+        assert.equal(block.layer[a/3], layers.plain);
+        stem++;
+      }
       const p = block.xyz, u = [0, 1, 2].map(j => p[b+j]-p[a+j]), v = [0, 1, 2].map(j => p[c+j]-p[a+j]);
       assert.ok(u.some((x, k) => Math.abs(x*v[(k+1)%3] - v[k]*u[(k+1)%3]) > 1e-8));
     }
+    if (row === 5275) assert.ok(stem >= 2);
     assert.deepEqual(record, original);
     triangles += block.index.length/3;
   }

@@ -104,7 +104,12 @@ function finish(row, a, b, c, n) {
   if (row === 5275 && low >= 73.5 && Math.hypot(x+1047.1, y+3383.1) < 27)
     return low > 122.5 ? red : ivory;
   if (Math.abs(n[1]) > .27) return slate;
-  if (low > 14 && high-low < 9) return ivory;
+  if (low > 14 && high-low < 9) {
+    // The same short vertical interval also occurs on long gable edges.
+    // Only a narrow dormer front should get the pale surround.
+    const span = (p, q) => Math.hypot(p[0]-q[0], p[1]-q[1]);
+    return low > 25 && high < 65 && Math.max(span(a, b), span(b, c), span(c, a)) < 5.4 ? ivory : brick;
+  }
   if (low > 46) return brick;
   return null;
 }

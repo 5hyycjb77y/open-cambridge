@@ -184,6 +184,14 @@ function dunsterHall(batch, w) {
   }
 }
 
+function dunsterStem(batch, w) {
+  // The exposed brickwork between the courtyard pediment and balustrade
+  // is continuous. Keep the generic dormitory grid off this short face.
+  const { ledge } = pen(batch, w, 1);
+  ledge(0, w.width, w.top-1.44, w.top-.91, .4, shade);
+  ledge(-.6, w.width+.6, w.top-.91, w.top, .9, ivory);
+}
+
 function dunsterPlinth(batch, w) {
   const { plate, ledge } = pen(batch, w, 1);
   ledge(-.6, w.width+.6, w.low, w.low+.65, .84, ivory);
@@ -260,6 +268,9 @@ export function houseWall(row, w) {
   if (row === 5275 && Math.abs(width-75.35) < .04 &&
       Math.hypot(x+1082.04, y+3357.98) < .08 && dy < -.89 && Math.abs(top-45.98) < .1)
     return { draw: dunsterHall };
+  if (row === 5275 && Math.abs(width-37.91) < .04 && Math.abs(top-73.85) < .04 &&
+      Math.hypot(x+1072.7, y+3374.54) < .08 && dy < -.89)
+    return { draw: dunsterStem };
   if (row === 5275 && Math.abs(top-78.75) < .04 &&
       Math.abs(width-28.79) < .04 && dy < -.89)
     return { draw: dunsterPlinth, paint: ivory };
