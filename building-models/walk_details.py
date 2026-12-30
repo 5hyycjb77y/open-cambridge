@@ -2,6 +2,7 @@
 """Pack the measured windows, doors, porches and trim of chosen houses for Walk. No AI, no downloads.
 
   python building-models/walk_details.py 10683 [more rows]   packs or refreshes these rows from their work folders
+  python building-models/walk_details.py --compact ROW...   opts these rows into lossless 16-bit deltas
   python building-models/walk_details.py --check             compares the packed rows with their saved specs, offline
 
 walk.py packs the plain shape of every saved building, and Walk adds its own openings. Rows packed here are drawn close up
@@ -10,6 +11,11 @@ from the finished model instead. Choose houses whose openings were measured from
 Each file holds triangles (vertices as int16 at SCALE to the foot from the origin in index.json, then uint32 corners) and
 panes of glass (float32: x, y, bottom, outward normal x and y, width, height). A model
 with only blank walls has no panes. index.json lists the groups in triangle order.
+Optional delta16 files keep the same coordinates, triangle order and glass.
+They store consecutive differences for x, y, z and corner indices, starting
+at zero for each run, modulo 65536. The three coordinate runs together
+and the corner run each store all low bytes then all high bytes. Both
+sections end on a four-byte boundary for the following typed array.
 `footing` colors the wall that Walk extends below the model on a sloping lot.
 `siding` names the timber color when the clapboards share a house
 with a larger brick or stucco section.
@@ -119,12 +125,53 @@ def montgomery_grade(name, vertices):
     return v
 
 
-def pack(row):
+def deltas(values):
+    """Separate the high bytes so runs of small differences compress well."""
+    d = np.diff(values, axis=-1, prepend=0).astype("<u2", order="C")
+    return d.view(np.uint8).reshape(-1, 2).T.tobytes()
+
+
+def align(data):
+    return data + bytes(-len(data) % 4)
+
+
+def geometry(data, entry):
+    """Read either layout for offline checks and neighboring building footprints."""
+    n = entry["vertices"]
+    count = 3 * sum(g[2] for g in entry["groups"])
+    start = (6 * n + 3) // 4 * 4
+    compact = entry.get("layout") == "delta16"
+    if "layout" in entry and not compact:
+        raise ValueError("Unknown house detail layout")
+    end = start + count * (2 if compact else 4)
+    glass = (end + 3) // 4 * 4
+    if glass + 28 * entry["panes"] != len(data) or any(data[6*n:start]) or any(data[end:glass]):
+        raise ValueError("Bad house detail length or padding")
+    if compact:
+        if n > 65536:
+            raise ValueError("Too many vertices for delta16")
+
+        def decode(offset, size):
+            lo, hi = np.frombuffer(data, np.uint8, 2 * size, offset).reshape(2, size)
+            return lo + (hi.astype(np.uint16) << 8)
+
+        v = np.cumsum(decode(0, 3*n).reshape(3, n), axis=1, dtype=np.int16).T
+        f = np.cumsum(decode(start, count), dtype=np.uint16)
+    else:
+        v = np.frombuffer(data, "<i2", 3*n).reshape(n, 3)
+        f = np.frombuffer(data, "<u4", count, start)
+    if f.size and int(f.max()) >= n:
+        raise ValueError("Bad house detail index")
+    return v, f.reshape(-1, 3)
+
+
+def pack(row, compact=False):
     saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
     digest = made.digest(json.dumps(saved["spec"], sort_keys=True).encode())
     if made.load(d / "made.json").get("spec") != digest:
         sys.exit(f"Rebuild {row} with model.py rebuild first. Its work folder does not hold the saved model.")
-    built = pickle.load(open(d / "parts.pkl", "rb"))
+    with (d / "parts.pkl").open("rb") as stream:
+        built = pickle.load(stream)
     look = json.loads((ROOT / "walk/house-models/index.json").read_text())["rows"].get(str(row))
     if not look:
         sys.exit(f"Walk does not draw row {row} from a saved model. Run walk.py first.")
@@ -172,14 +219,21 @@ def pack(row):
     g = np.array(panes, float).reshape(-1, 7)  # a photo can show only blank walls
     # Keep the panes in the local frame too. City coordinates lose precision as float32.
     g[:, :2] -= middle
-    shape = v.astype("<i2").tobytes()
-    data = shape + bytes(-len(shape) % 4) + f.astype("<u4").tobytes() + g.astype("<f4").tobytes()
+    if compact:
+        if len(v) > 65536:
+            sys.exit(f"Row {row} has too many vertices for delta16.")
+        shape, indices = deltas(v.T), deltas(f)
+    else:
+        shape, indices = v.astype("<i2").tobytes(), f.astype("<u4").tobytes()
+    data = align(shape) + align(indices) + g.astype("<f4").tobytes()
     box = v / SCALE + [*middle, 0]
     entry = dict(id=saved["building_id"], spec=fingerprint(row), file=f"{row}.bin?v={made.digest(data)}", bytes=len(data),
                  origin=[round(float(c), 3) for c in middle], bbox=[round(float(c), 1) for c in (*box[:, :2].min(0), *box[:, :2].max(0))],
                  vertices=len(v), panes=len(g), footing=color["stone"], groups=listed)
     if siding:
         entry["siding"] = color["wood"]
+    if compact:
+        entry["layout"] = "delta16"
     return data, entry
 
 
@@ -200,18 +254,29 @@ def check():
             sys.exit(f"The saved model of row {row} changed. Run python building-models/walk_details.py {row}.")
         if len(data) != e["bytes"] or made.digest(data) != e["file"].split("=")[1]:
             sys.exit(f"{row}.bin does not match its index entry.")
+        try:
+            geometry(data, e)
+        except ValueError as exc:
+            sys.exit(f"{row}.bin: {exc}")
     print(f"{len(rows)} houses with measured openings")
 
 
 def main(args):
     if args == ["--check"]:
         return check()
+    compact = args[:1] == ["--compact"]
+    if compact:
+        args = args[1:]
     if not args or not all(a.isdigit() for a in args):
         sys.exit(__doc__)
     rows = load()
     OUT.mkdir(exist_ok=True)
     for row in args:
-        data, rows[row] = pack(int(row))
+        # An ordinary refresh preserves each existing file's layout.
+        layout = rows.get(row, {}).get("layout")
+        if layout not in (None, "delta16"):
+            sys.exit(f"Unknown house detail layout for row {row}.")
+        data, rows[row] = pack(int(row), compact=compact or layout == "delta16")
         (OUT / f"{row}.bin").write_bytes(data)
         print(row, f"{len(data) / 1024:.0f} KB, {sum(g[2] for g in rows[row]['groups'])} triangles, {rows[row]['panes']} panes")
     text = "{\n" + f'"scale": {SCALE},\n"rows": {{\n' + ",\n".join(f'"{r}": {json.dumps(rows[r])}' for r in sorted(rows, key=int)) + "\n}\n}\n"
