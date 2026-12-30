@@ -7,7 +7,8 @@ Use only trusted local work folders. One row at a time. No edits to Walk,
 saved records or coverage. Each JSON line is a review request or a hold.
 When present, preview.overlaps indexes panes from zero in the delivered order.
 Coincident glass is a hold. Check offset pairs against the photo and the wall
-before deciding whether a second layer belongs there.
+before deciding whether a second layer belongs there. preview.sealed names panes
+inside closed wall cavities in the rebuilt model.
 """
 
 import argparse
@@ -18,6 +19,7 @@ import hashlib
 import io
 import json
 import os
+import pickle
 from pathlib import Path
 import re
 import struct
@@ -119,6 +121,49 @@ def pane_overlaps(data, count):
     return conflicts
 
 
+def sealed_glass(parts):
+    """Find panes in window cuts that never reached the outside of a wall."""
+    import numpy as np
+    import trimesh
+    from manifold3d import Error, Manifold, Mesh
+
+    def solid(v, f):
+        body = Manifold(Mesh(vert_properties=np.ascontiguousarray(v, dtype=np.float32),
+                             tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
+        if body.status() != Error.NoError:
+            raise ValueError("Could not check glass inside a sealed cut.")
+        return body
+
+    panes = [(n, v, f) for n, m, _, v, f in parts["parts"] if m == "glass"]
+    if not panes:
+        return []
+    hits = []
+    for name, _, _, v, f in parts["parts"]:
+        if name not in parts["walls"] and name.rpartition(" on ")[0] not in parts["walls"]:
+            continue
+        # A recess joins the exterior shell. A sealed cut has a separate
+        # inward-facing boundary, even if the whole wall is watertight.
+        wall = trimesh.Trimesh(v, f, process=False)
+        for shell in wall.split(only_watertight=False, repair=False):
+            if not shell.is_watertight or not shell.is_winding_consistent or shell.volume >= 0:
+                continue
+            low, high = shell.bounds
+            pocket = solid(shell.vertices, shell.faces[:, ::-1])
+            for pane, vertices, faces in panes:
+                if (vertices.min(axis=0) >= high).any() or (vertices.max(axis=0) <= low).any():
+                    continue
+                glass = solid(vertices, faces)
+                shared = glass ^ pocket
+                if shared.status() != Error.NoError or glass.volume() <= 0:
+                    raise ValueError(f"Could not check {pane} against {name}.")
+                # Allow for the back of the pane meeting the reveal. A
+                # majority inside a sealed pocket needs individual review.
+                fraction = shared.volume() / glass.volume()
+                if fraction > .5:
+                    hits.append(dict(wall=name, pane=pane, fraction=round(fraction, 3)))
+    return hits
+
+
 def rebuild(row, path, d, record, facts, fit_grid=False):
     from shorthand import expand
     import walk_details
@@ -160,6 +205,11 @@ def rebuild(row, path, d, record, facts, fit_grid=False):
         else:
             sizes = dict(bytes=len(data), gzip=len(gzip.compress(data, compresslevel=6, mtime=0)),
                          triangles=sum(g[2] for g in entry["groups"]), panes=entry["panes"], file=entry["file"])
+            with (d / "parts.pkl").open("rb") as stream:
+                sealed = sealed_glass(pickle.load(stream))
+            if sealed:
+                sizes["sealed"] = sealed
+                reasons.append("glass inside a sealed wall cavity")
             overlaps = pane_overlaps(data, entry["panes"])
             if overlaps:
                 sizes["overlaps"] = overlaps
