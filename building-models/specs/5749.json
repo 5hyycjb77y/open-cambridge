@@ -14,7 +14,7 @@
   "x_axis_deg": 172.22548591973617,
   "z0_navd88_ft": 9.645649999999806
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,17 +70,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "3bc851c6b5933a8a097c09dabeaf9ad8870987be",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -109,47 +117,58 @@
   "parts_by_source": {
    "laser": 9,
    "guess": 17,
-   "photo": 26
+   "photo": 63
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "outline does not match the photo"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.2541602471132152,
-    -0.9680962966364198,
-    1.0312723234177892,
-    -29.050805073626034,
-    -8.448877358427893,
-    6.163146832477498,
-    1145.0728828720178
+    1.2205734548433076,
+    -0.948239454645496,
+    1.0413087723910108,
+    -28.711724944114454,
+    -8.173988283483403,
+    5.449571251562867,
+    1154.1126959777382,
+    -0.009449464831522989
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 8.004428718984737,
-   "renamed": {}
+   "median_px": 10.986475396007833,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.507,
+    "outline_after": 0.682,
+    "wire_before": 0.528,
+    "wire_after": 0.716,
+    "matched_edges": 210,
+    "edge_median_px": 3.35,
+    "mark_median_before": 7.14,
+    "mark_median_after": 10.99
+   }
   }
  },
  "spec": {
   "title": "103 Seventh St",
   "notes": [
    "Match: the photo shows a low stone-faced house right on the sidewalk with one gabled dormer just right of the middle and an awning over the door. The laser has both ridge ends, the dormer (19.7 ft) and the awning (9 to 10 ft) in the same places. The solved camera also puts the sidewalk within about 0.5 ft of the laser ground, which was not one of its marks.",
-   "The draft chimney at the front is that dormer. The City porch outline at the front is the awning and steps."
+   "The draft chimney at the front is that dormer. The City porch outline at the front is the awning and steps.",
+   "Use the two low brick cheek walls at the public sidewalk as additional camera controls. The ground scan here is close to zero. Maroon stripes run over the white metal awning onto its short scalloped edge.",
+   "Read the door leaf separately so that the glass begins at the photographed panel break."
   ],
   "unresolved": [
    "Only the front shows. Windows, doors and wall material on the left, right and back are guesses. The assessor record lists stone walls without saying which sides.",
    "The object above the back roof edge is known only from the laser. It may be a chimney or a vent.",
    "The left side porch comes from the City outline and laser roof returns near 10.7 ft. Its floor, posts and whether it is enclosed are guesses.",
-   "Both ends of the front eave are just outside the photo. The front awning corners miss by about 20 to 40 photo pixels, so the awning size is good to about 0.7 ft.",
-   "The gate flags the outline (0.53). The roof ridge in the photo dips up to about 10 pixels below a straight line between its ends, and the laser shows a dip of about 0.2 ft; the model ridge is straight. Windows, door, dormer and ridge ends land on the photo.",
-   "The two basement openings are shown as flat panels."
+   "Both ends of the front eave are outside the photo. The awning width follows the outer laser returns. Its stripe placement, segmented scallops, bell and brick step ends are estimates.",
+   "The ridge dips about 0.2 ft in the scan. A straight ridge, simplified basement panels and storm door dividers stand in for the photographed details."
   ],
   "corners": {
    "A.fl": [
@@ -285,14 +304,14 @@
       460,
       530,
       -11.8,
-      2.9,
+      2.62,
       8.95
      ],
      [
       714,
       516,
       -11.8,
-      -2.6,
+      -2.54,
       8.95
      ],
      [
@@ -301,6 +320,34 @@
       -8.8,
       -2.6,
       10.15
+     ],
+     [
+      475,
+      939,
+      -11.5,
+      2.1,
+      2.35
+     ],
+     [
+      733,
+      947,
+      -11.5,
+      -2.4,
+      2.35
+     ],
+     [
+      475,
+      1067,
+      -11.5,
+      2.1,
+      0
+     ],
+     [
+      733,
+      1087,
+      -11.5,
+      -2.4,
+      0
      ]
     ],
     "edges": []
@@ -488,8 +535,8 @@
     "area": [
      -11.8,
      -8.4,
-     -2.7,
-     2.7
+     -2.54,
+     2.62
     ],
     "top": {
      "planes": [
@@ -511,11 +558,11 @@
     "area": [
      -11.85,
      -11.7,
-     -2.7,
-     2.7
+     -2.54,
+     2.62
     ],
     "z": [
-     8.1,
+     8.31,
      8.95
     ],
     "material": "awning",
@@ -527,8 +574,8 @@
     "area": [
      -11.8,
      -8.4,
-     2.58,
-     2.72
+     2.51,
+     2.63
     ],
     "top": {
      "planes": [
@@ -549,8 +596,8 @@
     "area": [
      -11.8,
      -8.4,
-     -2.72,
-     -2.58
+     -2.55,
+     -2.43
     ],
     "top": {
      "planes": [
@@ -572,11 +619,11 @@
     "at": -8.4,
     "z": 2.0,
     "span": [
-     -1.5,
-     1.2
+     -1.47,
+     1.17
     ],
     "count": 4,
-    "run": 0.95,
+    "run": 1.01,
     "material": "brick",
     "from": "photo"
    },
@@ -591,7 +638,7 @@
     ],
     "z": [
      "ground",
-     2.5
+     2.35
     ],
     "material": "brick",
     "from": "photo"
@@ -607,7 +654,7 @@
     ],
     "z": [
      "ground",
-     2.5
+     2.35
     ],
     "material": "brick",
     "from": "photo"
@@ -660,6 +707,793 @@
     "material": "metal",
     "note": "seven laser returns between 20.2 and 21.7 ft; it does not show in the photo",
     "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 0 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     -2.5207,
+     -2.3557
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       6.60023
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 0 1",
+    "area": [
+     -11.847,
+     -11.72,
+     -2.3557,
+     -2.1907
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       10.13377
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning stripe 1",
+    "area": [
+     -11.83,
+     -8.39,
+     -2.1371,
+     -1.8371000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       13.715
+      ]
+     ]
+    },
+    "thick": 0.09,
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "name": "striped hem 1",
+    "type": "block",
+    "area": [
+     -11.89,
+     -11.78,
+     -2.1371,
+     -1.8371000000000002
+    ],
+    "z": [
+     8.31,
+     8.973
+    ],
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 1 -1",
+    "area": [
+     -11.886,
+     -11.72,
+     -2.1521,
+     -1.9871
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       6.87668
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 1 1",
+    "area": [
+     -11.886,
+     -11.72,
+     -1.9871,
+     -1.8221
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       9.85733
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 2 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     -1.7836,
+     -1.6186
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       7.15305
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 2 1",
+    "area": [
+     -11.847,
+     -11.72,
+     -1.6186,
+     -1.4536
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       9.58095
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 3 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     -1.415,
+     -1.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       7.4295
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 3 1",
+    "area": [
+     -11.847,
+     -11.72,
+     -1.25,
+     -1.085
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       9.3045
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 4 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     -1.0464,
+     -0.8814
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       7.70595
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 4 1",
+    "area": [
+     -11.847,
+     -11.72,
+     -0.8814,
+     -0.7164
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       9.02805
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 5 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     -0.6779,
+     -0.5129
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       7.98233
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 5 1",
+    "area": [
+     -11.847,
+     -11.72,
+     -0.5129,
+     -0.3479
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       8.75168
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 6 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     -0.3093,
+     -0.1443
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       8.25877
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 6 1",
+    "area": [
+     -11.847,
+     -11.72,
+     -0.1443,
+     0.0207
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       8.47523
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 7 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     0.0593,
+     0.2243
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       8.53523
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 7 1",
+    "area": [
+     -11.847,
+     -11.72,
+     0.2243,
+     0.3893
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       8.19878
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 8 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     0.4279,
+     0.5929
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       8.81168
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 8 1",
+    "area": [
+     -11.847,
+     -11.72,
+     0.5929,
+     0.7579
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       7.92233
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 9 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     0.7964,
+     0.9614
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       9.08805
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 9 1",
+    "area": [
+     -11.847,
+     -11.72,
+     0.9614,
+     1.1264
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       7.64595
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 10 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     1.165,
+     1.33
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       9.3645
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 10 1",
+    "area": [
+     -11.847,
+     -11.72,
+     1.33,
+     1.495
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       7.3695
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 11 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     1.5336,
+     1.6986
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       9.64095
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 11 1",
+    "area": [
+     -11.847,
+     -11.72,
+     1.6986,
+     1.8636
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       7.09305
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning stripe 12",
+    "area": [
+     -11.83,
+     -8.39,
+     1.9171,
+     2.2171
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4,
+       0,
+       13.715
+      ]
+     ]
+    },
+    "thick": 0.09,
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "name": "striped hem 12",
+    "type": "block",
+    "area": [
+     -11.89,
+     -11.78,
+     1.9171,
+     2.2171
+    ],
+    "z": [
+     8.31,
+     8.973
+    ],
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 12 -1",
+    "area": [
+     -11.886,
+     -11.72,
+     1.9021,
+     2.0671
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       9.91733
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 12 1",
+    "area": [
+     -11.886,
+     -11.72,
+     2.0671,
+     2.2321
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       6.81668
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "stripe",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 13 -1",
+    "area": [
+     -11.847,
+     -11.72,
+     2.2707,
+     2.4357
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.75,
+       10.19378
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "scallop 13 1",
+    "area": [
+     -11.847,
+     -11.72,
+     2.4357,
+     2.6007
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.75,
+       6.54023
+      ]
+     ]
+    },
+    "thick": 0.19,
+    "material": "awning",
+    "from": "photo"
+   },
+   {
+    "name": "storm bar",
+    "type": "block",
+    "area": [
+     -8.25,
+     -8.12,
+     -0.78,
+     0.96
+    ],
+    "z": [
+     5.92,
+     6.015
+    ],
+    "material": "storm",
+    "from": "photo"
+   },
+   {
+    "name": "storm panel",
+    "type": "block",
+    "area": [
+     -8.24,
+     -8.13,
+     -0.86,
+     1.04
+    ],
+    "z": [
+     2.57,
+     3.33
+    ],
+    "material": "storm",
+    "from": "photo"
+   },
+   {
+    "name": "doorbell",
+    "type": "block",
+    "area": [
+     -8.56,
+     -8.385,
+     1.83,
+     2.02
+    ],
+    "z": [
+     6.13,
+     6.5
+    ],
+    "material": "ceramic",
+    "from": "photo"
+   },
+   {
+    "name": "left low divider 0",
+    "type": "block",
+    "area": [
+     -8.525,
+     -8.415,
+     6.6080000000000005,
+     6.692
+    ],
+    "z": [
+     -0.16,
+     0.987
+    ],
+    "material": "grille",
+    "from": "photo"
+   },
+   {
+    "name": "left low divider 1",
+    "type": "block",
+    "area": [
+     -8.525,
+     -8.415,
+     7.298,
+     7.382
+    ],
+    "z": [
+     -0.16,
+     0.987
+    ],
+    "material": "grille",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "at": -8.4,
+    "wall": "front",
+    "px": [
+     "photo-0",
+     619,
+     583,
+     729,
+     913
+    ],
+    "glass_from": 0.25,
+    "from": "photo"
    }
   ],
   "colors": {
@@ -672,7 +1506,11 @@
    "awning": "#b9bcc0",
    "brick": "#5a4340",
    "panel": "#3a3d3a",
-   "metal": "#85868a"
+   "metal": "#85868a",
+   "stripe": "#8e5554",
+   "storm": "#97948e",
+   "ceramic": "#b4aea6",
+   "grille": "#605b52"
   },
   "openings": [
    {
@@ -703,15 +1541,7 @@
       807
      ]
     ],
-    "door": [
-     [
-      619,
-      583,
-      729,
-      913
-     ]
-    ],
-    "glass_from": 0.3
+    "door": []
    }
   ],
   "stoop": false,

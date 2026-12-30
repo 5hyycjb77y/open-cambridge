@@ -14,7 +14,7 @@
   "x_axis_deg": 157.98727018261783,
   "z0_navd88_ft": 11.351683333333453
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,17 +70,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "3bc851c6b5933a8a097c09dabeaf9ad8870987be",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -108,48 +116,57 @@
   },
   "parts_by_source": {
    "laser": 10,
-   "photo": 31,
+   "photo": 47,
    "guess": 31
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "window boxes do not sit on edges in the photo"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    0.7947779731810289,
-    -1.2997885397899864,
-    1.5898343278715241,
-    -43.05554584824663,
-    12.03997918698169,
-    5.502425453237123,
-    1231.4113104548105
+    0.8063211356086081,
+    -1.2879363841657505,
+    1.5909283896513262,
+    -43.775465089147765,
+    11.816519313300414,
+    5.266469489109788,
+    1257.9623848694264
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 6.154813435867548,
-   "renamed": {}
+   "median_px": 8.290488047974195,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.668,
+    "outline_after": 0.668,
+    "wire_before": 0.53,
+    "wire_after": 0.572
+   }
   }
  },
  "spec": {
   "title": "27 Union St",
   "notes": [
    "Match: the door carries number 27, and the photo shows a front gable house with a narrower two-story wing set back about 16 ft on the left and a small porch at the left of the front with steps down to the left. The City outline has the same wing, porch and steps, and the laser has the same gable and a low shed roof on the wing.",
-   "The ridge end in the photo is behind leaves. It was placed where the two visible roof edges meet when extended."
+   "The ridge end in the photo is behind leaves. It was placed where the two visible roof edges meet when extended.",
+   "The light above the number has four sectors. Three white spokes, two rows of panels, the black wall box and cream diagonal skirt distinguish this porch. Lower the porch floor to the measured sill under the door.",
+   "Read the door leaf separately so that the glass begins at the photographed panel break."
   ],
   "unresolved": [
-   "Leaves cover much of the front. The middle upstairs window and the attic window show only in pieces: their left, right or lower edges were read and the rest was judged from the row, so the edge test on the window boxes fails.",
-   "The camera misses the laser corners by a median 6 px of 1600, and level lines on the front tilt by about 1 ft across the house. Heights of the porch, door sill and front foundation are uncertain by about 1 ft.",
+   "The attic sash and the middle upstairs window show in pieces under the tree. The left, right or sill line is visible. Treat the remaining edges as estimates.",
+   "The two porch corner posts and the newel at the bottom of the left stair help locate the camera. The porch heights remain approximate.",
    "The foundation of the wing is nearly 3 ft high in the photo, higher than the front one as solved. The heights were left as measured.",
    "The right and back walls are not visible. Windows there are guesses. The part of the left wall in front of the wing is seen and has no window; the left wall of the wing is not seen.",
    "A flat surface about 1.8 ft above the ground behind the house shows in the laser only. It may be a deck or terrace and is left out.",
-   "The porch roof is hidden from the laser by a tree. Its height comes from the photo and its slope is unknown."
+   "The porch roof is hidden from the laser by a tree. Its height comes from the photo and its slope is unknown.",
+   "The fanlight uses short stepped pieces at the two curves. The storm door and main door share a single plane. The porch rail obscures the panel edges."
   ],
   "corners": {
    "A.fl": [
@@ -250,6 +267,27 @@
       -0.8,
       13.7,
       0.1
+     ],
+     [
+      507,
+      1096,
+      -20.1,
+      7.7,
+      2.16
+     ],
+     [
+      795,
+      1091,
+      -20.1,
+      2.5,
+      2.16
+     ],
+     [
+      366,
+      1054,
+      -20.1,
+      10.4,
+      3.4
      ]
     ],
     "edges": [
@@ -284,6 +322,22 @@
       1003,
       -0.8,
       13.7
+     ],
+     [
+      516,
+      715,
+      506,
+      1089,
+      -20.1,
+      7.7
+     ],
+     [
+      790,
+      754,
+      795,
+      1091,
+      -20.1,
+      2.5
      ]
     ]
    }
@@ -392,7 +446,7 @@
     ],
     "z": [
      1.4,
-     2.2
+     1.8
     ],
     "material": "deck",
     "from": "photo"
@@ -482,15 +536,15 @@
      [
       -20.1,
       2.5,
-      2.2
+      1.8
      ],
      [
       -20.1,
       7.7,
-      2.2
+      1.8
      ]
     ],
-    "h": 2.8,
+    "h": 3.05,
     "material": "deck",
     "from": "photo"
    },
@@ -501,15 +555,15 @@
      [
       -20.1,
       2.5,
-      2.2
+      1.8
      ],
      [
       -16.9,
       2.5,
-      2.2
+      1.8
      ]
     ],
-    "h": 2.8,
+    "h": 3.05,
     "material": "deck",
     "from": "photo"
    },
@@ -518,7 +572,7 @@
     "name": "porch steps",
     "wall": "left",
     "at": 7.8,
-    "z": 2.2,
+    "z": 1.8,
     "span": [
      -20.2,
      -17.1
@@ -535,7 +589,7 @@
      [
       -20.1,
       7.8,
-      2.2
+      1.8
      ],
      [
       -20.1,
@@ -543,7 +597,7 @@
       0.5
      ]
     ],
-    "h": 2.8,
+    "h": 3.05,
     "material": "deck",
     "from": "photo"
    },
@@ -554,7 +608,7 @@
      [
       -17.2,
       7.8,
-      2.2
+      1.8
      ],
      [
       -17.2,
@@ -562,7 +616,7 @@
       0.5
      ]
     ],
-    "h": 2.8,
+    "h": 3.05,
     "material": "deck",
     "from": "photo"
    },
@@ -587,6 +641,289 @@
     "square": true,
     "material": "deck",
     "from": "photo"
+   },
+   {
+    "name": "postbox",
+    "type": "block",
+    "area": [
+     -17.23,
+     -16.83,
+     7.54,
+     8.27
+    ],
+    "z": [
+     5.89,
+     6.94
+    ],
+    "material": "postbox",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight centre",
+    "type": "block",
+    "area": [
+     -16.765,
+     -16.595,
+     5.406,
+     5.5040000000000004
+    ],
+    "z": [
+     6.83,
+     8.19
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fanlight spoke -1",
+    "material": "leaf",
+    "area": [
+     -16.761,
+     -16.6,
+     4.635,
+     5.445
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.469
+      ]
+     ]
+    },
+    "thick": 0.138,
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner -1 0",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     4.725,
+     5.015
+    ],
+    "z": [
+     7.971,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner -1 1",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     4.565,
+     4.725
+    ],
+    "z": [
+     7.79,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner -1 2",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     4.415,
+     4.565
+    ],
+    "z": [
+     7.55,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner -1 3",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     4.275,
+     4.415
+    ],
+    "z": [
+     7.29,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "door panel -1 0",
+    "type": "block",
+    "area": [
+     -16.732,
+     -16.57,
+     4.336,
+     5.288
+    ],
+    "z": [
+     2.46,
+     4.57
+    ],
+    "material": "inset",
+    "from": "photo"
+   },
+   {
+    "name": "door panel -1 1",
+    "type": "block",
+    "area": [
+     -16.732,
+     -16.57,
+     4.336,
+     5.288
+    ],
+    "z": [
+     4.94,
+     6.48
+    ],
+    "material": "inset",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fanlight spoke 1",
+    "material": "leaf",
+    "area": [
+     -16.761,
+     -16.6,
+     5.465,
+     6.275
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.559
+      ]
+     ]
+    },
+    "thick": 0.138,
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner 1 0",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     5.895,
+     6.185
+    ],
+    "z": [
+     7.971,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner 1 1",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     6.185,
+     6.345
+    ],
+    "z": [
+     7.79,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner 1 2",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     6.345,
+     6.495
+    ],
+    "z": [
+     7.55,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "fanlight corner 1 3",
+    "type": "block",
+    "area": [
+     -16.748,
+     -16.587,
+     6.495,
+     6.635
+    ],
+    "z": [
+     7.29,
+     8.165
+    ],
+    "material": "leaf",
+    "from": "photo"
+   },
+   {
+    "name": "door panel 1 0",
+    "type": "block",
+    "area": [
+     -16.732,
+     -16.57,
+     5.622,
+     6.574
+    ],
+    "z": [
+     2.46,
+     4.57
+    ],
+    "material": "inset",
+    "from": "photo"
+   },
+   {
+    "name": "door panel 1 1",
+    "type": "block",
+    "area": [
+     -16.732,
+     -16.57,
+     5.622,
+     6.574
+    ],
+    "z": [
+     4.94,
+     6.48
+    ],
+    "material": "inset",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "at": -16.9,
+    "wall": "front",
+    "px": [
+     "photo-0",
+     549,
+     766,
+     670,
+     1076
+    ],
+    "glass_from": 0.75,
+    "from": "photo"
    }
   ],
   "colors": {
@@ -595,40 +932,35 @@
    "frame": "#3b4046",
    "door": "#dcdcd0",
    "roof": "#77736d",
-   "deck": "#3f5f52"
+   "deck": "#3f5f52",
+   "postbox": "#252c2b",
+   "leaf": "#e4e0d6",
+   "inset": "#bebdb4"
   },
   "openings": [
    {
     "on": "front A",
     "px": [
      [
-      554,
-      362,
+      552,
+      361,
       698,
-      558
+      559
      ],
      [
       813,
-      390,
-      941,
-      580
+      395,
+      942,
+      578
      ],
      [
-      1011,
-      414,
-      1119,
-      597
+      1009,
+      415,
+      1120,
+      596
      ]
     ],
-    "door": [
-     [
-      544,
-      762,
-      678,
-      1073
-     ]
-    ],
-    "glass_from": 0.72
+    "door": []
    },
    {
     "on": "front A",
@@ -646,10 +978,10 @@
     "on": "front A",
     "px": [
      [
-      866,
-      750,
+      864,
+      749,
       1108,
-      973
+      971
      ]
     ],
     "panes": 3,

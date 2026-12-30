@@ -14,7 +14,7 @@
   "x_axis_deg": -23.26707729424485,
   "z0_navd88_ft": 11.089216666666651
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -66,11 +66,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "commit": "3bc851c6b5933a8a097c09dabeaf9ad8870987be",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -83,6 +83,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -112,33 +118,43 @@
   },
   "parts_by_source": {
    "laser": 24,
-   "photo": 91,
-   "guess": 162
+   "photo": 88,
+   "guess": 171
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "0 openings off the wall, 7 an odd size"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.1464891740127514,
-    -0.745736632548544,
-    1.056327184708091,
-    -57.85142737144206,
-    -15.752500603339223,
-    6.342501932161986,
-    1272.6234593709576
+    1.1638561946029387,
+    -0.7518326422796909,
+    1.053722082163032,
+    -55.74736480105841,
+    -15.168399360247095,
+    7.633588993777519,
+    1191.9483131084999,
+    0.00024070864610741587
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 7.922655219032573,
-   "renamed": {}
+   "median_px": 8.848999216347705,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.781,
+    "outline_after": 0.817,
+    "wire_before": 0.639,
+    "wire_after": 0.687,
+    "matched_edges": 332,
+    "edge_median_px": 3.73,
+    "mark_median_before": 7.93,
+    "mark_median_after": 8.85
+   }
   }
  },
  "spec": {
@@ -146,15 +162,17 @@
   "notes": [
    "Match: the doors read 238, 234 and 232. The City address list gives 232, 234, 236 and 238 Elm St to building 391-17, this row. The outline has the same two slanted bays on the front. The buildings on either side look alike but carry other numbers.",
    "The entry is recessed about 3.3 ft behind the front. The two outer pairs of doors share it, with a wall between the pairs.",
-   "The photo is undated. The City file has the same photo in its 2019 and 2021 sets."
+   "The photo is undated. The City file has the same photo in its 2019 and 2021 sets.",
+   "Use the City bay edges as the three visible sloping wall planes. Keep the four doors and their transoms behind the central divider. The white casing sits outside the dark sashes.",
+   "The upper and lower posts land on the first and last treads of the exposed steps. The two rails and two shallow thresholds follow the visible ends. The far right end under foliage is approximate."
   ],
   "unresolved": [
    "The left, right and back walls are not in the photo. Their windows, the wall color there and the two rear projections (outline and height from the City map and laser) are otherwise unseen, so their windows are guesses.",
    "The left side of the left bay is hidden. Its windows are repeated from the photographed ones and are guesses.",
    "Doors 236 and 232 are partly hidden by the posts. Their widths are given in feet, from the parts that show and the other two doors.",
-   "The gate calls the windows on the slanted sides of the right bay an odd size because it measures them as if they faced the street. They are built on the slanted sides.",
+   "The sharp angle narrows the sash outlines on the bay walls. Read each on its own slope. The trim under the cables and the outer edge of the right bay remain approximate.",
    "The steps are partly hidden by a fence and a bush, so their number and right end are guesses. The rear steps mapped by the City are left out.",
-   "The seventh opening the gate calls an odd size is the glass strip over door 234. It is wide and low in the photo too."
+   "The short glass lights over the doors have separate horizontal frames. Preserve the photographed proportions even where they are below ordinary window height."
   ],
   "corners": {
    "A.fl": [
@@ -402,7 +420,7 @@
    },
    {
     "type": "mass",
-    "name": "bay L",
+    "name": "street bay L",
     "area": [
      [
       -23.3,
@@ -437,7 +455,7 @@
    },
    {
     "type": "mass",
-    "name": "bay R",
+    "name": "street bay R",
     "area": [
      [
       -23.3,
@@ -674,6 +692,336 @@
     "style": "casement",
     "trim": "none",
     "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay R left sash 1",
+    "px": [
+     "photo-0",
+     1078,
+     114,
+     1123,
+     289
+    ],
+    "turn": [
+     -24.65,
+     -11.4,
+     -34.9920202
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay R left sash 2",
+    "px": [
+     "photo-0",
+     1083,
+     431,
+     1135,
+     622
+    ],
+    "turn": [
+     -24.65,
+     -11.4,
+     -34.9920202
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay R left sash 3",
+    "px": [
+     "photo-0",
+     1092,
+     798,
+     1141,
+     1031
+    ],
+    "turn": [
+     -24.65,
+     -11.4,
+     -34.9920202
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay R right sash 1",
+    "px": [
+     "photo-0",
+     1403,
+     55,
+     1465,
+     234
+    ],
+    "turn": [
+     -24.65,
+     -20.45,
+     42.3974378
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay R right sash 2",
+    "px": [
+     "photo-0",
+     1440,
+     394,
+     1504,
+     593
+    ],
+    "turn": [
+     -24.65,
+     -20.45,
+     42.3974378
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay R right sash 3",
+    "px": [
+     "photo-0",
+     1477,
+     785,
+     1551,
+     1040
+    ],
+    "turn": [
+     -24.65,
+     -20.45,
+     42.3974378
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay L hidden left sash 1",
+    "box": [
+     -0.875,
+     0.875,
+     5.1,
+     10.55
+    ],
+    "turn": [
+     -24.55,
+     20.1,
+     -40.8150839
+    ],
+    "at": 0,
+    "wall": "front",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "street bay L hidden left sash 2",
+    "box": [
+     -0.875,
+     0.875,
+     15.25,
+     20.74
+    ],
+    "turn": [
+     -24.55,
+     20.1,
+     -40.8150839
+    ],
+    "at": 0,
+    "wall": "front",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "street bay L hidden left sash 3",
+    "box": [
+     -0.875,
+     0.875,
+     25.52,
+     30.45
+    ],
+    "turn": [
+     -24.55,
+     20.1,
+     -40.8150839
+    ],
+    "at": 0,
+    "wall": "front",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "street bay L right sash 1",
+    "px": [
+     "photo-0",
+     434,
+     249,
+     478,
+     377
+    ],
+    "turn": [
+     -24.55,
+     10.85,
+     39.559668
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay L right sash 2",
+    "px": [
+     "photo-0",
+     394,
+     502,
+     441,
+     662
+    ],
+    "turn": [
+     -24.55,
+     10.85,
+     39.559668
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay L right sash 3",
+    "px": [
+     "photo-0",
+     342,
+     804,
+     396,
+     985
+    ],
+    "turn": [
+     -24.55,
+     10.85,
+     39.559668
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "name": "left rail head",
+    "type": "block",
+    "area": [
+     -23.979999999999997,
+     -23.82,
+     6.42,
+     6.58
+    ],
+    "z": [
+     1.95,
+     5.44
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "name": "left rail foot",
+    "type": "block",
+    "area": [
+     -27.279999999999998,
+     -27.12,
+     6.42,
+     6.58
+    ],
+    "z": [
+     0.32,
+     3.45
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "name": "right rail head",
+    "type": "block",
+    "area": [
+     -23.979999999999997,
+     -23.82,
+     -3.68,
+     -3.52
+    ],
+    "z": [
+     1.95,
+     5.44
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "name": "right rail foot",
+    "type": "block",
+    "area": [
+     -27.279999999999998,
+     -27.12,
+     -3.68,
+     -3.52
+    ],
+    "z": [
+     0.32,
+     3.45
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "name": "stone threshold left",
+    "type": "block",
+    "area": [
+     -20.88,
+     -20.25,
+     0.03,
+     6.46
+    ],
+    "z": [
+     2.54,
+     2.98
+    ],
+    "material": "sill",
+    "from": "photo"
+   },
+   {
+    "name": "stone threshold right",
+    "type": "block",
+    "area": [
+     -20.88,
+     -20.25,
+     -7.86,
+     -1.26
+    ],
+    "z": [
+     2.54,
+     2.98
+    ],
+    "material": "sill",
+    "from": "photo"
    }
   ],
   "colors": {
@@ -682,7 +1030,9 @@
    "trim": "#e8eaee",
    "frame": "#e8eaee",
    "door": "#5d8f8f",
-   "roof": "#8b8a8a"
+   "roof": "#8b8a8a",
+   "metal": "#303c43",
+   "sill": "#817764"
   },
   "openings": [
    {
@@ -716,7 +1066,7 @@
     "door": []
    },
    {
-    "on": "front bay L",
+    "on": "front street bay L",
     "px": [
      [
       309,
@@ -735,30 +1085,12 @@
       800,
       271,
       978
-     ],
-     [
-      434,
-      249,
-      478,
-      377
-     ],
-     [
-      394,
-      502,
-      441,
-      662
-     ],
-     [
-      342,
-      804,
-      396,
-      985
      ]
     ],
     "door": []
    },
    {
-    "on": "front bay R",
+    "on": "front street bay R",
     "px": [
      [
       1210,
@@ -777,42 +1109,6 @@
       784,
       1369,
       1031
-     ],
-     [
-      1083,
-      114,
-      1118,
-      289
-     ],
-     [
-      1093,
-      431,
-      1130,
-      622
-     ],
-     [
-      1095,
-      798,
-      1140,
-      1031
-     ],
-     [
-      1403,
-      55,
-      1465,
-      234
-     ],
-     [
-      1440,
-      394,
-      1504,
-      593
-     ],
-     [
-      1477,
-      785,
-      1551,
-      1040
      ]
     ],
     "door": []
@@ -828,7 +1124,7 @@
     "color": "#6e3a38"
    },
    {
-    "on": "bay L",
+    "on": "street bay L",
     "z": [
      -5,
      2.3
@@ -836,7 +1132,7 @@
     "color": "#6e3a38"
    },
    {
-    "on": "bay R",
+    "on": "street bay R",
     "z": [
      -5,
      2.3
@@ -877,7 +1173,7 @@
     "color": "#e8eaee"
    },
    {
-    "on": "bay L",
+    "on": "street bay L",
     "z": [
      11.7,
      12.7
@@ -885,7 +1181,7 @@
     "color": "#e8eaee"
    },
    {
-    "on": "bay R",
+    "on": "street bay R",
     "z": [
      11.7,
      12.7
@@ -893,7 +1189,7 @@
     "color": "#e8eaee"
    },
    {
-    "on": "bay L",
+    "on": "street bay L",
     "z": [
      22,
      22.9
@@ -901,7 +1197,7 @@
     "color": "#e8eaee"
    },
    {
-    "on": "bay R",
+    "on": "street bay R",
     "z": [
      22,
      22.9
