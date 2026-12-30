@@ -138,13 +138,35 @@ def _key(P, colors, cam, view, size, light):
     return h.digest()
 
 
+def _distorted_draw(P, cam, size):
+    """Rasterize under an optional radial-distortion camera via wide-FoV pinhole draw + remap."""
+    c = np.asarray(cam["cam"], float)
+    k1 = float(c[7]) if len(c) > 7 else 0.0
+    if k1 == 0.0:
+        return _draw(P, cam, None, size)
+    from solve import undistort_xy
+
+    W, H = size
+    U, V = np.meshgrid(np.arange(W, dtype=np.float64) + 0.5, np.arange(H, dtype=np.float64) + 0.5)
+    xn, yn = undistort_xy(c, U, V, size)
+    f_pin = max(0.45 * c[6], min(c[6], (W * 0.49) / max(float(np.max(np.abs(xn))), 1e-6), (H * 0.49) / max(float(np.max(np.abs(yn))), 1e-6)))
+    pin_cam = dict(cam, cam=[*c[:6].tolist(), float(f_pin)])
+    Z_p, owner_p, part, N = _draw(P, pin_cam, None, size)
+    map_x = (W / 2 + f_pin * xn - 0.5).astype(np.float32)
+    map_y = (H / 2 + f_pin * yn - 0.5).astype(np.float32)
+    Z = cv2.remap(Z_p.astype(np.float64), map_x, map_y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=float("inf"))
+    owner = cv2.remap(owner_p.astype(np.int32), map_x, map_y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=-1)
+    return Z, owner.astype(owner_p.dtype), part, N
+
+
 def raster(P, colors, cam=None, view=None, size=(1600, 1200), light=(-0.5, 0.45, 0.8), depth=False):
-    """Drop-in replacement for look.raster with bit-identical output and LRU view caching."""
+    """Drop-in replacement for look.raster with bit-identical pinhole output and optional k1 support."""
     key = _key(P, colors, cam, view, size, light)
     if key in _views:
         _views.move_to_end(key)
     else:
-        Z, owner, part, N = _draw(P, cam, view, size)
+        has_k1 = bool(cam and len(cam["cam"]) > 7 and float(cam["cam"][7]) != 0.0)
+        Z, owner, part, N = _distorted_draw(P, cam, size) if has_k1 else _draw(P, cam, view, size)
         l = np.array(light)
         l = l / np.linalg.norm(l)
         paint = np.empty((len(part) + 1, 3), np.uint8)
@@ -196,14 +218,21 @@ def top(V, F, xy):
 
 
 def project(cam, X, size):
-    """Drop-in replacement for solve.project with less wrapper overhead."""
-    p, f = np.array(cam[:6]), cam[6]
+    """Project 3D points X into photo pixels (u, v) with optional radial distortion cam[7] = k1."""
+    p, f = np.asarray(cam[:6], float), float(cam[6])
+    k1 = float(cam[7]) if len(cam) > 7 else 0.0
     X = np.asarray(X, float)
     q = ((X if X.ndim > 1 else X[None]) - p[3:]) @ cv2.Rodrigues(p[:3])[0].T
     z = q[:, 2]
+    xn = q[:, 0] / z
+    yn = q[:, 1] / z
+    if k1 != 0.0:
+        s = 1.0 + k1 * np.minimum(xn * xn + yn * yn, 2.2)
+        xn = xn * s
+        yn = yn * s
     out = np.empty((len(q), 2))
-    out[:, 0] = size[0] / 2 + f * q[:, 0] / z
-    out[:, 1] = size[1] / 2 + f * q[:, 1] / z
+    out[:, 0] = size[0] / 2 + f * xn
+    out[:, 1] = size[1] / 2 + f * yn
     return out, z
 
 

@@ -215,12 +215,14 @@ def walls(parts, name):
 
 def on_wall(c, faces, buried, px):
     """Project an opening pixel box onto the nearest visible face of a part."""
+    from solve import undistort_xy
+
     K = np.array(c["cam"][:7], float)
-    R, eye, f = cv2.Rodrigues(K[:3])[0], K[3:6], K[6]
-    w, h = c["size"]
+    R, eye = cv2.Rodrigues(K[:3])[0], K[3:6]
 
     def ray(u, v):
-        return np.array([(u - w / 2) / f, (v - h / 2) / f, 1.0]) @ R
+        xn, yn = undistort_xy(c["cam"], float(u), float(v), c["size"])
+        return np.array([xn, yn, 1.0]) @ R
 
     found = []
     for a, b, n in faces:
@@ -306,7 +308,7 @@ def pixel(d, name, args):
 
 def marks(d, name):
     from shorthand import spot
-    from solve import camera as fit, project
+    from solve import camera as fit, get_config, project, street_ground_z
 
     d = Path(d)
     spec, survey, facts = (json.loads((d / f).read_text()) for f in ("spec.json", "survey.json", "facts.json"))
@@ -314,7 +316,7 @@ def marks(d, name):
     if not ph:
         sys.exit("No marks yet. Apply a reading and solve first.")
     size, focal = next((p["size"], p.get("focal_px")) for p in facts["photos"] if p["file"] == f"{name}.png")
-    default_g = float(np.median([v for v in survey["ground"].values() if v is not None]))
+    default_g = street_ground_z(d, facts, survey) if get_config().street_ground else float(np.median([v for v in survey["ground"].values() if v is not None]))
     ground = ph.get("ground", default_g)
     solved = camera(d, name)
     new = solved.get("renamed", {})

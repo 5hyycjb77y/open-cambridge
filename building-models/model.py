@@ -31,7 +31,10 @@ def run(name, *args):
         try:
             render.install()
             if name == "solve":
-                render.remember_camera(Path(args[0]))
+                import solve as solve_mod
+
+                if not solve_mod.get_config().enabled:
+                    render.remember_camera(Path(args[0]))
             if name == "apply":
                 was, sys.argv = sys.argv, ["apply.py", *map(str, args)]
                 try:

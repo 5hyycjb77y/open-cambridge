@@ -603,6 +603,62 @@ class Kit(unittest.TestCase):
             self.assertIn("front fence", mats)
             self.assertIn("yard wall cap", mats)
 
+    def test_radial_distortion_and_align_config(self):
+        import render
+
+        self.assertTrue(solve.AlignConfig.from_mode("all").enabled)
+        self.assertFalse(solve.AlignConfig.from_mode("baseline").enabled)
+        with self.assertRaises(ValueError):
+            solve.AlignConfig.from_mode("not-a-mode")
+
+        R = np.array([[0.6, -0.8, 0], [0, 0, -1], [0.8, 0.6, 0]])
+        eye = np.array([-60.0, -40.0, 6.0])
+        size = (1600, 1200)
+        cam_k1 = [*cv2.Rodrigues(R)[0][:, 0], *eye, 1200.0, -0.08]
+        X = np.array([[-20.0, 4.0, 9.0], [-20.0, -8.0, 18.0], [-20.0, 10.0, 22.0]])
+        uv, z = solve.project(cam_k1, X, size)
+        uv_r, z_r = render.project(cam_k1, X, size)
+        np.testing.assert_array_equal(uv, uv_r)
+        np.testing.assert_array_equal(z, z_r)
+        for pt, px in zip(X, uv):
+            got = solve.back(cam_k1, px, 0, -20.0, size)
+            np.testing.assert_allclose(got[1:], pt[1:], atol=1e-3)
+
+        # Extreme corners under strong barrel distortion must clamp without NaN/inf.
+        cam_strong = [*cam_k1[:7], -0.12]
+        U, V = np.meshgrid(np.array([0.0, 1599.0]), np.array([0.0, 1199.0]))
+        xn, yn = solve.undistort_xy(cam_strong, U, V, size)
+        self.assertTrue(np.isfinite(xn).all() and np.isfinite(yn).all())
+        r_peak = np.sqrt(-1.0 / (3.0 * -0.12))
+        self.assertTrue((np.hypot(xn, yn) <= r_peak).all())
+
+        # Rasterizing a box with k1 != 0 via look.raster delegates cleanly without crashing.
+        import trimesh
+        m = trimesh.creation.box((10, 10, 10))
+        P = [("box", "wall", "photo", np.array(m.vertices), np.array(m.faces))]
+        im = render.raster(P, build.COLORS, dict(cam=cam_k1, size=size), None, (160, 120))
+        self.assertEqual(im.shape, (120, 160, 3))
+
+    def test_gate_scores_snapped_px(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(gate, "outline", return_value=0.8):
+            d = Path(t)
+            house(d)
+            img = np.zeros((320, 640, 3), np.uint8)
+            for x in (60, 260, 460):
+                cv2.rectangle(img, (x, 80), (x + 100, 240), (255, 255, 255), -1)
+            cv2.imwrite(str(d / "photo-0.png"), img)
+            parts = [dict(name=f"w{i}", type="window", wall="front", at=-20, px=["photo-0", x - 20, 80, x + 80, 240]) for i, x in enumerate((60, 260, 460))]
+            boxes = {f"w{i}": [-2, 2, 4, 9] for i in range(3)}
+            snapped = {f"w{i}": [x, 80, x + 100, 240] for i, x in enumerate((60, 260, 460))}
+            (d / "spec.json").write_text(json.dumps(dict(parts=parts)))
+            (d / "check.json").write_text(json.dumps(dict(model=dict(returns=400, covered=1, median_ft=0.1))))
+            (d / "solved.json").write_text(json.dumps(dict(cameras={"photo-0": dict(median_px=4)}, boxes=boxes)))
+            gate.main(d)
+            self.assertFalse(json.loads((d / "gate.json").read_text())["pass"])
+            (d / "solved.json").write_text(json.dumps(dict(cameras={"photo-0": dict(median_px=4)}, boxes=boxes, snapped_px=snapped)))
+            gate.main(d)
+            self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
+
 
 if __name__ == "__main__":
     unittest.main()

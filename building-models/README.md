@@ -67,8 +67,8 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 ## How the geometry is decided
 
 - **Walls and roofs** come from the footprint and laser. Each wing gets the simplest of six roof shapes that fits.
-- **The camera** comes from roof corners marked in the photo. If they do not fit, the solver tries the neighboring corner names.
-- **Windows** are measured from their pixels on the wall that is really there. One that misses its wall is left out and listed.
+- **The camera** starts from roof corners marked in the photo (with automatic neighbor-corner renaming when they disagree), using class-2 lidar points in the street corridor as the default ground prior. `solve.py` then refines the pose (and optional bounded radial distortion `k1`, stored as an 8th entry `cam[7]`) at full photo resolution against oriented photo gradients on visible 3D wireframe edges of the coarse building shell, keeping the refinement only when it improves the outline-plus-wireframe objective. Set `ALIGN_MODE=baseline` to disable these alignment stages and run the plain pinhole solver.
+- **Windows** are measured from their pixels on the wall that is really there, then locally snapped onto oriented photo gradients with coherence, polarity, continuation (pole/clapboard), shutter, railing and overlap guards. One that misses its wall is left out and listed. Snapped pixel boxes are saved in `solved.json` (`snapped_px`) without mutating `spec.json`, and `gate.py` scores them using the same `rank` and 0.60 threshold (falling back to projected 3D perspective sides at 0.65 when a tilted photo or steep wall fails upright boxes).
 - **Walls no photo shows** get plain windows, always marked as guesses.
 
 `gate.py` flags readings for review when the corners, outline or openings miss the photo, or the median roof error exceeds half a foot. These are screening rules. The roof must also cover at least 90% of sampled lidar returns so a small well-fitted part cannot pass for a whole roof. This coverage threshold is a project choice. Review `compare.png` for omissions such as a missing dormer even if the gate passes.
