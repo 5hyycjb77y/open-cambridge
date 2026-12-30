@@ -127,6 +127,7 @@ import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, l
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
+import { distantBoston } from "./boston-distance.mjs";
 import { regionView } from "./region.mjs";
 import { neighborhood } from "./towns.mjs";
 import { clear, haze, openAir } from "./river-haze.mjs";
@@ -1654,6 +1655,7 @@ const tripMap = createTripMap(mini, {
 const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "live"]);
 const BOSTON_NEAR = 900, standIns = new Set(["Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers"]);
 let riverShape = null, boston = null, bostonLoading = null, standInsOf = [];
+let outerBoston;
 const bostonFar = () => innerWidth < 700 ? 9000 : 17000;
 // A reflection can see a distant ground map before the main camera ever does.
 // Decode off the draw path so the first water pass never has to unpack a
@@ -4159,6 +4161,13 @@ function draw() {
   city.fog.density = openAir(city.fog.density, height, Math.max(openWater, lake), innerWidth < 700, poorVisibility);
   if (kaiju) city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * kaiju.size;
   if (overRiver) boston.update(city.fog.density, airy);
+  if (ride?.drone || outerBoston) {
+    outerBoston ??= distantBoston(city, () => { dirty = true; });
+    const flying = ride?.drone && nearRiver && !(trains?.visible && trains.xray);
+    outerBoston.update(cam, flying ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0, innerWidth < 700,
+      timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0),
+      state.light === "rain" || !!(liveLook?.precipitation || liveLook?.foggy));
+  }
   neighbors.update({
     x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
     reach: ride?.drone || kaiju ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
