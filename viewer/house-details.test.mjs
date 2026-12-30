@@ -203,6 +203,17 @@ test("The court views face their own footprints and can return to the street", a
     if (!rear) for (const dx of [-2, 0, 2]) for (const dy of [-2, 0, 2])
       assert.ok(insidePolygon(streets.parking[920], 10 * (x + dx), 10 * (y + dy)));
     assert.ok(!walls.inside(x, y) && b[3].some(r => insidePolygon(r, 10 * e, 10 * n)));
+    if (b[4] === 18098) {
+      // Aiming at the door puts the yard tree under the center tap.
+      // Check where the sight line crosses the wall between the upper windows.
+      const { panes } = readDetail(bytes(18098), index.rows[18098]);
+      const front = panes.filter(p => p.v > .99 && p.low > 9);
+      assert.equal(front.length, 2);
+      const midX = (front[0].X + front[1].X) / 2;
+      const midY = (front[0].Y + front[1].Y) / 2;
+      const aimX = x + (e - x) * (midY - y) / (n - y);
+      assert.ok(Math.abs(aimX - midX) < 1, "Frame the gable at 1 Bellis Court");
+    }
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
     assert.equal(road.name, rear ? "Bellis Ct" : "Pemberton St");
     assert.equal(walls.reach(x, y, road.x - x, road.y - y), 1);
