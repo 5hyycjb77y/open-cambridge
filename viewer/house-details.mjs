@@ -79,6 +79,8 @@ const stairGrades = [
   ...cogswell,
   // 18 Cogswell. The left half of the stone flight faces the fence gap.
   [18071, "4745c8274b38", [[-3464.192, 4713.881, 1.085]], pathHeight],
+  // 4 Glenn Terrace. The five risers start inside the paved return.
+  [3918, "fc822fd8c3c9", [[1777.96, -6763.543, .335]], pathHeight],
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -174,6 +176,22 @@ const approaches = new Map([
     patio: [[-3462.104,4716.234], [-3465.941,4711.266], [-3467.896,4712.776],
       [-3477.855,4716.551], [-3478.824,4717.512], [-3476.816,4720.083],
       [-3475.75,4719.424], [-3464.193,4717.848]],
+  }],
+  // From Brookline the center of the view lands on 707-1. Stand in
+  // the shared drive off Glenn. The dark pavement in the 2023 and 2026
+  // flights runs beside the lower roof and turns past the stair. Keep
+  // it clear of the opposite stoop. Estimate the outer edge in shade.
+  [3918, {
+    onCourt: streets => streets.parking?.[99]?.[0]?.join() ===
+      "17927,-67339,17940,-67322,18004,-67373,17817,-67616,17632,-67473,17651,-67448,17625,-67428,17616,-67439,17515,-67361,17503,-67376,17377,-67277,17414,-67230,17671,-67417,17767,-67271,17532,-67079,17575,-67024,17602,-67042,17604,-67060,17850,-67251,17836,-67269",
+    view: [1777.2, -6747.499, 1781.442, -6770.91, 1791.8, -6735.4],
+    axis: [.79779, -.60294],
+    asphalt: true,
+    pavers: [
+      [[1808.852,-6773.397], [1805.583,-6776.746], [1803.595,-6777.588], [1789.809,-6767.219],
+        [1783.688,-6762.681], [1779.88,-6767.587], [1771.264,-6778.937], [1762.035,-6771.711],
+        [1774.322,-6755.897], [1781.7,-6761.6], [1786.143,-6755.826]],
+    ],
   }],
   // The street gable at 55 hides 59. Keep the view inside the shared
   // drive. The short pavement at the foot of the side stair continues
