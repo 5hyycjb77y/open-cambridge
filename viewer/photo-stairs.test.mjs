@@ -6,6 +6,7 @@ import stairs from "./photo-stairs.json" with { type: "json" };
 import { insidePolygon } from "./footprint.mjs";
 import { localCity } from "./homes/select.mjs";
 import { detailFor, drawDetail, houseSeats, houseStreetView, measuredApproach, readDetail } from "./house-details.mjs";
+import { houseAddress, modelNote } from "./house-models.mjs";
 import { pathHeight } from "./homes/grade.mjs";
 import { paths } from "./homes/paths.mjs";
 import { photoPaths } from "./photo-paths.mjs";
@@ -35,7 +36,7 @@ test("the photo links face the intended building from the mapped street", () => 
     [4041, "Hamilton St", "walks"], [4043, "Erie St", "walks"], [4059, "Valentine St", "walks"],
     [4107, "Magazine St", "walks"], [4130, "Prince St", "trees"], [4149, "Prince St", "drives"],
     [4161, "Prince St", "walks"], [4162, "Prince St", "walks"],
-    [4188, "Corporal McTernan St", "trees"], [4212, "Pearl St", "walks"],
+    [4166, "Decatur St", "walks"], [4188, "Corporal McTernan St", "trees"], [4212, "Pearl St", "walks"],
     [4259, "Magazine St", "walks"], [4322, "Fairmont St", "walks"], [4349, "Chalk St", "walks"],
     [4499, "Laurel St", "walks"],
     [4413, "Kelly Rd", "trees"],
@@ -77,7 +78,7 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161, 4162, 4188, 4212,
+    [3658, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161, 4162, 4166, 4188, 4212,
       4259, 4322, 4349, 4413, 4435, 4499, 4544, 4560, 4594, 4617, 4636, 4657, 4661,
       4737, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619, 5642, 5665,
       5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247, 6271, 6273, 6395,
@@ -208,7 +209,7 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
     [4087, "roads", 1134, 1], [4435, "walks", 3474, 1], [4594, "walks", 210, 1],
     [4636, "walks", 3510, 1],
     [4041, "walks", 4894, 2], [4043, "walks", 2797, 1], [4059, "walks", 2903, 1],
-    [4107, "walks", 3434, 1], [4161, "walks", 2734, 1], [4212, "walks", 4914, 1],
+    [4107, "walks", 3434, 1], [4161, "walks", 2734, 1], [4166, "walks", 2895, 1], [4212, "walks", 4914, 1],
     [4259, "walks", 3443, 1], [4322, "walks", 115, 1], [4349, "walks", 2740, 1],
     [4499, "walks", 2693, 1],
     [3858, "walks", 4916, 1], [5260, "walks", 4766, 1], [5346, "walks", 4631, 1],
@@ -424,6 +425,34 @@ test("the gates at 6 and 8 Tremont work together and with either close model mis
   assert.ok(Math.abs(Math.hypot(x - u, y - v) / 10 - 6.43) < .1);
   const { patio } = photoPaths.find(([n]) => n === 5346)[1];
   for (const [i, j] of [[x, y], [u, v]]) assert.ok(insidePolygon([patio.flat()], i / 10, j / 10));
+});
+
+test("the street and rear houses on the Decatur parcel keep separate addresses", () => {
+  const front = byRow.get(4166), rear = B.find(b => b[4] === 4186);
+  const parcel = P[front[5][0][0]];
+  assert.equal(parcel[0], "9 Decatur St");
+  assert.equal(P[rear[5][0][0]], parcel);
+  assert.equal(houseAddress(front, parcel), "7 Decatur St");
+  assert.match(modelNote(front, true), /construction photo shows three window openings/);
+  assert.doesNotMatch(modelNote(front), /construction photo/);
+  assert.equal(houseAddress(rear, parcel), undefined);
+  assert.equal(houseAddress(front.with(0, rear[0]), parcel), undefined);
+  assert.equal(houseAddress(front, parcel.with(1, "another lot")), undefined);
+  assert.equal(houseAddress(front, parcel.with(2, "another parcel")), undefined);
+});
+
+test("the path to 7 Decatur passes through the fence only with the measured stair", () => {
+  const path = streets.perimeters.fences.find(([id]) => id === 12823)[3];
+  const gate = photoGates(row => row === 4166);
+  const [a, b] = gate(12823, "FENCE", path);
+  assert.deepEqual(a.slice(0, -2), path.slice(0, 2));
+  assert.deepEqual(b.slice(2), path.slice(2));
+  const pad = photoPaths.find(([row]) => row === 4166)[1].patio;
+  const [x, y] = pad[0], w = Math.hypot(pad[1][0] - x, pad[1][1] - y);
+  const along = (u, v) => ((u / 10 - x) * (pad[1][0] - x) + (v / 10 - y) * (pad[1][1] - y)) / w;
+  assert.ok(along(...a.slice(-2)) > w + .3 && along(...b) < -.3);
+  assert.equal(gate(12823, "FENCE", path.with(4, 0)), undefined);
+  assert.equal(photoGates(row => row === 4186)?.(12823, "FENCE", path), undefined);
 });
 
 test("the Putnam stair and newels fit between the two fence returns", () => {
