@@ -330,6 +330,59 @@ def fit_flight(vertices, landing, measured, lawn):
     return v
 
 
+# Seat each house on its photographed entrance. The terrain beneath
+# a secondary stair can differ from the surveyed lawn or drive. Heights
+# here are in local feet, relative to that entrance seat in Walk.
+# For each flight: steps, rails, feet, axis and stations along the rail,
+# then number of rises, landing, surveyed foot and displayed foot.
+GARDEN_FLIGHTS = {
+    (5312, "507-6", "fdebd9964852"): [
+        # Spring. The street is at 22.921 and the driveway falls to 20.367.
+        ("porch steps", ("step handrail",), ("garden toe",), 1, -12.36, -15.559, 6, 1.59, -1.482, -2.554),
+    ],
+    (5420, "503-5", "9eb6bd541728"): [
+        # Webster. The south end of the garden lands partly on the drive.
+        ("south garden steps", ("south descent",), ("south end post 1",), 0, 22.38, 25.89, 5, 3.55, .46, .651),
+    ],
+    (5555, "451-27", "3a94f09a1ed6"): [
+        # Windsor. The grass slopes up slightly along the three landings.
+        (f"rear {i} steps", tuple(f"rear {i} {j} handrail" for j in (1, 2)),
+         tuple(f"rear {i} {j} lower" for j in (1, 2)), 0, start, start + 4.72, 6, top, foot, yard)
+        for i, start, top, foot, yard in (
+            (1, 25.62, 3.55, .14, -.216), (2, 25.5, 3.55, .16, -.163), (3, 25.5, 3.65, .31, -.118)
+        )
+    ],
+    (5777, "471-8", "ead486c42b23"): [
+        # Otis. The two short flights face one another along one drive.
+        # The garden steps descend to a different drive on the other side.
+        ("drive stairs", ("drive stair rail",), ("drive lower post",), 0, 19.64, 22.958, 5, 3.03, -.084, .063),
+        ("return stairs", ("return stair rail",), ("return lower post",), 0, 33.91, 29.625, 6, 3.025, -.231, -.131),
+        ("deck flight", ("deck handrail",), ("deck newel",), 0, 34.42, 29.62, 7, 3.015, -.915, -1.271),
+    ],
+    (8192, "296-39", "7cd6ae4de3d6"): [
+        # Irving Terrace. The north yard is higher than the opposite end.
+        ("yard steps 2", ("yard slant 2",), ("yard newel 2",), 1, 15.436, 19.436, 6, 3.342, -.335, -.153),
+    ],
+}
+
+
+def garden_grade(flights, name, vertices):
+    """Adjust only the vertical drop. Keep the handrail above each tread."""
+    for steps, rails, feet, axis, start, end, count, landing, foot, grade in flights:
+        if name == steps:
+            fraction = np.clip((landing - vertices[:, 2]) / (landing - foot), 0, 1)
+        elif name.startswith(rails):
+            fraction = (1 - 1 / count) * np.clip((vertices[:, axis] - start) / (end - start), 0, 1)
+        elif name.startswith(feet):
+            fraction = 1 - 1 / count
+        else:
+            continue
+        result = np.array(vertices, float)
+        result[:, 2] += (grade - foot) * fraction
+        return result
+    return vertices
+
+
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
     if key == DANA_STEPS:
@@ -1356,6 +1409,7 @@ def pack(row, compact=False, fit_grid=False):
         for m in windsor_course():
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     site = (row, saved["building_id"], digest)
+    garden = GARDEN_FLIGHTS.get(site)
     for paint, edge in chain(entrance_edges(site), pleasant_roofs(site), porch_woodwork(site)):
         mesh = edge.to_mesh()
         groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
@@ -1409,7 +1463,9 @@ def pack(row, compact=False, fit_grid=False):
         if name in checked and name not in rails:
             local = turn(v, saved["frame"]) - [*middle, 0]
             v, f = fit_rail(checked[name], v, np.asarray(f), local)
-        if side_steps:
+        if garden:
+            v = garden_grade(garden, name, v)
+        elif side_steps:
             v = side_grade(row, name, v)
         elif row == 4355:
             v = perry_grade(site, name, v)

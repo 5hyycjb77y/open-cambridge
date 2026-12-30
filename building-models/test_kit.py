@@ -1648,6 +1648,36 @@ class Kit(unittest.TestCase):
             self.assertIs(secondary_flight(k, "side steps", v, None)[0], v)
         self.assertIs(secondary_flight(key, "front steps", v, None)[0], v)
 
+    def test_garden_flights_keep_the_landings_and_handrail_heights(self):
+        from walk_details import GARDEN_FLIGHTS, garden_grade
+
+        checked = []
+        for (row, city, digest), flights in GARDEN_FLIGHTS.items():
+            self.assertNotIn((row, city, "other"), GARDEN_FLIGHTS)
+            self.assertNotIn((row, "other", digest), GARDEN_FLIGHTS)
+            for steps, rails, feet, axis, start, end, count, landing, foot, grade in flights:
+                checked.append(row)
+                t = np.linspace(0, 1, count)
+                edges = np.zeros((count, 3))
+                edges[:, axis] = start + t * (end - start)
+                edges[:, 2] = np.linspace(landing, foot, count + 1)[:-1]
+                original = edges.copy()
+                drawn = garden_grade(flights, steps, edges)
+                np.testing.assert_array_equal(edges, original)
+                np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+                np.testing.assert_allclose(drawn[:, 2], np.linspace(landing, grade, count + 1)[:-1])
+                self.assertTrue(.45 < (landing - grade) / count < .70)
+                for rail in rails:
+                    bar = garden_grade(flights, rail + " 1", edges + [0, 0, 3])
+                    np.testing.assert_allclose(bar, drawn + [0, 0, 3])
+                for name in feet:
+                    post = np.array([edges[-1], edges[-1] + [0, 0, 3.2]])
+                    fitted = garden_grade(flights, name + " post", post)
+                    np.testing.assert_allclose(fitted, [drawn[-1], drawn[-1] + [0, 0, 3.2]])
+                for name in ("front steps", "entry steps left", "deck long guard", "rear 1 2 landing rail"):
+                    self.assertIs(garden_grade(flights, name, edges), edges)
+        self.assertEqual(sorted(checked), [5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 8192])
+
     def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
         from walk_details import laurel_grade
 
