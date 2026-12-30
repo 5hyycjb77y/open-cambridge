@@ -1,0 +1,3456 @@
+{
+ "address": "23 May St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17460,
+ "lot": "256-34",
+ "building_id": "273-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749761.8777552093,
+   2963233.428310761
+  ],
+  "x_axis_deg": -7.64974497392797,
+  "z0_navd88_ft": 43.56946666666658
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0017_140076.JPG",
+    "taken": "2021-02-24",
+    "server_date": "Wed, 24 Feb 2021 18:47:20 GMT",
+    "sha256": "e646e2bfbc1459a9c5f11992eb07a21de0b2a654378856950869b15853d709e3"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0008_140077.JPG",
+    "taken": "2021-02-24",
+    "server_date": "Wed, 24 Feb 2021 15:14:26 GMT",
+    "sha256": "2711942478d921810bac4d15a81d41fc32febd82dea704486c9d511b66485ff7"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/21090.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:37:00 GMT",
+    "sha256": "b837d10f4c42bf3113c12b3071eed41b2709549dbc97bd152fb93b75b3c48105"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21090",
+    "exterior": [
+     [
+      "Style",
+      "CONTEMPORARY"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1564"
+     ],
+     [
+      "Year Built",
+      "1851"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 558,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.982,
+   "over_3ft": 0.011,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 558,
+   "covered": 1.0,
+   "median_ft": 0.26,
+   "bias_ft": -0.1,
+   "within_1ft": 0.909,
+   "over_3ft": 0.061
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 721,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 80,
+   "photo": 110,
+   "guess": 41
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.5663657367227081,
+    -1.49707691274426,
+    2.026836766712538,
+    -23.70031658828905,
+    34.359192249442756,
+    6.641457626197032,
+    1147.129247933793
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.644959238009147,
+   "renamed": {},
+   "eye_ft": 6.1
+  }
+ },
+ "spec": {
+  "title": "23 May St",
+  "notes": [
+   "Modeled from photo-0, dated 2021-02-24, which shows house number 32. data/addresses.csv gives 32 Vineyard St for this building ID (273-5); the drafted title, 23 May St, is another address of the lot.",
+   "photo-1 (2021-02-24) shows a similar house with two small upper windows on the left of its gable, not one, so it is another building. photo-2 shows an older side-gabled house with a brick chimney. Neither was used.",
+   "The kit's frame faces May St, so its walls keep those names: the street gable on Vineyard St is the 'left' wall (+y, north), and the long west side with the dormer is the 'front' wall (-x). The frame is unchanged, so the model can be rebuilt from its sources.",
+   "The laser shows a deck cut into the east roof slope at 22.2 ft, about 6 by 11.6 ft, and a deck with railings and steps on the south at 3.5 ft. The photo doesn't show the roof deck. It shows only the southwest corner of the south deck: a slim dark post, a thin wood cap rail, horizontal cables and a light fascia under thin boards. The rest of that deck repeats this pattern.",
+   "The entry is an open notch in the northwest corner of the first floor, about 2.3 ft deep, under the upper floor. The second floor's dark board and batten corner carries over it.",
+   "The west canopy's face is at x -11.42, between the photo's corner (about -11.6) and what its south end, the downspout and the laser suggest (about -11.1 to -11.3)."
+  ],
+  "unresolved": [
+   "Horizontal positions from the photo and laser differ by up to about 0.7 ft at the west dormer eave and the east eave. The model lies between them. A photo of the south or east side would settle it.",
+   "The east and south walls aren't visible. All their windows, the south deck door and the roof deck door are guesses. The roof deck door opens onto the inset deck that the laser measured, though the check says it opens onto nothing.",
+   "The laser shows a sunken court on the south at about -5.5 ft, partly under the deck. The model's smooth ground doesn't show it. The basement wall and any door there are unknown. The posts under the deck are guesses. The date stamp hides part of the deck railing, so the number of cables, the post spacing and the railing past the southwest corner are guesses. The photo puts the deck and railing at that corner about 0.6 ft lower than the laser does; the water table there reads low by the same amount, so the model keeps the laser's heights.",
+   "Snow hides the bottom of the basement window and the last front step. The height of that window and the foot of the steps are estimates.",
+   "Seen in the photo but not modeled: the round house number sign, wall lamp, outlet, wall vents, meters and pipes, two air conditioning units on the west, the two canopy cables, the slats under the landing, the clapboard lines, the horizontal boards of the entry door and the ribs of the metal roof.",
+   "The assessor record lists asphalt shingles and a build year of 1851, which fit the older house in photo-2. The photo shows ribs of a metal roof along the west eave.",
+   "The check of the unseen sides says over half of the south deck's edge has no railing. That is because it counts only 'rail' parts, and this railing is built from posts, cables and a cap. The open part is where the steps meet the deck."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.1,
+    17.4,
+    20.7
+   ],
+   "A.fr": [
+    -12.1,
+    -17.6,
+    20.7
+   ],
+   "A.bl": [
+    11.9,
+    17.4,
+    25.6
+   ],
+   "A.br": [
+    11.9,
+    -17.6,
+    25.6
+   ],
+   "A.r0": [
+    3.8,
+    -17.6,
+    30.6
+   ],
+   "A.r1": [
+    3.8,
+    17.4,
+    30.6
+   ],
+   "d1.fl": [
+    -11.7,
+    4.2,
+    25.7
+   ],
+   "d1.fr": [
+    -11.7,
+    -6.4,
+    25.7
+   ],
+   "d1.bl": [
+    -0.3,
+    4.2,
+    29.3
+   ],
+   "d1.br": [
+    -0.3,
+    -6.4,
+    29.3
+   ],
+   "d1.r0": [
+    -0.6,
+    -6.4,
+    29.2
+   ],
+   "d1.r1": [
+    -0.6,
+    4.2,
+    29.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      490,
+      137,
+      3.9,
+      18,
+      30.9
+     ],
+     [
+      888,
+      227,
+      -12.1,
+      18,
+      20.45
+     ],
+     [
+      1385,
+      618,
+      -12.5,
+      -18,
+      20.4
+     ],
+     [
+      812,
+      566,
+      -11.6,
+      20.1,
+      13.05
+     ],
+     [
+      252,
+      713,
+      9.7,
+      20.1,
+      13.05
+     ],
+     [
+      786,
+      1134,
+      -10.8,
+      19.5,
+      3.8
+     ],
+     [
+      945,
+      1105,
+      -10.1,
+      14.2,
+      3.8
+     ]
+    ],
+    "edges": [
+     [
+      882,
+      290,
+      889,
+      650,
+      -10.6,
+      16.5
+     ],
+     [
+      363,
+      407,
+      272,
+      1077,
+      12.2,
+      16.5
+     ],
+     [
+      1347,
+      620,
+      1395,
+      1016,
+      -10.6,
+      -16.0
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -2.95,
+     12.2,
+     -16.0,
+     16.5
+    ],
+    "top": 12.6,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -10.6,
+     -2.95,
+     -16.0,
+     14.2
+    ],
+    "top": 12.6,
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dark corner",
+    "area": [
+     -10.6,
+     -2.6,
+     4.2,
+     16.5
+    ],
+    "base": 12.1,
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       28.22
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     1.35,
+     0,
+     1.4,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper mid",
+    "area": [
+     -2.6,
+     5.4,
+     4.2,
+     16.5
+    ],
+    "base": 12.1,
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       28.22
+      ],
+      [
+       -0.655,
+       0,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     0,
+     0,
+     1.4,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper west",
+    "area": [
+     -10.6,
+     5.4,
+     -16.0,
+     4.2
+    ],
+    "base": 12.1,
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       28.22
+      ],
+      [
+       -0.655,
+       0,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     1.35,
+     0,
+     0,
+     2.0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper NE",
+    "area": [
+     5.4,
+     12.2,
+     6.3,
+     16.5
+    ],
+    "base": 12.1,
+    "top": {
+     "planes": [
+      [
+       -0.655,
+       0,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     0,
+     1.15,
+     1.4,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper SE",
+    "area": [
+     5.4,
+     12.2,
+     -16.0,
+     -5.3
+    ],
+    "base": 12.1,
+    "top": {
+     "planes": [
+      [
+       -0.655,
+       0,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     0,
+     1.15,
+     0,
+     2.0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof deck parapet",
+    "area": [
+     11.6,
+     12.2,
+     -5.3,
+     6.3
+    ],
+    "base": 12.1,
+    "top": {
+     "planes": [
+      [
+       -0.655,
+       0,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     0,
+     1.15,
+     0,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof deck floor",
+    "area": [
+     5.4,
+     11.7,
+     -5.3,
+     6.3
+    ],
+    "base": 12.1,
+    "top": 22.2,
+    "material": "wood",
+    "roof": "deck",
+    "thick": 0.2,
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "north rake",
+    "area": [
+     -11.95,
+     13.35,
+     16.45,
+     17.939999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       28.02
+      ],
+      [
+       -0.655,
+       0,
+       33.5
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "south rake",
+    "area": [
+     -11.95,
+     13.35,
+     -18.04,
+     -15.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       28.02
+      ],
+      [
+       -0.655,
+       0,
+       33.5
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "west eave",
+    "area": [
+     -11.95,
+     -10.549999999999999,
+     -16.0,
+     16.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.641,
+       0,
+       28.02
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "east eave",
+    "area": [
+     12.149999999999999,
+     13.35,
+     -16.0,
+     16.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.655,
+       0,
+       33.5
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west gutter",
+    "area": [
+     -12.309999999999999,
+     -11.93,
+     -18.0,
+     17.9
+    ],
+    "z": [
+     20.05,
+     20.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east gutter",
+    "area": [
+     13.33,
+     13.67,
+     -18.0,
+     17.9
+    ],
+    "z": [
+     24.45,
+     24.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -10.4,
+     4.2,
+     -5.1,
+     2.5
+    ],
+    "base": 20.3,
+    "top": {
+     "planes": [
+      [
+       0.317,
+       0,
+       29.4
+      ],
+      [
+       -0.655,
+       0,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "overhang": [
+     1.5,
+     0,
+     1.35,
+     1.4
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "dormer eave",
+    "area": [
+     -11.94,
+     -10.35,
+     -6.5,
+     3.85
+    ],
+    "top": {
+     "planes": [
+      [
+       0.317,
+       0,
+       29.2
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "dormer rake north",
+    "area": [
+     -10.4,
+     2.6,
+     2.45,
+     3.85
+    ],
+    "top": {
+     "planes": [
+      [
+       0.317,
+       0,
+       29.2
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "dormer rake south",
+    "area": [
+     -10.4,
+     2.6,
+     -6.5,
+     -5.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0.317,
+       0,
+       29.2
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer corner board north",
+    "area": [
+     -10.47,
+     -9.950000000000001,
+     2.05,
+     2.56
+    ],
+    "z": [
+     21,
+     25.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dormer corner board south",
+    "area": [
+     -10.47,
+     -9.950000000000001,
+     -5.159999999999999,
+     -4.6499999999999995
+    ],
+    "z": [
+     21,
+     25.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "canopy north",
+    "area": [
+     -11.42,
+     9.3,
+     16.4,
+     20.1
+    ],
+    "z": [
+     12.3,
+     13.05
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "canopy west",
+    "area": [
+     -11.42,
+     -10.5,
+     4.1,
+     16.5
+    ],
+    "z": [
+     12.3,
+     13.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry beam north",
+    "area": [
+     -10.629999999999999,
+     -2.9000000000000004,
+     16.1,
+     16.53
+    ],
+    "z": [
+     11.85,
+     12.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry beam west",
+    "area": [
+     -10.629999999999999,
+     -10.2,
+     14.149999999999999,
+     16.5
+    ],
+    "z": [
+     11.85,
+     12.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry ceiling",
+    "area": [
+     -10.299999999999999,
+     -2.9000000000000004,
+     14.149999999999999,
+     16.2
+    ],
+    "z": [
+     12.05,
+     12.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry corner board",
+    "area": [
+     -10.7,
+     -10.049999999999999,
+     14.0,
+     14.28
+    ],
+    "z": [
+     3.6999999999999997,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry east board",
+    "area": [
+     -2.98,
+     -2.2,
+     16.45,
+     16.6
+    ],
+    "z": [
+     3.0,
+     12.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "board between sidings",
+    "area": [
+     -2.6,
+     -2.1,
+     16.45,
+     16.6
+    ],
+    "z": [
+     13,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "northeast corner board",
+    "area": [
+     11.75,
+     12.28,
+     16.45,
+     16.6
+    ],
+    "z": [
+     3.0,
+     25.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "southwest corner board",
+    "area": [
+     -10.7,
+     -10.549999999999999,
+     -16.05,
+     -15.55
+    ],
+    "z": [
+     3.0,
+     20.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table north",
+    "area": [
+     -2.2,
+     12.25,
+     16.45,
+     16.62
+    ],
+    "z": [
+     2.95,
+     3.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -10.7,
+     -2.2,
+     14.2,
+     19.4
+    ],
+    "z": [
+     "ground",
+     3.6799999999999997
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing boards",
+    "area": [
+     -10.799999999999999,
+     -2.1,
+     14.2,
+     19.5
+    ],
+    "z": [
+     3.6799999999999997,
+     3.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "left",
+    "at": 19.4,
+    "z": 3.8,
+    "span": [
+     -10.7,
+     -2.2
+    ],
+    "count": 4,
+    "run": 1.0,
+    "to": 1.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front tread 1",
+    "area": [
+     -10.799999999999999,
+     -2.1,
+     19.38,
+     20.479999999999997
+    ],
+    "z": [
+     3.175,
+     3.295
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front tread 2",
+    "area": [
+     -10.799999999999999,
+     -2.1,
+     20.38,
+     21.479999999999997
+    ],
+    "z": [
+     2.65,
+     2.77
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front tread 3",
+    "area": [
+     -10.799999999999999,
+     -2.1,
+     21.38,
+     22.479999999999997
+    ],
+    "z": [
+     2.125,
+     2.245
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "triple window",
+    "wall": "left",
+    "at": 16.5,
+    "px": [
+     "photo-0",
+     346.8,
+     788.6,
+     514.1,
+     988.6
+    ],
+    "snap": false,
+    "panes": 3,
+    "post": 0.33,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window east",
+    "wall": "left",
+    "at": 16.5,
+    "px": [
+     "photo-0",
+     376.0,
+     496.3,
+     412.3,
+     646.4
+    ],
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dark window north",
+    "wall": "left",
+    "at": 16.5,
+    "px": [
+     "photo-0",
+     658.4,
+     380.5,
+     724.2,
+     545.6
+    ],
+    "snap": false,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "attic window",
+    "wall": "left",
+    "at": 16.5,
+    "px": [
+     "photo-0",
+     512.0,
+     233.7,
+     531.8,
+     334.5
+    ],
+    "snap": false,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry window",
+    "wall": "left",
+    "at": 14.2,
+    "px": [
+     "photo-0",
+     805.1,
+     750.2,
+     914.2,
+     903.3
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "left",
+    "at": 14.2,
+    "px": [
+     "photo-0",
+     691.7,
+     781.0,
+     783.3,
+     1075.3
+    ],
+    "snap": false,
+    "glass": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dark window west",
+    "wall": "front",
+    "at": -10.6,
+    "px": [
+     "photo-0",
+     965.6,
+     358.2,
+     1033.5,
+     571.2
+    ],
+    "snap": false,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west window 1",
+    "wall": "front",
+    "at": -10.6,
+    "px": [
+     "photo-0",
+     977.9,
+     725.4,
+     1058.2,
+     926.0
+    ],
+    "snap": false,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "stair window",
+    "wall": "front",
+    "at": -10.6,
+    "px": [
+     "photo-0",
+     1193.7,
+     651.8,
+     1257.1,
+     847.5
+    ],
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west low window",
+    "wall": "front",
+    "at": -10.6,
+    "px": [
+     "photo-0",
+     1222.4,
+     922.5,
+     1276.2,
+     1062.2
+    ],
+    "snap": false,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west rear window",
+    "wall": "front",
+    "at": -10.6,
+    "px": [
+     "photo-0",
+     1348.7,
+     837.6,
+     1387.6,
+     949.0
+    ],
+    "snap": false,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window",
+    "wall": "front",
+    "at": -10.4,
+    "px": [
+     "photo-0",
+     1150.6,
+     362.4,
+     1224.9,
+     448.0
+    ],
+    "snap": false,
+    "panes": 2,
+    "style": "casement",
+    "post": 0.2,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement window",
+    "wall": "front",
+    "at": -10.6,
+    "box": [
+     8.05,
+     10.95,
+     0.6,
+     3.2
+    ],
+    "style": "casement",
+    "from": "photo",
+    "trim": "none"
+   },
+   {
+    "type": "block",
+    "name": "batten north 1",
+    "area": [
+     -9.42,
+     -9.28,
+     16.47,
+     16.57
+    ],
+    "z": [
+     13.0,
+     21.38
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten north 2",
+    "area": [
+     -8.27,
+     -8.129999999999999,
+     16.47,
+     16.57
+    ],
+    "z": [
+     13.0,
+     22.12
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten north 3",
+    "area": [
+     -7.17,
+     -7.029999999999999,
+     16.47,
+     16.57
+    ],
+    "z": [
+     13.0,
+     22.82
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten north 4",
+    "area": [
+     -6.07,
+     -5.93,
+     16.47,
+     16.57
+    ],
+    "z": [
+     13.0,
+     23.53
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten north 5",
+    "area": [
+     -4.970000000000001,
+     -4.83,
+     16.47,
+     16.57
+    ],
+    "z": [
+     21.35,
+     24.23
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten north 6",
+    "area": [
+     -3.82,
+     -3.68,
+     16.47,
+     16.57
+    ],
+    "z": [
+     21.35,
+     24.97
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "south deck",
+    "area": [
+     [
+      -10.6,
+      -21
+     ],
+     [
+      -3.2,
+      -21
+     ],
+     [
+      -3.2,
+      -24.4
+     ],
+     [
+      1.9,
+      -24.4
+     ],
+     [
+      1.9,
+      -21.2
+     ],
+     [
+      12.4,
+      -21.2
+     ],
+     [
+      12.4,
+      -15.9
+     ],
+     [
+      -10.6,
+      -15.9
+     ]
+    ],
+    "z": [
+     3.4,
+     3.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "south deck steps",
+    "wall": "front",
+    "at": -3.2,
+    "z": 3.5,
+    "span": [
+     -24.4,
+     -21.1
+    ],
+    "count": 7,
+    "run": 0.92,
+    "to": -0.7,
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      2,
+      -20.9
+     ],
+     [
+      12,
+      -20.9
+     ],
+     [
+      7,
+      -20.9
+     ],
+     [
+      1.6,
+      -24.1
+     ],
+     [
+      -3,
+      -24.1
+     ]
+    ],
+    "d": 0.5,
+    "square": true,
+    "z": [
+     -6,
+     2.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "deck door",
+    "wall": "right",
+    "at": -16.0,
+    "box": [
+     -2.5,
+     3.5,
+     3.6,
+     10.8
+    ],
+    "glass_from": 0.05,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "roof deck door",
+    "wall": "back",
+    "at": 5.4,
+    "box": [
+     -2.5,
+     3.0,
+     22.3,
+     29.0
+    ],
+    "glass_from": 0.05,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "south windows floor 1",
+    "wall": "right",
+    "at": -16.0,
+    "centers": [
+     -7.5,
+     8.5
+    ],
+    "width": 3,
+    "z": [
+     6,
+     10.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "south windows floor 2",
+    "wall": "right",
+    "at": -16.0,
+    "centers": [
+     -6,
+     0,
+     7.5
+    ],
+    "width": 3,
+    "z": [
+     15.5,
+     20.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "east windows floor 1",
+    "wall": "back",
+    "at": 12.2,
+    "centers": [
+     -10,
+     0,
+     10
+    ],
+    "width": 2.8,
+    "z": [
+     6,
+     10.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "east windows floor 2",
+    "wall": "back",
+    "at": 12.2,
+    "centers": [
+     -11,
+     11
+    ],
+    "width": 2.8,
+    "z": [
+     15.5,
+     21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "batten west 1",
+    "area": [
+     -10.67,
+     -10.57,
+     5.45,
+     5.59
+    ],
+    "z": [
+     13.0,
+     20.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten west 2",
+    "area": [
+     -10.67,
+     -10.57,
+     6.82,
+     6.96
+    ],
+    "z": [
+     13.0,
+     20.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten west 3",
+    "area": [
+     -10.67,
+     -10.57,
+     8.17,
+     8.31
+    ],
+    "z": [
+     13.0,
+     20.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten west 4",
+    "area": [
+     -10.67,
+     -10.57,
+     9.5,
+     9.64
+    ],
+    "z": [
+     13.0,
+     20.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten west 5",
+    "area": [
+     -10.67,
+     -10.57,
+     10.95,
+     11.09
+    ],
+    "z": [
+     13.0,
+     14.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten west 6",
+    "area": [
+     -10.67,
+     -10.57,
+     12.33,
+     12.47
+    ],
+    "z": [
+     13.0,
+     14.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten west 7",
+    "area": [
+     -10.67,
+     -10.57,
+     14.93,
+     15.07
+    ],
+    "z": [
+     13.0,
+     20.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout lower",
+    "area": [
+     -10.77,
+     -10.58,
+     13.75,
+     13.95
+    ],
+    "z": [
+     0.8,
+     11.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "downspout lower bend",
+    "area": [
+     -11.6,
+     -10.58,
+     13.75,
+     13.95
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.6,
+       0,
+       5.418
+      ]
+     ]
+    },
+    "thick": 0.24,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout jog",
+    "area": [
+     -11.6,
+     -11.41,
+     13.75,
+     13.95
+    ],
+    "z": [
+     12.13,
+     13.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "downspout middle bend",
+    "area": [
+     -11.6,
+     -10.58,
+     13.75,
+     13.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       16.73
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout upper",
+    "area": [
+     -10.77,
+     -10.58,
+     13.75,
+     13.95
+    ],
+    "z": [
+     13.4,
+     19.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "downspout top bend",
+    "area": [
+     -12.14,
+     -10.58,
+     13.75,
+     13.95
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2,
+       0,
+       17.32
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout outlet",
+    "area": [
+     -12.14,
+     -11.96,
+     13.75,
+     13.95
+    ],
+    "z": [
+     19.56,
+     20.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table west 1",
+    "area": [
+     -10.72,
+     -10.55,
+     -16.0,
+     8.05
+    ],
+    "z": [
+     2.95,
+     3.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table west 2",
+    "area": [
+     -10.72,
+     -10.55,
+     10.95,
+     14.2
+    ],
+    "z": [
+     2.95,
+     3.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table west 3",
+    "area": [
+     -10.72,
+     -10.55,
+     8.0,
+     11.0
+    ],
+    "z": [
+     3.2,
+     3.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "basement window board south",
+    "area": [
+     -10.68,
+     -10.55,
+     7.72,
+     8.05
+    ],
+    "z": [
+     0.6,
+     2.97
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "basement window board north",
+    "area": [
+     -10.68,
+     -10.55,
+     10.95,
+     11.28
+    ],
+    "z": [
+     0.6,
+     2.97
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cap",
+    "area": [
+     -10.7,
+     -10.3,
+     -21.1,
+     -15.9
+    ],
+    "z": [
+     6.37,
+     6.5
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 1",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     3.77,
+     3.81
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 2",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     4.03,
+     4.07
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 3",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     4.29,
+     4.33
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 4",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     4.55,
+     4.59
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 5",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     4.81,
+     4.85
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 6",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     5.07,
+     5.11
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 7",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     5.33,
+     5.37
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 8",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     5.59,
+     5.63
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 9",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     5.85,
+     5.89
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 1 cable 10",
+    "area": [
+     -10.52,
+     -10.48,
+     -20.9,
+     -16.1
+    ],
+    "z": [
+     6.11,
+     6.15
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cap",
+    "area": [
+     -10.7,
+     -3.1,
+     -21.1,
+     -20.7
+    ],
+    "z": [
+     6.37,
+     6.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 1",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     3.77,
+     3.81
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 2",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     4.03,
+     4.07
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 3",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     4.29,
+     4.33
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 4",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     4.55,
+     4.59
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 5",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     4.81,
+     4.85
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 6",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     5.07,
+     5.11
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 7",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     5.33,
+     5.37
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 8",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     5.59,
+     5.63
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 9",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     5.85,
+     5.89
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 2 cable 10",
+    "area": [
+     -10.5,
+     -3.3,
+     -20.92,
+     -20.88
+    ],
+    "z": [
+     6.11,
+     6.15
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cap",
+    "area": [
+     -3.3,
+     2.0,
+     -24.5,
+     -24.1
+    ],
+    "z": [
+     6.37,
+     6.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 1",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     3.77,
+     3.81
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 2",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     4.03,
+     4.07
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 3",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     4.29,
+     4.33
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 4",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     4.55,
+     4.59
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 5",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     4.81,
+     4.85
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 6",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     5.07,
+     5.11
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 7",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     5.33,
+     5.37
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 8",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     5.59,
+     5.63
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 9",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     5.85,
+     5.89
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 3 cable 10",
+    "area": [
+     -3.1,
+     1.8,
+     -24.32,
+     -24.28
+    ],
+    "z": [
+     6.11,
+     6.15
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cap",
+    "area": [
+     1.6,
+     2.0,
+     -24.5,
+     -20.9
+    ],
+    "z": [
+     6.37,
+     6.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 1",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     3.77,
+     3.81
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 2",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     4.03,
+     4.07
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 3",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     4.29,
+     4.33
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 4",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     4.55,
+     4.59
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 5",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     4.81,
+     4.85
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 6",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     5.07,
+     5.11
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 7",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     5.33,
+     5.37
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 8",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     5.59,
+     5.63
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 9",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     5.85,
+     5.89
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 cable 10",
+    "area": [
+     1.78,
+     1.82,
+     -24.3,
+     -21.1
+    ],
+    "z": [
+     6.11,
+     6.15
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cap",
+    "area": [
+     1.6,
+     12.5,
+     -21.3,
+     -20.9
+    ],
+    "z": [
+     6.37,
+     6.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 1",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     3.77,
+     3.81
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 2",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     4.03,
+     4.07
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 3",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     4.29,
+     4.33
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 4",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     4.55,
+     4.59
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 5",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     4.81,
+     4.85
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 6",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     5.07,
+     5.11
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 7",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     5.33,
+     5.37
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 8",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     5.59,
+     5.63
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 9",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     5.85,
+     5.89
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 5 cable 10",
+    "area": [
+     1.8,
+     12.3,
+     -21.12,
+     -21.08
+    ],
+    "z": [
+     6.11,
+     6.15
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cap",
+    "area": [
+     12.1,
+     12.5,
+     -21.3,
+     -15.9
+    ],
+    "z": [
+     6.37,
+     6.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 1",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     3.77,
+     3.81
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 2",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     4.03,
+     4.07
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 3",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     4.29,
+     4.33
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 4",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     4.55,
+     4.59
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 5",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     4.81,
+     4.85
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 6",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     5.07,
+     5.11
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 7",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     5.33,
+     5.37
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 8",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     5.59,
+     5.63
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 9",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     5.85,
+     5.89
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 6 cable 10",
+    "area": [
+     12.28,
+     12.32,
+     -21.1,
+     -16.1
+    ],
+    "z": [
+     6.11,
+     6.15
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "deck rail posts",
+    "at": [
+     [
+      -10.5,
+      -16.2
+     ],
+     [
+      -10.5,
+      -20.9
+     ],
+     [
+      -6.9,
+      -20.9
+     ],
+     [
+      -3.3,
+      -20.9
+     ],
+     [
+      -3.1,
+      -24.3
+     ],
+     [
+      1.8,
+      -24.3
+     ],
+     [
+      1.8,
+      -21.1
+     ],
+     [
+      7.05,
+      -21.1
+     ],
+     [
+      12.3,
+      -21.1
+     ],
+     [
+      12.3,
+      -16.2
+     ]
+    ],
+    "d": 0.2,
+    "square": true,
+    "z": [
+     3.45,
+     6.42
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "south deck fascia",
+    "area": [
+     [
+      -10.5,
+      -20.9
+     ],
+     [
+      -3.1,
+      -20.9
+     ],
+     [
+      -3.1,
+      -24.3
+     ],
+     [
+      1.8,
+      -24.3
+     ],
+     [
+      1.8,
+      -21.1
+     ],
+     [
+      12.3,
+      -21.1
+     ],
+     [
+      12.3,
+      -15.9
+     ],
+     [
+      -10.5,
+      -15.9
+     ]
+    ],
+    "z": [
+     2.7,
+     3.42
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry side boards",
+    "area": [
+     -3.0,
+     -2.9,
+     14.15,
+     16.47
+    ],
+    "z": [
+     3.75,
+     12.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#93a1a8",
+   "trim": "#cfc8c6",
+   "frame": "#3d3f45",
+   "roof": "#a9b0b1",
+   "deck": "#94685a",
+   "door": "#24282b",
+   "panel": "#566678",
+   "panel on entry ceiling": "#5a332b",
+   "trim on dark window*": "#43536a",
+   "trim on front door*": "#5a332b",
+   "trim on deck posts": "#6d6a66",
+   "frame on deck rail posts": "#2f3136",
+   "metal on deck rail*": "#b9bcbe",
+   "panel on entry side boards": "#6b4038"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -9,
+     2.95
+    ],
+    "color": "#8b9095"
+   },
+   {
+    "on": "entry",
+    "z": [
+     -9,
+     2.95
+    ],
+    "color": "#8b9095"
+   },
+   {
+    "on": "dark corner",
+    "z": [
+     12,
+     40
+    ],
+    "color": "#566678"
+   },
+   {
+    "on": "entry",
+    "z": [
+     3.8,
+     12.6
+    ],
+    "color": "#6b4038",
+    "wall": "left"
+   }
+  ],
+  "blank": [
+   "left A",
+   "front A",
+   "left entry",
+   "front entry"
+  ],
+  "stoop": false,
+  "fill": false
+ },
+ "build": {
+  "boxes": {
+   "triple window": [
+    0.78,
+    10.11,
+    5.62,
+    11.2
+   ],
+   "upper window east": [
+    7.23,
+    10.6,
+    15.27,
+    21.02
+   ],
+   "dark window north": [
+    -5.94,
+    -3.35,
+    15.56,
+    20.68
+   ],
+   "attic window": [
+    2.45,
+    4.02,
+    24.15,
+    28.33
+   ],
+   "entry window": [
+    -9.51,
+    -6.5,
+    7.55,
+    11.04
+   ],
+   "front door": [
+    -5.97,
+    -2.76,
+    3.99,
+    10.63
+   ],
+   "dark window west": [
+    10.45,
+    13.23,
+    15.53,
+    20.18
+   ],
+   "west window 1": [
+    10.15,
+    13.25,
+    7.18,
+    11.29
+   ],
+   "stair window": [
+    -3.0,
+    0.72,
+    9.83,
+    15.44
+   ],
+   "west low window": [
+    -2.75,
+    0.43,
+    3.54,
+    7.47
+   ],
+   "west rear window": [
+    -16.23,
+    -12.93,
+    6.85,
+    10.88
+   ],
+   "dormer window": [
+    -4.49,
+    1.61,
+    24.12,
+    25.02
+   ]
+  },
+  "footprint": [
+   [
+    [
+     12.0,
+     -17.6
+    ],
+    [
+     0.5,
+     -17.5
+    ],
+    [
+     -12.1,
+     -17.4
+    ],
+    [
+     -12.1,
+     -3.8
+    ],
+    [
+     -12.0,
+     2.6
+    ],
+    [
+     -12.0,
+     17.4
+    ],
+    [
+     12.0,
+     17.7
+    ],
+    [
+     12.0,
+     -17.6
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     41.1,
+     -14.3
+    ],
+    [
+     53.2,
+     -14.1
+    ],
+    [
+     53.1,
+     -12.8
+    ],
+    [
+     56.4,
+     -12.7
+    ],
+    [
+     56.5,
+     -15.0
+    ],
+    [
+     62.3,
+     -14.9
+    ],
+    [
+     65.6,
+     -14.8
+    ],
+    [
+     65.7,
+     -17.1
+    ],
+    [
+     74.4,
+     -16.9
+    ],
+    [
+     74.6,
+     -36.4
+    ],
+    [
+     74.8,
+     -43.1
+    ],
+    [
+     75.2,
+     -52.0
+    ],
+    [
+     73.5,
+     -52.0
+    ],
+    [
+     66.8,
+     -52.2
+    ],
+    [
+     63.8,
+     -52.2
+    ],
+    [
+     57.4,
+     -52.3
+    ],
+    [
+     56.4,
+     -52.4
+    ],
+    [
+     56.3,
+     -45.3
+    ],
+    [
+     54.7,
+     -45.3
+    ],
+    [
+     54.6,
+     -42.1
+    ],
+    [
+     53.4,
+     -42.1
+    ],
+    [
+     51.4,
+     -42.1
+    ],
+    [
+     47.3,
+     -42.2
+    ],
+    [
+     39.7,
+     -42.3
+    ],
+    [
+     38.5,
+     -42.4
+    ],
+    [
+     38.0,
+     -21.2
+    ],
+    [
+     37.8,
+     -10.1
+    ],
+    [
+     40.7,
+     -10.0
+    ],
+    [
+     41.1,
+     -14.3
+    ]
+   ],
+   [
+    [
+     -13.6,
+     -43.6
+    ],
+    [
+     18.4,
+     -43.3
+    ],
+    [
+     19.1,
+     -72.2
+    ],
+    [
+     -13.4,
+     -72.8
+    ],
+    [
+     -13.6,
+     -43.6
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -19.31,
+    20.67,
+    27
+   ],
+   "y": [
+    -31.5,
+    29.48,
+    41
+   ],
+   "hundredths": [
+    "-322 -314 -302 -285 -268 -253 -236 -213 -184 -154 -130 -109 -87 -64 -41 -19 0 14 23 31 39 45 51 60 70 80 90 98 106 111 114 113 110 106 103 99 93 82 74 72 74",
+    "-328 -317 -304 -289 -273 -256 -237 -214 -184 -155 -129 -106 -84 -61 -38 -17 0 14 25 34 42 49 57 66 76 85 93 101 110 116 119 119 115 111 108 105 99 89 80 77 78",
+    "-335 -323 -309 -296 -280 -260 -238 -214 -185 -155 -127 -101 -77 -53 -31 -12 3 17 29 40 50 58 68 78 88 94 100 108 116 122 127 127 124 119 116 115 109 98 86 82 83",
+    "-341 -330 -316 -302 -283 -257 -232 -210 -185 -156 -124 -94 -66 -41 -20 -4 10 23 37 52 65 75 86 96 104 110 114 120 126 131 135 135 133 129 128 126 119 106 94 89 89",
+    "-346 -335 -322 -305 -280 -248 -221 -203 -183 -155 -121 -85 -53 -27 -7 9 22 36 53 71 87 100 111 119 126 131 135 138 140 143 144 144 143 142 142 140 131 116 103 98 98",
+    "-350 -340 -326 -306 -277 -243 -215 -197 -180 -154 -119 -82 -48 -19 4 23 39 55 74 93 112 127 139 146 149 153 155 155 154 154 155 155 155 156 157 154 141 125 113 108 107",
+    "-354 -344 -328 -305 -275 -243 -217 -198 -180 -156 -124 -89 -56 -25 4 29 51 70 89 109 128 145 159 166 168 168 168 167 165 164 164 165 167 169 171 166 150 133 121 117 115",
+    "-357 -346 -328 -303 -274 -247 -224 -204 -185 -161 -132 -100 -68 -35 -4 25 49 70 89 108 127 146 163 173 177 176 176 175 173 171 171 173 176 179 181 175 158 140 129 124 123",
+    "-357 -346 -328 -303 -277 -253 -232 -211 -191 -169 -141 -110 -77 -45 -13 15 39 59 78 97 116 136 155 170 178 180 180 180 180 178 177 179 182 187 189 182 164 146 135 131 131",
+    "-356 -347 -328 -305 -281 -258 -237 -217 -197 -176 -149 -118 -86 -54 -23 4 26 46 65 84 104 124 145 163 176 181 182 183 184 184 184 184 187 192 195 187 168 150 140 137 136",
+    "-355 -347 -330 -307 -284 -262 -241 -222 -204 -183 -157 -127 -95 -63 -33 -8 13 33 52 71 91 112 133 153 170 180 183 185 187 188 189 189 190 194 197 190 172 156 146 142 141",
+    "-355 -347 -330 -309 -287 -266 -247 -229 -210 -190 -165 -135 -103 -72 -44 -20 0 19 38 59 79 100 121 142 162 176 183 186 188 190 192 193 194 197 198 192 177 163 153 147 145",
+    "-354 -347 -332 -311 -290 -271 -253 -235 -217 -197 -173 -144 -112 -82 -55 -33 -13 6 26 46 67 89 110 131 151 169 181 186 189 191 193 195 197 199 199 194 183 171 160 153 149",
+    "-353 -348 -334 -315 -296 -277 -259 -242 -224 -205 -181 -152 -121 -92 -67 -46 -27 -7 14 35 56 77 98 119 140 160 176 185 189 191 194 196 199 201 201 198 189 178 167 158 154",
+    "-353 -349 -337 -320 -302 -284 -266 -248 -230 -211 -189 -161 -130 -103 -79 -59 -39 -19 2 23 44 65 86 108 129 149 168 182 188 192 194 197 199 202 204 202 195 185 173 164 159",
+    "-352 -349 -340 -325 -308 -290 -272 -254 -236 -218 -197 -170 -140 -114 -92 -72 -52 -31 -10 11 32 53 75 96 117 138 158 175 186 192 195 197 200 203 205 205 199 190 178 168 162",
+    "-353 -350 -343 -330 -314 -297 -279 -261 -242 -225 -205 -179 -150 -126 -105 -85 -64 -43 -22 -1 21 42 63 84 105 126 147 167 182 190 195 198 200 204 206 205 200 192 181 171 164",
+    "-355 -352 -345 -334 -320 -303 -286 -267 -249 -232 -213 -188 -161 -138 -117 -97 -76 -55 -34 -12 9 30 51 72 94 115 136 156 175 187 194 198 201 204 206 204 199 192 181 170 163",
+    "-354 -352 -346 -336 -324 -309 -292 -273 -255 -239 -221 -197 -173 -151 -130 -109 -88 -66 -45 -24 -3 18 40 61 82 103 124 145 165 182 192 198 201 204 204 203 198 191 180 167 159",
+    "-351 -350 -345 -337 -327 -313 -298 -280 -261 -246 -229 -207 -184 -163 -142 -120 -99 -78 -57 -36 -15 7 28 49 70 91 113 134 155 174 188 197 200 201 201 199 195 188 176 164 155",
+    "-346 -345 -341 -336 -327 -316 -302 -285 -268 -253 -237 -217 -195 -174 -153 -132 -111 -89 -68 -47 -26 -5 17 38 59 80 101 123 144 164 182 193 198 197 195 192 187 180 170 159 152",
+    "-339 -338 -335 -331 -325 -316 -304 -289 -272 -258 -243 -225 -205 -184 -162 -141 -120 -99 -77 -56 -35 -13 8 29 50 72 93 114 135 156 175 189 196 195 192 186 180 172 163 154 150",
+    "-332 -331 -328 -326 -321 -315 -304 -290 -275 -261 -247 -231 -211 -190 -168 -147 -125 -104 -83 -61 -40 -18 3 25 46 67 88 109 129 150 169 186 195 197 192 185 177 168 159 152 148",
+    "-326 -324 -322 -320 -316 -311 -302 -290 -277 -264 -250 -233 -213 -192 -171 -149 -128 -106 -84 -63 -41 -20 1 22 43 64 84 104 124 143 163 180 193 197 194 186 178 169 159 152 149",
+    "-321 -319 -315 -313 -309 -304 -297 -288 -277 -266 -252 -235 -214 -193 -171 -150 -128 -106 -85 -64 -43 -22 -2 18 38 58 78 97 116 135 154 172 188 196 195 188 180 172 162 155 152",
+    "-316 -313 -310 -305 -300 -296 -291 -285 -277 -267 -253 -235 -214 -193 -171 -149 -128 -107 -87 -66 -46 -27 -7 12 31 50 69 88 107 126 145 164 181 193 195 191 183 174 165 159 156",
+    "-311 -309 -305 -299 -294 -289 -286 -281 -275 -267 -254 -235 -214 -192 -170 -149 -129 -109 -89 -70 -50 -31 -12 7 25 44 63 82 101 119 138 157 175 189 195 192 186 177 168 161 158"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -12.31,
+   -24.5,
+   -6.0,
+   13.67,
+   22.48,
+   30.93
+  ],
+  "sqft": {
+   "deck": 799.1,
+   "door": 222.6,
+   "frame": 265.2,
+   "frame on deck rail posts": 24.6,
+   "glass": 653.7,
+   "metal on deck rail*": 57.2,
+   "panel": 41.7,
+   "panel on entry ceiling": 33.2,
+   "panel on entry side boards": 40.9,
+   "roof": 2406.1,
+   "trim": 2543.5,
+   "trim on deck posts": 90.5,
+   "trim on front door*": 19.5,
+   "wood": 8612.5,
+   "wood on A 1": 1749.2,
+   "wood on dark corner 3": 701.3,
+   "wood on entry 2": 1070.9,
+   "wood on entry 4": 83.9
+  }
+ }
+}

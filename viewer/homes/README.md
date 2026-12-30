@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,137 are eligible and 3,032 emit a detail,
+December 23, 2026 snapshot, 3,062 are eligible and 2,966 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -29,7 +29,7 @@ The groups below overlap.
   At [Elmwood](#elmwood) the stable has a point of its own. The
   unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
-- 2,114 buildings have roof color estimates from paired flights or
+- 2,072 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -256,7 +256,7 @@ threshold against dated views before restoring those details.
 
 Some solids have almost coincident exterior faces. At 6 Holden St, two
 complete window grids and their trim were drawn in the same place.
-`overlap.json` identifies 41 reviewed rows by the source mesh signature
+`overlap.json` identifies 40 reviewed rows by the source mesh signature
 and all parcel links. A change to either disables the correction. The
 filter only applies to estimated openings on these houses. It leaves
 site-specific elevations and the source solids alone.
