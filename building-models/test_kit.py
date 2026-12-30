@@ -1311,6 +1311,40 @@ class Kit(unittest.TestCase):
         with patch("panes.corners", side_effect=AssertionError("requires straight edges")):
             self.assertIsNone(gate._true_sides_score(None, cam, "front", parts, boxes))
 
+    def test_snap_limit_across_both_passes(self):
+        # The stronger edge belongs to a post in front of the door.
+        # Give every side the same choice on both passes to distinguish
+        # a cumulative limit from a limit on a single move or axis.
+        def profile(G, mag, a, b, c, d, deltas, size):
+            ones = np.ones(len(deltas))
+            ranks = .3 * ones
+            ranks[len(deltas) // 2 + 4] = .99  # six pixels
+            ranks[len(deltas) // 2 + 2] = .84  # three pixels
+            return dict(rank=ranks, valid=ones.astype(bool), align=ones, polarity=ones,
+                        grad=50 * ones, out_ratio=0 * ones)
+
+        rotation = cv2.Rodrigues(np.array([[0., -1, 0], [0., 0, -1], [1., 0, 0]]))[0].ravel()
+        cam = [*rotation, -20, 0, 4, 800]
+        size = [1600, 1200]
+        photo = np.zeros((1200, 1600, 3), np.uint8)
+        door = dict(type="door", name="entry", wall="front", at=0, px=["view", 740, 440, 860, 720])
+        boxes = {"entry": [-1.5, 1.5, 1, 8]}
+
+        def distances(**options):
+            with patch.object(solve, "_eval_side_profile", side_effect=profile):
+                fit, _, _ = solve.snap_opening_boxes([dict(door, **options)], boxes,
+                                                     {"view": dict(cam=cam, size=size)}, {"view": photo}, {})
+            before, after = (solve._wall_corners_uv(door, b["entry"], cam, size)[0] for b in (boxes, fit))
+            return np.linalg.norm(after - before, axis=1)
+
+        self.assertGreater(distances().max(), 12)
+        self.assertTrue(np.all(distances(snap_limit_px=5) <= 5))
+        self.assertGreater(distances(snap_limit_px=5).min(), 3)
+        np.testing.assert_array_equal(distances(snap_limit_px=2), [0] * 4)
+        for value in (-1, 0, True, "6", float("nan"), float("inf")):
+            with self.assertRaisesRegex(ValueError, "entry: snap_limit_px"):
+                distances(snap_limit_px=value)
+
     def test_gate_scores_snapped_px(self):
         with tempfile.TemporaryDirectory() as t, patch.object(gate, "outline", return_value=0.8):
             d = Path(t)
@@ -1532,6 +1566,35 @@ class Kit(unittest.TestCase):
             np.testing.assert_allclose(draw[:, 2], np.linspace(2.6, lawn, count + 1))
             self.assertIs(secondary_flight(key, "entry steps", v, faces)[0], v)
             self.assertIs(secondary_flight((*key[:2], "later"), name, v, faces)[0], v)
+
+    def test_pleasant_oval_keeps_the_original_glass_and_frame(self):
+        import walk_details as w
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+
+        key, name = w.PLEASANT_OVAL, "front A door 1"
+        a, b, low, top = 6.58, 9.25, 3.49, 10.29
+        door = np.array([[-23.7, a, low], [-23.48, b, top]])
+        plain = build.outline([(a, low), (b, low), (b, top), (a, top)])
+        hole = plain - w.glazed_leaf(key, a, b, low, top)
+        u, z, v, h = hole.bounds()
+        self.assertTrue(a + .4 < u < v < b - .4 and low + .5 < z < h < top - .4)
+        self.assertAlmostEqual(hole.area(), np.pi * .56 * 1.49, delta=.03)
+        verts, faces = w.rounded_lights(key, name, door, None)
+        np.testing.assert_allclose([verts.min(axis=0), verts.max(axis=0)], door, atol=.00001)
+        pieces = list(w.entrance_joinery(*key, name, verts))
+        self.assertEqual(len(pieces), 8)
+        # Project the actual faces. The raised oval surrounds the pane.
+        opening = Polygon(hole.to_polygons()[0]).buffer(-.001)
+        for points, indices in [(verts, faces), *((p, i) for _, p, i in pieces)]:
+            projected = (Polygon(t) for t in points[indices][:, :, 1:])
+            surface = unary_union([t for t in projected if t.area > 0])
+            self.assertTrue(surface.disjoint(opening))
+        for other, part in [(key, "front A door 2"), (key, "rear"),
+                            ((0, *key[1:]), name), ((key[0], "", key[2]), name),
+                            ((*key[:2], "changed"), name)]:
+            self.assertIs(w.rounded_lights(other, part, door, None)[0], door)
+            self.assertEqual(list(w.entrance_joinery(*other, part, door)), [])
 
     def test_paired_lights_are_inside_the_measured_backs(self):
         import walk_details as w

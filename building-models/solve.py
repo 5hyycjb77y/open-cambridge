@@ -878,6 +878,9 @@ def snap_opening_boxes(parts, boxes, cameras, photos_bgr, spec):
         # building frame. Keep the measured box on shaped or turned openings.
         if "turn" in p or p.get("style") in SHAPED_WINDOWS:
             continue
+        limit = p.get("snap_limit_px")
+        if limit is not None and (type(limit) not in (int, float) or not np.isfinite(limit) or limit <= 0):
+            raise ValueError(f"{p['name']}: snap_limit_px must be a positive number")
         stats["total"] += 1
         ph_name = p["px"][0]
         if ph_name not in cameras or ph_name not in slopes:
@@ -978,6 +981,14 @@ def snap_opening_boxes(parts, boxes, cameras, photos_bgr, spec):
                         continue
                     b_try = list(b_cur)
                     b_try[s_idx] = b_cur[s_idx] + float(deltas_ft[ci])
+                    if limit is not None:
+                        # A nearby post can win twice in a row. Limit the cumulative
+                        # movement of every corner from the original wall box, in
+                        # this camera, including rounding to the saved precision.
+                        b_try[s_idx] = round(b_try[s_idx], 2)
+                        trial, depth = _wall_corners_uv(p, b_try, cam, size)
+                        if depth.min() < 2 or np.linalg.norm(trial - uv0, axis=1).max() > limit:
+                            continue
                     w_cur, h_cur = b_cur[1] - b_cur[0], b_cur[3] - b_cur[2]
                     w_try, h_try = b_try[1] - b_try[0], b_try[3] - b_try[2]
                     w_ok = (min_w_ft <= w_try <= max_w_ft) or (w_cur < min_w_ft and w_cur < w_try <= max_w_ft) or (w_cur > max_w_ft and min_w_ft <= w_try < w_cur)
