@@ -45,7 +45,7 @@ export const prisonPoint = {
   // Look across the drive from the path beside the perimeter fence.
   courtView: [11523.84, -2827.36, 11538.35, -2694.79],
   shapeNote:
-    "The recessed entrance and curved screens follow the 2018 City photograph. Roof and screen heights are estimated from first laser returns, many classified as vegetation. The doorway details and paved approach are approximate.",
+    "The recessed entrance and curved screens follow a City photograph on file by July 2018. Roof and screen heights are estimated from first laser returns, many classified as vegetation. The doorway details and paved approach are approximate.",
   displayShape,
   draw,
 };
@@ -250,6 +250,39 @@ function draw(f, p) {
 // The light borders between these large panels appear in four flights.
 // The middle of the court is about 1.7 feet above the adjacent lawn.
 const paving = [0xab9c8a, 0xb0a08c, 0xb3a290, 0xb6a896, 0xa89887, 0xbaab98];
+// Lay the panels in openings in the light surround. Even a fraction
+// of an inch above the court can cast a dashed line at walking height.
+// This plan is fixed by the footprint and retaining wall signatures.
+const border = 0xc7b69d;
+let inlay;
+function courtPanels(plan) {
+  const outlines = plan.slice(),
+    holes = [],
+    panels = [];
+  for (let j = 0; j < 10; j++) {
+    for (let i = 0; i < (j < 8 ? 8 : 7); i++) {
+      const l = 9.07 + i * 5.13,
+        r = l + 4.58,
+        t = -13.89 - 5.17 * j,
+        b = t - 4.615;
+      const slab = [
+        [l, t],
+        [r, t],
+        [r, b],
+        [l, b],
+      ];
+      holes.push(outlines.length);
+      outlines.push(...slab);
+      panels.push([slab, paving[(i * 13 + j * j * 7 + j * i * 3) % paving.length]]);
+    }
+  }
+  const tiles = earcut(outlines.flat(), holes);
+  for (let i = 0; i < tiles.length; i += 3) {
+    panels.push([tiles.slice(i, i + 3).map((k) => outlines[k]), border]);
+  }
+  return panels;
+}
+
 function court(f, p) {
   const stone = p.screen ?? p.form;
   const planter = local(bed).slice(0, -1);
@@ -292,12 +325,23 @@ function court(f, p) {
     if (x >= head && x < foot && z >= far && z <= near) return level(tread(x));
     return insideRing(edge, x, z) ? back : insideRing(bedEdge, x, z) ? soil : null;
   };
-  stone(
-    plan.map((a) => point(a, back)),
-    0,
-    0xc7b69d,
-    "plan",
-  );
+  if (f.dist < 345) {
+    inlay ??= courtPanels(plan);
+    for (const [path, tone] of inlay)
+      stone(
+        path.map((a) => point(a, back)),
+        0,
+        tone,
+        "plan",
+      );
+  } else {
+    stone(
+      plan.map((a) => point(a, back)),
+      0,
+      border,
+      "plan",
+    );
+  }
   // Only the outer edges need a riser. The rest meet the entrance,
   // the ramped screen and the long planter side.
   for (const i of [12, 13, 14, 15, 16, 18, 19, plan.length - 2]) {
@@ -353,24 +397,4 @@ function court(f, p) {
     0x625941,
     "plan",
   );
-  if (f.dist < 345) {
-    for (let j = 0; j < 10; j++)
-      for (let i = 0; i < (j < 8 ? 8 : 7); i++) {
-        const l = 9.07 + i * 5.13,
-          r = l + 4.58,
-          t = -13.89 - 5.17 * j,
-          b = t - 4.615;
-        stone(
-          [
-            [l, back + 0.025, t],
-            [r, back + 0.025, t],
-            [r, back + 0.025, b],
-            [l, back + 0.025, b],
-          ],
-          0,
-          paving[(i * 13 + j * j * 7 + j * i * 3) % paving.length],
-          "plan",
-        );
-      }
-  }
 }

@@ -4398,3 +4398,29 @@ test("the four steps reach the measured court clear of the planter and opposite 
     assert.equal(f.walkLevel((x - f.X) * f.u + (y - f.Y) * f.v, (x - f.X) * f.v - (y - f.Y) * f.u), 3.21);
   }
 });
+
+test("the 78 Prison Point panels and their light joints partition one flat court", () => {
+  const paved = (dist) =>
+    trace(5866, dist)
+      .find((d) => d.f.front)
+      .form.filter(([vertices, , , plane]) => plane === "plan" && vertices.every(([, y]) => y === 1.706))
+      .map(([vertices]) => vertices);
+  const close = paved(30),
+    far = paved(400);
+  assert.equal(far.length, 1);
+  assert.equal(close.filter((v) => v.length === 4).length, 78);
+  const area = (vertices) =>
+    Math.abs(
+      vertices.reduce((sum, [x, , z], i) => {
+        const [a, , b] = vertices[(i + 1) % vertices.length];
+        return sum + x * b - z * a;
+      }, 0),
+    ) / 2;
+  const ring = [far[0].flatMap(([a, , b]) => [a, b])];
+  assert.ok(close.every((v) => area(v) > 1e-6 && v.every(([x, , z]) => insideRingOrCorner(x, z))));
+  function insideRingOrCorner(x, z) {
+    const outline = far[0];
+    return outline.some(([a, , b]) => a === x && b === z) || insidePolygon(ring, x, z);
+  }
+  assert.ok(Math.abs(close.reduce((sum, p) => sum + area(p), 0) - area(far[0])) < 1e-7);
+});
