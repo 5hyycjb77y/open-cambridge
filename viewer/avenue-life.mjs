@@ -5,7 +5,7 @@ import traffic from "../walk/parkway-traffic.json" with { type: "json" };
 import * as T from "three";
 import { trimCells } from "./trim-cells.mjs";
 import { streetBodies } from "./street-bodies.mjs";
-import { createActor, poseActor, disposeActor } from "./vehicles.js";
+import { createActor, poseActor, disposeActor, parkedFinish } from "./vehicles.js";
 import { streetFigure } from "./streetside-figure.mjs";
 import { drawFurniture } from "./furniture.js";
 import avenue from "../walk/avenue-life.json" with { type: "json" };
@@ -65,6 +65,7 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
   // In dense blocks one block-wide bounding sphere draws parked cars
   // behind the viewer. Shorter groups also keep most indices at 16 bits.
   const lots = overlap && figures.cars.length >= 6 ? trimCells(150) : null;
+  const parked = new Map();
   const bodies = [],
     contacts = [];
   const up = new T.Vector3(0, 1, 0);
@@ -105,7 +106,7 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
         parts.push(level(false, true));
       }
       const batch = lots && !walker ? lots.at(a, b) : bodies;
-      batch.push({ east: a, north: b, heading, height: walker ? step : 0, car: !walker, parts });
+      batch.push({ east: a, north: b, heading, height: walker ? step : 0, car: !walker, parts, id, shadow: contacts.length });
       const scale = walker ? new T.Vector3(2.9, 1, 4.2) : new T.Vector3(8.9, 1, 18.8);
       contacts.push(
         new T.Matrix4().compose(
@@ -123,6 +124,15 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
     if (!batch.length) continue;
     const { geometry, focus } = yield* streetBodies(batch, x, y);
     if (batch === bodies) group.userData.focusFigures = focus;
+    // Cars occupy the fixed prefix of each batch. Leave the pedestrian
+    // detail ranges and the rest of the parked row intact when driving one.
+    let start = 0;
+    for (const actor of batch) {
+      if (!actor.car) break;
+      const length = actor.active.body.index.count;
+      parked.set(actor.id, { index: geometry.index, start, length, contact: actor.shadow * 16 });
+      start += length;
+    }
     const mesh = new T.Mesh(geometry, material);
     mesh.name = batch === bodies ? "Mass Ave · illustrative pedestrians and parked cars" : "Mass Ave · parked cars";
     mesh.castShadow = mesh.receiveShadow = true;
@@ -152,6 +162,30 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
   contacts.forEach((matrix, i) => shadows.setMatrixAt(i, matrix));
   shadows.name = "Mass Ave · contact shade";
   group.add(shadows);
+  let hidden, restore;
+  group.userData.borrowCar = id => {
+    const next = parked.get(id);
+    if (next === hidden) return false;
+    restore?.();
+    hidden = next;
+    restore = null;
+    if (next) {
+      const { index, start, length, contact } = next, matrix = shadows.instanceMatrix;
+      const original = index.array.slice(start, start + length), shade = matrix.array.slice(contact, contact + 12);
+      index.array.fill(0, start, start + length);
+      matrix.array.fill(0, contact, contact + 12);
+      // A queued change to pedestrian detail might cover only later indices.
+      index.clearUpdateRanges();
+      index.needsUpdate = matrix.needsUpdate = true;
+      restore = () => {
+        index.array.set(original, start);
+        matrix.array.set(shade, contact);
+        index.clearUpdateRanges();
+        index.needsUpdate = matrix.needsUpdate = true;
+      };
+    }
+    return true;
+  };
 }
 
 // Short overhead spans in North Cambridge. Infer a run only between
@@ -223,8 +257,8 @@ export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, squ
   yield;
   const figures = selectFigures(x, y, mobile, overlap);
   // Share only the cars this block actually draws with the driving controls.
-  group.userData.parkedCars = figures.cars.map(({ a, b, bearing }) =>
-    ({ x: a, y: b, heading: Math.PI / 2 - bearing, size: 15.5 }));
+  group.userData.parkedCars = figures.cars.map(({ a, b, bearing, id }) =>
+    ({ id, x: a, y: b, heading: Math.PI / 2 - bearing, size: 15.5, ...parkedFinish(id % 11 + 113) }));
   if (Math.hypot(x - 5062, y + 6849) < (mobile ? 236 : 360) + overlap) {
     // Small illustrative groups on opposite sides of the center stair rail.
     for (const [offset, stair, bearing, id] of [

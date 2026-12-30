@@ -334,7 +334,13 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
           const here = pose(o.path, o.d), sin = Math.sin(here.heading), cos = Math.cos(here.heading);
           const brake = (b, reach) => {
             const dx = b.x - here.x, dy = b.y - here.y, front = dx * sin + dy * cos;
-            if (front > 0 && front < 90 && Math.abs(dx * cos - dy * sin) < reach) behind(o.d + Math.max(0, front - (b.size + o.size) / 2 - GAP), 0);
+            if (front > 0 && front < 90 && Math.abs(dx * cos - dy * sin) < reach) {
+              // A player cutting across this lane may leave too little room
+              // to stop. Bound emergency braking at 20 ft/s² by inverting
+              // the speed cap below. Fixed schedules and queues still win.
+              const emergency = b.dynamic ? Math.max(0, o.speed - 20 * dt - .5) ** 2 / 22 : 0;
+              behind(o.d + Math.max(emergency, front - (b.size + o.size) / 2 - GAP), 0);
+            }
           };
           for (const b of inTheWay) brake(b, 6.5);
           for (const b of bikes) brake(b, 4.2);

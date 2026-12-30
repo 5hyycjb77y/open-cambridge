@@ -141,13 +141,15 @@ function rack(parts, id, fine, side) {
     // The same latch meets the rack from either side.
     if (side === 1) bike.rotateY(Math.PI);
     parts.push(bike.translate(0.34 * side, 0, 0));
+    return bike;
   }
 }
 
 // Sample at both axles and pitch the whole bicycle to that line. Avoid
 // draping each vertex, which would warp the frame on a sloped sidewalk.
 export function cycleParking(sites, x, y, mobile, terrain, overlap = 0) {
-  const pieces = [];
+  const pieces = [], parked = [];
+  let offset = 0;
   for (const [row, id, east, north, axis, side] of placements) {
     if (!sites.has(row)) continue;
     // A curbside bike can be directly beside the walker even at the
@@ -164,6 +166,7 @@ export function cycleParking(sites, x, y, mobile, terrain, overlap = 0) {
       const bike = parkedCycle(frames[id], !mobile && d<92, id);
       bike.rotateX(-Math.PI/2).rotateY(-angle).translate(east,grade(0)+3.55,-north);
       pieces.push(bike);
+      offset += bike.index.count;
       continue;
     }
     const a = grade(-1.8),
@@ -171,12 +174,18 @@ export function cycleParking(sites, x, y, mobile, terrain, overlap = 0) {
     const pitch = Math.atan2(b - a, 3.6);
     const parts = [];
     const fine = !mobile && d < 95;
-    rack(parts, id, fine, side);
+    const cycle = rack(parts, id, fine, side);
     for (const part of parts) {
       part
         .rotateX(pitch)
         .rotateY(-angle)
         .translate(east, (a + b) / 2 + 0.39, -north);
+      if (part === cycle) parked.push({
+        id, x: east + .34 * side * v, y: north - .34 * side * u,
+        heading: angle + (side === 1 ? Math.PI : 0), color: frames[id % frames.length],
+        offset, count: part.index.count,
+      });
+      offset += part.index.count;
       pieces.push(part);
     }
   }
@@ -186,6 +195,25 @@ export function cycleParking(sites, x, y, mobile, terrain, overlap = 0) {
     new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
   );
   mesh.name = "Illustrated bicycle parking";
+  // Temporarily collapse just the borrowed frame's triangles. The rack,
+  // shop displays and other bikes remain in this one existing draw call.
+  const index = mesh.geometry.index;
+  let hidden, saved;
+  mesh.userData.parkedBikes = parked;
+  mesh.userData.borrowBike = id => {
+    if (hidden?.id === id) return false;
+    const restore = !!hidden;
+    if (hidden) index.array.set(saved, hidden.offset);
+    hidden = parked.find(p => p.id === id);
+    if (hidden) {
+      const {offset, count} = hidden;
+      saved = index.array.slice(offset, offset + count);
+      index.array.fill(saved[0], offset, offset + count);
+    }
+    if (!restore && !hidden) return false;
+    index.needsUpdate = true;
+    return true;
+  };
   mesh.castShadow = mesh.receiveShadow = true;
   return mesh;
 }

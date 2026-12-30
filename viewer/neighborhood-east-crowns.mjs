@@ -5,15 +5,22 @@
 // in half feet, counterclockwise from east. Keep the eight shade heights.
 import { districtStudy } from "./districts.mjs";
 import { amoryCourt } from "./neighborhood-east-amory-court.mjs";
+import { broadwayCourt } from "./neighborhood-east-broadway-court.mjs";
+import { decatur } from "./neighborhood-east-decatur.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { clifton } from "./neighborhood-east-clifton.mjs";
+import { jeffersonFive } from "./neighborhood-east-jefferson.mjs";
+import { thingvalla } from "./neighborhood-east-thingvalla.mjs";
+import { lancaster } from "./neighborhood-east-lancaster.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
 import { perryPath } from "./neighborhood-east-perry-path.mjs";
 import { pearlYard } from "./neighborhood-east-pearl-yard.mjs";
 import { riceGable } from "./neighborhood-east-rice-gable.mjs";
+import { elmBay } from "./neighborhood-east-elm-bay.mjs";
 import { elmGable } from "./neighborhood-east-elm-gable.mjs";
+import { franklinCorner } from "./neighborhood-east-franklin-corner.mjs";
 import { allstonCourt } from "./neighborhood-east-allston-court.mjs";
 import { elmPorch } from "./neighborhood-east-elm-porch.mjs";
 import { putnamCourt } from "./neighborhood-east-putnam.mjs";
@@ -174,6 +181,35 @@ const clearances = new Map([
     [[-.69886937, .71524933, 29.62, 30.1]]]],
   [41379, [2979, "-64821,59527,25.8", "258,64,33,49,53,50,35,58,56,51,30,20,18,18,16,12,9",
     [[-.27169699, -.96238285, 25.49, 30.68]]]],
+  // One yard crown reaches both the low deck rail and the higher
+  // west eave. Let the outer sprays return above each in turn.
+  [52834, [376, "9499,-42304,29.9", "299,67,11,35,61,86,46,39,62,61,23,20,17,15,12,10,9",
+    [[0.92244039, -0.38613951, 11.92, 14.84], [0.97786089, -0.20925603, 14.03, 19.47]]]],
+  // The low tree by the Lancaster carriage doors ends over the apron.
+  // Clear the west rake and both rear eaves without moving the trunks.
+  [48796, [2369, "-22838,28767,6.4", "64,17,9,28,36,18,21,30,32,13,15,20,15,18,17,15,12",
+    [[.02262201, .99974409, 8.58, 13.2]]]],
+  [48798, [2369, "-23059,28885,4.5", "45,16,9,10,15,17,17,16,13,17,17,20,20,18,14,13,9",
+    [[.99974409, -.02262201, 4.23, 14.3]]]],
+  [48803, [2369, "-22537,29191,35.4", "354,78,10,75,46,40,70,75,60,43,84,16,19,17,15,20,19",
+    [[-.98396054, -.17838625, 21.06, 17.35]]]],
+  [48804, [2369, "-23117,29234,19.3", "193,60,9,31,40,29,31,34,35,33,28,19,15,14,19,18,20",
+    [[.82381269, -.56686211, 12.94, 15.35]]]],
+  // The community-room glass is 12.72 ft from the root. Clear the
+  // 2.74-ft fascia and release the limit above the canopy.
+  [41337, [18014, "-64365,51545,14.1", "141,38,17,35,41,32,31,36,41,35,35,20,20,18,18,15,16",
+    [[-.05390922, .99854584, 9.83, 13.62]]]],
+  // 8 Thingvalla, the east stair bay, then the higher rake. At 10
+  // the long gable ends in a well on one side and two pumps on the
+  // other. Release each low limit before the upper windows.
+  [33256, [18018, "-109201,-7370,20.8", "208,58,10,53,28,35,42,41,32,24,38,18,13,16,20,20,14",
+    [[-.9978097, -.0661501, 5.87, 22.87], [-.9835939, -.1803971, 7.681, 24.26]]]],
+  [33247, [18019, "-109006,-8119,33.2", "332,72,8,59,56,50,86,57,48,67,77,18,20,15,18,16,14",
+    [[-.9995228, .0308894, 18.4, 4.85], [-.9428155, .3333151, 19.57, 27.3]]]],
+  [33249, [18019, "-109590,-7943,21.7", "217,67,8,33,23,34,40,33,25,38,37,13,19,20,20,16,15",
+    [[.9992428, .038909, 4.182, 4.07], [.9870527, .1603961, 6.946, 32.12]]]],
+  [33251, [18019, "-109651,-7616,18.6", "186,66,24,25,27,36,21,9,10,28,36,18,20,15,20,19,15",
+    [[.6656197, -.7462911, 17.048, 25.79]]]],
   // The roof access box at Perry is higher than the main roof.
   [53222, [4298, "14498,-59666,28.8", "288,72,35,53,44,55,48,41,51,50,52,20,19,18,16,16,18",
     [[.6087, .7934, 16.01, 45.1]]]],
@@ -201,6 +237,9 @@ const clearances = new Map([
     [[-0.95690481, -0.29040176, 8.74, 20.5]]]],
   [55908, [6279, "41324,-23589,20.6", "206,53,15,32,44,45,45,37,43,46,46,20,18,15,17,18,16",
     [[-0.41414949, -0.91020888, 9.29, 21.14]]]],
+  // 229 Elm. Only the house side of the yard tree at the rear corner.
+  [56181, [6727, "42857,-20880,7", "70,28,7,17,11,18,16,15,17,14,18,20,18,17,16,15,13",
+    [[.41123294, .91153029, 7.48, 23.82]]]],
   // Rear corners of 321 Elm. Fit the side facing the parapet.
   [56207, [993, "44847,-14353,16.6", "166,47,10,39,38,28,38,21,37,30,33,0,18,20,18,15,16",
     [[.84162542,.54006171,15.43,30.77]]]],
@@ -276,22 +315,38 @@ const clearances = new Map([
     [[-0.8989407, 0.43807034, 6.36, 27.15]]]],
   [55405, [6609, "30156,-21206,24.8", "248,52,7,68,49,46,57,73,17,70,66,20,17,16,15,13,11",
     [[0.75592592, -0.65465717, 30.21, 21.45]]]],
+  // Broadway. The nearest crown reaches the foot of the garden
+  // steps. The low leaf cards of the other two cross the deck and eave.
+  [53830, [5987, "17243,-26515,35.3", "353,83,8,65,60,59,57,38,79,50,43,18,17,20,15,15,14",
+    [[0.46849731, 0.88346492, 8.85, 14.85]]]],
+  [53831, [5987, "16919,-26423,27.6", "276,83,10,31,50,42,40,24,37,44,38,13,20,16,15,15,13",
+    [[0.46849731, 0.88346492, 19.14, 18.5]]]],
+  [53834, [5987, "17100,-25947,34.9", "349,80,15,47,41,54,77,72,18,55,87,20,19,14,20,17,14",
+    [[0.88346492, -0.46849731, 2.49, 35.01]]]],
+  // The rear face of the suspended bay overlooks the large yard tree.
+  [54029, [4186, "19644,-61089,45", "450,98,13,80,75,59,68,83,67,69,71,20,16,14,15,13,9",
+    [[-0.61898292, -0.78540445, 28.34, 35.45]]]],
 ]);
 
 function besideWall([row, position, size, facade, seed, species = "", near], i, point, shape, buildings, terrainEnabled) {
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row];
+  const study = franklinCorner[row] ?? jeffersonFive[row] ?? thingvalla[row] ?? lancaster[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmBay[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? broadwayCourt[row] ?? decatur[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  const variant = clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
-    riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
+  const variant = franklinCorner[row] ? "franklin-corner" :
+    jeffersonFive[row] ? "jefferson-five" :
+    thingvalla[row] ? "thingvalla-" + row :
+    lancaster[row] ? "lancaster" : clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
+    riceGable[row] ? "rice-gable" : elmBay[row] ? "elm-bay" : elmGable[row] ? "elm-gable" :
     perryPath[row] ? "perry-path" : pearlYard[row] ? "pearl-yard" :
     putnamCourt[row] ? "putnam-bay" :
     rollins[row] ? "rollins-court" :
     sodenCourt[row] ? "soden-court" :
     websterCorner[row] ? "webster-corner" :
     amoryCourt[row] ? "amory-court" :
+    broadwayCourt[row] ? "broadway-court" :
+    decatur[row] ? "decatur" :
     prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
   return { ...shape, facade, variant };
@@ -299,18 +354,23 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const clearance = clearances.get(i);
-  if ((i === 52727 || i === 55401) && shape?.facade) {
+  if ((i === 52727 || i === 55401 || i === 51536) && shape?.facade) {
     // The opposite face was already limited by the photo pack at
-    // 199 Hamilton (4041, 671586fb2e50) or 104A Inman (6601, a1a1d3e63fee).
+    // 199 Hamilton, 104A Inman or 12 Prince. On Prince the neighboring
+    // stair and eave have separate clearances at different heights.
     // Combine only the exact single plane. Keep the incoming shape intact.
     const { facade, ...stock } = shape;
-    const other = i === 52727 ? [-.613204, -.789925, 23.56, 36.8] : [-.88598, .463724, 14.92, 36.8];
+    const other = i === 51536 ? [.840524, -.541774, 16.46, 47] :
+      i === 52727 ? [-.613204, -.789925, 23.56, 36.8] : [-.88598, .463724, 14.92, 36.8];
     if (!Array.isArray(facade) || facade.length !== 1 || !Array.isArray(facade[0]) ||
         facade[0].length !== 4 || !other.every((v, k) => facade[0][k] === v)) return shape;
     const fit = besideWall(clearance, i, point, stock, buildings, terrainEnabled);
     if (fit === stock) return shape;
-    const variant = i === 52727 ? "erie-hamilton" : "amory-inman";
-    return { ...fit, facade: [...facade, ...fit.facade], variant };
+    const variant = i === 51536 ? "prince-pair" : i === 52727 ? "erie-hamilton" : "amory-inman";
+    // At the narrow Prince gap, the street-facing cap must come last.
+    // Bending around the stair can push low leaves toward the other house.
+    const combined = i === 51536 ? [...fit.facade, ...facade] : [...facade, ...fit.facade];
+    return { ...fit, facade: combined, variant };
   }
   if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);

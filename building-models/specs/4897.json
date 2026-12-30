@@ -14,7 +14,7 @@
   "x_axis_deg": -115.27183921432615,
   "z0_navd88_ft": 9.350375000000074
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -44,11 +44,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "8b19567e653365eb095b179f1287dae10a1a3f4f",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -67,6 +67,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -76,7 +82,7 @@
    "covered": 1.0,
    "median_ft": 0.17,
    "bias_ft": 0.14,
-   "within_1ft": 0.959,
+   "within_1ft": 0.962,
    "over_3ft": 0.037,
    "inset_ft": 2.5
   },
@@ -95,34 +101,41 @@
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 7,
-   "photo": 250,
-   "guess": 405
+   "laser": 9,
+   "photo": 243,
+   "guess": 588
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "almost no openings read"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-1": {
    "cam": [
-    1.3496385847954786,
-    -0.5187067315851092,
-    0.6003150240731878,
-    -95.14704649234297,
-    -109.93546640488734,
-    2.628531346001472,
-    1179.173784538747
+    1.34955039821834,
+    -0.5187540112094436,
+    0.6003452927643002,
+    -95.15130632641731,
+    -109.92833363224786,
+    2.6210818355163825,
+    1179.1785854935613
    ],
    "size": [
     1024,
     768
    ],
-   "median_px": 1.2046975311674444,
-   "renamed": {}
+   "median_px": 1.202165812084401,
+   "renamed": {},
+   "eye_ft": 3.4,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.852,
+    "outline_after": 0.852,
+    "wire_before": 0.767,
+    "wire_after": 0.767
+   }
   }
  },
  "spec": {
@@ -132,24 +145,33 @@
    "The four sill heights (6.4, 15.4, 24.5 and 33.6 ft) were solved with the camera from 27 sightings on six wall corners. The laser gives the flat roof at 40 ft and the round roof structure at 47.9 ft.",
    "The measured photo is stamped 07/09/2019 and shows finished cladding. An earlier one, https://housing.crschmidt.net/prop-images/9616.jpg, stamped 04/03/2014, shows the same windows and the roof structure while some panels were still being replaced.",
    "The two brick walls at the entrance were placed from laser returns at their tops; the left one lands on the dark brick edge in the photo.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9616.jpg (SHA-256 4c790d92aa58126d0045492585b7d30877d07c5f734ce8cec9a7566c4fd1a6f7, taken 2019-07-09), corners missed by a median 1.2 px of 1024.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9616.jpg (SHA-256 4c790d92aa58126d0045492585b7d30877d07c5f734ce8cec9a7566c4fd1a6f7, taken 2019-07-09).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The curved front has five broad facets visible in the July 2019 photograph. Each pair of dark lights was read on its own wall plane. The parking sign and tree interrupt four of the lowest pairs, so those follow the neighboring rhythm.",
+   "The recessed entrance can be seen between the two brick fins in the 2023 and 2024 comparison. A glazed door, jointed glass block wall and transom are estimated from those views. The projecting grilles and small round outlets follow the 2019 image. The roof light peaks near 50.5 feet in the scan. Its approximate dome follows the high central returns, with the broader rim near 48.4 feet. The lower returns through the light remain in the comparison.",
+   "Additional visual checks at this footprint used the City of Cambridge GIS 2023 and 2024 comparison on 30 December 2026 (Bluesky Geospatial and Esri ArcGIS Reality). Oblique views give approximate appearance only. The saved photographs and survey control the fit. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "The photo gate flagged that almost no openings were read. That is because the repeated windows were entered in feet from the solved camera, not as pixel boxes; the overlay was checked by eye on the five sides that face the camera.",
-   "The photo shows about six of the 17 sides. The other sides, away from the street, copy the same windows and panels as guesses; doors or changes there are unknown.",
-   "The recessed entrance between the two brick walls is hidden. It is left plain, but it is unseen, not known to be blank. Its terrace, doors and steps are not modeled.",
    "The City maps a small stair at the back right. No photo shows it, so it was left out.",
-   "Air conditioner sleeves, small wall vents, roof fans and pipes are not modeled. A tree and hedge hide part of the ground floor."
+   "The narrow returns, far side and obscured ground-floor panels repeat the visible spacing as estimates. The exact divisions around the back are uncertain.",
+   "Panel profiles, the number of glass block courses, door hardware and vent grilles are estimates. The scattered equipment and conduits on the roof are omitted."
   ],
   "colors": {
    "wood": "#978a7f",
-   "stone": "#b8aa92",
-   "trim": "#dcdcda",
+   "stone": "#b7aa91",
+   "trim": "#cecfcc",
    "frame": "#77736c",
    "glass": "#36404b",
-   "brick": "#4d2d30",
-   "roof": "#8b8a86"
+   "brick": "#8e4d42",
+   "roof": "#65666b",
+   "panel": "#998b80",
+   "door": "#52483d",
+   "smoke": "#63706c",
+   "joint": "#9e998a",
+   "bronze": "#6a6257",
+   "vent": "#424444",
+   "aluminum": "#aeb3b0",
+   "light": "#89a7b2"
   },
   "blank": [
    "front A",
@@ -425,7 +447,7 @@
      ]
     ],
     "top": 40.0,
-    "material": "wood",
+    "material": "panel",
     "roof": "roof",
     "overhang": 0.05,
     "from": "laser"
@@ -505,7 +527,7 @@
     ],
     "base": 39.0,
     "top": 47.9,
-    "material": "wood",
+    "material": "trim",
     "roof": "roof",
     "overhang": 0.15,
     "from": "laser"
@@ -3031,30 +3053,6 @@
     "from": "guess"
    },
    {
-    "type": "windows",
-    "name": "face 7 windows floor 4",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     33.87,
-     36.47
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     1.51,
-     -32.6,
-     -267.35
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 7 window post 4",
     "area": [
@@ -3080,30 +3078,6 @@
      36.47
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 7 windows floor 3",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     24.84,
-     27.44
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     1.51,
-     -32.6,
-     -267.35
-    ],
     "from": "photo"
    },
    {
@@ -3135,30 +3109,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 7 windows floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     15.75,
-     18.35
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     1.51,
-     -32.6,
-     -267.35
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 7 window post 2",
     "area": [
@@ -3184,30 +3134,6 @@
      18.349999999999998
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 7 windows floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     6.7,
-     9.3
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     1.51,
-     -32.6,
-     -267.35
-    ],
     "from": "photo"
    },
    {
@@ -3519,30 +3445,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 8 windows floor 4",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     33.87,
-     36.47
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -10.365,
-     -30.945,
-     -288.52
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 8 window post 4",
     "area": [
@@ -3568,30 +3470,6 @@
      36.47
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 8 windows floor 3",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     24.84,
-     27.44
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -10.365,
-     -30.945,
-     -288.52
-    ],
     "from": "photo"
    },
    {
@@ -3623,30 +3501,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 8 windows floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     15.75,
-     18.35
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -10.365,
-     -30.945,
-     -288.52
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 8 window post 2",
     "area": [
@@ -3672,30 +3526,6 @@
      18.349999999999998
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 8 windows floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     6.7,
-     9.3
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -10.365,
-     -30.945,
-     -288.52
-    ],
     "from": "photo"
    },
    {
@@ -4007,30 +3837,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 9 windows floor 4",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     33.87,
-     36.47
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -20.845,
-     -25.11,
-     -309.7
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 9 window post 4",
     "area": [
@@ -4056,30 +3862,6 @@
      36.47
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 9 windows floor 3",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     24.84,
-     27.44
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -20.845,
-     -25.11,
-     -309.7
-    ],
     "from": "photo"
    },
    {
@@ -4111,30 +3893,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 9 windows floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     15.75,
-     18.35
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -20.845,
-     -25.11,
-     -309.7
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 9 window post 2",
     "area": [
@@ -4160,30 +3918,6 @@
      18.349999999999998
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 9 windows floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     6.7,
-     9.3
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -20.845,
-     -25.11,
-     -309.7
-    ],
     "from": "photo"
    },
    {
@@ -4495,30 +4229,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 10 windows floor 4",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     33.87,
-     36.47
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -28.51,
-     -15.88,
-     -330.88
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 10 window post 4",
     "area": [
@@ -4544,30 +4254,6 @@
      36.47
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 10 windows floor 3",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     24.84,
-     27.44
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -28.51,
-     -15.88,
-     -330.88
-    ],
     "from": "photo"
    },
    {
@@ -4599,30 +4285,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 10 windows floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     15.75,
-     18.35
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -28.51,
-     -15.88,
-     -330.88
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 10 window post 2",
     "area": [
@@ -4648,30 +4310,6 @@
      18.349999999999998
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 10 windows floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     6.7,
-     9.3
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -28.51,
-     -15.88,
-     -330.88
-    ],
     "from": "photo"
    },
    {
@@ -4983,30 +4621,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 11 windows floor 4",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     33.87,
-     36.47
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -32.32,
-     -4.51,
-     -352.06
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 11 window post 4",
     "area": [
@@ -5032,30 +4646,6 @@
      36.47
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 11 windows floor 3",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     24.84,
-     27.44
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -32.32,
-     -4.51,
-     -352.06
-    ],
     "from": "photo"
    },
    {
@@ -5087,30 +4677,6 @@
     "from": "photo"
    },
    {
-    "type": "windows",
-    "name": "face 11 windows floor 2",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     15.75,
-     18.35
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -32.32,
-     -4.51,
-     -352.06
-    ],
-    "from": "photo"
-   },
-   {
     "type": "block",
     "name": "face 11 window post 2",
     "area": [
@@ -5136,30 +4702,6 @@
      18.349999999999998
     ],
     "material": "stone",
-    "from": "photo"
-   },
-   {
-    "type": "windows",
-    "name": "face 11 windows floor 1",
-    "wall": "front",
-    "at": 0,
-    "centers": [
-     -2.92,
-     2.92
-    ],
-    "width": 5.1,
-    "z": [
-     6.7,
-     9.3
-    ],
-    "panes": 2,
-    "style": "casement",
-    "trim": "none",
-    "turn": [
-     -32.32,
-     -4.51,
-     -352.06
-    ],
     "from": "photo"
    },
    {
@@ -5492,7 +5034,7 @@
      -29.855,
      -246.17
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "block",
@@ -5544,7 +5086,7 @@
      -29.855,
      -246.17
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "block",
@@ -5596,7 +5138,7 @@
      -29.855,
      -246.17
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "block",
@@ -5648,7 +5190,7 @@
      -29.855,
      -246.17
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "block",
@@ -11369,6 +10911,6369 @@
     ],
     "material": "brick",
     "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 4 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     702,
+     241,
+     731,
+     275
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 4 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     668,
+     232,
+     700,
+     265
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 3 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     704,
+     325,
+     733,
+     355
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 3 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     670,
+     317,
+     702,
+     349
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 2 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     707,
+     409,
+     737,
+     438
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 2 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     672,
+     404,
+     705,
+     434
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 1 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     710,
+     498,
+     738,
+     524
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 7 windows floor 1 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     1.51,
+     -32.6,
+     -267.35
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     675,
+     497,
+     705,
+     523
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 4 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     615,
+     224,
+     660,
+     255
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 4 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     564,
+     219,
+     610,
+     249
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 3 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     617,
+     313,
+     661,
+     342
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 3 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     565,
+     308,
+     611,
+     338
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 2 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     618,
+     404,
+     662,
+     431
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 2 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     566,
+     400,
+     612,
+     429
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 1 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     621,
+     495,
+     665,
+     522
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 8 windows floor 1 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -10.365,
+     -30.945,
+     -288.52
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     568,
+     493,
+     614,
+     521
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 4 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     501,
+     220,
+     552,
+     244
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 4 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     442,
+     218,
+     494,
+     244
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 3 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     501,
+     310,
+     553,
+     334
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 3 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     442,
+     310,
+     494,
+     334
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 2 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     502,
+     401,
+     554,
+     427
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 2 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     442,
+     402,
+     494,
+     426
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 1 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     502,
+     495,
+     556,
+     521
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 9 windows floor 1 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     0.37,
+     5.47,
+     6.7,
+     9.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -20.845,
+     -25.11,
+     -309.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 4 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     383,
+     225,
+     430,
+     243
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 4 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     331,
+     229,
+     376,
+     248
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 3 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     382,
+     313,
+     429,
+     333
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 3 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     329,
+     317,
+     375,
+     337
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 2 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     382,
+     404,
+     429,
+     426
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 2 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     327,
+     406,
+     373,
+     429
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 1 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -5.47,
+     -0.37,
+     6.7,
+     9.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "face 10 windows floor 1 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     0.37,
+     5.47,
+     6.7,
+     9.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -28.51,
+     -15.88,
+     -330.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 4 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     289,
+     241,
+     321,
+     254
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 4 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     254,
+     249,
+     284,
+     263
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 3 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     286,
+     325,
+     319,
+     341
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 3 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     252,
+     331,
+     282,
+     348
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 2 1",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     284,
+     412,
+     317,
+     431
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 2 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     248,
+     416,
+     279,
+     435
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 1 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -5.47,
+     -0.37,
+     6.7,
+     9.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "face 11 windows floor 1 2",
+    "wall": "front",
+    "at": 0,
+    "style": "casement",
+    "trim": "none",
+    "panes": 2,
+    "turn": [
+     -32.32,
+     -4.51,
+     -352.06
+    ],
+    "from": "photo",
+    "px": [
+     "photo-1",
+     247,
+     502,
+     277,
+     525
+    ],
+    "measure_turn": true,
+    "snap_limit_px": 2
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4",
+    "area": [
+     [
+      -5.388,
+      -32.507
+     ],
+     [
+      -7.598,
+      -31.767
+     ],
+     [
+      -7.823,
+      -32.44
+     ],
+     [
+      -5.614,
+      -33.18
+     ]
+    ],
+    "z": [
+     31.93,
+     33.28
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4 grille",
+    "area": [
+     [
+      -5.693,
+      -33.117
+     ],
+     [
+      -7.722,
+      -32.437
+     ],
+     [
+      -7.751,
+      -32.522
+     ],
+     [
+      -5.721,
+      -33.202
+     ]
+    ],
+    "z": [
+     32.03,
+     33.18
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4 louver 1",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     32.985,
+     33.05
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4 louver 2",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     32.795,
+     32.86
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4 louver 3",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     32.605,
+     32.67
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4 louver 4",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     32.415,
+     32.48
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.4 louver 5",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     32.225,
+     32.29
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3",
+    "area": [
+     [
+      -5.388,
+      -32.507
+     ],
+     [
+      -7.598,
+      -31.767
+     ],
+     [
+      -7.823,
+      -32.44
+     ],
+     [
+      -5.614,
+      -33.18
+     ]
+    ],
+    "z": [
+     22.9,
+     24.25
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3 grille",
+    "area": [
+     [
+      -5.693,
+      -33.117
+     ],
+     [
+      -7.722,
+      -32.437
+     ],
+     [
+      -7.751,
+      -32.522
+     ],
+     [
+      -5.721,
+      -33.202
+     ]
+    ],
+    "z": [
+     23.0,
+     24.15
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3 louver 1",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     23.955,
+     24.02
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3 louver 2",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     23.765,
+     23.83
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3 louver 3",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     23.575,
+     23.64
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3 louver 4",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     23.385,
+     23.45
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.3 louver 5",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     23.195,
+     23.26
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2",
+    "area": [
+     [
+      -5.388,
+      -32.507
+     ],
+     [
+      -7.598,
+      -31.767
+     ],
+     [
+      -7.823,
+      -32.44
+     ],
+     [
+      -5.614,
+      -33.18
+     ]
+    ],
+    "z": [
+     13.81,
+     15.16
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2 grille",
+    "area": [
+     [
+      -5.693,
+      -33.117
+     ],
+     [
+      -7.722,
+      -32.437
+     ],
+     [
+      -7.751,
+      -32.522
+     ],
+     [
+      -5.721,
+      -33.202
+     ]
+    ],
+    "z": [
+     13.91,
+     15.06
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2 louver 1",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     14.865,
+     14.93
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2 louver 2",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     14.675,
+     14.74
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2 louver 3",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     14.485,
+     14.55
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2 louver 4",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     14.295,
+     14.36
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.2 louver 5",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     14.105,
+     14.17
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1",
+    "area": [
+     [
+      -5.388,
+      -32.507
+     ],
+     [
+      -7.598,
+      -31.767
+     ],
+     [
+      -7.823,
+      -32.44
+     ],
+     [
+      -5.614,
+      -33.18
+     ]
+    ],
+    "z": [
+     4.76,
+     6.11
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1 grille",
+    "area": [
+     [
+      -5.693,
+      -33.117
+     ],
+     [
+      -7.722,
+      -32.437
+     ],
+     [
+      -7.751,
+      -32.522
+     ],
+     [
+      -5.721,
+      -33.202
+     ]
+    ],
+    "z": [
+     4.86,
+     6.01
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1 louver 1",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     5.815,
+     5.88
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1 louver 2",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     5.625,
+     5.69
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1 louver 3",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     5.435,
+     5.5
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1 louver 4",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     5.245,
+     5.31
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 8.1 louver 5",
+    "area": [
+     [
+      -5.721,
+      -33.186
+     ],
+     [
+      -7.741,
+      -32.509
+     ],
+     [
+      -7.763,
+      -32.576
+     ],
+     [
+      -5.744,
+      -33.252
+     ]
+    ],
+    "z": [
+     5.055,
+     5.12
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4",
+    "area": [
+     [
+      -31.563,
+      -9.216
+     ],
+     [
+      -31.879,
+      -6.947
+     ],
+     [
+      -32.582,
+      -7.046
+     ],
+     [
+      -32.266,
+      -9.314
+     ]
+    ],
+    "z": [
+     31.93,
+     33.28
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4 grille",
+    "area": [
+     [
+      -32.244,
+      -9.215
+     ],
+     [
+      -32.534,
+      -7.135
+     ],
+     [
+      -32.624,
+      -7.147
+     ],
+     [
+      -32.334,
+      -9.227
+     ]
+    ],
+    "z": [
+     32.03,
+     33.18
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4 louver 1",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     32.985,
+     33.05
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4 louver 2",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     32.795,
+     32.86
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4 louver 3",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     32.605,
+     32.67
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4 louver 4",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     32.415,
+     32.48
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.4 louver 5",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     32.225,
+     32.29
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3",
+    "area": [
+     [
+      -31.563,
+      -9.216
+     ],
+     [
+      -31.879,
+      -6.947
+     ],
+     [
+      -32.582,
+      -7.046
+     ],
+     [
+      -32.266,
+      -9.314
+     ]
+    ],
+    "z": [
+     22.9,
+     24.25
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3 grille",
+    "area": [
+     [
+      -32.244,
+      -9.215
+     ],
+     [
+      -32.534,
+      -7.135
+     ],
+     [
+      -32.624,
+      -7.147
+     ],
+     [
+      -32.334,
+      -9.227
+     ]
+    ],
+    "z": [
+     23.0,
+     24.15
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3 louver 1",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     23.955,
+     24.02
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3 louver 2",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     23.765,
+     23.83
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3 louver 3",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     23.575,
+     23.64
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3 louver 4",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     23.385,
+     23.45
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.3 louver 5",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     23.195,
+     23.26
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1",
+    "area": [
+     [
+      -31.563,
+      -9.216
+     ],
+     [
+      -31.879,
+      -6.947
+     ],
+     [
+      -32.582,
+      -7.046
+     ],
+     [
+      -32.266,
+      -9.314
+     ]
+    ],
+    "z": [
+     4.76,
+     6.11
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1 grille",
+    "area": [
+     [
+      -32.244,
+      -9.215
+     ],
+     [
+      -32.534,
+      -7.135
+     ],
+     [
+      -32.624,
+      -7.147
+     ],
+     [
+      -32.334,
+      -9.227
+     ]
+    ],
+    "z": [
+     4.86,
+     6.01
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1 louver 1",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     5.815,
+     5.88
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1 louver 2",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     5.625,
+     5.69
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1 louver 3",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     5.435,
+     5.5
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1 louver 4",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     5.245,
+     5.31
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 11.1 louver 5",
+    "area": [
+     [
+      -32.319,
+      -9.22
+     ],
+     [
+      -32.608,
+      -7.15
+     ],
+     [
+      -32.677,
+      -7.16
+     ],
+     [
+      -32.389,
+      -9.23
+     ]
+    ],
+    "z": [
+     5.055,
+     5.12
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4",
+    "area": [
+     [
+      10.41,
+      -30.972
+     ],
+     [
+      8.342,
+      -31.885
+     ],
+     [
+      8.629,
+      -32.534
+     ],
+     [
+      10.696,
+      -31.621
+     ]
+    ],
+    "z": [
+     31.93,
+     33.28
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4 grille",
+    "area": [
+     [
+      10.595,
+      -31.627
+     ],
+     [
+      8.702,
+      -32.464
+     ],
+     [
+      8.738,
+      -32.546
+     ],
+     [
+      10.632,
+      -31.71
+     ]
+    ],
+    "z": [
+     32.03,
+     33.18
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4 louver 1",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     32.985,
+     33.05
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4 louver 2",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     32.795,
+     32.86
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4 louver 3",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     32.605,
+     32.67
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4 louver 4",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     32.415,
+     32.48
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.4 louver 5",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     32.225,
+     32.29
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3",
+    "area": [
+     [
+      10.41,
+      -30.972
+     ],
+     [
+      8.342,
+      -31.885
+     ],
+     [
+      8.629,
+      -32.534
+     ],
+     [
+      10.696,
+      -31.621
+     ]
+    ],
+    "z": [
+     22.9,
+     24.25
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3 grille",
+    "area": [
+     [
+      10.595,
+      -31.627
+     ],
+     [
+      8.702,
+      -32.464
+     ],
+     [
+      8.738,
+      -32.546
+     ],
+     [
+      10.632,
+      -31.71
+     ]
+    ],
+    "z": [
+     23.0,
+     24.15
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3 louver 1",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     23.955,
+     24.02
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3 louver 2",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     23.765,
+     23.83
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3 louver 3",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     23.575,
+     23.64
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3 louver 4",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     23.385,
+     23.45
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.3 louver 5",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     23.195,
+     23.26
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2",
+    "area": [
+     [
+      10.41,
+      -30.972
+     ],
+     [
+      8.342,
+      -31.885
+     ],
+     [
+      8.629,
+      -32.534
+     ],
+     [
+      10.696,
+      -31.621
+     ]
+    ],
+    "z": [
+     13.81,
+     15.16
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2 grille",
+    "area": [
+     [
+      10.595,
+      -31.627
+     ],
+     [
+      8.702,
+      -32.464
+     ],
+     [
+      8.738,
+      -32.546
+     ],
+     [
+      10.632,
+      -31.71
+     ]
+    ],
+    "z": [
+     13.91,
+     15.06
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2 louver 1",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     14.865,
+     14.93
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2 louver 2",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     14.675,
+     14.74
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2 louver 3",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     14.485,
+     14.55
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2 louver 4",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     14.295,
+     14.36
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cooling sleeve 6.2 louver 5",
+    "area": [
+     [
+      10.621,
+      -31.698
+     ],
+     [
+      8.737,
+      -32.53
+     ],
+     [
+      8.765,
+      -32.594
+     ],
+     [
+      10.649,
+      -31.762
+     ]
+    ],
+    "z": [
+     14.105,
+     14.17
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 1 stem",
+    "area": [
+     [
+      -26.534,
+      -19.221
+     ],
+     [
+      -26.661,
+      -18.994
+     ],
+     [
+      -27.141,
+      -19.261
+     ],
+     [
+      -27.015,
+      -19.489
+     ]
+    ],
+    "z": [
+     37.84,
+     38.16
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 1 rim",
+    "area": [
+     [
+      -26.76,
+      -19.495
+     ],
+     [
+      -27.013,
+      -19.041
+     ],
+     [
+      -27.231,
+      -19.162
+     ],
+     [
+      -26.978,
+      -19.617
+     ]
+    ],
+    "z": [
+     37.839,
+     38.161
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 1 heights",
+    "area": [
+     [
+      -26.818,
+      -19.411
+     ],
+     [
+      -26.972,
+      -19.134
+     ],
+     [
+      -27.173,
+      -19.246
+     ],
+     [
+      -27.019,
+      -19.523
+     ]
+    ],
+    "z": [
+     37.74,
+     38.26
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 1 grille",
+    "area": [
+     [
+      -27.013,
+      -19.493
+     ],
+     [
+      -27.144,
+      -19.257
+     ],
+     [
+      -27.196,
+      -19.286
+     ],
+     [
+      -27.065,
+      -19.522
+     ]
+    ],
+    "z": [
+     37.9,
+     38.1
+    ],
+    "material": "vent",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 2 stem",
+    "area": [
+     [
+      -26.534,
+      -19.221
+     ],
+     [
+      -26.661,
+      -18.994
+     ],
+     [
+      -27.141,
+      -19.261
+     ],
+     [
+      -27.015,
+      -19.489
+     ]
+    ],
+    "z": [
+     28.7,
+     29.02
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 2 rim",
+    "area": [
+     [
+      -26.76,
+      -19.495
+     ],
+     [
+      -27.013,
+      -19.041
+     ],
+     [
+      -27.231,
+      -19.162
+     ],
+     [
+      -26.978,
+      -19.617
+     ]
+    ],
+    "z": [
+     28.699,
+     29.021
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 2 heights",
+    "area": [
+     [
+      -26.818,
+      -19.411
+     ],
+     [
+      -26.972,
+      -19.134
+     ],
+     [
+      -27.173,
+      -19.246
+     ],
+     [
+      -27.019,
+      -19.523
+     ]
+    ],
+    "z": [
+     28.6,
+     29.12
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 2 grille",
+    "area": [
+     [
+      -27.013,
+      -19.493
+     ],
+     [
+      -27.144,
+      -19.257
+     ],
+     [
+      -27.196,
+      -19.286
+     ],
+     [
+      -27.065,
+      -19.522
+     ]
+    ],
+    "z": [
+     28.76,
+     28.96
+    ],
+    "material": "vent",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 3 stem",
+    "area": [
+     [
+      -26.534,
+      -19.221
+     ],
+     [
+      -26.661,
+      -18.994
+     ],
+     [
+      -27.141,
+      -19.261
+     ],
+     [
+      -27.015,
+      -19.489
+     ]
+    ],
+    "z": [
+     19.69,
+     20.01
+    ],
+    "material": "vent",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 3 rim",
+    "area": [
+     [
+      -26.76,
+      -19.495
+     ],
+     [
+      -27.013,
+      -19.041
+     ],
+     [
+      -27.231,
+      -19.162
+     ],
+     [
+      -26.978,
+      -19.617
+     ]
+    ],
+    "z": [
+     19.689,
+     20.011
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 3 heights",
+    "area": [
+     [
+      -26.818,
+      -19.411
+     ],
+     [
+      -26.972,
+      -19.134
+     ],
+     [
+      -27.173,
+      -19.246
+     ],
+     [
+      -27.019,
+      -19.523
+     ]
+    ],
+    "z": [
+     19.59,
+     20.11
+    ],
+    "material": "aluminum",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "round outlet 3 grille",
+    "area": [
+     [
+      -27.013,
+      -19.493
+     ],
+     [
+      -27.144,
+      -19.257
+     ],
+     [
+      -27.196,
+      -19.286
+     ],
+     [
+      -27.065,
+      -19.522
+     ]
+    ],
+    "z": [
+     19.75,
+     19.95
+    ],
+    "material": "vent",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "street door",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.835,
+     1.835,
+     0.095,
+     8.18
+    ],
+    "trim": "none",
+    "glass_from": 0.087,
+    "turn": [
+     -31.765,
+     7.47,
+     -13.216
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry sill",
+    "area": [
+     [
+      -32.036,
+      5.356
+     ],
+     [
+      -31.066,
+      9.484
+     ],
+     [
+      -31.806,
+      9.657
+     ],
+     [
+      -32.775,
+      5.53
+     ]
+    ],
+    "z": [
+     -0.22,
+     0.11
+    ],
+    "material": "aluminum",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry cross rail",
+    "area": [
+     [
+      -31.877,
+      5.986
+     ],
+     [
+      -31.205,
+      8.848
+     ],
+     [
+      -31.307,
+      8.872
+     ],
+     [
+      -31.979,
+      6.01
+     ]
+    ],
+    "z": [
+     3.23,
+     3.41
+    ],
+    "material": "aluminum",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry pull",
+    "area": [
+     [
+      -31.302,
+      8.655
+     ],
+     [
+      -31.263,
+      8.821
+     ],
+     [
+      -31.477,
+      8.871
+     ],
+     [
+      -31.516,
+      8.706
+     ]
+    ],
+    "z": [
+     2.56,
+     4.35
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry lintel",
+    "area": [
+     [
+      -32.078,
+      5.438
+     ],
+     [
+      -31.141,
+      9.429
+     ],
+     [
+      -31.389,
+      9.487
+     ],
+     [
+      -32.326,
+      5.496
+     ]
+    ],
+    "z": [
+     8.14,
+     8.35
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper light",
+    "area": [
+     [
+      -32.096,
+      5.668
+     ],
+     [
+      -31.259,
+      9.231
+     ],
+     [
+      -31.434,
+      9.272
+     ],
+     [
+      -32.271,
+      5.709
+     ]
+    ],
+    "z": [
+     8.32,
+     10.56
+    ],
+    "material": "smoke",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper light head",
+    "area": [
+     [
+      -32.229,
+      5.668
+     ],
+     [
+      -31.379,
+      9.29
+     ],
+     [
+      -31.505,
+      9.32
+     ],
+     [
+      -32.356,
+      5.698
+     ]
+    ],
+    "z": [
+     10.44,
+     10.63
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry right jamb",
+    "area": [
+     [
+      -32.093,
+      5.503
+     ],
+     [
+      -32.029,
+      5.776
+     ],
+     [
+      -32.321,
+      5.844
+     ],
+     [
+      -32.385,
+      5.572
+     ]
+    ],
+    "z": [
+     0.035,
+     10.58
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right glass blocks",
+    "area": [
+     [
+      -33.054,
+      1.414
+     ],
+     [
+      -32.052,
+      5.678
+     ],
+     [
+      -32.364,
+      5.751
+     ],
+     [
+      -33.365,
+      1.487
+     ]
+    ],
+    "z": [
+     -0.2,
+     10.53
+    ],
+    "material": "smoke",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry left jamb",
+    "area": [
+     [
+      -31.247,
+      9.105
+     ],
+     [
+      -31.183,
+      9.378
+     ],
+     [
+      -31.476,
+      9.446
+     ],
+     [
+      -31.54,
+      9.174
+     ]
+    ],
+    "z": [
+     0.035,
+     10.58
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left glass blocks",
+    "area": [
+     [
+      -31.225,
+      9.202
+     ],
+     [
+      -30.223,
+      13.466
+     ],
+     [
+      -30.535,
+      13.539
+     ],
+     [
+      -31.536,
+      9.276
+     ]
+    ],
+    "z": [
+     -0.2,
+     10.53
+    ],
+    "material": "smoke",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "glass block facade",
+    "area": [
+     [
+      -33.042,
+      1.422
+     ],
+     [
+      -30.216,
+      13.454
+     ],
+     [
+      -30.537,
+      13.53
+     ],
+     [
+      -33.363,
+      1.497
+     ]
+    ],
+    "z": [
+     10.5,
+     39.37
+    ],
+    "material": "smoke",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -7",
+    "area": [
+     [
+      -33.169,
+      2.192
+     ],
+     [
+      -33.153,
+      2.258
+     ],
+     [
+      -33.241,
+      2.279
+     ],
+     [
+      -33.256,
+      2.213
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -6",
+    "area": [
+     [
+      -32.992,
+      2.947
+     ],
+     [
+      -32.976,
+      3.013
+     ],
+     [
+      -33.064,
+      3.033
+     ],
+     [
+      -33.079,
+      2.967
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -5",
+    "area": [
+     [
+      -32.814,
+      3.701
+     ],
+     [
+      -32.799,
+      3.767
+     ],
+     [
+      -32.887,
+      3.788
+     ],
+     [
+      -32.902,
+      3.722
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -4",
+    "area": [
+     [
+      -32.637,
+      4.456
+     ],
+     [
+      -32.622,
+      4.522
+     ],
+     [
+      -32.709,
+      4.542
+     ],
+     [
+      -32.725,
+      4.476
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -3",
+    "area": [
+     [
+      -32.46,
+      5.21
+     ],
+     [
+      -32.445,
+      5.276
+     ],
+     [
+      -32.532,
+      5.297
+     ],
+     [
+      -32.548,
+      5.231
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -2",
+    "area": [
+     [
+      -32.283,
+      5.965
+     ],
+     [
+      -32.267,
+      6.031
+     ],
+     [
+      -32.355,
+      6.051
+     ],
+     [
+      -32.371,
+      5.985
+     ]
+    ],
+    "z": [
+     10.55,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint -1",
+    "area": [
+     [
+      -32.106,
+      6.719
+     ],
+     [
+      -32.09,
+      6.785
+     ],
+     [
+      -32.178,
+      6.806
+     ],
+     [
+      -32.193,
+      6.74
+     ]
+    ],
+    "z": [
+     10.55,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 0",
+    "area": [
+     [
+      -31.929,
+      7.473
+     ],
+     [
+      -31.913,
+      7.54
+     ],
+     [
+      -32.001,
+      7.56
+     ],
+     [
+      -32.016,
+      7.494
+     ]
+    ],
+    "z": [
+     10.55,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 1",
+    "area": [
+     [
+      -31.751,
+      8.228
+     ],
+     [
+      -31.736,
+      8.294
+     ],
+     [
+      -31.823,
+      8.315
+     ],
+     [
+      -31.839,
+      8.249
+     ]
+    ],
+    "z": [
+     10.55,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 2",
+    "area": [
+     [
+      -31.574,
+      8.982
+     ],
+     [
+      -31.559,
+      9.049
+     ],
+     [
+      -31.646,
+      9.069
+     ],
+     [
+      -31.662,
+      9.003
+     ]
+    ],
+    "z": [
+     10.55,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 3",
+    "area": [
+     [
+      -31.397,
+      9.737
+     ],
+     [
+      -31.381,
+      9.803
+     ],
+     [
+      -31.469,
+      9.824
+     ],
+     [
+      -31.485,
+      9.757
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 4",
+    "area": [
+     [
+      -31.22,
+      10.491
+     ],
+     [
+      -31.204,
+      10.558
+     ],
+     [
+      -31.292,
+      10.578
+     ],
+     [
+      -31.307,
+      10.512
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 5",
+    "area": [
+     [
+      -31.043,
+      11.246
+     ],
+     [
+      -31.027,
+      11.312
+     ],
+     [
+      -31.115,
+      11.333
+     ],
+     [
+      -31.13,
+      11.266
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 6",
+    "area": [
+     [
+      -30.865,
+      12.0
+     ],
+     [
+      -30.85,
+      12.067
+     ],
+     [
+      -30.938,
+      12.087
+     ],
+     [
+      -30.953,
+      12.021
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vertical joint 7",
+    "area": [
+     [
+      -30.688,
+      12.755
+     ],
+     [
+      -30.673,
+      12.821
+     ],
+     [
+      -30.76,
+      12.842
+     ],
+     [
+      -30.776,
+      12.775
+     ]
+    ],
+    "z": [
+     0.05,
+     39.37
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 1 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     1.184,
+     1.236
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 1 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     1.184,
+     1.236
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 2 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     1.964,
+     2.016
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 2 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     1.964,
+     2.016
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 3 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     2.744,
+     2.796
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 3 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     2.744,
+     2.796
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 4 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     3.524,
+     3.576
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 4 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     3.524,
+     3.576
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 5 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     4.304,
+     4.356
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 5 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     4.304,
+     4.356
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 6 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     5.084,
+     5.136
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 6 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     5.084,
+     5.136
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 7 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     5.864,
+     5.916
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 7 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     5.864,
+     5.916
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 8 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     6.644,
+     6.696
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 8 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     6.644,
+     6.696
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 9 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     7.424,
+     7.476
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 9 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     7.424,
+     7.476
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 10 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     8.204,
+     8.256
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 10 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     8.204,
+     8.256
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 11 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     8.984,
+     9.036
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 11 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     8.984,
+     9.036
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 12 at -6.16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -32.383,
+      5.581
+     ],
+     [
+      -32.445,
+      5.596
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     9.764,
+     9.816
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 12 at 1.98",
+    "area": [
+     [
+      -31.478,
+      9.436
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -31.54,
+      9.451
+     ]
+    ],
+    "z": [
+     9.764,
+     9.816
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 13",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     10.544,
+     10.596
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 14",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     11.324,
+     11.376
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 15",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     12.104,
+     12.156
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 16",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     12.884,
+     12.936
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 17",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     13.664,
+     13.716
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 18",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     14.444,
+     14.496
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 19",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     15.224,
+     15.276
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 20",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     16.004,
+     16.056
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 21",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     16.784,
+     16.836
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 22",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     17.564,
+     17.616
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 23",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     18.344,
+     18.396
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 24",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     19.124,
+     19.176
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 25",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     19.904,
+     19.956
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 26",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     20.684,
+     20.736
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 27",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     21.464,
+     21.516
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 28",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     22.244,
+     22.296
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 29",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     23.024,
+     23.076
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 30",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     23.804,
+     23.856
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 31",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     24.584,
+     24.636
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 32",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     25.364,
+     25.416
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 33",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     26.144,
+     26.196
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 34",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     26.924,
+     26.976
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 35",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     27.704,
+     27.756
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 36",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     28.484,
+     28.536
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 37",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     29.264,
+     29.316
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 38",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     30.044,
+     30.096
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 39",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     30.824,
+     30.876
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 40",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     31.604,
+     31.656
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 41",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     32.384,
+     32.436
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 42",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     33.164,
+     33.216
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 43",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     33.944,
+     33.996
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 44",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     34.724,
+     34.776
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 45",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     35.504,
+     35.556
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 46",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     36.284,
+     36.336
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 47",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     37.064,
+     37.116
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 48",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     37.844,
+     37.896
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 49",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     38.624,
+     38.676
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "course 50",
+    "area": [
+     [
+      -33.339,
+      1.512
+     ],
+     [
+      -30.522,
+      13.506
+     ],
+     [
+      -30.584,
+      13.52
+     ],
+     [
+      -33.401,
+      1.527
+     ]
+    ],
+    "z": [
+     39.404,
+     39.456
+    ],
+    "material": "joint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cap to entry",
+    "area": [
+     [
+      -32.882,
+      1.312
+     ],
+     [
+      -30.025,
+      13.481
+     ],
+     [
+      -30.687,
+      13.637
+     ],
+     [
+      -33.544,
+      1.468
+     ]
+    ],
+    "z": [
+     39.24,
+     39.58
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "curb to roof glass",
+    "area": [
+     [
+      4.48,
+      0.0
+     ],
+     [
+      4.327,
+      1.16
+     ],
+     [
+      3.88,
+      2.24
+     ],
+     [
+      3.168,
+      3.168
+     ],
+     [
+      2.24,
+      3.88
+     ],
+     [
+      1.16,
+      4.327
+     ],
+     [
+      0.0,
+      4.48
+     ],
+     [
+      -1.16,
+      4.327
+     ],
+     [
+      -2.24,
+      3.88
+     ],
+     [
+      -3.168,
+      3.168
+     ],
+     [
+      -3.88,
+      2.24
+     ],
+     [
+      -4.327,
+      1.16
+     ],
+     [
+      -4.48,
+      0.0
+     ],
+     [
+      -4.327,
+      -1.16
+     ],
+     [
+      -3.88,
+      -2.24
+     ],
+     [
+      -3.168,
+      -3.168
+     ],
+     [
+      -2.24,
+      -3.88
+     ],
+     [
+      -1.16,
+      -4.327
+     ],
+     [
+      -0.0,
+      -4.48
+     ],
+     [
+      1.16,
+      -4.327
+     ],
+     [
+      2.24,
+      -3.88
+     ],
+     [
+      3.168,
+      -3.168
+     ],
+     [
+      3.88,
+      -2.24
+     ],
+     [
+      4.327,
+      -1.16
+     ]
+    ],
+    "z": [
+     47.49,
+     48.34
+    ],
+    "material": "aluminum",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof light skirt",
+    "area": [
+     [
+      4.19,
+      0.0
+     ],
+     [
+      4.047,
+      1.084
+     ],
+     [
+      3.629,
+      2.095
+     ],
+     [
+      2.963,
+      2.963
+     ],
+     [
+      2.095,
+      3.629
+     ],
+     [
+      1.084,
+      4.047
+     ],
+     [
+      0.0,
+      4.19
+     ],
+     [
+      -1.084,
+      4.047
+     ],
+     [
+      -2.095,
+      3.629
+     ],
+     [
+      -2.963,
+      2.963
+     ],
+     [
+      -3.629,
+      2.095
+     ],
+     [
+      -4.047,
+      1.084
+     ],
+     [
+      -4.19,
+      0.0
+     ],
+     [
+      -4.047,
+      -1.084
+     ],
+     [
+      -3.629,
+      -2.095
+     ],
+     [
+      -2.963,
+      -2.963
+     ],
+     [
+      -2.095,
+      -3.629
+     ],
+     [
+      -1.084,
+      -4.047
+     ],
+     [
+      -0.0,
+      -4.19
+     ],
+     [
+      1.084,
+      -4.047
+     ],
+     [
+      2.095,
+      -3.629
+     ],
+     [
+      2.963,
+      -2.963
+     ],
+     [
+      3.629,
+      -2.095
+     ],
+     [
+      4.047,
+      -1.084
+     ]
+    ],
+    "z": [
+     48.19,
+     48.43
+    ],
+    "material": "light",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "shallow roof light",
+    "area": [
+     [
+      2.8,
+      0.0
+     ],
+     [
+      2.705,
+      0.725
+     ],
+     [
+      2.425,
+      1.4
+     ],
+     [
+      1.98,
+      1.98
+     ],
+     [
+      1.4,
+      2.425
+     ],
+     [
+      0.725,
+      2.705
+     ],
+     [
+      0.0,
+      2.8
+     ],
+     [
+      -0.725,
+      2.705
+     ],
+     [
+      -1.4,
+      2.425
+     ],
+     [
+      -1.98,
+      1.98
+     ],
+     [
+      -2.425,
+      1.4
+     ],
+     [
+      -2.705,
+      0.725
+     ],
+     [
+      -2.8,
+      0.0
+     ],
+     [
+      -2.705,
+      -0.725
+     ],
+     [
+      -2.425,
+      -1.4
+     ],
+     [
+      -1.98,
+      -1.98
+     ],
+     [
+      -1.4,
+      -2.425
+     ],
+     [
+      -0.725,
+      -2.705
+     ],
+     [
+      -0.0,
+      -2.8
+     ],
+     [
+      0.725,
+      -2.705
+     ],
+     [
+      1.4,
+      -2.425
+     ],
+     [
+      1.98,
+      -1.98
+     ],
+     [
+      2.425,
+      -1.4
+     ],
+     [
+      2.705,
+      -0.725
+     ]
+    ],
+    "z": [
+     48.16,
+     50.66
+    ],
+    "material": "light",
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       50.49
+      ],
+      [
+       -0.25,
+       -0.0,
+       50.607
+      ],
+      [
+       -0.231,
+       -0.096,
+       50.607
+      ],
+      [
+       -0.177,
+       -0.177,
+       50.607
+      ],
+      [
+       -0.096,
+       -0.231,
+       50.607
+      ],
+      [
+       -0.0,
+       -0.25,
+       50.607
+      ],
+      [
+       0.096,
+       -0.231,
+       50.607
+      ],
+      [
+       0.177,
+       -0.177,
+       50.607
+      ],
+      [
+       0.231,
+       -0.096,
+       50.607
+      ],
+      [
+       0.25,
+       -0.0,
+       50.607
+      ],
+      [
+       0.231,
+       0.096,
+       50.607
+      ],
+      [
+       0.177,
+       0.177,
+       50.607
+      ],
+      [
+       0.096,
+       0.231,
+       50.607
+      ],
+      [
+       0.0,
+       0.25,
+       50.607
+      ],
+      [
+       -0.096,
+       0.231,
+       50.607
+      ],
+      [
+       -0.177,
+       0.177,
+       50.607
+      ],
+      [
+       -0.231,
+       0.096,
+       50.607
+      ],
+      [
+       -0.622,
+       -0.0,
+       51.137
+      ],
+      [
+       -0.575,
+       -0.238,
+       51.137
+      ],
+      [
+       -0.44,
+       -0.44,
+       51.137
+      ],
+      [
+       -0.238,
+       -0.575,
+       51.137
+      ],
+      [
+       -0.0,
+       -0.622,
+       51.137
+      ],
+      [
+       0.238,
+       -0.575,
+       51.137
+      ],
+      [
+       0.44,
+       -0.44,
+       51.137
+      ],
+      [
+       0.575,
+       -0.238,
+       51.137
+      ],
+      [
+       0.622,
+       -0.0,
+       51.137
+      ],
+      [
+       0.575,
+       0.238,
+       51.137
+      ],
+      [
+       0.44,
+       0.44,
+       51.137
+      ],
+      [
+       0.238,
+       0.575,
+       51.137
+      ],
+      [
+       0.0,
+       0.622,
+       51.137
+      ],
+      [
+       -0.238,
+       0.575,
+       51.137
+      ],
+      [
+       -0.44,
+       0.44,
+       51.137
+      ],
+      [
+       -0.575,
+       0.238,
+       51.137
+      ],
+      [
+       -1.285,
+       -0.0,
+       52.616
+      ],
+      [
+       -1.187,
+       -0.492,
+       52.616
+      ],
+      [
+       -0.908,
+       -0.908,
+       52.616
+      ],
+      [
+       -0.492,
+       -1.187,
+       52.616
+      ],
+      [
+       -0.0,
+       -1.285,
+       52.616
+      ],
+      [
+       0.492,
+       -1.187,
+       52.616
+      ],
+      [
+       0.908,
+       -0.908,
+       52.616
+      ],
+      [
+       1.187,
+       -0.492,
+       52.616
+      ],
+      [
+       1.285,
+       -0.0,
+       52.616
+      ],
+      [
+       1.187,
+       0.492,
+       52.616
+      ],
+      [
+       0.908,
+       0.908,
+       52.616
+      ],
+      [
+       0.492,
+       1.187,
+       52.616
+      ],
+      [
+       0.0,
+       1.285,
+       52.616
+      ],
+      [
+       -0.492,
+       1.187,
+       52.616
+      ],
+      [
+       -0.908,
+       0.908,
+       52.616
+      ],
+      [
+       -1.187,
+       0.492,
+       52.616
+      ]
+     ]
+    },
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "dark vent pipe",
+    "at": [
+     [
+      -12.44,
+      17.92
+     ]
+    ],
+    "z": [
+     39.83,
+     43.65
+    ],
+    "d": 0.57,
+    "material": "vent",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "vent collar",
+    "at": [
+     [
+      -12.44,
+      17.92
+     ]
+    ],
+    "z": [
+     43.52,
+     43.77
+    ],
+    "d": 0.78,
+    "material": "vent",
+    "from": "guess"
    }
   ],
   "fill": false,

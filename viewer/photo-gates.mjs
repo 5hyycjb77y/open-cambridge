@@ -29,6 +29,15 @@ const cuts = [
   // Stop the illustrated timber post about six inches short of it.
   { row: 4682, id: 15009, path: [17778, -49721, 17826, -49755, 17921, -49637],
     segment: 1, from: .968, to: 1 },
+  // The planters flank the entrance at 348 Franklin. Leave the
+  // center of the brick walk open in this segment of the retaining wall.
+  { row: 4897, id: 795, kind: "RETWALL", segment: 18, from: .174, to: .526,
+    path: [11047, -44073, 11080, -44098, 11109, -44114, 11211, -44148, 11265, -44152, 11337, -44148,
+      11396, -44133, 11461, -44104, 11523, -44062, 11560, -44030, 11592, -43990, 11619, -43943,
+      11643, -43890, 11655, -43838, 11661, -43766, 11654, -43688, 11634, -43635, 11601, -43595,
+      11563, -43558, 11362, -43412, 11326, -43399, 11221, -43403, 11169, -43411, 11093, -43448,
+      11037, -43482, 11011, -43503, 10981, -43536, 10959, -43567, 10931, -43626, 10902, -43734,
+      10909, -43853, 10921, -43894] },
   // 370–372 Windsor. Leave the garden run in place on both sides of
   // the common flight. Estimate a little room outside its iron rails.
   { row: 5699, id: 14092, segment: 5, from: .4255, to: .5295,
@@ -118,6 +127,15 @@ versions.set(6234, "448031284446");
 versions.set(sixthGate.row, sixthVersion);
 versions.set(decaturGate.row, decaturPair[1]);
 const rows = new Set(cuts.map(cut => cut.row));
+// 65–67 Howard. The front screen is solid. The stairs run down
+// beside it. Keep the open railing along the side of the porch.
+const howardScreen = [2765, -43089, 2754, -43006];
+const howardRail = [2755, -43014, 2713, -43020];
+const howardDetail = "4911.bin?v=" + versions.get(4911);
+// 369 Franklin. Three lengths around the raised court are solid with
+// an open strip at the top. Leave the divider inside the court as is.
+const franklin = [11171, -42574, 11119, -42640, 10839, -42421, 10891, -42354];
+const franklinDetail = "4944.bin?v=" + versions.get(4944);
 
 export function photoGates(active, other) {
   if (!current) return other;
@@ -132,5 +150,17 @@ export function photoGates(active, other) {
     activeCuts = cuts.concat(districtGates.filter(g => g.row === 5764 && g.id === otis.id));
   }
   const gates = gateOpenings(near, activeCuts);
-  return gates ? (...run) => gates(...run) ?? other?.(...run) : other;
+  const boards = details.rows[4944]?.file === franklinDetail && active(4944);
+  const howard = details.rows[4911]?.file === howardDetail && active(4911);
+  if (!gates && !boards && !howard) return other;
+  return (id, kind, path) => {
+    if (kind === "FENCE") {
+      const run = boards && id === 15026 ? franklin
+        : howard && id === 4877 ? howardScreen
+        : howard && id === 4876 ? howardRail : null;
+      if (run && path.length === run.length && path.every((v, i) => v === run[i]))
+        return [Object.assign(path.slice(), { courtScreen: id })];
+    }
+    return gates?.(id, kind, path) ?? other?.(id, kind, path);
+  };
 }

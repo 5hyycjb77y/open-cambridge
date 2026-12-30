@@ -44,6 +44,7 @@ import { hamilton, drawHamilton } from "./neighborhood-east-hamilton.mjs";
 import { brickworks, drawBrickworks } from "./neighborhood-east-brickworks.mjs";
 import { fairmont, drawFairmont } from "./neighborhood-east-fairmont.mjs";
 import { franklin, drawFranklin } from "./neighborhood-east-franklin.mjs";
+import { franklinCorner, drawFranklinCorner } from "./neighborhood-east-franklin-corner.mjs";
 import { mansard, drawMansard } from "./neighborhood-east-mansard.mjs";
 import { rindge, drawRindge } from "./neighborhood-east-rindge.mjs";
 import { carriage, drawCarriage } from "./neighborhood-east-perry.mjs";
@@ -63,19 +64,31 @@ import { websterCorner, drawWebsterCorner } from "./neighborhood-east-webster-co
 import { sodenCourt, drawSodenCourt } from "./neighborhood-east-soden-court.mjs";
 import { rollins, drawRollins } from "./neighborhood-east-rollins.mjs";
 import { corcoran, drawCorcoran } from "./neighborhood-east-corcoran.mjs";
+import { lancaster, drawLancaster } from "./neighborhood-east-lancaster.mjs";
+import { jeffersonFive, drawJeffersonFive } from "./neighborhood-east-jefferson.mjs";
+import { thingvalla, drawThingvalla } from "./neighborhood-east-thingvalla.mjs";
 import { riceGable, drawRiceGable } from "./neighborhood-east-rice-gable.mjs";
 import { elmGable, drawElmGable } from "./neighborhood-east-elm-gable.mjs";
+import { broadwayCourt, drawBroadwayCourt } from "./neighborhood-east-broadway-court.mjs";
+import { decatur, drawDecatur } from "./neighborhood-east-decatur.mjs";
 import { amoryCourt, drawAmoryCourt } from "./neighborhood-east-amory-court.mjs";
 import { allstonCourt, drawAllstonCourt } from "./neighborhood-east-allston-court.mjs";
+import { elmBay, drawElmBay } from "./neighborhood-east-elm-bay.mjs";
 import { elmPorch, drawElmPorch } from "./neighborhood-east-elm-porch.mjs";
 import { clifton, drawClifton } from "./neighborhood-east-clifton.mjs";
 export const studies = {
   ...clifton,
+  ...broadwayCourt,
+  ...decatur,
   ...amoryCourt,
   ...elmGable,
   ...riceGable,
   ...corcoran,
+  ...lancaster,
+  ...jeffersonFive,
+  ...thingvalla,
   ...allstonCourt,
+  ...elmBay,
   ...elmPorch,
   ...rollins,
   ...sodenCourt,
@@ -95,6 +108,7 @@ export const studies = {
   ...rindge,
   ...carriage,
   ...mansard,
+  ...franklinCorner,
   ...franklin,
   ...brickworks,
   ...fairmont,
@@ -138,13 +152,19 @@ export const studies = {
 
 export function draw(f, pen, study) {
   if (clifton[f.row]) return drawClifton(f, pen);
+  if (broadwayCourt[f.row]) return drawBroadwayCourt(f, pen);
+  if (decatur[f.row]) return drawDecatur(f, pen);
   if (amoryCourt[f.row]) return drawAmoryCourt(f, pen);
   if (corcoran[f.row]) return drawCorcoran(f, pen);
+  if (lancaster[f.row]) return drawLancaster(f, pen);
+  if (jeffersonFive[f.row]) return drawJeffersonFive(f, pen);
+  if (thingvalla[f.row]) return drawThingvalla(f, pen);
   if (perryPath[f.row]) return drawPerryPath(f, pen);
   if (pearlYard[f.row]) return drawPearlYard(f, pen);
   if (elmGable[f.row]) return drawElmGable(f, pen);
   if (riceGable[f.row]) return drawRiceGable(f, pen);
   if (allstonCourt[f.row]) return drawAllstonCourt(f, pen);
+  if (elmBay[f.row]) return drawElmBay(f, pen);
   if (elmPorch[f.row]) return drawElmPorch(f, pen);
   if (putnamCourt[f.row]) return drawPutnam(f, pen);
   if (rollins[f.row]) return drawRollins(f, pen);
@@ -162,6 +182,7 @@ export function draw(f, pen, study) {
   if (rindge[f.row]) return drawRindge(f, pen);
   if (carriage[f.row]) return drawCarriage(f, pen);
   if (mansard[f.row]) return drawMansard(f, pen);
+  if (franklinCorner[f.row]) return drawFranklinCorner(f, pen);
   if (franklin[f.row]) return drawFranklin(f, pen);
   if (brickworks[f.row]) return drawBrickworks(f, pen);
   if (fairmont[f.row]) return drawFairmont(f, pen);

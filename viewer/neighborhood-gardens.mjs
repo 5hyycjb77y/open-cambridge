@@ -2,6 +2,29 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Two small evergreens along the 10 Thingvalla entrance, a low
+  // planting at the north corner and another beside the west path.
+  [18019, {
+    trees: [],
+    shrubs: [
+      [-10943.685, -770.402, 2.967, 4.14, "upright"],
+      [-10940.444, -769.957, 2.086, 2.73],
+      [-10934.569, -782.112, 2.441, 3.73, "upright"],
+      [-10956.011, -779.588, 2.291, 3.13, "upright"],
+    ],
+  }],
+  // The small bed beside the landing and cable rail at 9 Decatur.
+  [4186, {
+    trees: [],
+    shrubs: [
+      [1931.194, -6166.312, 2.94, 5.605, "upright"],
+      [1930.049, -6164.048, 1.058, 1.048],
+      [1929.042, -6165.343, 1.143, 1.164],
+      [1928.327, -6166.88, 1.34, 0.969],
+      [1929.78, -6168.025, 1.365, 1.102],
+      [1931.791, -6169.19, 1.966, 1.658],
+    ],
+  }],
   // Narrow evergreens on the two walks. Keep the open end of
   // each stair clear even at the widest point of the foliage.
   [3049, {
@@ -17,6 +40,39 @@ export const courts = new Map([
       [4543.043, -1422.989, 4.491, 3.871],
       [4522.016, -1414.754, 3.612, 4.323],
       [4518.372, -1412.405, 3.727, 4.437],
+    ],
+  }],
+  // Jefferson Park Federal, Building 5. Low planting below the long
+  // windows of the community room, estimated from the design view.
+  [18014, {
+    trees: [],
+    shrubs: [
+      [-6486.395, 5161.861, 3.28, 1.82],
+      [-6483.142, 5161.877, 3.54, 2.04],
+      [-6479.838, 5162.265, 2.94, 1.66],
+      [-6477.068, 5162.165, 3.48, 2.17],
+      [-6473.626, 5162.581, 3.15, 1.82],
+      [-6444.437, 5163.386, 3.44, 2.13],
+      [-6441.471, 5163.726, 2.89, 1.77],
+      [-6438.249, 5163.589, 3.47, 1.96],
+      [-6434.988, 5164.036, 2.87, 1.60],
+      [-6431.904, 5163.862, 3.65, 2.22],
+      [-6428.456, 5164.358, 3.31, 1.99],
+      [-6425.384, 5164.775, 2.83, 1.78],
+      [-6422.813, 5164.643, 3.16, 1.89],
+    ],
+  }],
+  // Soden side of 382 Franklin. Leave the return to the porch open.
+  [376, {
+    trees: [],
+    shrubs: [
+      [989.875, -4247.542, 3.72, 7.92, "upright"],
+      [990.105, -4244.719, 4.32, 4.51],
+      [991.683, -4242.612, 2.89, 2.46],
+      [988.005, -4241.572, 2.54, 3.37],
+      [988.63, -4237.742, 3.84, 5.07],
+      [990.646, -4235.766, 3.19, 2.97],
+      [987.569, -4232.725, 3.49, 7.03, "upright"],
     ],
   }],
   // Putnam. The taller shrub sits below the window unit, beside the stair.

@@ -21,6 +21,7 @@ export function companionAt(point, reach, first = false) {
   const u=cos(yaw),v=sin(yaw);
   for (const [side,front] of [first ? [-1.66,5.35] : [-2.4,.84],[-1.51,2.44],[-.72,3.3],[.35,3.4]]) {
     const dx=side*u-front*v, dy=side*v+front*u;
+    if (point.avoid && hypot(x+dx-point.avoid.x,y+dy-point.avoid.y)<1.8) continue;
     if (!reach || reach(x,y,dx*1.2,dy*1.2) >= .85) return [x+dx,y+dy];
   }
   return null;

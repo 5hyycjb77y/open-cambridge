@@ -8,6 +8,8 @@ import { courtTree, houseSeats, readDetail } from "./house-details.mjs";
 import { createTerrain } from "./terrain.js";
 import { generateTrees } from "./green.js";
 import { photoCrowns } from "./photo-crowns.mjs";
+import { auburnTree } from "./neighborhood-east-crowns.mjs";
+import { localCity } from "./homes/select.mjs";
 import { addExtraTrees, yardTrees } from "./tree-records.mjs";
 import { treeShapes } from "./tree-mesh.mjs";
 import extra from "../tree-models/extra-trees.json" with { type: "json" };
@@ -20,18 +22,23 @@ const raw = treeShapes(inventory, shapes);
 const survey = courtTree(inventory, yards, raw);
 const fitted = photoCrowns(inventory, yards, survey);
 const ids = [
-  68, 69, 754, 755, 797, 804, 805, 987, 1209, 1473, 3354, 3381,
-  3382, 3874, 3898, 4042, 4084, 4089, 4092, 4127, 4136, 4137, 4194, 4196,
-  4624, 4625, 4640, 4657, 4674, 5364, 5436, 6208, 6255, 7360, 7413, 8414,
-  8933, 11146, 11416, 12037, 12189, 14096, 15805, 16439, 18769, 19467, 37878, 44834,
-  44835, 50963, 51017, 51033, 51217, 51222, 51224, 51530, 51531, 51537, 51541, 51545,
-  51547, 51550, 51574, 51575, 51576, 51597, 51632, 51667, 52190, 52193, 52203, 52206,
-  52210, 52354, 52355, 52358, 52360, 52661, 52708, 52719, 52720, 52726, 52727, 52746,
-  52747, 52761, 52778, 52781, 52782, 52788, 52791, 52802, 52814, 52815, 52820, 52821,
-  52822, 52839, 52887, 53164, 53169, 53269, 53270, 53274, 53309, 53310, 53347, 53350,
-  53622, 53625, 53647, 53650, 53651, 53714, 53715, 53729, 54020, 54842, 54846, 55182,
-  55183, 55401, 55585, 55590, 55718, 55719, 55911, 55912, 55915, 55916, 55917, 56667,
-  56672, 56674, 56685, 56693, 57818, 58388, 58400,
+  68, 69, 145, 754, 755, 797, 804, 805, 941, 942, 987, 1209,
+  1473, 3354, 3381, 3382, 3817, 3874, 3898, 4042, 4084, 4088, 4089, 4092,
+  4127, 4136, 4137, 4194, 4196, 4202, 4340, 4406, 4624, 4625, 4631, 4640,
+  4657, 4674, 5364, 5436, 5516, 6208, 6255, 7360, 7413, 8414, 8933, 11146,
+  11147, 11416, 12037, 12189, 14096, 15805, 16097, 16138, 16439, 18769, 19467, 37878,
+  44834, 44835, 50963, 51017, 51019, 51033, 51037, 51038, 51042, 51043, 51048, 51050,
+  51197, 51198, 51201, 51202, 51205, 51209, 51211, 51217, 51222, 51224, 51530, 51531,
+  51533, 51536, 51537, 51541, 51545, 51547, 51548, 51549, 51550, 51574, 51575, 51576,
+  51597, 51632, 51636, 51639, 51657, 51667, 52139, 52163, 52167, 52190, 52193, 52203,
+  52206, 52210, 52354, 52355, 52358, 52360, 52661, 52708, 52719, 52720, 52726, 52727,
+  52746, 52747, 52761, 52778, 52781, 52782, 52788, 52789, 52790, 52791, 52792, 52793,
+  52802, 52814, 52815, 52819, 52820, 52821, 52822, 52824, 52835, 52839, 52840, 52887,
+  53164, 53169, 53266, 53267, 53269, 53270, 53274, 53309, 53310, 53347, 53350, 53622,
+  53625, 53647, 53650, 53651, 53705, 53714, 53715, 53729, 53771, 53775, 53781, 53953,
+  54020, 54134, 54137, 54842, 54846, 55182, 55183, 55401, 55585, 55590, 55718, 55719,
+  55911, 55912, 55915, 55916, 55917, 56667, 56672, 56674, 56685, 56693, 57818, 58388,
+  58400,
 ];
 
 function point(i, level, shape) {
@@ -113,12 +120,14 @@ test("shared yard trees follow each house independently", () => {
 // their actual heights on the terrain. Index in five-foot cells.
 function houseFaces(terrain) {
   const rows = [
-    216, 1949, 3658, 3858, 3940, 4039, 4041, 4043, 4059, 4060, 4087, 4107,
-    4161, 4166, 4188, 4212, 4259, 4322, 4349, 4354, 4435, 4499, 4544, 4560,
-    4578, 4593, 4617, 4636, 4642, 4657, 4659, 4661, 4679, 4682, 4730, 4737,
-    4806, 4820, 4846, 4848, 4863, 4874, 4958, 4964, 4981, 5260, 5312, 5331,
-    5371, 5420, 5458, 5561, 5699, 5743, 5939, 6137, 6234, 6491, 6499, 6601,
-    6654, 6799, 6826, 6924, 8108, 8192,
+    216, 1949, 3658, 3858, 3940, 4039, 4041, 4043, 4059, 4060, 4082, 4087,
+    4107, 4161, 4166, 4179, 4188, 4212, 4259, 4322, 4349, 4354, 4362, 4388,
+    4435, 4499, 4544, 4560, 4578, 4580, 4593, 4617, 4618, 4636, 4642, 4651,
+    4653, 4657, 4659, 4661, 4672, 4679, 4682, 4705, 4730, 4737, 4806, 4820,
+    4846, 4848, 4851, 4857, 4860, 4863, 4874, 4897, 4911, 4934, 4944, 4958,
+    4964, 4981, 5195, 5242, 5260, 5312, 5331, 5371, 5420, 5458, 5545, 5561,
+    5699, 5743, 5939, 6137, 6234, 6491, 6499, 6601, 6654, 6799, 6826, 6924,
+    8012, 8108, 8189, 8192,
   ];
   const houses = new Map(rows.map(n => [n, [index.rows[n].id, , "BLDG", , n]]));
   const seats = houseSeats(houses, () => true, terrain, () => ({ bottom: 0 }));
@@ -163,12 +172,37 @@ function houseFaces(terrain) {
   });
 }
 
-test("the house side of each crown clears the building while changing detail", () => {
+test("the house side of each crown clears the building while changing detail", async () => {
+  const { B } = await localCity();
+  const byRow = new Map(B.map(b => [b[4], b]));
+  const besideDistrict = i => auburnTree(i, points[i], fitted(i), byRow, true);
+  // The original study on the far side must still work when the photo
+  // index does not identify this house. Test the exact combined crowns
+  // below too. At Prince the order matters around the low stair.
+  for (const [i, row] of [[51536, 4082], [52824, 4897]]) {
+    const entry = index.rows[row];
+    const before = auburnTree(i, points[i], survey(i), byRow, true);
+    assert.notDeepEqual(before, survey(i));
+    assert.notDeepEqual(besideDistrict(i), before);
+    assert.notDeepEqual(besideDistrict(i), fitted(i));
+    try {
+      for (const change of [undefined, { ...entry, file: "changed" }, { ...entry, id: "other" }]) {
+        index.rows[row] = change;
+        const shape = photoCrowns(inventory, yards, survey)(i);
+        assert.deepEqual(shape, survey(i));
+        assert.deepEqual(auburnTree(i, points[i], shape, byRow, true), before);
+      }
+    } finally {
+      index.rows[row] = entry;
+    }
+  }
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
   terrain.enabled = true;
   const clear = houseFaces(terrain);
-  for (const i of ids) for (const level of [0, 1, 2]) {
-    const p = point(i, level, fitted);
+  const cases = ids.map(i => [i, fitted]);
+  cases.push([51536, besideDistrict], [52824, besideDistrict]);
+  for (const [i, shape] of cases) for (const level of [0, 1, 2]) {
+    const p = point(i, level, shape);
     const mesh = draw([p]), ground = terrain.elevationAt(p[0], -p[1]);
     for (const { pos, ix, leafFade } of [mesh.wood, mesh.leaves]) {
       // Leaf movement is stored as a half-float vector. The canopy

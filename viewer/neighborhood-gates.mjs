@@ -4,6 +4,11 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // The horizontal boards at 229 Elm follow the long front run only.
+  {
+    row: 6727, id: 198, segment: 2, from: 0, to: 1, horizontalBoards: true,
+    path: [43359, -21129, 43365, -21115, 43433, -21148, 43535, -20907, 43510, -20897],
+  },
   // At 147 Webster the gate swings in from the long diagonal.
   {
     row: 5693, id: 14284, segment: 0, from: .165, to: .589,
@@ -146,6 +151,36 @@ export const gates = [
     from: 0.784,
     to: 0.94,
   },
+  // Jefferson Park, Building 5. Earlier courtyard lines cross the
+  // new entrances, including both legs of the white pickets. Keep the
+  // arcs around the lawn and the lengths outside the approach pads.
+  ...[
+    [6399, "FENCE", [-64378,51506,-64577,51474,-64585,51651,-64380,51660],
+      [[0, .46, .944], [2, .053, .515]]],
+    [6386, "RETWALL", [-64680,51651,-64678,51594,-64684,51552,-64692,51525,-64718,51474,-64754,51430,
+      -64799,51395,-64850,51372,-64906,51360,-64965,51361,-64977,51643,-64680,51651],
+      [[9, .50, 1], [10, 0, .259]]],
+    [3375, "RETWALL", [-64186,51723,-64202,52052,-64159,52059], [[0, .875, 1], [1, 0, 1]]],
+    [7488, "WALL", [-65515,52204,-65678,52191], [[0, .643, 1]]],
+    [3004, "RETWALL", [-65652,50774,-65656,50821,-65280,50832,-65289,50956], [[0, 0, 1], [1, 0, .19]]],
+    [6545, "WALL", [-65705,50772,-65706,50877,-65453,50884], [[0, 0, .78]]],
+    // Seven older runs extend into the mapped roads on the three
+    // frontages. Stop precisely at the boundaries of 924 and 962.
+    [6394, "FENCE", [-63647,51744,-63845,51736,-63848,51525,-63730,51506,-63578,51447],
+      [[0,.1231397,1], [1,0,1], [2,0,1], [3,0,.4671546]]],
+    [6397, "FENCE", [-64645,52076,-64644,51990,-64593,51993,-64589,51826,-64373,51830,-64401,52350,
+      -64405,52486,-64330,52487,-64252,52583,-64251,52594,-64257,52604,-64281,52610,-64553,52591],
+      [[8,.1475889,1], [9,0,1], [10,0,1], [11,0,1]]],
+    [6398, "FENCE", [-64247,51721,-64292,51719,-64317,52145,-64326,52382,-64114,52641], [[3,.7900389,1]]],
+    [7430, "FENCE", [-65816,52224,-65784,51165], [[0,0,1]]],
+    [7444, "FENCE", [-65197,52560,-65697,52522,-65689,52208], [[0,0,1], [1,0,.0994638]]],
+    [7445, "FENCE", [-64603,52587,-65147,52557], [[0,0,1]]],
+    [8315, "FENCE", [-65701,51168,-66125,51155], [[0,.1541227,.8402714]]],
+  ].flatMap(([id, kind, path, gaps]) =>
+    gaps.map(([segment, from, to]) => ({ row: 18014, id, kind, path, segment, from, to }))),
+  // 8 Thingvalla. On A2.1 only the flight interrupts the street fence.
+  { row: 18018, id: 6284, path: [-109581,-7310,-109605,-7132,-109273,-7063,-109239,-7247],
+    segment: 1, from: 0.199, to: 0.48 },
   // Amigos entrance from Upton. See NEIGHBORHOOD-TECH.md.
   {
     row: 4531,
@@ -201,11 +236,14 @@ export function gateOpenings(sites, gates) {
         path[i - 1] + t * (path[i + 1] - path[i - 1]),
       ];
       let end = 0;
-      for (const { from, to } of gaps) {
+      for (const { from, to, horizontalBoards } of gaps) {
         // Decline overlapping cuts instead of producing a backward segment.
         if (!(end <= from && from < to && to <= 1)) return;
         if (from > end) run.push(...at(from));
         if (run.length > 2) parts.push(run);
+        // A change of material still occupies this interval. Only mark
+        // the new segment, never the cached City path or the returns.
+        if (horizontalBoards) parts.push(Object.assign([...at(from), ...at(to)], { horizontalBoards }));
         run = at(to);
         end = to;
       }

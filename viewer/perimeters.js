@@ -97,6 +97,39 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
           box((gate + end) / 2, h, end - gate + 0.05, height, depth, c);
         } else box((start + end) / 2, h, end - start + 0.05, height, depth, c);
       }
+      // 65–67 Howard. The landing is above the street. Photo-0
+      // shows white boards with a capped post, then open balusters.
+      if (kind === "FENCE" && (path.courtScreen === 4877 || path.courtScreen === 4876)) {
+        const pale = 0xeeeeda, screen = id === 4877;
+        const h = screen ? 6 : 5.61;
+        if (screen) box(len / 2, 4.38, len, 3.167, .143, 0xdcded6);
+        else intervals(.31, t => box(t, 4.168, .132, 2.788, .132, pale));
+        box(len / 2, 2.862, len, .216, .21, pale);
+        box(len / 2, h, len, .232, .234, pale);
+        for (const t of screen ? [0, len] : [len]) {
+          box(t, (h + 2.861) / 2, .334, h - 2.322, .334, pale);
+          box(t, h + .274, .452, .109, .452, 0xe3e6df);
+        }
+        continue;
+      }
+      // The screen at Franklin Place rides on a masonry base. Estimate
+      // the spacing from photo-0 and the cap from the 6.9 ft returns.
+      if (kind === "FENCE" && path.courtScreen === 15026) {
+        const bays = Math.round(len / 6.4), step = len / bays;
+        const cream = 0xe9e5d9;
+        box(len / 2, .516, len, 1.032, .665, 0x987d70);
+        box(len / 2, 1.031, len, .164, .82, 0xb39b8a);
+        box(len / 2, 3.298, len, 4.426, .14, 0xddd9d0);
+        for (const h of [1.285, 5.47, 6.838])
+          box(len / 2, h, len, .156, .226, cream);
+        for (let j = 0; j <= bays; j++) {
+          if (j === 0 && k > 2) continue;
+          box(step * j, 4.066, .31, 6.028, .31, cream);
+          box(step * j, 7.061, .417, .126, .417, cream);
+        }
+        intervals(.35, t => box(t, 6.139, .15, 1.279, .139, cream));
+        continue;
+      }
       // Divide whole runs first to keep posts stationary when the camera moves.
       function intervals(spacing, fn) {
         const count = Math.ceil(len / spacing),
@@ -105,7 +138,14 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
           stop = Math.min(count, Math.ceil(end / step));
         for (let i = begin; i < stop; i++) fn((i + 0.5) * step, step, i);
       }
-      if (kind === "FENCE" || kind === "GUARDRAIL") {
+      if (kind === "FENCE" && path.horizontalBoards) {
+        // The six boards on Elm belong to the fence batch. Selecting a
+        // house through them should work just as it does through pickets.
+        for (let i = 0; i <= 4; i++)
+          box(.195 + i * (len - .39) / 4, 1.801, .161, 3.602, .152, 0x303034, .041);
+        for (let i = 0; i < 6; i++)
+          box(len / 2, .668 + .53 * i, len - .5, .324, .087, i % 2 ? 0xe4b47e : 0xdba272, -.043);
+      } else if (kind === "FENCE" || kind === "GUARDRAIL") {
         const guard = kind === "GUARDRAIL",
           w = guard ? 0.41 : postW;
         function upright(t) {

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readCity } from "./context.js";
+import { insidePolygon } from "./footprint.mjs";
 import { readFileSync } from "node:fs";
+import { Group, Matrix4, MeshLambertMaterial } from "three";
+import { drawPerimeters } from "./perimeters.js";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { studies as dewolfe } from "./district-dewolfe.mjs";
 import { studies as harvard } from "./neighborhood-harvard.mjs";
@@ -16,11 +19,71 @@ import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { thingvalla } from "./neighborhood-east-thingvalla.mjs";
+import { jeffersonFive } from "./neighborhood-east-jefferson.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
-const studies = { ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { elmBay } from "./neighborhood-east-elm-bay.mjs";
+const studies = { ...elmBay, ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...thingvalla, ...jeffersonFive, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("Only the front house at Thingvalla opens the mapped fence at its stairs", () => {
+  const { path } = gates.find(g => g.id === 6284);
+  const apply = gateOpenings(new Set([18018]), gates);
+  const [west, east] = apply(6284, "FENCE", path);
+  assert.deepEqual(west.slice(0, 4), path.slice(0, 4));
+  assert.deepEqual(east.slice(2), path.slice(4));
+  const gap = Math.hypot(west.at(-2) - east[0], west.at(-1) - east[1]) / 10;
+  assert.ok(gap > 9.5 && gap < 9.54);
+  assert.equal(apply(6284, "FENCE", path.with(0, path[0] + 1)), undefined);
+  assert.equal(apply(6284, "WALL", path), undefined);
+  assert.equal(apply(6283, "FENCE", path), undefined);
+  assert.equal(gateOpenings(new Set([18019]), gates), undefined);
+});
+
+test("The timber screen at 229 Elm replaces only the long street segment of fence 198", () => {
+  const [{ id, path }] = gates.filter(g => g.row === 6727);
+  assert.equal(id, 198);
+  const apply = gateOpenings(new Set([6727]), gates);
+  const [left, boards, right] = apply(id, "FENCE", path);
+  assert.deepEqual([left, right], [path.slice(0, 6), path.slice(6)]);
+  assert.deepEqual(boards.slice(), path.slice(4, 8));
+  assert.equal(boards.horizontalBoards, true);
+  assert.equal(path.horizontalBoards, undefined);
+  const fence = { walls: [], fences: [[id, "FENCE", 0, path]] };
+  const render = split => {
+    const group = new Group();
+    const mat = new MeshLambertMaterial();
+    drawPerimeters(group, fence, 4346, -2102, { solid: { mat } }, null, split);
+    const [mesh] = group.children;
+    assert.equal(mesh.name, "Mapped fences, hedges and walls");
+    assert.equal(mesh.userData.instances, undefined);
+    const pieces = Array.from({ length: mesh.count }, (_, i) => {
+      const m = new Matrix4();
+      mesh.getMatrixAt(i, m);
+      return m.elements;
+    });
+    mesh.geometry.dispose();
+    mat.dispose();
+    return pieces;
+  };
+  const original = render();
+  const illustrated = render(apply);
+  const slats = illustrated.filter(m => Math.hypot(m[0], m[2]) > 25);
+  assert.equal(slats.length, 6);
+  for (const [i, m] of slats.entries()) {
+    assert.ok(Math.abs(m[12] - (path[4] + path[6]) / 20) < .05);
+    assert.ok(Math.abs(m[14] + (path[5] + path[7]) / 20) < .05);
+    assert.ok(Math.abs(m[13] - (.668 + i * .53)) < .001);
+  }
+  assert.notDeepEqual(illustrated, original);
+  assert.deepEqual(render(gateOpenings(new Set([6674, 811]), gates)), original);
+  assert.deepEqual(render(apply), illustrated);
+  assert.equal(apply(id, "FENCE", path.with(6, path[6] + 1)), undefined);
+  assert.equal(apply(id, "WALL", path), undefined);
+  assert.equal(gateOpenings(new Set([6674, 811]), gates)?.(id, "FENCE", path), undefined);
+});
 
 test("The steps at 64 Otis reach the sidewalk between two retained runs of fence", () => {
   const [{ id, path }] = gates.filter(g => g.row === 5764);
@@ -238,7 +301,8 @@ test("each illustrated approach matches an existing perimeter in this snapshot",
             i % 2 || i < 2 ? total : total + Math.hypot(x - run[i - 2], run[i + 1] - run[i - 1]),
           0,
         );
-      const diff = length(original) - parts.reduce((total, p) => total + length(p), 0);
+      const ordinary = parts.filter(p => !p.horizontalBoards);
+      const diff = length(original) - ordinary.reduce((total, p) => total + length(p), 0);
       const removed = gates
         .filter((gate) => gate.id === id && (gate.kind ?? "FENCE") === type)
         .reduce(
@@ -249,6 +313,38 @@ test("each illustrated approach matches an existing perimeter in this snapshot",
     }
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+test("Building 5 clears the roads on its three frontages up to each mapped edge", async () => {
+  const saved = globalThis.fetch;
+  globalThis.fetch = async path => new Response(readFileSync(new URL("../" + path, import.meta.url)));
+  try {
+    const { streets } = await readCity();
+    const apply = gateOpenings(new Set([18014]), gates);
+    const off = gateOpenings(new Set([2811,2823]), gates);
+    const road = (x,y) => [924,962].some(i => insidePolygon(streets.roads[i], x, y));
+    for (const id of [6394,6397,6398,7430,7444,7445,8315]) {
+      const [,kind,,path] = streets.perimeters.fences.find(r => r[0] === id);
+      const runs = apply(id,kind,path);
+      assert.equal(off?.(id,kind,path), undefined);
+      assert.equal(apply(id,"WALL",path), undefined);
+      assert.equal(apply(id,kind,path.with(0, path[0]+1)), undefined);
+      assert.equal(runs.length === 0, id === 7430 || id === 7445);
+      for (const run of runs) for (let k = 2; k < run.length; k += 2) {
+        const [x,y,a,b] = run.slice(k-2,k+2);
+        assert.ok(!road((x+a)/2,(y+b)/2));
+      }
+      for (const { segment, from, to } of gates.filter(g => g.row === 18014 && g.id === id)) {
+        const [x,y,a,b] = path.slice(segment*2, segment*2+4);
+        const onRoad = t => road(x+(a-x)*t, y+(b-y)*t);
+        for (let k = 0; k < 64; k++) assert.ok(onRoad(from+(to-from)*(k+.5)/64));
+        if (from > 0) assert.ok(!onRoad(from-.00001) && onRoad(from+.00001));
+        if (to < 1) assert.ok(onRoad(to-.00001) && !onRoad(to+.00001));
+      }
+    }
+  } finally {
+    globalThis.fetch = saved;
   }
 });
 

@@ -90,7 +90,7 @@ export function streetPose(index, seconds) {
     effort,
     // Keep the phase of a stride through a stop. The path is retraced
     // on the way back, but total distance on foot keeps increasing.
-    travel: role === "bike" ? elapsed * speed :
+    speed, travel: role === "bike" ? elapsed * speed :
       Math.floor(elapsed / cycle) * length + (reverse ? length - distance : distance),
     glance: rest && local > duration ? -.43 * Math.sin(Math.PI * clamp((local - duration) / Math.min(1.04, rest))) : 0,
     fade: role === "bike" ? clamp(Math.min(distance, length - distance) / 35) : 1,
@@ -222,6 +222,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
       model = template(false);
     const g = model.geometry;
     if (vertices + g.attributes.position.count > max || indices + g.index.count > ix.length) return;
+    if (!chosen && role === "bike") point.bikeColor = model.bikeColor;
     if (point.gait) poseWalker(chosen.rig, point.gait);
     else if (point.ride) model.pose(point.ride.crank, 1, point.ride.wheel);
     else if ((role === "walk" || role === "jog") && model.rig)
@@ -310,7 +311,7 @@ export function streetsideLife(scene, mobile = false) {
     sphere = new T.Sphere();
   const range2 = (mobile ? 274 : 418) ** 2;
   const max = mobile ? 6 : 12;
-  const residents = [];
+  const residents = [], streetBikes = [];
   let active = false;
   function update(cam, seconds = 0, layers = {}) {
     const a = cam.position.x,
@@ -320,8 +321,16 @@ export function streetsideLife(scene, mobile = false) {
     const seen = [],
       spectators = [];
     function include(p, id, list, limit) {
+      if (p.role === "bike" && id === layers.omitBike) return;
       const d2 = (p.x - a) ** 2 + (p.y - b) ** 2;
       if (d2 > limit || d2 < 3.6) return;
+      // Multiple schedules can share a path. Leave space around both walkers.
+      if (layers.neighbor) {
+        const { walker, neighbor } = layers;
+        const gap = Math.min(Math.hypot(p.x - walker[0], p.y - walker[1]), Math.hypot(p.x - neighbor.x, p.y - neighbor.y));
+        if (gap < 2.4) return;
+        p.fade *= clamp(gap - 2.4);
+      }
       p.ground = layers.terrain?.elevationAt(p.x, p.y) ?? 0;
       sphere.center.set(p.x, p.ground + p.h + 2.8, -p.y);
       sphere.radius = p.role === "bike" ? 4.51 : 3.61;
@@ -330,7 +339,7 @@ export function streetsideLife(scene, mobile = false) {
       p.fade *= clamp((d - 1.9) / 1.36) * clamp((Math.sqrt(limit) - d) / 47);
       if (p.fade > 0) list.push({ p, id, d2 });
     }
-    residents.length = 0;
+    residents.length = streetBikes.length = 0;
     layers.daily?.nearby(a, b, Math.sqrt(range2), layers.clock, (p, id) => {
       p.h = 0.39;
       include(p, id, seen, range2);
@@ -387,6 +396,10 @@ export function streetsideLife(scene, mobile = false) {
         if (companion) p.grip = [];
         if (draws.add(p, id, d2 < close * close, undefined, reserve)) {
           if (p.resident) residents.push(p);
+          if (p.role === "bike") streetBikes.push({
+            id, x: p.x, y: p.y, heading: -p.yaw, ground: p.ground + p.h,
+            speed: p.speed, color: p.bikeColor,
+          });
           if (companion) layers.onDog?.(p, id, companion);
         }
       }
@@ -401,6 +414,7 @@ export function streetsideLife(scene, mobile = false) {
     group,
     update,
     residents,
+    get streetBikes() { return group.visible ? streetBikes : []; },
     pick(ray, limit) {
       if (!group.visible) return;
       // The dynamic batch has no separate meshes per person.

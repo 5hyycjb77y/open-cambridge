@@ -41,6 +41,7 @@ function rider(look, kind, detail) {
     const at = from.findIndex((f) => Math.abs(f.r - c.r) + Math.abs(f.g - c.g) + Math.abs(f.b - c.b) < 1e-4);
     if (at === 0 || (at > 0 && kind === "bluebikes")) color.setXYZ(i, ...c.set(to).toArray());
   }
+  if (model.bikeColor === FRAMES[0] || kind === "bluebikes") model.bikeColor = to;
   return model;
 }
 
@@ -115,7 +116,9 @@ export async function walkRiders(scene, terrain, phone, road) {
     draws.begin(scene.children.find((light) => light.isDirectionalLight));
     for (const [i, { o, gap }] of picked.entries()) {
       const { x: bx, y: by, heading } = o.pose, detail = i < (phone ? 2 : 6) && gap < (phone ? CLOSE.phone : CLOSE.street);
-      draws.add({ x: bx, y: by, h: 0, ground: o.ground, yaw: -heading, role: "bike", travel: o.d, effort: 1, lean: o.bend ?? 0, fade: o.fade }, 0, detail, model(o, detail));
+      const figure = model(o, detail);
+      o.bikeColor = figure.bikeColor;
+      draws.add({ x: bx, y: by, h: 0, ground: o.ground, yaw: -heading, role: "bike", travel: o.d, effort: 1, lean: o.bend ?? 0, fade: o.fade }, 0, detail, figure);
       if (o.id === chosen?.id) {
         marker.visible = true;
         marker.material.color.set(MARK[o.ride.kind]);
@@ -210,6 +213,7 @@ export async function walkRiders(scene, terrain, phone, road) {
     advance(seconds) { minute = (minute + seconds / 60) % (7 * 1440); },
     get time() { return { month, day: Math.floor(minute / 1440) % 7, minute: minute % 1440 }; },
     get near() { return shown.length; },
+    get streetBikes() { return shown; },
     get bodies() { return shown.map((o) => ({ x: o.pose.x, y: o.pose.y, heading: o.pose.heading, size: LENGTH })); },
     get chosen() { return chosen; },
     choose(o) { chosen = o; },
