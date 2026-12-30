@@ -427,6 +427,50 @@ class Kit(unittest.TestCase):
                 self.assertGreater(glass, recess + 0.01)
                 self.assertLess(glass, front - 0.01)
 
+    def test_street_door_relief_follows_the_measured_leaf_and_version(self):
+        import walk_details
+
+        for row, site, version, names, width, count in (
+            (6799, "381-16", "6d5e8980ac58", ["front door"], 3.4, 3),
+            (3839, "716-3", "a4bc047179e6", ["door left", "door right"], 3.46, 12),
+            (3858, "713-22", "ba6a1449e240", ["door 124", "door 126"], 2.31, 2),
+            (5346, "441-40", "213e03cb6b7f", ["front door left", "front door middle", "front door right"], 5.06, 37),
+        ):
+            door = build.box(-18.1, -17.88, 4, 4 + width, 3.4, 10).to_mesh().vert_properties
+            for name in names:
+                details = list(walk_details.entrance_joinery(row, site, version, name, door))
+                self.assertEqual(len(details), count)
+                for _, panel, faces in details:
+                    self.assertEqual(len(faces), 12)
+                    self.assertTrue((panel[:, 0] > -18.25).all())
+                    self.assertLess(panel[:, 0].min(), -18.1)
+                    self.assertGreater(panel[:, 0].max(), -18.1)
+                    self.assertTrue((panel[:, 1:] > door[:, 1:].min(axis=0)).all())
+                    self.assertTrue((panel[:, 1:] < door[:, 1:].max(axis=0)).all())
+                for key in ((row, site, version, "rear"), (row, site, "stale", name),
+                            (row + 1, site, version, name), (row, "other", version, name)):
+                    self.assertFalse(list(walk_details.entrance_joinery(*key, door)))
+
+    def test_tremont_lead_and_windsor_slate_follow_the_two_surfaces(self):
+        import walk_details
+
+        for y, rose in zip((2.75, -3.45), walk_details.tremont_glazing(), strict=True):
+            v = rose.vert_properties
+            # Each petal and the small central circle pass through the metal.
+            self.assertEqual(len(v) - len(rose.tri_verts) // 2, 2 - 2 * 13)
+            r = np.hypot(v[:, 1] - y, v[:, 2] - 27.7)
+            self.assertAlmostEqual(r.min(), .14, places=4)
+            self.assertAlmostEqual(r.max(), 1.965, places=4)
+            self.assertTrue(v[:, 0].min() < -37.2 < v[:, 0].max())
+        bands = list(walk_details.windsor_course())
+        self.assertEqual(len(bands), 3)
+        for band in bands:
+            x, y, z = band.vert_properties.T
+            depth = x - (z - 381.8) / 12
+            self.assertTrue(-.06 < depth.min() < 0 < depth.max() < .02)
+            for a, b in [(-6.1, -1.6), (4.9, 9.)]:
+                self.assertTrue(y.max() <= a + .001 or y.min() >= b - .001)
+
     def test_illustrated_shutter_panels_only_on_the_observed_faces(self):
         import walk_details
 
@@ -748,7 +792,7 @@ class Kit(unittest.TestCase):
 
     def test_shared_buildings_say_how_they_were_made(self):
         for f in (Path(__file__).parent / "specs").glob("*.json"):
-            self.assertEqual(made.problems(json.load(open(f))), [], f.name)
+            self.assertEqual(made.problems(json.loads(f.read_bytes())), [], f.name)
 
     def test_wall_hits_inside_the_outline_are_not_scored_as_roof(self):
         """16 Marney St: the outline sat a foot outside the walls, and wall hits outnumbered the roof."""
