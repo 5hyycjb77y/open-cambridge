@@ -9,6 +9,7 @@ import { generateTrees } from "./green.js";
 import { courts } from "./neighborhood-gardens.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { glassBlock } from "./glass-blocks.mjs";
+import { photoCrowns } from "./photo-crowns.mjs";
 import { auburnTree } from "./neighborhood-east-crowns.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
 import { addTree, treeShapes, toItem, shapeSize } from "./tree-mesh.mjs";
@@ -183,8 +184,10 @@ test("Close and street-distance branches clear the walls and open decks", () => 
   const data = name => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name + ".json.gz", import.meta.url))));
   const inventory = data("tree-inventory"), shapes = data("tree-shapes"), points = streets.trees.slice();
   const extra = JSON.parse(readFileSync(new URL("../tree-models/extra-trees.json", import.meta.url)));
-  addExtraTrees(points, inventory, shapes, [...extra.trees, ...yardTrees(data("yard-trees"))]);
+  const yards = data("yard-trees");
+  addExtraTrees(points, inventory, shapes, [...extra.trees, ...yardTrees(yards)]);
   const shapeAt = treeShapes(inventory, shapes);
+  const withPhotos = photoCrowns(inventory, yards, shapeAt);
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
   const byRow = new Map(B.map(b => [b[4], b]));
   const mesh = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [], fade: [] });
@@ -201,7 +204,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [5536, [760, 55554], 0],
     [5600, [55369, 55370, 55371, 55378, 55561], 0],
     [4172, [54024], 0],
-    [4078, [52126, 52733], 0], [4089, [51534, 51536], 0],
+    [4078, [52126, 52727, 52733], 0], [4089, [51534, 51536], 0],
     [3870, [12108, 53168, 53171, 53172], 0], [5764, [1482], 0], [4340, [3340, 54044], 0],
     [4579, [51012, 51014, 51015], 0],
   ]) {
@@ -311,6 +314,16 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         assert.equal(auburnTree(i, point.with(0, 0), source, byRow, true), source);
         assert.equal(auburnTree(i, point, source, new Map(), true), source);
         const X = point[0] / 10, Y = point[1] / 10, lift = terrain.elevationAt(X, Y) - floor;
+        // Check the three projecting strips of the Prince eave and the
+        // full Erie wall with its 0.434 ft maximum trim projection.
+        const side = i === 51536 ? sites.get(row).frames[2] :
+          i === 52727 ? sites.get(row).frames[7] : undefined;
+        const boxes = i === 52727 ? [[0, side.w, -.434, .5, side.h + .22]] :
+          i === 51536 ? trace(row).box
+            .filter(({ f, args: [, z, , w] }) => f.X === side.X && f.Y === side.Y && z > 18 && w > 18)
+            .map(({ args: [x, z, d, w, h, depth] }) =>
+              [x - w / 2, x + w / 2, -d - depth / 2, -d + depth / 2, z + h, z]) : additions;
+        if (i === 51536) assert.equal(boxes.length, 3);
         function conflict(shape, level) {
           const { wood, leaves } = generateTrees({ Vector3 }, [
             [X, -Y, point[2], level === 2, "", i, shape, level],
@@ -319,16 +332,18 @@ test("Close and street-distance branches clear the walls and open decks", () => 
             const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
             // A distant leaf can span an entire porch even with every
             // corner clear. Check the triangles as the cards shrink.
-            if (level === 2 && leafFade && [3870, 5764, 4340].includes(row)) {
-              const bounds = additions.map(([l, r, s, t, h]) => new Box3(new Vector3(l, s, 0), new Vector3(r, t, h)));
+            if (leafFade && (side || (level === 2 && [3870, 5764, 4340].includes(row)))) {
+              const frame = side ?? front;
+              const bounds = boxes.map(([l, r, s, t, h, bottom = 0]) =>
+                new Box3(new Vector3(l, s, bottom), new Vector3(r, t, h)));
               const leaf = new Triangle();
               for (const fraction of [0, .25, .5, .75, 1]) {
                 const vertex = (point, j) => {
-                  const shift = fade(4 * j + 3) ? fraction : 0;
-                  const x = pos[3 * j] - shift * fade(4 * j) - front.X;
-                  const y = shift * fade(4 * j + 2) - pos[3 * j + 2] - front.Y;
+                  const shift = level === 0 || fade(4 * j + 3) ? fraction : 0;
+                  const x = pos[3 * j] - shift * fade(4 * j) - frame.X;
+                  const y = shift * fade(4 * j + 2) - pos[3 * j + 2] - frame.Y;
                   const h = pos[3 * j + 1] - shift * fade(4 * j + 1) + lift;
-                  point.set(x * front.u + y * front.v, y * front.u - x * front.v, h);
+                  point.set(x * frame.u + y * frame.v, y * frame.u - x * frame.v, h);
                 };
                 for (let k = 0; k < ix.length; k += 3) {
                   vertex(leaf.a, ix[k]);
@@ -347,6 +362,25 @@ test("Close and street-distance branches clear the walls and open decks", () => 
           return false;
         }
         for (const level of [0, 1, 2]) assert.ok(!conflict(fitted, level), "tree " + i + " at level " + level);
+        if (i === 52727) {
+          const hamilton = withPhotos(i);
+          const original = [[-.613204, -.789925, 23.56, 36.8]];
+          assert.deepEqual(hamilton.facade, original);
+          assert.equal(auburnTree(i, point, hamilton, new Map(), true), hamilton);
+          assert.equal(auburnTree(i, point, hamilton, byRow, false), hamilton);
+          assert.ok(conflict(hamilton, 0));
+          const both = auburnTree(i, point, hamilton, byRow, true);
+          assert.deepEqual(both.facade, [...original, ...facade]);
+          assert.equal(both.variant, "erie-hamilton");
+          assert.deepEqual(hamilton.facade, original);
+          assert.equal(auburnTree(i, point, both, byRow, true), both);
+          for (const level of [0, 1, 2]) assert.ok(!conflict(both, level), "shared tree at level " + level);
+          for (const stale of [{ variant: "other" }, { seed: 1 }, { near: [] },
+            { facade: [original[0].with(2, 23)] }, { facade: [...original, ...original] }]) {
+            const edited = { ...hamilton, ...stale };
+            assert.equal(auburnTree(i, point, edited, byRow, true), edited);
+          }
+        }
         const plain = auburnTree(i, point, source, byRow, false);
         assert.equal(plain, source);
         assert.ok(conflict(plain, i === 3340 ? 2 : 0), "original conflict " + i);
