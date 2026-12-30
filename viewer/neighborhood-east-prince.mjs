@@ -21,7 +21,7 @@ export const prince = {
     sourceParcels: "[[5337,100]]", sourceDate: "2010-04-14", sourcePeak: 31.65, sourceHeight: 33.4,
     requiresTerrain: true, keepAutomatic: true, upper: true, section: true,
     minW: 2, minH: 5, displayShape: ridges, roof: 0x9a9d9a,
-    courtView: [432, -6359, 420, -6378],
+    courtView: [424, -6344, 409, -6373],
     address: "24–30 Prince Street",
     exteriorSource: {
       label: "City of Cambridge · 2023 and 2024 views",
@@ -112,7 +112,7 @@ function storm(f,p,x,width,d,hinge,number) {
   const half = width/2;
   const span = 2.838;
   // A single full pane behind the storm door, with a white lower panel.
-  p.glass(x,y+.946,.162,2.028,4.707,3);
+  p.glass(x,y+.946,.162,2.028,4.707,0);
   for (const side of [-1,1]) {
     p.box(x+side*1.236,y,.109,.472,6.369,.315,trim);
     if (f.fine) p.box(x+side*1.072,y+.22,.189,.147,5.798,.105,white);
@@ -192,10 +192,12 @@ function front(f,p) {
   const end = f.w>20;
   const x=end ? 6.74 : 11.626;
   const a=end ? 1 : -1;
-  sash(f,p,x+a*2.083,13.083,1.819,3.58);
-  sash(f,p,x+a*9.066,13.083,1.825,3.58);
-  sash(f,p,x-a*3.731,13.641,1.433,1.477);
-  sash(f,p,x+a*8.54,6.033,3.493,1.262,true);
+  // The two years agree on the high sills at 30. Mirror the pattern
+  // around the surveyed landing on the more obscured opposite end.
+  sash(f,p,x+a*2.637,13.691,1.69,3.45);
+  sash(f,p,x+a*9.644,13.694,1.681,3.497);
+  sash(f,p,x-a*3.509,14.026,1.289,1.391);
+  sash(f,p,x+a*9.05,6.548,3.429,1.159,true);
   storm(f,p,x,end ? 3.759 : 3.841,end ? 4.291 : 3.958,-a,end ? "30" : "24");
   if (!end) p.apron([[x-1.925,3.958],[x+1.896,3.958],[x+1.896,4.225],[x-1.925,4.225]],brick,false,"brick");
   eaves(f,p,low);
@@ -207,7 +209,7 @@ function front(f,p) {
 
 function slider(f,p,x,width,floor) {
   const h=6.183;
-  light(f,p,x,floor+.157,width,h,{cols:2,frame:trim,bar:.13,z:.156,kind:3});
+  light(f,p,x,floor+.157,width,h,{cols:2,frame:trim,bar:.13,z:.156,kind:0});
   p.box(x,floor,.182,width+.488,.157,.437,sill);
   p.box(x,floor+h+.157,.118,width+.599,.257,.298,white);
   for (const side of [-1,1]) {

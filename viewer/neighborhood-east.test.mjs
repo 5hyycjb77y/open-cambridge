@@ -415,9 +415,7 @@ test("One roof spans the three Prospect gables, passage and lower 19 Tremont cou
   }
 });
 
-test("The openings have backing after recessing both courts and cutting the covered passage", () => {
-  const { faces } = sites.get(5600);
-  const near = trace(5600);
+function checkRecesses(n, near, faces) {
   const sections = new Map();
   for (const { f, args: [x,y,z,w,h] } of near.glass) {
     if (!f.recess) continue;
@@ -432,9 +430,53 @@ test("The openings have backing after recessing both courts and cutting the cove
     for (const s of [x-w/2, x, x+w/2]) for (const a of [y, y+h/2, y+h]) {
       const surfaces = sections.get(f).filter(t => inside(s, a, t.path));
       assert.ok(surfaces.length && surfaces.every(t => z-t.d > .09 && z-t.d < .28),
-        "Unsupported glazing at " + [s, a, z]);
+        n + " unsupported glazing at " + [s, a, z]);
     }
   }
+  return sections;
+}
+
+test("Four Prince Street doors line up with four stair outlines below two roof levels", () => {
+  const { b, display, roof, faces, frames } = sites.get(4089);
+  assert.deepEqual(b[5], [[5337, 100]]);
+  assert.ok(!sites.has(4099));
+  closedShell(display);
+  const { X, Y, u, v } = frames[0];
+  const height = (x, y) => Math.max(...roof.map(t => roofHeight(X + x*u - y*v, Y + x*v + y*u, t)));
+  for (const x of [-7, 54]) assert.ok(Math.abs(height(x, 13.29) - 27.06) < .02);
+  for (const x of [1, 29, 38]) assert.ok(Math.abs(height(x, 17.715) - 31.358) < .02);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const near = trace(4089, 25, false, (a,c) => terrain.elevationAt(a,c) - base);
+  const marks = near.sign.map(({ f, args: [s, , , , , label] }) =>
+    [(f.X-X)*u+(f.Y-Y)*v+s, label]).sort(([a], [b]) => a-b);
+  assert.deepEqual(marks.map(([,label]) => label), ["24", "26", "28", "30"]);
+  for (const [k, x] of [-7.27, 7.92, 32.59, 47.25].entries()) assert.ok(Math.abs(marks[k][0] - x) < .04);
+  const straight = near.box.filter(({ f }) => Math.abs(f.bearing - 38.68) < .02);
+  for (const { f, args: [a,,,,,,color] } of straight) {
+    if (color === 0xffebc4) assert.ok(a > 0 && a < f.w, "lamp outside its wall");
+  }
+  const lights = straight.filter(({ args }) => args[6] === 0x435763);
+  assert.equal(lights.length, 4);
+  for (const { args: [s,y,d,w,h,,,angle,turn] } of lights) {
+    assert.equal(turn, Math.PI / 2);
+    for (const k of [-.5, .5]) {
+      const gap = y + h/2 + k*w*Math.sin(angle) - height(s, -d + k*w*Math.cos(angle));
+      assert.ok(Math.abs(gap - .317) < .015);
+    }
+  }
+  assert.equal(near.glass.length, 44);
+  const cuts = checkRecesses(4089, near, faces);
+  assert.equal(cuts.size, 4);
+  assert.equal(near.glass.filter(g => g.args[2] < 0).length, 2);
+  checkBacking(4089, near, faces);
+  // The four storm doors and four sliders face private rooms.
+  assert.ok(near.glass.every(g => g.args[5] === 0));
+  assert.equal(near.glass.filter(g => g.args[4] > 4).length, 8);
+});
+
+test("The openings have backing after recessing both courts and cutting the covered passage", () => {
+  const sections = checkRecesses(5600, trace(5600), sites.get(5600).faces);
   // Sighting down the same line from opposite sides. The opening
   // continues below the second floor and a post closes either end.
   const fronts = [...sections.keys()].filter(f => Math.abs(f.w-25.393)<.01 || Math.abs(f.w-24.201)<.01);
