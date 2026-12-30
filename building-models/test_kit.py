@@ -1100,6 +1100,19 @@ class Kit(unittest.TestCase):
             gate.main(d)
             self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
 
+    def test_putnam_garden_flight_keeps_the_landing_and_run(self):
+        from walk_details import putnam_grade
+
+        steps = np.arange(6)
+        edges = np.column_stack([21.73 + steps * .83, np.full(6, -10.2), 3.66 - steps * .568])
+        original = edges.copy()
+        drawn = putnam_grade("garden flight", edges)
+        np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+        np.testing.assert_allclose(drawn[:, 2], np.linspace(3.66, .30, 6))
+        np.testing.assert_array_equal(edges, original)
+        for name in ("garden exit", "blue porch steps"):
+            self.assertIs(putnam_grade(name, edges), edges)
+
 
 if __name__ == "__main__":
     unittest.main()
