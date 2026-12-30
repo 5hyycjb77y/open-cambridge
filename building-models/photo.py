@@ -308,7 +308,7 @@ def pixel(d, name, args):
 
 def marks(d, name):
     from shorthand import spot
-    from solve import camera as fit, get_config, project, street_ground_z
+    from solve import camera as fit, eye_range, get_config, project, street_ground_z
 
     d = Path(d)
     spec, survey, facts = (json.loads((d / f).read_text()) for f in ("spec.json", "survey.json", "facts.json"))
@@ -326,7 +326,7 @@ def marks(d, name):
     away = eye - np.mean([m[2:5] for m in M], 0)
     turn = float(np.degrees(np.arctan2(away[1], away[0])))
     far = (float(np.hypot(*away[:2])),)
-    go = lambda A: fit(A, E, focal, size, ground, (turn - 20, turn, turn + 20), far, 150)  # noqa: E731
+    go = lambda A: fit(A, E, focal, size, ground, (turn - 20, turn, turn + 20), far, 150, eye=eye_range(name, ph))  # noqa: E731
     cam, err, _ = go(M)
     print(f"all {len(M)} marks: median {np.median(err):.1f} px, worst {err.max():.0f}, eye {np.round(cam[3:6], 1).tolist()}")
     if 2 * (len(M) - 1) + len(E) < 8 or len(M) < 5:

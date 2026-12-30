@@ -294,7 +294,7 @@ def remember_camera(d):
     except (OSError, ValueError):
         have = {}
 
-    def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 110), effort=200, use_k1=None):
+    def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 110), effort=200, use_k1=None, eye=None):
         radial = solve.get_config().radial_k1 if use_k1 is None else use_k1
         ask = [
             radial,
@@ -307,10 +307,11 @@ def remember_camera(d):
             list(map(float, turns)),
             list(map(float, far)),
             effort,
+            eye,
         ]
         key = hashlib.sha256(json.dumps(ask).encode()).hexdigest()
         if key not in have:
-            cam, err, cost = plain(marks, edges, focal, size, ground, turns, far, effort, use_k1=radial)
+            cam, err, cost = plain(marks, edges, focal, size, ground, turns, far, effort, use_k1=radial, eye=eye)
             have[key] = [cam.tolist(), err.tolist(), cost]
             for old in list(have)[:-300]:  # corner renaming can query ~130 combinations
                 del have[old]

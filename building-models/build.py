@@ -79,9 +79,13 @@ def fitted_door(p, b):
             f'{p["name"]}: {wide:.1f} by {high:.1f} ft is too small for a door. '
             "Correct its box, or draw it as a thin block."
         )
+    if not isinstance(p.get("glass", True), bool):
+        raise SystemExit(f'{p["name"]}: "glass" is true or false. Set where the glass starts with "glass_from"')
+    if p.get("glass") is False:
+        return p
     most = 1 - 0.6 / high
     if p.get("glass_from", 0.55) > most:
-        print(f'{p["name"]}: "glass_from" {p["glass_from"]} leaves no glass, so it is {most:.2f}. For a solid door, paint a thin block')
+        print(f'{p["name"]}: "glass_from" {p["glass_from"]} leaves no glass, so it is {most:.2f}. For a solid door, use "glass": false')
         p = {**p, "glass_from": most}
     return p
 
@@ -473,8 +477,12 @@ class Building:
             s.add(p["name"] + " casing", "trim", src, on(u0 - 0.4, u1 + 0.4, -0.02, 0.14, z0, z1 + 0.4) - hole)
         if p.get("hood"):
             s.add(p["name"] + " hood", "roof", src, on(u0 - 1, u1 + 1, -0.1, 2.3, z1 + 0.5, z1 + 1.0))
+        leaf = on(u0, u1, -0.42, -0.2, z0, z1)
+        if p.get("glass") is False:
+            s.add(p["name"], "door", src, leaf)
+            return
         gl = on(u0 + 0.5, u1 - 0.5, -0.3, 0.5, z0 + (z1 - z0) * p.get("glass_from", 0.55), z1 - 0.5)
-        s.add(p["name"], "door", src, on(u0, u1, -0.42, -0.2, z0, z1) - gl)
+        s.add(p["name"], "door", src, leaf - gl)
         s.add(p["name"] + " glass", "glass", src, on(u0 + 0.4, u1 - 0.4, -0.42, -0.24, z0 + 0.5, z1 - 0.4))
 
     def dormer(s, p):

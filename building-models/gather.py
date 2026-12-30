@@ -265,10 +265,10 @@ def main():
     seen = set()
     assessment, ph, sk = page(selected, a.assessor_dir)
     facts["assessor"].append(assessment)
-    # A record can use collection photos the property page does not list. Then take all of its photos in order.
+    # A record can use photos the property page does not list, or lists in another order. Take the record's own, in order.
     saved = json.loads(a.record.read_text())["sources"]["photos"] if a.record else []
     collected = {p["url"]: p for p in saved if identity.collection_path(p["url"])}
-    if collected:
+    if saved:
         ph = [p["url"].removeprefix(CITY) for p in saved]
     for kind, urls in (("photos", ph[:3]), ("sketches", sk[:2])):
         for u in urls:
