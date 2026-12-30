@@ -4,7 +4,7 @@ You get one image, `read.png`: a photo on the left with a pixel grid, and a plan
 describing what the photo shows. Scripts do all geometry. Report only what you can see; leave out what you cannot.
 
 **Pixels.** All coordinates are read.png pixels, `x` right and `y` down. Red lines are every 100 px and labeled; yellow
-lines are halfway. Use the numbers printed on the grid, even if your tool resizes images or normally answers on a 0 to 1000 scale. Read every edge against the two nearest grid lines. Aim for 4 px. Boxes are `[left, top, right, bottom]`.
+lines are halfway. Use the numbers printed on the grid, even if your tool resizes images or normally answers on a 0 to 1000 scale. Read every edge against the two nearest grid lines. Aim for 4 px (roughly ±10–15 px is usually enough for clear, front-facing corners and openings because `solve.py` refines against photo edges; zoom in for steep or occluded walls). Boxes are `[left, top, right, bottom]`.
 
 **Plan.** Street at the bottom, so plan left is photo left. Wings are A, B, C. Each dot is a named roof corner with its
 height in feet: `A.fl` is wing A front left, `fr` front right, `bl`/`br` back, `r0`/`r1` the ridge ends (`r0` is nearest
@@ -38,7 +38,7 @@ Orange `bay N` areas are parts of the footprint in front of a wing: a bay window
 - Ground: when a wall corner's foot is in view, add it to `marks` as `[x, y, X, Y, Z]`, with `Z` the ground height there. Roof
   corners alone can fit well and still leave doors and steps feet too high or too low.
 - `material`: `wood`, `brick`, `concrete` (also stucco) or `stone`.
-- `colors`: hex for `wood` (or whichever material), `trim`, `frame` (the window sash), `door`, and `roof` if visible. Judge the sunlit color.
+- `colors`: hex for `wood` (or whichever material), `trim`, `frame` (the window sash), `door`, and `roof` if visible. Judge the sunlit color. For a single part or wildcard, `"MATERIAL on NAME"` (e.g. `"door on front A door 2"`) tints non-wall/non-roof/non-glass materials.
 - `paint`: `[{"on": "bay 1", "z": [9, 11.2], "color": "#b89c7c"}]` a stretch of wall in another color, between two heights
   in feet: a foundation, a band between floors. Start a foundation at -5. Add `"wall": "front"` to color one side only.
   Usually set after the first build, from `paint.png`. The projected photo is a check, never a texture for the model.

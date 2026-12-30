@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 import shady_sections
+import west_cambridge
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,12 +20,16 @@ SECTIONS = {
            "asphalt": (-4, -20, -1, -3), "rail line": (17.5, 4.6, 21, 39)}),
     875: ([6286.8013, -1859.6809, .9851, -.172],
           {"street edge": (2.13, -8.12, 2.8, -.4), "far edge": (12.15, -8.2, 13.59, -.5)}),
+    1037: (None, {}),
     2448: ([-7924.8203, 3309.9485, .8629, -.5053],
            {"drive": (-15, -16, -7, 9), "street vines": (0, -.55, 20.56, 1.97),
             "side vines": (-1.97, -11.53, .55, -8.53)}),
     2568: ([-3369.262, 4201.916, -.4723, -.8814],
            {"street grade": (1, 0, 20, 6), "rear grade": (1, -23, 20, -20),
             "upper square": (9.17, -12.741, 13.74, -8.472), "front growth": (0, -.55, 20.93, 1.97)}),
+    2844: (west_cambridge.WALL,
+           {"north edge": (1, -3.5, 118, -.8), "south edge": (1, -11, 118, -8.5),
+            "first door": (71.4, -12.8, 75.1, -12.19), "end box": (112, -13.32, 114.6, -12.35)}),
     3175: ([-4644.877, 6766.0537, .6336, -.7737],
            {"street walk": (1, 0, 17, 8), "office walk": (-6.401, -54.84, -2.009, -11.016),
             "shelter roof": (1, -10.56, 17, -1)}),
@@ -150,6 +155,7 @@ SECTIONS = {
     17074: ((-4479.4785, 5026.1104, 0.9999, -0.0112),
             {"court": (25, 10, 45, 28), "east path": (56, 20, 73, 26)}),
     3438: (None, {}),
+    18011: (None, {}),
     12741: ((-5233.603, 5500.0171, -0.9994, -0.0354),
             {"landing": (0, 1, 39, 7), "drive": (0, 11, 39, 13),
              "east tower": (-16, -26, -2, -9), "west tower": (43, -17, 54, -4)}),
@@ -246,6 +252,52 @@ def check_hospital_yard(s, t, h, roof, base):
     assert held.sum() == 103 and diff[held].mean() < .035
 
 
+def check_restroom(i, footprint, x, y, z, cls, echo, report):
+    """Compare the small enclosure with its own sidewalk, not a parcel or road grade."""
+    import numpy as np
+    import shapely as geo
+
+    # Neither roof has a class-6 sample. Keep every first echo in the
+    # inset, including the high returns over the Central Square canopy.
+    # These are in-sample residuals, not independent validation.
+    core = (echo == 1) & geo.contains_xy(footprint.buffer(-1.5), x, y)
+    apron = footprint.buffer(3).difference(footprint.buffer(.8))
+    walk = (echo == 1) & (cls == 2) & geo.contains_xy(apron, x, y)
+    count, ground, old, new, base = {
+        1037: (44, 88, 8.6, 8.825, 28.412),
+        18011: (16, 29, 9.2, 8.76, 16.306),
+    }[i]
+    report("enclosure core, first echo", core)
+    report("sidewalk at enclosure", walk)
+    assert core.sum() == count and walk.sum() == ground
+    assert np.all(np.isin(cls[core], [4, 5]))
+    street = np.median(z[walk])
+    h = z[core] - street
+    assert abs(street - base) < .001 and abs(np.median(h) - new) < .001
+    before, after = (np.median(abs(h - fit)) for fit in (old, new))
+    print(f"{i} first echoes above sidewalk: {len(h)}, median {np.median(h):.3f} ft, "
+          f"median absolute residual {before:.3f} -> {after:.3f} ft", file=sys.stderr)
+    assert after < .034 and after < before
+    if i != 18011:
+        return
+    # The north linden's lowest tier is close to the metal roof. Check
+    # all echoes, including later ones, in the two sectors over the eave.
+    for tree, east, north, lo, hi, top, high in [
+            ("10688", 2093.9, -4541.8, 22.5, 112.5, 3, 3),
+            ("10689", 2107.3, -4522.8, 180, 315, 26, 5)]:
+        dx, dy = x - (761000 + east), y - (2963000 + north)
+        a, r = np.degrees(np.arctan2(dy, dx)) % 360, np.hypot(dx, dy)
+        layer = ((a > lo) & (a < hi) & (r > 1) & (r < 10)
+                 & (cls >= 3) & (cls <= 5) & (z - street > 1) & (z - street < 35)
+                 & geo.contains_xy(footprint.buffer(.25), x, y))
+        cap = layer & (z - street >= 8) & (z - street < 9.5)
+        crown = layer & (z - street >= 9.5)
+        report("roof beside tree " + tree, cap)
+        report("higher echoes beside tree " + tree, crown)
+        assert cap.sum() == top and crown.sum() == high
+        assert (z[crown] - street).min() > 14
+
+
 def compare():
     sys.path.insert(0, str(ROOT / "building-models"))
     import gather
@@ -317,6 +369,9 @@ def compare():
 
         report("ground", ground)
         report("roof", roof)
+        if i in (1037, 18011):
+            assert not b[5] and not b[6] and not roof.any()
+            check_restroom(i, footprint, x, y, z, cls, echo, report)
         if i in beds:
             key, radius, low, high, count = beds[i]
             sites, e, n, _, fit = crowns[key]
@@ -353,6 +408,8 @@ def compare():
             if i in (5186, 5470):
                 from service_sections import check
                 check(i, s, t, z, roof, cls, echo)
+            if i == 2844:
+                west_cambridge.check(s, t, z, echo, base)
             if i == 3175:
                 from carhouse import check, BASE
                 check(s, t, z, roof)

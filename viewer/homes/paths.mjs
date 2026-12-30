@@ -227,6 +227,7 @@ export function paths(streets, lots, ground, walk, x, y, range) {
         paving.kind=0;
         return;
       }
+      if (study?.landingEdge && !hasEdge(streets, streets.roads, ...study.landing[0], study.landingEdge)) return;
       if (study?.landing)
         paving.plane([study.landing.flat().map(v=>v*10)],pathHeight,concrete);
       if (study?.apron) {

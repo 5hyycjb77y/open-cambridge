@@ -1,7 +1,9 @@
 import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
+import { steelPlace } from "./civic/steel-place.mjs";
 
 export const gates = [
   ...harvard,
+  ...steelPlace,
   // The wall at 51 Moulton follows the low leg of the switchback.
   // At 59 the mapped fences are the two edges of the entrance ramp.
   { row: 12324, id: 6567, kind: "WALL", path: [-100457, 47780, -100280, 47760], segment: 0, from: 0, to: 1 },

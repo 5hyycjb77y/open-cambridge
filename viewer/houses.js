@@ -26,7 +26,7 @@ import {
 } from "./building-geometry.mjs";
 export { fallback };
 import { chimneyRow, finishParts, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
-import { detailFor, detailsNear, drawDetailSteps, isMeasured } from "./house-details.mjs";
+import { detailFor, detailsNear, drawDetailSteps, isMeasured, porterApproach } from "./house-details.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -293,7 +293,7 @@ export function shellInputs(near, x, y, exclude = () => false, detail = defaultD
     const row = b[4], look = finishFor(b, plain), model = (look && drawn.get(row)) ?? models.get(row);
     // The worker extrudes a constant height. Let the main thread clip
     // evidence-backed roof forms so they do not flatten during movement.
-    if (!model && !plain && summerPreview && needsFittedRoof(b)) continue;
+    if (!model && !plain && summerPreview && needsFittedRoof(b, true)) continue;
     if (!model && (b.business?.peak || (b.housing && (b[8]?.[0] || !b[1])))) continue;
     if (model) bytes += model.vertices.byteLength + model.index.byteLength;
     houses.push({
@@ -391,7 +391,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const project = work && !official && !b[1] && customHeight == null ? work.peak : undefined;
     const estimate = project ?? (housing && !b[1] ? residentialHeight(b) : undefined);
     const estimatedRoof = summerPreview && !plain && !official && !ready && !design && !replaceFront &&
-      customHeight == null && !project && needsFittedRoof(b) ? cityFallback(b) : null;
+      customHeight == null && !project && needsFittedRoof(b, true) ? cityFallback(b) : null;
     const pitch = !estimatedRoof && housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
     const shape = ready ? null : upperRoof || yard?.shape || official || roofFit || estimatedRoof || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
@@ -491,9 +491,12 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // The finished model has its own windows, doors, porches and chimney.
     const finished = own && !ready && distance < detail.entry && detailFor(b);
     if (finished) {
+      if (homes) porterApproach(b, homes);
       const shingle = paintOver(look.roof, mats.shingle.mat, .45).toArray();
       const surfaces = {
-        wall: { batch: batch(body ?? neutral), tint: (body ? baseTint : paint(look.wall)).toArray() },
+        wall: finished.siding
+          ? { batch: batch(mats.boards.mat), tint: paintOver(finished.siding, mats.boards.mat).toArray() }
+          : { batch: batch(body ?? neutral), tint: (body ? baseTint : paint(look.wall)).toArray() },
         roof: { batch: batch(mats.shingle.mat), tint: shingle },
         brick: { batch: batch(mats.brick.mat), tint: paintOver(look.brick, mats.brick.mat).toArray() },
         paint: { batch: batch(neutral) },

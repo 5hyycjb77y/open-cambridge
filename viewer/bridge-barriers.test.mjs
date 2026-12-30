@@ -8,6 +8,7 @@ import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { createTerrain } from "./terrain.js";
 import { createMotion, fly, leap } from "./walker.mjs";
 import { rejoin } from "./roam.mjs";
+import { Held } from "./ride-controls.js";
 import { createBikeState, stepBike } from "./bike.mjs";
 import { avenueBridge } from "./avenue-bridge.mjs";
 import * as harvard from "./harvard-deck.mjs";
@@ -51,7 +52,7 @@ test("a bicycle and a return to the road cannot skip the Harvard curb rail", () 
   const walls = { move: (a, b, dx, dy) => barriers.move(a, b, [a + dx, b + dy], terrain.elevationAt(a, b)) };
   let bike = { ...createBikeState(), speed: 24 }, point = { x, y };
   for (let i = 0; i < 6; i++) {
-    point = stepBike(bike, { ...point, dt: 0.1, yaw, walls, held: new Set(["w"]) });
+    point = stepBike(bike, { ...point, dt: 0.1, yaw, walls, held: new Held(["pedal"]) });
     bike = point.state;
   }
   assert(harvard.station(point.x, point.y)[1] > 29);

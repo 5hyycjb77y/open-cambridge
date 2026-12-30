@@ -25,14 +25,49 @@ export const detailFor = (b) => entryFor(b) && loaded.get(b[4]);
 const court = [18199, "66a67e887d38", [[-7014.684, 2928.611, 2.090], [-7022.906, 2933.547, 2.090],
   [-7016.673, 2942.180, 2.090], [-7011.676, 2950.505, 2.090]], .31];
 const courtCurrent = () => current && index.rows[court[0]]?.file === court[0] + ".bin?v=" + court[1];
+// The four Porter Road gables meet above the footprint divisions. Use
+// the same point at the edge of 56's door stone, .094 ft above the walk,
+// expressed in each survey frame. Independent seats split the valleys.
+const porter = [
+  [18100, "1e64851d0b99", [[-2650.72, 4118.96, .5600]], .45],
+  [18102, "2aa30b221ec0", [[-2650.72, 4118.96, 1.8723]], .45],
+  [18101, "8d074f709807", [[-2650.72, 4118.96, 3.1847]], .45],
+  [18099, "3e1cb2095763", [[-2650.72, 4118.96, 4.8251]], .45],
+];
 const stairGrades = [
   [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
+  ...porter,
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
   court,
   [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
 ];
+
+// The pale runs in the 2021 and 2026 flights cross the mapped lawn
+// from the shared lane to the two metal hoods. The shorter walk at
+// 56 and the hedge below its sill are clearest in 2023 and the photo.
+// Estimate the last few feet in shade. Leave the hidden end entry open.
+const lane = [-26941, 40582, -26690, 40856];
+const approaches = new Map([
+  [18100, { landingEdge: [-26721, 40901, -26288, 41358],
+    landing: [[-2646.461,4117.182], [-2648.710,4114.809], [-2651.872,4117.845], [-2649.607,4120.204]] }],
+  [18102, { landingEdge: lane,
+    landing: [[-2670.757,4083.705], [-2675.472,4078.557], [-2683.721,4086.417], [-2678.906,4091.470]] }],
+  [18101, { landingEdge: lane,
+    landing: [[-2690.522,4062.128], [-2694.022,4058.307], [-2701.279,4065.187], [-2697.715,4068.946]] }],
+]);
+
+export function porterApproach(b, homes) {
+  const row = b[4], study = approaches.get(row);
+  if (!study || !current || b[2] !== "BLDG") return;
+  const [, version] = porter.find(([n]) => n === row);
+  if (entryFor(b)?.file !== row + ".bin?v=" + version) return;
+  homes.paving.add(b, null, null, study);
+  if (row === 18100) homes.shrubs.push(
+    [-2651.79,-4115.40,1.76,1.35], [-2652.79,-4114.32,1.91,1.56], [-2653.89,-4113.17,1.81,1.37],
+    [-2654.99,-4111.93,1.93,1.79], [-2655.98,-4111.01,1.77,1.61]);
+}
 
 export function houseSeats(byRow, active, terrain, site, seats) {
   for (const [row, version, grades, surface = 0] of stairGrades) {
@@ -46,21 +81,62 @@ export function houseSeats(byRow, active, terrain, site, seats) {
   return seats;
 }
 
+// Four supplemental trees at the Porter lofts. The end wall, two
+// rear roofs and the front hood are respectively 5.0, 17.8, 24.8
+// and 10.2 ft from their points. Limit the sprays towards the houses
+// in half feet, starting east and turning north. Keep the roots,
+// heights and source rows. Check both the close wood and the far cards.
+function porterTrees(inventory, shape) {
+  if (!porter.every(([row, version]) => index.rows[row]?.file === row + ".bin?v=" + version)) return shape;
+  const trees = new Map();
+  function fit(i, x, y, profile, limits, lean) {
+    const record = inventory?.records?.[i], source = shape(i);
+    if (!record?.[6]?.yard || record[0] !== x || record[1] !== y || record[5] !== -i - 1 ||
+        source?.near || source?.lean || source?.row?.join() !== profile) return;
+    const fitted = { ...source, variant: "porter", near: limits.concat(Array(8).fill(0)) };
+    if (lean) fitted.lean = lean;
+    trees.set(i, fitted);
+    return fitted;
+  }
+  // Most low returns beside 50 are south of the estimate. Give the
+  // crown a slight lean away from the wall, leaving the foot in place.
+  fit(48119, -27322, 40470, "47,18,5,16,17,10,13,17,13,15,14,20,18,17,16,15,13",
+    [14,8,7,9,17,13,15,14], [0,-1.45,6]);
+  const back = fit(48125, -27648, 41152, "312,69,11,82,49,14,44,74,53,50,52,19,20,19,17,18,20",
+    [55,49,14,44,74,53,34,30]);
+  if (back) {
+    // Within 9 ft of the point, 4 vegetation returns at 8–20 ft
+    // above the Walk grade, 28 at 20–35 ft. Estimate a clear stem
+    // and narrower first band over the lower rear roof.
+    back.row = back.row.slice();
+    back.row[2] = 20;
+    back.row[11] = 13;
+  }
+  fit(48126, -27297, 41490, "269,71,12,52,45,43,32,51,50,30,46,20,20,18,19,16,15",
+    [42,45,43,32,51,50,30,37]);
+  // At the two approaches, the lowest class 4 returns are about
+  // 7 ft and 9 ft above grade. Keep the clear space over the paving.
+  fit(48524, -26874, 40723, "65,19,6,22,32,19,17,20,30,22,15,20,15,0,14,11,13",
+    [22,19,17,15,18,16,20,15]);
+  return trees.size ? i => trees.get(i) ?? shape(i) : shape;
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
 // Keep the trunk, total height and survey. The lean, clear stem and
 // limits on the sprays are an illustration of that open approach.
-export function courtTree(inventory, yards, shape) {
+export function courtTree(inventory, yards, surveyed) {
+  if (!current || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123") return surveyed;
+  const shape = porterTrees(inventory, surveyed);
   const i = 39981, record = inventory?.records?.[i];
-  if (!courtCurrent() || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123" ||
-      !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
+  if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
   if (source?.near || source?.lean || source?.row?.join() !== "215,44,7,58,50,63,54,33,56,60,65,20,16,13,12,10,10") return shape;
   const row = source.row.slice();
   row[2] = 13; // illustrated base height, feet
   row[11] = 13; // lowest band, twentieths of the full width
-  const fitted = { ...source, row, lean: [4.2, -.9, 12], near: [52,50,52,44,17,24,52,52,0,0,0,0,0,0,0,0] };
+  const fitted = { ...source, variant: "burns", row, lean: [4.2, -.9, 12], near: [52,50,52,44,17,24,52,52,0,0,0,0,0,0,0,0] };
   return j => j === i ? fitted : shape(j);
 }
 
@@ -96,7 +172,7 @@ export function readDetail(data, entry, scale = index.scale) {
     const [x, y, low, u, v, width, height] = glass.subarray(i, i + 7);
     panes.push({ X: X + x, Y: Y + y, u, v, low, width, height });
   }
-  return { groups, panes, footing: entry.footing, X, Y, shape, scale, triangles };
+  return { groups, panes, footing: entry.footing, siding: entry.siding, X, Y, shape, scale, triangles };
 }
 
 async function load(row, entry) {
