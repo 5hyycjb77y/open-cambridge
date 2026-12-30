@@ -89,6 +89,7 @@ import { lincoln } from "./lincoln.mjs";
 import { batchOffice } from "./batch-office.mjs";
 import { stackShed } from "./stack-shed.mjs";
 import { gravelTower } from "./gravel-tower.mjs";
+import { massGable } from "./mass-gable.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -182,4 +183,5 @@ export const studies = studiesFor(
   batchOffice,
   stackShed,
   gravelTower,
+  massGable,
 );
