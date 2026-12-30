@@ -102,7 +102,9 @@ test("Every measured house is complete and sits on its packed shape", () => {
 test("The stair mouths meet Walk's grade at both ends of the bottom tread", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
   terrain.enabled = true;
-  const targets = [368, 2542, 3811, 3924, 4162, 4355, 4413, 4439, 5062, 5153, 6860, 18042, 18078, ...bellis, 18101, 18107, 18112, 18185, 18199, 18226];
+  const lane = [4105, 4125, 4144];
+  const targets = [368, 820, 2542, 3811, 3924, ...lane, 4150, 4162, 4355, 4413, 4439, 5062, 5153, 6860,
+    18042, 18078, ...bellis, 18101, 18107, 18112, 18185, 18199, 18226];
   const heights = new Map([[368, .31], [2542, pathHeight], [3924, .31], [4162, .31], [4355, .31], [4413, .39], [4439, .31], [5062, .31], [5153, .31], [18199, .31], [18101, .31]]);
   const byRow = new Map(targets.map(r => [r, [index.rows[r].id, , "BLDG", , r]]));
   const ordinary = Object.freeze({ base: 30, bottom: 28 });
@@ -127,17 +129,21 @@ test("The stair mouths meet Walk's grade at both ends of the bottom tread", () =
         const top = Math.max(...edge.map(p => p[2]));
         const pavement = row === 368 && flight.name === "stair to drive" ? .33 :
           row === 3811 ? (flight.name === "driveway flight" ? .33 : .31) :
+          row === 820 ? .31 :
+          lane.includes(row) ? (flight.name.includes("entry") ? pathHeight : .31) :
+          row === 4150 ? pathHeight :
           row === 4162 && flight.name === "Prince steps" ? .39 :
           row === 4439 && flight.name !== "rear flight" ? pathHeight :
           row === 6860 ? (flight.wall === "front" ? pathHeight : .31) :
           row === 18078 || bellis.includes(row) ? pathHeight : heights.get(row) ?? 0;
         const rise = base + top - terrain.elevationAt(X, Y) - pavement;
         const expected = (flight.z - top) / (flight.count - 1);
-        assert.ok(rise > .25 && rise < .8 && Math.abs(rise - expected) < .22, row + " bottom rise " + rise);
+        const tolerance = lane.includes(row) || row === 4150 ? .065 : row === 820 ? .13 : .22;
+        assert.ok(rise > .25 && rise < .8 && Math.abs(rise - expected) < tolerance, row + " bottom rise " + rise);
       }
     }
   }
-  assert.equal(flights, 37);
+  assert.equal(flights, 52);
 });
 
 test("The rear houses at Pearl and Sixth keep their own addresses and stair levels", async () => {
@@ -188,6 +194,106 @@ test("the steep slate at 10-2 Ellery ends at the original flat roof", () => {
   assert.equal(levels.filter(z => z > slope.slate[2] && z < slope.slate[3]).length, 12);
   for (const changed of [{ id: "other" }, { file: "5644.bin?v=replaced" }])
     assert.ok(readDetail(data, { ...entry, ...changed }).groups.every(g => !g.slate));
+});
+
+test("Four Valentine Court pairs and the Maple carriage house have distinct address cards and models", async () => {
+  const { B, P, streets } = await localCity();
+  const checks = [
+    [4105, "15-1 and 15-2 Valentine St", 62, 4, /16 openings/, 2896, "Valentine St"],
+    [4125, "15-3 and 15-4 Valentine St", 62, 4, /second pair/],
+    [4144, "15-5 and 15-6 Valentine St", 62, 4, /third along the drive/],
+    [4150, "16 and 18 Decatur St", 47, 6, /shared deck/, 2897, "Decatur St"],
+    [820, "15-R Maple Ave", 6, 0, /drive entrance is unclear/],
+  ];
+  const nav = createNavigator(streets.paths);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const byRow = new Map(checks.map(([n]) => [n, B.find(b => b[4] === n)]));
+  assert.equal(houseSeats(byRow, (_, close) => !close, terrain, () => ({ base: 0 })), undefined);
+  for (const [row, address, panes, doors, note, walk, street] of checks) {
+    const b = byRow.get(row), parcel = P[b[5][0][0]];
+    assert.equal(houseAddress(b, parcel), address);
+    assert.equal(houseAddress(b.with(0, "other"), parcel), undefined);
+    assert.equal(houseAddress(b, parcel.with(1, "other")), undefined);
+    assert.equal(houseAddress(b, parcel.with(2, "other")), undefined);
+    assert.match(modelNote(b, true), note);
+    assert.match(modelNote(b), /Walk estimates the openings/);
+    assert.equal(houses.rows[row][6], Number(row === 4105));
+    assert.equal(readDetail(bytes(row), index.rows[row]).panes.length, panes);
+    const { spec, gate } = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    assert.equal(spec.parts.filter(p => p.type === "door").length, doors);
+    if (row === 4105) {
+      assert.ok(gate.pass);
+      assert.equal(spec.parts.filter(p => p.px?.[0] === "photo-0").length, 16);
+    } else assert.deepEqual(gate.why, ["no camera"]);
+    if (!walk) continue;
+    const [x, y, e, n] = houseStreetView(b, streets);
+    const road = nav.nearest(x, y);
+    assert.equal(nav.sample(road).name, street);
+    assert.ok(road.dist < .1);
+    assert.ok(b[3].some(ring => insidePolygon(ring, e*10, n*10)));
+    assert.equal(createWalls(B.filter(other => other !== b)).reach(x, y, e - x, n - y), 1);
+    assert.equal(houseStreetView(b, { ...streets, walks: streets.walks.with(walk, []) }), undefined);
+  }
+  for (const n of [808, 15684, 15812, 17764, 17765, 17766]) {
+    const other = B.find(b => b[4] === n);
+    assert.equal(houseAddress(other, P[other[5][0][0]]), undefined);
+    assert.equal(houseCourt(other, streets), undefined);
+  }
+});
+
+test("The Valentine lane reaches all six stairs and the Decatur paths meet both fence openings", async () => {
+  const { B, P, streets } = await localCity();
+  const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+  function approach(b, data) {
+    const homes = { paving: paths(data, P, new Group(), material, 1725, 6300, 250), shrubs: [] };
+    measuredApproach(b, homes);
+    return [homes.paving.finish()?.geometry.attributes, homes.shrubs];
+  }
+  const [id, kind, , line] = streets.perimeters.fences[5173];
+  const gate = photoGates(row => row === 4150);
+  const [south, other] = gate(id, kind, line);
+  assert.deepEqual(south.slice(0, 2), line.slice(0, 2));
+  assert.deepEqual(other.slice(-2), line.slice(-2));
+  const gap = Math.hypot(south[2] - other[0], south[3] - other[1]) / 10;
+  assert.ok(gap > 3.8 && gap < 4);
+  assert.equal(gate(id, kind, line.with(1, 0)), undefined);
+  assert.equal(gate(id, "WALL", line), undefined);
+  assert.equal(gate(5175, kind, streets.perimeters.fences[5174][3]), undefined);
+  assert.equal(photoGates(() => false), undefined);
+  const shifted = structuredClone(streets.drives[349]);
+  shifted[0][2]++;
+  const drives = streets.drives.with(349, shifted);
+  for (const row of [4105, 4125, 4144, 4150]) {
+    const b = B.find(h => h[4] === row);
+    const [{ position, pavingType }, shrubs] = approach(b, streets);
+    assert.equal(position.count, pavingType.count);
+    assert.deepEqual(new Set(pavingType.array), new Set(row === 4150 ? [2] : row === 4105 ? [-1, 1, 2, 4] : [1, 2]));
+    assert.equal(shrubs.length, ({ 4105: 11, 4125: 3, 4144: 2, 4150: 0 })[row]);
+    assert.deepEqual(approach(b.with(0, "other"), streets), [undefined, []]);
+    if (row === 4150) {
+      const fences = streets.perimeters.fences.with(5173, [id, kind, 0, line.with(1, 0)]);
+      assert.deepEqual(approach(b, { ...streets, perimeters: { ...streets.perimeters, fences } }), [undefined, []]);
+    } else assert.deepEqual(approach(b, { ...streets, drives }), [undefined, []]);
+    let pads;
+    measuredApproach(b, { shrubs: [], paving: { add(_b, _faces, _site, study) { pads = study.pavers; } } });
+    const { spec, frame } = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const X = frame.origin[0] - 761000, Y = frame.origin[1] - 2963000;
+    const runs = spec.parts.filter(p => p.type === "steps" && (row === 4150 || p.name.includes("entry")));
+    assert.equal(runs.length, 2);
+    for (const [i, flight] of runs.entries()) {
+      const x = flight.at + (flight.wall === "front" ? -1 : 1) * (flight.count - 1) * flight.run;
+      const polygon = [pads[i].flat()];
+      for (const y of flight.span)
+        assert.ok(insidePolygon(polygon, X + x*c - y*s, Y + x*s + y*c), row + " " + flight.name);
+      if (row === 4150) {
+        const from = i ? line.slice(0, 2) : south.slice(2);
+        const to = i ? streets.perimeters.fences[5174][3].slice(-2) : other.slice(0, 2);
+        assert.ok(insidePolygon(polygon, (from[0] + to[0]) / 20, (from[1] + to[1]) / 20));
+      }
+    }
+  }
 });
 
 test("The court houses keep their own doors, current lot, and two ends of every stair", async () => {
@@ -1227,10 +1333,13 @@ test("The court views face their own footprints and can return to the street", a
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
   assert.deepEqual(links.map(b => b[4]).sort(), [
-    216, 368, 655, 775, 782, 825, 936, 2542, 3811, 3887, 3918, 3924, 4439, 4675, 4815, 4839, 5153, 5571, 5644, 18049, ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
+    216, 368, 655, 775, 782, 820, 825, 936, 1949,
+    2542, 3811, 3887, 3918, 3924, 4125, 4144, 4439, 4675,
+    4815, 4839, 5153, 5571, 5644, 6601, 18049,
+    ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
   ].sort());
   const drivesByRow = new Map([[368, 855], [655, 1744], [775, 1951], [782, 1936], [825, 7442], [936, 7253], [2542, 6901], [3811, 206], [3887, 226],
-    [3924, 242], [4439, 497], [4675, 676], [4839, 796], [18049, 8311]]);
+    [3924, 242], [4125, 349], [4144, 349], [4439, 497], [4675, 676], [4839, 796], [18049, 8311]]);
   for (const b of links) {
     const rear = bellis.includes(b[4]), drive = drivesByRow.get(b[4]);
     const cog = cogswell.includes(b[4]);
@@ -1246,6 +1355,16 @@ test("The court views face their own footprints and can return to the street", a
         assert.ok(insidePolygon(streets.parking[926], 10 * x, 10 * y));
         assert.ok(insidePolygon(streets.parking[926], 10 * via.x, 10 * via.y));
       }
+    } else if (b[4] === 1949 || b[4] === 6601) {
+      const [lawn, walk, offset] = b[4] === 1949 ? [1762, 923, 102] : [3802, 2242, 0];
+      assert.ok(insidePolygon(streets.lawns[lawn], 10 * x, 10 * y));
+      assert.ok(insidePolygon(streets.walks[walk], 10 * sx, 10 * sy));
+      const others = createWalls(B.filter(other => other !== b));
+      assert.equal(others.reach(x, y, e - x, n - y), 1);
+      const walks = streets.walks.with(walk, structuredClone(streets.walks[walk]));
+      walks[walk][0][offset]++;
+      assert.equal(houseCourt(b, { ...streets, walks }), undefined);
+      assert.equal(houseCourt(b, { ...streets, lawns: [] }), undefined);
     } else if (b[4] === 5571) {
       assert.ok(insidePolygon(streets.lawns[4728], 10 * x, 10 * y));
       const others = createWalls(B.filter(other => other !== b));
@@ -1272,8 +1391,8 @@ test("The court views face their own footprints and can return to the street", a
       drives[7367] = structuredClone(drives[7367]);
       drives[7367][0][0]++;
       assert.equal(houseCourt(b, { ...streets, drives }), undefined);
-    } else if (b[4] === 216 || b[4] === 3918 || b[4] === 5644) {
-      const lot = b[4] === 216 ? 143 : b[4] === 5644 ? 431 : 99;
+    } else if ([216, 820, 3918, 5644].includes(b[4])) {
+      const lot = { 216: 143, 820: 548, 3918: 99, 5644: 431 }[b[4]];
       assert.ok(insidePolygon(streets.parking[lot], 10 * x, 10 * y));
       const others = createWalls(B.filter(other => other !== b));
       assert.equal(others.reach(x, y, e - x, n - y), 1);
@@ -1287,6 +1406,15 @@ test("The court views face their own footprints and can return to the street", a
       assert.ok(insidePolygon(streets.drives[drive], 10 * x, 10 * y));
       const others = createWalls(B.filter(other => other !== b));
       assert.equal(others.reach(x, y, e - x, n - y), 1);
+      if (b[4] === 4144) {
+        // The walker can stand on the drive while the shoulder camera
+        // backs into the projecting porch of the block opposite.
+        const eye = followCamera({ range: RANGE }, {
+          x, y, yaw: Math.atan2(e - x, n - y), tilt: .42, reach: walls.reach,
+        });
+        assert.equal(eye.range, RANGE);
+        assert.equal(others.reach(eye.x, eye.y, e - eye.x, n - eye.y), 1);
+      }
       const drives = streets.drives.slice();
       drives[drive] = structuredClone(drives[drive]);
       drives[drive][0][0]++;
@@ -1312,6 +1440,8 @@ test("The court views face their own footprints and can return to the street", a
     }
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
     assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" :
+      b[4] === 1949 ? "Madison St" : b[4] === 6601 ? "Inman St" :
+      b[4] === 820 ? "Highland Ave" : b[4] === 4125 ? "Valentine St" : b[4] === 4144 ? "Decatur St" :
       b[4] === 782 || b[4] === 825 ? "Amory St" :
       b[4] === 655 ? "Farrell Way" : b[4] === 3887 ? "Putnam Ave" : b[4] === 5644 ? "Ellery St" :
       b[4] === 3811 ? "Pearl St" : b[4] === 5571 ? "Sixth St" :
@@ -1349,11 +1479,15 @@ test("The court views face their own footprints and can return to the street", a
       assert.equal(walls.reach(x, y, via.x - x, via.y - y), 1);
       assert.equal(walls.reach(via.x, via.y, road.x - via.x, road.y - via.y), 1);
     } else assert.equal(walls.reach(x, y, road.x - x, road.y - y), 1);
-    // Maple's 132 ft straight drive is clear for the entire return.
-    const distance = b[4] === 775 ? Math.hypot(x - road.x, y - road.y) : via ? 160 : 105;
+    // Walk each full route, including a bend through the drive if present.
+    const distance = via
+      ? Math.hypot(x - via.x, y - via.y) + Math.hypot(via.x - road.x, via.y - road.y)
+      : Math.hypot(x - road.x, y - road.y);
+    // Wall clearance can add up to 2.4 feet of sliding on Pemberton.
+    const budget = distance + 3;
     for (const stride of [.25, 12]) {
       let foot = courtFoot(view);
-      for (let i = 0; foot && i * stride < distance; i++) {
+      for (let i = 0; foot && i * stride < budget; i++) {
         const step = rejoin(walls, foot, road, stride);
         assert.ok(!step.blocked);
         foot = step.foot;
@@ -1553,7 +1687,8 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   assert.deepEqual(points[plant], [-36099, 47674, 3.6]);
   assert.equal(treeIndex(points, inv).get(points[plant])[1], plant);
   const source = treeShapes(inv, shapes), ids = [4618, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 46725, 48119, 48125, 48126, 48524,
-    50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
+    50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229,
+    53631, 53634, 53636, 53639, 53640, 53641, 53642, 53646, 53649, 53651, 53881, 53882, 53884, 53885,
     54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015];
   const before = structuredClone(ids.map(source)), fitted = courtTree(inv, yards, source);
   assert.deepEqual(ids.map(source), before);
@@ -1568,7 +1703,20 @@ test("The fitted street and yard trees clear the packed houses at all three dist
       continue;
     }
     assert.equal(fitted(i).row[1], source(i).row[1]);
-    if ([46114, 50947, 51084, 51086, 51117, 51508, 51511, 51513, 51643, 52081, 52082, 52083, 53178, 53229,
+    if ([53631, 53634, 53636, 53639, 53640, 53641, 53646, 53881, 53882, 53884, 53885].includes(i)) {
+      const tree = fitted(i);
+      assert.equal(tree.variant, i === 53641 ? "decatur-valentine" : i < 53881 ? "valentine" : "maple-rear");
+      const limits = { 53634: 2, 53636: 3, 53639: 3, 53640: 2, 53641: 2 };
+      assert.equal(tree.facade.length, limits[i] ?? 1);
+      for (const [east, north, d, z] of tree.facade) {
+        assert.ok(Math.abs(Math.hypot(east, north) - 1) < .00001);
+        assert.ok(d >= 1.4 && d <= 28.35 && z >= (i === 53640 ? 6 : 9) && z <= 31);
+      }
+      if (i === 53641) assert.deepEqual(tree.near.slice(0, 8), [30,30,16,14,32,26,35,29]);
+      else assert.equal(tree.near, undefined);
+      const stale = { ...source(i), row: source(i).row.with(0, 1) };
+      assert.equal(courtTree(inv, yards, j => j === i ? stale : source(j))(i), stale);
+    } else if ([46114, 50947, 51084, 51086, 51117, 51508, 51511, 51513, 51643, 52081, 52082, 52083, 53178, 53229,
         54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015].includes(i)) {
       const [[east, north, gap, height]] = fitted(i).facade;
       assert.ok(Math.abs(Math.hypot(east, north) - 1) < .00001);
@@ -1682,7 +1830,8 @@ test("Only the fitted crowns change, clearing 15 and its approach even at a dist
     if (shape(j)?.row !== fitted(j)?.row || shape(j)?.near !== fitted(j)?.near || shape(j)?.facade !== fitted(j)?.facade)
       changed.push(j);
   assert.deepEqual(changed, [4618, i, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 48119, 48125, 48126, 48524,
-    50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
+    50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229,
+    53631, 53634, 53636, 53639, 53640, 53641, 53642, 53646, 53649, 53651, 53881, 53882, 53884, 53885,
     54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015]);
 
   // Build both ways with independent caches. A switch to Geometry and
