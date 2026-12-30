@@ -178,7 +178,7 @@ import {
   serviceFinish, setFacadeSharpness, setRiverConditions, setWaterSurvey, shellInputs, sheltersAt,
   skylineHeight, skylinePaint, skylineSteps, skylineStyle, squareLamps, squareLindens,
   squareTrees, stationWork, stopStatus, streetMaterials, streetscapeSteps, studyFor, studyRoofs,
-  summerBank, summerGround, summerPlantingSteps, summerPonds, summerTurfSteps, summerWater,
+  summerBank, summerGround, summerPlantingSteps, summerPonds, summerTurfSteps, summerWater, flightPonds,
   terraceLift, twinGlobe, useCampusModel, useHouseShell, walkBuses, walkGrandJunction, walkPilot,
   walkTraffic, walkTrains, westWalkSteps, windsorElm, yieldTraffic,
 } from "./walk-packs.mjs";
@@ -4181,7 +4181,8 @@ function draw() {
     dirty = true;
   });
   const regional = !state.plain && !localView && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
-  region.update(regional && (nearRiver || roof || !!ride?.drone),
+  // Keep the large relief maps off ordinary street and waterfront visits.
+  region.update(regional && !!ride?.drone,
     ride?.drone ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0,
     timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0),
     state.light === "rain" || !!(liveLook?.precipitation || liveLook?.foggy));

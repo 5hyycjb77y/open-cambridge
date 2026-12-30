@@ -89,7 +89,7 @@ const nothing = () => {}, same = (_, rows) => rows;
 const doors = new Map((typeof OC_DOORS === "undefined" ? [] : OC_DOORS).map(([row, id, address]) => [row, { id, address }]));
 export let gateOpenings = nothing, gates = [], courtPlantings = nothing, districtSeats = nothing,
   districtLayer = nothing, addLandmarks = same, landmarkFor = nothing, publishSummerFacades = nothing,
-  buildPilot = () => [], mountPilot = () => new Set(), summerWater = nothing, yieldTraffic = nothing,
+  buildPilot = () => [], mountPilot = () => new Set(), summerWater = nothing, flightPonds = nothing, yieldTraffic = nothing,
   setRiverConditions = nothing, refreshShore = nothing,
   districtStudy = (b) => doors.get(b[4])?.id === b[0] ? doors.get(b[4]) : undefined;
 // The rest are only reached once state.plain is false, and nothing sets that
@@ -108,7 +108,7 @@ export let serviceFinish, summerTurfSteps, summerBank, summerPlantingSteps, summ
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps;
 export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
   gateOpenings, gates, courtPlantings, districtSeats, districtLayer, addLandmarks, landmarkFor,
-  publishSummerFacades, buildPilot, mountPilot, summerWater, yieldTraffic, setRiverConditions,
+  publishSummerFacades, buildPilot, mountPilot, summerWater, flightPonds, yieldTraffic, setRiverConditions,
   refreshShore, districtStudy,
   serviceFinish, summerTurfSteps, summerBank, summerPlantingSteps, summerGround, summerPonds,
   setWaterSurvey, distantHeight, skylineHeight, skylineStyle, campusCanopy, addDecks, houseOpenings,

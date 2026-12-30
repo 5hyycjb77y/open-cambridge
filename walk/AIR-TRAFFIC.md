@@ -1,6 +1,6 @@
 # Air traffic above Cambridge
 
-Look up in Walk or launch **Drone** and press **Spot flight** for a 14-second tracking shot. Use it again for the next airframe. **End flyby** or a flight control returns to the drone. In normal flight, hold **W** to climb and **Shift** to climb faster. The virtual ceiling is 2,000 ft over the ground. This is a game camera. It gives no real-world flight permissions or navigation guidance.
+Look up in Walk or launch **Drone** and press **Spot flight** for a 14-second tracking shot. Use it again for the next airframe. **End flyby** or a flight control returns to the drone. In normal flight, hold **W** to climb and **Shift** to climb faster. The virtual ceiling is 5,200 ft over the ground. This is a game camera. It gives no real-world flight permissions or navigation guidance.
 
 **Display → Simulated flights** turns the aircraft layer on or off. Geometry and underground views leave it out. The scene uses the selected light's approximate local hour, or the Cambridge clock for time and weather views. Each fixed light starts shortly before a movement in that half-hour. The sample camera can show all eight aircraft regardless of the selected time.
 

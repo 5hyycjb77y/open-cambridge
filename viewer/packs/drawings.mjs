@@ -5,7 +5,7 @@ export { serviceFinish } from "../pavement-311.mjs";
 export { summerTurfSteps } from "../summer-turf.mjs";
 export { summerBank } from "../summer-bank.mjs";
 export { summerPlantingSteps } from "../summer-planting.mjs";
-export { summerGround, summerWater, summerPonds } from "../summer-ground.mjs";
+export { summerGround, summerWater, summerPonds, flightPonds } from "../summer-ground.mjs";
 export { publishSummerFacades } from "../summer-facades.mjs";
 export { refreshShore, setRiverConditions, setWaterSurvey } from "../memorial-water.mjs";
 export { distantHeight, skylineHeight, skylineStyle } from "../walk-heights.mjs";

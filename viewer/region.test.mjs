@@ -7,9 +7,8 @@ import { METRO, REGION, horizonFeet, regionalGround } from "./region.mjs";
 import { AIR_CEILING } from "./drone.mjs";
 const data = JSON.parse(gunzipSync(readFileSync(new URL("../walk/region/relief.json.gz", import.meta.url))));
 
-test("all bearings have relief past the horizon even from the edge of town", () => {
-  assert.equal(AIR_CEILING,2000);
-  for (const height of [13, 100, 400, 1000, AIR_CEILING]) {
+test("relief extends past the horizon through 2,000 feet, even from the edge of town", () => {
+  for (const height of [13, 100, 400, 1000, 2000]) {
     const range = horizonFeet(height+300);
     for (let i=0; i<360; ++i) {
       const angle = i*Math.PI/180;
@@ -17,6 +16,13 @@ test("all bearings have relief past the horizon even from the edge of town", () 
     }
   }
   assert.ok(METRO > 60000);
+  // At full height the mesh covers only part of the geometric horizon.
+  // The outer ring fades away before it ends in each cardinal direction.
+  assert.ok(horizonFeet(AIR_CEILING) > REGION);
+  const shell = regionalGround(data, null, null, new T.FogExp2());
+  assert.match(shell.material.fragmentShader, /1\.-smoothstep\(\.82,1\.,edge\/regionSize\)/);
+  shell.geometry.dispose();
+  shell.material.dispose();
 });
 
 test("the regional shell is complete, correctly oriented and never blocks street picking", () => {

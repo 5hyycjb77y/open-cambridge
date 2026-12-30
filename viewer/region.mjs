@@ -88,7 +88,7 @@ export function regionalGround(data, metro, region, fog) {
 export function regionView(scene, refresh) {
   let loading, mesh;
   const load = async file => {
-    const texture = await new T.TextureLoader().loadAsync("walk/region/"+file);
+    const texture = await new T.TextureLoader().loadAsync(file);
     texture.colorSpace = T.SRGBColorSpace;
     texture.anisotropy = 4;
     return texture;
@@ -96,7 +96,8 @@ export function regionView(scene, refresh) {
   return {
     update(enabled, height, night, poorVisibility) {
       if (enabled && !loading) {
-        loading = Promise.all([dataFile("walk/region/relief.json.gz"), load("metro.webp"), load("region.webp")])
+        loading = Promise.all([dataFile("walk/region/relief.json.gz?v=@@REGIONAL_HEIGHTS@@"),
+          load("walk/region/metro.webp?v=@@METRO@@"), load("walk/region/region.webp?v=@@REGIONAL_MAP@@")])
           .then(([data,metro,outer]) => {
             mesh = regionalGround(data,metro,outer,scene.fog);
             mesh.visible = false;
