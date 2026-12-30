@@ -1477,11 +1477,11 @@ test("The court views face their own footprints and can return to the street", a
   assert.deepEqual(links.map(b => b[4]).sort(), [
     216, 368, 655, 775, 782, 820, 825, 936, 1949,
     2542, 3811, 3887, 3918, 3924, 4125, 4144, 4439, 4675,
-    4815, 4839, 5153, 5571, 5644, 6073, 6601, 6966, 18049,
+    4815, 4839, 5000, 5153, 5571, 5644, 5658, 6073, 6601, 6966, 18049,
     ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
   ].sort());
   const drivesByRow = new Map([[368, 855], [655, 1744], [775, 1951], [782, 1936], [825, 7442], [936, 7253], [2542, 6901], [3811, 206], [3887, 226],
-    [3924, 242], [4125, 349], [4144, 349], [4439, 497], [4675, 676], [4839, 796], [6073, 1771], [6966, 7465], [18049, 8311]]);
+    [3924, 242], [4125, 349], [4144, 349], [4439, 497], [4675, 676], [4839, 796], [5000, 7371], [5658, 1556], [6073, 1771], [6966, 7465], [18049, 8311]]);
   for (const b of links) {
     const rear = bellis.includes(b[4]), drive = drivesByRow.get(b[4]);
     const cog = cogswell.includes(b[4]);
@@ -1584,6 +1584,7 @@ test("The court views face their own footprints and can return to the street", a
     assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" :
       b[4] === 1949 ? "Madison St" : b[4] === 6601 ? "Inman St" :
       b[4] === 820 ? "Highland Ave" : b[4] === 4125 ? "Valentine St" : b[4] === 4144 ? "Decatur St" :
+      b[4] === 5000 ? "Franklin St" : b[4] === 5658 ? "Eighth St" :
       b[4] === 6073 ? "Cardinal Medeiros Ave" : b[4] === 6966 ? "Norfolk St" :
       b[4] === 782 || b[4] === 825 ? "Amory St" :
       b[4] === 655 ? "Farrell Way" : b[4] === 3887 ? "Putnam Ave" : b[4] === 5644 ? "Ellery St" :

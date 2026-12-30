@@ -25,6 +25,10 @@ const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
 const otis = { row: 5777, id: 2891, path: [85202, -27481, 84307, -27338],
   segment: 0, from: .6815, to: .823 };
 const cuts = [
+  // Eighth. The 2023 and 2024 views show the passage to the stair.
+  // Estimate a walk-through opening where the drive meets the frontage.
+  { row: 5658, id: 106, path: [68728, -28587, 68711, -28677],
+    segment: 0, from: .237, to: .704 },
   // Use the opening between the Lincoln pickets in photo-1.
   { row: 6239, id: 1088, path: [47216, -24371, 47442, -24463],
     segment: 0, from: .645, to: .834 },
