@@ -30,6 +30,7 @@ import { highway, drawHighway } from "./neighborhood-east-highway.mjs";
 import { sciarappa, drawSciarappa } from "./neighborhood-east-sciarappa.mjs";
 import { civic, drawCivic } from "./neighborhood-east-civic.mjs";
 import { sixth, drawSixth } from "./neighborhood-east-sixth.mjs";
+import { mason, drawMason } from "./neighborhood-east-mason.mjs";
 import { rear, drawRear } from "./neighborhood-east-inman-rear.mjs";
 import { inman, drawInman } from "./neighborhood-east-inman.mjs";
 import { windsor, drawWindsor } from "./neighborhood-east-windsor.mjs";
@@ -38,10 +39,12 @@ import { franklin, drawFranklin } from "./neighborhood-east-franklin.mjs";
 import { mansard, drawMansard } from "./neighborhood-east-mansard.mjs";
 import { carriage, drawCarriage } from "./neighborhood-east-perry.mjs";
 import { elm, drawElm } from "./neighborhood-east-elm.mjs";
+import { columbia, drawColumbia } from "./neighborhood-east-columbia.mjs";
 import { place, drawPlace } from "./neighborhood-east-place.mjs";
 import { antrim, drawAntrim } from "./neighborhood-east-antrim.mjs";
 export const studies = {
   ...antrim,
+  ...columbia,
   ...place,
   ...elm,
   ...carriage,
@@ -49,6 +52,7 @@ export const studies = {
   ...franklin,
   ...fairmont,
   ...windsor,
+  ...mason,
   ...rear,
   ...inman,
   ...sixth,
@@ -80,6 +84,7 @@ export const studies = {
 
 export function draw(f, pen, study) {
   if (antrim[f.row]) return drawAntrim(f, pen);
+  if (columbia[f.row]) return drawColumbia(f, pen);
   if (place[f.row]) return drawPlace(f, pen);
   if (elm[f.row]) return drawElm(f, pen);
   if (carriage[f.row]) return drawCarriage(f, pen);
@@ -87,6 +92,7 @@ export function draw(f, pen, study) {
   if (franklin[f.row]) return drawFranklin(f, pen);
   if (fairmont[f.row]) return drawFairmont(f, pen);
   if (windsor[f.row]) return drawWindsor(f, pen);
+  if (mason[f.row]) return drawMason(f, pen);
   if (rear[f.row]) return drawRear(f, pen);
   if (inman[f.row]) return drawInman(f, pen, study);
   if (sixth[f.row]) return drawSixth(f, pen, study);

@@ -1,0 +1,4187 @@
+{
+ "address": "184 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3918,
+ "lot": "95-4",
+ "building_id": "707-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762785.8483703671,
+   2956219.99325155
+  ],
+  "x_axis_deg": -37.080451096823616,
+  "z0_navd88_ft": 8.464550000000134
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5180",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "7e6a02387d36262f355d64b2fa05fe239af2dca5",
+   "local_edits": false,
+   "fingerprint": "93031f8b978e"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 257,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.08,
+   "within_1ft": 0.743,
+   "over_3ft": 0.233,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 257,
+   "covered": 1.0,
+   "median_ft": 1.8,
+   "bias_ft": -1.47,
+   "within_1ft": 0.016,
+   "over_3ft": 0.389
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 569,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 198,
+   "guess": 24
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "4 Glenn Ter",
+  "notes": [
+   "The address point for 4 Glenn Terrace (25743) falls inside 707-2, a separate two-story house on 95-4. Keep 707-19 and the row on the other side of the drive separate. The two available parcel photos show a gabled building with a double entry. Neither is this house.",
+   "Use the City of Cambridge 2023 and 2024 comparison at https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035 for a visual check from the drive, yard, rear and above the wing. Check the roof fittings and approach against the City 2023 and 2026 aerials. Read the visible features off the wall planes in feet. There is no camera fit to an archived assessor photo.",
+   "The dark low roofs have broad laps in the aerials. The taller roof falls gently toward the back, with raised edges on both long sides. The low roof drops toward the drive and runs over an open porch. Fit the two slopes and wall offsets separately to the 2021 USGS scan. The front edge of the porch floor is inside the roof outline. The City stair and laser profile put the stair beside the main block.",
+   "Two sashes over two toward the court and again toward the yard. The rear pair has just one upstairs sash. Above the low roof there are two tall lights and a much shorter one to their right as seen from the drive. The wing has one lower sash. The yard dish and two window units are visible in the oblique views."
+  ],
+  "unresolved": [
+   "The porch is in deep shade. Estimate its inside corner, the position and finish of the door under cover, posts and rail spacing. The landing height and stair run are better supported than the tread edges and number of risers.",
+   "The City views soften the outlines. Estimate casing and sill sizes, sash proportions, colors, foundation line and utility details. The window units may be seasonal. Leave obscured basement openings and the side of the stair against the wall plain.",
+   "The test at the step between roofs compares points on the upper wall and on the low roof under its eave with the surface above them. Retain the measured wall and eave. The larger vertical residuals are concentrated along this line.",
+   "Estimate the depth of the roof edge, gutter profiles, flue details, flashing and small vent heights where no returns land on them."
+  ],
+  "colors": {
+   "wood": "#e2ddc3",
+   "wall": "#e5e1ca",
+   "trim": "#f2f1e7",
+   "soffit": "#d8d8cd",
+   "frame": "#e9eae6",
+   "clay": "#875343",
+   "brick": "#794c41",
+   "stone": "#c2bdb1",
+   "door": "#675249",
+   "felt": "#5b5b62",
+   "pad": "#434448",
+   "seam": "#4e4e54",
+   "flashing": "#8c8984",
+   "flue": "#88513a",
+   "white": "#dadbd4",
+   "steel": "#626466",
+   "shade": "#44494b",
+   "metal": "#a2a5a6",
+   "deck": "#887e72",
+   "skirt": "#c4bfb8",
+   "gutter": "#dcddd6"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "Glenn house",
+    "area": [
+     -12.33,
+     12.8,
+     -11.87,
+     6.62
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.02117
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "felt",
+    "overhang": [
+     1.02,
+     0.7,
+     1.076,
+     1.14
+    ],
+    "thick": 0.513,
+    "plinth": {
+     "material": "brick",
+     "to": 1.84,
+     "out": 0.034
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side rooms",
+    "area": [
+     -4.53,
+     12.716000000000001,
+     6.558,
+     12.69
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5547
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "felt",
+    "overhang": [
+     0,
+     0.464,
+     0.739,
+     0
+    ],
+    "plinth": {
+     "material": "brick",
+     "to": 1.84,
+     "out": 0.034
+    },
+    "thick": 0.418,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "covered landing",
+    "area": [
+     -12.33,
+     -4.53,
+     6.557,
+     12.69
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5547
+      ]
+     ]
+    },
+    "material": "soffit",
+    "roof": "felt",
+    "overhang": [
+     0.888,
+     0,
+     0.739,
+     0
+    ],
+    "base": 11.496,
+    "thick": 0.418,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "porch soffit",
+    "area": [
+     -13.2,
+     -4.43,
+     6.585,
+     13.424
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.1837
+      ]
+     ]
+    },
+    "thick": 0.177,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch fascia 0",
+    "area": [
+     -13.254,
+     -13.084,
+     6.585,
+     13.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5237
+      ]
+     ]
+    },
+    "thick": 0.635,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch edge 0",
+    "area": [
+     -13.29,
+     -13.048,
+     6.549,
+     13.486
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.6037
+      ]
+     ]
+    },
+    "thick": 0.158,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch fascia 1",
+    "area": [
+     13.05,
+     13.22,
+     6.585,
+     13.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5237
+      ]
+     ]
+    },
+    "thick": 0.635,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch edge 1",
+    "area": [
+     13.014,
+     13.256,
+     6.549,
+     13.486
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.6037
+      ]
+     ]
+    },
+    "thick": 0.158,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch fascia 3",
+    "area": [
+     -13.154,
+     13.12,
+     13.3,
+     13.47
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5237
+      ]
+     ]
+    },
+    "thick": 0.635,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch edge 3",
+    "area": [
+     -13.19,
+     13.156,
+     13.264,
+     13.506
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.6037
+      ]
+     ]
+    },
+    "thick": 0.158,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "main fascia 0",
+    "area": [
+     -13.39,
+     -13.22,
+     -13.03,
+     7.716
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.9902
+      ]
+     ]
+    },
+    "thick": 0.635,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "main edge 0",
+    "area": [
+     -13.426,
+     -13.184,
+     -13.066,
+     7.752
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0702
+      ]
+     ]
+    },
+    "thick": 0.158,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "main fascia 1",
+    "area": [
+     13.37,
+     13.54,
+     -13.03,
+     7.716
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.9902
+      ]
+     ]
+    },
+    "thick": 0.635,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "main edge 1",
+    "area": [
+     13.334,
+     13.576,
+     -13.066,
+     7.752
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0702
+      ]
+     ]
+    },
+    "thick": 0.158,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "yard soffit",
+    "area": [
+     -13.325,
+     13.483,
+     -13.019,
+     -11.857
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.5552
+      ]
+     ]
+    },
+    "thick": 0.14,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "yard curb",
+    "area": [
+     -13.336,
+     13.497,
+     -12.964,
+     -12.59
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4172
+      ]
+     ]
+    },
+    "thick": 0.524,
+    "material": "pad",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "yard curb cap",
+    "area": [
+     -13.361,
+     13.517,
+     -13.027,
+     -12.527
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4532
+      ]
+     ]
+    },
+    "thick": 0.112,
+    "material": "flashing",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "yard barge",
+    "area": [
+     -13.377,
+     13.526,
+     -13.052,
+     -12.854
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4262
+      ]
+     ]
+    },
+    "thick": 1.17,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "yard lower bead",
+    "area": [
+     -13.392,
+     13.534,
+     -13.093,
+     -12.807
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.4752
+      ]
+     ]
+    },
+    "thick": 0.165,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "yard high drip",
+    "area": [
+     -13.39,
+     13.54,
+     -13.099,
+     -12.803
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4712
+      ]
+     ]
+    },
+    "thick": 0.145,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "drive soffit",
+    "area": [
+     -13.325,
+     13.483,
+     6.548,
+     7.704
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.5552
+      ]
+     ]
+    },
+    "thick": 0.14,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "drive curb",
+    "area": [
+     -13.336,
+     13.497,
+     7.275,
+     7.649
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4172
+      ]
+     ]
+    },
+    "thick": 0.524,
+    "material": "pad",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "drive curb cap",
+    "area": [
+     -13.361,
+     13.517,
+     7.212,
+     7.712
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4532
+      ]
+     ]
+    },
+    "thick": 0.112,
+    "material": "flashing",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "drive barge",
+    "area": [
+     -13.377,
+     13.526,
+     7.543,
+     7.741
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4262
+      ]
+     ]
+    },
+    "thick": 1.17,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "drive lower bead",
+    "area": [
+     -13.392,
+     13.534,
+     7.502,
+     7.788
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.4752
+      ]
+     ]
+    },
+    "thick": 0.165,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "drive high drip",
+    "area": [
+     -13.39,
+     13.54,
+     7.496,
+     7.792
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.4712
+      ]
+     ]
+    },
+    "thick": 0.145,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "fore soffit",
+    "area": [
+     -13.327,
+     -12.312,
+     -11.856,
+     6.606
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.5482
+      ]
+     ]
+    },
+    "thick": 0.172,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rear soffit",
+    "area": [
+     12.78,
+     13.49,
+     -11.856,
+     6.606
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       23.5482
+      ]
+     ]
+    },
+    "thick": 0.172,
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "toward Glenn corner",
+    "area": [
+     -12.398,
+     -12.03,
+     -11.934,
+     -11.58
+    ],
+    "z": [
+     1.786,
+     23.9407
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "by steps corner",
+    "area": [
+     -12.398,
+     -12.082,
+     6.376,
+     6.687
+    ],
+    "z": [
+     1.786,
+     23.9178
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east corner",
+    "area": [
+     12.55,
+     12.858,
+     -11.941,
+     -11.564
+    ],
+    "z": [
+     1.786,
+     23.2996
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear wing corner",
+    "area": [
+     12.459,
+     12.78,
+     12.462,
+     12.765
+    ],
+    "z": [
+     1.786,
+     12.4905
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch corner corner",
+    "area": [
+     -4.589,
+     -4.286,
+     12.441,
+     12.769
+    ],
+    "z": [
+     1.786,
+     12.1623
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear upper corner",
+    "area": [
+     12.55,
+     12.859,
+     6.35,
+     6.676
+    ],
+    "z": [
+     13.5793,
+     23.2749
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front skirt",
+    "area": [
+     -12.406,
+     -12.29,
+     -11.66,
+     6.395
+    ],
+    "z": [
+     1.81,
+     2.04
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front drip",
+    "area": [
+     -12.445,
+     -12.29,
+     -11.673,
+     6.413
+    ],
+    "z": [
+     2.027,
+     2.107
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lawn skirt",
+    "area": [
+     -12.113,
+     12.58,
+     -11.946,
+     -11.83
+    ],
+    "z": [
+     1.81,
+     2.04
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lawn drip",
+    "area": [
+     -12.126,
+     12.598,
+     -11.985,
+     -11.83
+    ],
+    "z": [
+     2.027,
+     2.107
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back skirt",
+    "area": [
+     12.76,
+     12.876,
+     -11.644,
+     6.4
+    ],
+    "z": [
+     1.81,
+     2.04
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back drip",
+    "area": [
+     12.76,
+     12.915,
+     -11.657,
+     6.418
+    ],
+    "z": [
+     2.027,
+     2.107
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shed skirt",
+    "area": [
+     -4.395,
+     12.564,
+     12.65,
+     12.766
+    ],
+    "z": [
+     1.81,
+     2.04
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shed drip",
+    "area": [
+     -4.408,
+     12.582,
+     12.65,
+     12.805
+    ],
+    "z": [
+     2.027,
+     2.107
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "back trough",
+    "area": [
+     13.459,
+     13.838,
+     -12.816,
+     7.505
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0402
+      ]
+     ]
+    },
+    "thick": 0.316,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear leader",
+    "area": [
+     12.774,
+     12.966,
+     -2.794,
+     -2.586
+    ],
+    "z": [
+     0.31,
+     23.578
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear leader drop",
+    "area": [
+     12.776,
+     13.744,
+     -2.792,
+     -2.588
+    ],
+    "z": [
+     23.408,
+     23.57
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear leader saddle 1",
+    "area": [
+     12.752,
+     12.988,
+     -2.81,
+     -2.57
+    ],
+    "z": [
+     2.45,
+     2.545
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear leader saddle 2",
+    "area": [
+     12.752,
+     12.988,
+     -2.81,
+     -2.57
+    ],
+    "z": [
+     12.764,
+     12.859
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear leader saddle 3",
+    "area": [
+     12.752,
+     12.988,
+     -2.81,
+     -2.57
+    ],
+    "z": [
+     23.078,
+     23.173
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "side trough",
+    "area": [
+     -13.19,
+     13.19,
+     13.4,
+     13.838
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5667
+      ]
+     ]
+    },
+    "thick": 0.341,
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing leader",
+    "area": [
+     12.268,
+     12.46,
+     12.692,
+     12.9
+    ],
+    "z": [
+     0.021,
+     12.563
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing leader drop",
+    "area": [
+     12.27,
+     12.458,
+     12.694,
+     13.712
+    ],
+    "z": [
+     12.393,
+     12.555
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing leader saddle 1",
+    "area": [
+     12.246,
+     12.482,
+     12.676,
+     12.916
+    ],
+    "z": [
+     2.45,
+     2.545
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing leader saddle 2",
+    "area": [
+     12.246,
+     12.482,
+     12.676,
+     12.916
+    ],
+    "z": [
+     7.2565,
+     7.3515
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing leader saddle 3",
+    "area": [
+     12.246,
+     12.482,
+     12.676,
+     12.916
+    ],
+    "z": [
+     12.063,
+     12.158
+    ],
+    "material": "gutter",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "chimney flashing",
+    "area": [
+     -5.836,
+     -3.428,
+     -1.707,
+     0.658
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.2802
+      ]
+     ]
+    },
+    "thick": 0.377,
+    "material": "flashing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -5.53,
+     -3.727,
+     -1.357,
+     0.31
+    ],
+    "z": [
+     23.802,
+     27.214
+    ],
+    "material": "clay",
+    "cap": {
+     "h": 0.234,
+     "out": 0.119,
+     "material": "stone"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "tile",
+    "at": [
+     [
+      -4.63,
+      -0.526
+     ]
+    ],
+    "d": 0.974,
+    "z": [
+     27.181,
+     27.392
+    ],
+    "material": "flue",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "mouth",
+    "at": [
+     [
+      -4.63,
+      -0.526
+     ]
+    ],
+    "d": 0.663,
+    "z": [
+     27.375,
+     27.409
+    ],
+    "material": "pad",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "tin flashing",
+    "area": [
+     3.664,
+     5.857,
+     -1.728,
+     0.549
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.2032
+      ]
+     ]
+    },
+    "thick": 0.301,
+    "material": "pad",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent curb",
+    "area": [
+     3.95,
+     5.57,
+     -1.437,
+     0.245
+    ],
+    "z": [
+     23.73,
+     24.773
+    ],
+    "material": "steel",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "tin cap",
+    "area": [
+     3.827,
+     5.69,
+     -1.519,
+     0.324
+    ],
+    "z": [
+     24.724,
+     25.121
+    ],
+    "material": "white",
+    "cap": {
+     "h": 0.095,
+     "out": 0.076,
+     "material": "metal"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front cowl pad",
+    "area": [
+     -8.276,
+     -6.484,
+     -7.488,
+     -5.75
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.1442
+      ]
+     ]
+    },
+    "thick": 0.23,
+    "material": "pad",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "front cowl neck",
+    "at": [
+     [
+      -7.38,
+      -6.619
+     ]
+    ],
+    "d": 0.871,
+    "z": [
+     24.1791,
+     25.051
+    ],
+    "material": "flue",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "front cowl lip",
+    "at": [
+     [
+      -7.38,
+      -6.619
+     ]
+    ],
+    "d": 1.071,
+    "z": [
+     24.903,
+     25.02
+    ],
+    "material": "shade",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "front cowl top",
+    "at": [
+     [
+      -7.38,
+      -6.619
+     ]
+    ],
+    "d": 1.253,
+    "z": [
+     24.99,
+     25.229
+    ],
+    "material": "clay",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "east cowl pad",
+    "area": [
+     6.184,
+     7.976,
+     -7.581,
+     -5.843
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.1442
+      ]
+     ]
+    },
+    "thick": 0.23,
+    "material": "pad",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "east cowl neck",
+    "at": [
+     [
+      7.08,
+      -6.712
+     ]
+    ],
+    "d": 0.871,
+    "z": [
+     23.8076,
+     25.039
+    ],
+    "material": "flue",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "east cowl lip",
+    "at": [
+     [
+      7.08,
+      -6.712
+     ]
+    ],
+    "d": 1.071,
+    "z": [
+     24.891,
+     25.008
+    ],
+    "material": "shade",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "east cowl top",
+    "at": [
+     [
+      7.08,
+      -6.712
+     ]
+    ],
+    "d": 1.253,
+    "z": [
+     24.978,
+     25.217
+    ],
+    "material": "clay",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "wing cowl pad",
+    "area": [
+     5.784,
+     7.576,
+     9.737,
+     11.475
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.6777
+      ]
+     ]
+    },
+    "thick": 0.23,
+    "material": "pad",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "wing cowl neck",
+    "at": [
+     [
+      6.68,
+      10.606
+     ]
+    ],
+    "d": 0.871,
+    "z": [
+     13.034,
+     13.732
+    ],
+    "material": "flue",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "wing cowl lip",
+    "at": [
+     [
+      6.68,
+      10.606
+     ]
+    ],
+    "d": 1.071,
+    "z": [
+     13.584,
+     13.701
+    ],
+    "material": "shade",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "wing cowl top",
+    "at": [
+     [
+      6.68,
+      10.606
+     ]
+    ],
+    "d": 1.253,
+    "z": [
+     13.671,
+     13.91
+    ],
+    "material": "clay",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "rear outlet",
+    "at": [
+     [
+      11.56,
+      0.204
+     ]
+    ],
+    "d": 0.313,
+    "z": [
+     23.59,
+     24.86
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "flange",
+    "at": [
+     [
+      11.56,
+      0.204
+     ]
+    ],
+    "d": 0.723,
+    "z": [
+     23.6,
+     23.933
+    ],
+    "material": "flashing",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "lap 1",
+    "area": [
+     -9.609,
+     -9.514,
+     -12.61,
+     7.306
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0562
+      ]
+     ]
+    },
+    "thick": 0.073,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "lap 2",
+    "area": [
+     -3.639,
+     -3.544,
+     -12.61,
+     7.306
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0562
+      ]
+     ]
+    },
+    "thick": 0.073,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "lap 3",
+    "area": [
+     1.737,
+     1.832,
+     -12.61,
+     7.306
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0562
+      ]
+     ]
+    },
+    "thick": 0.073,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "lap 4",
+    "area": [
+     7.384,
+     7.479,
+     -12.61,
+     7.306
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0257,
+       -0.00125,
+       24.0562
+      ]
+     ]
+    },
+    "thick": 0.073,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "wing lap 1",
+    "area": [
+     -7.673,
+     -7.586,
+     6.57,
+     13.417
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5907
+      ]
+     ]
+    },
+    "thick": 0.081,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "wing lap 2",
+    "area": [
+     -2.22,
+     -2.133,
+     6.57,
+     13.417
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5907
+      ]
+     ]
+    },
+    "thick": 0.081,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "wing lap 3",
+    "area": [
+     3.298,
+     3.385,
+     6.57,
+     13.417
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5907
+      ]
+     ]
+    },
+    "thick": 0.081,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "wing lap 4",
+    "area": [
+     8.777,
+     8.864,
+     6.57,
+     13.417
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01944,
+       -0.15185,
+       14.5907
+      ]
+     ]
+    },
+    "thick": 0.081,
+    "material": "seam",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "court near porch",
+    "wall": "front",
+    "at": -12.33,
+    "box": [
+     1.1495,
+     3.9205,
+     4.302,
+     9.352
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near porch head",
+    "area": [
+     -12.511,
+     -12.3,
+     1.1155,
+     3.9545
+    ],
+    "z": [
+     9.266,
+     9.411
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near porch apron",
+    "area": [
+     -12.423,
+     -12.3,
+     1.2795,
+     3.7905
+    ],
+    "z": [
+     4.126,
+     4.332
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "court near porch upper",
+    "wall": "front",
+    "at": -12.33,
+    "box": [
+     1.1495,
+     3.9205,
+     14.284,
+     19.043
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near porch upper head",
+    "area": [
+     -12.511,
+     -12.3,
+     1.1155,
+     3.9545
+    ],
+    "z": [
+     18.957,
+     19.102
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near porch upper apron",
+    "area": [
+     -12.423,
+     -12.3,
+     1.2795,
+     3.7905
+    ],
+    "z": [
+     14.108,
+     14.314
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "court near garden",
+    "wall": "front",
+    "at": -12.33,
+    "box": [
+     -6.8475,
+     -4.0885,
+     4.302,
+     9.352
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near garden head",
+    "area": [
+     -12.511,
+     -12.3,
+     -6.8815,
+     -4.0545
+    ],
+    "z": [
+     9.266,
+     9.411
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near garden apron",
+    "area": [
+     -12.423,
+     -12.3,
+     -6.7175,
+     -4.2185
+    ],
+    "z": [
+     4.126,
+     4.332
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "court near garden upper",
+    "wall": "front",
+    "at": -12.33,
+    "box": [
+     -6.8475,
+     -4.0885,
+     14.284,
+     19.043
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near garden upper head",
+    "area": [
+     -12.511,
+     -12.3,
+     -6.8815,
+     -4.0545
+    ],
+    "z": [
+     18.957,
+     19.102
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court near garden upper apron",
+    "area": [
+     -12.423,
+     -12.3,
+     -6.7175,
+     -4.2185
+    ],
+    "z": [
+     14.108,
+     14.314
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "yard front",
+    "wall": "right",
+    "at": -11.87,
+    "box": [
+     -7.502,
+     -4.748,
+     4.404,
+     9.408
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard front head",
+    "area": [
+     -7.536,
+     -4.714,
+     -12.051,
+     -11.84
+    ],
+    "z": [
+     9.322,
+     9.467
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard front apron",
+    "area": [
+     -7.372,
+     -4.878,
+     -11.963,
+     -11.84
+    ],
+    "z": [
+     4.228,
+     4.434
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "yard front upper",
+    "wall": "right",
+    "at": -11.87,
+    "box": [
+     -7.502,
+     -4.748,
+     14.312,
+     19.119
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard front upper head",
+    "area": [
+     -7.536,
+     -4.714,
+     -12.051,
+     -11.84
+    ],
+    "z": [
+     19.033,
+     19.178
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard front upper apron",
+    "area": [
+     -7.372,
+     -4.878,
+     -11.963,
+     -11.84
+    ],
+    "z": [
+     14.136,
+     14.342
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "yard rear",
+    "wall": "right",
+    "at": -11.87,
+    "box": [
+     5.177,
+     7.931,
+     4.404,
+     9.408
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard rear head",
+    "area": [
+     5.143,
+     7.965,
+     -12.051,
+     -11.84
+    ],
+    "z": [
+     9.322,
+     9.467
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard rear apron",
+    "area": [
+     5.307,
+     7.801,
+     -11.963,
+     -11.84
+    ],
+    "z": [
+     4.228,
+     4.434
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "yard rear upper",
+    "wall": "right",
+    "at": -11.87,
+    "box": [
+     5.177,
+     7.931,
+     14.312,
+     19.119
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard rear upper head",
+    "area": [
+     5.143,
+     7.965,
+     -12.051,
+     -11.84
+    ],
+    "z": [
+     19.033,
+     19.178
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "yard rear upper apron",
+    "area": [
+     5.307,
+     7.801,
+     -11.963,
+     -11.84
+    ],
+    "z": [
+     14.136,
+     14.342
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear garden",
+    "wall": "back",
+    "at": 12.8,
+    "box": [
+     -7.771,
+     -5.017,
+     4.475,
+     9.379
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear garden head",
+    "area": [
+     12.77,
+     12.981,
+     -7.805,
+     -4.983
+    ],
+    "z": [
+     9.293,
+     9.438
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear garden apron",
+    "area": [
+     12.77,
+     12.893,
+     -7.641,
+     -5.147
+    ],
+    "z": [
+     4.299,
+     4.505
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear garden upper",
+    "wall": "back",
+    "at": 12.8,
+    "box": [
+     -7.771,
+     -5.017,
+     14.434,
+     19.212
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear garden upper head",
+    "area": [
+     12.77,
+     12.981,
+     -7.805,
+     -4.983
+    ],
+    "z": [
+     19.126,
+     19.271
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear garden upper apron",
+    "area": [
+     12.77,
+     12.893,
+     -7.641,
+     -5.147
+    ],
+    "z": [
+     14.258,
+     14.464
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear by shed",
+    "wall": "back",
+    "at": 12.8,
+    "box": [
+     3.166,
+     5.92,
+     4.613,
+     9.582
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear by shed head",
+    "area": [
+     12.77,
+     12.981,
+     3.132,
+     5.954
+    ],
+    "z": [
+     9.496,
+     9.641
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear by shed apron",
+    "area": [
+     12.77,
+     12.893,
+     3.296,
+     5.79
+    ],
+    "z": [
+     4.437,
+     4.643
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "above shed",
+    "wall": "left",
+    "at": 6.62,
+    "box": [
+     6.682,
+     9.356,
+     14.272,
+     19.187
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "above shed head",
+    "area": [
+     6.648,
+     9.39,
+     6.59,
+     6.801
+    ],
+    "z": [
+     19.101,
+     19.246
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "above shed apron",
+    "area": [
+     6.812,
+     9.226,
+     6.59,
+     6.713
+    ],
+    "z": [
+     14.096,
+     14.302
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "above shed center",
+    "wall": "left",
+    "at": 6.62,
+    "box": [
+     0.911,
+     3.743,
+     13.878,
+     19.201
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "above shed center head",
+    "area": [
+     0.877,
+     3.777,
+     6.59,
+     6.801
+    ],
+    "z": [
+     19.115,
+     19.26
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "above shed center apron",
+    "area": [
+     1.041,
+     3.613,
+     6.59,
+     6.713
+    ],
+    "z": [
+     13.702,
+     13.908
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "high light",
+    "wall": "left",
+    "at": 6.62,
+    "box": [
+     -3.099,
+     -0.331,
+     16.653,
+     19.215
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high light head",
+    "area": [
+     -3.133,
+     -0.297,
+     6.59,
+     6.801
+    ],
+    "z": [
+     19.129,
+     19.274
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "high light apron",
+    "area": [
+     -2.969,
+     -0.461,
+     6.59,
+     6.713
+    ],
+    "z": [
+     16.477,
+     16.683
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side room",
+    "wall": "left",
+    "at": 12.69,
+    "box": [
+     5.092,
+     7.882,
+     4.419,
+     9.266
+    ],
+    "style": "hung",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side room head",
+    "area": [
+     5.058,
+     7.916,
+     12.66,
+     12.871
+    ],
+    "z": [
+     9.18,
+     9.325
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side room apron",
+    "area": [
+     5.222,
+     7.752,
+     12.66,
+     12.783
+    ],
+    "z": [
+     4.243,
+     4.449
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler seat",
+    "area": [
+     -13.633,
+     -12.113,
+     1.453,
+     3.607
+    ],
+    "z": [
+     14.443,
+     14.61
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler",
+    "area": [
+     -13.561,
+     -12.152,
+     1.599,
+     3.461
+    ],
+    "z": [
+     14.589,
+     15.661
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler grille",
+    "area": [
+     -13.582,
+     -13.541,
+     1.698,
+     3.362
+    ],
+    "z": [
+     14.658,
+     15.501
+    ],
+    "material": "shade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler slat 0",
+    "area": [
+     -13.615,
+     -13.53,
+     1.68,
+     3.38
+    ],
+    "z": [
+     14.763,
+     14.809
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler slat 1",
+    "area": [
+     -13.615,
+     -13.53,
+     1.68,
+     3.38
+    ],
+    "z": [
+     14.905,
+     14.951
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler slat 2",
+    "area": [
+     -13.615,
+     -13.53,
+     1.68,
+     3.38
+    ],
+    "z": [
+     15.047,
+     15.093
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler slat 3",
+    "area": [
+     -13.615,
+     -13.53,
+     1.68,
+     3.38
+    ],
+    "z": [
+     15.189,
+     15.235
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper cooler slat 4",
+    "area": [
+     -13.615,
+     -13.53,
+     1.68,
+     3.38
+    ],
+    "z": [
+     15.331,
+     15.377
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler seat",
+    "area": [
+     5.468,
+     7.622,
+     -13.173,
+     -11.653
+    ],
+    "z": [
+     4.521,
+     4.688
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler",
+    "area": [
+     5.614,
+     7.476,
+     -13.101,
+     -11.692
+    ],
+    "z": [
+     4.667,
+     5.739
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler grille",
+    "area": [
+     5.713,
+     7.377,
+     -13.122,
+     -13.081
+    ],
+    "z": [
+     4.736,
+     5.579
+    ],
+    "material": "shade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler slat 0",
+    "area": [
+     5.695,
+     7.395,
+     -13.155,
+     -13.07
+    ],
+    "z": [
+     4.841,
+     4.887
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler slat 1",
+    "area": [
+     5.695,
+     7.395,
+     -13.155,
+     -13.07
+    ],
+    "z": [
+     4.983,
+     5.029
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler slat 2",
+    "area": [
+     5.695,
+     7.395,
+     -13.155,
+     -13.07
+    ],
+    "z": [
+     5.125,
+     5.171
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler slat 3",
+    "area": [
+     5.695,
+     7.395,
+     -13.155,
+     -13.07
+    ],
+    "z": [
+     5.267,
+     5.313
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garden cooler slat 4",
+    "area": [
+     5.695,
+     7.395,
+     -13.155,
+     -13.07
+    ],
+    "z": [
+     5.409,
+     5.455
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wall bracket",
+    "area": [
+     2.89,
+     3.16,
+     -11.994,
+     -11.849
+    ],
+    "z": [
+     9.613,
+     10.376
+    ],
+    "material": "steel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bracket return",
+    "area": [
+     2.932,
+     3.112,
+     -13.123,
+     -11.909
+    ],
+    "z": [
+     9.889,
+     10.05
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish upright",
+    "area": [
+     2.944,
+     3.1,
+     -13.123,
+     -12.972
+    ],
+    "z": [
+     9.905,
+     10.463
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 0",
+    "area": [
+     2.281,
+     2.4024,
+     -13.4481,
+     -13.2751
+    ],
+    "z": [
+     9.9979,
+     10.5701
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 1",
+    "area": [
+     2.3944,
+     2.5158,
+     -13.4025,
+     -13.2295
+    ],
+    "z": [
+     9.8115,
+     10.7565
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 2",
+    "area": [
+     2.5078,
+     2.6292,
+     -13.3628,
+     -13.1898
+    ],
+    "z": [
+     9.7018,
+     10.8662
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 3",
+    "area": [
+     2.6212,
+     2.7425,
+     -13.329,
+     -13.156
+    ],
+    "z": [
+     9.6291,
+     10.9389
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 4",
+    "area": [
+     2.7345,
+     2.8559,
+     -13.3011,
+     -13.1281
+    ],
+    "z": [
+     9.5817,
+     10.9863
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 5",
+    "area": [
+     2.8479,
+     2.9693,
+     -13.2791,
+     -13.1061
+    ],
+    "z": [
+     9.5548,
+     11.0132
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 6",
+    "area": [
+     2.9613,
+     3.0827,
+     -13.263,
+     -13.09
+    ],
+    "z": [
+     9.546,
+     11.022
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 7",
+    "area": [
+     3.0747,
+     3.1961,
+     -13.2528,
+     -13.0798
+    ],
+    "z": [
+     9.5548,
+     11.0132
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 8",
+    "area": [
+     3.1881,
+     3.3095,
+     -13.2485,
+     -13.0755
+    ],
+    "z": [
+     9.5817,
+     10.9863
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 9",
+    "area": [
+     3.3015,
+     3.4228,
+     -13.2501,
+     -13.0771
+    ],
+    "z": [
+     9.6291,
+     10.9389
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 10",
+    "area": [
+     3.4148,
+     3.5362,
+     -13.2576,
+     -13.0846
+    ],
+    "z": [
+     9.7018,
+     10.8662
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 11",
+    "area": [
+     3.5282,
+     3.6496,
+     -13.271,
+     -13.098
+    ],
+    "z": [
+     9.8115,
+     10.7565
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dish 12",
+    "area": [
+     3.6416,
+     3.763,
+     -13.2903,
+     -13.1173
+    ],
+    "z": [
+     9.9979,
+     10.5701
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "receiver arm",
+    "area": [
+     2.985,
+     3.059,
+     -13.921,
+     -13.054
+    ],
+    "z": [
+     9.674,
+     9.758
+    ],
+    "material": "steel",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "receiver",
+    "area": [
+     2.903,
+     3.141,
+     -13.99,
+     -13.783
+    ],
+    "z": [
+     9.704,
+     9.989
+    ],
+    "material": "white",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "box by stair",
+    "area": [
+     -12.624,
+     -12.29,
+     5.316,
+     6.078
+    ],
+    "z": [
+     3.955,
+     4.621
+    ],
+    "material": "steel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "box cover",
+    "area": [
+     -12.68,
+     -12.29,
+     5.257,
+     6.122
+    ],
+    "z": [
+     4.595,
+     4.71
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "foundation grille",
+    "area": [
+     5.723,
+     7.209,
+     12.65,
+     12.739
+    ],
+    "z": [
+     0.543,
+     1.297
+    ],
+    "material": "shade",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent strip 0",
+    "area": [
+     5.724,
+     7.193,
+     12.662,
+     12.779
+    ],
+    "z": [
+     0.603,
+     0.663
+    ],
+    "material": "flashing",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vent strip 1",
+    "area": [
+     5.724,
+     7.193,
+     12.662,
+     12.779
+    ],
+    "z": [
+     0.816,
+     0.876
+    ],
+    "material": "flashing",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "vent strip 2",
+    "area": [
+     5.724,
+     7.193,
+     12.662,
+     12.779
+    ],
+    "z": [
+     1.029,
+     1.089
+    ],
+    "material": "flashing",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "landing skirt",
+    "area": [
+     -12.192,
+     -4.497,
+     6.517,
+     12.51
+    ],
+    "z": [
+     "ground",
+     2.809
+    ],
+    "material": "skirt",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck",
+    "area": [
+     -12.29,
+     -4.474,
+     6.49,
+     12.57
+    ],
+    "z": [
+     2.733,
+     2.951
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "outer trim",
+    "area": [
+     -12.291,
+     -4.48,
+     12.427,
+     12.638
+    ],
+    "z": [
+     2.624,
+     2.905
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front trim",
+    "area": [
+     -12.362,
+     -12.112,
+     10.205,
+     12.642
+    ],
+    "z": [
+     2.658,
+     2.907
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch pillars",
+    "at": [
+     [
+      -11.972,
+      12.302
+     ],
+     [
+      -4.798,
+      12.314
+     ]
+    ],
+    "d": 0.403,
+    "square": true,
+    "z": [
+     2.875,
+     11.538
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "foot 0",
+    "area": [
+     -12.254,
+     -11.69,
+     12.033,
+     12.577
+    ],
+    "z": [
+     2.941,
+     3.362
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "capital 0",
+    "area": [
+     -12.238,
+     -11.706,
+     12.023,
+     12.581
+    ],
+    "z": [
+     10.937,
+     11.211
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "foot 1",
+    "area": [
+     -5.08,
+     -4.516,
+     12.033,
+     12.577
+    ],
+    "z": [
+     2.941,
+     3.362
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "capital 1",
+    "area": [
+     -5.064,
+     -4.532,
+     12.023,
+     12.581
+    ],
+    "z": [
+     10.937,
+     11.211
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side beam",
+    "area": [
+     -12.435,
+     -4.35,
+     12.117,
+     12.603
+    ],
+    "z": [
+     11.125,
+     11.549
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "beam return",
+    "area": [
+     -12.438,
+     -11.819,
+     6.565,
+     12.441
+    ],
+    "z": [
+     11.158,
+     11.532
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch bead",
+    "area": [
+     -12.477,
+     -4.442,
+     12.579,
+     12.682
+    ],
+    "z": [
+     11.121,
+     11.256
+    ],
+    "material": "soffit",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "line": [
+     [
+      -12.071,
+      12.285,
+      2.951
+     ],
+     [
+      -4.671,
+      12.285,
+      2.951
+     ]
+    ],
+    "h": 2.887,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "short rail",
+    "line": [
+     [
+      -12.004,
+      10.197,
+      2.951
+     ],
+     [
+      -12.004,
+      12.293,
+      2.951
+     ]
+    ],
+    "h": 2.887,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "court stair",
+    "wall": "front",
+    "at": -12.068,
+    "span": [
+     6.52,
+     10.237
+    ],
+    "count": 5,
+    "z": 2.951,
+    "run": 1.038,
+    "to": 0.335,
+    "material": "deck",
+    "back": 0.328,
+    "from": "laser"
+   },
+   {
+    "type": "fence",
+    "name": "stringer 0",
+    "line": [
+     [
+      -16.29,
+      6.587
+     ],
+     [
+      -12.051,
+      6.587
+     ]
+    ],
+    "style": "wall",
+    "z": [
+     [
+      0.274,
+      2.3668
+     ],
+     [
+      0.951,
+      3.0438
+     ]
+    ],
+    "material": "skirt",
+    "thick": 0.124,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 0",
+    "line": [
+     [
+      -16.134,
+      6.587,
+      0.8582000000000001
+     ],
+     [
+      -12.022,
+      6.587,
+      2.951
+     ]
+    ],
+    "h": 2.737,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "newel 0",
+    "area": [
+     -16.2515,
+     -15.9785,
+     6.4505,
+     6.7235
+    ],
+    "z": [
+     0.7782,
+     3.7302
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing post 0",
+    "area": [
+     -12.158,
+     -11.882,
+     6.449,
+     6.725
+    ],
+    "z": [
+     2.871,
+     5.872
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 0 0",
+    "area": [
+     -16.283,
+     -15.947,
+     6.416,
+     6.758
+    ],
+    "z": [
+     3.6882,
+     3.7822
+    ],
+    "material": "white",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 0 1",
+    "area": [
+     -12.188,
+     -11.852,
+     6.416,
+     6.758
+    ],
+    "z": [
+     5.821,
+     5.915
+    ],
+    "material": "white",
+    "from": "guess"
+   },
+   {
+    "type": "fence",
+    "name": "stringer 1",
+    "line": [
+     [
+      -16.29,
+      10.169
+     ],
+     [
+      -12.051,
+      10.169
+     ]
+    ],
+    "style": "wall",
+    "z": [
+     [
+      0.274,
+      2.3668
+     ],
+     [
+      0.951,
+      3.0438
+     ]
+    ],
+    "material": "skirt",
+    "thick": 0.124,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 1",
+    "line": [
+     [
+      -16.134,
+      10.169,
+      0.8582000000000001
+     ],
+     [
+      -12.022,
+      10.169,
+      2.951
+     ]
+    ],
+    "h": 2.737,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "newel 1",
+    "area": [
+     -16.2515,
+     -15.9785,
+     10.0325,
+     10.3055
+    ],
+    "z": [
+     0.7782,
+     3.7302
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing post 1",
+    "area": [
+     -12.158,
+     -11.882,
+     10.031,
+     10.307
+    ],
+    "z": [
+     2.871,
+     5.872
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "post cap 1 0",
+    "area": [
+     -16.283,
+     -15.947,
+     9.998,
+     10.34
+    ],
+    "z": [
+     3.6882,
+     3.7822
+    ],
+    "material": "white",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 1 1",
+    "area": [
+     -12.188,
+     -11.852,
+     9.998,
+     10.34
+    ],
+    "z": [
+     5.821,
+     5.915
+    ],
+    "material": "white",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "nose 0",
+    "area": [
+     -12.137,
+     -11.945,
+     6.528,
+     10.226
+    ],
+    "z": [
+     2.877,
+     2.965
+    ],
+    "material": "skirt",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "nose 1",
+    "area": [
+     -13.175,
+     -12.983,
+     6.528,
+     10.226
+    ],
+    "z": [
+     2.3538,
+     2.4418
+    ],
+    "material": "skirt",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "nose 2",
+    "area": [
+     -14.213,
+     -14.021,
+     6.528,
+     10.226
+    ],
+    "z": [
+     1.8306,
+     1.9186
+    ],
+    "material": "skirt",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "nose 3",
+    "area": [
+     -15.251,
+     -15.059,
+     6.528,
+     10.226
+    ],
+    "z": [
+     1.3074,
+     1.3954
+    ],
+    "material": "skirt",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "nose 4",
+    "area": [
+     -16.289,
+     -16.097,
+     6.528,
+     10.226
+    ],
+    "z": [
+     0.7842,
+     0.8722
+    ],
+    "material": "skirt",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "recessed entry",
+    "wall": "left",
+    "at": 6.62,
+    "box": [
+     -10.316,
+     -7.458,
+     2.951,
+     9.776
+    ],
+    "glass_from": 0.555,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door saddle",
+    "area": [
+     -10.497,
+     -7.285,
+     6.339,
+     6.956
+    ],
+    "z": [
+     2.864,
+     3.054
+    ],
+    "material": "soffit",
+    "from": "guess"
+   }
+  ]
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     13.4,
+     -11.2
+    ],
+    [
+     13.6,
+     -12.9
+    ],
+    [
+     11.9,
+     -12.9
+    ],
+    [
+     -10.9,
+     -12.9
+    ],
+    [
+     -13.4,
+     -12.9
+    ],
+    [
+     -13.4,
+     6.6
+    ],
+    [
+     -13.2,
+     10.2
+    ],
+    [
+     -13.2,
+     13.0
+    ],
+    [
+     13.0,
+     13.0
+    ],
+    [
+     13.3,
+     7.7
+    ],
+    [
+     13.4,
+     5.9
+    ],
+    [
+     13.4,
+     -11.2
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -12.5,
+     -67.5
+    ],
+    [
+     -12.9,
+     -75.3
+    ],
+    [
+     -13.2,
+     -84.2
+    ],
+    [
+     -14.9,
+     -84.1
+    ],
+    [
+     -18.8,
+     -84.0
+    ],
+    [
+     -18.9,
+     -89.4
+    ],
+    [
+     -18.9,
+     -90.1
+    ],
+    [
+     -34.2,
+     -89.7
+    ],
+    [
+     -34.3,
+     -91.1
+    ],
+    [
+     -63.6,
+     -90.3
+    ],
+    [
+     -63.6,
+     -89.3
+    ],
+    [
+     -63.3,
+     -76.5
+    ],
+    [
+     -63.5,
+     -66.5
+    ],
+    [
+     -63.0,
+     -52.2
+    ],
+    [
+     -33.9,
+     -52.6
+    ],
+    [
+     -33.9,
+     -54.1
+    ],
+    [
+     -34.0,
+     -57.9
+    ],
+    [
+     -28.8,
+     -58.0
+    ],
+    [
+     -18.3,
+     -58.3
+    ],
+    [
+     -18.6,
+     -67.4
+    ],
+    [
+     -13.8,
+     -67.5
+    ],
+    [
+     -12.5,
+     -67.5
+    ]
+   ],
+   [
+    [
+     169.7,
+     -115.4
+    ],
+    [
+     168.5,
+     -149.3
+    ],
+    [
+     47.9,
+     -145.6
+    ],
+    [
+     49.0,
+     -111.7
+    ],
+    [
+     54.0,
+     54.7
+    ],
+    [
+     174.8,
+     51.0
+    ],
+    [
+     169.7,
+     -115.4
+    ]
+   ],
+   [
+    [
+     -61.7,
+     -13.7
+    ],
+    [
+     -27.2,
+     -15.2
+    ],
+    [
+     -27.5,
+     -23.3
+    ],
+    [
+     -27.7,
+     -30.2
+    ],
+    [
+     -27.8,
+     -35.1
+    ],
+    [
+     -28.2,
+     -39.4
+    ],
+    [
+     -28.6,
+     -45.5
+    ],
+    [
+     -46.9,
+     -44.8
+    ],
+    [
+     -46.7,
+     -38.7
+    ],
+    [
+     -63.0,
+     -38.1
+    ],
+    [
+     -63.0,
+     -33.8
+    ],
+    [
+     -64.8,
+     -31.8
+    ],
+    [
+     -64.6,
+     -27.1
+    ],
+    [
+     -62.4,
+     -23.8
+    ],
+    [
+     -62.4,
+     -22.8
+    ],
+    [
+     -61.9,
+     -14.9
+    ],
+    [
+     -61.7,
+     -13.7
+    ]
+   ],
+   [
+    [
+     -61.7,
+     -13.7
+    ],
+    [
+     -66.7,
+     -13.5
+    ],
+    [
+     -66.5,
+     12.5
+    ],
+    [
+     -53.9,
+     12.4
+    ],
+    [
+     -41.1,
+     12.5
+    ],
+    [
+     -37.8,
+     12.5
+    ],
+    [
+     -25.4,
+     12.3
+    ],
+    [
+     -25.5,
+     -3.5
+    ],
+    [
+     -25.6,
+     -7.9
+    ],
+    [
+     -25.6,
+     -11.9
+    ],
+    [
+     -25.6,
+     -13.9
+    ],
+    [
+     -61.7,
+     -13.7
+    ]
+   ],
+   [
+    [
+     18.4,
+     41.0
+    ],
+    [
+     18.3,
+     24.1
+    ],
+    [
+     15.4,
+     24.2
+    ],
+    [
+     4.8,
+     24.3
+    ],
+    [
+     -1.3,
+     24.3
+    ],
+    [
+     -3.6,
+     24.3
+    ],
+    [
+     -14.3,
+     24.4
+    ],
+    [
+     -14.1,
+     42.9
+    ],
+    [
+     -14.1,
+     47.4
+    ],
+    [
+     -14.1,
+     50.5
+    ],
+    [
+     -14.0,
+     62.5
+    ],
+    [
+     -13.9,
+     72.5
+    ],
+    [
+     -13.8,
+     77.2
+    ],
+    [
+     15.8,
+     77.0
+    ],
+    [
+     15.5,
+     41.0
+    ],
+    [
+     18.4,
+     41.0
+    ]
+   ],
+   [
+    [
+     -18.8,
+     72.6
+    ],
+    [
+     -19.2,
+     43.0
+    ],
+    [
+     -22.3,
+     43.1
+    ],
+    [
+     -27.0,
+     43.1
+    ],
+    [
+     -30.4,
+     43.2
+    ],
+    [
+     -33.8,
+     43.2
+    ],
+    [
+     -65.0,
+     43.7
+    ],
+    [
+     -66.2,
+     45.0
+    ],
+    [
+     -68.3,
+     47.4
+    ],
+    [
+     -68.2,
+     56.0
+    ],
+    [
+     -68.1,
+     58.6
+    ],
+    [
+     -65.7,
+     60.9
+    ],
+    [
+     -65.6,
+     68.9
+    ],
+    [
+     -65.5,
+     78.4
+    ],
+    [
+     -18.7,
+     77.7
+    ],
+    [
+     -18.8,
+     72.6
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -23.29,
+    20.838,
+    30
+   ],
+   "y": [
+    -20.99,
+    20.838,
+    28
+   ],
+   "hundredths": [
+    "154 143 126 108 92 83 78 72 65 57 48 41 37 33 27 26 26 26 28 29 30 30 28 25 24 25 26 26",
+    "156 147 131 113 97 86 81 74 65 53 43 36 33 29 27 26 26 26 26 27 28 29 28 26 25 26 28 28",
+    "160 152 136 116 99 88 82 75 64 49 37 30 28 26 26 26 26 25 24 25 26 27 27 26 26 28 29 29",
+    "162 153 135 115 97 86 80 74 63 48 34 27 26 26 26 26 25 26 26 26 25 26 26 26 28 30 30 31",
+    "158 149 131 111 94 83 79 74 65 50 36 28 26 26 26 26 27 30 32 32 29 27 26 26 28 31 32 32",
+    "152 143 127 108 92 83 79 76 68 56 43 36 32 30 29 29 31 35 39 39 35 29 25 25 28 31 33 34",
+    "144 136 123 106 93 86 83 81 74 65 56 49 43 38 34 32 33 37 41 43 40 33 27 25 27 30 33 34",
+    "137 130 120 108 99 94 92 89 82 74 67 61 54 48 41 36 34 35 38 42 42 37 30 26 26 29 32 34",
+    "132 127 120 112 106 103 100 96 88 80 73 68 62 55 48 42 37 34 34 37 40 38 32 26 25 28 31 33",
+    "130 127 122 116 111 109 106 100 92 84 77 72 66 61 55 48 42 37 33 33 35 34 29 24 23 27 32 34",
+    "130 128 124 120 116 113 109 102 93 86 80 74 69 64 59 53 47 41 36 33 31 30 25 21 22 26 31 36",
+    "130 129 127 123 119 115 110 102 94 88 82 77 72 67 61 56 51 45 40 35 31 27 23 20 21 24 30 36",
+    "128 128 128 124 120 116 110 103 96 90 85 79 74 69 64 59 53 48 43 37 32 27 22 19 20 23 29 34",
+    "123 125 126 123 119 115 110 104 98 92 87 82 77 71 66 61 55 50 44 38 32 26 21 18 19 22 27 32",
+    "119 122 124 122 118 115 110 105 100 94 89 84 78 73 67 61 55 49 43 37 30 24 19 16 16 20 26 31",
+    "117 119 121 120 117 114 111 107 101 96 90 85 79 73 67 61 54 48 41 35 28 22 17 14 13 17 25 31",
+    "112 115 118 117 115 113 111 107 102 96 90 84 78 72 66 59 53 46 40 33 27 20 14 10 10 14 22 28",
+    "105 109 113 115 113 111 110 106 101 95 89 83 76 70 64 57 51 44 38 31 25 18 12 7 7 11 19 25",
+    "98 102 108 110 109 108 106 102 96 90 84 78 72 66 60 53 47 41 35 28 22 16 9 5 5 9 16 22",
+    "95 98 103 105 104 102 99 91 83 77 71 66 60 55 49 44 38 32 26 20 15 10 5 2 2 7 13 18",
+    "94 96 99 100 98 96 90 77 65 57 51 46 40 35 30 25 20 14 9 4 0 0 0 -1 -1 3 8 12",
+    "91 93 95 95 93 90 82 65 46 34 26 21 16 11 6 0 -5 -10 -15 -18 -17 -11 -5 -4 -4 -1 3 6",
+    "85 86 87 86 84 81 73 55 32 13 2 -5 -10 -15 -20 -25 -30 -35 -38 -38 -32 -20 -9 -5 -6 -4 -1 2",
+    "72 72 72 70 67 65 60 44 20 -4 -21 -30 -35 -40 -46 -51 -55 -59 -60 -56 -45 -30 -14 -6 -4 -3 -1 0",
+    "47 45 42 37 34 34 32 22 2 -21 -41 -54 -61 -66 -71 -76 -80 -82 -80 -73 -62 -45 -25 -9 -3 0 1 1",
+    "-3 -7 -12 -17 -19 -17 -16 -21 -32 -49 -66 -79 -87 -92 -97 -101 -105 -104 -101 -94 -84 -66 -45 -26 -14 -9 -6 -5",
+    "-76 -80 -83 -84 -82 -80 -79 -80 -85 -93 -101 -108 -114 -119 -123 -126 -128 -128 -126 -120 -108 -92 -74 -58 -47 -41 -36 -32",
+    "-141 -142 -142 -140 -136 -133 -134 -134 -135 -137 -139 -139 -141 -143 -145 -147 -148 -149 -148 -142 -131 -119 -107 -96 -89 -84 -79 -73",
+    "-172 -171 -170 -168 -164 -163 -163 -163 -162 -162 -160 -159 -159 -161 -161 -160 -159 -160 -159 -154 -147 -140 -133 -127 -123 -120 -115 -109",
+    "-180 -179 -179 -177 -174 -173 -173 -173 -172 -170 -167 -166 -168 -168 -167 -165 -163 -163 -163 -160 -154 -149 -145 -142 -139 -136 -132 -127"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -16.29,
+   -13.99,
+   -3.3,
+   13.84,
+   13.84,
+   27.41
+  ],
+  "sqft": {
+   "brick": 1841.0,
+   "clay": 37.1,
+   "deck": 221.7,
+   "door": 44.2,
+   "felt": 1561.6,
+   "flashing": 84.0,
+   "flue": 12.0,
+   "frame": 154.2,
+   "glass": 302.8,
+   "gutter": 215.5,
+   "metal": 26.3,
+   "pad": 134.2,
+   "seam": 36.1,
+   "shade": 14.6,
+   "skirt": 284.9,
+   "soffit": 609.6,
+   "steel": 15.3,
+   "stone": 9.6,
+   "trim": 861.1,
+   "white": 51.0,
+   "wood": 3617.6
+  }
+ }
+}

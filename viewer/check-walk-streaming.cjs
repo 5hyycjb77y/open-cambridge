@@ -53,7 +53,7 @@ async function delayedCourt(browser, link, tile, id) {
       .evaluateAll(labels => labels.map(label => label.nextElementSibling.textContent));
     assert.ok(ids.includes(id), link + " selected " + ids.join(", "));
     assert.deepEqual(errors, []);
-    console.log(link, "selected", id, tile ? "with delayed house tile" : "through the courtyard");
+    console.log(link, "selected", id, tile ? "with delayed house tile" : "from the direct link");
   } finally { await page.close(); }
 }
 
@@ -163,6 +163,9 @@ async function timeCentral(browser) {
   const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   try {
     if (process.argv.includes("--courts")) {
+      // The street approach can face a neighboring house before the rear model loads.
+      await delayedCourt(browser, "#F_762767_2956238~row-3918", "0_-3", "707-2");
+      await delayedCourt(browser, "#F_766990_2961328~row-936", "2_-1", "367-21");
       // The street house at 22 masks the rear house at 20 Decatur.
       await delayedCourt(browser, "#F_762732_2956802~row-216", "0_-3", "691-12");
       await delayedCourt(browser, "#F_761544_2958048~row-4675", "0_-3", "629-13");
@@ -175,6 +178,9 @@ async function timeCentral(browser) {
       // 7 Inman Place and facing the house next door at 6 Tremont.
       await delayedCourt(browser, "#F_763181_2960180~row-5654", null, "473-8");
       await delayedCourt(browser, "#F_764414_2959818~row-5303", "1_-2", "441-42");
+      // The parcel labels on Columbia and Mason refer to different entrances.
+      await delayedCourt(browser, "#F_765292_2960312~row-5904", null, "434-22");
+      await delayedCourt(browser, "#F_757760_2962252~row-1169", null, "307-1");
       // At the back of 102 Inman, the doors of 102-R face the court.
       await delayedCourt(browser, "#F_763913_2960806~row-778", null, "374-49");
       // At 14 Antrim the canopy can hide the entrance even if the card opens.

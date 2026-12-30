@@ -519,6 +519,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         brick: { batch: batch(mats.brick.mat), tint: paintOver(look.brick, mats.brick.mat).toArray() },
         paint: { batch: batch(neutral) },
       };
+      if (finished.materials?.has("stucco"))
+        surfaces.stucco = { batch: batch(yield* wallMaterialSteps("stucco", 0, true)) };
       if (finished.materials?.has("boards")) surfaces.boards = { batch: batch(mats.boards.mat) };
       if (finished.materials?.has("cedar")) surfaces.cedar = { batch: batch(cedarShingles()) };
       if (finished.materials?.has("scallop") && homes?.fishScaleShingles)

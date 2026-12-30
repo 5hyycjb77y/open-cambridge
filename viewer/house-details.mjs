@@ -64,6 +64,8 @@ const cogswell = [
 const decatur = [216, "b7dfec3b150f", [[1726.878, -6203.433, .047], [1696.202, -6222.827, -.193]], pathHeight];
 const stairGrades = [
   decatur,
+  // 37-R Jefferson. Seven risers down to the existing asphalt drive.
+  [936, "1c39f96fbe3b", [[5978.186, -1669.299, .425]], .33],
   // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
   // street stair and garage panels meet the flatter paving in walk_details.py.
   [4844, "7519dba0a0a3", [[495.427, -4519.298, -1.147]], pathHeight],
@@ -79,11 +81,16 @@ const stairGrades = [
   ...cogswell,
   // 18 Cogswell. The left half of the stone flight faces the fence gap.
   [18071, "4745c8274b38", [[-3464.192, 4713.881, 1.085]], pathHeight],
+  // 4 Glenn Terrace. The five risers start inside the paved return.
+  [3918, "fc822fd8c3c9", [[1777.96, -6763.543, .335]], pathHeight],
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
   court,
   [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
+  // The passage through the Putnam Avenue arch is level. The bottom of
+  // the door is at .10 ft. Leave a small lip above the concrete.
+  ...(current ? [[3731, "0aa35d1c1ee4", [[932.596, -7322.597, .075]], pathHeight, true]] : []),
   // Both ends of each bottom tread in Walk feet. Z is a riser below
   // its top in model feet. The last number is the mapped surface lift.
   // These grades are for the actual treads in the close model. Leave
@@ -133,6 +140,13 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // 37-R is behind the street house. The City drive polygon follows
+  // the flight and wraps around the small landing at the door.
+  [936, {
+    onCourt: streets => streets.drives?.[7253]?.[0]?.join() ===
+      "59806,-16647,59810,-16622,59871,-16632,59857,-16685,59790,-17088,59813,-17118,59674,-17098,59735,-16739,59772,-16572,59787,-16575,59776,-16642",
+    view: [5974.241, -1676.588, 5980.591, -1659.468, 5965.393, -1727.932],
+  }],
   // 22 Decatur hides the rear house. Look down the mapped parking court
   // and continue the concrete strip to the stair under the curved hood.
   [216, {
@@ -174,6 +188,22 @@ const approaches = new Map([
     patio: [[-3462.104,4716.234], [-3465.941,4711.266], [-3467.896,4712.776],
       [-3477.855,4716.551], [-3478.824,4717.512], [-3476.816,4720.083],
       [-3475.75,4719.424], [-3464.193,4717.848]],
+  }],
+  // From Brookline the center of the view lands on 707-1. Stand in
+  // the shared drive off Glenn. The dark pavement in the 2023 and 2026
+  // flights runs beside the lower roof and turns past the stair. Keep
+  // it clear of the opposite stoop. Estimate the outer edge in shade.
+  [3918, {
+    onCourt: streets => streets.parking?.[99]?.[0]?.join() ===
+      "17927,-67339,17940,-67322,18004,-67373,17817,-67616,17632,-67473,17651,-67448,17625,-67428,17616,-67439,17515,-67361,17503,-67376,17377,-67277,17414,-67230,17671,-67417,17767,-67271,17532,-67079,17575,-67024,17602,-67042,17604,-67060,17850,-67251,17836,-67269",
+    view: [1777.2, -6747.499, 1781.442, -6770.91, 1791.8, -6735.4],
+    axis: [.79779, -.60294],
+    asphalt: true,
+    pavers: [
+      [[1808.852,-6773.397], [1805.583,-6776.746], [1803.595,-6777.588], [1789.809,-6767.219],
+        [1783.688,-6762.681], [1779.88,-6767.587], [1771.264,-6778.937], [1762.035,-6771.711],
+        [1774.322,-6755.897], [1781.7,-6761.6], [1786.143,-6755.826]],
+    ],
   }],
   // The street gable at 55 hides 59. Keep the view inside the shared
   // drive. The short pavement at the foot of the side stair continues
@@ -310,9 +340,29 @@ function approachFor(b) {
   if (entryFor(b)?.file === row + ".bin?v=" + version) return study;
 }
 
-// At 179 Prospect the usual street angle puts a tree in front of the
-// doorway. Look along the porch from the other side of the same street.
+// Direct links only. Centre an entrance or bay from the mapped street
+// when the lot points at the next house or a tree hides the doorway.
 export function houseStreetView(b, streets) {
+  // The lot approach for 82–84 Willow points into the next bay at 6614.
+  if (b[4] === 6578 && approachFor(b)?.onCourt(streets))
+    return [5359.887, -2194.661, 5330, -2179, 16];
+  // Look past the tree pit at the two doors under the Windsor canopy.
+  if (b[4] === 6395 && approachFor(b)?.onCourt(streets))
+    return [4951.023, -2308.283, 4985, -2306, 14];
+  // Face the pair of stair flights on Harvard and the brick walk on
+  // Trowbridge through the gaps between the trees.
+  if (b[4] === 5907 && approachFor(b)?.onCourt(streets))
+    return [691.185, -2619.509, 689, -2670, 17];
+  if (b[4] === 6086 && approachFor(b)?.onCourt(streets))
+    return [-56.845, -2512.921, -9, -2525, 16];
+  // On narrow Murdock, stay opposite the projecting bay, clear of
+  // the tree over the entrance. On Elm, look down the garage side.
+  if (current && b[4] === 6271 && b[2] === "BLDG" && entryFor(b)?.file === "6271.bin?v=f25527645b1b" &&
+      streets.drives?.[1854]?.[0]?.slice(-6).join() === "35921,-23707,35870,-23674,35913,-23590")
+    return [3570.733, -2378.454, 3595, -2380, 13];
+  if (current && b[4] === 5642 && b[2] === "BLDG" && entryFor(b)?.file === "5642.bin?v=5b6264ad53e0" &&
+      streets.perimeters?.fences?.[431]?.join() === "432,FENCE,0,40026,-28889,40181,-28515,39509,-28269,39247,-28169")
+    return [4012.655, -2918.425, 3985.6, -2879.4, 15];
   // Look across Lee toward the steps, clear of the angled driveway.
   if (b[4] === 5191 && approachFor(b)?.onCourt(streets))
     return [1275.390, -3558.568, 1226, -3515, 17];
@@ -407,6 +457,9 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // The open lattice, sill and treads at 33 Jay start below the survey
     // origin. Only posts and risers at the low court need foundation fill.
     if (row === 4844) seat.skirtLimit = -1.04;
+    // The white basement frames at Seventh descend below the survey
+    // origin. Extend only the footing and the two recessed stairs.
+    if (row === 6736) seat.skirtLimit = -.71;
     // The recessed bottom panels otherwise cast two gray foundation
     // strips down the door. Only the stone and wall reach the ground.
     if (cogswell.some(([n]) => n === row)) seat.skirtLimit = .14;
@@ -539,6 +592,14 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Course the red foundation and the scalloped green dormer separately
+  // from the square shingle below it at 134–136 Hancock.
+  ["5498.bin?v=8fa3ceb09845", ["490-5", { "#96504a": "brick", "#587058": "scallop" }]],
+  // The brick at the entry continues across the low band on Seventh.
+  ["6736.bin?v=4c415017ba0b", ["402-9", { "#7d4b47": "brick" }]],
+  // The neutral exterior at 434–436 Windsor is stucco. Brick shows
+  // at the heads and sills. Keep the dark red cornice and porch paint.
+  ["6395.bin?v=7f220f11995f", ["418-2", { "#c6c3bd": "stucco", "#8d4c42": "brick" }]],
   // Acorn's brick foundation below the bay, and the recessed brick wall
   // facing Seventh at 155–157 Spring. The upper stories remain wood.
   ["3696.bin?v=d1345365919e", ["727-3", { "#8a4a3a": "brick" }]],
@@ -607,10 +668,11 @@ export function readDetail(data, entry, scale = index.scale) {
   let n = 0;
   const groups = entry.groups.map(([kind, paint, count]) => {
     const indices = corners.subarray(n, n + count * 3);
+    const swatch = finishes?.[paint];
     n += count * 3;
     return {
       kind, paint, indices,
-      finish: kind === "paint" ? finishes?.[paint] : undefined,
+      finish: kind === "paint" || (kind === "wall" && swatch === "stucco") ? swatch : undefined,
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard?.[1] === paint,
       get faces() {
         return Array.from({ length: count }, (_, i) =>
@@ -733,7 +795,7 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       } else if (kind === "roof" && level > .23) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
-      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop")) {
+      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "stucco")) {
         put(kind, tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), wallUV(tri, n));
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
