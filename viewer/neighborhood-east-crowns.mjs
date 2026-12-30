@@ -8,6 +8,8 @@ import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
+import { riceGable } from "./neighborhood-east-rice-gable.mjs";
+import { elmGable } from "./neighborhood-east-elm-gable.mjs";
 import { putnamCourt } from "./neighborhood-east-putnam.mjs";
 import { prince } from "./neighborhood-east-prince.mjs";
 import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
@@ -160,6 +162,14 @@ const fits = new Map([
 // For inventory trees, also check the seed, species and original
 // eight-way limits. The absence of those limits is part of the check.
 const clearances = new Map([
+  // Rear corners of 321 Elm. Fit the side facing the parapet.
+  [56207, [993, "44847,-14353,16.6", "166,47,10,39,38,28,38,21,37,30,33,0,18,20,18,15,16",
+    [[.84162542,.54006171,15.43,30.77]]]],
+  [56483, [993, "45004,-14026,16.3", "163,46,7,37,40,32,33,34,44,34,29,9,0,5,20,16,13",
+    [[.48654293,-.87365667,9.41,28.76]]]],
+  // A low branch reaches the right eave of 41 Rice.
+  [45175, [3049, "-47511,61686,21.8", "218,50,8,50,66,40,39,62,59,55,33,20,18,19,17,15,9",
+    [[-.75587086,-.65472074,26.88,18.42]]]],
   // The tree in the court reaches past both faces of the corner
   // glazing. Limit only the diagonal toward that corner.
   [54024, [4172, "20214,-61757,7.6", "76,28,8,20,13,15,23,14,16,19,23,20,13,11,0,0,0",
@@ -225,9 +235,10 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  const study = riceGable[row] ?? elmGable[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
-  const variant = putnamCourt[row] ? "putnam-bay" :
+  const variant = riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
+    putnamCourt[row] ? "putnam-bay" :
     rollins[row] ? "rollins-court" :
     sodenCourt[row] ? "soden-court" :
     websterCorner[row] ? "webster-corner" :

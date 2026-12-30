@@ -8,6 +8,42 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Gable houses on Elm and Rice
+
+Checked December 30, 2026. These two buildings are set back on lots with more than one house. The [City address points](../data/addresses.csv) identify the smaller buildings. The parcel photographs center other buildings. Compare the [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) with the [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer).
+
+### [321 Elm Street](../walk.html?light=day#F_765553_2961594~row-993) · 993 / 347-29
+
+Point 31659 identifies the blue gable facing the court on [82-47](https://gis.cambridgema.gov/blockmaps/Block_82.pdf). Look for two evergreens flanking the steps, a lantern to the left of the door and two narrow sashes under one head. The broad white trim turns both corners. Two roof lights follow the garden slope. A [2018 permit](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=17464) describes work at the front entrance and on the rear deck. The drawing follows the two rear levels in the laser scan, about 12¼ and 21¼ ft above the base. The trees obscure much of this end. Treat the back door, parapet profiles, small fittings and tread finishes as estimates.
+
+The pitched roof retains the sampled color `8a776c`. The new trim clears 7487 by 9.35 ft, 7552 by 11.39 ft, 7585 by 12.68 ft, 7572 by 39.97 ft and the saved model at 985 by 22.69 ft in plan. The hold at 7585 remains.
+
+### [41 Rice Street](../walk.html?light=day#F_756253_2969089~row-3049) · 3049 / 43-32
+
+Point 7823 falls on the small house on [192-144](https://gis.cambridgema.gov/blockmaps/Block_192.pdf). The [Historical Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/68734) shows a dark shingled gable in 1972. The pair of upper windows, lower center window and right-hand entry still line up in the recent views. The shingles now look much lighter. The landing rail runs across the front, so the steps descend to the left toward the walk. A separate straight flight serves the low wing. Its door is an estimate. The long sides behind the trees have no assumed rows of windows.
+
+The nearest trim to 13123 is 30.58 ft away. The paving ends 9.79 ft away. The drawing keeps 13107 and the hold on 13113 intact.
+
+### Checking the two gables
+
+In Illustrated, each replacement shell requires the matching City shape and terrain elevation. The original City geometry, ordinary housing fallback, neighboring entrances and tree records stay intact. Three tree crowns have shorter branches on the house side. The shrub sizes and positions are illustrative.
+
+The table compares the projected Walk glass with visible openings marked in the 2024 fitting views. Windows seen from more than one angle contribute more than one observation. The overlap is the mean intersection over union. The corner distances are in pixels on the 1,320 × 880 views. These measures describe the fit to the source views.
+
+| House | Views | Distinct windows | Observations | Mean overlap | Median / largest corner miss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Elm | 5 | 18 | 31 | 0.755 | 4.67 / 34.72 |
+| Rice | 4 | 7 | 13 | 0.902 | 2.50 / 20.93 |
+
+For the [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417), reserve every third three-foot cell in a staggered grid. Compare building returns at least 1.25 ft inside each footprint with the highest roof triangle at that point. Both roofs cover every reserved point. The table gives absolute vertical differences in feet.
+
+| House | Reserved returns | Median, City → Illustrated | 95th percentile, City → Illustrated | Largest, City → Illustrated |
+| --- | ---: | ---: | ---: | ---: |
+| Elm | 164 | 0.51 → 0.04 | 0.89 → 0.28 | 12.36 → 13.36 |
+| Rice | 89 | 0.75 → 0.07 | 1.59 → 0.24 | 1.71 → 0.35 |
+
+Elm’s largest difference increased. Eight points near the rear edge of the gable vary between about 21 and 35 ft in a strip just over two feet deep. Some deck returns lie under the gable in plan, and some high returns extend over the deck. The exact overhang is uncertain. All eight points stay in the comparison.
+
 ## Rollins Court, Soden Street and Webster Avenue
 
 Checked December 30, 2026. Each drawing follows one City building. The [address points](../data/addresses.csv) distinguish the doorways on each lot. The [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) help match the buildings to the photographs. Geometry retains the 2010 solids.
