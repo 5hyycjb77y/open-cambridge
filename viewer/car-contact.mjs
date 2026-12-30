@@ -67,6 +67,7 @@ function shift(o, x, y, blocked) {
 export function collide(a, b, blocked) {
   const x = b.x - a.x, y = b.y - a.y;
   if (abs(x) > 28 || abs(y) > 28) return;
+  if (a.z > b.z + (b.kind === "truck" ? 11 : 5) || b.z > a.z + (a.kind === "truck" ? 11 : 5)) return;
   const sa = sin(a.heading), ca = cos(a.heading), sb = sin(b.heading), cb = cos(b.heading);
   const la = a.size / 2, lb = b.size / 2, wa = width(a), wb = width(b);
   const u = abs(sa * cb - ca * sb), v = abs(sa * sb + ca * cb);

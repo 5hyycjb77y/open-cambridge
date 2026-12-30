@@ -62,7 +62,7 @@ export function bikeInput(held) {
 // via roam.mjs's createWalls instance when provided.
 export function stepBike(
   bike,
-  { held = new Set(), dt = 0, yaw = 0, x = 0, y = 0, turnDelta = 0, walls = null } = {},
+  { held = new Set(), dt = 0, yaw = 0, x = 0, y = 0, turnDelta = 0, walls = null, grade = 0, airborne = false } = {},
 ) {
   const step = clamp(dt, 0, 0.1);
   if (step === 0) {
@@ -83,7 +83,10 @@ export function stepBike(
 
   // 1. Longitudinal speed: brake > pedal > rolling coast.
   let speed = bike.speed;
-  if (brake) {
+  if (airborne) {
+    // Free of the surface, braking cannot change forward momentum.
+    speed = bike.speed;
+  } else if (brake) {
     speed = Math.max(0, speed - BRAKE_DECEL * step);
   } else if (pedal) {
     const top = sprint ? SPRINT_SPEED : CRUISE_SPEED;
@@ -97,12 +100,16 @@ export function stepBike(
     if (speed < STOP_EPSILON) speed = 0;
   }
 
+  // Gravity along the road. Stay put when stopped, including on a slope.
+  if (!airborne && !brake && speed > 0)
+    speed = clamp(speed - 32.2 * clamp(grade, -.35, .35) * step, 0, 2 * SPRINT_SPEED);
+
   // 2. Smooth steering and heading update.
   let steer = bike.steer + (steerInput - bike.steer) * Math.min(1, 9 * step);
   if (Math.abs(steer) < 1e-4 && steerInput === 0) steer = 0;
   const speedRatio = Math.min(1, speed / CRUISE_SPEED);
   const turnRate = 1.15 + 0.35 * speedRatio;
-  const nextYaw = yaw + steer * turnRate * step;
+  const nextYaw = airborne ? yaw : yaw + steer * turnRate * step;
 
   // 3. Subtle clamped camera lean into turns (proportional to turn and speed).
   const mouseSteer = turnDelta ? clamp(turnDelta / Math.max(step, 0.016) / 1.8, -1, 1) : 0;

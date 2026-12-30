@@ -32,6 +32,7 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
 import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
+import { skid } from "./street-physics.mjs";
 import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { dogFor, dogs } from "./walk-dogs.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
@@ -1080,18 +1081,33 @@ function takeTheWheel() {
 // building overhangs and across decks, even outside the traffic network.
 function carBlocked(x, y) {
   if (travelSurfaces.road(x, y)) return false;
-  return !cars.covers(x, y) || walls.inside(x, y) || recovery.open(x, y, false);
+  return walls.inside(x, y);
 }
 function steerCar(dt) {
   if (!ride?.wheel || !carsShown()) return;
   const has = (...keys) => keys.some((k) => held.has(k));
   const w = cars.steer({ gas: has("w", "ArrowUp"), brake: has("s", "ArrowDown"), left: has("a", "ArrowLeft"), right: has("d", "ArrowRight"), boost: has(" ") }, dt, carBlocked);
+  // The traffic data boundary is not a wall. Test open water only at
+  // ground contact, so leaving a high deck gives a fall before recovery.
+  const [x, y] = ride.pose.at;
+  const splash = !w.clearance && recovery.entry(ride.airborne ? null : { x, y }, w, false);
+  ride.airborne = !!w.clearance;
+  if (splash) {
+    const land = recovery.ashore(splash, { x, y });
+    getOut("Car in the water. Back on foot nearby.", false);
+    return stepOut(land ?? [x, y], w.heading, true, !!land);
+  }
   ride.steer = w.steer;
   const mph = Math.round(Math.abs(w.speed) / 1.467);
   const damage = Math.round(100 * Math.max(...Object.values(w.damage)));
   ride.drivingStatus = (w.speed < -.7 ? "R · " : "") + mph + " mph" +
-    (w.offroad ? " · Off road" : "") + (damage ? " · Worst dent " + damage + "%" : "");
-  if (w.bumped) {
+    (w.clearance > 1 ? " · Airborne" : w.offroad ? " · Off road" : "") +
+    (damage ? " · Worst dent " + damage + "%" : "") +
+    (w.suspension ? " · Suspension damage " + Math.ceil(100 * w.suspension) + "%" : "");
+  if (w.landed) {
+    carsUI = 0;
+    notice("Hard landing. Suspension damaged, grip reduced.", 2600);
+  } else if (w.bumped) {
     carsUI = 0;
     if (ride.seat) notice("Impact. Switch to Outside view to see the damage.", 2000);
   }
@@ -1860,9 +1876,9 @@ function landDrone(message, dropOff) {
   if (message) notice(message, 4500);
   dirty = true;
 }
-function stepOut(spot, yaw, link = true) {
+function stepOut(spot, yaw, link = true, offroad = false) {
   pos = nav.nearest(...spot, { dx: Math.sin(yaw), dy: Math.cos(yaw) });
-  foot = null;
+  foot = offroad && !carBlocked(...spot) && !recovery.open(...spot, false) ? [...spot] : null;
   focusB = null;
   selected = -1;
   state.yaw = yaw;
@@ -1879,7 +1895,7 @@ function getOut(message, dropOff = true) {
   if (ride.boat) return stepAshore(message, dropOff);
   if (ride.trip) return endTrip(message, dropOff);
   if (ride.rider) return getOff(message, dropOff);
-  const { pose, yaw } = ride;
+  const { pose, yaw, wheel } = ride;
   ride = null;
   delete document.body.dataset.riding;
   delete document.body.dataset.driving;
@@ -1891,7 +1907,7 @@ function getOut(message, dropOff = true) {
   held.clear();
   carsMoved = true;
   carsUI = lastUI = 0;
-  if (pose && dropOff) stepOut(pose.at, yaw);
+  if (pose && dropOff) stepOut(pose.at, yaw, true, wheel);
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
@@ -4199,7 +4215,7 @@ function followWalker(s) {
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
-    x: s.x, y: s.y, ground: base - sink, h: lift, grip: person.grip, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
+    x: s.x, y: s.y, ground: base - sink, h: riding && motion.feet !== null ? Math.max(lift, motion.feet - base) : lift, grip: person.grip, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
     ...(neighbor ? { travel: trip.pose.travel ?? trip.pose.d, effort: trip.arrived ? 0 : trip.pose.effort ?? 1 } : riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
@@ -4379,20 +4395,79 @@ function moveKaiju(dt) {
 }
 function jumpWalker() {
   if (kaiju) return inkBlast();
-  if (fall) return;
+  if (fall || motion.skid?.delay) return;
   if (motion.x === null) motion = { ...stepMotion(motion, { ...at(), yaw: state.yaw, dt: 0 }) };
   const { x, y } = at();
   motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0));
   motion.arriving = false;
   dirty = true;
 }
+// Resolve free movement after traffic advances, before the camera or water
+// recovery reads the visitor. Keep impulses in motion so changing a location
+// or starting a ride also discards any remaining skid.
+function visitorPhysics(dt) {
+  if (fall || motion.x === null) return;
+  const free = !wardrobe && !state.auto && !meetup?.waiting && !document.body.dataset.racing;
+  if (!free) motion.skid = null;
+  const riding = cycling();
+  if (motion.skid) {
+    const push = skid(motion.skid, dt, motion.feet !== null);
+    if (push.dx || push.dy) roam([push.dx, push.dy], 1);
+    motion.skid = push.delay || Math.hypot(push.vx, push.vy) > .1 ? push : null;
+  }
+  const to = at(), base = standingHeight(to.x, to.y) + (chasing() ? footing.to : 0);
+  const hit = free && carsShown() && cars.contact(motion, to, dt, {
+    bike: riding, yaw: state.yaw, feet: motion.feet ?? base,
+    still: reducedMotion.matches || state.light === "time",
+  });
+  if (hit) {
+    roam([hit.dx, hit.dy], 1);
+    if (riding) bike.speed = Math.min(bike.speed, Math.max(0, hit.vx * Math.sin(state.yaw) + hit.vy * Math.cos(state.yaw)));
+    if (hit.impact > 7) {
+      if (riding) bike.speed = 0;
+      if (riding && hit.impact > 12) setBike(false, false);
+      motion.drive = 0;
+      motion.arriving = false;
+      motion.skid = { vx: hit.vx, vy: hit.vy, delay: Math.min(.85, hit.impact / 48) };
+      if (hit.impact > 12 && motion.feet === null) {
+        motion.feet = base;
+        motion.rise = Math.min(15, hit.impact * .42);
+      }
+      notice(riding && !cycling() ? "Knocked off your bike. Choose Bike to get back on." : "Collision with simulated traffic.", 2300);
+    }
+  }
+  // Continue from the previous support when stepping off a ledge. Ignore
+  // teleports, level switches, and changes to an idle character's footing.
+  const distance = Math.hypot(to.x - motion.x, to.y - motion.y);
+  if (free && motion.feet === null && distance > .01 && distance < 10 && motion.surface > base + .95 && motion.terrain === terrain.enabled) {
+    motion.feet = motion.surface;
+    motion.rise = 0;
+  }
+  motion.surface = base;
+  motion.terrain = terrain.enabled;
+  if (motion.feet !== null) {
+    const speed = 32 * dt - motion.rise;
+    motion = fly(motion, base, dt);
+    if (motion.feet === null) {
+      footing.lift = footing.to;
+      if (free && speed > 22) {
+        if (cycling()) setBike(false, false);
+        motion.drive = 0;
+        motion.skid = { vx: 0, vy: 0, delay: Math.min(1.8, (speed - 18) / 18) };
+        notice("Hard landing. Catch your balance.", 1900);
+      }
+    }
+    dirty = true;
+  }
+}
 function moveWalker(dt) {
   if (kaiju) return moveKaiju(dt);
   if (!onFoot() && !cycling()) {
-    if (motion.drive || motion.feet !== null) motion = createMotion();
+    if (motion.drive || motion.feet !== null || motion.skid) motion = createMotion();
     return;
   }
   if (!dt) return;
+  visitorPhysics(dt);
   const s = at();
   if (cycling()) {
     // The bicycle steers itself (bike.mjs). The camera swings in behind it.
@@ -4403,7 +4478,7 @@ function moveWalker(dt) {
     orbitIdle = orbiting || bike.speed < 1 ? 0 : orbitIdle + dt;
     orbit = Math.atan2(Math.sin(orbit), Math.cos(orbit));
     if (orbit && bike.speed > 1 && orbitIdle > 2.5) orbit = Math.abs(orbit) < 0.002 ? 0 : orbit * Math.exp(-2.6 * dt);
-    motion = { ...stepMotion({ ...motion, steering: true, drive: 0, feet: null, rise: 0, arriving: false }, { ...s, yaw: state.yaw, dt }), heading: state.yaw, arriving: false };
+    motion = { ...stepMotion({ ...motion, steering: true, drive: 0, arriving: false }, { ...s, yaw: state.yaw, dt }), heading: state.yaw, arriving: false };
     if (walker.view !== "third") return;
     walkerDt = dt;
     if (motion.active || swing || cameraSettling || (orbit && bike.speed > 1)) dirty = true;
@@ -4414,11 +4489,6 @@ function moveWalker(dt) {
     const turn = Math.abs(yawAhead) < 0.004 ? yawAhead : yawAhead * (1 - Math.exp(-4.5 * dt));
     state.yaw += turn;
     yawAhead -= turn;
-    dirty = true;
-  }
-  if (motion.feet !== null) {
-    motion = fly(motion, standingHeight(s.x, s.y) + (thirdPerson() ? footing.to : 0), dt);
-    if (motion.feet === null) footing.lift = footing.to;
     dirty = true;
   }
   motion = stepMotion(motion, { ...s, yaw: state.yaw, dt });
@@ -4914,15 +4984,18 @@ function frame() {
     }
   }
   if(localView?.animate(dt))dirty=true;
-  if (fall && (onFoot() || cycling())) {
-    held.clear();
+  if ((fall || motion.skid?.delay) && (onFoot() || cycling())) {
+    if (fall) held.clear();
   } else if (bikeActive() && !meetup?.waiting) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
     if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
     const s = at(),
       prevYaw = state.yaw,
+      [east, north] = terrain.slopeAt(s.x, s.y),
       out = stepBike(bike, {
         held,
+        grade: east * Math.sin(state.yaw) + north * Math.cos(state.yaw),
+        airborne: motion.feet !== null,
         dt,
         yaw: state.yaw,
         x: s.x,

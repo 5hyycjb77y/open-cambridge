@@ -84,9 +84,13 @@ Cars come in six plain shapes with no badges or plates. While the simulation is 
 
 **Drive**, beside Walk and Bike, lists nearby cars by model and destination. Pick one to sit in the driver's seat, or select a car on the street and choose **Ride along**. The car keeps to its own trip. Drag to look around, switch to the outside view, or get out anywhere. You also get out if the car leaves the map or turns into a lot.
 
-**Take the wheel** starts behind the car. Use Driver's seat to switch views. Steer across lanes, reverse, travel against traffic or leave the pavement. Road outlines and lane widths affect grip. A missing street segment won't stop you. The Charles Circuit controls provide gas, brakes and boost, with a 40 mph cruising limit and 60 mph under boost. Building footprints, open water and the edge of the simulation limit off-road travel.
+**Take the wheel** starts behind the car. Use Driver's seat to switch views. Steer across lanes, reverse, travel against traffic or leave the pavement. Road outlines and lane widths affect grip. A missing street segment won't stop you. The Charles Circuit controls provide gas, brakes and boost, with a 40 mph cruising limit and 60 mph under boost. The edge of the traffic dataset no longer blocks the car. You can drive over open ground, including across gaps between mapped roads, and get out there. Building footprints still block the car. Driving into open water returns you to shore on foot.
 
-Impacts can push and spin simulated cars, dent body panels, scrape paint, break lights and crack glass. The meter shows the most damaged panel. Damage is cosmetic and the collision shape stays the same. Struck cars keep their positions and damage until they leave the local simulation or you get out. Decorative parked cars stay fixed.
+Impacts can push and spin simulated cars, dent body panels, scrape paint, break lights and crack glass. The meter shows the most damaged panel. Cars carry their momentum over drops and lose steering and braking in the air. Hard landings dent both ends and damage the suspension, reducing grip for the rest of the drive. The collision shape stays the same. Struck cars keep their positions and damage until they leave the local simulation or you get out. Decorative parked cars stay fixed.
+
+While walking or biking under your own control, you can bump into simulated cars or get knocked sideways by one. Hard collisions can knock you off the bicycle. Choose **Bike** to remount. Hills affect coasting speed and hard falls briefly interrupt movement. Try crossing a busy street around [Central Square](../walk.html?cars=weekday-1050#street=central). Guided walks, commutes and ride-alongs keep their own routes.
+
+These are gameplay approximations. The simulation uses the Walk ground and bridge heights, rectangular vehicle bodies and estimated grip, braking and impact response. It does not model real injury, crash risk or vehicle safety. Walking and cycling collisions move the visitor, while the heavier car continues its simulated trip.
 
 ## Where the estimate is weakest
 

@@ -3,6 +3,7 @@
 // a fixed course, so this file adds what open streets need: heading, reverse, terrain and collisions.
 // Positions are local feet, headings clockwise from north in radians.
 import { advance, newRace } from "./circuit-race.mjs";
+import { startHeight, rollHeight } from "./street-physics.mjs";
 import { collide, move, undamaged } from "./car-contact.mjs";
 
 const CRUISE = 40 * 1.467, FAST = 60 * 1.467; // ft/s, 40 mph, or 60 with boost, so the city can load ahead of the car
@@ -91,7 +92,7 @@ function accelerate(car, input, dt, road, paved, blocked) {
   const previous = me.speed;
   advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
   // Bleed off overspeed smoothly when leaving pavement or releasing boost.
-  const grip = car.offroad ? .67 : 1;
+  const grip = (car.offroad ? .67 : 1) * (1 - .28 * (car.suspension ?? 0));
   const top = (car.race.boost ? FAST : CRUISE) * grip;
   me.speed = min(me.speed, max(top, previous - 35 * dt));
   me.offset = me.side = 0;
@@ -119,19 +120,29 @@ function coast(o, dt, blocked) {
 
 // Others are {x,y,heading,size,speed,kind}. Only a collision transfers
 // control of scripted traffic to the solver, marked by loose = true.
-export function drive(car, input, seconds, road, others = [], paved = null, blocked = null) {
+export function drive(car, input, seconds, road, others = [], paved = null, blocked = null, height = null) {
   car.bumped = false;
   if (!Number.isFinite(seconds) || seconds <= 0) return car;
   const steps = Math.ceil(seconds * 60), dt = seconds / steps;
   const bodies = [car, ...others];
+  if (height) for (const o of bodies) startHeight(o, height(o.x, o.y));
   for (const o of others) if (!o.loose) {
     o.vx = sin(o.heading) * (o.speed ?? 0);
     o.vy = cos(o.heading) * (o.speed ?? 0);
     o.spin = 0;
   }
   for (let n = 0; n < steps; n++) {
-    accelerate(car, input, dt, road, paved, blocked);
-    for (const o of others) if (o.loose) coast(o, dt, blocked);
+    if (car.clearance) {
+      // No grip or braking while airborne. The chassis can still spin.
+      move(car, dt, car.spin * dt, blocked);
+      car.hit = max(0, car.hit - dt);
+    } else accelerate(car, input, dt, road, paved, blocked);
+    if (height) rollHeight(car, height(car.x, car.y), dt);
+    for (const o of others) if (o.loose) {
+      if (o.clearance) move(o, dt, o.spin * dt, blocked);
+      else coast(o, dt, blocked);
+      if (height) rollHeight(o, height(o.x, o.y), dt);
+    }
     // A second pass settles contacts in a chain, including a car pushed
     // against a wall. Pairs still under traffic control don't interact here.
     for (let pass = 0; pass < 2; pass++) for (let i = 0; i < bodies.length; i++) {
