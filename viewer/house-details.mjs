@@ -59,6 +59,9 @@ const stairGrades = [
   ...bellis,
   // 13 Jay. The center of the low door stone sits over the paved court.
   [4675, "a2cce8e31d32", [[519.379, -4949.911, .915]], pathHeight],
+  // Anchor 59 Montgomery at the seven photographed risers. The garden
+  // stair meets the higher Illustrated lawn separately in walk_details.py.
+  [18049, "f3145c0a3e05", [[-5651.232, 6256.817, -.095]], pathHeight],
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -100,6 +103,20 @@ function bellisApproach(eyeX, eyeY, targetX, targetY, ...pavers) {
 }
 
 const approaches = new Map([
+  // The street gable at 55 hides 59. Keep the view inside the shared
+  // drive. The short pavement at the foot of the side stair continues
+  // from its surveyed edge to the curb in the court photo.
+  [18049, {
+    onCourt: streets => streets.drives?.[8311]?.[0]?.join() ===
+      "-56524,62471,-56498,62472,-56494,62380,-56633,62372,-56633,62186,-56838,62180,-56840,62323,-56854,62323,-56854,62364,-57250,62357,-57253,62455,-56894,62454,-56874,62463,-56864,62479,-56874,62833,-56527,62840",
+    view: [-5679.497, 6244.945, -5645.825, 6257.782, -5740.341, 6238.213],
+    axis: [.99966, .02631],
+    asphalt: true,
+    pavers: [
+      [[-5652.475,6256.30], [-5649.284,6256.38], [-5649.338,6258.52],
+        [-5651.465,6258.46], [-5652.495,6260.00]],
+    ],
+  }],
   // 13 Jay faces the back of 15. The 2023 photo looks along drive 676.
   // Carry its west edge to the court in the 2021, 2023 and 2026 flights.
   // The south edge under the shrubs is an estimate.
@@ -193,6 +210,9 @@ export function measuredApproach(b, homes) {
   const row = b[4], study = approachFor(b);
   if (!study) return;
   if (homes.paving.add(b, null, null, study) === false) return;
+  // A round shrub obscures most of the north basement sash at 59.
+  if (row === 18049) homes.shrubs.push(
+    [-5651.474,-6262.95,4.02,3.78], [-5651.382,-6260.231,1.24,1.06]);
   // The small tree in the driveway photo hides the south bay. The
   // lower clusters follow the 2021 vegetation returns beside the drive.
   if (row === 4675) homes.shrubs.push(
