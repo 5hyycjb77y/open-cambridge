@@ -123,19 +123,20 @@ test("Thorndike and Gore entrances line up with the gaps, Trowbridge keeps both 
   assert.equal(gate(20016, "FENCE", path(20016)), undefined);
 });
 
-test("33 Hancock keeps both painted courses in its clapboard batch", () => {
-  const bytes = readFileSync(new URL("walk/house-details/5079.bin", root));
+function drawPack(row, record = index.rows[row], extras = []) {
+  const bytes = readFileSync(new URL(`walk/house-details/${row}.bin`, root));
   const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  const lists = {};
+  const surfaces = Object.fromEntries(["wall", "paint", "brick", "roof", ...extras].map(k =>
+    [k, { batch: { mat: { uuid: k }, extend(list) { lists[k] = list; } }, tint: [1, 1, 1] }]));
+  const detail = readDetail(data, record);
+  drawDetail(detail, row, { surfaces, linear: hex => new Color(hex).toArray(), pane() {} });
+  return lists;
+}
+
+test("33 Hancock keeps both painted courses in its clapboard batch", () => {
   const entry = index.rows[5079];
-  const draw = record => {
-    const lists = {};
-    const surfaces = Object.fromEntries(["wall", "paint", "brick", "roof"].map(k =>
-      [k, { batch: { mat: { uuid: k }, extend(list) { lists[k] = list; } }, tint: [1, 1, 1] }]));
-    const detail = readDetail(data, record);
-    drawDetail(detail, 5079, { surfaces, linear: hex => new Color(hex).toArray(), pane() {} });
-    return lists;
-  };
-  const { wall, paint } = draw(entry);
+  const { wall, paint } = drawPack(5079);
   const colors = ["#a59a90", "#bcc2bc"].map(hex => new Color(hex).toArray());
   const heights = [[], []];
   for (let i = 0; i < wall.xyz.length; i += 3) {
@@ -147,9 +148,43 @@ test("33 Hancock keeps both painted courses in its clapboard batch", () => {
   assert.ok(Math.abs(Math.max(...heights[0]) - 11.4) < .01);
   assert.ok(Math.abs(Math.min(...heights[1]) - 11.4) < .01);
   for (const stale of [{ id: "different house" }, { file: "5079.bin?v=other" }]) {
-    const fallback = draw({ ...entry, ...stale });
+    const fallback = drawPack(5079, { ...entry, ...stale });
     assert.equal(wall.xyz.length - fallback.wall.xyz.length, 3 * (heights[0].length + heights[1].length));
     assert.equal(fallback.paint.xyz.length - paint.xyz.length, wall.xyz.length - fallback.wall.xyz.length);
+  }
+});
+
+test("secondary siding keeps the measured colors and changes courses at the recorded heights", () => {
+  const extras = ["boards", "cedar", "scallop"];
+  for (const [row, bands] of [
+    [5029, [["brick", "#70403a", -2.275, 1.5], ["cedar", "#8a908b", 1.5, 4.6], ["boards", "#8b7d74", 4.6, 34.295]]],
+    [5561, [["boards", "#7f8766", 4.1, 13.6]]],
+    [6140, [["scallop", "#adb091", 25.4, 32.6]]],
+    [6527, [["cedar", "#c49f75", 3.1, 26.68]]],
+  ]) {
+    const entry = index.rows[row];
+    const drawn = drawPack(row, entry, extras);
+    let moved = 0;
+    for (const [kind, hex, low, high] of bands) {
+      const { xyz, cols, uv } = drawn[kind];
+      const color = new Color(hex).toArray(), heights = [];
+      assert.ok(uv.every(Number.isFinite) && uv.length * 3 === xyz.length * 2);
+      for (let i = 0; i < xyz.length; i += 3) {
+        const z = xyz[i + 1], shade = kind === "brick" ? 1 : wallTone(z);
+        if (color.every((v, j) => Math.abs(cols[i + j] - v * shade) < 1e-6)) heights.push(z);
+      }
+      assert.ok(Math.abs(Math.min(...heights) - low) < .01, `${row} ${kind} base`);
+      assert.ok(Math.abs(Math.max(...heights) - high) < .01, `${row} ${kind} top`);
+      moved += heights.length * 3;
+    }
+    const size = lists => Object.values(lists).reduce((n, { xyz }) => n + xyz.length, 0);
+    for (const stale of [{ id: "other" }, { file: row + ".bin?v=new" }]) {
+      const fallback = drawPack(row, { ...entry, ...stale }, extras);
+      assert.equal(size(drawn), size(fallback));
+      assert.equal(fallback.paint.xyz.length - drawn.paint.xyz.length, moved);
+      for (const key of extras) assert.equal(fallback[key], undefined);
+    }
+    assert.equal(size(drawPack(row)), size(drawn));
   }
 });
 

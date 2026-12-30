@@ -517,6 +517,10 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         brick: { batch: batch(mats.brick.mat), tint: paintOver(look.brick, mats.brick.mat).toArray() },
         paint: { batch: batch(neutral) },
       };
+      if (finished.materials?.has("boards")) surfaces.boards = { batch: batch(mats.boards.mat) };
+      if (finished.materials?.has("cedar")) surfaces.cedar = { batch: batch(cedarShingles()) };
+      if (finished.materials?.has("scallop") && homes?.fishScaleShingles)
+        surfaces.scallop = { batch: batch(homes.fishScaleShingles()) };
       const dark = paint("#374754").toArray();
       (group.userData.measuredHouses ??= new Set()).add(row);
       view.windows = yield* drawDetailSteps(finished, row, {
