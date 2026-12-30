@@ -81,3 +81,38 @@ export function fitCivicCrowns(inventory, shapes, yards, points) {
     }
   }
 }
+
+// The two Central Square lindens flank the same sidewalk structure.
+// Only the lower drawing changes. Keep both City records, their roots,
+// the original measured heights and the unobstructed crown sectors.
+export function squareLindens(inventory, shapes) {
+  if (!current || inventory?.sha256 !== "0cfbbc322cefc060990d77c5947163be7d0ecd800b48795983d8e5ea664c8ba8")
+    return shapes;
+  const fitted = new Map();
+  function fit(i, record, row, near, draw) {
+    const tree = shapes(i);
+    if (
+      inventory.records?.[i]?.join() === record &&
+      tree?.scientific === "Tilia americana" &&
+      tree.seed === inventory.records[i][5] &&
+      tree.row?.join() === row &&
+      tree.near?.join() === near
+    )
+      fitted.set(i, { ...tree, ...draw(tree), variant: "central-square" });
+  }
+  // The southern tree has a diameter-based estimate. Cap the
+  // northeast and north reaches at seven and eight feet.
+  fit(7078, "20939,-45418,9.9,11,10688,9860", "99,28,19", "19,19,19,19,19,16,19,19,0,0,0,0,0,29,29,0", (t) => ({
+    near: [19, 14, 16, ...t.near.slice(3)],
+  }));
+  // On the north side the nine-foot layer coincides with the roof.
+  // The returns towards the roof resume above twelve feet.
+  fit(
+    7079,
+    "21073,-45228,10.1,11,10689,9861",
+    "101,26,9,21,19,15,14,11,19,20,26,16,20,15,15,20,17",
+    undefined,
+    (t) => ({ row: [101, 26, 13, ...t.row.slice(3)] }),
+  );
+  return fitted.size ? (i) => fitted.get(i) ?? shapes(i) : shapes;
+}

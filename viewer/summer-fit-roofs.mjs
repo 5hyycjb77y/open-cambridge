@@ -81,15 +81,19 @@ const table={};
 for (const b of missing) {
   const d=districtStudy(b), front=studyFor(b);
   const custom=!!(d || front || b[9]);
-  const sourcePeak=d?.height || front?.[3] || b[1] || b.business?.peak || residentialHeight(b);
+  const ordinary=front?.[3] || b[1] || b.business?.peak || residentialHeight(b);
   const sample=features(b);
   const analogs=neighbors(sample,known);
-  const peak=sourcePeak || analogs.map(k=>k.h).sort((a,b)=>a-b)[4];
+  const estimate=ordinary || analogs.map(k=>k.h).sort((a,b)=>a-b)[4];
+  const peak=d?.height || estimate;
   const score=vote(analogs);
   const form=b[8]?.[0], cover=b[8]?.[1];
   const pitch=form || (["gravel","membrane","rolled"].includes(cover) ? "flat" :
-    score>=6 && peak<66 ? "gable" : "flat");
+    score>=6 && estimate<66 ? "gable" : "flat");
   table[b[4]]=[b[0],b[1],peak,custom?"study":pitch,score];
+  // A district drawing may replace an unmeasured roof. Keep the ordinary
+  // fit for the same footprint when the drawing is switched off.
+  if (d?.keepSummerRoof) table[b[4]].push([estimate,pitch]);
 }
 console.log({known:known.length, trials,hits,positive,missing:missing.length});
 const output="{\n"+Object.entries(table).map(([k,v])=>"  "+JSON.stringify(k)+": "+JSON.stringify(v)).join(",\n")+"\n}\n";

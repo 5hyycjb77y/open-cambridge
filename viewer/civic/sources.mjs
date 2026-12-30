@@ -252,4 +252,15 @@ export const sources = {
     "City photograph · Charlestown Avenue",
     "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/55/52.jpg",
   ],
+  2844: ["West Cambridge yard · WorldwideRailfan, 1:41", "https://www.youtube.com/watch?v=6poPgs86c44&t=101s"],
+  1037: [
+    "Harvard Square · Cambridge Public Works",
+    "https://www.cambridgema.gov/departments/publicworks/cityprojects/2014/harvardsquaretoilet2014",
+    "1499 Massachusetts Ave",
+  ],
+  18011: [
+    "Central Square · City of Cambridge, 2018",
+    "https://www.youtube.com/watch?v=x0eDwlamrdQ",
+    "668 Massachusetts Ave",
+  ],
 };

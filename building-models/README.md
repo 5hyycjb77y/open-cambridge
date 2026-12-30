@@ -52,13 +52,23 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 | Pass, or the reasons a person or stronger model should look | `gate.py` | no |
 | Offline viewer and shareable record | `pack.py` | no |
 
-`batch.py` runs these for many buildings. `section.py`, `crop.py` and `probe.py` answer one question at a time: a slice through the laser, a zoomed photo with a pixel grid, and a pixel turned into feet.
+`model.py` runs these steps in one process through `render.py`, which vectorizes `look.raster`, `check.top` and `solve.project`, caches rendered views across steps, and caches `solve.camera` solutions in `work/<row>/cameras.json` with bit-identical output. `rebuild.py` regenerates GLB files directly from saved records created with `model.py save --with-build` (no photo, lidar file or work folder needed) and stops if the bounding box or material areas drift.
+
+`batch.py` runs these for many buildings. Additional single-question helpers all take a work folder `building-models/work/<row>`:
+
+- `section.py`, `crop.py`, `probe.py`: quick laser slice, gridded photo crop, and single-pixel back-projection.
+- `laser.py`: `box` (planes, levels and wall lines in a box or around a named part), `draw` (`laser.png` plan/front/side plot), and `score` (per-surface lidar report).
+- `low_roofs.py`: finds flat patches among non-building lidar classes (porch, bay and ell roofs often mislabeled as vegetation).
+- `photo.py`: `zoom` (up to six regions or named parts with model edges), `feet`, `wall` (projecting an opening onto any wall, including angled faces), `pixel`, and `marks` (leave-one-out camera refit).
+- `part.py`: inspects and edits `DIR/reading.json` (`list`, `show`, `set`, `add`, `drop`, `put`, `cut`).
+- `backs.py`: sanity-checks unphotographed walls, rear doors, decks, railings, steps and neighbor overlaps.
+- `review.py`: builds a combined `review.png` contact sheet and prints a one-page summary.
 
 ## How the geometry is decided
 
 - **Walls and roofs** come from the footprint and laser. Each wing gets the simplest of six roof shapes that fits.
-- **The camera** comes from roof corners marked in the photo. If they do not fit, the solver tries the neighboring corner names.
-- **Windows** are measured from their pixels on the wall that is really there. One that misses its wall is left out and listed.
+- **The camera** starts from roof corners marked in the photo (with automatic neighbor-corner renaming when they disagree), using class-2 lidar points in the street corridor as the default ground prior. `solve.py` then refines the pose (and optional bounded radial distortion `k1`, stored as an 8th entry `cam[7]`) at full photo resolution against oriented photo gradients on visible 3D wireframe edges of the coarse building shell, keeping the refinement only when it improves the outline-plus-wireframe objective. Set `ALIGN_MODE=baseline` to disable these alignment stages and run the plain pinhole solver.
+- **Windows** are measured from their pixels on the wall that is really there, then locally snapped onto oriented photo gradients with coherence, polarity, continuation (pole/clapboard), shutter, railing and overlap guards. One that misses its wall is left out and listed. Snapped pixel boxes are saved in `solved.json` (`snapped_px`) without mutating `spec.json`, and `gate.py` scores them using the same `rank` and 0.60 threshold (falling back to projected 3D perspective sides at 0.65 when a tilted photo or steep wall fails upright boxes).
 - **Walls no photo shows** get plain windows, always marked as guesses.
 
 `gate.py` flags readings for review when the corners, outline or openings miss the photo, or the median roof error exceeds half a foot. These are screening rules. The roof must also cover at least 90% of sampled lidar returns so a small well-fitted part cannot pass for a whole roof. This coverage threshold is a project choice. Review `compare.png` for omissions such as a missing dormer even if the gate passes.
@@ -106,7 +116,7 @@ Photos, laser points and built models stay in `work/`, which Git ignores. The as
 - Owner names and mailing addresses are never requested from the open data table or saved from the page.
 - Every part of a model says where it came from: `laser`, `photo`, `record`, `reported` or `guess`. Walls nobody has seen are guesses, and the viewer's **Show sources** button colors them.
 
-The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py`.
+The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py` and `.venv/bin/python building-models/test_render.py`.
 
 ## Show the models in Walk
 
