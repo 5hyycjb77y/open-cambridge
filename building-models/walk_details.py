@@ -323,7 +323,7 @@ def fit_flight(vertices, landing, measured, lawn):
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
     if key == DANA_STEPS:
-        # 43–45 Dana. The walk rises .54 ft across the three posts in
+        # 45–47 Dana. The walk rises .54 ft across the three posts in
         # photo 10867. Carry the crossfall through the bottom tread and
         # taper it to zero at the level porch. Both side porches have
         # that same landing height, but the lawns differ by 1.64 ft.
