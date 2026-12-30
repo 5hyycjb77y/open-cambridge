@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PerspectiveCamera, Vector3 } from "three";
-import { frameResponse, frameRide, rideHeading, riding } from "./ride-camera.js";
+import { frameResponse, frameRide, rideHeading, riding, setRiderView } from "./ride-camera.js";
 
 test("an actual vehicle, trip and route are all required", () => {
   const target = { vehicleId: "bus", tripId: "trip", route: "70" };
@@ -18,6 +18,20 @@ test("a ride eases across north by the shorter turn", () => {
   assert.equal(rideHeading(null, 1.2, 0), 1.2);
   const yaw = rideHeading(-Math.PI + 0.1, Math.PI - 0.1, 0.1);
   assert.ok(yaw < -Math.PI + 0.1 && yaw > -Math.PI - 0.1);
+});
+
+test("each bike ride starts behind the rider and can switch views without losing zoom", () => {
+  const camera = new PerspectiveCamera(), ride = { zoom: 1.2 };
+  camera.setViewOffset(800, 600, 45, 20, 800, 600);
+  setRiderView(camera, ride);
+  assert.deepEqual(ride, { seat: false, orbit: 0, elevation: 0, zoom: 1.2 });
+  assert.equal(camera.view.enabled, false);
+  ride.orbit = 1;
+  ride.elevation = 0.4;
+  setRiderView(camera, ride, !ride.seat);
+  assert.deepEqual(ride, { seat: true, orbit: 0, elevation: 0, zoom: 1.2 });
+  setRiderView(camera, ride, !ride.seat);
+  assert.equal(ride.seat, false);
 });
 
 test("camera frames the drawn center in the visible canvas for bus, elevated and underground rides", () => {

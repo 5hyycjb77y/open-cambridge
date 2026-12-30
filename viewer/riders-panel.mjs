@@ -180,6 +180,12 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
   $("riderNow").onclick = () => { setTime(cambridgeTime(new Date()), false); save("1"); };
   $("ridersOff").onclick = () => { $("riders").checked = false; show(false); };
   $("riderRide").onclick = () => getOn(bikes.chosen);
+  // On a phone, the trip details stay folded during a ride until asked for.
+  function unfold(open) {
+    $("riderPanel").classList.toggle("open", open);
+    $("riderMore").setAttribute("aria-expanded", String(open));
+  }
+  $("riderMore").onclick = () => unfold(!$("riderPanel").classList.contains("open"));
   $("riderClear").onclick = () => { bikes.choose(null); moved = true; told = 0; };
 
   return {
@@ -196,6 +202,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
       if (o && !shown()) return false;
       if (!bikes) return false;
       bikes.board(o);
+      unfold(false);
       if (!o) bikes.choose(null);
       listed = -Infinity;
       told = 0;
