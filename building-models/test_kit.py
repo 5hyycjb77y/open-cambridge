@@ -1582,6 +1582,88 @@ class Kit(unittest.TestCase):
             self.assertGreater(arch[:, 2].max(), 14.2)
             self.assertGreater(arch[np.abs(span) < .4, 2].min(), 13.93)
 
+    def test_the_429_franklin_rail_stops_at_the_two_newels(self):
+        import walk_details as w
+
+        site = (5000, "558-1", "e0870f626974")
+        self.assertTrue(w.omit_entry_part(site, "entry rail 1.2"))
+        self.assertFalse(w.omit_entry_part(site, "entry rail 1.3"))
+        self.assertFalse(w.omit_entry_part((5000, site[1], "other"), "entry rail 1.2"))
+        span = np.array([[-17.75, -3.7, .515], [-14.7, 4.6, 1.905]])
+        points, _ = w.paired_entry(site, "entry steps", span, None)
+        np.testing.assert_allclose(points[:, 1], [-2.72, 1.8])
+        np.testing.assert_array_equal(points[:, [0, 2]], span[:, [0, 2]])
+        # Headroom over the porch and above the first tread.
+        wood = list(w.paired_woodwork(site))
+        empty = build.box(-18, -12.1, -2.19, 1.27, 2.61, 9.35)
+        self.assertTrue(all((part ^ empty).is_empty() for paint, part in wood))
+        for y in (-2.49, 1.57):
+            post = build.box(-14.76, -14.67, y-.06, y+.06, 2.7, 5.7)
+            self.assertTrue(any((piece ^ post).volume() > .03 for paint, piece in wood))
+
+    def test_harvard_crossfall_stops_at_the_porch(self):
+        import walk_details as w
+
+        site = (5931, "453-1", "218885dcac99")
+        points = np.array([[x, y, z] for x, z in [(-31.9, .394), (-28.9, 2.1)] for y in (-5.2, 3.9)])
+        v, _ = w.paired_entry(site, "front steps", points, None)
+        np.testing.assert_allclose(v[:, 2], [.259, .529, 2.1, 2.1], atol=.001)
+        self.assertIs(w.paired_entry(site, "landing", points, None)[0], points)
+        self.assertIs(w.paired_entry((5931, site[1], "other"), "front steps", points, None)[0], points)
+        pane = np.array([[-25.1, -2, 2.1], [-24.88, .9, 8.6]])
+        cut, _ = w.rounded_lights(site, "front door", pane, None)
+        self.assertEqual(len(np.unique(cut[:, 2])), 4)
+        self.assertTrue(np.allclose(np.unique(cut[:, 2]), [2.1, 5.09, 7.717, 8.6]))
+
+    def test_hamlin_and_eighth_storm_lights_stay_inside_their_glass(self):
+        import walk_details as w
+
+        for site, name, axis, corners, count in [
+            ((5352, "491-9", "66e7584118ea"), "back B door 1", 0, [[13.88, 5.33, 3.53], [14.1, 8.77, 10.81]], 1),
+            ((5658, "472-8", "36cfdcdd88ce"), "entry door", 1, [[-6.92, 8.38, 3.45], [-3.79, 8.6, 9.7]], 2),
+        ]:
+            leaf = np.array(corners)
+            points, faces = w.rounded_lights(site, name, leaf, None)
+            np.testing.assert_allclose([points.min(0), points.max(0)], leaf, atol=.00001)
+            inner = points[(points[:, 2] > leaf[0, 2]+.01) & (points[:, 2] < leaf[1, 2]-.01)]
+            self.assertGreater(len(inner), 50)
+            self.assertGreater(inner[:, 1-axis].min(), leaf[0, 1-axis]+.4)
+            self.assertLess(inner[:, 1-axis].max(), leaf[1, 1-axis]-.4)
+            self.assertLess(inner[:, 2].max(), leaf[1, 2]-.4)
+            self.assertEqual(len(points) - len(faces)//2, 2 - 2 * count)
+            self.assertIs(w.rounded_lights((site[0], "other", site[2]), name, leaf, None)[0], leaf)
+
+    def test_the_hamlin_rail_keeps_the_whole_stair_open(self):
+        import walk_details as w
+
+        rail = [m for color, m in w.paired_woodwork(w.HAMLIN_SCREEN) if color == "#302f32"]
+        self.assertGreater(len(rail), 4)
+        passage = build.box(14.6, 21.2, 4.96, 9.14, 1., 10.23)
+        self.assertTrue(all((part ^ passage).is_empty() for part in rail))
+        for y in (4.834, 9.266):
+            post = build.box(20.74, 20.79, y-.02, y+.02, .96, 1.01)
+            self.assertTrue(any((m ^ post).volume() > .00005 for m in rail))
+        self.assertFalse(list(w.paired_woodwork((*w.HAMLIN_SCREEN[:2], "other"))))
+
+    def test_solid_leaves_drop_only_their_backing_panes(self):
+        import walk_details as w
+
+        for site, name in [
+            ((4226, "689-8", "c6234b72ba90"), "front door"),
+            *(((5735, "467-5", "dd0602ebd751"), f"unit {n} door") for n in range(1, 5)),
+        ]:
+            self.assertTrue(w.omit_entry_part(site, name + " glass"))
+            self.assertFalse(w.omit_entry_part(site, name + " casing"))
+            self.assertFalse(w.omit_entry_part(site, "front window glass"))
+            corners = np.array([[-11, 1., .1], [-10.78, 4., 7.]])
+            v, f = w.paired_entry(site, name, corners, None)
+            self.assertEqual(len(f), 12)
+            np.testing.assert_allclose([v.min(0), v.max(0)], corners)
+            for wrong in [(site[0]+1, *site[1:]), (site[0], "other", site[2]), (*site[:2], "other")]:
+                self.assertFalse(w.omit_entry_part(wrong, name + " glass"))
+                self.assertIs(w.paired_entry(wrong, name, corners, None)[0], corners)
+                self.assertFalse(list(w.paired_woodwork(wrong)))
+
     def test_pleasant_place_screen_reveals_only_the_existing_pane(self):
         import walk_details as w
 
@@ -2211,7 +2293,8 @@ class Kit(unittest.TestCase):
                     np.testing.assert_allclose(fitted, [drawn[-1], drawn[-1] + [0, 0, 3.2]])
                 for name in ("front steps", "entry steps left", "deck long guard", "rear 1 2 landing rail"):
                     self.assertIs(garden_grade(flights, name, edges), edges)
-        self.assertEqual(sorted(checked), [4354, 4642, 4934, 5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 6367, 6367, 6945, 8192])
+        self.assertEqual(sorted(checked), [4226, 4354, 4642, 4934, 5312, 5420, 5555, 5555, 5555,
+                                           5735, 5735, 5735, 5777, 5777, 5777, 6367, 6367, 6945, 8192])
 
     def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
         from walk_details import laurel_grade
