@@ -45,7 +45,7 @@ const yellow = 0xdcc078,
 export const floor = 22.26;
 const eave = 33.54,
   under = 31.7,
-  dock = 11.7;
+  sill = 11.7;
 export const outline = [
   [0.4, 0], [98.7, 0], [98.7, -18.7], [120.1, -18.7], [120.1, -58.8], [98.7, -58.8],
   [98.7, -71.2], [0.4, -71.2], [0.4, -58.6], [-21.2, -58.6], [-21.2, -18.7], [0.4, -18.7],
@@ -175,10 +175,10 @@ function wall(f, p, [x, z, t, w, kind]) {
     for (const k of [-1, 1]) sash(f, q, mid + k * 34.5, floor + 3.1, 12, 5.4, 3);
     for (let i = 0; i < 5; i++) {
       const s = mid + (i - 2) * 17.4;
-      q.box(s, dock, 0.1, 14.6, 9.4, 0.3, white);
-      q.box(s, dock, 0.24, 13.6, 8.9, 0.2, red);
-      q.glass(s, dock + 5.4, 0.36, 12.8, 2.6);
-      if (near(f)) for (let y = 1.6; y < 5.4; y += 1.6) q.box(s, dock + y, 0.35, 13.5, 0.1, 0.06, 0x54161d);
+      q.box(s, sill, 0.1, 14.6, 9.4, 0.3, white);
+      q.box(s, sill, 0.24, 13.6, 8.9, 0.2, red);
+      q.glass(s, sill + 5.4, 0.36, 12.8, 2.6);
+      if (near(f)) for (let y = 1.6; y < 5.4; y += 1.6) q.box(s, sill + y, 0.35, 13.5, 0.1, 0.06, 0x54161d);
     }
   }
 }
@@ -448,17 +448,54 @@ function plaza(f, p) {
 function riverside(f, p) {
   p.box(49.9, floor - 0.7, -72.9, 51.8, 0.7, 4.4, 0xd4d5d0);
   railing(f, p, [75.6, -74.8], [24.1, -74.8], floor, white);
-  for (const x of [24.4, 41.5, 58.4, 75.4]) p.box(x, dock, -74.2, 1, under - dock + 0.4, 1, white);
-  const slab = (x, z, w, d, y = dock, tone = deckwood) => {
-    p.box(x, y - 0.8, z, w, 0.8, d, tone);
-    if (near(f)) for (let a = 1; a < d; a += 1.1) p.box(x, y - 0.02, z - d / 2 + a, w, 0.03, 0.09, 0x6d6357);
+  for (const x of [24.4, 41.5, 58.4, 75.4]) p.box(x, sill, -74.2, 1, under - sill + 0.4, 1, white);
+
+  // The water lattice is level out here. Sample it beyond the fitted bank
+  // and use the same offset as the river drawn in this block.
+  const water = f.rise(66, -116) - (f.waterOffset ?? 4.5);
+  const boards = water + 1.05, hinge = boards + Math.min(1, (sill - boards) / 4);
+  const panels = [];
+  // Distances a and b run toward the river (-z), or out along a finger (+x).
+  // Rotate about the top of each board so the ends meet at either water level.
+  function panel(x, width, a, b, high, low, color = deckwood, finger = false) {
+    const mid = (a + b) / 2, tilt = Math.atan2(low - high, b - a);
+    const thickness = high === boards ? 1.3 : 0.7;
+    const center = mid + Math.sin(tilt) * thickness / 2;
+    const bottom = (high + low - thickness * (1 + Math.cos(tilt))) / 2;
+    p.box(finger ? center : x, bottom, finger ? -x : -center, Math.hypot(b - a, low - high),
+      thickness, width, color, tilt, finger ? 0 : W);
+    const level = (d) => high + (low - high) * ((d - a) / (b - a));
+    panels.push({ x, width, a, b, finger, level });
+    if (near(f) && color !== steel) for (let d = a + 1; d < b; d += 1.1) {
+      p.box(finger ? d : x, level(d) - 0.02, finger ? -x : -d,
+        finger ? 0.09 : width, 0.04, finger ? width : 0.09, 0x6d6357);
+    }
+  }
+  // Keep the five boat bays and white balcony posts on the high landing.
+  panel(52, 136, 67, 79, sill, sill);
+  panel(52, 136, 79, 99, sill, hinge);
+  panel(52, 136, 99, 103, hinge, hinge);
+  panel(66, 91, 103, 106.6, hinge, boards, steel);
+  // BU's shell lies at -127.5. Leave 2.9 ft to its center for the shove off.
+  panel(66, 91, 106.6, 124.6, boards, boards, 0x9a8f80);
+  for (const [d, end, top] of [[77, 146, sill], [101, 126, hinge]]) {
+    panel(d, 3.4, 120, end, top, boards, steel, true);
+    panel(d, 3.4, end, 170, boards, boards, deckwood, true);
+  }
+  for (const [d, top] of [[78, sill], [101, hinge]]) {
+    p.box(52, top - 1.3, -d, 136, 0.65, 1.4, 0x5a5348);
+    if (top > water) for (let x = -14; x <= 118; x += 16.5) p.column(x, water - 1.5, -d, 1, top - water + 0.3, 0x5a5348);
+  }
+
+  // Below the bank's interpolated height, the boards themselves determine
+  // footing. Keep water between the fingers and beyond the outer edge open.
+  f.dockLevel = (x, z) => {
+    for (const panel of panels) {
+      const d = panel.finger ? x : -z, across = panel.finger ? -z : x;
+      if (d >= panel.a && d <= panel.b && Math.abs(across - panel.x) <= panel.width / 2) return panel.level(d);
+    }
+    return null;
   };
-  slab(52, -87, 136, 40);
-  slab(66, -121, 91, 18, dock - 0.9, 0x9a8f80);
-  p.box(66, dock - 0.7, -108.4, 91, 0.3, 7, 0xb3b6b4, 0, 0);
-  slab(145, -77, 50, 3.4, dock - 0.9);
-  slab(145, -101, 50, 3.4, dock - 0.9);
-  for (let x = -14; x <= 118; x += 16.5) p.column(x, dock - 9, -106.4, 1, 9, 0x5a5348);
 }
 
 // The green river railing continues west from the plaza. A plain white
