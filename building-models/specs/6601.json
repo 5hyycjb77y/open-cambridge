@@ -14,7 +14,7 @@
   "x_axis_deg": -27.627651274523238,
   "z0_navd88_ft": 11.843808333333378
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,11 +70,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "commit": "578470ea64b78258c908c9c09d4e8c6b083bbb1b",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-29",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -87,6 +87,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -110,14 +122,14 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1327,
+   "model_sqft": 1462,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 30,
-   "photo": 53,
-   "guess": 125
+   "photo": 109,
+   "guess": 209
   }
  },
  "gate": {
@@ -127,39 +139,48 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    0.9404390533984243,
-    -0.8004857201496679,
-    1.252518570444971,
-    -58.87986335475274,
-    -6.180376972862958,
-    7.265682377905644,
-    1403.9497414756515
+    0.9469805169370359,
+    -0.8024912324686821,
+    1.2499718929773642,
+    -58.35735429113191,
+    -6.1644947693949215,
+    7.682372811237155,
+    1370.0793004764012,
+    -0.01162699920881742
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 5.0796580278730366,
-   "renamed": {}
+   "median_px": 4.727456728843655,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.673,
+    "outline_after": 0.695,
+    "wire_before": 0.525,
+    "wire_after": 0.547,
+    "matched_edges": 843,
+    "edge_median_px": 5.65,
+    "mark_median_before": 5.08,
+    "mark_median_after": 4.73
+   }
   }
  },
  "spec": {
-  "title": "104A Inman St",
+  "title": "104-A Inman St",
   "notes": [
    "Match: the lot holds one building. The photo shows a three-story flat-roofed house with a wide canted bay on the right half of the front and a porch on the left. The City outline has the same bay in the same place. The laser finds a flat roof at 36.5 ft and a low roof at 13.5 ft where the porch is.",
    "The photo is stamped 07/11/2017.",
    "The camera was solved from one laser eave corner of this house, three wall edges of its bay and two laser eave corners of the house next door on the right. The ledge over the ground floor and the porch roof edge were not used and land at 14 and 13.8 ft, against 13.6 ft in the laser for the porch.",
-   "The low porch roof is filed as vegetation in the laser. It was found by its flat, even returns."
+   "The low porch roof is filed as vegetation in the laser. It was found by its flat, even returns.",
+   "The 2017 photo shows the outer casing of an oval light and three small keys, the small cornice blocks at the second story, the right and left bay faces, paneled entry and top of a dark newel. The four upper side sashes are projected onto their sloping faces. The 2021 copy repeats the same photograph.",
+   "The 2023 and 2024 City views across the yard show the right-hand bay lit on all three faces. The 2024 oblique from the back and the view along the side each show a red lowest wall with a sash below the two open porch levels. Returns at y about 13.5 and x about 30 line up with those walls. Upper floors retain their earlier elevations. The depth and two door locations within the deep shadows are estimates."
   ],
   "unresolved": [
-   "The photo is cut off below about 8 ft. The bottoms of the ground floor windows, the door sill, the porch floor, the steps and the foundation are guesses.",
-   "The left and right sides and the back are not in the photo. Their windows are guesses. The bay on the right side is from the City outline.",
-   "The laser returns show floor edges and rails at two upper levels at the back left corner, taken as an open porch about 10 ft deep. Its depth, posts and ground floor are guesses.",
-   "The left face of the bay is partly behind a tree. Its ground floor window is mostly hidden and copied from the right face.",
-   "The oval window by the entry is drawn as a rectangle.",
-   "The dark opening of the entry may be a recessed vestibule.",
-   "Dentils and clapboards are left out.",
-   "The windows on the slanted faces of the bay show in the photo. They are set by hand on the middle of each face at the heights of the front ones, since the tool measures boxes only on walls that face the street."
+   "The photo stops near the lower curve of the oval. The bottom key, hidden porch panels, door base and latch, newel spacing, lower steps, rails and foundation are estimated.",
+   "The porch deck floors and rails are based on the 2021 returns. The side and rear opening sizes, divisions, trim, porch posts and the full enclosure under the decks are estimates from incomplete views.",
+   "The tree hides parts of both left bay sashes. The lowest left sash repeats the other return. The upper left edge readings and dentil spacing are approximate. No address numerals or lettering inferred."
   ],
   "corners": {
    "A.fl": [
@@ -453,7 +474,7 @@
    },
    {
     "type": "mass",
-    "name": "bay 2",
+    "name": "drive bay",
     "area": [
      [
       9.7,
@@ -835,7 +856,7 @@
      "ground",
      4.2
     ],
-    "material": "trim",
+    "material": "plinth",
     "from": "guess"
    },
    {
@@ -891,10 +912,11 @@
      6.5,
      12
     ],
-    "count": 7,
-    "run": 0.85,
-    "material": "trim",
-    "from": "guess"
+    "count": 6,
+    "run": 0.845,
+    "material": "cedar",
+    "from": "guess",
+    "to": 0.51
    },
    {
     "type": "block",
@@ -1007,22 +1029,6 @@
     "from": "laser"
    },
    {
-    "type": "block",
-    "name": "rear porch floor 1",
-    "area": [
-     19.8,
-     30.1,
-     -0.1,
-     13.6
-    ],
-    "z": [
-     "ground",
-     4
-    ],
-    "material": "trim",
-    "from": "guess"
-   },
-   {
     "type": "column",
     "name": "rear porch posts",
     "at": [
@@ -1049,8 +1055,8 @@
     ],
     "d": 0.5,
     "z": [
-     4,
-     36
+     14.33,
+     35.97
     ],
     "square": true,
     "material": "trim",
@@ -1118,7 +1124,7 @@
      -0.5,
      -41.18592516570965
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "block",
@@ -1197,10 +1203,10 @@
     "type": "block",
     "name": "entry surround",
     "area": [
-     -29.0,
+     -29,
      -28.7,
      5.6,
-     14
+     8.4
     ],
     "z": [
      4.2,
@@ -1220,7 +1226,7 @@
      4.2,
      11.9
     ],
-    "glass_from": 0.35,
+    "glass_from": 0.38,
     "from": "photo"
    },
    {
@@ -1229,13 +1235,13 @@
     "wall": "front",
     "at": -28.8,
     "box": [
-     2.2,
-     4.9,
-     7.4,
-     11.5
+     2.235,
+     4.935,
+     7.51,
+     11.24
     ],
-    "style": "casement",
-    "note": "an oval window drawn as a rectangle of the same size",
+    "style": "round",
+    "note": "The crown and sides follow the camera. The bottom is just below the street photo.",
     "from": "photo"
    },
    {
@@ -1243,83 +1249,2525 @@
     "name": "bay right slant window 2",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.4,
-     1.4,
-     16.75,
-     22.95
-    ],
     "turn": [
      -29.86,
      -10.23,
      -316.90386781951634
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1121,
+     471,
+     1257,
+     757
+    ],
+    "measure_turn": true
    },
    {
     "type": "window",
     "name": "bay right slant window 3",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.4,
-     1.4,
-     26.9,
-     32.45
-    ],
     "turn": [
      -29.86,
      -10.23,
      -316.90386781951634
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1087,
+     133,
+     1207,
+     371
+    ],
+    "measure_turn": true
    },
    {
     "type": "window",
     "name": "bay left slant window 2",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.4,
-     1.4,
-     16.75,
-     22.95
-    ],
     "turn": [
      -30.2,
      -0.5,
      -41.18592516570965
     ],
-    "from": "photo"
+    "from": "photo",
+    "px": [
+     "photo-0",
+     710,
+     534,
+     792,
+     742
+    ],
+    "measure_turn": true
    },
    {
     "type": "window",
     "name": "bay left slant window 3",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.4,
-     1.4,
-     26.9,
-     32.45
-    ],
     "turn": [
      -30.2,
      -0.5,
      -41.18592516570965
     ],
+    "from": "photo",
+    "px": [
+     "photo-0",
+     722,
+     222,
+     797,
+     340
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "block",
+    "name": "oval key 1",
+    "area": [
+     -29.054,
+     -28.76,
+     1.955,
+     2.515
+    ],
+    "z": [
+     9.25,
+     9.5
+    ],
+    "material": "cap",
     "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oval key 2",
+    "area": [
+     -29.054,
+     -28.76,
+     4.655,
+     5.215
+    ],
+    "z": [
+     9.25,
+     9.5
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oval end 1",
+    "area": [
+     [
+      -29.06,
+      3.416
+     ],
+     [
+      -29.06,
+      3.75
+     ],
+     [
+      -28.735,
+      3.75
+     ],
+     [
+      -28.735,
+      3.416
+     ]
+    ],
+    "z": [
+     7.28,
+     7.754
+    ],
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "oval end 2",
+    "area": [
+     [
+      -29.06,
+      3.416
+     ],
+     [
+      -29.06,
+      3.75
+     ],
+     [
+      -28.735,
+      3.75
+     ],
+     [
+      -28.735,
+      3.416
+     ]
+    ],
+    "z": [
+     11.01,
+     11.484
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "center dentils",
+    "wall": "front",
+    "at": -32.05,
+    "span": [
+     -7.28,
+     -3.32
+    ],
+    "every": 0.246,
+    "width": 0.128,
+    "out": 0.098,
+    "z": [
+     23.14,
+     23.54
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "center drip",
+    "area": [
+     -32.21,
+     -31.87,
+     -7.47,
+     -3.13
+    ],
+    "z": [
+     23.51,
+     23.69
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left dentils",
+    "wall": "front",
+    "at": -29.2,
+    "span": [
+     5.06,
+     8.86
+    ],
+    "every": 0.246,
+    "width": 0.128,
+    "out": 0.098,
+    "z": [
+     23.14,
+     23.54
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left drip",
+    "area": [
+     -29.36,
+     -29.02,
+     4.87,
+     9.05
+    ],
+    "z": [
+     23.51,
+     23.69
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "belt dentils",
+    "wall": "front",
+    "at": -31.8,
+    "span": [
+     -8.31,
+     -2.22
+    ],
+    "every": 0.246,
+    "width": 0.128,
+    "out": 0.098,
+    "z": [
+     12.76,
+     13.04
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt drip",
+    "area": [
+     -31.96,
+     -31.62,
+     -8.5,
+     -2.03
+    ],
+    "z": [
+     13.01,
+     13.19
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "porch dentils",
+    "wall": "front",
+    "at": -36.6,
+    "span": [
+     4.49,
+     14
+    ],
+    "every": 0.246,
+    "width": 0.128,
+    "out": 0.098,
+    "z": [
+     12.73,
+     13.04
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch drip",
+    "area": [
+     -36.76,
+     -36.42,
+     4.3,
+     14.19
+    ],
+    "z": [
+     13.01,
+     13.19
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 0",
+    "area": [
+     [
+      -29.5,
+      1.129
+     ],
+     [
+      -29.582,
+      1.034
+     ],
+     [
+      -29.454,
+      0.924
+     ],
+     [
+      -29.372,
+      1.019
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 1",
+    "area": [
+     [
+      -29.665,
+      0.94
+     ],
+     [
+      -29.747,
+      0.846
+     ],
+     [
+      -29.619,
+      0.736
+     ],
+     [
+      -29.536,
+      0.83
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 2",
+    "area": [
+     [
+      -29.83,
+      0.752
+     ],
+     [
+      -29.912,
+      0.658
+     ],
+     [
+      -29.783,
+      0.548
+     ],
+     [
+      -29.701,
+      0.642
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 3",
+    "area": [
+     [
+      -29.994,
+      0.563
+     ],
+     [
+      -30.077,
+      0.469
+     ],
+     [
+      -29.948,
+      0.359
+     ],
+     [
+      -29.866,
+      0.453
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 4",
+    "area": [
+     [
+      -30.159,
+      0.375
+     ],
+     [
+      -30.241,
+      0.281
+     ],
+     [
+      -30.113,
+      0.171
+     ],
+     [
+      -30.031,
+      0.265
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 5",
+    "area": [
+     [
+      -30.324,
+      0.186
+     ],
+     [
+      -30.406,
+      0.092
+     ],
+     [
+      -30.278,
+      -0.018
+     ],
+     [
+      -30.196,
+      0.077
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 6",
+    "area": [
+     [
+      -30.489,
+      -0.002
+     ],
+     [
+      -30.571,
+      -0.096
+     ],
+     [
+      -30.443,
+      -0.206
+     ],
+     [
+      -30.36,
+      -0.112
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 7",
+    "area": [
+     [
+      -30.653,
+      -0.19
+     ],
+     [
+      -30.736,
+      -0.284
+     ],
+     [
+      -30.607,
+      -0.394
+     ],
+     [
+      -30.525,
+      -0.3
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 8",
+    "area": [
+     [
+      -30.818,
+      -0.379
+     ],
+     [
+      -30.9,
+      -0.473
+     ],
+     [
+      -30.772,
+      -0.583
+     ],
+     [
+      -30.69,
+      -0.489
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 9",
+    "area": [
+     [
+      -30.983,
+      -0.567
+     ],
+     [
+      -31.065,
+      -0.661
+     ],
+     [
+      -30.937,
+      -0.771
+     ],
+     [
+      -30.855,
+      -0.677
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 10",
+    "area": [
+     [
+      -31.148,
+      -0.756
+     ],
+     [
+      -31.23,
+      -0.85
+     ],
+     [
+      -31.102,
+      -0.96
+     ],
+     [
+      -31.019,
+      -0.866
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 11",
+    "area": [
+     [
+      -31.312,
+      -0.944
+     ],
+     [
+      -31.395,
+      -1.038
+     ],
+     [
+      -31.266,
+      -1.148
+     ],
+     [
+      -31.184,
+      -1.054
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 12",
+    "area": [
+     [
+      -31.477,
+      -1.132
+     ],
+     [
+      -31.56,
+      -1.226
+     ],
+     [
+      -31.431,
+      -1.336
+     ],
+     [
+      -31.349,
+      -1.242
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left dentil 13",
+    "area": [
+     [
+      -31.642,
+      -1.321
+     ],
+     [
+      -31.724,
+      -1.415
+     ],
+     [
+      -31.596,
+      -1.525
+     ],
+     [
+      -31.514,
+      -1.431
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 0",
+    "area": [
+     [
+      -31.41,
+      -9.367
+     ],
+     [
+      -31.324,
+      -9.459
+     ],
+     [
+      -31.202,
+      -9.342
+     ],
+     [
+      -31.287,
+      -9.251
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 1",
+    "area": [
+     [
+      -31.238,
+      -9.551
+     ],
+     [
+      -31.153,
+      -9.642
+     ],
+     [
+      -31.031,
+      -9.526
+     ],
+     [
+      -31.116,
+      -9.434
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 2",
+    "area": [
+     [
+      -31.067,
+      -9.734
+     ],
+     [
+      -30.982,
+      -9.826
+     ],
+     [
+      -30.859,
+      -9.709
+     ],
+     [
+      -30.945,
+      -9.618
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 3",
+    "area": [
+     [
+      -30.896,
+      -9.918
+     ],
+     [
+      -30.811,
+      -10.009
+     ],
+     [
+      -30.688,
+      -9.893
+     ],
+     [
+      -30.773,
+      -9.801
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 4",
+    "area": [
+     [
+      -30.725,
+      -10.101
+     ],
+     [
+      -30.639,
+      -10.193
+     ],
+     [
+      -30.517,
+      -10.076
+     ],
+     [
+      -30.602,
+      -9.985
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 5",
+    "area": [
+     [
+      -30.553,
+      -10.285
+     ],
+     [
+      -30.468,
+      -10.376
+     ],
+     [
+      -30.346,
+      -10.26
+     ],
+     [
+      -30.431,
+      -10.168
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 6",
+    "area": [
+     [
+      -30.382,
+      -10.468
+     ],
+     [
+      -30.297,
+      -10.559
+     ],
+     [
+      -30.174,
+      -10.443
+     ],
+     [
+      -30.26,
+      -10.352
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 7",
+    "area": [
+     [
+      -30.211,
+      -10.651
+     ],
+     [
+      -30.126,
+      -10.743
+     ],
+     [
+      -30.003,
+      -10.626
+     ],
+     [
+      -30.088,
+      -10.535
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 8",
+    "area": [
+     [
+      -30.04,
+      -10.835
+     ],
+     [
+      -29.954,
+      -10.926
+     ],
+     [
+      -29.832,
+      -10.81
+     ],
+     [
+      -29.917,
+      -10.718
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 9",
+    "area": [
+     [
+      -29.868,
+      -11.018
+     ],
+     [
+      -29.783,
+      -11.11
+     ],
+     [
+      -29.661,
+      -10.993
+     ],
+     [
+      -29.746,
+      -10.902
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 10",
+    "area": [
+     [
+      -29.697,
+      -11.202
+     ],
+     [
+      -29.612,
+      -11.293
+     ],
+     [
+      -29.489,
+      -11.177
+     ],
+     [
+      -29.575,
+      -11.085
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 11",
+    "area": [
+     [
+      -29.526,
+      -11.385
+     ],
+     [
+      -29.441,
+      -11.477
+     ],
+     [
+      -29.318,
+      -11.36
+     ],
+     [
+      -29.403,
+      -11.269
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 12",
+    "area": [
+     [
+      -29.355,
+      -11.569
+     ],
+     [
+      -29.269,
+      -11.66
+     ],
+     [
+      -29.147,
+      -11.544
+     ],
+     [
+      -29.232,
+      -11.452
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right dentil 13",
+    "area": [
+     [
+      -29.183,
+      -11.752
+     ],
+     [
+      -29.098,
+      -11.843
+     ],
+     [
+      -28.976,
+      -11.727
+     ],
+     [
+      -29.061,
+      -11.636
+     ]
+    ],
+    "z": [
+     23.14,
+     23.52
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry surround return",
+    "area": [
+     -29,
+     -28.7,
+     11.3,
+     14.0
+    ],
+    "z": [
+     4.2,
+     12.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry head",
+    "area": [
+     -29,
+     -28.7,
+     8.358,
+     11.361
+    ],
+    "z": [
+     11.935,
+     12.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door field",
+    "area": [
+     -28.891,
+     -28.71,
+     8.83,
+     10.87
+    ],
+    "z": [
+     4.589,
+     6.615
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "latch plate",
+    "area": [
+     -28.886,
+     -28.732,
+     8.61,
+     8.826
+    ],
+    "z": [
+     6.683,
+     7.39
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "latch",
+    "area": [
+     -29.103,
+     -28.875,
+     8.65,
+     9.03
+    ],
+    "z": [
+     6.935,
+     7.069
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch floor lip",
+    "area": [
+     -36.93,
+     -28.81,
+     4.07,
+     14.51
+    ],
+    "z": [
+     3.86,
+     4.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post 1",
+    "area": [
+     -36.795,
+     -36.524,
+     6.499,
+     6.771
+    ],
+    "z": [
+     4.01,
+     7.44
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lower newel 1",
+    "area": [
+     -41.062,
+     -40.797,
+     6.502,
+     6.768
+    ],
+    "z": [
+     0.69,
+     4.38
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "descending 1",
+    "line": [
+     [
+      -36.66,
+      6.635,
+      4.2
+     ],
+     [
+      -40.93,
+      6.635,
+      1.125
+     ]
+    ],
+    "h": 3.04,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "landing 1",
+    "line": [
+     [
+      -36.66,
+      6.635,
+      4.2
+     ],
+     [
+      -36.36,
+      4.8,
+      4.2
+     ]
+    ],
+    "h": 3.04,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 1",
+    "area": [
+     -36.847,
+     -36.469,
+     6.445,
+     6.825
+    ],
+    "z": [
+     7.37,
+     7.55
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "finial 1",
+    "area": [
+     -36.735,
+     -36.585,
+     6.56,
+     6.71
+    ],
+    "z": [
+     7.53,
+     7.82
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post 2",
+    "area": [
+     -36.795,
+     -36.524,
+     11.729,
+     12.001
+    ],
+    "z": [
+     4.01,
+     7.44
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lower newel 2",
+    "area": [
+     -41.062,
+     -40.797,
+     11.732,
+     11.998
+    ],
+    "z": [
+     0.69,
+     4.38
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "descending 2",
+    "line": [
+     [
+      -36.66,
+      11.865,
+      4.2
+     ],
+     [
+      -40.93,
+      11.865,
+      1.125
+     ]
+    ],
+    "h": 3.04,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "landing 2",
+    "line": [
+     [
+      -36.66,
+      11.865,
+      4.2
+     ],
+     [
+      -36.36,
+      13.7,
+      4.2
+     ]
+    ],
+    "h": 3.04,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "post cap 2",
+    "area": [
+     -36.847,
+     -36.469,
+     11.675,
+     12.055
+    ],
+    "z": [
+     7.37,
+     7.55
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "finial 2",
+    "area": [
+     -36.735,
+     -36.585,
+     11.79,
+     11.94
+    ],
+    "z": [
+     7.53,
+     7.82
+    ],
+    "material": "bronze",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pier plinth 0",
+    "area": [
+     -36.737,
+     -35.72,
+     4.25,
+     5.35
+    ],
+    "z": [
+     4.17,
+     4.76
+    ],
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "top trim 0",
+    "area": [
+     -36.733,
+     -35.68,
+     4.28,
+     5.32
+    ],
+    "z": [
+     11.77,
+     12.22
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "top bead 0",
+    "area": [
+     -36.7,
+     -35.713,
+     4.305,
+     5.295
+    ],
+    "z": [
+     11.58,
+     11.72
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "return 0",
+    "line": [
+     [
+      -36.23,
+      4.8,
+      4.2
+     ],
+     [
+      -29.14,
+      4.5,
+      4.2
+     ]
+    ],
+    "h": 3.04,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-0",
+    "area": [
+     -29.051,
+     -28.91,
+     5.76,
+     7.94
+    ],
+    "z": [
+     5.11,
+     7.87
+    ],
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-0 rail 0",
+    "area": [
+     -29.14,
+     -29.023,
+     5.718,
+     7.982
+    ],
+    "z": [
+     5.11,
+     5.235
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-0 rail 1",
+    "area": [
+     -29.14,
+     -29.023,
+     5.718,
+     7.982
+    ],
+    "z": [
+     7.745,
+     7.87
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-0 stile 0",
+    "area": [
+     -29.14,
+     -29.023,
+     5.718,
+     5.843
+    ],
+    "z": [
+     5.226,
+     7.754
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-0 stile 1",
+    "area": [
+     -29.14,
+     -29.023,
+     7.857,
+     7.982
+    ],
+    "z": [
+     5.226,
+     7.754
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-1",
+    "area": [
+     -29.051,
+     -28.91,
+     5.76,
+     7.94
+    ],
+    "z": [
+     8.85,
+     11.61
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-1 rail 0",
+    "area": [
+     -29.14,
+     -29.023,
+     5.718,
+     7.982
+    ],
+    "z": [
+     8.85,
+     8.975
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-1 rail 1",
+    "area": [
+     -29.14,
+     -29.023,
+     5.718,
+     7.982
+    ],
+    "z": [
+     11.485,
+     11.61
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-1 stile 0",
+    "area": [
+     -29.14,
+     -29.023,
+     5.718,
+     5.843
+    ],
+    "z": [
+     8.966,
+     11.494
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 0-1 stile 1",
+    "area": [
+     -29.14,
+     -29.023,
+     7.857,
+     7.982
+    ],
+    "z": [
+     8.966,
+     11.494
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier plinth 1",
+    "area": [
+     -36.737,
+     -35.72,
+     13.15,
+     14.25
+    ],
+    "z": [
+     4.17,
+     4.76
+    ],
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "top trim 1",
+    "area": [
+     -36.733,
+     -35.68,
+     13.18,
+     14.22
+    ],
+    "z": [
+     11.77,
+     12.22
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "top bead 1",
+    "area": [
+     -36.7,
+     -35.713,
+     13.205,
+     14.195
+    ],
+    "z": [
+     11.58,
+     11.72
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "return 1",
+    "line": [
+     [
+      -36.23,
+      13.7,
+      4.2
+     ],
+     [
+      -29.14,
+      13.9,
+      4.2
+     ]
+    ],
+    "h": 3.04,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-0",
+    "area": [
+     -29.051,
+     -28.91,
+     11.68,
+     13.61
+    ],
+    "z": [
+     5.11,
+     7.87
+    ],
+    "material": "cap",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-0 rail 0",
+    "area": [
+     -29.14,
+     -29.023,
+     11.638,
+     13.652
+    ],
+    "z": [
+     5.11,
+     5.235
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-0 rail 1",
+    "area": [
+     -29.14,
+     -29.023,
+     11.638,
+     13.652
+    ],
+    "z": [
+     7.745,
+     7.87
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-0 stile 0",
+    "area": [
+     -29.14,
+     -29.023,
+     11.638,
+     11.763
+    ],
+    "z": [
+     5.226,
+     7.754
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-0 stile 1",
+    "area": [
+     -29.14,
+     -29.023,
+     13.527,
+     13.652
+    ],
+    "z": [
+     5.226,
+     7.754
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-1",
+    "area": [
+     -29.051,
+     -28.91,
+     11.68,
+     13.61
+    ],
+    "z": [
+     8.85,
+     11.61
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-1 rail 0",
+    "area": [
+     -29.14,
+     -29.023,
+     11.638,
+     13.652
+    ],
+    "z": [
+     8.85,
+     8.975
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-1 rail 1",
+    "area": [
+     -29.14,
+     -29.023,
+     11.638,
+     13.652
+    ],
+    "z": [
+     11.485,
+     11.61
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-1 stile 0",
+    "area": [
+     -29.14,
+     -29.023,
+     11.638,
+     11.763
+    ],
+    "z": [
+     8.966,
+     11.494
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel 1-1 stile 1",
+    "area": [
+     -29.14,
+     -29.023,
+     13.527,
+     13.652
+    ],
+    "z": [
+     8.966,
+     11.494
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vestibule hood",
+    "area": [
+     -29.23,
+     -28.76,
+     5.52,
+     13.95
+    ],
+    "z": [
+     11.76,
+     12.18
+    ],
+    "material": "cap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street light",
+    "area": [
+     -29.48,
+     -29,
+     6.53,
+     7.01
+    ],
+    "z": [
+     10.39,
+     11.07
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "light shade",
+    "area": [
+     -29.554,
+     -29.39,
+     6.622,
+     6.918
+    ],
+    "z": [
+     10.504,
+     10.953
+    ],
+    "material": "bronze",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "light cap",
+    "area": [
+     -29.59,
+     -29.061,
+     6.462,
+     7.078
+    ],
+    "z": [
+     11,
+     11.112
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "threshold",
+    "area": [
+     -29.43,
+     -28.88,
+     8.29,
+     11.43
+    ],
+    "z": [
+     4.15,
+     4.32
+    ],
+    "material": "cedar",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side facet 0-0",
+    "wall": "right",
+    "at": 0,
+    "box": [
+     -1.605,
+     1.605,
+     6.65,
+     12.29
+    ],
+    "turn": [
+     7.75,
+     -13.8,
+     41.081751
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side facet 2-0",
+    "wall": "right",
+    "at": 0,
+    "box": [
+     -1.605,
+     1.605,
+     6.65,
+     12.29
+    ],
+    "turn": [
+     -0.19,
+     -13.8,
+     -41.82017
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "drive bay light 0",
+    "wall": "right",
+    "at": -15.5,
+    "box": [
+     2.03,
+     5.43,
+     6.65,
+     12.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 0",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -10.635,
+     -4.205,
+     6.65,
+     12.29
+    ],
+    "panes": 2,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side front 0",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -22.69,
+     -19.57,
+     6.65,
+     12.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side corner 0",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -27.77,
+     -24.65,
+     6.65,
+     12.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear end 1",
+    "wall": "back",
+    "at": 30,
+    "box": [
+     -9.59,
+     -6.65,
+     6.65,
+     12.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side facet 0-1",
+    "wall": "right",
+    "at": 0,
+    "box": [
+     -1.605,
+     1.605,
+     16.65,
+     22.92
+    ],
+    "turn": [
+     7.75,
+     -13.8,
+     41.081751
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side facet 2-1",
+    "wall": "right",
+    "at": 0,
+    "box": [
+     -1.605,
+     1.605,
+     16.65,
+     22.92
+    ],
+    "turn": [
+     -0.19,
+     -13.8,
+     -41.82017
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "drive bay light 1",
+    "wall": "right",
+    "at": -15.5,
+    "box": [
+     2.03,
+     5.43,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 1",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -10.635,
+     -4.205,
+     16.65,
+     22.92
+    ],
+    "panes": 2,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side front 1",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -22.69,
+     -19.57,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side corner 1",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -27.77,
+     -24.65,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "deck exit 2",
+    "wall": "back",
+    "at": 20,
+    "box": [
+     7.48,
+     10.44,
+     14.6,
+     21.58
+    ],
+    "glass_from": 0.44,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "deck light 2",
+    "wall": "back",
+    "at": 20,
+    "box": [
+     1.975,
+     5.105,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "deep return 2",
+    "wall": "left",
+    "at": 0,
+    "box": [
+     23.7,
+     26.82,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "sill 2",
+    "area": [
+     19.94,
+     20.38,
+     7.34,
+     10.56
+    ],
+    "z": [
+     14.469999999999999,
+     14.668
+    ],
+    "material": "cedar",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear end 2",
+    "wall": "back",
+    "at": 30,
+    "box": [
+     -9.59,
+     -6.65,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear sash 2",
+    "wall": "back",
+    "at": 30,
+    "box": [
+     -5.31,
+     -2.25,
+     16.65,
+     22.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side facet 0-2",
+    "wall": "right",
+    "at": 0,
+    "box": [
+     -1.605,
+     1.605,
+     26.82,
+     32.41
+    ],
+    "turn": [
+     7.75,
+     -13.8,
+     41.081751
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side facet 2-2",
+    "wall": "right",
+    "at": 0,
+    "box": [
+     -1.605,
+     1.605,
+     26.82,
+     32.41
+    ],
+    "turn": [
+     -0.19,
+     -13.8,
+     -41.82017
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "drive bay light 2",
+    "wall": "right",
+    "at": -15.5,
+    "box": [
+     2.03,
+     5.43,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 2",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -10.635,
+     -4.205,
+     26.82,
+     32.41
+    ],
+    "panes": 2,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side front 2",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -22.69,
+     -19.57,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side corner 2",
+    "wall": "right",
+    "at": -12.1,
+    "box": [
+     -27.77,
+     -24.65,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "deck exit 3",
+    "wall": "back",
+    "at": 20,
+    "box": [
+     7.48,
+     10.44,
+     24.3,
+     31.28
+    ],
+    "glass_from": 0.44,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "deck light 3",
+    "wall": "back",
+    "at": 20,
+    "box": [
+     1.975,
+     5.105,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "deep return 3",
+    "wall": "left",
+    "at": 0,
+    "box": [
+     23.7,
+     26.82,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "sill 3",
+    "area": [
+     19.94,
+     20.38,
+     7.34,
+     10.56
+    ],
+    "z": [
+     24.17,
+     24.368000000000002
+    ],
+    "material": "cedar",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear end 3",
+    "wall": "back",
+    "at": 30,
+    "box": [
+     -9.59,
+     -6.65,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear sash 3",
+    "wall": "back",
+    "at": 30,
+    "box": [
+     -5.31,
+     -2.25,
+     26.82,
+     32.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive bay belt",
+    "area": [
+     [
+      -2.31,
+      -12.79
+     ],
+     [
+      1.41,
+      -16.09
+     ],
+     [
+      6.06,
+      -16.09
+     ],
+     [
+      9.98,
+      -12.72
+     ],
+     [
+      9.64,
+      -11.9
+     ],
+     [
+      -2.31,
+      -11.93
+     ]
+    ],
+    "z": [
+     13.22,
+     13.79
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side apron",
+    "area": [
+     [
+      -2.18,
+      -12.38
+     ],
+     [
+      1.57,
+      -15.84
+     ],
+     [
+      5.94,
+      -15.84
+     ],
+     [
+      9.77,
+      -12.48
+     ],
+     [
+      9.71,
+      -12.01
+     ],
+     [
+      -2.35,
+      -12.01
+     ]
+    ],
+    "z": [
+     12.78,
+     13.33
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "under porch",
+    "area": [
+     19.87,
+     30.01,
+     -0.16,
+     13.6
+    ],
+    "top": 14.05,
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "porch back sash",
+    "wall": "back",
+    "at": 30.01,
+    "box": [
+     2.52,
+     5.74,
+     6.71,
+     12.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "porch return sash",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     21.87,
+     25.15,
+     6.6,
+     12.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "first floor corner 0",
+    "area": [
+     29.812,
+     30.028,
+     13.412,
+     13.627
+    ],
+    "z": [
+     3.06,
+     14.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "first floor corner 1",
+    "area": [
+     19.882,
+     20.098,
+     13.412,
+     13.627
+    ],
+    "z": [
+     3.06,
+     14.22
+    ],
+    "material": "trim",
+    "from": "guess"
    }
   ],
   "colors": {
-   "wood": "#bd3a42",
-   "trim": "#c3c6c7",
-   "frame": "#e3e6e6",
-   "door": "#3a3a3c",
+   "wood": "#bc3b45",
+   "trim": "#dddcd4",
+   "frame": "#e4e5e2",
+   "door": "#363538",
    "roof": "#8b8a88",
-   "metal": "#2b2b2d",
+   "metal": "#383535",
    "concrete": "#8f8d89",
-   "deck": "#8a7f72"
+   "deck": "#8a7f72",
+   "cap": "#edece7",
+   "rose": "#9b3036",
+   "plinth": "#817b71",
+   "cedar": "#8d8373",
+   "bronze": "#896f50"
   },
   "openings": [
    {
@@ -1401,7 +3849,15 @@
     "color": "#8f8d89"
    },
    {
-    "on": "bay 2",
+    "on": "drive bay",
+    "z": [
+     -5,
+     3.2
+    ],
+    "color": "#8f8d89"
+   },
+   {
+    "on": "under porch",
     "z": [
      -5,
      3.2
@@ -1412,7 +3868,19 @@
   "blank": [
    "left angled bay 1",
    "right angled bay 1",
-   "back angled bay 1"
+   "back angled bay 1",
+   "front drive bay",
+   "right drive bay",
+   "back drive bay",
+   "left drive bay",
+   "right B",
+   "back D",
+   "back C",
+   "left C",
+   "front under porch",
+   "back under porch",
+   "left under porch",
+   "right under porch"
   ],
   "stoop": false,
   "fill": true

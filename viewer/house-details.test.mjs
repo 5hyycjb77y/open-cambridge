@@ -1227,7 +1227,9 @@ test("The court views face their own footprints and can return to the street", a
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
   assert.deepEqual(links.map(b => b[4]).sort(), [
-    216, 368, 655, 775, 782, 825, 936, 2542, 3811, 3887, 3918, 3924, 4439, 4675, 4815, 4839, 5153, 5571, 5644, 18049, ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
+    216, 368, 655, 775, 782, 825, 936, 1949, 2542, 3811, 3887,
+    3918, 3924, 4439, 4675, 4815, 4839, 5153, 5571, 5644, 6601, 18049,
+    ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
   ].sort());
   const drivesByRow = new Map([[368, 855], [655, 1744], [775, 1951], [782, 1936], [825, 7442], [936, 7253], [2542, 6901], [3811, 206], [3887, 226],
     [3924, 242], [4439, 497], [4675, 676], [4839, 796], [18049, 8311]]);
@@ -1246,6 +1248,16 @@ test("The court views face their own footprints and can return to the street", a
         assert.ok(insidePolygon(streets.parking[926], 10 * x, 10 * y));
         assert.ok(insidePolygon(streets.parking[926], 10 * via.x, 10 * via.y));
       }
+    } else if (b[4] === 1949 || b[4] === 6601) {
+      const [lawn, walk, offset] = b[4] === 1949 ? [1762, 923, 102] : [3802, 2242, 0];
+      assert.ok(insidePolygon(streets.lawns[lawn], 10 * x, 10 * y));
+      assert.ok(insidePolygon(streets.walks[walk], 10 * sx, 10 * sy));
+      const others = createWalls(B.filter(other => other !== b));
+      assert.equal(others.reach(x, y, e - x, n - y), 1);
+      const walks = streets.walks.with(walk, structuredClone(streets.walks[walk]));
+      walks[walk][0][offset]++;
+      assert.equal(houseCourt(b, { ...streets, walks }), undefined);
+      assert.equal(houseCourt(b, { ...streets, lawns: [] }), undefined);
     } else if (b[4] === 5571) {
       assert.ok(insidePolygon(streets.lawns[4728], 10 * x, 10 * y));
       const others = createWalls(B.filter(other => other !== b));
@@ -1312,6 +1324,7 @@ test("The court views face their own footprints and can return to the street", a
     }
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
     assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" :
+      b[4] === 1949 ? "Madison St" : b[4] === 6601 ? "Inman St" :
       b[4] === 782 || b[4] === 825 ? "Amory St" :
       b[4] === 655 ? "Farrell Way" : b[4] === 3887 ? "Putnam Ave" : b[4] === 5644 ? "Ellery St" :
       b[4] === 3811 ? "Pearl St" : b[4] === 5571 ? "Sixth St" :

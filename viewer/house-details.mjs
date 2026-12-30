@@ -608,6 +608,10 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // The view from the parcel centre puts the walker behind the
+  // street pole. Frame all three doors from the Windsor Street line.
+  ["5555.bin?v=9a624fbb3fcb", [[4774.163, -2949.628, 4741.387, -2939.503, 11.1],
+    streets => streets.walks?.[460]?.[0]?.slice(26, 30).join() === "47436,-29677,47547,-29271"]],
   // 510 Putnam. The trailing camera looks down to keep the walker in
   // frame. In first person, aim lower to see the entrance below the leaves.
   ["3767.bin?v=00fa908f1ecc", [[821.4, -7280.383, 822.6, -7228, 17.2, 10],
@@ -820,6 +824,10 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // The white basement frames at Seventh descend below the survey
     // origin. Extend only the footing and the two recessed stairs.
     if (row === 6736) seat.skirtLimit = -.71;
+    // Keep the Windsor cellar casings and low greenhouse frames at
+    // Madison free. Only their supporting walls extend to the ground.
+    if (row === 5555) seat.skirtLimit = -.84;
+    if (row === 1949) seat.skirtLimit = -.03;
     // The recessed bottom panels otherwise cast two gray foundation
     // strips down the door. Only the stone and wall reach the ground.
     if (cogswell.some(([n]) => n === row)) seat.skirtLimit = .14;
@@ -1132,6 +1140,14 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // The lighter ashlar at the Spring Street entrance ends below the
+  // clapboards. Keep the stone courses independent of the upper wall.
+  ["5312.bin?v=c2c3ababfe03", ["507-6", { "#ac9986": "ashlar" }]],
+  // Clapboards continue across the differently painted Webster bays.
+  ["5420.bin?v=ba2f968f7b3f", ["503-5", { "#8a4a3c": "boards", "#935346": "boards", "#e2dfd6": "boards" }]],
+  // Shaped shingles on the gambrels and in the belts over both bays.
+  // Cambridge Historical Commission, 2025 Preservation Awards, pp. 130–134.
+  ["8192.bin?v=0cc9fb7f2481", ["296-39", { "#416570": "scallop" }]],
   // 46 Pleasant. Scalloped slate below the crown, red brick below the bays.
   ["4593.bin?v=5900e256ed8b", ["642-2", { "#62697c": "scallop", "#6f463c": "brick" }]],
   // Square gray shingles in both views at 184–186 Otis.
@@ -1279,7 +1295,7 @@ export function readDetail(data, entry, scale = index.scale) {
       kind, paint, indices,
       finish,
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
-      stripStone,
+      stripStone: stripStone || finish === "ashlar",
       steepest: steep?.[0] === entry.id && steep?.[1] === paint ? steep[2] : .23,
       slate: kind === "roof" && mansard?.[0] === entry.id && mansard[1] === paint ? mansard : undefined,
       get faces() {
@@ -1298,6 +1314,17 @@ export function readDetail(data, entry, scale = index.scale) {
   if (current && entry.id === "400-16" && entry.file === "6860.bin?v=60f7bbebbdb5") {
     const screen = panes.find(p => Math.hypot(p.X - 8455.296, p.Y + 1976.002, p.low - 5.762) < .01);
     if (screen) screen.exterior = true;
+  }
+  // 9½ Madison. The two greenhouse walls, garden door and end light
+  // are outside the dwelling. Keep the room shader on the house itself.
+  if (current && entry.id === "205-12" && entry.file === "1949.bin?v=ba87be5c3173") {
+    for (const [x, y, bottom] of [
+      [-4774.322, 1481.917, .14], [-4770.93, 1486.92, .21],
+      [-4777.269, 1480.698, .535], [-4778.853, 1482.061, .18],
+    ]) {
+      const screen = panes.find(p => Math.hypot(p.X - x, p.Y - y, p.low - bottom) < .01);
+      if (screen) screen.exterior = true;
+    }
   }
   // The two flared bays at 199 Hamilton have a scalloped skirt
   // below square shingles, all in the same yellow as the clapboards.
@@ -1424,7 +1451,7 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       } else if (kind === "roof" && level > group.steepest) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
-      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "stucco")) {
+      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop" || kind === "ashlar" || kind === "stucco")) {
         // On Seventh about fourteen narrow courses span one window.
         // Four courses per repeat in the gray ashlar texture.
         const uv = group.stripStone ? wallUV(tri, n, 4, 1.5) : wallUV(tri, n);

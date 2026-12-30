@@ -14,7 +14,7 @@
   "x_axis_deg": -166.57214499987154,
   "z0_navd88_ft": 9.711266666666786
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -50,17 +50,31 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "578470ea64b78258c908c9c09d4e8c6b083bbb1b",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -82,14 +96,14 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 2086,
+   "model_sqft": 1992,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 27,
-   "photo": 78,
-   "guess": 103
+   "laser": 33,
+   "photo": 132,
+   "guess": 133
   }
  },
  "gate": {
@@ -99,35 +113,49 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    -1.7197756845885386,
-    2.4573003224321246,
-    -2.6239668682942177,
-    -74.50748855286812,
-    23.499508505899627,
-    8.906584217588204,
-    1582.2702161863285
+    0.9855647086758441,
+    -1.4039180275113072,
+    1.4965712512379774,
+    -69.67841824758071,
+    21.22664770641868,
+    8.68040364909774,
+    1440.405002888326,
+    -0.044988946001458134
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 10.849700512275291,
-   "renamed": {}
+   "median_px": 12.19911182717453,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.834,
+    "outline_after": 0.874,
+    "wire_before": 0.578,
+    "wire_after": 0.626,
+    "matched_edges": 824,
+    "edge_median_px": 3.86,
+    "mark_median_before": 10.9,
+    "mark_median_after": 12.2
+   }
   }
  },
  "spec": {
-  "title": "122-124 Webster Ave",
+  "title": "120\u2013126 Webster Ave",
   "notes": [
    "Match: the photo shows a wide two-story house with two angled bays through both floors, a low sloping false roof along the front and four doors in the middle. The City outline has the same two bays at the same places, and the laser has the false roof rising to 29 ft over the bays and 28.4 ft between them, with a nearly flat roof behind.",
    "The doors are numbered 120, 122, 124 and 126. The City row is listed as 122-124 Webster Ave.",
-   "The camera was solved on eave corners and top corners of the false roof, from the laser and City outline, and two wall corners. The doors then come out 6.7 ft tall and the door sills level at about 3 ft."
+   "The camera was solved on eave corners and top corners of the false roof, from the laser and City outline, and two wall corners. The doors then come out 6.7 ft tall and the door sills level at about 3 ft.",
+   "The 2023 and 2024 City comparison shows two open center levels facing the rear court, the trim line at the color break, and stairs returning to the side doors. The 2021 returns support the high roof across the open bay, the sloping lip at the upper floor and the position and height of the three low flights.",
+   "The visible bay returns use the same street photo projected onto their own faces. The front corners of the left bay move about half a foot under the wider eave. The visible leaves of the four front doors include more than the marked glass. The measurements follow their jambs to estimate the widths."
   ],
   "unresolved": [
-   "The left side shows only at a very sharp angle in glare, and the right side and back are not visible. Windows there are guesses, and so is the light siding color on the right and back.",
-   "The doors sit in recesses with small dark transoms. They are drawn flush and without transoms.",
+   "Side spacing and colors, the lower corner returns, upper railing, rear door and sash widths, and all openings in the deep shadow of the rear galleries are estimates. Neither gallery shows the full back wall. No separate internal stair inferred.",
+   "The front porch posts, dark lights, fine muntins, treads and letter boxes are interpreted from the street view. Their projection and depth in shadow are uncertain.",
    "A street tree hides the right part of the left bay. The right edge of its front windows is inferred from the bay corners.",
-   "The far side of the right bay has windows that show only as slivers. They are left out.",
-   "The laser has few returns at the front gutter, so its height (25.9 ft) is extended from the false roof slope and heights on the front may be off by up to 1 ft. The front stairs are 4 even steps in the model. The fence, granite posts and small vents are left out."
+   "The far side of the right bay is mostly hidden. It repeats the other diagonal face as an estimate.",
+   "The laser has few returns at the front gutter. The height there is estimated from the slope and may be off by a foot. Four front steps and three runs of timber rail are approximations. The granite posts and small vents are left out."
   ],
   "corners": {
    "A.fl": [
@@ -333,39 +361,40 @@
       ]
      ]
     },
-    "material": "wood",
+    "material": "trim",
     "roof": "roof",
     "overhang": 0.7,
     "note": "rear part under a sloping roof, plane fitted to laser returns",
-    "from": "laser"
+    "from": "laser",
+    "base": 22.5
    },
    {
     "type": "mass",
-    "name": "bay left",
+    "name": "left projection",
     "area": [
      [
       -23.0,
-      20.1
+      19.45
      ],
      [
       -23.4,
-      20.1
+      19.45
      ],
      [
       -25.6,
-      17.2
+      16.46
      ],
      [
       -25.6,
-      12.9
+      12.3
      ],
      [
       -23.4,
-      9.8
+      9.26
      ],
      [
       -23.0,
-      9.8
+      9.26
      ]
     ],
     "top": 26,
@@ -376,7 +405,7 @@
    },
    {
     "type": "mass",
-    "name": "bay right",
+    "name": "right projection",
     "area": [
      [
       -23.0,
@@ -558,10 +587,10 @@
     "type": "mass",
     "name": "entry",
     "area": [
-     -23.52,
+     -23.56,
      -22.4,
-     -9.3,
-     7.2
+     -8.42,
+     7.94
     ],
     "top": 12.4,
     "material": "sage",
@@ -693,8 +722,8 @@
     "area": [
      -24.4,
      -23.4,
-     -9.5,
-     7.4
+     -8.55,
+     7.95
     ],
     "z": [
      "ground",
@@ -710,8 +739,8 @@
     "at": -24.4,
     "z": 2.7,
     "span": [
-     -9.5,
-     7.4
+     -8.55,
+     7.95
     ],
     "count": 4,
     "run": 0.9,
@@ -719,240 +748,68 @@
     "from": "photo"
    },
    {
-    "type": "block",
-    "name": "entry post 1",
-    "area": [
-     -23.799999999999997,
-     -23.5,
-     6.4,
-     7.2
-    ],
-    "z": [
-     2.8,
-     11
-    ],
-    "material": "sage",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry bracket 1",
-    "area": [
-     -25.0,
-     -23.799999999999997,
-     6.6000000000000005,
-     7.000000000000001
-    ],
-    "z": [
-     10.2,
-     11
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry bracket foot 1",
-    "area": [
-     -24.299999999999997,
-     -23.799999999999997,
-     6.6000000000000005,
-     7.000000000000001
-    ],
-    "z": [
-     9.3,
-     10.2
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry post 2",
-    "area": [
-     -23.799999999999997,
-     -23.5,
-     2.4,
-     3.4
-    ],
-    "z": [
-     2.8,
-     11
-    ],
-    "material": "sage",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry post 3",
-    "area": [
-     -23.799999999999997,
-     -23.5,
-     -1.5,
-     -0.6
-    ],
-    "z": [
-     2.8,
-     11
-    ],
-    "material": "sage",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry bracket 3",
-    "area": [
-     -25.0,
-     -23.799999999999997,
-     -1.25,
-     -0.8500000000000001
-    ],
-    "z": [
-     10.2,
-     11
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry bracket foot 3",
-    "area": [
-     -24.299999999999997,
-     -23.799999999999997,
-     -1.25,
-     -0.8500000000000001
-    ],
-    "z": [
-     9.3,
-     10.2
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry post 4",
-    "area": [
-     -23.799999999999997,
-     -23.5,
-     -5.2,
-     -4.3
-    ],
-    "z": [
-     2.8,
-     11
-    ],
-    "material": "sage",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry post 5",
-    "area": [
-     -23.799999999999997,
-     -23.5,
-     -9.3,
-     -8.5
-    ],
-    "z": [
-     2.8,
-     11
-    ],
-    "material": "sage",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry bracket 5",
-    "area": [
-     -25.0,
-     -23.799999999999997,
-     -9.1,
-     -8.700000000000001
-    ],
-    "z": [
-     10.2,
-     11
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "entry bracket foot 5",
-    "area": [
-     -24.299999999999997,
-     -23.799999999999997,
-     -9.1,
-     -8.700000000000001
-    ],
-    "z": [
-     9.3,
-     10.2
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
     "type": "door",
     "name": "front door 1",
     "wall": "front",
-    "at": -23.52,
+    "at": -23.56,
     "px": [
      "photo-0",
-     736,
-     665,
-     794,
-     864
+     734,
+     662,
+     797,
+     865
     ],
-    "glass_from": 0.38,
-    "from": "photo"
+    "glass_from": 0.294,
+    "from": "photo",
+    "trim": "none"
    },
    {
     "type": "door",
     "name": "front door 2",
     "wall": "front",
-    "at": -23.52,
+    "at": -23.56,
     "px": [
      "photo-0",
-     850,
-     665,
-     900,
+     840,
+     661,
+     901,
      857
     ],
-    "glass_from": 0.38,
-    "from": "photo"
+    "glass_from": 0.294,
+    "from": "photo",
+    "trim": "none"
    },
    {
     "type": "door",
     "name": "front door 3",
     "wall": "front",
-    "at": -23.52,
+    "at": -23.56,
     "px": [
      "photo-0",
-     948,
-     665,
-     991,
+     942,
+     662,
+     997,
      854
     ],
-    "glass_from": 0.38,
-    "from": "photo"
+    "glass_from": 0.294,
+    "from": "photo",
+    "trim": "none"
    },
    {
     "type": "door",
     "name": "front door 4",
     "wall": "front",
-    "at": -23.52,
+    "at": -23.56,
     "px": [
      "photo-0",
-     1041,
-     665,
-     1086,
-     848
+     1032,
+     664,
+     1090,
+     849
     ],
-    "glass_from": 0.38,
-    "from": "photo"
+    "glass_from": 0.294,
+    "from": "photo",
+    "trim": "none"
    },
    {
     "type": "rail",
@@ -960,17 +817,17 @@
     "line": [
      [
       -24.4,
-      7.2,
+      7.75,
       2.7
      ],
      [
       -26.8,
-      7.2,
+      7.75,
       0.7
      ]
     ],
     "h": 2.9,
-    "material": "clay",
+    "material": "timber",
     "from": "photo"
    },
    {
@@ -979,17 +836,17 @@
     "line": [
      [
       -24.4,
-      -1.2,
+      0.375,
       2.7
      ],
      [
       -26.8,
-      -1.2,
+      0.375,
       0.7
      ]
     ],
     "h": 2.9,
-    "material": "clay",
+    "material": "timber",
     "from": "photo"
    },
    {
@@ -998,73 +855,2134 @@
     "line": [
      [
       -24.4,
-      -9.3,
+      -8.35,
       2.7
      ],
      [
       -26.8,
-      -9.3,
+      -8.35,
       0.7
      ]
     ],
     "h": 2.9,
-    "material": "clay",
+    "material": "timber",
     "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window 1",
+    "wall": "front",
+    "at": -25.6,
+    "px": [
+     "photo-0",
+     458,
+     273,
+     550,
+     462
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window 2",
+    "wall": "front",
+    "at": 0,
+    "px": [
+     "photo-0",
+     358,
+     268,
+     431,
+     468
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "turn": [
+     -24.5,
+     17.955,
+     -36.34511
+    ],
+    "measure_turn": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window 3",
+    "wall": "front",
+    "at": 0,
+    "px": [
+     "photo-0",
+     594,
+     286,
+     640,
+     481
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "turn": [
+     -24.5,
+     10.78,
+     35.89267
+    ],
+    "measure_turn": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window 4",
+    "wall": "front",
+    "at": -25.6,
+    "px": [
+     "photo-0",
+     459,
+     606,
+     553,
+     806
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window 5",
+    "wall": "front",
+    "at": 0,
+    "px": [
+     "photo-0",
+     357,
+     606,
+     431,
+     812
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "turn": [
+     -24.5,
+     17.955,
+     -36.34511
+    ],
+    "measure_turn": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay left window 6",
+    "wall": "front",
+    "at": 0,
+    "px": [
+     "photo-0",
+     594,
+     610,
+     646,
+     806
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "turn": [
+     -24.5,
+     10.78,
+     35.89267
+    ],
+    "measure_turn": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay right window 1",
+    "wall": "front",
+    "at": -25.6,
+    "px": [
+     "photo-0",
+     1271,
+     350,
+     1356,
+     506
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay right window 2",
+    "wall": "front",
+    "at": 0,
+    "px": [
+     "photo-0",
+     1183,
+     350,
+     1262,
+     508
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "turn": [
+     -24.5,
+     -11.95,
+     -35.36246
+    ],
+    "measure_turn": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay right window 3",
+    "wall": "front",
+    "at": -25.6,
+    "px": [
+     "photo-0",
+     1292,
+     620,
+     1375,
+     800
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front bay right window 4",
+    "wall": "front",
+    "at": 0,
+    "px": [
+     "photo-0",
+     1204,
+     620,
+     1274,
+     785
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "turn": [
+     -24.5,
+     -11.95,
+     -35.36246
+    ],
+    "measure_turn": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay return 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.26,
+     1.26,
+     5.37,
+     11.2
+    ],
+    "turn": [
+     -24.5,
+     -19.25,
+     37.18471
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay return 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.26,
+     1.26,
+     15.48,
+     21.38
+    ],
+    "turn": [
+     -24.5,
+     -19.25,
+     37.18471
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left newel",
+    "area": [
+     -27.01,
+     -26.63,
+     7.56,
+     7.94
+    ],
+    "z": [
+     0.43,
+     3.75
+    ],
+    "material": "timber",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left upper post",
+    "area": [
+     -24.475,
+     -24.145,
+     7.585,
+     7.915
+    ],
+    "z": [
+     2.55,
+     5.73
+    ],
+    "material": "timber",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle newel",
+    "area": [
+     -27.01,
+     -26.63,
+     0.185,
+     0.565
+    ],
+    "z": [
+     0.43,
+     3.75
+    ],
+    "material": "timber",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle upper post",
+    "area": [
+     -24.475,
+     -24.145,
+     0.21,
+     0.54
+    ],
+    "z": [
+     2.55,
+     5.73
+    ],
+    "material": "timber",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right newel",
+    "area": [
+     -27.01,
+     -26.63,
+     -8.54,
+     -8.16
+    ],
+    "z": [
+     0.43,
+     3.75
+    ],
+    "material": "timber",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right upper post",
+    "area": [
+     -24.475,
+     -24.145,
+     -8.515,
+     -8.185
+    ],
+    "z": [
+     2.55,
+     5.73
+    ],
+    "material": "timber",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch jamb 1",
+    "area": [
+     -24.21,
+     -23.48,
+     7.24,
+     7.86
+    ],
+    "z": [
+     2.655,
+     10.995
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch bracket 1",
+    "area": [
+     -24.66,
+     -24.06,
+     7.374,
+     7.726
+    ],
+    "z": [
+     10.12,
+     10.96
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch tip 1",
+    "area": [
+     -25.25,
+     -24.33,
+     7.374,
+     7.726
+    ],
+    "z": [
+     10.56,
+     11.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch jamb 2",
+    "area": [
+     -24.21,
+     -23.48,
+     3.95,
+     4.57
+    ],
+    "z": [
+     2.655,
+     10.995
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch jamb 3",
+    "area": [
+     -24.21,
+     -23.48,
+     0.065,
+     0.685
+    ],
+    "z": [
+     2.655,
+     10.995
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch bracket 3",
+    "area": [
+     -24.66,
+     -24.06,
+     0.199,
+     0.551
+    ],
+    "z": [
+     10.12,
+     10.96
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch tip 3",
+    "area": [
+     -25.25,
+     -24.33,
+     0.199,
+     0.551
+    ],
+    "z": [
+     10.56,
+     11.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch jamb 4",
+    "area": [
+     -24.21,
+     -23.48,
+     -3.443,
+     -2.823
+    ],
+    "z": [
+     2.655,
+     10.995
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch jamb 5",
+    "area": [
+     -24.21,
+     -23.48,
+     -7.368,
+     -6.748
+    ],
+    "z": [
+     2.655,
+     10.995
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch bracket 5",
+    "area": [
+     -24.66,
+     -24.06,
+     -7.234,
+     -6.882
+    ],
+    "z": [
+     10.12,
+     10.96
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch tip 5",
+    "area": [
+     -25.25,
+     -24.33,
+     -7.234,
+     -6.882
+    ],
+    "z": [
+     10.56,
+     11.11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch sill",
+    "area": [
+     -24.25,
+     -23.45,
+     -8.38,
+     7.79
+    ],
+    "z": [
+     2.67,
+     3.093
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry head",
+    "area": [
+     -23.78,
+     -23.45,
+     -8.28,
+     7.92
+    ],
+    "z": [
+     9.79,
+     10.94
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 muntin 1",
+    "area": [
+     -23.399,
+     -23.301,
+     5.579,
+     5.627
+    ],
+    "z": [
+     4.778,
+     9.26
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 panel 1",
+    "area": [
+     -23.404,
+     -23.301,
+     4.84,
+     5.715
+    ],
+    "z": [
+     3.41,
+     4.648
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 muntin 2",
+    "area": [
+     -23.399,
+     -23.301,
+     5.993,
+     6.041
+    ],
+    "z": [
+     4.778,
+     9.26
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 panel 2",
+    "area": [
+     -23.404,
+     -23.301,
+     5.835,
+     6.71
+    ],
+    "z": [
+     3.41,
+     4.648
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 bar 1",
+    "area": [
+     -23.404,
+     -23.301,
+     5.15,
+     6.47
+    ],
+    "z": [
+     5.924,
+     5.974
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 bar 2",
+    "area": [
+     -23.404,
+     -23.301,
+     5.15,
+     6.47
+    ],
+    "z": [
+     7.004,
+     7.054
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 bar 3",
+    "area": [
+     -23.404,
+     -23.301,
+     5.15,
+     6.47
+    ],
+    "z": [
+     8.085,
+     8.135
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 surround 1",
+    "area": [
+     -23.669,
+     -23.49,
+     4.567,
+     4.703
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 surround 2",
+    "area": [
+     -23.669,
+     -23.49,
+     6.917,
+     7.053
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 lock",
+    "area": [
+     -23.49,
+     -23.33,
+     4.83,
+     4.99
+    ],
+    "z": [
+     5.7,
+     6.22
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 transom",
+    "area": [
+     -23.816,
+     -23.63,
+     4.75,
+     6.97
+    ],
+    "z": [
+     10.02,
+     10.83
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 lantern",
+    "area": [
+     -23.94,
+     -23.76,
+     5.775,
+     5.945
+    ],
+    "z": [
+     10.2,
+     10.85
+    ],
+    "material": "foundation",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 box",
+    "area": [
+     -24.41,
+     -24.17,
+     4.034,
+     4.486
+    ],
+    "z": [
+     5.89,
+     6.97
+    ],
+    "material": "letter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 1 lid",
+    "area": [
+     -24.47,
+     -24.14,
+     4.008,
+     4.512
+    ],
+    "z": [
+     6.875,
+     7.014
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 muntin 1",
+    "area": [
+     -23.399,
+     -23.301,
+     2.276,
+     2.324
+    ],
+    "z": [
+     4.883,
+     9.33
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 panel 1",
+    "area": [
+     -23.404,
+     -23.301,
+     1.51,
+     2.425
+    ],
+    "z": [
+     3.53,
+     4.753
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 muntin 2",
+    "area": [
+     -23.399,
+     -23.301,
+     2.716,
+     2.764
+    ],
+    "z": [
+     4.883,
+     9.33
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 panel 2",
+    "area": [
+     -23.404,
+     -23.301,
+     2.545,
+     3.46
+    ],
+    "z": [
+     3.53,
+     4.753
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 bar 1",
+    "area": [
+     -23.404,
+     -23.301,
+     1.82,
+     3.22
+    ],
+    "z": [
+     6.02,
+     6.07
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 bar 2",
+    "area": [
+     -23.404,
+     -23.301,
+     1.82,
+     3.22
+    ],
+    "z": [
+     7.092,
+     7.142
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 bar 3",
+    "area": [
+     -23.404,
+     -23.301,
+     1.82,
+     3.22
+    ],
+    "z": [
+     8.163,
+     8.213
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 surround 1",
+    "area": [
+     -23.669,
+     -23.49,
+     1.237,
+     1.373
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 surround 2",
+    "area": [
+     -23.669,
+     -23.49,
+     3.667,
+     3.803
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 lock",
+    "area": [
+     -23.49,
+     -23.33,
+     1.5,
+     1.66
+    ],
+    "z": [
+     5.82,
+     6.34
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 transom",
+    "area": [
+     -23.816,
+     -23.63,
+     1.43,
+     3.77
+    ],
+    "z": [
+     10.02,
+     10.83
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 lantern",
+    "area": [
+     -23.94,
+     -23.76,
+     2.515,
+     2.685
+    ],
+    "z": [
+     10.2,
+     10.85
+    ],
+    "material": "foundation",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 box",
+    "area": [
+     -24.41,
+     -24.17,
+     0.149,
+     0.601
+    ],
+    "z": [
+     5.89,
+     6.97
+    ],
+    "material": "letter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 2 lid",
+    "area": [
+     -24.47,
+     -24.14,
+     0.123,
+     0.627
+    ],
+    "z": [
+     6.875,
+     7.014
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 muntin 1",
+    "area": [
+     -23.399,
+     -23.301,
+     -2.014,
+     -1.966
+    ],
+    "z": [
+     4.852,
+     9.32
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 panel 1",
+    "area": [
+     -23.404,
+     -23.301,
+     -2.71,
+     -1.9
+    ],
+    "z": [
+     3.49,
+     4.722
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 muntin 2",
+    "area": [
+     -23.399,
+     -23.301,
+     -1.644,
+     -1.596
+    ],
+    "z": [
+     4.852,
+     9.32
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 panel 2",
+    "area": [
+     -23.404,
+     -23.301,
+     -1.78,
+     -0.97
+    ],
+    "z": [
+     3.49,
+     4.722
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 bar 1",
+    "area": [
+     -23.404,
+     -23.301,
+     -2.4,
+     -1.21
+    ],
+    "z": [
+     5.994,
+     6.044
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 bar 2",
+    "area": [
+     -23.404,
+     -23.301,
+     -2.4,
+     -1.21
+    ],
+    "z": [
+     7.071,
+     7.121
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 bar 3",
+    "area": [
+     -23.404,
+     -23.301,
+     -2.4,
+     -1.21
+    ],
+    "z": [
+     8.148,
+     8.198
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 surround 1",
+    "area": [
+     -23.669,
+     -23.49,
+     -2.983,
+     -2.847
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 surround 2",
+    "area": [
+     -23.669,
+     -23.49,
+     -0.763,
+     -0.627
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 lock",
+    "area": [
+     -23.49,
+     -23.33,
+     -2.72,
+     -2.56
+    ],
+    "z": [
+     5.78,
+     6.3
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 transom",
+    "area": [
+     -23.816,
+     -23.63,
+     -2.78,
+     -0.69
+    ],
+    "z": [
+     10.02,
+     10.83
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 lantern",
+    "area": [
+     -23.94,
+     -23.76,
+     -1.82,
+     -1.65
+    ],
+    "z": [
+     10.2,
+     10.85
+    ],
+    "material": "foundation",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 box",
+    "area": [
+     -24.41,
+     -24.17,
+     -3.359,
+     -2.907
+    ],
+    "z": [
+     5.89,
+     6.97
+    ],
+    "material": "letter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 3 lid",
+    "area": [
+     -24.47,
+     -24.14,
+     -3.385,
+     -2.881
+    ],
+    "z": [
+     6.875,
+     7.014
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 muntin 1",
+    "area": [
+     -23.399,
+     -23.301,
+     -5.601,
+     -5.553
+    ],
+    "z": [
+     4.859,
+     9.27
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 panel 1",
+    "area": [
+     -23.404,
+     -23.301,
+     -6.51,
+     -5.38
+    ],
+    "z": [
+     3.52,
+     4.729
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 muntin 2",
+    "area": [
+     -23.399,
+     -23.301,
+     -5.017,
+     -4.969
+    ],
+    "z": [
+     4.859,
+     9.27
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 panel 2",
+    "area": [
+     -23.404,
+     -23.301,
+     -5.26,
+     -4.13
+    ],
+    "z": [
+     3.52,
+     4.729
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 bar 1",
+    "area": [
+     -23.404,
+     -23.301,
+     -6.2,
+     -4.37
+    ],
+    "z": [
+     5.986,
+     6.036
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 bar 2",
+    "area": [
+     -23.404,
+     -23.301,
+     -6.2,
+     -4.37
+    ],
+    "z": [
+     7.049,
+     7.099
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 bar 3",
+    "area": [
+     -23.404,
+     -23.301,
+     -6.2,
+     -4.37
+    ],
+    "z": [
+     8.112,
+     8.162
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 surround 1",
+    "area": [
+     -23.669,
+     -23.49,
+     -6.783,
+     -6.647
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 surround 2",
+    "area": [
+     -23.669,
+     -23.49,
+     -3.923,
+     -3.787
+    ],
+    "z": [
+     3.09,
+     9.8
+    ],
+    "material": "jamb",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 lock",
+    "area": [
+     -23.49,
+     -23.33,
+     -6.52,
+     -6.36
+    ],
+    "z": [
+     5.81,
+     6.33
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 transom",
+    "area": [
+     -23.816,
+     -23.63,
+     -6.58,
+     -3.84
+    ],
+    "z": [
+     10.02,
+     10.83
+    ],
+    "material": "panels",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 lantern",
+    "area": [
+     -23.94,
+     -23.76,
+     -5.295,
+     -5.125
+    ],
+    "z": [
+     10.2,
+     10.85
+    ],
+    "material": "foundation",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 box",
+    "area": [
+     -24.41,
+     -24.17,
+     -7.284,
+     -6.832
+    ],
+    "z": [
+     5.89,
+     6.97
+    ],
+    "material": "letter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leaf 4 lid",
+    "area": [
+     -24.47,
+     -24.14,
+     -7.31,
+     -6.806
+    ],
+    "z": [
+     6.875,
+     7.014
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "north return",
+    "area": [
+     18.7,
+     27.4,
+     5.66,
+     15.2
+    ],
+    "top": 22.62,
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north corner 1",
+    "area": [
+     27.234,
+     27.544,
+     5.505,
+     5.815
+    ],
+    "z": [
+     0.47,
+     22.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north corner 2",
+    "area": [
+     27.234,
+     27.544,
+     15.045,
+     15.355
+    ],
+    "z": [
+     0.47,
+     22.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north plinth",
+    "area": [
+     27.28,
+     27.56,
+     5.66,
+     15.2
+    ],
+    "z": [
+     "ground",
+     1.99
+    ],
+    "material": "foundation",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "north back sash",
+    "wall": "back",
+    "at": 27.4,
+    "box": [
+     8.81,
+     12.05,
+     16.05,
+     20.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "north end door",
+    "wall": "left",
+    "at": 15.2,
+    "box": [
+     19.935,
+     23.005,
+     3.55,
+     10.31
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "north side light",
+    "wall": "left",
+    "at": 15.2,
+    "box": [
+     23.5,
+     26.0,
+     15.98,
+     20.33
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north landing",
+    "area": [
+     18.92,
+     22.4,
+     15.42,
+     19.06
+    ],
+    "z": [
+     "ground",
+     3.55
+    ],
+    "material": "timber",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "north garden steps",
+    "wall": "back",
+    "at": 22.4,
+    "z": 3.55,
+    "span": [
+     15.42,
+     19.06
+    ],
+    "count": 5,
+    "run": 0.925,
+    "to": 0.96,
+    "material": "timber",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "north side rail",
+    "line": [
+     [
+      19.03,
+      18.91,
+      3.55
+     ],
+     [
+      22.38,
+      18.91,
+      3.55
+     ]
+    ],
+    "h": 2.86,
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "north descent",
+    "line": [
+     [
+      22.38,
+      18.91,
+      3.55
+     ],
+     [
+      25.89,
+      18.91,
+      1.42
+     ]
+    ],
+    "h": 2.86,
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north end post 0",
+    "area": [
+     22.215,
+     22.445,
+     18.795,
+     19.025
+    ],
+    "z": [
+     3.2,
+     6.53
+    ],
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north end post 1",
+    "area": [
+     25.775,
+     26.005,
+     18.795,
+     19.025
+    ],
+    "z": [
+     1.07,
+     4.4
+    ],
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "north main sash 1",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     15.605,
+     18.875,
+     4.22,
+     10.52
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "north main sash 2",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     15.605,
+     18.875,
+     15.7,
+     21.06
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "south return",
+    "area": [
+     18.7,
+     27.4,
+     -15.6,
+     -5.96
+    ],
+    "top": 22.62,
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south corner 1",
+    "area": [
+     27.234,
+     27.544,
+     -15.755,
+     -15.445
+    ],
+    "z": [
+     0.47,
+     22.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south corner 2",
+    "area": [
+     27.234,
+     27.544,
+     -6.115,
+     -5.805
+    ],
+    "z": [
+     0.47,
+     22.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south plinth",
+    "area": [
+     27.28,
+     27.56,
+     -15.6,
+     -5.96
+    ],
+    "z": [
+     "ground",
+     1.99
+    ],
+    "material": "foundation",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "south back sash",
+    "wall": "back",
+    "at": 27.4,
+    "box": [
+     -12.4,
+     -9.16,
+     16.05,
+     20.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "south end door",
+    "wall": "right",
+    "at": -15.6,
+    "box": [
+     19.935,
+     23.005,
+     3.55,
+     10.31
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "south side light",
+    "wall": "right",
+    "at": -15.6,
+    "box": [
+     23.5,
+     26.0,
+     15.98,
+     20.33
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing",
+    "area": [
+     18.92,
+     22.4,
+     -19.46,
+     -15.82
+    ],
+    "z": [
+     "ground",
+     3.55
+    ],
+    "material": "timber",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "south garden steps",
+    "wall": "back",
+    "at": 22.4,
+    "z": 3.55,
+    "span": [
+     -19.46,
+     -15.82
+    ],
+    "count": 5,
+    "run": 0.925,
+    "to": 0.46,
+    "material": "timber",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "south side rail",
+    "line": [
+     [
+      19.03,
+      -19.31,
+      3.55
+     ],
+     [
+      22.38,
+      -19.31,
+      3.55
+     ]
+    ],
+    "h": 2.86,
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "south descent",
+    "line": [
+     [
+      22.38,
+      -19.31,
+      3.55
+     ],
+     [
+      25.89,
+      -19.31,
+      1.08
+     ]
+    ],
+    "h": 2.86,
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south end post 0",
+    "area": [
+     22.215,
+     22.445,
+     -19.425,
+     -19.195
+    ],
+    "z": [
+     3.2,
+     6.53
+    ],
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south end post 1",
+    "area": [
+     25.775,
+     26.005,
+     -19.425,
+     -19.195
+    ],
+    "z": [
+     0.73,
+     4.06
+    ],
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "south main sash 1",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     -19.275,
+     -16.005,
+     4.22,
+     10.52
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "south main sash 2",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     -19.275,
+     -16.005,
+     15.7,
+     21.06
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "court landing",
+    "area": [
+     18.91,
+     24.71,
+     -6.09,
+     5.79
+    ],
+    "z": [
+     "ground",
+     2.34
+    ],
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "court steps",
+    "wall": "back",
+    "at": 24.71,
+    "span": [
+     -5.94,
+     5.62
+    ],
+    "z": 2.34,
+    "count": 3,
+    "run": 0.927,
+    "to": 0.88,
+    "material": "timber",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "upper gallery",
+    "area": [
+     18.91,
+     26.22,
+     -6.05,
+     5.79
+    ],
+    "z": [
+     12.57,
+     13.86
+    ],
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "gallery edge",
+    "area": [
+     25.94,
+     27.64,
+     -6.12,
+     5.78
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.237,
+       0,
+       20.064
+      ]
+     ]
+    },
+    "thick": 0.61,
+    "material": "chestnut",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "gallery guard",
+    "line": [
+     [
+      26.09,
+      -6,
+      13.86
+     ],
+     [
+      26.09,
+      5.7,
+      13.86
+     ]
+    ],
+    "h": 2.93,
+    "material": "timber",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gallery post",
+    "area": [
+     25.965,
+     26.215,
+     -0.275,
+     -0.025
+    ],
+    "z": [
+     13.69,
+     16.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "gallery door 1-1",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     -4.235,
+     -1.205,
+     2.34,
+     8.99
+    ],
+    "glass_from": 0.45,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "gallery door 1-2",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     0.845,
+     3.875,
+     2.34,
+     8.99
+    ],
+    "glass_from": 0.45,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "gallery door 2-1",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     -4.235,
+     -1.205,
+     13.86,
+     20.509999999999998
+    ],
+    "glass_from": 0.45,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "gallery door 2-2",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     0.845,
+     3.875,
+     13.86,
+     20.509999999999998
+    ],
+    "glass_from": 0.45,
+    "from": "guess"
    }
   ],
   "colors": {
-   "wood": "#8fb0a6",
+   "wood": "#91afa9",
    "trim": "#dfe0dc",
    "frame": "#4a4744",
    "door": "#2f2c2a",
    "roof": "#5b5c62",
-   "clay": "#8a4a3c",
+   "clay": "#935346",
    "sage": "#8aa69c",
-   "shingles": "#6b5a55"
+   "shingles": "#6b5a55",
+   "timber": "#754334",
+   "chestnut": "#62352b",
+   "jamb": "#829d88",
+   "panels": "#453930",
+   "letter": "#353029",
+   "brass": "#c89f64",
+   "dark": "#474746",
+   "foundation": "#8f847b"
   },
   "openings": [
-   {
-    "on": "front bay left",
-    "px": [
-     [
-      458,
-      273,
-      549,
-      462
-     ],
-     [
-      358,
-      268,
-      431,
-      468
-     ],
-     [
-      594,
-      286,
-      640,
-      481
-     ],
-     [
-      459,
-      606,
-      550,
-      806
-     ],
-     [
-      357,
-      606,
-      431,
-      812
-     ],
-     [
-      594,
-      610,
-      646,
-      806
-     ]
-    ],
-    "door": []
-   },
    {
     "on": "front A",
     "px": [
@@ -1079,36 +2997,6 @@
       345,
       1061,
       508
-     ]
-    ],
-    "door": []
-   },
-   {
-    "on": "front bay right",
-    "px": [
-     [
-      1271,
-      350,
-      1356,
-      506
-     ],
-     [
-      1183,
-      350,
-      1262,
-      508
-     ],
-     [
-      1292,
-      620,
-      1375,
-      800
-     ],
-     [
-      1204,
-      620,
-      1274,
-      785
      ]
     ],
     "door": []
@@ -1151,14 +3039,6 @@
     "wall": "back"
    },
    {
-    "on": "B",
-    "z": [
-     -5,
-     30
-    ],
-    "color": "#e2dfd6"
-   },
-   {
     "on": "A",
     "z": [
      -5,
@@ -1186,7 +3066,7 @@
     "wall": "front"
    },
    {
-    "on": "bay left",
+    "on": "left projection",
     "z": [
      -5,
      13.1
@@ -1194,7 +3074,7 @@
     "color": "#8a4a3c"
    },
    {
-    "on": "bay left",
+    "on": "left projection",
     "z": [
      13.1,
      13.9
@@ -1202,7 +3082,7 @@
     "color": "#dfe0dc"
    },
    {
-    "on": "bay left",
+    "on": "left projection",
     "z": [
      24.2,
      26.6
@@ -1210,7 +3090,7 @@
     "color": "#dfe0dc"
    },
    {
-    "on": "bay right",
+    "on": "right projection",
     "z": [
      -5,
      13.1
@@ -1218,7 +3098,7 @@
     "color": "#8a4a3c"
    },
    {
-    "on": "bay right",
+    "on": "right projection",
     "z": [
      13.1,
      13.9
@@ -1226,18 +3106,68 @@
     "color": "#dfe0dc"
    },
    {
-    "on": "bay right",
+    "on": "right projection",
     "z": [
      24.2,
      26.6
+    ],
+    "color": "#dfe0dc"
+   },
+   {
+    "on": "north return",
+    "z": [
+     -5,
+     13.1
+    ],
+    "color": "#935346"
+   },
+   {
+    "on": "north return",
+    "z": [
+     13.1,
+     13.91
+    ],
+    "color": "#dfe0dc"
+   },
+   {
+    "on": "south return",
+    "z": [
+     -5,
+     13.1
+    ],
+    "color": "#935346"
+   },
+   {
+    "on": "south return",
+    "z": [
+     13.1,
+     13.91
     ],
     "color": "#dfe0dc"
    }
   ],
   "blank": [
-   "left bay left",
+   "left left projection",
    "left entry",
-   "right entry"
+   "right entry",
+   "front left projection",
+   "front right projection",
+   "right right projection",
+   "right left projection",
+   "left right projection",
+   "back A",
+   "front B",
+   "back B",
+   "left B",
+   "right B",
+   "back north return",
+   "front north return",
+   "left north return",
+   "right north return",
+   "back south return",
+   "front south return",
+   "left south return",
+   "right south return"
   ],
   "stoop": false,
   "fill": true
