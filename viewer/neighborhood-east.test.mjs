@@ -32,7 +32,8 @@ async function snapshot() {
       const row = b[4],
         study = studies[row],
         roof = [];
-      const shape = (drawnOnFootprint(b, study) ? undefined : models.get(row)) ?? fallback(b, study.height ?? b[1]);
+      const shape = (drawnOnFootprint(b, study) ? undefined : models.get(row)) ??
+        study.fittedFallback?.(b) ?? fallback(b, study.height ?? b[1]);
       const size = dimensions(shape, study.supported);
       const display = study.displayShape?.(shape, size) ?? shape;
       const { faces } = wallPlanes(display, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
@@ -107,7 +108,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
   for (const [row, view] of [
     [4317, fair.study.courtView], [4878, franklin.study.streetView],
     [4405, sites.get(4405).study.courtView], [5452, sites.get(5452).study.streetView],
-    [5753, sites.get(5753).study.courtView],
+    [5753, sites.get(5753).study.courtView], [5903, sites.get(5903).study.courtView],
   ]) {
     const [x, y, a, b] = view;
     for (const [u, v] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) assert.ok(!walls.inside(x + u, y + v));
@@ -157,7 +158,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [4256, [6020], 0], [4299, [5204, 5205, 5244], 4], [4290, [5215, 5217, 5218, 5231, 5232, 5233], 6],
     [4317, [51570, 51572], 0], [4878, [52816, 52817, 52824], 1],
     [4405, [53670, 53673], 0], [5452, [54811, 54815, 54819], 0],
-    [5753, [55894], 2],
+    [5753, [55894], 2], [5903, [54493], 1],
   ]) {
     const { b, roof } = sites.get(row);
     const floor = buildingSite(b, terrain, streets).base;
@@ -179,7 +180,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     };
     for (const i of trees) {
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
-      if ([4317, 4878, 4405, 5452, 5753].includes(row)) assert.equal(limits, undefined);
+      if ([4317, 4878, 4405, 5452, 5753, 5903].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
       assert.equal(fitted.variant, limits ? "auburn-court" : "rear-courts");
       assert.equal(fitted.row, source.row);
@@ -204,7 +205,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         return false;
       }
       assert.ok(hits(source, 0), "confirm original conflict " + i);
-      const levels = [4405, 5452, 5753].includes(row) ? [0, 1, 2] : [0, 1];
+      const levels = [4405, 5452, 5753, 5903].includes(row) ? [0, 1, 2] : [0, 1];
       for (const level of levels) assert.ok(!hits(fitted, level), "tree " + i + " at level " + level);
       assert.ok(hits(source, 0), "districts off must restore " + i);
       assert.ok(!hits(auburnTree(i, point, source, byRow, true), 0), "second visit " + i);
@@ -339,11 +340,62 @@ test("Elm opens the covered parking and door recess below separate soffits", () 
   }
 });
 
+test("Antrim keeps the two roof pitches over inset walls and steps down toward the drive", () => {
+  const { b, study, frames, shape, size, roof } = sites.get(5903);
+  const front = frames[0], near = trace(5903);
+  assert.equal(b[0], "368-7");
+  assert.equal(b[6], null);
+  assert.equal(districtStudy(b), study);
+  assert.equal(districtStudy(b, false), undefined);
+  assert.equal(districtHeight(b, undefined, true), 30.7);
+  assert.ok(Math.abs(size.h - 29.51) < 0.01);
+  assert.ok(front.front && Math.abs(front.w - 38.74) < 0.01);
+  assert.equal(exteriorSource(5903, study).url, "https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035");
+  assert.ok(!sites.has(5827) && !sites.has(5927));
+  const ring = b[3][0][0].slice();
+  ring[2] += 1;
+  for (const changed of [b.with(1, 31), b.with(3, [[ring]]), b.with(5, [[2578, 98]]), b.with(6, ["survey"])]) {
+    assert.equal(districtStudy(changed), undefined);
+    assert.equal(study.fittedFallback(changed), undefined);
+  }
+  assert.deepEqual(study.fittedFallback(b), shape);
+  const z = (u, d) => Math.max(...roof.map(t =>
+    roofHeight(front.X + front.u*u + front.v*d, front.Y + front.v*u - front.u*d, t)));
+  assert.ok(Math.abs(z(17, 1.24) - 22.73) < 0.05);
+  assert.ok(Math.abs(z(17, -8.514) - 29.41) < 0.02);
+  assert.ok(Math.abs(z(17, -18.46) - 22.74) < 0.06);
+  for (const { args: [outline] } of near.form)
+    for (const [u, y, d] of outline)
+      assert.ok(Math.abs(y - z(u,d) - 0.053) < 0.001, "flashing on its pitch");
+  assert.equal(near.glass.filter(({f, args}) => f.front && args[1] > 15).length, 5);
+  const party = frames.find(f => f.w > 38 && !f.front);
+  assert.ok(party && !near.glass.some(({f}) => f.bearing === party.bearing));
+
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const rise = (x, d) => terrain.elevationAt(front.X + front.u*x + front.v*d,
+    front.Y + front.v*x - front.u*d) - base;
+  const boxes = [];
+  const p = { box: (...args) => boxes.push(args), column() {}, form() {}, glass() {}, sign() {}, apron() {} };
+  draw({ ...front, fine: true, mobile: false, dist: 25, rise }, p, study);
+  const treads = boxes.filter(([, , , , h, d]) => h === 0.108 && d > 3.9);
+  assert.equal(treads.length, 6);
+  const landing = boxes.find(([, , , w, h]) => w > 25 && h === 0.54);
+  const heights = [landing[1] + landing[4], ...treads.map(t => t[1] + t[4])];
+  const last = treads.at(-1);
+  heights.push(rise(last[0] + last[3]/2 - 0.084, last[2]) + 0.357);
+  const step = heights[0] - heights[1];
+  assert.ok(step > 0.5 && step < 0.57);
+  for (let i = 1; i < heights.length; i++)
+    assert.ok(Math.abs(heights[i-1] - heights[i] - step) < 0.001);
+  assert.ok(treads.every((t, i) => !i || t[0] > treads[i-1][0]));
+});
+
 test("The open porches and dormers have closed shells and walls behind each pane", () => {
   for (const [n, counts, labels] of [
     [4299, [48, 40], ["41"]], [4290, [61, 82], ["46", "48"]],
     [4317, [43, 19], ["25A"]], [4878, [47, 8], []], [4405, [37, 26], []],
-    [5753, [45, 0], ["141"]],
+    [5753, [45, 0], ["141"]], [5903, [18, 4], ["14"]],
   ]) {
     const { display: { vertices, index }, faces, roof } = sites.get(n);
     const edges = new Set();
