@@ -10,6 +10,10 @@ import { gateOpenings } from "./neighborhood-gates.mjs";
 // their clear spans at the feet of the photographed entrance flights.
 const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421, -20575, 74351, -20393];
 const cuts = [
+  // At 134–136 Hancock the stair points along the fence. Allow a turn
+  // onto the brick sidewalk at its foot, keeping the corner return.
+  { row: 5498, id: 17860, path: [13428, -29841, 13397, -29816, 13623, -29538, 13761, -29387,
+    14059, -29620, 14393, -29847, 14559, -29940], segment: 1, from: .186, to: .309 },
   { row: 6732, id: 2647, path: gore, segment: 4, from: .042, to: .078 },
   { row: 6741, id: 2647, path: gore, segment: 4, from: .317, to: .353 },
   // The steps at 99 Thorndike sit on the left, behind the tree in
