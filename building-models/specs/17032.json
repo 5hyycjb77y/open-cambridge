@@ -1,0 +1,6593 @@
+{
+ "address": "11 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17032,
+ "lot": "93-99",
+ "building_id": "631-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763744.3909230479,
+   2957812.8005738175
+  ],
+  "x_axis_deg": 143.1133866031087,
+  "z0_navd88_ft": 7.578724999999821
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4906.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:46:30 GMT",
+    "sha256": "bb5e74033627a3e30bba14b61e28dcd80c15e0441ab78734d7832293374e9342"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/4906.jpg",
+    "taken": "2019-08-06",
+    "server_date": "Wed, 24 Feb 2021 20:19:04 GMT",
+    "sha256": "8c2da982d2f1d20f34c92f7585b69033e128fab94b116198f7032bfcaeb6ce3f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4906",
+    "exterior": [
+     [
+      "Style",
+      "OFFICE"
+     ],
+     [
+      "Occupancy",
+      "GEN-OFFICE"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "14228"
+     ],
+     [
+      "Year Built",
+      "1910"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5777fb4bd725245ccdd6b643e68bfdeed236a074",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 9589,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.05,
+   "within_1ft": 0.997,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 9589,
+   "covered": 1.0,
+   "median_ft": 0.63,
+   "bias_ft": 0.63,
+   "within_1ft": 0.977,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 6355,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 216,
+   "guess": 93
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.3483792627438544,
+    -0.45523021220719745,
+    0.5827641741119683,
+    -68.05558286759575,
+    -51.496566859151905,
+    5.665824741516271,
+    835.7348135083543
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.17756051024525,
+   "renamed": {},
+   "eye_ft": 5.6,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.914,
+    "outline_after": 0.914,
+    "wire_before": 0.699,
+    "wire_after": 0.699
+   }
+  }
+ },
+ "spec": {
+  "title": "11 Brookline St",
+  "notes": [
+   "Photo-1 is dated August 2019. Photo-0 has no date and shows the same front.",
+   "The front runs 3 degrees off the building frame, so the front parts and windows are turned to follow it."
+  ],
+  "unresolved": [
+   "The rear walls, the court and the left side are not in any photo. Their windows are guesses, and so is the plain back door in the court.",
+   "The depth of the recessed entry (about 5.3 ft) is estimated from the door and back wall seen at an angle.",
+   "The right side is in deep shadow. Only one upper window can be measured, and its sill is dim, so its height is good to about 0.5 ft. Its low arched head is drawn flat. The other five upper windows on that wall are guesses copied from it. A possible lower opening behind the alley gate is left out.",
+   "The two roof boxes near the inner corner are laser measurements. The photos do not show what they are.",
+   "The top edge of the right wall reads about 28.0 ft in the photo, but the laser returns there reach about 27.5 to 27.8 ft. The coping follows the laser, at 27.65 ft.",
+   "The laser has 17 returns at about 14 ft in the alley beside the right wall, outside the outline, about 74 to 83 ft back from the front. No photo shows what they are, so nothing is modeled there."
+  ],
+  "corners": {
+   "A.fl": [
+    -38.7,
+    0.0,
+    27.2
+   ],
+   "A.fr": [
+    -38.7,
+    -36.6,
+    27.2
+   ],
+   "A.bl": [
+    63.4,
+    0.0,
+    27.2
+   ],
+   "A.br": [
+    63.4,
+    -36.6,
+    27.2
+   ],
+   "B.fl": [
+    -40.1,
+    59.7,
+    27.1
+   ],
+   "B.fr": [
+    -40.1,
+    0.0,
+    27.1
+   ],
+   "B.bl": [
+    -3.5,
+    59.7,
+    27.1
+   ],
+   "B.br": [
+    -3.5,
+    0.0,
+    27.1
+   ],
+   "c1.fl": [
+    -0.1,
+    -0.5,
+    31.0
+   ],
+   "c1.fr": [
+    -0.1,
+    -4.4,
+    31.0
+   ],
+   "c1.bl": [
+    5.8,
+    -0.5,
+    31.0
+   ],
+   "c1.br": [
+    5.8,
+    -4.4,
+    31.0
+   ],
+   "c2.fl": [
+    -5.8,
+    0.5,
+    30.7
+   ],
+   "c2.fr": [
+    -5.8,
+    -1.8,
+    30.7
+   ],
+   "c2.bl": [
+    -3.9,
+    0.5,
+    30.7
+   ],
+   "c2.br": [
+    -3.9,
+    -1.8,
+    30.7
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      898,
+      279,
+      -39.82,
+      -38.08,
+      14.75
+     ],
+     [
+      81,
+      447,
+      -45.25,
+      61.57,
+      14.7
+     ],
+     [
+      906,
+      694,
+      -38.0,
+      -36.48,
+      0.35
+     ],
+     [
+      81,
+      566,
+      -43.3,
+      60.72,
+      -0.6
+     ],
+     [
+      99,
+      346,
+      -44.81,
+      60.9,
+      27.5
+     ],
+     [
+      625,
+      59,
+      -35.37,
+      -20.51,
+      32.6
+     ]
+    ],
+    "edges": [
+     [
+      875,
+      74,
+      883,
+      266,
+      -38.1,
+      -36.48
+     ],
+     [
+      890,
+      376,
+      906,
+      694,
+      -38.1,
+      -36.48
+     ],
+     [
+      99,
+      373,
+      94,
+      439,
+      -43.4,
+      60.72
+     ],
+     [
+      90,
+      470,
+      81,
+      566,
+      -43.4,
+      60.72
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -0.1,
+     5.8,
+     -4.4,
+     -0.5
+    ],
+    "z": [
+     24.2,
+     31.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -5.8,
+     -3.9,
+     -1.8,
+     0.5
+    ],
+    "z": [
+     24.1,
+     30.7
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper",
+    "area": [
+     [
+      63.0,
+      -39.5
+     ],
+     [
+      64.1,
+      1.1
+     ],
+     [
+      4.7,
+      2.8
+     ],
+     [
+      4.6,
+      -0.2
+     ],
+     [
+      -3.2,
+      0.1
+     ],
+     [
+      -1.5,
+      59.9
+     ],
+     [
+      -43.2,
+      60.72
+     ],
+     [
+      -37.9,
+      -36.47
+     ]
+    ],
+    "top": 27.25,
+    "base": 9.05,
+    "material": "brick",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "lower",
+    "area": [
+     [
+      63.0,
+      -39.5
+     ],
+     [
+      64.1,
+      1.1
+     ],
+     [
+      4.7,
+      2.8
+     ],
+     [
+      4.6,
+      -0.2
+     ],
+     [
+      -3.2,
+      0.1
+     ],
+     [
+      -1.5,
+      59.9
+     ],
+     [
+      -43.2,
+      60.72
+     ],
+     [
+      -40.17,
+      5.07
+     ],
+     [
+      -34.87,
+      5.35
+     ],
+     [
+      -34.35,
+      -4.33
+     ],
+     [
+      -39.64,
+      -4.62
+     ],
+     [
+      -37.9,
+      -36.47
+     ]
+    ],
+    "top": 9.06,
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 1",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     503.2,
+     219.2,
+     550.8,
+     322.4
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 2",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     566.0,
+     194.8,
+     624.4,
+     308.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 3",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     640.8,
+     170.0,
+     711.2,
+     287.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 4",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     730.0,
+     134.0,
+     818.8,
+     260.8
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 5",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     417.0,
+     252.5,
+     452.0,
+     348.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 6",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     372.0,
+     268.0,
+     402.5,
+     360.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 7",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     333.8,
+     283.0,
+     359.5,
+     368.8
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 8",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     299.2,
+     296.2,
+     320.8,
+     376.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 9",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     252.5,
+     315.0,
+     270.5,
+     392.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 10",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     227.0,
+     325.0,
+     242.5,
+     397.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 11",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     204.5,
+     335.0,
+     218.8,
+     402.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 12",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     183.0,
+     346.2,
+     196.2,
+     406.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 13",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     154.2,
+     354.5,
+     164.0,
+     415.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 14",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     138.0,
+     360.5,
+     145.8,
+     418.8
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 15",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     123.0,
+     366.8,
+     130.0,
+     422.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper window 16",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     110.0,
+     372.5,
+     116.2,
+     426.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 1",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     498.8,
+     424.8,
+     550.8,
+     479.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 2",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     566.0,
+     416.0,
+     626.0,
+     478.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 3",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     644.0,
+     407.2,
+     717.2,
+     475.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 4",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     737.2,
+     399.2,
+     828.8,
+     471.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 5",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     412.0,
+     434.5,
+     451.2,
+     485.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 6",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     291.2,
+     448.8,
+     316.2,
+     489.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 7",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     244.8,
+     454.2,
+     264.5,
+     490.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 8",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     220.0,
+     457.5,
+     236.8,
+     491.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 9",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     197.0,
+     460.0,
+     212.5,
+     492.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 10",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     176.0,
+     463.0,
+     190.5,
+     493.0
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 11",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     145.2,
+     466.8,
+     157.5,
+     495.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 12",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     129.0,
+     468.0,
+     140.5,
+     495.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 13",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     113.8,
+     470.5,
+     124.2,
+     495.5
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front lower window 14",
+    "wall": "front",
+    "at": 0.4,
+    "px": [
+     "photo-1",
+     99.5,
+     472.0,
+     109.2,
+     496.2
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "block",
+    "name": "pier 1 lower",
+    "area": [
+     [
+      -37.6,
+      -36.46
+     ],
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.19,
+      -34.89
+     ],
+     [
+      -38.1,
+      -36.48
+     ]
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 1 upper",
+    "area": [
+     [
+      -37.6,
+      -36.46
+     ],
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.19,
+      -34.89
+     ],
+     [
+      -38.1,
+      -36.48
+     ]
+    ],
+    "z": [
+     14.5,
+     24
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 1 base",
+    "area": [
+     [
+      -37.6,
+      -36.46
+     ],
+     [
+      -37.69,
+      -34.76
+     ],
+     [
+      -38.39,
+      -34.8
+     ],
+     [
+      -38.3,
+      -36.49
+     ]
+    ],
+    "z": [
+     14.6,
+     15.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 2 lower",
+    "area": [
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.5,
+      -10.77
+     ],
+     [
+      -39.36,
+      -13.32
+     ]
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 2 upper",
+    "area": [
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.5,
+      -10.77
+     ],
+     [
+      -39.36,
+      -13.32
+     ]
+    ],
+    "z": [
+     14.5,
+     24
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 2 base",
+    "area": [
+     [
+      -38.86,
+      -13.39
+     ],
+     [
+      -39.01,
+      -10.64
+     ],
+     [
+      -39.71,
+      -10.68
+     ],
+     [
+      -39.56,
+      -13.43
+     ]
+    ],
+    "z": [
+     14.6,
+     15.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 3 lower",
+    "area": [
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -40.86,
+      14.14
+     ],
+     [
+      -40.72,
+      11.5
+     ]
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 3 upper",
+    "area": [
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -40.86,
+      14.14
+     ],
+     [
+      -40.72,
+      11.5
+     ]
+    ],
+    "z": [
+     14.5,
+     24
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 3 base",
+    "area": [
+     [
+      -40.21,
+      11.42
+     ],
+     [
+      -40.37,
+      14.27
+     ],
+     [
+      -41.07,
+      14.23
+     ],
+     [
+      -40.91,
+      11.38
+     ]
+    ],
+    "z": [
+     14.6,
+     15.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 4 lower",
+    "area": [
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.19,
+      38.6
+     ],
+     [
+      -42.04,
+      35.71
+     ]
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 4 upper",
+    "area": [
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.19,
+      38.6
+     ],
+     [
+      -42.04,
+      35.71
+     ]
+    ],
+    "z": [
+     14.5,
+     24
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 4 base",
+    "area": [
+     [
+      -41.53,
+      35.64
+     ],
+     [
+      -41.7,
+      38.73
+     ],
+     [
+      -42.4,
+      38.69
+     ],
+     [
+      -42.23,
+      35.6
+     ]
+    ],
+    "z": [
+     14.6,
+     15.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 5 lower",
+    "area": [
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -42.9,
+      60.74
+     ],
+     [
+      -43.4,
+      60.71
+     ],
+     [
+      -43.31,
+      58.97
+     ]
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 5 upper",
+    "area": [
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -42.9,
+      60.74
+     ],
+     [
+      -43.4,
+      60.71
+     ],
+     [
+      -43.31,
+      58.97
+     ]
+    ],
+    "z": [
+     14.5,
+     24
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pier 5 base",
+    "area": [
+     [
+      -42.8,
+      58.9
+     ],
+     [
+      -42.9,
+      60.74
+     ],
+     [
+      -43.6,
+      60.7
+     ],
+     [
+      -43.5,
+      58.86
+     ]
+    ],
+    "z": [
+     14.6,
+     15.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 bottom",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     16.6,
+     16.6875
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 top",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     23.6675,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 post 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -37.74,
+      -33.89
+     ],
+     [
+      -38.14,
+      -33.91
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 post 2",
+    "area": [
+     [
+      -37.96,
+      -29.88
+     ],
+     [
+      -38.02,
+      -28.74
+     ],
+     [
+      -38.42,
+      -28.76
+     ],
+     [
+      -38.36,
+      -29.9
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 post 3",
+    "area": [
+     [
+      -38.24,
+      -24.71
+     ],
+     [
+      -38.3,
+      -23.67
+     ],
+     [
+      -38.7,
+      -23.69
+     ],
+     [
+      -38.64,
+      -24.74
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 post 4",
+    "area": [
+     [
+      -38.53,
+      -19.51
+     ],
+     [
+      -38.58,
+      -18.51
+     ],
+     [
+      -38.98,
+      -18.53
+     ],
+     [
+      -38.92,
+      -19.53
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 1 post 5",
+    "area": [
+     [
+      -38.81,
+      -14.35
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -39.21,
+      -14.37
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "clapboard 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     14.5,
+     16.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.46,
+      -13.32
+     ],
+     [
+      -38.29,
+      -34.89
+     ]
+    ],
+    "z": [
+     16.5,
+     16.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 bottom",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     8.05,
+     8.24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 top",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     11.5025,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 post 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -37.74,
+      -33.96
+     ],
+     [
+      -38.14,
+      -33.98
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 post 2",
+    "area": [
+     [
+      -37.96,
+      -29.96
+     ],
+     [
+      -38.01,
+      -28.89
+     ],
+     [
+      -38.41,
+      -28.91
+     ],
+     [
+      -38.36,
+      -29.98
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 post 3",
+    "area": [
+     [
+      -38.23,
+      -24.89
+     ],
+     [
+      -38.29,
+      -23.8
+     ],
+     [
+      -38.69,
+      -23.82
+     ],
+     [
+      -38.63,
+      -24.92
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 post 4",
+    "area": [
+     [
+      -38.51,
+      -19.75
+     ],
+     [
+      -38.57,
+      -18.71
+     ],
+     [
+      -38.97,
+      -18.73
+     ],
+     [
+      -38.91,
+      -19.77
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 1 post 5",
+    "area": [
+     [
+      -38.8,
+      -14.48
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -39.2,
+      -14.5
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark siding 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.26,
+      -13.31
+     ],
+     [
+      -38.09,
+      -34.88
+     ]
+    ],
+    "z": [
+     2.4,
+     8.05
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.41,
+      -13.32
+     ],
+     [
+      -38.24,
+      -34.89
+     ]
+    ],
+    "z": [
+     7.98,
+     8.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base frame 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.31,
+      -13.32
+     ],
+     [
+      -38.14,
+      -34.88
+     ]
+    ],
+    "z": [
+     0.72,
+     2.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red panel 1",
+    "area": [
+     [
+      -37.7,
+      -34.66
+     ],
+     [
+      -38.85,
+      -13.49
+     ],
+     [
+      -39.33,
+      -13.52
+     ],
+     [
+      -38.18,
+      -34.69
+     ]
+    ],
+    "z": [
+     0.92,
+     2.27
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "curb 1",
+    "area": [
+     [
+      -37.69,
+      -34.86
+     ],
+     [
+      -38.86,
+      -13.29
+     ],
+     [
+      -39.36,
+      -13.32
+     ],
+     [
+      -38.19,
+      -34.89
+     ]
+    ],
+    "z": [
+     "ground",
+     0.72
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 bottom",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     16.6,
+     16.650000000000002
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 top",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     23.8275,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 post 1",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.05,
+      -9.9
+     ],
+     [
+      -39.45,
+      -9.92
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 post 2",
+    "area": [
+     [
+      -39.28,
+      -5.69
+     ],
+     [
+      -39.34,
+      -4.61
+     ],
+     [
+      -39.74,
+      -4.64
+     ],
+     [
+      -39.68,
+      -5.71
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 post 3",
+    "area": [
+     [
+      -39.58,
+      -0.21
+     ],
+     [
+      -39.63,
+      0.69
+     ],
+     [
+      -40.03,
+      0.67
+     ],
+     [
+      -39.98,
+      -0.23
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 post 4",
+    "area": [
+     [
+      -39.87,
+      5.09
+     ],
+     [
+      -39.92,
+      6.15
+     ],
+     [
+      -40.32,
+      6.13
+     ],
+     [
+      -40.27,
+      5.07
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 2 post 5",
+    "area": [
+     [
+      -40.16,
+      10.53
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -40.56,
+      10.51
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "clapboard 2",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     14.5,
+     16.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill 2",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.82,
+      11.49
+     ],
+     [
+      -39.6,
+      -10.78
+     ]
+    ],
+    "z": [
+     16.5,
+     16.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry right bottom",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.74,
+      -4.63
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     8.05,
+     8.17
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry right top",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.74,
+      -4.63
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     11.5,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry right post 1",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.03,
+      -10.34
+     ],
+     [
+      -39.42,
+      -10.36
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry right post 2",
+    "area": [
+     [
+      -39.26,
+      -6.08
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.74,
+      -4.63
+     ],
+     [
+      -39.66,
+      -6.1
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field over entry",
+    "area": [
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.27,
+      5.06
+     ],
+     [
+      -39.74,
+      -4.63
+     ]
+    ],
+    "z": [
+     9.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry left bottom",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -40.27,
+      5.06
+     ]
+    ],
+    "z": [
+     8.05,
+     8.22
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry left top",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -40.27,
+      5.06
+     ]
+    ],
+    "z": [
+     11.45,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry left post 1",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -39.9,
+      5.72
+     ],
+     [
+      -40.3,
+      5.7
+     ],
+     [
+      -40.27,
+      5.06
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field entry left post 2",
+    "area": [
+     [
+      -40.14,
+      10.04
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -40.54,
+      10.02
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark siding 2a",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.74,
+      -4.63
+     ],
+     [
+      -39.4,
+      -10.77
+     ]
+    ],
+    "z": [
+     2.4,
+     8.05
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill 2a",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.89,
+      -4.63
+     ],
+     [
+      -39.55,
+      -10.77
+     ]
+    ],
+    "z": [
+     7.98,
+     8.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base frame 2a",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.79,
+      -4.63
+     ],
+     [
+      -39.45,
+      -10.77
+     ]
+    ],
+    "z": [
+     0.72,
+     2.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red panel 2a",
+    "area": [
+     [
+      -39.01,
+      -10.54
+     ],
+     [
+      -39.33,
+      -4.8
+     ],
+     [
+      -39.81,
+      -4.83
+     ],
+     [
+      -39.49,
+      -10.57
+     ]
+    ],
+    "z": [
+     0.92,
+     2.27
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "curb 2a",
+    "area": [
+     [
+      -39.0,
+      -10.74
+     ],
+     [
+      -39.34,
+      -4.6
+     ],
+     [
+      -39.84,
+      -4.63
+     ],
+     [
+      -39.5,
+      -10.77
+     ]
+    ],
+    "z": [
+     "ground",
+     0.72
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark siding 2b",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.62,
+      11.5
+     ],
+     [
+      -40.27,
+      5.06
+     ]
+    ],
+    "z": [
+     2.4,
+     8.05
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill 2b",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.77,
+      11.49
+     ],
+     [
+      -40.42,
+      5.05
+     ]
+    ],
+    "z": [
+     7.98,
+     8.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base frame 2b",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.67,
+      11.5
+     ],
+     [
+      -40.32,
+      5.06
+     ]
+    ],
+    "z": [
+     0.72,
+     2.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red panel 2b",
+    "area": [
+     [
+      -39.88,
+      5.28
+     ],
+     [
+      -40.21,
+      11.32
+     ],
+     [
+      -40.69,
+      11.3
+     ],
+     [
+      -40.36,
+      5.26
+     ]
+    ],
+    "z": [
+     0.92,
+     2.27
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "curb 2b",
+    "area": [
+     [
+      -39.87,
+      5.08
+     ],
+     [
+      -40.22,
+      11.52
+     ],
+     [
+      -40.72,
+      11.5
+     ],
+     [
+      -40.37,
+      5.05
+     ]
+    ],
+    "z": [
+     "ground",
+     0.72
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 bottom",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     16.6,
+     16.650000000000002
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 top",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     23.634999999999998,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 post 1",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -40.37,
+      14.37
+     ],
+     [
+      -40.77,
+      14.35
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 post 2",
+    "area": [
+     [
+      -40.63,
+      19.04
+     ],
+     [
+      -40.66,
+      19.72
+     ],
+     [
+      -41.06,
+      19.7
+     ],
+     [
+      -41.03,
+      19.02
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 post 3",
+    "area": [
+     [
+      -40.92,
+      24.38
+     ],
+     [
+      -40.94,
+      24.73
+     ],
+     [
+      -41.34,
+      24.71
+     ],
+     [
+      -41.32,
+      24.36
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 post 4",
+    "area": [
+     [
+      -41.2,
+      29.58
+     ],
+     [
+      -41.23,
+      30.02
+     ],
+     [
+      -41.63,
+      30.0
+     ],
+     [
+      -41.6,
+      29.55
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 3 post 5",
+    "area": [
+     [
+      -41.5,
+      34.98
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -41.9,
+      34.96
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "clapboard 3",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     14.5,
+     16.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill 3",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -42.14,
+      35.7
+     ],
+     [
+      -40.96,
+      14.14
+     ]
+    ],
+    "z": [
+     16.5,
+     16.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 3 bottom",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     8.05,
+     8.3075
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 3 top",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     11.389999999999999,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 3 post 2",
+    "area": [
+     [
+      -40.59,
+      18.32
+     ],
+     [
+      -40.64,
+      19.31
+     ],
+     [
+      -41.04,
+      19.29
+     ],
+     [
+      -40.99,
+      18.3
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 3 post 3",
+    "area": [
+     [
+      -40.87,
+      23.4
+     ],
+     [
+      -40.92,
+      24.4
+     ],
+     [
+      -41.32,
+      24.38
+     ],
+     [
+      -41.26,
+      23.38
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 3 post 4",
+    "area": [
+     [
+      -41.15,
+      28.63
+     ],
+     [
+      -41.2,
+      29.48
+     ],
+     [
+      -41.6,
+      29.45
+     ],
+     [
+      -41.55,
+      28.61
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 3 post 5",
+    "area": [
+     [
+      -41.44,
+      33.87
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -41.84,
+      33.85
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark siding 3",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.94,
+      35.71
+     ],
+     [
+      -40.76,
+      14.15
+     ]
+    ],
+    "z": [
+     2.4,
+     8.05
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill 3",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -42.09,
+      35.71
+     ],
+     [
+      -40.91,
+      14.14
+     ]
+    ],
+    "z": [
+     7.98,
+     8.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base frame 3",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -41.99,
+      35.71
+     ],
+     [
+      -40.81,
+      14.14
+     ]
+    ],
+    "z": [
+     0.72,
+     2.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red panel 3",
+    "area": [
+     [
+      -40.37,
+      14.37
+     ],
+     [
+      -41.53,
+      35.54
+     ],
+     [
+      -42.01,
+      35.51
+     ],
+     [
+      -40.85,
+      14.34
+     ]
+    ],
+    "z": [
+     0.92,
+     2.27
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "curb 3",
+    "area": [
+     [
+      -40.36,
+      14.17
+     ],
+     [
+      -41.54,
+      35.74
+     ],
+     [
+      -42.04,
+      35.71
+     ],
+     [
+      -40.86,
+      14.14
+     ]
+    ],
+    "z": [
+     "ground",
+     0.72
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 4 bottom",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -42.09,
+      38.61
+     ]
+    ],
+    "z": [
+     16.6,
+     16.650000000000002
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 4 top",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -42.09,
+      38.61
+     ]
+    ],
+    "z": [
+     23.57,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 4 post 2",
+    "area": [
+     [
+      -41.95,
+      43.3
+     ],
+     [
+      -41.98,
+      43.89
+     ],
+     [
+      -42.38,
+      43.87
+     ],
+     [
+      -42.35,
+      43.27
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 4 post 3",
+    "area": [
+     [
+      -42.23,
+      48.48
+     ],
+     [
+      -42.26,
+      49.01
+     ],
+     [
+      -42.66,
+      48.98
+     ],
+     [
+      -42.63,
+      48.46
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 4 post 4",
+    "area": [
+     [
+      -42.51,
+      53.65
+     ],
+     [
+      -42.52,
+      53.8
+     ],
+     [
+      -42.92,
+      53.78
+     ],
+     [
+      -42.91,
+      53.63
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper field 4 post 5",
+    "area": [
+     [
+      -42.78,
+      58.46
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -43.18,
+      58.44
+     ]
+    ],
+    "z": [
+     16.6,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "clapboard 4",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -42.09,
+      38.61
+     ]
+    ],
+    "z": [
+     14.5,
+     16.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill 4",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.41,
+      58.97
+     ],
+     [
+      -42.29,
+      38.6
+     ]
+    ],
+    "z": [
+     16.5,
+     16.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 4 bottom",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -42.09,
+      38.61
+     ]
+    ],
+    "z": [
+     8.05,
+     8.27
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 4 top",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -42.09,
+      38.61
+     ]
+    ],
+    "z": [
+     11.282499999999999,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 4 post 2",
+    "area": [
+     [
+      -41.91,
+      42.57
+     ],
+     [
+      -41.94,
+      43.13
+     ],
+     [
+      -42.34,
+      43.1
+     ],
+     [
+      -42.31,
+      42.54
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 4 post 3",
+    "area": [
+     [
+      -42.19,
+      47.73
+     ],
+     [
+      -42.23,
+      48.38
+     ],
+     [
+      -42.63,
+      48.36
+     ],
+     [
+      -42.59,
+      47.71
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 4 post 4",
+    "area": [
+     [
+      -42.48,
+      52.94
+     ],
+     [
+      -42.51,
+      53.61
+     ],
+     [
+      -42.91,
+      53.59
+     ],
+     [
+      -42.88,
+      52.92
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower field 4 post 5",
+    "area": [
+     [
+      -42.77,
+      58.28
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -43.17,
+      58.26
+     ]
+    ],
+    "z": [
+     8.05,
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark siding 4",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.21,
+      58.98
+     ],
+     [
+      -42.09,
+      38.61
+     ]
+    ],
+    "z": [
+     2.4,
+     8.05
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill 4",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.36,
+      58.97
+     ],
+     [
+      -42.24,
+      38.6
+     ]
+    ],
+    "z": [
+     7.98,
+     8.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base frame 4",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.26,
+      58.98
+     ],
+     [
+      -42.14,
+      38.61
+     ]
+    ],
+    "z": [
+     0.72,
+     2.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "red panel 4",
+    "area": [
+     [
+      -41.71,
+      38.83
+     ],
+     [
+      -42.8,
+      58.8
+     ],
+     [
+      -43.27,
+      58.78
+     ],
+     [
+      -42.19,
+      38.81
+     ]
+    ],
+    "z": [
+     0.92,
+     2.27
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "curb 4",
+    "area": [
+     [
+      -41.7,
+      38.63
+     ],
+     [
+      -42.81,
+      59.0
+     ],
+     [
+      -43.31,
+      58.97
+     ],
+     [
+      -42.19,
+      38.6
+     ]
+    ],
+    "z": [
+     "ground",
+     0.72
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 1 front",
+    "area": [
+     [
+      -37.39,
+      -36.7
+     ],
+     [
+      -42.71,
+      61.0
+     ],
+     [
+      -43.96,
+      60.93
+     ],
+     [
+      -38.64,
+      -36.76
+     ]
+    ],
+    "z": [
+     23.9,
+     25.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 1 right return",
+    "area": [
+     [
+      -32.17,
+      -36.93
+     ],
+     [
+      -32.26,
+      -35.16
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.48,
+      -36.78
+     ]
+    ],
+    "z": [
+     23.9,
+     25.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 1 left return",
+    "area": [
+     [
+      -36.13,
+      59.61
+     ],
+     [
+      -36.19,
+      60.81
+     ],
+     [
+      -42.81,
+      60.93
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     23.9,
+     25.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 2 front",
+    "area": [
+     [
+      -37.37,
+      -36.94
+     ],
+     [
+      -42.73,
+      61.25
+     ],
+     [
+      -44.23,
+      61.17
+     ],
+     [
+      -38.87,
+      -37.03
+     ]
+    ],
+    "z": [
+     25.4,
+     25.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 2 right return",
+    "area": [
+     [
+      -32.15,
+      -37.18
+     ],
+     [
+      -32.26,
+      -35.16
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.47,
+      -37.03
+     ]
+    ],
+    "z": [
+     25.4,
+     25.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 2 left return",
+    "area": [
+     [
+      -36.13,
+      59.61
+     ],
+     [
+      -36.21,
+      61.06
+     ],
+     [
+      -42.82,
+      61.18
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     25.4,
+     25.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 3 front",
+    "area": [
+     [
+      -37.36,
+      -37.19
+     ],
+     [
+      -42.74,
+      61.5
+     ],
+     [
+      -44.49,
+      61.4
+     ],
+     [
+      -39.11,
+      -37.29
+     ]
+    ],
+    "z": [
+     25.75,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 3 right return",
+    "area": [
+     [
+      -32.14,
+      -37.43
+     ],
+     [
+      -32.26,
+      -35.16
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.46,
+      -37.28
+     ]
+    ],
+    "z": [
+     25.75,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 3 left return",
+    "area": [
+     [
+      -36.13,
+      59.61
+     ],
+     [
+      -36.22,
+      61.31
+     ],
+     [
+      -42.84,
+      61.43
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     25.75,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 4 front",
+    "area": [
+     [
+      -37.35,
+      -37.39
+     ],
+     [
+      -42.75,
+      61.7
+     ],
+     [
+      -44.7,
+      61.59
+     ],
+     [
+      -39.3,
+      -37.5
+     ]
+    ],
+    "z": [
+     26.2,
+     26.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 4 right return",
+    "area": [
+     [
+      -32.13,
+      -37.63
+     ],
+     [
+      -32.26,
+      -35.16
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.45,
+      -37.48
+     ]
+    ],
+    "z": [
+     26.2,
+     26.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 4 left return",
+    "area": [
+     [
+      -36.13,
+      59.61
+     ],
+     [
+      -36.23,
+      61.51
+     ],
+     [
+      -42.85,
+      61.63
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     26.2,
+     26.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 5 front",
+    "area": [
+     [
+      -37.34,
+      -37.54
+     ],
+     [
+      -42.75,
+      61.7
+     ],
+     [
+      -44.85,
+      61.58
+     ],
+     [
+      -39.44,
+      -37.66
+     ]
+    ],
+    "z": [
+     26.9,
+     27.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 5 right return",
+    "area": [
+     [
+      -32.12,
+      -37.78
+     ],
+     [
+      -32.26,
+      -35.16
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.44,
+      -37.63
+     ]
+    ],
+    "z": [
+     26.9,
+     27.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof cornice 5 left return",
+    "area": [
+     [
+      -36.13,
+      59.61
+     ],
+     [
+      -36.23,
+      61.51
+     ],
+     [
+      -42.85,
+      61.63
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     26.9,
+     27.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 1 front",
+    "area": [
+     [
+      -37.37,
+      -36.99
+     ],
+     [
+      -42.73,
+      61.3
+     ],
+     [
+      -44.28,
+      61.21
+     ],
+     [
+      -38.92,
+      -37.08
+     ]
+    ],
+    "z": [
+     11.8,
+     12.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 1 right return",
+    "area": [
+     [
+      -36.06,
+      -37.12
+     ],
+     [
+      -36.16,
+      -35.38
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.47,
+      -37.08
+     ]
+    ],
+    "z": [
+     11.8,
+     12.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 1 left return",
+    "area": [
+     [
+      -34.13,
+      59.72
+     ],
+     [
+      -34.21,
+      61.07
+     ],
+     [
+      -42.83,
+      61.23
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     11.8,
+     12.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 2 front",
+    "area": [
+     [
+      -37.38,
+      -36.8
+     ],
+     [
+      -42.72,
+      61.1
+     ],
+     [
+      -44.07,
+      61.03
+     ],
+     [
+      -38.73,
+      -36.87
+     ]
+    ],
+    "z": [
+     12.35,
+     13.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 2 right return",
+    "area": [
+     [
+      -36.17,
+      -36.91
+     ],
+     [
+      -36.26,
+      -35.38
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.48,
+      -36.88
+     ]
+    ],
+    "z": [
+     12.35,
+     13.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 2 left return",
+    "area": [
+     [
+      -34.13,
+      59.72
+     ],
+     [
+      -34.2,
+      60.87
+     ],
+     [
+      -42.82,
+      61.03
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     12.35,
+     13.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 3 front",
+    "area": [
+     [
+      -37.36,
+      -37.19
+     ],
+     [
+      -42.74,
+      61.5
+     ],
+     [
+      -44.49,
+      61.4
+     ],
+     [
+      -39.11,
+      -37.29
+     ]
+    ],
+    "z": [
+     13.75,
+     14.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 3 right return",
+    "area": [
+     [
+      -36.05,
+      -37.32
+     ],
+     [
+      -36.16,
+      -35.38
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.46,
+      -37.28
+     ]
+    ],
+    "z": [
+     13.75,
+     14.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 3 left return",
+    "area": [
+     [
+      -34.13,
+      59.72
+     ],
+     [
+      -34.22,
+      61.27
+     ],
+     [
+      -42.84,
+      61.43
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     13.75,
+     14.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 4 front",
+    "area": [
+     [
+      -37.34,
+      -37.54
+     ],
+     [
+      -42.75,
+      61.7
+     ],
+     [
+      -44.85,
+      61.58
+     ],
+     [
+      -39.44,
+      -37.66
+     ]
+    ],
+    "z": [
+     14.1,
+     14.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 4 right return",
+    "area": [
+     [
+      -35.93,
+      -37.67
+     ],
+     [
+      -36.06,
+      -35.37
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.44,
+      -37.63
+     ]
+    ],
+    "z": [
+     14.1,
+     14.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 4 left return",
+    "area": [
+     [
+      -34.13,
+      59.72
+     ],
+     [
+      -34.23,
+      61.47
+     ],
+     [
+      -42.85,
+      61.63
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     14.1,
+     14.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 5 front",
+    "area": [
+     [
+      -37.32,
+      -37.94
+     ],
+     [
+      -42.75,
+      61.7
+     ],
+     [
+      -45.25,
+      61.56
+     ],
+     [
+      -39.82,
+      -38.08
+     ]
+    ],
+    "z": [
+     14.4,
+     14.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 5 right return",
+    "area": [
+     [
+      -35.51,
+      -38.08
+     ],
+     [
+      -35.66,
+      -35.35
+     ],
+     [
+      -37.56,
+      -35.45
+     ],
+     [
+      -37.42,
+      -38.02
+     ]
+    ],
+    "z": [
+     14.4,
+     14.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "storefront cornice 5 left return",
+    "area": [
+     [
+      -34.13,
+      59.72
+     ],
+     [
+      -34.23,
+      61.47
+     ],
+     [
+      -42.85,
+      61.63
+     ],
+     [
+      -42.72,
+      59.25
+     ]
+    ],
+    "z": [
+     14.4,
+     14.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     [
+      -34.14,
+      -4.42
+     ],
+     [
+      -34.68,
+      5.46
+     ],
+     [
+      -40.22,
+      5.16
+     ],
+     [
+      -39.68,
+      -4.72
+     ]
+    ],
+    "z": [
+     "ground",
+     0.25
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry back siding",
+    "area": [
+     [
+      -34.25,
+      -4.33
+     ],
+     [
+      -34.77,
+      5.36
+     ],
+     [
+      -34.97,
+      5.35
+     ],
+     [
+      -34.45,
+      -4.34
+     ]
+    ],
+    "z": [
+     0.2,
+     9.06
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry right siding",
+    "area": [
+     [
+      -34.34,
+      -4.43
+     ],
+     [
+      -34.35,
+      -4.23
+     ],
+     [
+      -39.73,
+      -4.53
+     ],
+     [
+      -39.72,
+      -4.72
+     ]
+    ],
+    "z": [
+     0.2,
+     9.06
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry left siding back",
+    "area": [
+     [
+      -34.87,
+      5.25
+     ],
+     [
+      -34.88,
+      5.45
+     ],
+     [
+      -35.72,
+      5.41
+     ],
+     [
+      -35.71,
+      5.21
+     ]
+    ],
+    "z": [
+     0.2,
+     9.06
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry left siding front",
+    "area": [
+     [
+      -39.11,
+      5.02
+     ],
+     [
+      -39.12,
+      5.22
+     ],
+     [
+      -40.26,
+      5.16
+     ],
+     [
+      -40.25,
+      4.96
+     ]
+    ],
+    "z": [
+     0.2,
+     9.06
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry left siding top",
+    "area": [
+     [
+      -35.68,
+      5.21
+     ],
+     [
+      -35.69,
+      5.41
+     ],
+     [
+      -39.17,
+      5.22
+     ],
+     [
+      -39.16,
+      5.02
+     ]
+    ],
+    "z": [
+     7.05,
+     9.06
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry left base",
+    "area": [
+     [
+      -39.52,
+      4.92
+     ],
+     [
+      -39.53,
+      5.15
+     ],
+     [
+      -40.31,
+      5.11
+     ],
+     [
+      -40.3,
+      4.88
+     ]
+    ],
+    "z": [
+     0.2,
+     2.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry left red panel",
+    "area": [
+     [
+      -39.65,
+      4.88
+     ],
+     [
+      -39.67,
+      5.09
+     ],
+     [
+      -40.15,
+      5.07
+     ],
+     [
+      -40.13,
+      4.86
+     ]
+    ],
+    "z": [
+     0.92,
+     2.27
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "right",
+    "at": 41.5,
+    "box": [
+     1.55,
+     4.97,
+     0.25,
+     7.05
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     3.121
+    ],
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post",
+    "area": [
+     [
+      -39.49,
+      -0.96
+     ],
+     [
+      -39.49,
+      -0.81
+     ],
+     [
+      -39.64,
+      -0.81
+     ],
+     [
+      -39.64,
+      -0.96
+     ]
+    ],
+    "z": [
+     0.1,
+     3.15
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail top",
+    "area": [
+     [
+      -39.31,
+      -4.6
+     ],
+     [
+      -39.51,
+      -0.91
+     ],
+     [
+      -39.62,
+      -0.91
+     ],
+     [
+      -39.42,
+      -4.61
+     ]
+    ],
+    "z": [
+     3.03,
+     3.13
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail middle",
+    "area": [
+     [
+      -39.31,
+      -4.6
+     ],
+     [
+      -39.51,
+      -0.91
+     ],
+     [
+      -39.62,
+      -0.91
+     ],
+     [
+      -39.42,
+      -4.61
+     ]
+    ],
+    "z": [
+     1.6,
+     1.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof vent",
+    "area": [
+     [
+      -32.27,
+      -20.34
+     ],
+     [
+      -32.46,
+      -16.85
+     ],
+     [
+      -35.56,
+      -17.02
+     ],
+     [
+      -35.37,
+      -20.51
+     ]
+    ],
+    "z": [
+     26.5,
+     32.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "right upper window",
+    "wall": "right",
+    "at": 0,
+    "px": [
+     "photo-1",
+     983.5,
+     154,
+     1014,
+     288
+    ],
+    "turn": [
+     -38.4,
+     -36.5,
+     -1.695
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "left windows floor 1",
+    "wall": "left",
+    "at": 0,
+    "turn": [
+     -43.7,
+     60.7,
+     -1.09
+    ],
+    "centers": [
+     15,
+     24,
+     33
+    ],
+    "width": 3.0,
+    "z": [
+     4.5,
+     9.0
+    ],
+    "trim": "sill",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "court rear windows floor 1",
+    "wall": "back",
+    "at": 0,
+    "turn": [
+     -3.2,
+     0.1,
+     -1.63
+    ],
+    "centers": [
+     17,
+     27,
+     37,
+     47,
+     55
+    ],
+    "width": 3.0,
+    "z": [
+     4.5,
+     9.0
+    ],
+    "trim": "sill",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "court side windows floor 1",
+    "wall": "left",
+    "at": 0,
+    "turn": [
+     4.7,
+     2.8,
+     -1.64
+    ],
+    "centers": [
+     8,
+     18,
+     28,
+     38,
+     48
+    ],
+    "width": 3.0,
+    "z": [
+     4.5,
+     9.0
+    ],
+    "trim": "sill",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left windows floor 2",
+    "wall": "left",
+    "at": 0,
+    "turn": [
+     -43.7,
+     60.7,
+     -1.09
+    ],
+    "centers": [
+     15,
+     24,
+     33
+    ],
+    "width": 3.0,
+    "z": [
+     17.3,
+     22.3
+    ],
+    "trim": "sill",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "court rear windows floor 2",
+    "wall": "back",
+    "at": 0,
+    "turn": [
+     -3.2,
+     0.1,
+     -1.63
+    ],
+    "centers": [
+     7,
+     17,
+     27,
+     37,
+     47,
+     55
+    ],
+    "width": 3.0,
+    "z": [
+     17.3,
+     22.3
+    ],
+    "trim": "sill",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "court side windows floor 2",
+    "wall": "left",
+    "at": 0,
+    "turn": [
+     4.7,
+     2.8,
+     -1.64
+    ],
+    "centers": [
+     8,
+     18,
+     28,
+     38,
+     48
+    ],
+    "width": 3.0,
+    "z": [
+     17.3,
+     22.3
+    ],
+    "trim": "sill",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows floor 2",
+    "wall": "right",
+    "at": 0,
+    "turn": [
+     -38.4,
+     -36.5,
+     -1.695
+    ],
+    "centers": [
+     25,
+     40,
+     55,
+     70,
+     85
+    ],
+    "width": 2.5,
+    "z": [
+     17.3,
+     23.2
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "court back door",
+    "wall": "back",
+    "at": 0,
+    "turn": [
+     -3.2,
+     0.1,
+     -1.63
+    ],
+    "box": [
+     5.5,
+     8.7,
+     1.1,
+     8.1
+    ],
+    "glass": false,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry door middle rail",
+    "area": [
+     [
+      -38.72,
+      5.22
+     ],
+     [
+      -36.11,
+      5.37
+     ],
+     [
+      -36.12,
+      5.61
+     ],
+     [
+      -38.74,
+      5.46
+     ]
+    ],
+    "z": [
+     3.6,
+     3.92
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry ceiling",
+    "area": [
+     [
+      -34.34,
+      -4.33
+     ],
+     [
+      -34.87,
+      5.35
+     ],
+     [
+      -40.1,
+      5.06
+     ],
+     [
+      -39.57,
+      -4.62
+     ]
+    ],
+    "z": [
+     8.95,
+     9.06
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof vent louvre 1",
+    "area": [
+     [
+      -35.28,
+      -20.35
+     ],
+     [
+      -35.45,
+      -17.11
+     ],
+     [
+      -35.6,
+      -17.12
+     ],
+     [
+      -35.43,
+      -20.36
+     ]
+    ],
+    "z": [
+     32.26,
+     32.51
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof vent louvre 2",
+    "area": [
+     [
+      -35.28,
+      -20.35
+     ],
+     [
+      -35.45,
+      -17.11
+     ],
+     [
+      -35.6,
+      -17.12
+     ],
+     [
+      -35.43,
+      -20.36
+     ]
+    ],
+    "z": [
+     31.95,
+     32.18
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof vent louvre 3",
+    "area": [
+     [
+      -35.28,
+      -20.35
+     ],
+     [
+      -35.45,
+      -17.11
+     ],
+     [
+      -35.6,
+      -17.12
+     ],
+     [
+      -35.43,
+      -20.36
+     ]
+    ],
+    "z": [
+     31.6,
+     31.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof vent louvre 4",
+    "area": [
+     [
+      -35.28,
+      -20.35
+     ],
+     [
+      -35.45,
+      -17.11
+     ],
+     [
+      -35.6,
+      -17.12
+     ],
+     [
+      -35.43,
+      -20.36
+     ]
+    ],
+    "z": [
+     31.3,
+     31.52
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof vent louvre 5",
+    "area": [
+     [
+      -35.28,
+      -20.35
+     ],
+     [
+      -35.45,
+      -17.11
+     ],
+     [
+      -35.6,
+      -17.12
+     ],
+     [
+      -35.43,
+      -20.36
+     ]
+    ],
+    "z": [
+     30.97,
+     31.2
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right wall coping",
+    "area": [
+     [
+      -36.9,
+      -36.62
+     ],
+     [
+      63.0,
+      -39.62
+     ],
+     [
+      63.03,
+      -38.6
+     ],
+     [
+      -36.87,
+      -35.6
+     ]
+    ],
+    "z": [
+     27.1,
+     27.65
+    ],
+    "material": "metal",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "brick": "#8a5347",
+   "trim": "#d9bd80",
+   "wood": "#bdb596",
+   "panel": "#2c4a4b",
+   "frame": "#3b332f",
+   "metal": "#6e716c",
+   "concrete": "#8f8a7e",
+   "door": "#1f2322",
+   "roof": "#8f8f8a",
+   "trim on roof cornice*": "#3f5e5a",
+   "panel on red panel*": "#9c2b36",
+   "panel on entry left red panel": "#9c2b36",
+   "metal on roof vent": "#c9c8c2"
+  },
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "front upper window 1": [
+    17.97,
+    22.14,
+    16.76,
+    23.74
+   ],
+   "front upper window 2": [
+    12.81,
+    16.97,
+    16.62,
+    23.75
+   ],
+   "front upper window 3": [
+    7.73,
+    11.76,
+    16.65,
+    23.54
+   ],
+   "front upper window 4": [
+    2.57,
+    6.59,
+    16.72,
+    23.64
+   ],
+   "front upper window 5": [
+    26.6,
+    30.81,
+    16.6,
+    23.73
+   ],
+   "front upper window 6": [
+    31.89,
+    36.3,
+    16.52,
+    23.87
+   ],
+   "front upper window 7": [
+    37.2,
+    41.61,
+    16.63,
+    23.85
+   ],
+   "front upper window 8": [
+    42.67,
+    47.06,
+    16.75,
+    23.86
+   ],
+   "front upper window 9": [
+    50.9,
+    55.58,
+    16.4,
+    23.8
+   ],
+   "front upper window 10": [
+    56.26,
+    60.93,
+    16.52,
+    23.78
+   ],
+   "front upper window 11": [
+    61.28,
+    66.13,
+    16.56,
+    23.64
+   ],
+   "front upper window 12": [
+    66.58,
+    71.54,
+    16.65,
+    23.32
+   ],
+   "front upper window 13": [
+    75.05,
+    79.87,
+    16.51,
+    23.61
+   ],
+   "front upper window 14": [
+    80.47,
+    85.06,
+    16.55,
+    23.64
+   ],
+   "front upper window 15": [
+    85.59,
+    90.24,
+    16.54,
+    23.56
+   ],
+   "front upper window 16": [
+    90.39,
+    95.06,
+    16.47,
+    23.47
+   ],
+   "front lower window 1": [
+    17.77,
+    22.01,
+    8.31,
+    11.49
+   ],
+   "front lower window 2": [
+    12.68,
+    16.73,
+    8.23,
+    11.55
+   ],
+   "front lower window 3": [
+    7.58,
+    11.58,
+    8.21,
+    11.54
+   ],
+   "front lower window 4": [
+    2.5,
+    6.51,
+    8.21,
+    11.43
+   ],
+   "front lower window 5": [
+    26.16,
+    30.42,
+    8.17,
+    11.5
+   ],
+   "front lower window 6": [
+    42.24,
+    46.57,
+    8.22,
+    11.45
+   ],
+   "front lower window 7": [
+    50.63,
+    54.86,
+    8.29,
+    11.44
+   ],
+   "front lower window 8": [
+    55.85,
+    59.95,
+    8.29,
+    11.39
+   ],
+   "front lower window 9": [
+    60.95,
+    65.18,
+    8.33,
+    11.4
+   ],
+   "front lower window 10": [
+    66.03,
+    70.43,
+    8.32,
+    11.33
+   ],
+   "front lower window 11": [
+    74.66,
+    79.14,
+    8.19,
+    11.28
+   ],
+   "front lower window 12": [
+    79.7,
+    84.31,
+    8.26,
+    11.35
+   ],
+   "front lower window 13": [
+    84.96,
+    89.53,
+    8.32,
+    11.25
+   ],
+   "front lower window 14": [
+    90.2,
+    94.88,
+    8.31,
+    11.25
+   ],
+   "right upper window": [
+    9.81,
+    11.97,
+    17.36,
+    23.35
+   ]
+  },
+  "footprint": [
+   [
+    [
+     64.1,
+     1.1
+    ],
+    [
+     63.0,
+     -39.5
+    ],
+    [
+     -38.4,
+     -36.5
+    ],
+    [
+     -43.7,
+     60.7
+    ],
+    [
+     -20.5,
+     60.3
+    ],
+    [
+     -1.5,
+     59.9
+    ],
+    [
+     -1.5,
+     58.9
+    ],
+    [
+     -3.2,
+     0.1
+    ],
+    [
+     4.6,
+     -0.2
+    ],
+    [
+     4.7,
+     2.8
+    ],
+    [
+     7.6,
+     2.7
+    ],
+    [
+     37.2,
+     1.9
+    ],
+    [
+     64.1,
+     1.1
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     9.5,
+     104.1
+    ],
+    [
+     -1.5,
+     104.3
+    ],
+    [
+     -1.5,
+     103.3
+    ],
+    [
+     -16.6,
+     103.6
+    ],
+    [
+     -16.6,
+     105.2
+    ],
+    [
+     -31.6,
+     105.5
+    ],
+    [
+     -33.5,
+     103.9
+    ],
+    [
+     -39.3,
+     104.0
+    ],
+    [
+     -41.8,
+     106.9
+    ],
+    [
+     -41.7,
+     113.1
+    ],
+    [
+     -40.7,
+     114.5
+    ],
+    [
+     -40.9,
+     117.2
+    ],
+    [
+     -41.1,
+     118.8
+    ],
+    [
+     -40.3,
+     118.8
+    ],
+    [
+     -40.1,
+     128.9
+    ],
+    [
+     -43.1,
+     128.9
+    ],
+    [
+     -42.5,
+     153.5
+    ],
+    [
+     -44.5,
+     153.5
+    ],
+    [
+     -44.2,
+     167.8
+    ],
+    [
+     -42.9,
+     167.8
+    ],
+    [
+     -42.7,
+     177.9
+    ],
+    [
+     -45.8,
+     178.0
+    ],
+    [
+     -45.5,
+     192.4
+    ],
+    [
+     -44.1,
+     192.4
+    ],
+    [
+     -43.9,
+     204.3
+    ],
+    [
+     -31.8,
+     204.1
+    ],
+    [
+     -31.7,
+     205.0
+    ],
+    [
+     -11.3,
+     204.5
+    ],
+    [
+     -11.3,
+     203.2
+    ],
+    [
+     0.3,
+     202.9
+    ],
+    [
+     0.3,
+     203.9
+    ],
+    [
+     12.4,
+     203.7
+    ],
+    [
+     12.4,
+     202.5
+    ],
+    [
+     26.5,
+     202.2
+    ],
+    [
+     26.5,
+     203.0
+    ],
+    [
+     32.5,
+     202.9
+    ],
+    [
+     36.0,
+     202.8
+    ],
+    [
+     38.0,
+     202.7
+    ],
+    [
+     38.3,
+     218.3
+    ],
+    [
+     37.4,
+     219.7
+    ],
+    [
+     37.5,
+     226.0
+    ],
+    [
+     39.9,
+     228.5
+    ],
+    [
+     46.4,
+     228.6
+    ],
+    [
+     47.5,
+     227.3
+    ],
+    [
+     48.5,
+     227.3
+    ],
+    [
+     48.5,
+     228.2
+    ],
+    [
+     62.5,
+     227.9
+    ],
+    [
+     62.5,
+     226.9
+    ],
+    [
+     74.4,
+     226.6
+    ],
+    [
+     74.2,
+     214.4
+    ],
+    [
+     74.9,
+     214.4
+    ],
+    [
+     74.1,
+     175.5
+    ],
+    [
+     73.0,
+     175.5
+    ],
+    [
+     72.8,
+     163.6
+    ],
+    [
+     60.7,
+     163.5
+    ],
+    [
+     25.0,
+     163.9
+    ],
+    [
+     24.9,
+     158.5
+    ],
+    [
+     24.5,
+     140.4
+    ],
+    [
+     23.0,
+     140.4
+    ],
+    [
+     22.5,
+     116.2
+    ],
+    [
+     23.6,
+     116.2
+    ],
+    [
+     23.3,
+     102.3
+    ],
+    [
+     10.3,
+     102.6
+    ],
+    [
+     9.5,
+     102.6
+    ],
+    [
+     9.5,
+     104.1
+    ]
+   ],
+   [
+    [
+     -36.4,
+     -133.9
+    ],
+    [
+     -41.3,
+     -40.6
+    ],
+    [
+     -38.3,
+     -40.7
+    ],
+    [
+     -36.8,
+     -40.8
+    ],
+    [
+     -36.7,
+     -41.5
+    ],
+    [
+     10.4,
+     -42.6
+    ],
+    [
+     8.2,
+     -125.2
+    ],
+    [
+     9.6,
+     -125.2
+    ],
+    [
+     9.5,
+     -131.1
+    ],
+    [
+     9.4,
+     -134.9
+    ],
+    [
+     -36.4,
+     -133.9
+    ]
+   ],
+   [
+    [
+     57.9,
+     -132.6
+    ],
+    [
+     40.3,
+     -132.1
+    ],
+    [
+     40.2,
+     -135.1
+    ],
+    [
+     33.0,
+     -134.9
+    ],
+    [
+     33.1,
+     -131.7
+    ],
+    [
+     15.6,
+     -131.2
+    ],
+    [
+     17.9,
+     -60.5
+    ],
+    [
+     18.6,
+     -50.8
+    ],
+    [
+     34.1,
+     -51.1
+    ],
+    [
+     60.2,
+     -51.6
+    ],
+    [
+     57.9,
+     -132.6
+    ]
+   ],
+   [
+    [
+     63.0,
+     -39.5
+    ],
+    [
+     64.1,
+     1.1
+    ],
+    [
+     65.7,
+     56.1
+    ],
+    [
+     65.8,
+     57.0
+    ],
+    [
+     121.4,
+     55.4
+    ],
+    [
+     119.6,
+     -13.4
+    ],
+    [
+     118.5,
+     -46.1
+    ],
+    [
+     115.2,
+     -46.0
+    ],
+    [
+     115.1,
+     -49.8
+    ],
+    [
+     111.7,
+     -135.2
+    ],
+    [
+     90.7,
+     -134.5
+    ],
+    [
+     90.2,
+     -47.8
+    ],
+    [
+     67.2,
+     -47.7
+    ],
+    [
+     67.3,
+     -44.5
+    ],
+    [
+     62.8,
+     -44.4
+    ],
+    [
+     63.0,
+     -39.5
+    ]
+   ],
+   [
+    [
+     -148.7,
+     -127.6
+    ],
+    [
+     -148.3,
+     -63.8
+    ],
+    [
+     -143.0,
+     -64.0
+    ],
+    [
+     -143.0,
+     -58.3
+    ],
+    [
+     -144.2,
+     -58.3
+    ],
+    [
+     -144.6,
+     -43.2
+    ],
+    [
+     -143.4,
+     -43.2
+    ],
+    [
+     -143.9,
+     -33.3
+    ],
+    [
+     -134.0,
+     -32.8
+    ],
+    [
+     -134.4,
+     -26.5
+    ],
+    [
+     -136.1,
+     2.7
+    ],
+    [
+     -136.4,
+     8.0
+    ],
+    [
+     -136.9,
+     17.9
+    ],
+    [
+     -139.6,
+     63.3
+    ],
+    [
+     -84.7,
+     62.2
+    ],
+    [
+     -74.9,
+     -112.9
+    ],
+    [
+     -74.4,
+     -122.8
+    ],
+    [
+     -76.1,
+     -124.8
+    ],
+    [
+     -77.0,
+     -125.8
+    ],
+    [
+     -80.4,
+     -129.8
+    ],
+    [
+     -97.4,
+     -129.3
+    ],
+    [
+     -148.7,
+     -127.6
+    ]
+   ],
+   [
+    [
+     90.8,
+     -89.4
+    ],
+    [
+     90.4,
+     -132.6
+    ],
+    [
+     90.4,
+     -134.6
+    ],
+    [
+     64.7,
+     -133.8
+    ],
+    [
+     64.7,
+     -132.8
+    ],
+    [
+     67.2,
+     -47.7
+    ],
+    [
+     90.2,
+     -47.8
+    ],
+    [
+     90.8,
+     -89.4
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -52.25,
+    71.1,
+    83
+   ],
+   "y": [
+    -46.62,
+    68.7,
+    77
+   ],
+   "hundredths": [
+    "5 4 3 2 1 1 1 -1 -4 -7 -8 -7 -6 -7 -8 -9 -11 -12 -14 -15 -17 -19 -22 -24 -27 -28 -29 -29 -28 -28 -29 -31 -33 -35 -36 -35 -35 -35 -37 -38 -40 -42 -44 -45 -46 -47 -49 -52 -53 -54 -56 -57 -58 -61 -65 -67 -67 -69 -70 -71 -71 -73 -78 -80 -78 -73 -70 -67 -66 -64 -63 -61 -58 -55 -54 -52 -51",
+    "2 1 0 -1 -2 -2 -3 -4 -7 -10 -10 -10 -10 -11 -13 -14 -15 -16 -18 -20 -22 -23 -26 -29 -32 -34 -34 -34 -32 -32 -33 -34 -36 -38 -39 -39 -39 -39 -40 -42 -43 -44 -47 -48 -48 -48 -50 -53 -56 -56 -56 -56 -56 -59 -61 -63 -64 -65 -66 -66 -65 -66 -69 -72 -70 -65 -62 -61 -60 -59 -59 -58 -56 -54 -54 -54 -53",
+    "-2 -3 -5 -6 -6 -7 -8 -10 -11 -13 -14 -14 -14 -16 -18 -19 -19 -21 -23 -25 -27 -28 -30 -33 -36 -38 -38 -37 -36 -34 -35 -35 -36 -39 -41 -41 -39 -39 -39 -40 -41 -42 -44 -46 -46 -45 -46 -49 -51 -51 -49 -48 -47 -48 -49 -49 -50 -51 -51 -51 -50 -49 -50 -52 -51 -49 -48 -48 -48 -49 -51 -52 -52 -52 -54 -56 -56",
+    "-6 -7 -9 -10 -10 -10 -12 -13 -14 -15 -16 -16 -16 -19 -20 -20 -20 -21 -24 -26 -27 -28 -30 -32 -33 -33 -33 -33 -31 -29 -28 -28 -28 -30 -32 -31 -29 -28 -28 -28 -29 -29 -30 -32 -32 -32 -31 -33 -34 -34 -32 -31 -30 -29 -29 -30 -30 -30 -31 -32 -31 -30 -30 -31 -32 -32 -33 -35 -36 -39 -43 -47 -50 -53 -56 -59 -59",
+    "-6 -7 -8 -9 -8 -8 -9 -9 -10 -10 -10 -11 -11 -13 -13 -14 -14 -15 -18 -19 -19 -19 -20 -21 -20 -19 -18 -17 -15 -13 -12 -11 -11 -12 -13 -13 -11 -10 -11 -11 -12 -12 -12 -14 -14 -14 -13 -14 -14 -15 -14 -14 -14 -14 -14 -15 -16 -16 -17 -18 -18 -18 -18 -19 -20 -22 -23 -25 -28 -32 -37 -44 -51 -56 -60 -63 -64",
+    "3 3 1 1 2 3 4 4 4 3 3 2 1 1 0 -1 -1 -3 -4 -6 -6 -5 -5 -4 -2 -1 0 1 2 3 4 4 3 3 3 3 3 2 2 1 2 1 0 0 0 1 1 1 0 -1 -2 -3 -4 -4 -5 -7 -8 -8 -8 -9 -10 -9 -10 -11 -12 -14 -16 -18 -22 -27 -34 -44 -54 -61 -66 -70 -71",
+    "17 17 16 16 17 18 19 18 17 17 16 14 12 12 11 11 10 10 9 7 6 7 8 10 11 12 13 13 14 14 13 12 11 10 12 13 13 11 10 10 10 10 10 11 12 13 14 15 14 13 12 10 8 6 4 1 -1 -2 -2 -2 -3 -3 -3 -4 -6 -8 -10 -14 -19 -25 -34 -45 -57 -66 -72 -75 -76",
+    "29 28 28 27 28 30 30 29 27 25 24 23 21 19 19 20 20 21 20 19 19 20 21 22 22 23 24 23 22 21 19 17 16 17 19 22 22 21 19 17 17 18 21 24 26 27 29 29 30 29 28 25 21 17 14 9 6 3 2 1 1 1 0 -1 -3 -6 -10 -15 -21 -28 -37 -49 -60 -69 -75 -79 -80",
+    "38 37 35 34 35 37 38 36 34 34 34 34 33 32 32 33 34 35 36 37 37 38 39 39 38 37 36 35 32 28 25 23 22 25 28 31 32 31 29 26 24 26 31 35 37 39 39 39 40 40 39 35 29 24 20 15 10 6 3 2 2 1 1 -1 -3 -7 -12 -18 -25 -33 -42 -52 -62 -70 -77 -81 -82",
+    "44 43 41 39 39 40 41 41 41 43 46 49 49 49 50 51 52 54 55 56 57 57 57 56 54 51 49 46 42 37 32 30 30 33 36 38 39 39 36 32 30 32 37 41 44 44 44 44 44 45 44 39 33 28 23 18 13 9 5 2 1 1 0 -1 -4 -7 -12 -19 -27 -35 -45 -55 -65 -72 -78 -83 -87",
+    "48 47 44 42 42 43 44 45 46 50 55 59 60 61 62 64 65 66 67 68 68 68 68 66 64 61 58 55 51 46 41 38 37 39 41 42 43 43 41 37 35 37 41 45 46 47 46 46 47 47 46 42 36 31 26 21 16 11 8 4 2 0 -1 -2 -3 -6 -11 -18 -27 -36 -46 -56 -65 -72 -78 -85 -91",
+    "51 49 47 45 45 45 46 48 50 55 60 64 65 66 68 69 70 71 72 72 73 72 72 71 69 66 63 60 57 53 49 44 42 43 45 46 47 47 45 41 39 41 45 47 48 48 48 48 48 49 48 45 39 34 29 24 19 14 11 7 4 1 -1 -2 -3 -6 -9 -15 -24 -34 -45 -56 -64 -70 -76 -84 -91",
+    "54 52 50 48 47 48 49 51 54 59 64 67 68 69 70 72 73 74 74 75 75 75 74 74 72 70 67 64 61 58 54 50 47 47 48 49 50 50 49 46 44 45 49 50 50 50 50 50 50 51 51 47 42 36 31 26 21 17 14 10 7 3 0 -2 -4 -5 -8 -12 -20 -30 -41 -53 -61 -68 -75 -83 -89",
+    "57 55 52 51 50 51 52 54 58 63 67 69 71 72 73 74 75 76 76 77 77 77 76 76 75 73 70 68 65 62 59 55 51 51 52 53 53 54 53 50 48 50 52 52 52 52 52 52 52 53 53 50 44 39 34 29 24 20 17 13 10 6 3 0 -3 -5 -7 -10 -16 -24 -35 -47 -57 -65 -73 -82 -89",
+    "59 57 55 53 53 54 55 58 62 67 70 72 73 74 76 77 78 78 79 79 79 79 79 78 77 76 74 71 69 66 63 60 56 55 55 56 57 58 57 55 53 54 56 55 54 54 54 54 54 55 55 53 47 42 37 32 27 23 20 16 13 9 6 2 -1 -4 -6 -9 -13 -19 -28 -40 -51 -60 -70 -80 -88",
+    "62 60 58 56 56 57 58 61 66 70 73 75 76 77 78 79 80 80 81 81 81 81 81 80 80 79 77 75 72 70 67 64 61 59 59 59 60 61 61 59 57 58 59 58 56 56 56 56 56 57 58 55 50 45 40 35 30 26 23 19 16 12 9 5 2 -2 -5 -7 -10 -15 -22 -33 -44 -56 -67 -79 -87",
+    "65 63 60 59 59 60 62 65 69 74 76 77 78 80 81 82 82 82 83 83 83 83 83 82 82 81 80 78 75 73 71 69 65 63 62 63 63 65 65 64 62 63 63 61 58 58 57 58 58 59 60 58 53 47 42 37 33 29 26 22 19 15 12 8 5 1 -2 -5 -8 -12 -18 -27 -40 -53 -66 -78 -87",
+    "67 65 63 62 62 63 65 68 73 77 79 80 81 82 83 84 84 84 85 85 85 85 85 85 84 84 83 81 79 76 74 73 70 67 66 66 67 68 69 68 66 67 67 64 60 60 59 60 60 61 62 60 55 50 45 40 36 32 29 25 22 18 15 11 8 4 1 -3 -6 -9 -14 -23 -37 -52 -66 -79 -86",
+    "70 68 66 65 65 66 68 72 77 80 81 82 84 85 85 86 86 86 87 87 87 87 87 87 86 86 85 84 82 80 78 76 74 72 70 70 70 71 72 72 71 71 71 67 63 62 61 62 62 63 64 62 58 53 48 43 39 35 32 28 25 21 18 14 11 7 4 0 -3 -7 -12 -21 -35 -52 -67 -79 -86",
+    "73 71 69 68 68 69 72 76 80 82 84 85 86 87 88 88 88 88 89 89 89 89 89 89 89 88 87 87 85 83 81 79 78 76 74 74 74 74 75 76 75 76 75 70 65 63 63 64 64 66 66 65 60 55 50 46 42 38 35 31 28 24 21 17 14 10 7 3 0 -5 -10 -20 -34 -50 -65 -79 -86",
+    "75 73 71 71 71 72 75 80 83 85 86 88 89 89 90 90 90 90 91 91 91 91 91 91 91 90 90 89 88 86 84 82 81 80 78 78 77 78 79 80 80 80 78 73 67 65 65 66 66 68 68 67 63 58 53 49 45 41 38 34 31 27 24 20 17 13 10 6 2 -3 -10 -20 -34 -48 -64 -79 -87",
+    "78 76 74 73 74 76 79 83 86 88 89 90 91 92 92 92 92 92 92 93 93 93 93 93 93 93 92 91 90 89 87 85 85 84 83 82 81 81 83 84 84 84 82 76 70 67 67 68 68 70 70 69 66 61 56 52 48 44 41 37 34 30 27 23 20 16 12 8 3 -3 -10 -21 -35 -49 -65 -80 -88",
+    "80 79 77 76 77 79 83 86 89 90 92 93 93 94 94 94 94 94 94 95 95 95 95 95 95 95 94 93 93 92 90 89 88 87 87 86 85 85 86 88 89 88 86 79 72 69 69 70 71 72 72 72 68 63 59 55 51 47 44 40 37 33 30 26 23 19 14 9 3 -3 -10 -21 -35 -50 -67 -82 -90",
+    "83 81 80 79 80 82 86 90 92 93 94 95 96 96 96 96 96 96 96 97 97 97 97 97 97 97 97 96 95 94 93 92 90 90 90 90 89 88 90 92 93 93 90 82 74 71 71 72 73 74 75 74 71 66 62 58 54 51 47 43 40 36 33 29 25 20 15 9 3 -3 -10 -21 -34 -48 -65 -80 -90",
+    "86 84 82 82 83 86 90 93 94 96 97 97 98 98 98 98 98 98 98 99 99 99 99 99 99 99 99 98 97 97 96 94 93 93 94 93 93 92 93 95 97 97 93 85 77 73 73 74 75 76 77 76 73 69 65 61 57 54 50 47 43 39 36 31 27 21 15 10 5 -1 -9 -20 -32 -45 -61 -76 -86",
+    "88 87 85 85 86 89 93 95 97 98 99 99 100 100 100 100 100 100 100 101 101 101 101 101 101 101 101 101 100 99 98 97 96 95 96 97 97 96 96 99 101 101 97 88 80 76 75 76 77 78 79 78 76 72 67 64 60 57 53 50 46 42 38 33 27 22 17 12 7 1 -8 -19 -30 -43 -58 -74 -83",
+    "91 89 88 88 90 93 96 98 100 101 101 102 102 102 102 102 102 102 102 103 103 103 103 103 103 103 103 103 102 101 100 100 99 98 99 100 101 100 100 102 105 105 101 92 83 78 77 78 79 80 81 81 78 74 70 67 63 60 56 52 48 44 39 34 29 24 20 16 11 3 -8 -20 -30 -41 -57 -74 -82",
+    "94 92 91 91 93 96 99 101 102 103 103 104 104 104 104 104 104 104 104 105 105 105 105 105 105 105 105 105 105 104 103 102 101 100 101 103 104 103 103 105 108 109 105 95 86 80 79 80 81 82 83 83 81 77 73 70 66 63 59 55 50 45 40 36 32 28 25 21 13 4 -8 -21 -31 -41 -57 -73 -81",
+    "96 95 94 94 96 100 102 103 104 105 105 106 106 106 106 106 106 106 106 107 107 107 107 107 107 107 107 107 107 106 105 104 103 103 103 105 107 107 107 109 112 113 108 99 89 83 81 82 83 84 85 85 83 80 76 73 69 65 61 57 52 47 43 40 37 34 30 24 16 5 -8 -21 -31 -41 -56 -71 -78",
+    "99 98 97 97 100 103 105 106 107 107 107 108 108 108 108 108 108 108 108 108 109 109 109 109 109 109 109 109 109 109 108 107 106 105 105 107 110 111 110 112 116 117 112 102 92 85 83 84 85 86 87 87 86 83 79 76 72 68 63 59 55 51 48 46 43 40 35 28 18 6 -7 -20 -30 -41 -56 -71 -77",
+    "102 100 100 101 103 106 107 108 109 109 109 110 110 110 110 110 110 110 110 110 111 111 111 111 111 111 111 111 111 111 110 109 108 107 107 109 112 114 114 115 119 120 115 105 95 88 85 86 87 88 89 90 89 86 82 78 74 70 66 63 60 57 54 52 49 45 39 31 20 8 -5 -17 -28 -39 -56 -71 -76",
+    "104 103 102 104 106 109 110 111 111 111 111 112 112 112 112 112 112 112 112 112 113 113 113 113 113 113 113 113 113 113 113 112 111 110 109 110 114 117 118 119 122 123 118 108 97 89 87 87 89 90 91 92 91 89 85 81 78 74 71 68 66 63 61 58 55 50 44 33 21 9 -4 -15 -25 -37 -54 -68 -74",
+    "107 106 105 107 109 111 112 113 113 113 113 114 114 114 114 114 114 114 114 114 115 115 115 115 115 115 115 115 116 116 115 114 113 112 111 112 115 118 120 121 124 124 119 108 96 88 85 87 89 90 92 93 93 91 88 85 81 79 76 74 71 69 67 64 61 55 46 34 21 9 -3 -14 -25 -37 -52 -65 -70",
+    "109 109 109 110 112 114 115 115 115 115 115 115 116 116 116 116 116 116 116 116 117 117 117 117 117 117 117 117 118 118 117 117 116 115 114 113 115 118 119 119 120 119 113 102 90 82 80 81 84 86 87 88 89 88 88 86 83 80 78 76 74 72 70 68 64 57 45 33 21 9 -3 -15 -26 -38 -51 -60 -63",
+    "112 111 112 113 115 116 117 117 117 117 117 117 118 118 118 118 118 118 118 118 119 119 119 119 119 119 119 119 120 120 120 119 118 117 116 115 114 114 114 112 110 107 101 93 83 76 73 74 76 77 77 77 77 79 81 81 79 76 73 71 69 68 67 66 62 54 43 32 21 10 -2 -15 -26 -37 -48 -55 -57",
+    "115 114 114 116 118 118 119 119 119 119 119 119 120 120 120 120 120 120 120 120 121 121 121 121 121 121 121 121 121 122 122 122 121 120 118 116 112 109 106 103 99 95 90 85 79 73 69 67 68 68 66 64 64 66 69 72 72 68 63 60 59 59 59 57 53 47 39 30 20 10 -2 -15 -25 -34 -45 -52 -55",
+    "117 117 117 119 120 121 121 121 121 121 121 121 122 122 122 122 122 122 122 122 123 123 123 123 123 123 123 123 123 124 124 124 123 122 121 117 110 103 98 95 91 87 84 81 76 70 66 62 62 61 58 54 54 54 56 59 59 56 51 49 48 48 46 44 41 37 33 26 17 8 -2 -13 -22 -32 -43 -52 -54",
+    "120 120 120 122 122 123 123 123 123 123 123 123 124 124 124 124 124 124 124 124 125 125 125 125 125 125 125 125 125 126 126 126 126 125 123 118 107 97 91 87 84 81 80 76 71 66 62 58 57 55 51 48 47 46 46 46 45 43 41 39 38 36 33 31 29 26 24 20 14 6 -2 -12 -20 -30 -41 -49 -51",
+    "122 122 123 124 124 125 125 125 125 125 125 125 126 126 126 126 126 126 126 126 127 127 127 127 127 127 127 128 128 128 128 128 129 128 127 121 108 95 87 82 78 76 75 73 68 64 59 55 53 51 48 46 44 42 41 40 38 35 33 32 30 27 23 21 20 18 17 15 11 6 -1 -9 -18 -27 -38 -44 -45",
+    "125 125 126 126 127 127 127 127 127 127 127 128 128 128 128 129 129 129 129 129 130 130 130 130 131 131 131 132 132 133 134 134 135 136 136 130 113 96 85 79 74 72 71 69 66 62 58 53 51 49 47 45 43 41 39 37 34 31 30 28 27 24 20 18 16 16 15 13 10 6 1 -7 -15 -25 -35 -41 -42",
+    "127 127 128 128 129 129 129 129 130 130 130 131 132 132 133 134 134 135 136 136 137 138 138 139 140 140 141 142 143 145 146 148 149 151 152 145 125 100 84 76 72 70 68 66 64 61 58 53 50 48 46 44 43 40 38 36 33 30 28 27 25 23 21 18 16 16 15 12 10 7 1 -7 -14 -23 -33 -39 -41",
+    "127 128 129 130 131 132 132 133 134 135 136 137 138 140 141 142 144 145 147 148 149 151 152 154 155 156 158 160 161 163 165 167 169 170 169 159 135 104 84 74 69 68 66 64 61 59 57 53 51 48 45 44 42 39 37 34 32 29 27 25 24 22 20 18 16 15 14 12 9 6 0 -8 -15 -23 -33 -39 -41",
+    "123 126 129 131 133 134 135 137 138 140 141 143 145 147 148 150 152 154 156 158 159 161 163 165 167 169 171 173 175 178 180 183 185 184 178 165 140 108 85 73 68 66 65 62 59 56 54 52 50 47 45 43 40 37 34 32 30 27 25 23 22 20 18 16 15 14 13 12 9 5 -1 -8 -15 -23 -35 -42 -44",
+    "118 122 126 129 131 133 135 137 139 140 142 144 146 148 150 152 154 156 158 160 162 164 166 168 171 173 176 178 181 185 188 190 192 189 181 167 142 110 87 74 68 65 63 60 57 54 51 50 48 46 44 42 38 34 31 29 26 23 21 20 19 18 16 15 13 13 12 11 8 4 -2 -8 -15 -24 -37 -46 -49",
+    "117 120 123 125 128 130 132 134 135 137 139 141 143 145 147 149 151 153 155 158 160 163 165 168 171 174 177 181 184 187 190 192 193 188 179 165 140 109 86 74 67 63 60 58 56 53 51 48 46 45 43 39 35 32 28 25 22 20 18 17 16 15 13 12 12 11 11 9 7 3 -2 -9 -16 -26 -39 -48 -49",
+    "123 123 122 122 124 126 128 130 132 134 136 138 140 142 144 146 149 152 154 157 160 163 167 170 173 176 178 181 183 186 187 188 187 182 173 158 135 106 85 74 67 62 59 58 56 53 51 48 45 43 41 37 34 30 26 23 21 19 16 15 13 11 9 8 9 10 9 7 6 3 -3 -11 -20 -31 -42 -48 -48",
+    "136 133 127 122 121 122 124 126 128 130 133 135 138 140 143 146 150 153 156 159 162 165 168 171 173 174 175 176 176 177 177 177 176 172 163 150 128 102 85 75 67 62 59 57 55 52 50 49 46 43 40 36 33 30 26 23 20 18 16 13 11 9 6 6 7 7 6 5 5 2 -5 -14 -24 -35 -44 -47 -45",
+    "149 146 137 125 119 119 122 124 127 130 133 137 140 143 146 149 152 155 158 160 161 162 163 164 165 165 165 165 165 164 164 164 163 160 153 140 121 100 85 75 68 62 58 56 54 52 50 49 46 42 39 36 32 30 27 23 20 17 14 12 10 8 5 4 5 6 5 5 4 1 -7 -17 -27 -38 -44 -45 -43",
+    "156 155 145 129 120 120 123 127 131 134 137 140 143 146 148 149 150 152 153 153 153 153 153 153 153 153 153 153 152 152 152 152 151 148 142 130 113 97 84 75 67 61 57 55 53 51 48 47 45 42 38 35 32 29 27 22 18 14 12 10 8 6 5 4 5 6 7 7 6 1 -7 -18 -28 -37 -43 -43 -41",
+    "155 158 148 131 121 123 128 132 134 136 138 139 141 142 142 142 142 142 142 142 142 142 142 142 142 142 141 141 141 141 141 141 140 137 131 120 107 93 84 75 67 61 56 54 52 49 46 44 42 40 37 33 31 28 25 21 16 13 10 8 6 5 4 4 4 6 8 8 6 2 -6 -16 -26 -36 -42 -42 -39",
+    "157 160 149 130 121 124 128 130 131 131 132 132 132 132 132 132 132 132 132 132 132 132 132 131 131 131 131 131 131 131 131 130 129 126 119 112 101 92 85 78 70 62 57 53 50 47 44 42 40 39 36 33 29 26 23 19 14 10 8 5 3 3 3 3 3 5 7 7 6 3 -4 -14 -24 -35 -41 -41 -37",
+    "166 166 152 130 119 119 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 122 121 121 121 121 121 121 121 119 115 108 102 96 90 86 82 74 65 58 53 49 46 44 41 39 38 36 33 29 26 22 17 12 8 5 3 1 0 -1 0 2 4 5 6 7 6 -1 -11 -22 -33 -39 -38 -34",
+    "177 173 156 132 118 115 116 116 116 115 115 115 114 114 114 114 114 114 114 114 113 113 113 113 113 113 113 113 113 113 113 112 110 105 98 93 89 87 86 83 76 67 60 55 51 48 45 42 39 37 35 33 30 27 22 17 12 7 4 1 -1 -3 -4 -3 -1 2 5 7 9 8 1 -9 -21 -31 -36 -34 -29",
+    "184 177 157 133 118 115 116 115 115 114 113 112 112 111 110 110 110 109 109 109 108 108 108 108 108 108 108 108 107 107 107 107 104 97 89 85 83 84 85 82 75 67 61 56 52 49 45 42 40 38 36 34 32 28 23 18 14 9 5 1 -2 -4 -6 -6 -3 1 5 9 11 10 3 -7 -19 -29 -32 -29 -24",
+    "187 178 157 133 119 117 118 117 117 116 115 114 113 112 111 110 110 109 108 107 107 106 106 106 105 105 105 104 104 104 104 103 99 91 83 78 77 80 81 78 72 66 60 56 53 50 46 43 41 39 38 35 32 29 24 20 15 11 6 2 -2 -6 -9 -8 -4 0 5 10 12 11 5 -5 -17 -26 -28 -24 -19",
+    "186 178 157 135 122 120 120 119 118 117 116 115 114 114 113 112 111 110 109 108 107 107 106 105 104 104 103 102 102 101 101 100 95 87 79 74 72 74 75 72 68 63 59 56 53 51 47 44 42 40 39 36 33 29 25 20 16 12 6 2 -4 -10 -13 -10 -5 0 5 10 13 11 6 -4 -16 -24 -26 -20 -14",
+    "185 177 158 137 125 122 121 120 119 118 117 116 115 114 113 112 111 110 110 109 108 107 106 105 104 103 102 101 100 99 98 97 93 85 77 72 69 69 69 67 64 62 59 57 54 51 48 46 43 41 39 37 34 30 25 20 16 11 6 2 -5 -12 -15 -12 -6 -1 5 11 14 12 7 -2 -13 -21 -22 -17 -11",
+    "184 177 159 138 127 124 123 122 121 120 119 118 117 116 114 113 112 111 110 109 108 107 106 104 103 102 101 100 99 98 97 95 91 84 77 72 69 67 65 63 61 60 58 56 54 51 49 47 44 41 39 37 34 30 24 20 16 11 7 2 -4 -10 -13 -11 -6 -1 6 12 15 14 9 0 -10 -18 -19 -13 -7",
+    "185 178 160 140 128 127 126 125 124 123 122 120 119 118 117 116 114 113 112 111 109 108 107 106 105 104 102 101 100 99 98 96 92 84 77 72 70 67 65 62 60 58 56 55 53 51 50 48 45 41 39 37 34 29 24 20 16 12 8 5 0 -4 -7 -7 -5 0 7 12 15 15 10 1 -8 -16 -17 -11 -4",
+    "187 180 162 142 131 130 130 129 128 126 125 124 123 121 120 119 118 116 115 114 113 111 110 109 108 106 105 104 103 101 100 98 93 85 77 73 70 68 65 63 60 57 56 55 54 52 51 49 46 42 40 37 35 30 25 20 16 13 10 8 5 2 0 -2 -1 3 9 14 17 17 11 2 -8 -15 -16 -10 -3",
+    "190 182 165 145 135 134 134 133 132 131 130 128 127 126 125 124 122 121 120 119 117 116 115 113 112 111 109 108 106 104 103 100 95 87 79 74 71 68 65 63 61 59 57 56 55 54 54 51 48 44 42 40 37 33 28 22 19 16 14 12 10 8 6 4 5 8 12 16 20 19 14 4 -6 -14 -15 -8 -1",
+    "193 185 168 151 143 141 141 140 139 137 136 135 134 133 132 130 129 128 126 125 123 122 120 119 117 115 113 111 109 107 104 102 96 88 80 74 71 68 65 63 61 59 58 57 56 56 56 54 51 48 46 43 41 37 31 26 23 21 18 16 15 13 12 11 12 14 17 21 23 22 17 7 -4 -12 -13 -6 0",
+    "194 187 174 161 154 151 149 148 147 146 144 143 142 140 139 137 135 134 132 130 128 126 124 122 119 117 115 112 110 107 105 102 97 89 80 74 70 67 64 62 61 60 59 58 58 57 56 55 53 51 48 45 43 40 36 31 28 25 22 19 18 18 18 18 19 21 23 26 27 25 20 10 -1 -9 -10 -4 2",
+    "195 188 177 168 163 160 158 156 155 153 151 150 147 145 143 141 139 137 135 132 130 127 125 123 120 118 115 113 110 108 105 102 97 88 79 72 68 65 64 63 62 61 60 59 59 59 57 55 53 51 48 45 43 41 39 35 32 28 25 22 21 22 23 23 24 26 29 32 32 29 22 12 1 -6 -7 -1 4",
+    "197 188 176 168 165 167 167 165 162 160 157 154 151 148 146 143 141 138 136 133 131 128 126 123 121 118 116 113 111 108 106 102 97 87 79 72 67 65 65 63 62 61 61 60 60 60 58 55 53 50 48 46 43 42 40 38 35 32 28 26 25 25 26 27 28 31 34 37 37 33 24 14 4 -3 -4 1 7",
+    "201 191 175 165 167 175 178 175 172 168 164 161 157 153 150 147 144 141 138 135 132 129 127 124 121 119 116 114 111 109 106 103 97 88 79 73 69 67 66 65 63 61 61 62 62 61 59 57 54 51 50 47 44 42 41 39 38 35 33 31 30 30 30 31 33 36 39 42 42 37 29 18 7 -1 -1 5 10",
+    "207 197 181 170 174 185 189 187 183 179 174 170 166 162 158 154 151 147 143 140 136 133 130 127 124 121 118 115 112 110 107 104 98 90 82 75 71 69 67 66 64 62 62 63 64 63 62 59 56 54 53 50 46 44 43 42 41 40 38 36 35 35 34 36 38 41 43 46 48 44 35 25 14 5 3 8 13",
+    "214 204 188 179 183 194 199 198 194 189 185 181 177 173 169 164 160 156 152 148 144 140 137 133 129 125 122 118 115 112 109 105 100 93 85 78 74 71 69 67 66 65 65 65 65 64 63 61 58 57 55 53 50 48 46 46 45 44 42 41 41 40 39 41 44 46 47 51 53 50 42 33 24 14 9 12 16",
+    "219 207 189 179 184 199 207 207 203 199 195 191 186 182 178 174 170 166 161 157 153 149 145 140 136 132 128 123 119 115 111 106 101 95 88 81 77 73 71 70 69 69 69 68 67 65 65 63 61 59 58 56 54 52 51 51 50 48 47 47 46 44 44 45 49 50 52 55 58 56 49 43 35 24 18 19 22",
+    "222 208 188 176 182 201 213 214 211 207 203 198 194 190 185 181 177 173 168 164 159 155 150 146 141 136 131 126 121 116 111 106 100 94 88 83 78 75 74 73 72 72 72 72 70 68 67 65 64 62 60 59 57 56 56 56 55 53 52 51 50 49 48 48 51 54 55 58 61 60 55 50 43 33 26 27 29",
+    "224 210 191 178 184 204 218 220 217 213 208 204 200 195 191 186 182 177 172 168 163 158 153 147 142 137 132 126 121 115 110 104 99 93 88 83 79 77 76 75 74 73 74 74 73 71 69 67 66 64 62 60 59 59 59 59 58 57 56 55 55 54 52 52 54 56 59 61 63 62 59 54 48 39 34 33 34",
+    "223 213 196 185 190 208 222 225 222 217 213 208 203 199 194 189 184 179 174 169 164 158 153 148 142 137 131 126 121 115 110 105 99 93 87 83 80 78 77 77 76 76 76 76 75 73 71 69 67 65 63 62 61 61 61 61 61 60 59 58 59 58 57 57 58 60 62 64 65 65 61 56 51 44 39 38 39",
+    "221 214 202 195 200 215 226 228 224 220 216 211 206 201 196 191 186 181 176 170 165 160 155 149 144 139 133 128 123 118 113 108 102 95 88 83 81 80 79 78 79 79 78 78 77 75 73 70 69 67 66 65 65 65 66 65 64 63 62 62 63 63 63 63 63 65 67 68 69 68 64 58 52 46 43 41 41",
+    "220 215 208 204 209 220 227 226 223 219 215 211 206 202 197 192 188 183 178 173 168 163 158 153 147 142 137 132 127 122 117 111 106 99 91 85 83 82 82 81 81 81 81 81 80 78 76 73 72 71 71 71 70 70 70 69 68 67 66 66 67 68 68 68 69 70 72 74 74 72 67 61 54 48 44 43 42",
+    "219 216 209 204 208 218 222 220 217 213 210 206 202 199 195 191 187 183 179 174 169 165 160 156 151 146 141 136 131 126 121 116 110 104 96 89 86 86 86 85 84 84 86 86 84 82 80 78 78 77 78 78 76 75 75 74 74 72 71 72 73 74 74 74 74 75 77 79 79 75 70 64 58 50 46 44 44",
+    "218 213 204 199 202 210 213 211 208 205 201 198 195 192 189 185 182 178 175 171 167 164 160 156 152 147 143 138 133 129 124 119 114 109 102 96 91 90 90 90 89 89 90 90 89 87 86 85 84 83 83 83 81 79 78 79 79 79 78 78 79 80 80 80 80 80 82 83 82 77 72 68 62 54 50 48 48",
+    "216 211 204 199 201 205 206 204 201 197 194 191 188 185 182 178 175 172 169 166 162 159 156 152 149 145 141 137 134 130 126 121 117 112 107 101 96 93 94 94 94 93 94 94 93 92 91 91 90 88 88 88 86 84 83 84 85 84 84 84 85 86 87 87 87 86 86 87 85 80 74 70 65 59 55 53 52",
+    "218 216 212 208 207 206 204 201 198 194 191 188 185 181 178 175 172 169 165 162 159 156 152 149 146 143 139 136 132 129 126 122 118 114 110 105 102 101 103 104 103 102 101 100 99 97 97 97 96 95 94 93 93 92 91 92 92 91 91 91 92 92 93 94 94 93 93 92 89 84 78 73 69 63 59 57 56",
+    "224 225 223 218 214 209 205 202 198 195 192 188 185 182 179 175 172 169 165 162 159 156 152 149 146 143 139 136 133 129 126 123 119 116 113 111 111 114 117 118 116 114 111 109 107 105 104 104 103 102 101 100 101 102 103 104 104 103 102 100 100 100 101 102 103 103 102 100 95 88 81 77 72 66 61 58 57",
+    "232 233 231 226 219 213 208 204 200 197 194 190 187 184 180 177 174 171 167 164 161 157 154 151 148 144 141 138 134 131 128 125 121 118 116 115 118 123 127 127 125 122 119 116 114 112 111 110 110 108 107 107 108 111 113 115 116 116 114 110 108 106 107 110 112 113 113 111 105 94 85 79 73 65 59 57 56",
+    "238 239 236 230 224 217 211 206 202 199 196 193 189 186 183 179 176 173 169 166 163 160 156 153 150 146 143 140 137 133 130 127 123 120 118 119 122 128 131 130 128 125 122 119 118 116 115 114 113 112 111 111 111 113 115 117 119 121 120 117 114 111 110 112 115 118 119 119 114 102 89 81 72 62 55 55 56",
+    "241 242 240 234 227 220 214 209 205 201 198 195 191 188 185 181 178 175 172 168 165 162 158 155 152 149 145 142 139 135 132 129 126 122 121 121 126 131 133 132 129 126 123 121 120 118 117 116 115 114 114 113 113 113 113 114 116 118 120 120 118 115 113 112 114 117 120 121 117 106 93 82 71 59 54 54 57",
+    "241 243 241 237 230 223 216 211 206 203 199 196 193 189 186 183 180 176 173 170 166 163 160 157 153 150 147 143 140 137 134 130 127 124 122 123 128 132 134 133 130 127 124 122 121 120 119 117 116 116 115 114 114 113 113 113 113 115 117 119 120 118 115 112 112 115 118 120 117 107 94 83 71 59 54 56 59"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -45.25,
+   -39.62,
+   -2.41,
+   64.1,
+   61.7,
+   32.6
+  ],
+  "sqft": {
+   "brick": 38794.5,
+   "concrete": 761.7,
+   "door": 105.0,
+   "frame": 1095.7,
+   "glass": 2514.5,
+   "metal": 3060.8,
+   "metal on roof vent": 102.2,
+   "panel": 1389.0,
+   "panel on entry left red panel": 2.1,
+   "panel on red panel*": 278.0,
+   "roof": 12943.4,
+   "stone": 150.4,
+   "trim": 1593.7,
+   "trim on roof cornice*": 2756.7,
+   "wood": 436.1
+  }
+ }
+}
