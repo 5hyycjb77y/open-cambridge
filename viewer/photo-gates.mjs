@@ -15,6 +15,10 @@ const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421,
 const tremont = [39052, -19768, 39063, -19774, 38928, -20079, 38840, -20262];
 const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785];
 const cuts = [
+  // At 543 Putnam the line runs through the blue porch stair in
+  // photo-0. Allow for the newels and keep both garden returns.
+  { row: 3658, id: 17087, path: [9628, -75152, 9795, -74944, 10126, -74548, 10354, -74733, 10310, -74785],
+    segment: 2, from: .61, to: .84 },
   // At 124–126 Hamilton center the board gate between the two doors.
   { row: 3858, id: 14625, path: [13014, -69499, 12982, -69478, 13054, -69390, 13290, -69575, 13207, -69682, 13192, -69670],
     segment: 2, from: .695, to: .834 },
