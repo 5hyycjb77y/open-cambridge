@@ -2,6 +2,17 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Prospect Street. The opening in the wall, the side flights and
+  // the small lower doorway break the line of shrubs under the windows.
+  [5577, {
+    trees: [],
+    shrubs: [
+      [3149.095, -2884.210, 2.7, 3.38], [3146.373, -2889.862, 2.08, 3.04],
+      [3144.867, -2891.671, 2.689, 3.94], [3144.367, -2894.793, 2.65, 3.63],
+      [3131.657, -2918.955, 2.73, 3.56], [3126.255, -2927.585, 3.613, 3.83],
+      [3200.701, -2934.697, 3.59, 2.236], [3202.101, -2932.878, 2.634, 2.653],
+    ],
+  }],
   // Mildred Hamilton Place. Tall clusters flank the recessed
   // entrances on the west side of the even-numbered row.
   [4579, {

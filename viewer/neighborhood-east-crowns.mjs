@@ -6,6 +6,7 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { prospect } from "./neighborhood-east-prospect.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { brickworks } from "./neighborhood-east-brickworks.mjs";
 import { rindge } from "./neighborhood-east-rindge.mjs";
@@ -89,6 +90,12 @@ const fits = new Map([
     "78,23,12,26,19,23,29,25,20,23,26,19,20,17,17,16,14", undefined, [16, 9, 19, 29, 25, 20, 23, 26]]],
   [53673, [4405, "15681,-57061,7.5", -53674, "",
     "75,32,8,17,16,16,12,17,17,14,11,0,13,20,19,18,0", undefined, [9, 16, 16, 12, 17, 17, 4, 3]]],
+  // The estimated maple canopy by the Prospect stair leans over
+  // the sidewalk. The second tree stands in the narrow north drive.
+  [9403, [5577, "31498,-28867,7.5", 13182, "Acer saccharum",
+    "75,26,14", undefined, [1, 8, 16, 16, 10, 15, 4, 1], [-2.54, 1.32, 11]]],
+  [55376, [5577, "32002,-28969,13.3", -55377, "",
+    "133,46,7,24,18,26,28,28,17,18,32,20,15,17,14,13,0", undefined, [21, 18, 26, 24, 19, 7, 8, 24]]],
   // Mildred Hamilton Place. One compact crown in the return between
   // the doors at 4 and 6. Two larger ones overhang the end at 18.
   [51012, [4579, "2682,-53182,3.8", -51013, "",
@@ -123,7 +130,7 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
   const b = buildings?.get(row);
   const study = mason[row] ?? brickworks[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
-    carriage[row] ?? elm[row] ?? antrim[row] ?? hamilton[row];
+    carriage[row] ?? elm[row] ?? antrim[row] ?? hamilton[row] ?? prospect[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;

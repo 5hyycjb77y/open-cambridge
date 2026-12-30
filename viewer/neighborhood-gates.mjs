@@ -4,6 +4,9 @@ import { steelPlace } from "./civic/steel-place.mjs";
 export const gates = [
   ...harvard,
   ...steelPlace,
+  // Low stone courses on Prospect. Retain the opening beside the stairs.
+  { row: 5577, id: 5333, kind: "WALL", path: [31218, -29294, 31372, -28996], segment: 0, from: 0, to: 1 },
+  { row: 5577, id: 5334, kind: "WALL", path: [31395, -28953, 31464, -28820], segment: 0, from: 0, to: 1 },
   // Patio dividers at the even numbers of Mildred Hamilton Place.
   // Only the last leg of 3330 reaches one of the low shed roofs.
   ...[

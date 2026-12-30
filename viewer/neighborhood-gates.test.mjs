@@ -17,7 +17,22 @@ import { kiosk } from "./shopfronts/kiosk.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
-const studies = { ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { prospect } from "./neighborhood-east-prospect.mjs";
+const studies = { ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("The two low walls beside the split stair at 190 Prospect stop at the garden path", () => {
+  const cuts = gates.filter(g => g.row === 5577);
+  assert.deepEqual(cuts.map(g => g.id), [5333,5334]);
+  const split = gateOpenings(new Set([5577]), gates);
+  for (const { id, path } of cuts) {
+    assert.deepEqual(split(id, "WALL", path), []);
+    assert.equal(split(id, "FENCE", path), undefined);
+    assert.equal(split(id, "WALL", path.with(1, 0)), undefined);
+    assert.equal(gateOpenings(new Set([5489,5600]), gates)?.(id, "WALL", path), undefined);
+  }
+  const [a,b] = cuts.map(g => g.path);
+  assert.ok(Math.hypot(a[2]-b[0], a[3]-b[1]) > 48);
+});
 
 test("Only the four garden partitions meeting the Hamilton lean-tos replace their iron spans", () => {
   const runs = gates.filter(g => g.row === 4579);
