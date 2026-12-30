@@ -1854,12 +1854,64 @@ class Kit(unittest.TestCase):
             (6499, "418-11", "5945759eeb58", 39),
             (6826, "392-10", "b9378f14ca4d", 42),
             (6924, "381-13", "45f85c698c6a", 12),
+            (5351, "504-16", "424cba544094", 12),
+            (6073, "435-8", "04455d1b8148", 38),
+            (6097, "418-23", "04efb06765a9", 15),
+            (6209, "435-2", "86f75030e963", 9),
+            (6239, "411-16", "c4afc3c9f7be", 18),
+            (6328, "412-28", "f5409316f993", 4),
+            (6735, "403-11", "ee30a7d73520", 29),
+            (6898, "361-28", "5ba9fd8c91ef", 1),
+            (6945, "381-12", "7dc255ff9dde", 10),
         ):
             pieces = list(porch_woodwork((row, city, version)))
             self.assertEqual(len(pieces), count)
             self.assertTrue(all(piece.volume() > 0 for _, piece in pieces))
             for other in ((0, city, version), (row, "other", version), (row, city, "changed")):
                 self.assertEqual(list(porch_woodwork(other)), [])
+
+    def test_medeiros_brackets_and_meters_leave_the_side_entry_clear(self):
+        import walk_details as w
+
+        pair = w.medeiros_brackets()
+        # Two triangular braces, one pierced light in each.
+        self.assertEqual(len(pair.vert_properties) - len(pair.tri_verts)//2, 0)
+        np.testing.assert_allclose(pair.vert_properties.min(axis=0), [-1.975, 13.1, 6.2], atol=1e-5)
+        np.testing.assert_allclose(pair.vert_properties.max(axis=0), [8.275, 15.2, 8.6], atol=1e-5)
+        pieces = list(w.porch_woodwork(w.MEDEIROS_REAR))
+        meters = [piece.bounding_box() for paint, piece in pieces if paint == "#5e605d"]
+        self.assertEqual(len(meters), 6)
+        for x, y, z, u, v, a in meters:
+            self.assertTrue(x < -32.2 < u and 6.1 < y < v < 10.6 and 2.9 < z < a < 3.8)
+        door = build.box(1.41, 4.69, 12.8, 15.7, .61, 7.3)
+        self.assertTrue(all((part ^ door).is_empty() for _, part in pieces))
+
+    def test_marcella_steps_keep_the_flight_between_the_handrails(self):
+        import walk_details as w
+
+        treads = [piece for paint, piece in w.porch_woodwork(w.MEDEIROS_BAY) if paint == "#a09a90"]
+        rails = [piece for paint, piece in w.porch_woodwork(w.MEDEIROS_BAY) if paint == "#3d3834"]
+        self.assertEqual(len(treads), 5)
+        self.assertEqual(len(rails), 4)
+        np.testing.assert_allclose([step.bounding_box()[5] for step in treads],
+                                   np.linspace(3.46, .49, 6)[:-1], atol=1e-5)
+        gap = build.box(14.8, 18.1, -25.9, -21.54, .49, 6.3)
+        self.assertTrue(all((bar ^ gap).is_empty() for bar in rails))
+        self.assertEqual(len(build.total(treads + rails).decompose()), 1)
+
+    def test_willow_and_carlisle_ironwork_meets_only_its_own_posts(self):
+        import walk_details as w
+
+        willow = [s for c, s in w.porch_woodwork(w.WILLOW_PORCH) if c == "#323339"]
+        self.assertEqual(len(willow), 8)
+        self.assertEqual(len(build.total(willow).decompose()), 2)
+        for y in (5.98, 12.56):
+            post = build.box(-48.28, -47.53, y-.025, y+.025, 3.5, 11)
+            self.assertEqual(sum((s ^ post).volume() > 0 for s in willow), 3)
+        middle = build.total([s for c, s in w.porch_woodwork(w.CARLISLE_FOUR) if c == "#3a3537"])
+        self.assertEqual(len(middle.decompose()), 1)
+        x, y, z, a, b, h = middle.bounding_box()
+        self.assertTrue(-1.45 < y < b < -.3 and -31.5 < x < -27.6 < a and z < .64 < 3 < h)
 
     def test_windsor_sash_bars_leave_both_door_lights_open(self):
         from walk_details import porch_woodwork
@@ -1988,7 +2040,7 @@ class Kit(unittest.TestCase):
                     np.testing.assert_allclose(fitted, [drawn[-1], drawn[-1] + [0, 0, 3.2]])
                 for name in ("front steps", "entry steps left", "deck long guard", "rear 1 2 landing rail"):
                     self.assertIs(garden_grade(flights, name, edges), edges)
-        self.assertEqual(sorted(checked), [4354, 4642, 5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 8192])
+        self.assertEqual(sorted(checked), [4354, 4642, 5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 6367, 6367, 6945, 8192])
 
     def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
         from walk_details import laurel_grade

@@ -57,6 +57,16 @@ SECKEL_CANOPY = (5406, "503-2", "334788d8b3e2")
 PLEASANT_OVAL = (4354, "682-4", "8550114c4d09")
 WINDSOR_OVALS = (5699, "459-14", "2c3968a029da")
 THORNDIKE_FANS = (5705, "465-28", "95efc0a19dd5")
+SPRING_PAIR = (5351, "504-16", "424cba544094")
+MEDEIROS_REAR = (6073, "435-8", "04455d1b8148")
+WILLOW_PORCH = (6097, "418-23", "04efb06765a9")
+MEDEIROS_BAY = (6209, "435-2", "86f75030e963")
+LINCOLN_PORCH = (6239, "411-16", "c4afc3c9f7be")
+MARCELLA_PAIR = (6328, "412-28", "f5409316f993")
+CRAWFORD_ROW = (6367, "428-2", "3f7ad5f20df2")
+CARLISLE_FOUR = (6735, "403-11", "ee30a7d73520")
+HARDING_CORNER = (6898, "361-28", "5ba9fd8c91ef")
+NORFOLK_FRONT = (6945, "381-12", "7dc255ff9dde")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -341,6 +351,17 @@ def fit_flight(vertices, landing, measured, lawn):
 # For each flight: steps, rails, feet, axis and stations along the rail,
 # then number of rises, landing, surveyed foot and displayed foot.
 GARDEN_FLIGHTS = {
+    CRAWFORD_ROW: [
+        # Seat all three porticoes on the middle drive. The right end of
+        # the row meets a steeper drive, the left one a short paved walk.
+        ("portico steps R", (), (), 0, -21.9, -25.7, 5, .8, -2.245, -1.769),
+        ("portico steps L", (), (), 0, -23.3, -27.1, 5, 4.3, 1.188, 1.211),
+    ],
+    NORFOLK_FRONT: [
+        # The plain side flight lands farther up the yard than the
+        # street-facing stair with the iron rails.
+        ("front vestibule door 1 steps", (), (), 0, -5.8, -10.55, 6, 3.81, -.082, -.213),
+    ],
     PLEASANT_OVAL: [
         # 88 Pleasant. The plainer stair turns down to the side lawn,
         # below the grade set by the pictured front door.
@@ -791,10 +812,155 @@ def thorndike_entry(key, name, vertices, faces):
     return vertices, faces
 
 
+def medeiros_brackets():
+    """Pierce the two square cheek pieces under the rear house's hood.
+    Keep both existing seats. The brace profile is approximate.
+    """
+    outer = build.outline([(13.1, 6.2), (13.39, 6.2), (15.2, 8.22), (15.2, 8.6), (13.1, 8.6)])
+    hole = build.outline([(13.45, 6.84), (14.77, 8.28), (13.45, 8.28)])
+    bracket = build.Manifold.extrude(outer - hole, .35).rotate([90, 0, 90])
+    return build.total([bracket.translate([x, 0, 0]) for x in (-1.975, 7.925)]).to_mesh()
+
+
 def porch_woodwork(key):
     """Street photographs, in the saved local frames. Depths, moulding
     profiles and hardware are estimates. Keep the original glass rectangles.
     """
+    if key == SPRING_PAIR:
+        # Photo-0. Two deep recesses under a common corrugated awning.
+        # Only a sliver of the far door is visible. Keep its plain leaf.
+        # Both recesses have a shallow peak beneath the awning. Keep
+        # the header inside the gap between the existing wall returns.
+        for a, b in ((-6.4, -.9), (2.2, 7)):
+            edges = [(a, 10.25), ((a+b)/2, 10.98), (b, 10.25), (b, 11.18), (a, 11.18)]
+            yield "#e4e0d9", build.Manifold.extrude(build.outline(edges), .31).rotate(
+                [90, 0, 90]).translate([-17.34, 0, 0])
+        for y in (-8.27, .48, 8.47):
+            yield "#aba9a3", build.hull([[x, y+d, z+h]
+                                         for x, z in ((-17.15, 11.1), (-19.66, 11.60))
+                                         for d in (-.047, .047) for h in (0, .09)])
+        for y in (-6.36, -.94, 2.24, 6.96):
+            yield "#ece9e3", build.box(-17.28, -17.06, y-.077, y+.077, 2.06, 11.54)
+        for y in (-6.36, 2.24):
+            yield "#343132", build.box(-15.47, -14.43, y-.13, y+.22, 5.53, 6.36)
+        yield "#c0a364", build.box(-13.61, -13.48, 2.6, 2.74, 5.17, 5.39)
+        return
+    if key == MEDEIROS_REAR:
+        # The basement sill is lower than the side door. A low step
+        # under the canopy bridges the remaining drop to the shared drive.
+        # Photo-1 shows a toothed edge under the hood. Both archive
+        # views show the row of six meters on the short return.
+        for x in np.linspace(-1.65, 7.95, 17):
+            yield "#d4d5d6", build.box(x-.116, x+.116, 15.07, 15.63, 8.29, 8.67)
+        yield "#ccccca", build.box(-2.14, 8.44, 15.49, 15.68, 8.13, 8.36)
+        for y in np.linspace(6.48, 10.22, 6):
+            yield "#5e605d", build.Manifold.cylinder(.43, .294, .276, 12).rotate(
+                [0, -90, 0]).translate([-32.16, y, 3.35])
+            yield "#a8a79c", build.Manifold.cylinder(.087, .21, .214, 12).rotate(
+                [0, -90, 0]).translate([-32.55, y, 3.35])
+            yield "#676965", build.box(-32.066, -31.94, y-.055, y+.055, 2.39, 2.98)
+        yield "#a6a5a0", build.box(1.02, 5.08, 13.1, 14.87, -.92, .061)
+        yield "#cecdc7", build.box(1.41, 4.69, 12.97, 13.49, -.06, .602)
+        return
+    if key == WILLOW_PORCH:
+        # Photo-0. Three bars at each side of the brick flight and a
+        # pale kick plate. The red-brown risers end at the white nosing.
+        for y in (5.98, 12.56):
+            for high in (6.42, 5.46, 4.5):
+                yield "#323339", build.hull([[x, y + d, z + h]
+                                             for x, z in ((-47.98, high), (-52.32, high-3))
+                                             for d in (-.053, .053) for h in (-.085, .04)])
+            yield "#323339", build.box(-52.39, -52.25, y-.069, y+.069, .36, 3.45)
+        for i in range(5):
+            x = -48.3 - i * .9
+            yield "#994f42", build.box(x-.025, x+.047, 5.63, 12.67, 2.887-i*.62, 3.402-i*.62)
+        yield "#7a7974", build.box(-41.95, -41.28, 7.04, 9.86, 3.4, 4.19)
+        yield "#ccbfae", build.box(-41.36, -41.27, 7.13, 9.77, 4.19, 4.93)
+        return
+    if key == MEDEIROS_BAY:
+        # The narrow return off Marcella appears in both archive views.
+        # Photo-1 gives the doorway. Estimate the five risers between
+        # its sill and the sidewalk. The rail is partly behind the car.
+        top, rise = 3.46, (3.46 - .49) / 5
+        for i in range(5):
+            y = -22.74 - .785 * i
+            yield "#a09a90", build.box(14.52, 18.38, y, -21.32 if i == 0 else y+.8,
+                                       -.25, top - i * rise)
+        for x in (14.68, 18.22):
+            yield "#3d3834", build.hull([[x+dx, y, z+h] for dx in (-.053, .053)
+                                         for y, z in ((-21.48, 6.16), (-25.54, 3.73))
+                                         for h in (0, .117)])
+            yield "#3d3834", build.box(x-.053, x+.053, -25.60, -25.48, 1.03, 3.81)
+        return
+    if key == LINCOLN_PORCH:
+        # Photo-1 shows paired red rings on the posts, a pierced red
+        # storm door, two panels below the glass and a dark mail slot.
+        red, dark = "#a1323d", "#862d34"
+        for y in (-10.10, -2.70):
+            for z in (5.42, 5.74, 9.37, 9.82, 10.89):
+                yield red, build.box(-24.20, -23.60, y-.30, y+.30, z, z+.110)
+            yield "#dcd7cf", build.box(-24.23, -23.57, y-.33, y+.33, 10.12, 10.44)
+        bars = []
+        for y in (-7.235, -5.495):
+            bars.append(build.box(-21.16, -21.08, y-.041, y+.041, 6.50, 9.98))
+        for z in (6.90, 8.04, 8.40, 9.62):
+            bars.append(build.box(-21.16, -21.08, -7.33, -5.40, z, z+.073))
+        for i in range(6):
+            y = -7.145 + i * .31
+            for z in (6.48, 8.04, 9.62):
+                bars.append(build.box(-21.16, -21.08, y-.031, y+.031, z, z+.385))
+        yield red, build.total(bars)
+        for y in (-6.92, -5.81):
+            yield dark, build.box(-21.154, -21.08, y-.44, y+.44, 3.78, 5.49)
+            yield red, build.box(-21.192, -21.15, y-.33, y+.33, 3.91, 5.36)
+        yield "#594842", build.box(-21.173, -21.08, -6.79, -5.96, 5.94, 6.16)
+        return
+    if key == MARCELLA_PAIR:
+        # Narrow thresholds below the two tall lights. Both are set
+        # back from the public sidewalk under the arched heads.
+        for a, b, z in ((-16.92, -13.34, .88), (12.49, 16.37, .95)):
+            x = -22.72 if a < 0 else -21.89
+            yield "#8e8980", build.box(x, -21.26, a-.18, b+.18, -.12, z-.012)
+            yield "#2c2c2e", build.box(-21.396, -21.28, a+.08, b-.08, z+3.21, z+3.33)
+        return
+    if key == CARLISLE_FOUR:
+        # Photo-0, four distinct door boxes. Paired bells on the stiles,
+        # a mail slot under each of the middle lights, raised panels below.
+        for a, b, z in ((3.61, 6.88, 3.40), (-.20, 2.45, 3.29),
+                        (-3.89, -1.14, 3.32), (-7.20, -4.86, 3)):
+            if z > 3:
+                yield "#827364", build.box(-25.03, -24.53, a, b, 2.92, z)
+            for h in (.55, 1.91):
+                yield "#342424", build.box(-24.65, -24.56, a+.33, b-.33, z+h, z+h+.94)
+                yield "#55352c", build.box(-24.69, -24.64, a+.47, b-.47, z+h+.118, z+h+.818)
+        # A single handrail running from the middle post, between
+        # the two approaches. Its foot is hidden by a parked car.
+        yield "#3a3537", build.hull([[x, y, z+h]
+                                     for x, z in ((-27.47, 5.59), (-31.17, 3.17))
+                                     for y in (-.596, -.48) for h in (0, .128)])
+        yield "#3a3537", build.box(-31.23, -31.10, -.602, -.474, .55, 3.26)
+        for y, slot in ((3.18, 1.14), (-4.39, -2.52)):
+            yield "#b9aa84", build.box(-24.986, -24.735, y-.178, y+.178, 6.5, 7.61)
+            for z in (6.75, 7.315):
+                yield "#6e5940", build.box(-25.01, -24.97, y-.068, y+.068, z, z+.122)
+            yield "#c4ab78", build.box(-24.74, -24.57, slot-.496, slot+.496, 6.36, 6.55)
+        return
+    if key == HARDING_CORNER:
+        # The dark leaf in photo-0 sits inside the broad pale trim.
+        # The car hides the threshold. Keep it close to sidewalk height.
+        yield "#aaa6a1", build.box(-14.40, -11.70, -15.21, -13.25, -.27, .69)
+        return
+    if key == NORFOLK_FRONT:
+        # The frontmost door in the shared Norfolk photograph has a
+        # white storm grille. Keep it off the vestibule in the shadow.
+        white = "#e4e4df"
+        for y in (-6.83, -6.49, -6.14, -5.79, -5.45):
+            yield white, build.box(-18.917, -18.86, y-.024, y+.024, 4.42, 10.10)
+        for z in (4.36, 7.38, 9.99):
+            yield white, build.box(-18.944, -18.78, -7.25, -5, z, z+.136)
+        for y in (-7.18, -5.09):
+            yield white, build.box(-18.933, -18.78, y-.07, y+.07, 4.12, 10.25)
+        return
     if key == PEARL_GABLE:
         # White bargeboards, boxed ends and a pale surround around the bay.
         ridge = (33.2 - 32.05) / (.618 + .602)
@@ -1683,6 +1849,9 @@ def pack(row, compact=False, fit_grid=False):
                 v, f = panel.vert_properties, panel.tri_verts
         if material == "ground":
             continue
+        if site == MEDEIROS_REAR and name == "entry brackets":
+            panel = medeiros_brackets()
+            v, f = panel.vert_properties, panel.tri_verts
         if site == PLEASANT_HOOD and name.startswith("entry hood posts "):
             material = "iron"
         if site in (WILLIAM_ENTRY, GILMORE_FRONT) and name == "front steps":
