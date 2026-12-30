@@ -10,6 +10,7 @@ import { decatur } from "./neighborhood-east-decatur.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { clifton } from "./neighborhood-east-clifton.mjs";
 import { jeffersonFive } from "./neighborhood-east-jefferson.mjs";
+import { hubbard } from "./neighborhood-east-hubbard.mjs";
 import { thingvalla } from "./neighborhood-east-thingvalla.mjs";
 import { lancaster } from "./neighborhood-east-lancaster.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
@@ -199,6 +200,13 @@ const clearances = new Map([
   // 2.74-ft fascia and release the limit above the canopy.
   [41337, [18014, "-64365,51545,14.1", "141,38,17,35,41,32,31,36,41,35,35,20,20,18,18,15,16",
     [[-.05390922, .99854584, 9.83, 13.62]]]],
+  // 11 Hubbard. Limit the west side against both roof edges.
+  // Keep low branches off the paved garden and its window well.
+  [46636, [18123, "-37961,38960,21.4", "214,51,9,49,41,54,58,43,41,49,46,20,14,14,12,13,10",
+    [[.9668986, -.2551609, 6.07, 33.57]]]],
+  [46639, [18123, "-37434,39114,11.5", "115,27,7,37,53,37,27,39,45,47,18,20,18,17,16,15,13",
+    [[-.8925757, -.4508975, 11.69, 10.06], [-.3186801, -.9478623, 11.22, 4.12],
+      [-.222963, -.9748269, 13.56, 23.64]]]],
   // 8 Thingvalla, the east stair bay, then the higher rake. At 10
   // the long gable ends in a well on one side and two pumps on the
   // other. Release each low limit before the upper windows.
@@ -332,10 +340,11 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = franklinCorner[row] ?? jeffersonFive[row] ?? thingvalla[row] ?? lancaster[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmBay[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? broadwayCourt[row] ?? decatur[row];
+  const study = franklinCorner[row] ?? jeffersonFive[row] ?? hubbard[row] ?? thingvalla[row] ?? lancaster[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmBay[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? broadwayCourt[row] ?? decatur[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
   const variant = franklinCorner[row] ? "franklin-corner" :
     jeffersonFive[row] ? "jefferson-five" :
+    hubbard[row] ? "hubbard-court" :
     thingvalla[row] ? "thingvalla-" + row :
     lancaster[row] ? "lancaster" : clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
     riceGable[row] ? "rice-gable" : elmBay[row] ? "elm-bay" : elmGable[row] ? "elm-gable" :
