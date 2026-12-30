@@ -14,6 +14,7 @@ import { shell } from "./far-city.mjs";
 import { clear, haze } from "./river-haze.mjs";
 import { riverWater } from "./memorial-water.mjs";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
+import { underComputingCenter } from "./boston-cds.mjs";
 import { kit, landmarks, REPLACED } from "./boston-landmarks.mjs";
 import { clearing as newell } from "./newell-boathouse.mjs";
 import { riverCrossings } from "./walk-surface.mjs";
@@ -136,7 +137,8 @@ function skyline(mat, air) {
         bool brick=style==${front.brick}.;
         bool ribbon=style==${front.ribbon}. || style==${front.pru}.;
         bool fins=style==${front.fins}. || style==${front.crown}.;
-        bool mirror=style==${front.blue}. || style==${front.dalton}.;
+        bool screen=style>=${front.cdsSilver}. && style<=${front.cdsCopper}.;
+        bool mirror=screen || style==${front.blue}. || style==${front.dalton}.;
         bool bronze=style==${front.bronze}.;
         float glassy=(mirror||fins||bronze||ribbon)?1.:0.;
         vec2 footprint=max(fwidth(vUv),vec2(.001));
@@ -185,6 +187,27 @@ function skyline(mat, air) {
         facade*=1.-.67*(pane-inset)*(1.-glassy);
         facade+=vec3(.21,.195,.16)*cap;
         facade*=faceLight*exposure*(.62+.38*basement);
+        // At BU the glass continues behind a metal screen. Filter the
+        // slats along their own axis so they fade smoothly across the river.
+        float blade=0.;
+        if (screen) {
+          bool inclined=style==${front.cdsDiagonal}.;
+          bool copper=style==${front.cdsCopper}.;
+          float sweep=inclined ? 2.*(vUv.x+1.04*vUv.y) : vUv.x;
+          float pitch=inclined ? 2.*(footprint.x+1.04*footprint.y) : footprint.x;
+          // A blade hides more of its glass as the sightline becomes oblique.
+          float facing=abs(dot(normalize(vViewPosition), normalize(vNormal)));
+          float profile=inclined ? .20 : (copper ? mix(.94,.46,smoothstep(.09,.85,facing)) : .175);
+          float slat=facadeBands(vec2(sweep,.5),vec2(pitch,.01),vec2(profile,1.)).x;
+          vec2 glazing=facadeBands(vUv,footprint,vec2(.954,.951));
+          float edgeStrip=1.-min(glazing.x,glazing.y);
+          blade=slat;
+          vec3 metal=copper ? vec3(.31,.065,.036) :
+            (inclined ? vec3(.205,.099,.065) : vec3(.76,.765,.735));
+          vec3 backing=vec3(.085,.145,.196)*(.7+.33*office+.23*tone);
+          facade=mix(mix(backing,vec3(.035,.047,.061),edgeStrip),metal,slat);
+          glassArea=(1.-edgeStrip)*(1.-slat);
+        }
         diffuseColor.rgb=mix(diffuseColor.rgb,facade,glazed);
       `)
       .replace("#include <emissivemap_fragment>", `
@@ -210,6 +233,15 @@ function skyline(mat, air) {
         if (style==${front.pru}.) gloss=.17;
         float sheen=gloss*(.70+.65*graze*graze)*(.22+.78*daylight);
         float blinds=mix(.48+tone*.63+office*.41,.76+.24*tone,mirror ? .84 : .0);
+        if (screen) {
+          // Sky reflected in the silver coating stays visible at high camera
+          // angles. The warmer fins pick up the sun where viewed edge-on.
+          reflection=sky*mix(vec3(.43,.55,.68),vec3(.92,.978,1.04),skyFraction);
+          reflection+=vec3(1.,.82,.64)*(glint*.86+warm*.24*daylight);
+          sheen=(.60+.32*graze)*(.15+.85*daylight);
+          totalEmissiveRadiance+=blade*vec3(.69,.50,.35)*glint*daylight*.42;
+          exposure=.95;
+        }
         float window=glazed*glassArea;
         // Leave the spandrel and mullions unlit on reflective office walls.
         vec2 room=facadeBands(vUv,footprint,vec2(.76,.65));
@@ -224,7 +256,7 @@ function skyline(mat, air) {
         vec3 lamp=mix(vec3(1.,.45,.15),vec3(.78,.90,1.),smoothstep(.38,.95,tenant));
         float evening=smoothstep(.56,.99,lamps);
         totalEmissiveRadiance+=lamp*lampArea*evening*(.012+.62*lit)*(.25+.48*tone+.27*floorLight);
-        totalEmissiveRadiance+=vec3(.32,.20,.085)*glazed*cap*evening*glassy*.34;
+        totalEmissiveRadiance+=vec3(.32,.20,.085)*glazed*cap*evening*glassy*(screen ? 0. : .34);
       `);
   }, air);
 }
@@ -501,7 +533,10 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
       for (let k = 0; k <= n; k++)
         for (const u of [-90, -30, 30, 90]) for (const v of [-90, -30, 30, 90]) planted.add(spot(x + (a - x) * k / n + u, y + (b - y) * k / n + v));
     }
-  for (let i = 0; i < data.trees.length; i += 3) if (!planted.has(spot(data.trees[i], data.trees[i + 1]))) tile(data.trees[i], data.trees[i + 1]).trees.push(i);
+  for (let i = 0; i < data.trees.length; i += 3) {
+    const x = data.trees[i], y = data.trees[i+1];
+    if (!planted.has(spot(x,y)) && !underComputingCenter(x,y)) tile(x,y).trees.push(i);
+  }
   const { walls, leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact, detailed });
   const special = yield* landmarks({ walls, groundAt, compact, detailed });
   group.add(special);
