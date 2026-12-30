@@ -6,6 +6,7 @@ import { splitFronts } from "./avenue-harvard.mjs";
 import * as T from "three";
 import { dimensions, wallTone } from "./building-geometry.mjs";
 import { shadeArchitecture } from "./architecture.js";
+import { finishSkyline, roofPlan, roofPrint } from "./skyline-finish.mjs";
 import { wallSupports } from "./entry.js";
 import { districtFrames, insideRing as within, openWallRuns, wallDirection } from "./district-frames.mjs";
 import { closest, axisSegments, studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
@@ -329,6 +330,10 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     if (model) {
       const { base } = dimensions(model);
       const swatch = roofColorOf?.(b);
+      // Some compact waterfront records carry only the survey triangles.
+      // Use a world-aligned tile when there is no footprint edge to follow.
+      const ring = b[3][0]?.[0], print = roofPrint(b[4]);
+      const roof = ring?.length ? roofPlan(ring, b[4]) : (x,y) => [(x-b.box[0])/80 + print, (y-b.box[1])/80];
       const { vertices: v, index } = model;
       for (let j = 0; j < index.length; j += 3) {
         if (j && !(j % 3072)) yield;
@@ -343,7 +348,8 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
           const p = index[k]*3, z = Math.max(0, v[p+2] - base);
           const top = !wall && nz > 0 && swatch;
           const light = wall ? wallTone(z) : top ? 1 : .46;
-          add(v[p], z, -v[p+1], top || col, light, v[p]*u + v[p+1]*w, wall ? z/11.6 : 0);
+          if (wall) add(v[p], z, -v[p+1], col, light, v[p]*u + v[p+1]*w, z/11.6);
+          else add(v[p], z, -v[p+1], top || col, light, ...roof(v[p], v[p+1]));
         }
         rows[face++] = b[4];
       }
@@ -383,18 +389,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
   material.customProgramCacheKey = () => "oc-skyline";
   material.onBeforeCompile = (shader) => {
     shade(shader);
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <color_fragment>",
-      `
-      #include <color_fragment>
-      vec2 coord = abs(fract(vUv)-.5);
-      float window = 1.-smoothstep(.21,.37,max(coord.x,coord.y));
-      float blur = smoothstep(.34,.94,length(fwidth(vUv)));
-      float light = fract(sin(dot(floor(vUv),vec2(3.071,1.13)))*37.);
-      vec3 blue = vec3(.056,.082,.107)*(.61+.77*light);
-      diffuseColor.rgb = mix(diffuseColor.rgb,blue,mix(window,.3,blur));
-    `,
-    );
+    finishSkyline(shader);
   };
   const mesh = new T.Mesh(geo, material);
   mesh.name = corridor ? "Avenue distance" : "Neighborhood distance";
