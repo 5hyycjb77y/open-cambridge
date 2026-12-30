@@ -127,6 +127,8 @@ const stairGrades = [
   // Match the illustrated sills at Sciarappa, Winter and Murdock
   // (1.95, -.05 and .60 ft) to the pavement with a small lip.
   ...(current ? [
+    // Low sill at 5 Pleasant Place, just above the approach.
+    [4560, "b6c8710266ba", [[1056.606, -5305.269, .04]], pathHeight, true],
     // The estimated door at 27 Prince starts .10 ft above the drive.
     [4149, "407878216361", [[460.245, -6284.963, 0]], pathHeight, true],
     [6234, "448031284446", [[3575.112, -2415.07, .45]], pathHeight, true],
@@ -509,6 +511,18 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // Look past the street trees on Pleasant and William, and across
+  // the sidewalks toward the River and Auburn entrances.
+  ["4544.bin?v=bd0db133ed4d", [[793.018, -5373.688, 776.015, -5354.374, 12],
+    streets => streets.trees?.[7156]?.join() === "7878,-53582,7.3"]],
+  ["4617.bin?v=5755d34c8c50", [[854.26, -5153.891, 830.793, -5125.941, 15],
+    streets => streets.walks?.[212]?.[0]?.slice(52, 56).join() === "8599,-51335,6829,-52145"]],
+  ["4657.bin?v=cdb52ab65c10", [[1576.967, -4967.76, 1550.273, -4983.106, 14],
+    streets => streets.walks?.[205]?.[0]?.slice(82, 86).join() === "14828,-49095,16561,-50490"]],
+  ["4661.bin?v=b5e25244528e", [[1331.915, -5040.218, 1339.103, -5010.482, 12.5],
+    streets => streets.trees?.[4136]?.join() === "13181,-50103,12.8"]],
+  ["4737.bin?v=a55e89157f38", [[1285.21, -4807.103, 1307.872, -4816.568, 15],
+    streets => streets.trees?.[12186]?.join() === "13099,-48020,5.3"]],
   // Look across Putnam towards the blue porch, past the street tree.
   ["3658.bin?v=c3e85611c03e", [[1047.964, -7453.414, 1020.469, -7474.347, 11.8],
     streets => streets.trees?.[1209]?.join() === "10262,-74560,23.1"]],
@@ -884,6 +898,14 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Square shingles across the red bays on Kelly and the yellow
+  // mansard and lower front at 59 and 59½ Pleasant.
+  ["4435.bin?v=e5ea33b6db8a", ["656-28", { "#7a3a38": "cedar" }]],
+  ["4544.bin?v=bd0db133ed4d", ["641-8", { "#d2a23c": "cedar" }]],
+  // River has contrasting gray shingles just on the bay panels.
+  // Follow the red brick up to the sill bands here and on William.
+  ["4617.bin?v=5755d34c8c50", ["628-21", { "#85797b": "cedar", "#7c3a36": "brick" }]],
+  ["4661.bin?v=b5e25244528e", ["633-4", { "#84503f": "brick" }]],
   // Kelly's gable above the clapboards and the shingled drive side at Franklin.
   ["4413.bin?v=948740ad9f69", ["670-7", { "#bca693": "scallop" }]],
   ["5062.bin?v=595aa621965e", ["562-3", { "#445f7c": "cedar" }]],
@@ -959,6 +981,7 @@ function readDeltas(bytes, offset, target, stride) {
 // Absolute vertical component of the face normal on each slate skirt.
 // Exclude the cornice and dormers, particularly the arched ones on Inman.
 const mansards = new Map([
+  ["4661.bin?v=b5e25244528e", ["633-4", "#7a6156", .10, .16]],
   ["5371.bin?v=a5e085d038d2", ["503-11", "#4d5157", .07, .095]],
   ["5939.bin?v=3d9b862cdf92", ["368-8", "#7d7d82", .31, .34]],
   ["5303.bin?v=4bca6488af6b", ["441-42", "#8d6660", .10, .16]],
@@ -999,7 +1022,7 @@ export function readDetail(data, entry, scale = index.scale) {
     const stripStone = swatch === "stripStone" && (kind === "paint" || kind === "wall");
     let finish;
     if (kind === "paint") finish = stripStone ? "wall" : swatch;
-    if (kind === "wall" && swatch === "stucco") finish = swatch;
+    if (kind === "wall" && (swatch === "stucco" || swatch === "cedar")) finish = swatch;
     if (kind === "brick" && swatch === "buffBrick") finish = swatch;
     n += count * 3;
     return {

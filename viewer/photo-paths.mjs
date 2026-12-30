@@ -11,6 +11,46 @@ function edge(layer, id, offset, line, ringIndex = 0) {
 }
 
 export const photoPaths = [
+  // On Kenwood the walk turns beside the fence to meet the road.
+  [4087, {
+    street: [289.503, -6381.789, 314.755, -6387.896, 10.5],
+    onCourt: edge("roads", 1134, 58, [3231, -63558, 2706, -64218]),
+    axis: [0.78099, -0.62455],
+    pavers: [],
+    patio: [[306.276, -6395.777], [304.583, -6397.893], [295.368, -6390.523], [297.041, -6388.43]],
+  }],
+  // The Kelly approach aligns with the stair below the hip roof.
+  [4435, {
+    street: [811.761, -5693.478, 846.737, -5681.895, 13],
+    onCourt: edge("walks", 3474, 38, [7482, -56188, 8535, -57033]),
+    axis: [0.62661, 0.77933],
+    pavers: [],
+    patio: [[838.585, -5685.938], [834.953, -5683.018], [832.233, -5686.401], [835.865, -5689.321]],
+  }],
+  // Pleasant Place has a low doorstep between the two lawns.
+  [4560, {
+    street: [1040.714, -5319.547, 1062.031, -5304.386, 12],
+    onCourt: edge("walks", 174, 8, [10242, -52878, 11186, -53630]),
+    axis: [0.6293, 0.77716],
+    pavers: [],
+    patio: [[1058.272, -5306.438], [1055.093, -5303.864], [1050.783, -5309.187], [1053.967, -5311.753]],
+  }],
+  // Fill the narrow strip from the Jay steps to the curb walk.
+  [4594, {
+    street: [638.414, -5154.561, 608.565, -5169.739, 12],
+    onCourt: edge("walks", 210, 8, [6276, -52305, 6168, -51343]),
+    axis: [-0.99108, -0.13328],
+    pavers: [],
+    patio: [[618.232, -5163.293], [618.898, -5168.248], [620.702, -5168.006], [620.155, -5163.034]],
+  }],
+  // Concrete apron below the flanking masonry on William.
+  [4636, {
+    street: [1400.92, -5095.954, 1440.544, -5075.616, 14],
+    onCourt: edge("walks", 3510, 8, [14158, -50839, 15823, -52171]),
+    axis: [0.6291, 0.77733],
+    pavers: [],
+    patio: [[1435.305, -5091.277], [1428.184, -5085.515], [1424.039, -5090.637], [1431.19, -5096.361]],
+  }],
   // The brick at 199 Hamilton wraps the toes of the two angled flights.
   [4041, {
     street: [861.985, -6555.427, 878.414, -6532.661, 15],
