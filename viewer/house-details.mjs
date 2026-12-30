@@ -152,7 +152,8 @@ const approaches = new Map([
   }],
   [18067, {
     onCourt: onCogswellCourt,
-    view: [-3605.028, 4748.479, -3633.941, 4755.66, ...cogswellExit],
+    // Look toward the right upper sash, clear of the branches over the walk.
+    view: [-3605.028, 4748.479, -3631.18, 4760.83, ...cogswellExit],
     axis: [-.77773, .62860],
     pavers: [[[-3627.128,4763.358], [-3629.511,4760.409], [-3620.829,4753.799],
       [-3618.517,4753.773], [-3616.8,4755.9], [-3614.784,4758.395], [-3617.983,4758.366], [-3620.409,4758.084]]],
@@ -423,6 +424,20 @@ export function courtTree(inventory, yards, surveyed) {
   return j => j === i ? fitted : shape(j);
 }
 
+// The pack stores small changes of material with the painted joinery.
+// Match a swatch only where the photo shows what is under the paint,
+// and only on the exact set of faces checked against that photo.
+const photoFinishes = new Map([
+  // At 33 Hancock the same courses continue through two shades of gray.
+  ["5079.bin?v=8f6f873a8229", ["545-22", { "#a59a90": "wall", "#bcc2bc": "wall" }]],
+  // 502 Green, from the foundation up to the left return.
+  ["5029.bin?v=c45f5b435886", ["558-11", { "#70403a": "brick", "#8a908b": "cedar", "#8b7d74": "boards" }]],
+  // The lower bays at 231 Norfolk, gable at 364 Harvard and side of 381 Harvard.
+  ["5561.bin?v=377b16153873", ["441-33", { "#7f8766": "boards" }]],
+  ["6140.bin?v=9549231d46f5", ["444-3", { "#adb091": "scallop" }]],
+  ["6527.bin?v=30591b9f867a", ["366-25", { "#c49f75": "cedar" }]],
+]);
+
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
   const shape = new Int16Array(data, 0, entry.vertices * 3);
@@ -438,16 +453,15 @@ export function readDetail(data, entry, scale = index.scale) {
   for (let i = 0; i < corners.length; i++)
     if (corners[i] >= entry.vertices) throw Error("Bad house detail index");
   const point = i => [X + shape[i * 3] / scale, Y + shape[i * 3 + 1] / scale, shape[i * 3 + 2] / scale];
-  // In the 33 Hancock photo, the courses on the left continue through
-  // the change from warm gray to cool gray above the first floor.
-  const hancock = current && entry.id === "545-22" && entry.file === "5079.bin?v=8f6f873a8229";
+  const match = current && photoFinishes.get(entry.file);
+  const finishes = match && match[0] === entry.id ? match[1] : undefined;
   let n = 0;
   const groups = entry.groups.map(([kind, paint, count]) => {
     const indices = corners.subarray(n, n + count * 3);
     n += count * 3;
     return {
       kind, paint, indices,
-      boards: hancock && kind === "paint" && (paint === "#a59a90" || paint === "#bcc2bc"),
+      finish: kind === "paint" ? finishes?.[paint] : undefined,
       get faces() {
         return Array.from({ length: count }, (_, i) =>
           [point(indices[3 * i]), point(indices[3 * i + 1]), point(indices[3 * i + 2])]);
@@ -459,7 +473,8 @@ export function readDetail(data, entry, scale = index.scale) {
     const [x, y, low, u, v, width, height] = glass.subarray(i, i + 7);
     panes.push({ X: X + x, Y: Y + y, u, v, low, width, height });
   }
-  return { groups, panes, footing: entry.footing, siding: entry.siding, X, Y, shape, scale, triangles };
+  const materials = finishes && new Set(Object.values(finishes));
+  return { groups, panes, footing: entry.footing, siding: entry.siding, materials, X, Y, shape, scale, triangles };
 }
 
 async function load(row, entry) {
@@ -539,10 +554,10 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
     }
   }
   for (const group of detail.groups) {
-    const { boards, paint, indices } = group;
-    const kind = boards ? "wall" : group.kind;
+    const { finish, paint, indices } = group;
+    const kind = finish && surfaces[finish] ? finish : group.kind;
     const color = linear(paint);
-    const tint = boards ? paintOver(paint, surfaces.wall.batch.mat).toArray() : surfaces[kind].tint;
+    const tint = kind === group.kind ? surfaces[kind].tint : paintOver(paint, surfaces[kind].batch.mat).toArray();
     if (kind === "paint") {
       for (let i = 0; i < indices.length; i++) {
         const p = 3 * indices[i];
@@ -556,8 +571,8 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       if (kind === "roof" && level > .23) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
         put("roof", tri, [shade, shade, shade], residentialRoofUV(tri));
-      } else if (kind === "wall" && level < .5) {
-        put("wall", tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), wallUV(tri, n));
+      } else if (level < .5 && (kind === "wall" || kind === "boards" || kind === "cedar" || kind === "scallop")) {
+        put(kind, tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), wallUV(tri, n));
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
       } else {
