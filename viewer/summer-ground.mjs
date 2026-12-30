@@ -196,19 +196,36 @@ function regions(water) {
 }
 
 const pondName = "Open water below bridges";
-export function summerPonds(group, water, x, y, bank, haveCharles) {
+const stillPonds = new WeakMap(), blue = new T.Color(0x517f93);
+
+// Standard keeps the original flat blue material on foot. Splitting
+// the same vertices out of the curb batch lets a drone take off beside
+// a pond and reflect immediately, without rebuilding the entire block.
+export function flightPonds(group, flying) {
+  const pond = stillPonds.get(group);
+  if (!pond) return;
+  const { mesh, still } = pond;
+  // Leave temporary X-ray and utility materials alone.
+  if (flying && mesh.material === still) mesh.material = riverWater();
+  else if (!flying && mesh.material !== still && mesh.material === riverWater()) mesh.material = still;
+}
+
+export function summerPonds(group, water, x, y, bank, haveCharles, still = null) {
   const {rivers,items} = regions(water);
   const useCharles = bank && haveCharles;
   const at = new T.Vector2(x,y);
   let ponds;
   for (const {poly,box,river} of items) {
     if ((useCharles && river) || box.distanceToPoint(at)>690) continue;
-    ponds ??= new Batch({mat:riverWater(),w:1,h:1});
-    ponds.plane(poly,bank ? -4.5 : -.13);
-    if (!river) group.userData.pondMotion = true;
+    ponds ??= new Batch({mat:still ?? riverWater(),w:1,h:1});
+    ponds.plane(poly,bank ? -4.5 : -.13,still ? blue : undefined);
+    if (!river && !still) group.userData.pondMotion = true;
   }
   // This batch goes through the normal worker or inline terrain drape.
-  if (ponds) ponds.mount(group,pondName);
+  if (ponds) {
+    ponds.mount(group,pondName);
+    if (still && ponds.ix.length) stillPonds.set(group, {mesh:group.getObjectByName(pondName), still});
+  }
   return useCharles ? rivers : [];
 }
 

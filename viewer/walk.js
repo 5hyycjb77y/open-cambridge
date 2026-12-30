@@ -10,7 +10,7 @@ import { summerPlantingSteps } from "./summer-planting.mjs";
 import { riverTile, riverSightlines, retainRiverStudies } from "./summer-sightlines.mjs";
 import { summerPreview, graphics } from "./summer-preview.mjs";
 import { summerCanopy, summerTime } from "./summer-canopy.mjs";
-import { summerGround, summerWater, summerPonds } from "./summer-ground.mjs";
+import { summerGround, summerWater, summerPonds, flightPonds } from "./summer-ground.mjs";
 import { publishSummerFacades } from "./summer-facades.mjs";
 import { summerLight, summerSky } from "./summer-light.mjs";
 import { covers } from "./walk-parcel.mjs";
@@ -1711,7 +1711,7 @@ const survey = (x, y) => {
   }
   const spot = neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
   if (recovery.flightWater(x, y, !state.plain && state.districts, spot.land - spot.water > 7))
-    spot.waterline = spot.water - (ground.userData.waterOffset ?? .13);
+    spot.waterline = spot.water - (ground?.userData.waterOffset ?? .13);
   return spot;
 };
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
@@ -2483,7 +2483,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
   g.userData.waterOffset = bank || deck ? 4.5 : .13;
-  const drawnWater = (summerPreview || ride?.drone) && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
+  const drawnWater = illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater,
+    summerPreview ? null : nextMats.solid.mat) : water;
   const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
   if (finish) {
     drawTactile(g, x, y);
@@ -4122,6 +4123,7 @@ function draw() {
   if (summerPreview || drone) {
     const flying = ride?.drone && !ride.preview;
     const low = flying && ride.craft.z - y0 < 80;
+    if (!summerPreview) flightPonds(ground, flying);
     const tier = summerBudget ? (pocket.matches ? Math.min(1, summerBudget.tier) : summerBudget.tier) : 0;
     const reflect = () => summerWater(renderer, city, cam, summerStreet(roof) && (low || (summerPreview && !wet)),
       ground, skybox, low ? Math.max(1, tier) : tier, streetTime);
