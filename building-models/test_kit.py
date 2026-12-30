@@ -427,6 +427,67 @@ class Kit(unittest.TestCase):
                 self.assertGreater(glass, recess + 0.01)
                 self.assertLess(glass, front - 0.01)
 
+    def test_illustrated_shutter_panels_only_on_the_observed_faces(self):
+        import walk_details
+
+        shutter = build.box(-10.2, -10, 1, 2.4, 5, 10).to_mesh().vert_properties
+        self.assertFalse(list(walk_details.otis_panels("back B 1 1 shutters", shutter)))
+        for name, axis in [("shutter left", 0), ("right A window 1 shutters", 1)]:
+            boxes = list(walk_details.otis_panels(name, shutter))
+            self.assertEqual(len(boxes), 3)
+            for (v, f), height in zip(boxes, (6.25, 7.5, 8.75)):
+                self.assertEqual(f.shape, (12, 3))
+                self.assertAlmostEqual(v[:, 2].mean(), height, places=4)
+                self.assertAlmostEqual(v[:, axis].min(), shutter[:, axis].min() - .055, places=4)
+                self.assertTrue(np.allclose(np.ptp(v[:, [1 - axis, 2]], axis=0), np.ptp(v[:, 2])))
+
+    def test_illustrated_rake_keeps_its_top_and_has_a_closed_scalloped_edge(self):
+        import walk_details
+
+        top = [(-12, 19), (.2, 28), (12, 18)]
+        edge = np.array([[x, y, z - t] for x in (-22, -21.75) for y, z in top for t in (0, 1)])
+        v, f = walk_details.amory_rake(edge)
+        self.assertEqual(set(v[:, 0]), {-22, -21.75})
+        for y, z in top:
+            self.assertTrue(np.any(np.all(np.isclose(v, [-22, y, z]), axis=1)))
+        front = v[v[:, 0] == -22]
+        depth = np.interp(front[:, 1], *np.array(top).T) - front[:, 2]
+        self.assertEqual(np.count_nonzero(np.isclose(depth, .99)), 30)
+        self.assertTrue(np.isclose(depth.max(), 1.46))
+        directed = [(a, b) for face in f for a, b in zip(face, np.roll(face, 1))]
+        self.assertEqual(len(set(directed)), len(directed))
+        self.assertEqual(set(directed), {(b, a) for a, b in directed})
+        for angle in (-27.36, 19, 76):
+            points = walk_details.turn(v, {"x_axis_deg": angle, "origin": walk_details.ORIGIN})
+            rounded = np.rint(points * walk_details.SCALE).astype(np.int64)
+
+            def normals(coords):
+                a, b, c = coords[f].transpose(1, 0, 2)
+                return np.cross(b - a, c - a)
+
+            # Positive dot products rule out both collapsed and inverted triangles.
+            self.assertTrue(np.all((normals(points) * normals(rounded)).sum(axis=1) > 0))
+
+    def test_winter_metalwork_attaches_to_the_existing_hood(self):
+        import walk_details
+
+        hood = np.array([[-21, -9.3, 7.28], [-17.7, -2.6, 8.041]])
+        pieces = list(walk_details.winter_hood(hood))
+        self.assertEqual(len(pieces), 14)
+        for v, f in pieces:
+            self.assertTrue(np.all(v[:, 1] >= -9.301) and np.all(v[:, 1] <= -2.599))
+            # Each support reaches into both the wall and the inclined
+            # metal cap. The individual folds hang from the outer edge.
+            if v[:, 2].min() < 6:
+                self.assertGreater(v[:, 0].max(), -17.8)
+            else:
+                self.assertLess(v[:, 0].min(), -21)
+                self.assertGreater(v[:, 0].max(), -21)
+            inset = 11.05 + .17 * v[:, 0] - v[:, 2]
+            self.assertTrue(np.any((v[:, 0] > -21) & (inset > 0) & (inset < .2)))
+            a, b, c = v[f].astype(float).transpose(1, 0, 2)
+            self.assertGreater(np.sum(a * np.cross(b, c)), 0)
+
     def test_walk_packs_the_exposed_face_of_recessed_court_glass(self):
         import walk_details
         spec = dict(parts=[
