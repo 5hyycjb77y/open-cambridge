@@ -56,6 +56,8 @@ import { harvardPorch, drawHarvardPorch } from "./neighborhood-east-harvard-porc
 import { hamiltonGable, drawHamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
 import { otisDormers, drawOtisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { lopezBays, drawLopezBays } from "./neighborhood-east-lopez-bays.mjs";
+import { perryPath, drawPerryPath } from "./neighborhood-east-perry-path.mjs";
+import { pearlYard, drawPearlYard } from "./neighborhood-east-pearl-yard.mjs";
 import { putnamCourt, drawPutnam } from "./neighborhood-east-putnam.mjs";
 import { websterCorner, drawWebsterCorner } from "./neighborhood-east-webster-corner.mjs";
 import { sodenCourt, drawSodenCourt } from "./neighborhood-east-soden-court.mjs";
@@ -64,6 +66,8 @@ export const studies = {
   ...rollins,
   ...sodenCourt,
   ...websterCorner,
+  ...perryPath,
+  ...pearlYard,
   ...putnamCourt,
   ...lopezBays,
   ...otisDormers,
@@ -119,6 +123,8 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (perryPath[f.row]) return drawPerryPath(f, pen);
+  if (pearlYard[f.row]) return drawPearlYard(f, pen);
   if (putnamCourt[f.row]) return drawPutnam(f, pen);
   if (rollins[f.row]) return drawRollins(f, pen);
   if (sodenCourt[f.row]) return drawSodenCourt(f, pen);
