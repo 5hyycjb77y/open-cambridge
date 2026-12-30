@@ -37,3 +37,10 @@ export function curbCar(curb) {
     car: { service: null }, parked: true, speed: 0, away: 0, age: 1,
   };
 }
+
+// Several unrelated rides share the car camera and the ride.car flag.
+// Include both passenger and driver views, and the car commute only.
+export function inCar(ride) {
+  return !!ride?.car && !ride.boat && !ride.rider &&
+    (!ride.trip || (ride.trip.mode === "drive" && !ride.route?.bus));
+}

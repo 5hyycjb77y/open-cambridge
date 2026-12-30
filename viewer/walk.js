@@ -186,7 +186,8 @@ import { techDinghies } from "./tech-dinghies.mjs";
 import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { samples as responseSamples } from "./response-rates.mjs";
-import { curbCar, nearbyCar } from "./car-entry.mjs";
+import { curbCar, nearbyCar, inCar } from "./car-entry.mjs";
+import { vehicleKey } from "./vehicle-key.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { ridersPanel } from "./riders-panel.mjs";
 import { bikeCity, walkRiders } from "./walk-riders.js";
@@ -1111,7 +1112,7 @@ function getIn(o, driveNow = false) {
   carPanel(false);
   if (driveNow) return takeTheWheel();
   $("carOut").focus({ preventScroll: true });
-  notice("This simulated ride runs in real time. Drag to look around. Press Esc or Get out to walk from here.", 5000);
+  notice("This simulated ride runs in real time. Drag to look around. Press F or Esc to get out here.", 5000);
 }
 // Take the wheel: from here the car goes where you steer it, with the Charles Circuit's driving.
 function takeTheWheel() {
@@ -1126,7 +1127,7 @@ function takeTheWheel() {
     seatView(false);
     return notice("The car drives on by itself. Slide to steer.", 4500);
   }
-  notice($("carPad").offsetWidth ? "Hold Go to drive. Steer with the arrows." : "W or ↑ to go, S or ↓ to brake and reverse, A and D or ← and → to steer, Space to boost.", 6500);
+  notice($("carPad").offsetWidth ? "Hold Go to drive. Steer with the arrows." : "W or ↑ to go, S or ↓ to brake and reverse, A and D or ← and → to steer, Space to boost. F to get out.", 6500);
 }
 const PACE = 25 * 1.467, PUSH = 40 * 1.467; // ft/s a car keeps by itself on a phone, and with Boost held
 const thumbs = rideControls({ $, held, act: {
@@ -6619,10 +6620,11 @@ function controls(locate) {
         }
       }
     }
-    if (key(e) === "f" && !e.repeat) {
-      if (ride?.boat) leaveQuad();
-      else if (quadNear) boardQuad();
-      else if (!e.target.closest?.("input,textarea,select,[contenteditable]")) driveNearby();
+    if (vehicleKey(e)) {
+      if (ride?.boat) return leaveQuad();
+      if (inCar(ride)) return getOut("Back on foot.");
+      if (quadNear) return boardQuad();
+      return driveNearby();
     }
     if (key(e) === "v" && !e.repeat && ride?.boat) quadView();
     if (key(e) === "v" && !e.repeat && ride?.trip) return tripView();

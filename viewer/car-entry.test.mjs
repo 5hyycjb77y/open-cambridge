@@ -3,7 +3,8 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Group, MeshLambertMaterial, PerspectiveCamera, Color } from "three";
-import { nearbyCar, curbCar } from "./car-entry.mjs";
+import { nearbyCar, curbCar, inCar } from "./car-entry.mjs";
+import { vehicleKey } from "./vehicle-key.mjs";
 import { walkTraffic } from "./walk-traffic.js";
 import { avenueLife } from "./avenue-life.mjs";
 
@@ -121,4 +122,25 @@ test("a curb car keeps its model, color and bearing and can drive out of its own
   cars.board(null, false);
   cars.choose(null);
   assert.equal(cars.ridden(), null);
+});
+
+test("F gets out of cars, including a passenger ride and a commute, without taking over other rides", () => {
+  for (const state of [{}, {wheel: true}, {seat: false}, {trip: {mode: "drive"}, route: {}}]) {
+    assert.equal(inCar({car:true, ...state}), true);
+  }
+  for (const ride of [null, {drone:true}, {layer:"trains"}, {car:true, boat:true},
+    {car:true, rider:{}}, {car:true, trip:{mode:"walk"}}, {car:true, trip:{mode:"bike"}},
+    {car:true, trip:{mode:"drive"}, route:{bus:true}}]) {
+    assert.equal(inCar(ride), false);
+  }
+});
+
+test("F activates once per press, outside editors and browser shortcuts", () => {
+  assert.ok(vehicleKey({key:"f"}));
+  assert.ok(vehicleKey({key:"F", shiftKey:true}));
+  for (const key of ["repeat", "defaultPrevented", "isComposing", "metaKey", "ctrlKey", "altKey"])
+    assert.equal(vehicleKey({key:"f", [key]:true}), false);
+  for (const selector of ["input","textarea","select","[contenteditable]","[role=textbox]"])
+    assert.equal(vehicleKey({key:"f", target:{closest: query => query.includes(selector)}}), false);
+  assert.equal(vehicleKey({key:"Escape"}), false);
 });

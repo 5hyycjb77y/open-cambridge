@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=b6c34c431e" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=8a56c6b8b7" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -2058,7 +2058,7 @@
         <ul id="carList"></ul><p id="carNone" hidden>No cars nearby with far to go. Try a busier street or time.</p>
       </div>
       <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
-        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
+        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button" aria-keyshortcuts="F Escape" title="Get out (F or Esc)">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
       <details id="responseRides">
         <summary>Ride along on a simulated call</summary>
         <button type="button" data-service="ambulance">Ambulance</button>
