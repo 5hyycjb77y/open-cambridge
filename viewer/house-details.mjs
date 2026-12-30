@@ -122,6 +122,9 @@ const maple = [775, "0076f2f32ad5", [[2030.740, -2206.700, .59], [2033.785, -220
 // short lip to the .41 ft stone sills at each side of the drive.
 const meadowWay = [1295, "dc96e3bade85", [[-8527.890, -338.294, .31], [-8544.328, -336.966, .31]], pathHeight, true];
 const stairGrades = [
+  // 10 Soden. The canopy slab meets the lower approach. Keep both
+  // ends above the path, without raising the distant shell.
+  [4851, "a864b3314be8", [[1017.961, -4514.945, 0.235], [1019.289, -4526.267, 0.235]], pathHeight, true],
   meadowWay,
   maple,
   // 28–30 Winter. Set the porch on the brick passage. The short rear
@@ -633,6 +636,15 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // 6–8 Gilmore. Face the red entry beside the low glass blocks.
+  ["4672.bin?v=f76f97d3ea37", [[160.219, -4950.42, 184.494, -4945.478, 12.1],
+    streets => streets.walks?.[2647]?.[0]?.slice(114, 118).join() === "1779,-49906,1647,-48663"]],
+  // 234–236 Western. Look up the stair at the carved pair.
+  ["4699.bin?v=e6f7c144994e", [[229.341, -4831.474, 236.814, -4871.607, 17],
+    streets => streets.walks?.[2647]?.[0]?.slice(116, 120).join() === "1647,-48663,2843,-48515"]],
+  // 228–230 Western. Keep both bays in view.
+  ["4705.bin?v=3c87d6079abf", [[265.61, -4827.08, 266.506, -4870.565, 11.8],
+    streets => streets.walks?.[2647]?.[0]?.slice(120, 124).join() === "2834,-48489,2809,-48474"]],
   // Look along River Street past the parked truck and under the leaves in first person.
   ["4642.bin?v=4edf55c50015", [[976.987, -5097.112, 996.3, -5050.09, 17, 10],
     streets => streets.trees?.[4089]?.join() === "10177,-50584,11.7"]],
@@ -875,6 +887,8 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // Keep the Windsor cellar casings and low greenhouse frames at
     // Madison free. Only their supporting walls extend to the ground.
     if (row === 5555) seat.skirtLimit = -.84;
+    // Exclude the casing of Gilmore’s low glass block from the footing.
+    if (row === 4672) seat.skirtLimit = -.2;
     if (row === 1949) seat.skirtLimit = -.03;
     // The recessed bottom panels otherwise cast two gray foundation
     // strips down the door. Only the stone and wall reach the ground.
@@ -1253,6 +1267,15 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // The deeper blue below the belt at 6–8 Gilmore still shows courses.
+  ["4672.bin?v=f76f97d3ea37", ["630-28", { "#363c50": "boards" }]],
+  // The same pale brick continues across the canopy piers at 10 Soden.
+  ["4851.bin?v=a864b3314be8", ["572-44", { "#c4ab82": "buffBrick" }]],
+  // 5 Callender. Red clapboard meeting the brick gym at the back.
+  ["4857.bin?v=523c87eab99c", ["553-43", { "#8e2f38": "boards" }]],
+  // 80–86 Howard. Natural horizontal siding on the high bay and above
+  // the side door, separate from the gray boards on the long walls.
+  ["4934.bin?v=f0aea71192d6", ["578-17", { "#b18a62": "boards" }]],
   // The lighter ashlar at the Spring Street entrance ends below the
   // clapboards. Keep the stone courses independent of the upper wall.
   ["5312.bin?v=c2c3ababfe03", ["507-6", { "#ac9986": "ashlar" }]],

@@ -118,6 +118,15 @@ versions.set(6234, "448031284446");
 versions.set(sixthGate.row, sixthVersion);
 versions.set(decaturGate.row, decaturPair[1]);
 const rows = new Set(cuts.map(cut => cut.row));
+// 65–67 Howard. The front screen is solid. The stairs run down
+// beside it. Keep the open railing along the side of the porch.
+const howardScreen = [2765, -43089, 2754, -43006];
+const howardRail = [2755, -43014, 2713, -43020];
+const howardDetail = "4911.bin?v=" + versions.get(4911);
+// 369 Franklin. Three lengths around the raised court are solid with
+// an open strip at the top. Leave the divider inside the court as is.
+const franklin = [11171, -42574, 11119, -42640, 10839, -42421, 10891, -42354];
+const franklinDetail = "4944.bin?v=" + versions.get(4944);
 
 export function photoGates(active, other) {
   if (!current) return other;
@@ -132,5 +141,17 @@ export function photoGates(active, other) {
     activeCuts = cuts.concat(districtGates.filter(g => g.row === 5764 && g.id === otis.id));
   }
   const gates = gateOpenings(near, activeCuts);
-  return gates ? (...run) => gates(...run) ?? other?.(...run) : other;
+  const boards = details.rows[4944]?.file === franklinDetail && active(4944);
+  const howard = details.rows[4911]?.file === howardDetail && active(4911);
+  if (!gates && !boards && !howard) return other;
+  return (id, kind, path) => {
+    if (kind === "FENCE") {
+      const run = boards && id === 15026 ? franklin
+        : howard && id === 4877 ? howardScreen
+        : howard && id === 4876 ? howardRail : null;
+      if (run && path.length === run.length && path.every((v, i) => v === run[i]))
+        return [Object.assign(path.slice(), { courtScreen: id })];
+    }
+    return gates?.(id, kind, path) ?? other?.(id, kind, path);
+  };
 }
