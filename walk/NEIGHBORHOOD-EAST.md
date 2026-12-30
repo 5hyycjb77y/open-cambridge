@@ -28,6 +28,8 @@ Fit the viewpoint of each photograph to the corners, posts and changes of level.
 
 The largest difference is at the head of the more distant wide window in photo 22. Its position is less certain than the nearer openings. The drawings also estimate windows on concealed walls, finishes, planting, frame depths, brick pattern and the rise to Walk’s ground. The mapped houses are 14.29 ft apart. The trim clears the drawing at 13 by 13.96 ft and the small building at 2537 by 6.94 ft. Two existing yard crowns have local limits at the roof, window well and photographed open patio. Their roots stay fixed.
 
+The three entrance evergreens are estimates. They run along the wall in the strip between the house and the end of the mapped driveway. The middle plant stays below the high window.
+
 ## Two houses on Thingvalla Avenue
 
 Checked December 30, 2026. The City lists two new houses on 255-13. The permits distinguish [8 at the street](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1145170) from [10 at the rear](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1145171). City points 10898 and 35527 name the respective buildings but fall 0.32 and 1.05 ft outside their outlines. Neither locates a threshold. Walk retains the shared parcel and both permit notices.

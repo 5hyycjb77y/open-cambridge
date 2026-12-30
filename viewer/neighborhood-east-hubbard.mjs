@@ -136,7 +136,7 @@ function landing(f, p) {
     guard(f, pivot(p, x, inner + run, turn), .11, run + .032, grade + step, floor);
   guard(f, pivot(p, porch - .202, inner, turn), post + .077, inner - .17, floor);
   // Only the photographed end of the approach is brick. Carry it
-  // past the end of drive 8487 to the last of the three evergreens.
+  // past the end of drive 8487 to the side of the planting bed.
   p.apron([[-.16, inner], [4.8, inner], [4.8, inner + 3.38], [6.69, inner + 3.39],
     [6.87, inner + 10.397], [-.16, inner + 10.397]], 0xc6997e, true, "brick");
 }
@@ -179,7 +179,7 @@ function street(f, p) {
     casement(f, p, x(s), 24.35, 2.44, 29.81);
   for (const s of [22.17, 32.33, 39.57]) casement(f, p, x(s), 14.25, 2.44, 19.64);
   casement(f, p, x(9.115), 8.46, 3.22, 9.72);
-  p.apron([[x(7.68),.11],[x(4.96),.11],[x(4.96),10.397],[x(7.68),10.397]],
+  p.apron([[x(13.66),.32],[x(4.96),.32],[x(4.96),3.45],[x(13.66),3.45]],
     0x725944, false, "bed");
 }
 
