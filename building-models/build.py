@@ -334,13 +334,25 @@ class Building:
             u, z = (u0 + u1) / 2, (z0 + z1) / 2
             ru, rz = (u1 - u0) / 2, (z1 - z0) / 2
             arch = p["style"] == "arched"
-            octagon = p["style"] == "octagonal"
+            diamond = p["style"] == "diamond"
+            quarter = p["style"] == "quarter-arch"
             if arch:
                 rz, z = ru, z1 - ru  # semicircle springs from the tops of the jambs
-            if min(ru, rz) <= .52 or (arch and z - z0 <= 1.04):
+            if quarter:
+                # The high jamb runs to the top of the box. The short one
+                # meets a circular quadrant one full width below the head.
+                u, z = u1, z1 - (u1 - u0)
+            if min(ru, rz) <= .52 or ((arch or quarter) and z - z0 <= 1.04):
                 raise ValueError(f"{n} is too small for {p['style']} trim and frame")
 
-            if octagon:
+            if quarter:
+                casing, inner = .22, .36
+            elif diamond:
+                # One point at the middle of each box edge. Inset perpendicular
+                # to the sloping edges, including when the diagonals differ.
+                dx, dz = np.array([1, 0, -1, 0]), np.array([0, 1, 0, -1])
+                casing, inner = .16, .26
+            elif p["style"] == "octagonal":
                 # Flat sill and head. Scale by the apothem so all four flats
                 # land on the measured box, even on a slightly taller light.
                 t = np.arange(8) * np.pi / 4 + np.pi / 8
@@ -352,8 +364,18 @@ class Building:
                 casing, inner = .36, .52
 
             def opening(inset, near, far):
-                rim = np.c_[u + (ru - inset) * dx, z + (rz - inset) * dz]
-                if arch:
+                if quarter:
+                    # Intersect the concentric inside arc with the inset
+                    # high jamb. A scaled copy would thin the head there.
+                    r = u1 - u0 - inset
+                    angle = np.linspace(np.arccos(-inset / r), np.pi, 13)
+                    rim = np.c_[u + r * np.cos(angle), z + r * np.sin(angle)]
+                elif diamond:
+                    scale = 1 - inset * np.hypot(1 / ru, 1 / rz)
+                    rim = np.c_[u + scale * ru * dx, z + scale * rz * dz]
+                else:
+                    rim = np.c_[u + (ru - inset) * dx, z + (rz - inset) * dz]
+                if arch or quarter:
                     rim = np.vstack([rim, [u0 + inset, z0 + inset], [u1 - inset, z0 + inset]])
                 return place(hull([np.insert(q, axis, A + sign * d) for d in (near, far) for q in rim]))
 
