@@ -68,7 +68,7 @@ import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, buildingAddressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
@@ -375,6 +375,7 @@ let cars = null,
   carsRequest = 0,
   carsURL = null,
   carsMoved = false,
+  carsAsked = false, // someone wants the clock, so the panel stays open without a car
   carsUI = 0,
   offered = 0;
 // The routes use today's street network. In particular, keep them off the
@@ -664,12 +665,12 @@ function showArtCard(items) {
   $("detail").scrollTop = 0;
   dirty = true;
 }
-async function showPublicArt(on) {
+// A failed load is not a choice, so it never writes an opt-out into the address.
+async function showPublicArt(on, failed = false) {
   const request = ++artRequest;
   const url = new URL(location.href);
-  if (on) url.searchParams.set("art", "1");
-  else {
-    url.searchParams.delete("art");
+  if (!failed) setLayer(url.searchParams, "art", on ? "1" : "0");
+  if (!on) {
     // A work hash would turn the layer back on when reopening the link.
     if (publicArt && url.hash.startsWith("#art=")) {
       const { x, y } = at();
@@ -686,11 +687,11 @@ async function showPublicArt(on) {
   }
   dirty = true;
 }
-const switchArt = (on) => showPublicArt(on).catch((err) => {
+const switchArt = (on, quiet) => showPublicArt(on).catch((err) => {
   console.error(err);
   $("publicArt").checked = false;
-  showPublicArt(false);
-  notice("Public art could not load.");
+  showPublicArt(false, true);
+  if (!quiet) notice("Public art could not load.");
 });
 // The poem or work a link names, with the place to stand, or null with a word about why.
 async function askedArt(id) {
@@ -763,8 +764,7 @@ async function showBuses(on, persist = true) {
   if (on) busStatus();
   dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
-  if (on) url.searchParams.set("buses", "1");
-  else url.searchParams.delete("buses");
+  setLayer(url.searchParams, "buses", on ? "1" : "0");
   if (persist) history.replaceState(null, "", url);
   if (on) {
     busesLoading ??= packs.extras.load().then(() => walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field }));
@@ -818,11 +818,11 @@ async function showGrandJunction(on) {
 function saveCars(value) {
   carsURL = value;
   const url = new URL(location.href);
-  if (value) url.searchParams.set("cars", value);
-  else url.searchParams.delete("cars");
+  setLayer(url.searchParams, "cars", value ?? "0");
   history.replaceState(null, "", url);
 }
-async function showCars(on, asked) {
+// quiet: Walk turned this on by default, so say nothing and leave the panel closed.
+async function showCars(on, asked, { quiet = false, failed = false } = {}) {
   if (ride?.trip) return setTripCars(on);
   const request = ++carsRequest;
   dirty = true;
@@ -830,15 +830,21 @@ async function showCars(on, asked) {
     if (!ride?.rider) getOut();
     offerCars(false);
     $("carPanel").hidden = true;
+    carsAsked = false;
+    $("carsClock").hidden = true;
     if (cars) cars.choose(null);
-    return saveCars(null);
+    if (failed) carsURL = null;
+    else saveCars(null);
+    return;
   }
-  if (!cars) notice("Loading traffic…");
+  if (!cars && !quiet) notice("Loading traffic…");
   carsLoading ??= packs.extras.load().then(() => walkTraffic(city, terrain, pocket.matches, streets, parkedCars));
   try {
     const loaded = await carsLoading;
     if (request !== carsRequest) return;
     cars = loaded;
+    carsAsked = !quiet;
+    $("carsClock").hidden = false;
   } catch (err) {
     carsLoading = null;
     if (request === carsRequest) throw err;
@@ -850,7 +856,7 @@ async function showCars(on, asked) {
     setCarTime(now.day, now.minute);
     saveCars("1");
   }
-  if (carScenario() || state.plain || network.mode || utilities.mode)
+  if (!quiet && (carScenario() || state.plain || network.mode || utilities.mode))
     notice("Simulated traffic is available on today’s illustrated streets.");
 }
 function setCarTime(day, minute, keep = false, seed = 1) {
@@ -868,10 +874,13 @@ function tickCars(dt) {
   if (!cars || ride?.trip) return; // a commute moves them with its own clock
   const panel = $("carPanel");
   const available = $("cars").checked && !localView && !state.plain && !utilities.mode && !network.mode && !carScenario();
-  if (panel.hidden === available) {
-    panel.hidden = !available;
+  // Traffic starts on, so keep the street clear until someone asks for the clock, a car or a ride.
+  const open = available && (carsAsked || !!cars.chosen || rideInCar() || !$("carOffers").hidden);
+  if (panel.hidden === open) {
+    panel.hidden = !open;
     carsUI = 0;
   }
+  $("carsClock").setAttribute("aria-pressed", String(carsAsked));
   if (!available && !carsShown()) return;
   const still = reducedMotion.matches && !ride?.car, machine = state.light === "time" && !ride?.car;
   // Accelerated sky playback can skip hours in one frame. Rebuild the
@@ -1992,8 +2001,7 @@ async function showSquare(view, move = false) {
 }
 function showBikes(on) {
   const url = new URL(location.href);
-  if (on) url.searchParams.set("bikes", "1");
-  else url.searchParams.delete("bikes");
+  setLayer(url.searchParams, "bikes", on ? "1" : "0");
   history.replaceState(null, "", url);
   if (on) bikes ??= walkBikes(city, nav, buildingObstacles(B), roadway(streets.roads), terrain);
   if (bikes) bikes.visible = on;
@@ -2007,8 +2015,7 @@ function showBikes(on) {
 async function showTrains(on, persist = true) {
   const request = ++trainRequest;
   const url = new URL(location.href);
-  if (on) url.searchParams.set("trains", "1");
-  else url.searchParams.delete("trains");
+  setLayer(url.searchParams, "trains", on ? "1" : "0");
   if (persist) history.replaceState(null, "", url);
   if (on) {
     trainsLoading ??= packs.extras.load().then(() => walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field }));
@@ -6936,17 +6943,23 @@ function controls(locate) {
       notice("The Grand Junction proposal could not load.");
     });
   $("cars").onchange = (e) =>
-    showCars(e.target.checked, e.asked ?? riders.carTime).catch((err) => {
+    showCars(e.target.checked, e.asked ?? riders.carTime, { quiet: e.quiet }).catch((err) => {
       console.error(err);
       e.target.checked = false;
-      showCars(false);
-      notice("Simulated traffic could not load.");
+      showCars(false, null, { failed: true });
+      if (!e.quiet) notice("Simulated traffic could not load.");
     });
   $("riders").onchange = (e) => riders.show(e.target.checked, e.asked);
   $("carsOff").onclick = () => {
     $("cars").checked = false;
     showCars(false);
   };
+  $("carsClock").onclick = () => {
+    carsAsked = !carsAsked;
+    if (carsAsked) $("placeSettings").open = false;
+    dirty = true;
+  };
+  $("ridersClock").onclick = () => { if (riders.clock()) $("placeSettings").open = false; };
   $("carNow").onclick = () => {
     const now = cambridgeClock(new Date());
     setCarTime(now.day, now.minute);
@@ -6957,7 +6970,7 @@ function controls(locate) {
   $("drive").onclick = () => drive().catch((err) => {
     console.error(err);
     $("cars").checked = false;
-    showCars(false);
+    showCars(false, null, { failed: true });
     notice("Simulated traffic could not load.");
   });
   $("flyDrone").onclick = $("carDrone").onclick = flyOff;
@@ -7046,7 +7059,7 @@ function controls(locate) {
       showShops(false);
       notice("Local places could not load.");
     });
-  $("publicArt").onchange = (e) => switchArt(e.target.checked);
+  $("publicArt").onchange = (e) => switchArt(e.target.checked, e.quiet);
   function restoreLayers(params) {
     // X-ray is also a saved preference when trains are off. Restoring it
     // must not trigger the click handler that turns trains on.
@@ -7054,17 +7067,19 @@ function controls(locate) {
     $("xray").checked = xray;
     // "art" was already the Illustrated button, so its checkbox has a longer name than its parameter.
     for (const name of ["trains", "buses", "shops", "art", "bikes", "gj"]) {
-      const control = $(name === "art" ? "publicArt" : name), on = params.get(name) === "1";
+      const control = $(name === "art" ? "publicArt" : name), on = layerValue(params, name) === "1";
       if (control.checked === on) continue;
       control.checked = on;
-      control.onchange({ target: control });
+      // A link to one work still has to say when it can't open.
+      control.onchange({ target: control, quiet: !params.has(name) && !location.hash.startsWith("#art=") });
     }
-    const asked = readCars(params.get("cars"));
-    if ($("cars").checked !== asked.on || (asked.on && params.get("cars") !== carsURL)) {
+    const value = layerValue(params, "cars");
+    const asked = readCars(value);
+    if ($("cars").checked !== asked.on || (asked.on && value !== carsURL)) {
       $("cars").checked = asked.on;
-      $("cars").onchange({ target: $("cars"), asked });
+      $("cars").onchange({ target: $("cars"), asked, quiet: !params.has("cars") });
     }
-    riders.restore(params.get("riders"));
+    riders.restore(layerValue(params, "riders"), !params.has("riders"));
     if (trains?.visible && trains.xray !== xray) {
       trains.xray = xray;
       xrayGround(xray);
@@ -7120,8 +7135,7 @@ function controls(locate) {
   $("stopSigns").onchange = (e) => {
     state.stopSigns = e.target.checked;
     const url = new URL(location.href);
-    if (state.stopSigns) url.searchParams.set("stops", "1");
-    else url.searchParams.delete("stops");
+    setLayer(url.searchParams, "stops", state.stopSigns ? "1" : "0");
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };

@@ -1,4 +1,5 @@
 // The switch, clock and panel for simulated bikes in Walk. Drawing is in walk-riders.js.
+import { setLayer } from "./links.mjs";
 import { toHash } from "../bikes/model.mjs";
 import { cambridgeTime, carDay, DAYS, MONTHS, readRiders, riderTime } from "./walk-riders.js";
 
@@ -7,7 +8,7 @@ const EVERY = 400, RELIST = 4000; // milliseconds between updates of the words, 
 // getOn(bike) starts a ride along with one, and leave() ends it.
 // scene() tells what Walk is showing: {x, y, above, still, available, sky, cars, carsShown, trip}.
 export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, changed, opened, getOn, leave }) {
-  let bikes = null, loading = null, request = 0, saved = null, moved = false, told = 0, listed = -Infinity, shared = false;
+  let bikes = null, loading = null, request = 0, saved = null, moved = false, told = 0, listed = -Infinity, shared = false, wanted = false;
   const shown = () => !!bikes?.group.visible;
   for (const [id, names] of [["riderMonth", MONTHS], ["riderDay", DAYS]]) $(id).append(...names.map((name, i) => Object.assign(document.createElement("option"), { value: i, textContent: name })));
 
@@ -15,8 +16,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
   function save(value) {
     saved = value;
     const url = new URL(location.href);
-    if (value) url.searchParams.set("riders", value);
-    else url.searchParams.delete("riders");
+    setLayer(url.searchParams, "riders", value ?? "0");
     history.replaceState(null, "", url);
   }
   function setTime({ month, day, minute }, keep = true) {
@@ -30,28 +30,36 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     moved = true;
     told = 0;
   }
-  async function show(on, asked) {
+  // quiet: Walk turned this on by default, so say nothing and leave the panel closed.
+  // failed: the bikes did not load, which is not a choice to keep in the address.
+  async function show(on, asked, { quiet = false, failed = false } = {}) {
     const mine = ++request;
     changed();
     if (!on) {
       leave();
       if (bikes) { bikes.choose(null); bikes.group.visible = false; }
       scene().cars?.makeRoom([]);
-      $("riderPanel").hidden = true;
-      return save(null);
+      $("riderPanel").hidden = $("ridersClock").hidden = true;
+      wanted = false;
+      if (failed) saved = null;
+      else save(null);
+      return;
     }
-    if (!bikes) notice("Loading bikes…");
+    if (!bikes && !quiet) notice("Loading bikes…");
     try {
       const loaded = await (loading ??= load());
       if (mine !== request) return;
       bikes = loaded;
+      wanted = !quiet;
+      $("ridersClock").hidden = false;
     } catch (err) {
       loading = null;
       if (mine !== request) return;
       console.error(err);
       $("riders").checked = false;
-      show(false);
-      return notice("Simulated bikes could not load.");
+      show(false, null, { failed: true });
+      if (!quiet) notice("Simulated bikes could not load.");
+      return;
     }
     if (asked?.month >= 0) setTime(asked);
     else {
@@ -60,7 +68,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
       setTime(cars ? { ...now, ...together(cars, now.day) } : now, false);
       save("1");
     }
-    if (!scene().available) notice("Simulated bikes are available on today’s illustrated streets.");
+    if (!quiet && !scene().available) notice("Simulated bikes are available on today’s illustrated streets.");
   }
   // The car simulation's time, on the nearest day that suits it.
   function together({ day, minute }, mine) {
@@ -71,7 +79,10 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     if (!bikes) return;
     const at = scene(), { cars, sky, trip } = at, on = $("riders").checked, panel = $("riderPanel");
     const available = on && at.available, paused = !trip && !!sky?.fastForwarding;
-    if (panel.hidden === available) { panel.hidden = !available; told = 0; }
+    // The street stays clear until someone asks for the clock, a bike or a ride.
+    const open = available && (wanted || !!bikes.chosen || !!at.riding);
+    if (panel.hidden === open) { panel.hidden = !open; told = 0; }
+    $("ridersClock").setAttribute("aria-pressed", String(wanted));
     const show = available && !paused && bikes.covers(at.x, at.y);
     if (show !== shown()) {
       bikes.group.visible = show;
@@ -104,7 +115,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
       }
       moved = false;
     }
-    if (performance.now() - told > EVERY) {
+    if (open && performance.now() - told > EVERY) {
       told = performance.now();
       tell(at, paused);
     }
@@ -190,6 +201,8 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
 
   return {
     show, tick,
+    // Open or close the clock without touching the bikes on the street.
+    clock() { changed(); return (wanted = !wanted); },
     get shown() { return shown(); },
     // What cars should start at when they join bikes already on the street.
     get carTime() { return shown() ? { day: carDay(bikes.time.day), minute: bikes.time.minute } : undefined; },
@@ -212,11 +225,11 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     ridden: () => (shown() ? bikes.ridden() : null),
     release: () => bikes.release(),
     get route() { return bikes.route; },
-    restore(value) {
+    restore(value, quiet) {
       const asked = readRiders(value);
       if ($("riders").checked === asked.on && (!asked.on || value === saved)) return;
       $("riders").checked = asked.on;
-      show(asked.on, asked);
+      show(asked.on, asked, { quiet });
     },
   };
 }

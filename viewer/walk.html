@@ -998,6 +998,8 @@
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
       #stopSignNote {display:block;margin:3px 0 0 25px;font-size:12px;line-height:1.35;color:#475566}
       #busJump {margin:6px 0 0 25px}
+      .simulated button {margin:6px 0 0 25px;padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
+      .simulated button[aria-pressed=true] {background:var(--pine);color:white}
       #busJump small {display:block;color:#475566;margin-bottom:6px;line-height:1.3}
       #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
@@ -1868,8 +1870,14 @@
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Illustrative air traffic based on Boston Logan activity by hour. Use Drone to watch a sample flight."><input id="airTraffic" type="checkbox" checked> Simulated flights</label>
-              <label title="Simulated cars from City traffic counts, on streets across Cambridge. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
-              <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
+              <div class="simulated">
+                <label title="Simulated cars from City traffic counts, on streets across Cambridge. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
+                <button id="carsClock" type="button" aria-controls="carPanel" aria-pressed="false" hidden>Traffic clock</button>
+              </div>
+              <div class="simulated">
+                <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
+                <button id="ridersClock" type="button" aria-controls="riderPanel" aria-pressed="false" hidden>Bike clock</button>
+              </div>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>

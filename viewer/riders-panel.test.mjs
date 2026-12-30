@@ -49,3 +49,64 @@ test("the details button names what it opens, and only phones on a ride show it"
   assert.match(markup, /\n      #riderMore \{display:none\}\n      @media\(max-width:790px\) \{/);
   assert.match(markup, /body\[data-riding=rider\] #riderMore \{display:inline-block\}/);
 });
+
+test("bikes on by default leave the panel closed until a clock, a bike or a ride is asked for", async (t) => {
+  const had = { document: globalThis.document, location: globalThis.location, history: globalThis.history, innerWidth: globalThis.innerWidth };
+  t.after(() => Object.assign(globalThis, had));
+  const node = () => ({ append() {}, children: [] });
+  globalThis.document = { createElement: node, activeElement: null, hidden: false };
+  globalThis.location = { href: "https://example.test/walk.html" };
+  globalThis.history = { replaceState: (a, b, url) => { location.href = String(url); } };
+  globalThis.innerWidth = 390;
+  const parts = page(), $ = (id) => Object.assign(parts(id), { dataset: parts(id).dataset ?? {}, style: { setProperty() {}, removeProperty() {} },
+    getBoundingClientRect: () => ({ height: 0 }), replaceChildren() {}, matches: () => false, children: [] });
+  const words = [], bikes = {
+    group: { visible: false }, time: { month: 8, day: 1, minute: 495 }, near: 0, chosen: null, bodies: [],
+    setTime(month, day, minute) { this.time = { month, day, minute }; }, choose(o) { this.chosen = o; }, covers: () => true,
+    advance() {}, update() {}, settle() {}, clock: () => "8:15 AM", card: () => null, inView: () => [], nearby: () => [], board() {}, ridden: () => null,
+  };
+  const at = { available: true, riding: false, x: 0, y: 0 };
+  let broken = false;
+  const make = () => ridersPanel({ $, scene: () => at, notice: (text) => words.push(text), changed() {}, leave() {}, opened() {}, solids: () => [],
+    load: async () => { if (broken) throw Error("offline"); return bikes; } });
+  const closed = () => { panel.tick(0); return $("riderPanel").hidden; };
+  let panel = make();
+  $("riderPanel").hidden = $("riders").checked = true;
+
+  await panel.show(true, { on: true }, { quiet: true });
+  assert.equal(closed(), true);
+  assert.equal(bikes.group.visible, true, "the bikes are still on the street");
+  assert.deepEqual(words, []);
+  assert.equal(new URL(location.href).search, "");
+
+  assert.equal(panel.clock(), true);
+  assert.equal(closed(), false);
+  panel.clock();
+  assert.equal(closed(), true);
+  panel.choose({});
+  assert.equal(closed(), false);
+  $("riderClear").onclick();
+  assert.equal(closed(), true);
+  at.riding = true;
+  assert.equal(closed(), false);
+  at.riding = false;
+
+  // A link with a time asked for the clock, and an opt-out is kept.
+  await panel.show(true, { on: true, month: 8, day: 1, minute: 495 });
+  assert.equal(closed(), false);
+  assert.equal(new URL(location.href).searchParams.get("riders"), "9-tuesday-495");
+  await panel.show(false);
+  assert.equal(new URL(location.href).searchParams.get("riders"), "0");
+
+  // Without a connection the default stays quiet and does not become an opt-out.
+  location.href = "https://example.test/walk.html";
+  words.length = 0;
+  broken = true;
+  t.mock.method(console, "error", () => {});
+  panel = make();
+  await panel.show(true, { on: true }, { quiet: true });
+  assert.deepEqual(words, []);
+  assert.equal(new URL(location.href).search, "");
+  await panel.show(true, { on: true });
+  assert.ok(words.includes("Simulated bikes could not load."));
+});
