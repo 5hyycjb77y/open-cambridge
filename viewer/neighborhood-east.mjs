@@ -56,7 +56,9 @@ import { harvardPorch, drawHarvardPorch } from "./neighborhood-east-harvard-porc
 import { hamiltonGable, drawHamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
 import { otisDormers, drawOtisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { lopezBays, drawLopezBays } from "./neighborhood-east-lopez-bays.mjs";
+import { putnamCourt, drawPutnam } from "./neighborhood-east-putnam.mjs";
 export const studies = {
+  ...putnamCourt,
   ...lopezBays,
   ...otisDormers,
   ...hamiltonGable,
@@ -111,6 +113,7 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (putnamCourt[f.row]) return drawPutnam(f, pen);
   if (hamiltonGable[f.row]) return drawHamiltonGable(f, pen);
   if (otisDormers[f.row]) return drawOtisDormers(f, pen);
   if (lopezBays[f.row]) return drawLopezBays(f, pen);

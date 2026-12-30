@@ -595,6 +595,9 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // The parcel center at 510 Putnam leaves the porch above the reticle.
+  ["3767.bin?v=00fa908f1ecc", [[821.4, -7280.383, 824.2, -7228, 13.5],
+    streets => streets.walks?.[51]?.[0]?.slice(22, 26).join() === "8044,-72430,8784,-73001"]],
   // Both doors under the common hood at 10–12 Pleasant meet walk 254.
   ["4863.bin?v=a83d967080b4", [[1610.765, -4431.03, 1624.527, -4462.656, 12.5],
     streets => streets.walks?.[254]?.[0]?.slice(180, 184).join() === "16199,-44360,16197,-44311"]],

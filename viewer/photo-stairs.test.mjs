@@ -38,7 +38,7 @@ test("the photo links face the intended building from the mapped street", () => 
     [4874, "Soden St", "drives"], [4964, "Howard St", "drives"], [4981, "Franklin St", "drives"],
     [5458, "Centre St", "walks"], [5740, "Thorndike St", "walks"], [5743, "Thorndike St", "walks"],
     [6654, "Dana St", "walks"],
-    [3658, "Putnam Ave", "trees"],
+    [3658, "Putnam Ave", "trees"], [3767, "Putnam Ave", "walks"],
     [4041, "Hamilton St", "walks"], [4043, "Erie St", "walks"], [4059, "Valentine St", "walks"],
     [4107, "Magazine St", "walks"], [4130, "Prince St", "trees"], [4149, "Prince St", "drives"],
     [4161, "Prince St", "walks"], [4162, "Prince St", "walks"],
@@ -84,7 +84,7 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161,
+    [3658, 3767, 3839, 3858, 4041, 4043, 4059, 4087, 4107, 4130, 4149, 4161,
       4162, 4166, 4188, 4212, 4259, 4322, 4349, 4413, 4435, 4499, 4544,
       4560, 4578, 4593, 4594, 4617, 4636, 4657, 4659, 4661, 4679, 4730,
       4737, 4806, 4820, 4846, 4848, 4863, 4874, 4964, 4981, 5191, 5215,
