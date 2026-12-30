@@ -496,11 +496,66 @@ test("18 Cogswell keeps its own half of the entrance and the bay on the opposite
   assert.equal(approach(streets, ["other", ...b.slice(1)]).types, undefined);
 });
 
+test("20 Decatur lands on concrete in front and the gravel path behind the deck", async () => {
+  const { B, P, streets } = await localCity();
+  const b = B.find(b => b[4] === 216), d = readDetail(bytes(216), index.rows[216]);
+  const { frame, spec, gate } = JSON.parse(readFileSync(new URL("building-models/specs/216.json", root)));
+  assert.equal(b[0], "691-12");
+  assert.deepEqual(gate.why, ["no camera"]);
+  assert.equal(d.panes.length, 23);
+  const angled = spec.parts.filter(p => p.type === "window" && p.turn).map(p => p.turn[2]);
+  assert.deepEqual(angled, [-3.382, -3.382, -3.382, -3.382, -34.189, -34.189, 8.657, 8.657, 8.657]);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const seat = houseSeats(new Map([[216, b]]), () => true, terrain, () => ({ bottom: 0 })).get(b);
+  const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+  const paving = paths(streets, P, new Group(), material, d.X, d.Y, 130);
+  const shrubs = [];
+  let pad;
+  measuredApproach(b, { shrubs, paving: { add(...args) {
+    pad = args[3].patio;
+    return paving.add(...args);
+  } } });
+  assert.deepEqual([...paving.finish().geometry.attributes.pavingType.array], Array(pad.length).fill(1));
+  assert.equal(paving.gravel.name, "Illustrated gravel");
+  const { index: ix, attributes } = paving.gravel.geometry;
+  const at = i => new Vector3().fromBufferAttribute(attributes.position, ix.getX(i));
+  function gravelHeight(x, y) {
+    const ray = new Ray(new Vector3(x, 2, -y), new Vector3(0, -1, 0)), hit = new Vector3();
+    for (let i = 0; i < ix.count; i += 3)
+      if (ray.intersectTriangle(at(i), at(i+1), at(i+2), false, hit)) return hit.y;
+  }
+  assert.equal(shrubs.length, 8);
+  for (const [x, z] of shrubs) assert.equal(gravelHeight(x, -z), undefined);
+  const changed = paths({ ...streets, parking: [] }, P, new Group(), material, d.X, d.Y, 130);
+  const empty = [];
+  measuredApproach(b, { shrubs: empty, paving: changed });
+  assert.deepEqual(empty, []);
+  assert.equal(changed.finish(), undefined);
+  assert.equal(changed.gravel, undefined);
+  const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const vertices = d.groups.flatMap(g => g.faces.flat());
+  for (const front of [true, false]) {
+    const stair = spec.parts.find(p => p.name === (front ? "street flight" : "garden steps"));
+    const toe = stair.at + stair.run * (stair.count - 1);
+    for (const side of stair.span) {
+      const [u, v] = front ? [side, toe] : [toe, side];
+      const x = d.X + u*c - v*s, y = d.Y + u*s + v*c;
+      assert.equal(insidePolygon([pad.flat()], x, y), front);
+      const surface = front ? pathHeight : gravelHeight(x, y);
+      assert.ok(Math.abs(surface - pathHeight) < .01);
+      const edge = vertices.filter(p => Math.hypot(p[0] - x, p[1] - y) < .012);
+      const rise = seat.base + Math.max(...edge.map(p => p[2])) - terrain.elevationAt(x, y) - surface;
+      assert.ok(rise > .5 && rise < .74, String(rise));
+    }
+  }
+});
+
 test("The court views face their own footprints and can return to the street", async () => {
   const { streets, B } = await localCity();
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
-  assert.deepEqual(links.map(b => b[4]).sort(), [4675, 4839, 18049, ...cogswell, 18078, 18079, ...bellis].sort());
+  assert.deepEqual(links.map(b => b[4]).sort(), [216, 4675, 4839, 18049, ...cogswell, 18078, 18079, ...bellis].sort());
   const drivesByRow = new Map([[4675, 676], [4839, 796], [18049, 8311]]);
   for (const b of links) {
     const rear = bellis.includes(b[4]), drive = drivesByRow.get(b[4]);
@@ -517,6 +572,14 @@ test("The court views face their own footprints and can return to the street", a
         assert.ok(insidePolygon(streets.parking[926], 10 * x, 10 * y));
         assert.ok(insidePolygon(streets.parking[926], 10 * via.x, 10 * via.y));
       }
+    } else if (b[4] === 216) {
+      assert.ok(insidePolygon(streets.parking[143], 10 * x, 10 * y));
+      const others = createWalls(B.filter(other => other !== b));
+      assert.equal(others.reach(x, y, e - x, n - y), 1);
+      const parking = streets.parking.slice();
+      parking[143] = structuredClone(parking[143]);
+      parking[143][0][0]++;
+      assert.equal(houseCourt(b, { ...streets, parking }), undefined);
     } else if (drive !== undefined) {
       // The street houses on Jay and Montgomery hide the rear houses.
       // Keep the camera on the drive and the view clear up to the rear house.
@@ -542,7 +605,7 @@ test("The court views face their own footprints and can return to the street", a
       assert.ok(Math.abs(aimX - midX) < 1, "Frame the gable at 1 Bellis Court");
     }
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
-    assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 18049 ? "Montgomery St" :
+    assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" : b[4] === 18049 ? "Montgomery St" :
       drive !== undefined ? "Jay St" : rear ? "Bellis Ct" : "Pemberton St");
     if (via) {
       assert.ok(walls.reach(x, y, road.x - x, road.y - y) < 1);
@@ -726,7 +789,7 @@ test("Corporal Burns glass faces the court and the brick walk belongs only to it
   }
 });
 
-test("Porter, Bellis and Cogswell trees clear the packed walls, eaves and hoods at all three distances", async () => {
+test("Porter, Bellis, Cogswell and Decatur trees clear the packed houses at all three distances", async () => {
   const read = name => JSON.parse(gunzipSync(readFileSync(new URL("walk/" + name + ".json.gz", root))));
   const inv = read("tree-inventory"), shapes = read("tree-shapes"), yards = read("yard-trees");
   const points = inv.records.map(r => r.slice(0, 3));
@@ -750,7 +813,8 @@ test("Porter, Bellis and Cogswell trees clear the packed walls, eaves and hoods 
   assert.equal(inv.records[plant][6], original[6]);
   assert.deepEqual(points[plant], [-36099, 47674, 3.6]);
   assert.equal(treeIndex(points, inv).get(points[plant])[1], plant);
-  const source = treeShapes(inv, shapes), ids = [42496, 42499, 43146, 46720, 46725, 48119, 48125, 48126, 48524];
+  const source = treeShapes(inv, shapes), ids = [42496, 42499, 43146, 46720, 46725, 48119, 48125, 48126, 48524,
+    53641, 53642, 53649, 53651];
   const before = structuredClone(ids.map(source)), fitted = courtTree(inv, yards, source);
   assert.deepEqual(ids.map(source), before);
   for (const i of ids) {
@@ -765,14 +829,20 @@ test("Porter, Bellis and Cogswell trees clear the packed walls, eaves and hoods 
   }
 
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
-  const byRow = new Map([...bellis, ...cogswell, 18099, 18100, 18101, 18102].map(row => [row, [index.rows[row].id, , "BLDG", , row]]));
+  const byRow = new Map([216, ...bellis, ...cogswell, 18099, 18100, 18101, 18102].map(row => [row, [index.rows[row].id, , "BLDG", , row]]));
   const seats = houseSeats(byRow, () => true, terrain, () => ({ bottom: 0 }));
   // The branches can block a walker well before reaching the wall.
   // Align a 6.5 ft high box with each approach slab.
   const paths = [];
-  for (const row of [18101, 18102, 18068]) {
-    const paving = { add(b, faces, site, { landing, pavers }) {
-      landing ??= pavers[0];
+  for (const row of [18101, 18102, 18068, 216]) {
+    const paving = { add(b, faces, site, { landing, pavers, patio, gravel }) {
+      if (row === 216) {
+        const { X, Y, u, v } = gravel.frame, base = seats.get(b).base;
+        const local = p => new Vector3((p.x-X)*v - (p.y-Y)*u, (p.x-X)*u + (p.y-Y)*v, p.z-base);
+        const foot = new Box3(new Vector3(19.9, -15.47, 0), new Vector3(27.9, -12.19, 7));
+        paths.push(tri => foot.intersectsTriangle(new Triangle(local(tri.a), local(tri.b), local(tri.c))));
+      }
+      landing ??= pavers[0] ?? patio;
       const [[x, y], [x1, y1]] = landing, angle = Math.atan2(y1 - y, x1 - x);
       const c = Math.cos(angle), s = Math.sin(angle);
       const local = p => new Vector3((p.x - x)*c + (p.y - y)*s, (p.y - y)*c - (p.x - x)*s, p.z);
@@ -783,7 +853,7 @@ test("Porter, Bellis and Cogswell trees clear the packed walls, eaves and hoods 
     } };
     measuredApproach(byRow.get(row), { paving, shrubs: [] });
   }
-  assert.equal(paths.length, 3);
+  assert.equal(paths.length, 5);
   // Search only the house faces in the same 5 ft grid cells as a leaf
   // or branch. Test both directions, including tips that pierce an eave.
   const grid = new Map(), box = new Box3(), ray = new Ray(), hit = new Vector3();
@@ -844,7 +914,8 @@ test("Only the fitted supplemental crowns change, clearing 15 and its approach e
   const changed = [];
   for (let j = 0; j < points.length; j++)
     if (shape(j)?.row !== fitted(j)?.row || shape(j)?.near !== fitted(j)?.near) changed.push(j);
-  assert.deepEqual(changed, [i, 42496, 42499, 43146, 46720, 48119, 48125, 48126, 48524]);
+  assert.deepEqual(changed, [i, 42496, 42499, 43146, 46720, 48119, 48125, 48126, 48524,
+    53641, 53642, 53649, 53651]);
 
   // Build both ways with independent caches. A switch to Geometry and
   // back must match a fresh visit, even though both trees share a seed.

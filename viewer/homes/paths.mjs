@@ -2,6 +2,7 @@
 // paths and sidewalks. Do not remove a gate or bridge a void to make a fit.
 import { Color } from "three";
 import { Batch } from "../ground.js";
+import { gravelLayer } from "../district-gravel.mjs";
 import { entryClearance, entryObstacles, insideRing } from "../entry.js";
 import { visibleRuns } from "../perimeters.js";
 import { local, point } from "./frame.mjs";
@@ -200,7 +201,7 @@ export function circleWalk(streets, parcel, lines, {frame,stair}, next) {
 export function paths(streets, lots, ground, walk, x, y, range) {
   const paving = new Batch(walk);
   paving.alignSlabs = true;
-  let court, turnaround, cottage;
+  let court, turnaround, cottage, loose;
   let lines;
   function nearby() {
     // Distance is to the nearest point of the building box. Include
@@ -219,6 +220,10 @@ export function paths(streets, lots, ground, walk, x, y, range) {
         if (study.patio) {
           paving.kind = 1;
           paving.plane([study.patio.flat().map(v => v*10)], pathHeight, concrete, study.axis);
+        }
+        if (study.gravel) {
+          const { frame, stations, tint } = study.gravel;
+          (loose ??= gravelLayer()).writer(frame)(stations, tint);
         }
         paving.kind = 0;
         return true;
@@ -276,6 +281,7 @@ export function paths(streets, lots, ground, walk, x, y, range) {
       }
     },
     finish() {
+      if (loose) this.gravel = loose.mount(ground);
       if (turnaround && cottage?.p===turnaround) {
         const {study,p,next}=cottage;
         const lines=[...visibleRuns(streets.perimeters,study.frame.X,study.frame.Y,75)];

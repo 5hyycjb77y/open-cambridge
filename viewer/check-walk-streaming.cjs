@@ -163,6 +163,8 @@ async function timeCentral(browser) {
   const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   try {
     if (process.argv.includes("--courts")) {
+      // The street house at 22 masks the rear house at 20 Decatur.
+      await delayedCourt(browser, "#F_762732_2956802~row-216", "0_-3", "691-12");
       await delayedCourt(browser, "#F_761544_2958048~row-4675", "0_-3", "629-13");
       await delayedCourt(browser, "#F_755335_2969237~row-18049", "-3_2", "49-17");
       // The two houses behind the street row share a tile and an L-shaped drive.
