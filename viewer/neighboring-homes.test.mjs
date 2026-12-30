@@ -27,6 +27,24 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     [1295, [8576, 15.453]],
     [3887, [3869, 26.716]],
   ]);
+  // These seven houses also have drawings now. Recheck all nine earlier
+  // City gaps and both sets of trim, including three neighbors on Winter.
+  const retained = new Map([
+    [17475, [[4199, 55.788]]],
+    [17701, [[5688, 9.278]]],
+    [17747, [[4685, 32.332]]],
+    [17749, [[4685, 32.467]]],
+    [17750, [[4685, 32.552]]],
+    [17794, [[6139, 37.405]]],
+    [17918, [[6695, 73.671], [6766, 14.183], [6860, 7.212]]],
+  ]);
+  for (const [row, neighbors] of retained) {
+    const b = byRow.get(row);
+    assert.equal(models[row][0], b[0]);
+    assert.equal(details[row].id, b[0]);
+    assert.deepEqual(reviewed[row], [b[0], ...neighbors.map(([n, gap]) => [n, gap, digest(n)])]);
+    assert.ok(!selected.has(row) && !match(b, P));
+  }
   for (const [key, [id, ...pairs]] of Object.entries(reviewed)) {
     const b = byRow.get(+key),
       other = new Set(pairs.map(([n]) => n));
@@ -75,7 +93,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
         assert.equal(details[key].spec, "200ae16fe464");
       }
     }
-    assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || amory || court, "Check selection of row " + key);
+    assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || amory || court || retained.has(+key), "Check selection of row " + key);
     if (!separateBuildings(b, other, digest, parts)) {
       const changed = pairs.filter(([n, , hash]) => hash !== digest(n)).map(([n]) => n);
       assert.fail("Recheck clearance for row " + key + " beside " + (changed.length ? changed : [...other]).join(", ") +

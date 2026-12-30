@@ -1,0 +1,6762 @@
+{
+ "address": "156 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17153,
+ "lot": "88-50",
+ "building_id": "548-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764550.8992640007,
+   2959370.535448976
+  ],
+  "x_axis_deg": -25.52307039946199,
+  "z0_navd88_ft": 14.698133333333393
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0138/IMG_4052_138872.JPG",
+    "taken": "2021-03-08",
+    "server_date": null,
+    "sha256": "185e85bc57dfc48f7711e9cdb467999107aa9ac9b3439ad8e58b61c82b65494c"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0138/IMG_4051_138871.JPG",
+    "taken": "2021-03-08",
+    "server_date": null,
+    "sha256": "f0739c9066f16cd4f1186262d8be02753efcebf0f0066e3415b4183ccd303ff2"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/4430.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:45:15 GMT",
+    "sha256": "368829613b06b31bccacd122808c73f170f4303875308e308e404102f30dc016"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4430",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "5520"
+     ],
+     [
+      "Year Built",
+      "2019"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bb1fac46ed71443ae7473f8589ac377afe6becf1",
+   "local_edits": false,
+   "fingerprint": "ea180ae61f02"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 390,
+   "covered": 0.979,
+   "median_ft": 0.06,
+   "bias_ft": -0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "first_floor": {
+   "model_sqft": 650,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 33,
+   "photo": 133,
+   "guess": 78
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -0.685722200172927,
+    2.2177815451413645,
+    -2.71177228442223,
+    -14.841497725337266,
+    38.58789879234453,
+    6.782714757689687,
+    524.8701988799781,
+    0.02
+   ],
+   "size": [
+    640,
+    480
+   ],
+   "median_px": 4.077377683449536,
+   "renamed": {},
+   "eye_ft": 6.4,
+   "align": {
+    "refined": true,
+    "outline_before": 0.843,
+    "outline_after": 0.877,
+    "wire_before": 0.67,
+    "wire_after": 0.725,
+    "matched_edges": 389,
+    "edge_median_px": 2.37,
+    "mark_median_before": 2.92,
+    "mark_median_after": 4.08
+   }
+  }
+ },
+ "spec": {
+  "title": "156 Norfolk St",
+  "notes": [
+   "All three assessor photos are saved for the whole lot. photo-0, dated 2021-03-08, shows this house's north end, which holds an entrance, and its west wall. It matches on the flat 24.7 ft roof, the 20 ft wide end, the raised landing, steps and 6 ft rail that the laser found at the north end, the sunken window well beside them, and the next house about 24 ft to the south.",
+   "photo-1, same date, shows the sister house row 17152. It was used only to see how the matching steps and railings are made. photo-2 shows a mansard house, row 14780, and was not used.",
+   "The City outline is about 4 ft west of the laser roof and turned 1.5 degrees from it. The model follows the laser, and its parts are turned to match. The turn agrees with the outlines of rows 17152 and 17470.",
+   "Trim is painted the same dark gray as the siding or slightly darker. The photo has the north end in shade and the west wall overexposed, so the color is a judgment between them, close to the sister model."
+  ],
+  "unresolved": [
+   "No photo shows the south or east wall. Their windows and the south door are guesses based on the sister houses. The canopy along the east side, the south landing, its steps and its south rail come from the laser. The other south railings and the slats are guesses. The laser shows no canopy over the south end except at its east corner.",
+   "West wall windows are seen at a steep angle. The far two may be a foot off along the wall.",
+   "The laser puts the bottom of the north window well about 4 ft down. The kit does not dig into the ground, so only the curb and the top of the basement window are modeled.",
+   "The transoms over the entrance and the bay really are about 1.4 ft high, which the gate calls an odd size.",
+   "Not modeled: the round house sign, wall lights, vent hood, fire department connection, small pipes, the air conditioner beside the west wall, and the boards of the fences.",
+   "The laser roof at 24 ft to the west is the neighboring row 17152."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.0,
+    16.9,
+    24.7
+   ],
+   "A.fr": [
+    -10.0,
+    -17.1,
+    24.7
+   ],
+   "A.bl": [
+    10.0,
+    16.9,
+    24.7
+   ],
+   "A.br": [
+    10.0,
+    -17.1,
+    24.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      152,
+      82,
+      14.442,
+      16.473,
+      24.7
+     ],
+     [
+      557,
+      176,
+      -6.888,
+      -16.423,
+      24.7
+     ],
+     [
+      345,
+      447,
+      -4.456,
+      20.575,
+      3.05
+     ],
+     [
+      218,
+      428,
+      2.392,
+      20.394,
+      3.05
+     ],
+     [
+      351,
+      360,
+      -4.357,
+      20.523,
+      6.05
+     ],
+     [
+      227,
+      357,
+      2.241,
+      20.348,
+      6.05
+     ],
+     [
+      120,
+      238,
+      15.455,
+      16.946,
+      13.2
+     ],
+     [
+      395,
+      437,
+      -4.558,
+      16.727,
+      3.05
+     ],
+     [
+      390,
+      362,
+      -4.457,
+      16.774,
+      6.05
+     ]
+    ],
+    "edges": [
+     [
+      147,
+      95,
+      136,
+      235,
+      14.185,
+      16.229
+     ],
+     [
+      413,
+      20,
+      413,
+      440,
+      -5.757,
+      16.759
+     ],
+     [
+      557,
+      185,
+      566,
+      355,
+      -6.632,
+      -16.18
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -6.632,
+      -16.18
+     ],
+     [
+      13.311,
+      -16.709
+     ],
+     [
+      14.185,
+      16.229
+     ],
+     [
+      -5.757,
+      16.759
+     ]
+    ],
+    "top": 24.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.25,
+    "note": "flat roof; outline moved to the laser roof and turned 1.5 degrees to follow it",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "north upper window",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "panes": 2,
+    "post": 0.03,
+    "snap": false,
+    "px": [
+     "photo-0",
+     227.5,
+     90.5,
+     301,
+     158.5
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north transom",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     298,
+     231,
+     386,
+     250
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north sidelight",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "box": [
+     -1.73,
+     0.51,
+     3.25,
+     10.79
+    ]
+   },
+   {
+    "type": "door",
+    "name": "north door",
+    "wall": "left",
+    "at": 16.6,
+    "box": [
+     -4.73,
+     -1.73,
+     3.25,
+     10.79
+    ],
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "trim": "none",
+    "glass_from": 0.13,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "north bay east transom",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     141,
+     248,
+     170,
+     266
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north bay middle transom",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     176,
+     245,
+     233,
+     260
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north bay west transom",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     240,
+     237,
+     277,
+     256
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north bay east window",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     140,
+     270,
+     165,
+     340
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north bay middle window",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     176,
+     268,
+     228,
+     341
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north bay west window",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     239,
+     262,
+     275,
+     344
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "west upper window",
+    "wall": "front",
+    "at": -6.2,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "panes": 2,
+    "post": 0.03,
+    "snap": false,
+    "px": [
+     "photo-0",
+     537,
+     177,
+     554,
+     250
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "west stair window",
+    "wall": "front",
+    "at": -6.2,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "panes": 2,
+    "post": 0.03,
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-0",
+     508.5,
+     219,
+     525.5,
+     279
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "west small window",
+    "wall": "front",
+    "at": -6.2,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "snap": false,
+    "px": [
+     "photo-0",
+     475,
+     243,
+     493,
+     313
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "west lower window",
+    "wall": "front",
+    "at": -6.2,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "snap": false,
+    "px": [
+     "photo-0",
+     548.5,
+     286,
+     558.5,
+     353
+    ],
+    "measure_turn": true
+   },
+   {
+    "type": "window",
+    "name": "north basement window",
+    "wall": "left",
+    "at": 16.6,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "photo",
+    "trim": "none",
+    "snap": false,
+    "box": [
+     5.5,
+     8.55,
+     -0.3,
+     1.7
+    ]
+   },
+   {
+    "type": "block",
+    "name": "skirt board",
+    "area": [
+     [
+      -6.714,
+      -16.258
+     ],
+     [
+      13.389,
+      -16.791
+     ],
+     [
+      14.268,
+      16.307
+     ],
+     [
+      -5.835,
+      16.841
+     ]
+    ],
+    "z": [
+     1.7,
+     2.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof fascia",
+    "area": [
+     [
+      -6.909,
+      -16.443
+     ],
+     [
+      13.574,
+      -16.986
+     ],
+     [
+      14.463,
+      16.492
+     ],
+     [
+      -6.02,
+      17.036
+     ]
+    ],
+    "z": [
+     24.15,
+     24.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board NW",
+    "area": [
+     [
+      -5.835,
+      16.461
+     ],
+     [
+      -5.466,
+      16.451
+     ],
+     [
+      -5.456,
+      16.821
+     ],
+     [
+      -5.826,
+      16.83
+     ]
+    ],
+    "z": [
+     2.3,
+     24.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board NE",
+    "area": [
+     [
+      13.878,
+      15.937
+     ],
+     [
+      14.248,
+      15.928
+     ],
+     [
+      14.257,
+      16.298
+     ],
+     [
+      13.887,
+      16.307
+     ]
+    ],
+    "z": [
+     2.3,
+     24.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board SW",
+    "area": [
+     [
+      -6.703,
+      -16.248
+     ],
+     [
+      -6.333,
+      -16.258
+     ],
+     [
+      -6.324,
+      -15.888
+     ],
+     [
+      -6.694,
+      -15.878
+     ]
+    ],
+    "z": [
+     2.3,
+     24.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board SE",
+    "area": [
+     [
+      13.01,
+      -16.771
+     ],
+     [
+      13.38,
+      -16.781
+     ],
+     [
+      13.389,
+      -16.411
+     ],
+     [
+      13.02,
+      -16.401
+     ]
+    ],
+    "z": [
+     2.3,
+     24.15
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "north door casing west",
+    "area": [
+     [
+      -4.651,
+      16.629
+     ],
+     [
+      -4.311,
+      16.62
+     ],
+     [
+      -4.305,
+      16.82
+     ],
+     [
+      -4.645,
+      16.829
+     ]
+    ],
+    "z": [
+     3.05,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north door casing top",
+    "area": [
+     [
+      -4.311,
+      16.62
+     ],
+     [
+      0.957,
+      16.48
+     ],
+     [
+      0.963,
+      16.68
+     ],
+     [
+      -4.305,
+      16.82
+     ]
+    ],
+    "z": [
+     12.58,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north door casing middle",
+    "area": [
+     [
+      -4.311,
+      16.62
+     ],
+     [
+      0.957,
+      16.48
+     ],
+     [
+      0.963,
+      16.68
+     ],
+     [
+      -4.305,
+      16.82
+     ]
+    ],
+    "z": [
+     10.8,
+     11.13
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north door sill",
+    "area": [
+     [
+      -4.311,
+      16.62
+     ],
+     [
+      0.957,
+      16.48
+     ],
+     [
+      0.963,
+      16.68
+     ],
+     [
+      -4.305,
+      16.82
+     ]
+    ],
+    "z": [
+     3.05,
+     3.24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north door casing east",
+    "area": [
+     [
+      0.957,
+      16.48
+     ],
+     [
+      1.437,
+      16.468
+     ],
+     [
+      1.443,
+      16.668
+     ],
+     [
+      0.963,
+      16.68
+     ]
+    ],
+    "z": [
+     3.05,
+     6.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north pier",
+    "area": [
+     [
+      0.957,
+      16.48
+     ],
+     [
+      2.287,
+      16.445
+     ],
+     [
+      2.292,
+      16.645
+     ],
+     [
+      0.963,
+      16.68
+     ]
+    ],
+    "z": [
+     6.35,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north bay post 1",
+    "area": [
+     [
+      5.096,
+      16.371
+     ],
+     [
+      5.506,
+      16.36
+     ],
+     [
+      5.511,
+      16.56
+     ],
+     [
+      5.101,
+      16.571
+     ]
+    ],
+    "z": [
+     6.65,
+     12.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north bay post 2",
+    "area": [
+     [
+      10.514,
+      16.227
+     ],
+     [
+      10.814,
+      16.219
+     ],
+     [
+      10.819,
+      16.419
+     ],
+     [
+      10.519,
+      16.427
+     ]
+    ],
+    "z": [
+     6.65,
+     12.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north bay post 3",
+    "area": [
+     [
+      13.973,
+      16.135
+     ],
+     [
+      14.233,
+      16.128
+     ],
+     [
+      14.238,
+      16.328
+     ],
+     [
+      13.978,
+      16.335
+     ]
+    ],
+    "z": [
+     6.65,
+     12.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north bay sill band",
+    "area": [
+     [
+      2.287,
+      16.445
+     ],
+     [
+      14.233,
+      16.128
+     ],
+     [
+      14.238,
+      16.328
+     ],
+     [
+      2.292,
+      16.645
+     ]
+    ],
+    "z": [
+     6.35,
+     6.64
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north bay middle band",
+    "area": [
+     [
+      2.287,
+      16.445
+     ],
+     [
+      13.973,
+      16.135
+     ],
+     [
+      13.978,
+      16.335
+     ],
+     [
+      2.292,
+      16.645
+     ]
+    ],
+    "z": [
+     11.17,
+     11.27
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north bay head band",
+    "area": [
+     [
+      2.287,
+      16.445
+     ],
+     [
+      14.233,
+      16.128
+     ],
+     [
+      14.238,
+      16.328
+     ],
+     [
+      2.292,
+      16.645
+     ]
+    ],
+    "z": [
+     12.65,
+     12.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north smooth panel",
+    "area": [
+     [
+      1.437,
+      16.468
+     ],
+     [
+      14.223,
+      16.128
+     ],
+     [
+      14.227,
+      16.278
+     ],
+     [
+      1.441,
+      16.618
+     ]
+    ],
+    "z": [
+     2.3,
+     6.35
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north basement casing east",
+    "area": [
+     [
+      8.985,
+      16.267
+     ],
+     [
+      9.834,
+      16.245
+     ],
+     [
+      9.84,
+      16.445
+     ],
+     [
+      8.99,
+      16.467
+     ]
+    ],
+    "z": [
+     0.3,
+     1.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north basement casing west",
+    "area": [
+     [
+      5.036,
+      16.372
+     ],
+     [
+      5.936,
+      16.348
+     ],
+     [
+      5.941,
+      16.548
+     ],
+     [
+      5.041,
+      16.572
+     ]
+    ],
+    "z": [
+     0.3,
+     1.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy north",
+    "area": [
+     [
+      1.437,
+      16.468
+     ],
+     [
+      14.027,
+      16.134
+     ],
+     [
+      15.456,
+      16.996
+     ],
+     [
+      1.461,
+      17.367
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.008,
+       -0.2999,
+       18.5
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy east",
+    "area": [
+     [
+      13.14,
+      -17.305
+     ],
+     [
+      14.545,
+      -17.342
+     ],
+     [
+      15.456,
+      16.996
+     ],
+     [
+      14.027,
+      16.134
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1919,
+       0.0051,
+       16.16
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "west panel border north",
+    "area": [
+     [
+      -6.234,
+      2.566
+     ],
+     [
+      -6.034,
+      2.561
+     ],
+     [
+      -6.027,
+      2.841
+     ],
+     [
+      -6.227,
+      2.846
+     ]
+    ],
+    "z": [
+     9.4,
+     24.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west panel border south",
+    "area": [
+     [
+      -6.432,
+      -4.881
+     ],
+     [
+      -6.232,
+      -4.886
+     ],
+     [
+      -6.224,
+      -4.607
+     ],
+     [
+      -6.424,
+      -4.601
+     ]
+    ],
+    "z": [
+     9.4,
+     24.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west panel sill",
+    "area": [
+     [
+      -6.432,
+      -4.881
+     ],
+     [
+      -6.232,
+      -4.886
+     ],
+     [
+      -6.027,
+      2.841
+     ],
+     [
+      -6.227,
+      2.846
+     ]
+    ],
+    "z": [
+     9.15,
+     9.4
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west batten 1",
+    "area": [
+     [
+      -6.274,
+      1.057
+     ],
+     [
+      -6.074,
+      1.051
+     ],
+     [
+      -6.071,
+      1.171
+     ],
+     [
+      -6.271,
+      1.177
+     ]
+    ],
+    "z": [
+     9.4,
+     24.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west batten 2",
+    "area": [
+     [
+      -6.395,
+      -3.492
+     ],
+     [
+      -6.195,
+      -3.497
+     ],
+     [
+      -6.192,
+      -3.377
+     ],
+     [
+      -6.392,
+      -3.372
+     ]
+    ],
+    "z": [
+     9.4,
+     24.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west batten 3",
+    "area": [
+     [
+      -6.335,
+      -1.232
+     ],
+     [
+      -6.135,
+      -1.238
+     ],
+     [
+      -6.132,
+      -1.118
+     ],
+     [
+      -6.332,
+      -1.112
+     ]
+    ],
+    "z": [
+     15.86,
+     24.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west batten 4",
+    "area": [
+     [
+      -6.335,
+      -1.232
+     ],
+     [
+      -6.135,
+      -1.238
+     ],
+     [
+      -6.132,
+      -1.118
+     ],
+     [
+      -6.332,
+      -1.112
+     ]
+    ],
+    "z": [
+     9.4,
+     12.0
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "electric meter box",
+    "area": [
+     [
+      -6.567,
+      8.877
+     ],
+     [
+      -5.867,
+      8.859
+     ],
+     [
+      -5.843,
+      9.758
+     ],
+     [
+      -6.543,
+      9.777
+     ]
+    ],
+    "z": [
+     2.3,
+     4.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing",
+    "area": [
+     [
+      -4.611,
+      16.628
+     ],
+     [
+      2.387,
+      16.442
+     ],
+     [
+      2.49,
+      20.341
+     ],
+     [
+      -4.507,
+      20.527
+     ]
+    ],
+    "z": [
+     2.9,
+     3.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing skirt",
+    "area": [
+     [
+      -4.511,
+      16.625
+     ],
+     [
+      2.287,
+      16.445
+     ],
+     [
+      2.388,
+      20.244
+     ],
+     [
+      -4.41,
+      20.424
+     ]
+    ],
+    "z": [
+     2.05,
+     2.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 1",
+    "area": [
+     [
+      -4.505,
+      16.825
+     ],
+     [
+      -4.405,
+      16.823
+     ],
+     [
+      -4.396,
+      17.173
+     ],
+     [
+      -4.496,
+      17.175
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 2",
+    "area": [
+     [
+      -4.493,
+      17.275
+     ],
+     [
+      -4.393,
+      17.273
+     ],
+     [
+      -4.384,
+      17.622
+     ],
+     [
+      -4.484,
+      17.625
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 3",
+    "area": [
+     [
+      -4.481,
+      17.725
+     ],
+     [
+      -4.381,
+      17.722
+     ],
+     [
+      -4.372,
+      18.072
+     ],
+     [
+      -4.472,
+      18.075
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 4",
+    "area": [
+     [
+      -4.469,
+      18.175
+     ],
+     [
+      -4.37,
+      18.172
+     ],
+     [
+      -4.36,
+      18.522
+     ],
+     [
+      -4.46,
+      18.525
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 5",
+    "area": [
+     [
+      -4.458,
+      18.625
+     ],
+     [
+      -4.358,
+      18.622
+     ],
+     [
+      -4.348,
+      18.972
+     ],
+     [
+      -4.448,
+      18.975
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 6",
+    "area": [
+     [
+      -4.446,
+      19.075
+     ],
+     [
+      -4.346,
+      19.072
+     ],
+     [
+      -4.336,
+      19.422
+     ],
+     [
+      -4.436,
+      19.425
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 7",
+    "area": [
+     [
+      -4.434,
+      19.524
+     ],
+     [
+      -4.334,
+      19.522
+     ],
+     [
+      -4.324,
+      19.872
+     ],
+     [
+      -4.424,
+      19.874
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing west slat 8",
+    "area": [
+     [
+      -4.422,
+      19.974
+     ],
+     [
+      -4.322,
+      19.972
+     ],
+     [
+      -4.312,
+      20.322
+     ],
+     [
+      -4.412,
+      20.324
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 1",
+    "area": [
+     [
+      -0.814,
+      20.229
+     ],
+     [
+      -0.454,
+      20.219
+     ],
+     [
+      -0.451,
+      20.319
+     ],
+     [
+      -0.811,
+      20.329
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 2",
+    "area": [
+     [
+      -0.354,
+      20.217
+     ],
+     [
+      0.006,
+      20.207
+     ],
+     [
+      0.009,
+      20.307
+     ],
+     [
+      -0.351,
+      20.316
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 3",
+    "area": [
+     [
+      0.106,
+      20.204
+     ],
+     [
+      0.466,
+      20.195
+     ],
+     [
+      0.469,
+      20.295
+     ],
+     [
+      0.109,
+      20.304
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 4",
+    "area": [
+     [
+      0.566,
+      20.192
+     ],
+     [
+      0.926,
+      20.183
+     ],
+     [
+      0.928,
+      20.283
+     ],
+     [
+      0.568,
+      20.292
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 5",
+    "area": [
+     [
+      1.026,
+      20.18
+     ],
+     [
+      1.386,
+      20.17
+     ],
+     [
+      1.388,
+      20.27
+     ],
+     [
+      1.028,
+      20.28
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 6",
+    "area": [
+     [
+      1.485,
+      20.168
+     ],
+     [
+      1.845,
+      20.158
+     ],
+     [
+      1.848,
+      20.258
+     ],
+     [
+      1.488,
+      20.268
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north landing front slat 7",
+    "area": [
+     [
+      1.945,
+      20.155
+     ],
+     [
+      2.305,
+      20.146
+     ],
+     [
+      2.308,
+      20.246
+     ],
+     [
+      1.948,
+      20.255
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north step 1",
+    "area": [
+     [
+      -4.358,
+      20.473
+     ],
+     [
+      -0.86,
+      20.38
+     ],
+     [
+      -0.838,
+      21.18
+     ],
+     [
+      -4.337,
+      21.273
+     ]
+    ],
+    "z": [
+     "ground",
+     2.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north tread 1",
+    "area": [
+     [
+      -4.358,
+      20.473
+     ],
+     [
+      -0.86,
+      20.38
+     ],
+     [
+      -0.836,
+      21.28
+     ],
+     [
+      -4.335,
+      21.372
+     ]
+    ],
+    "z": [
+     2.4,
+     2.53
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north step 2",
+    "area": [
+     [
+      -4.337,
+      21.273
+     ],
+     [
+      -0.838,
+      21.18
+     ],
+     [
+      -0.817,
+      21.979
+     ],
+     [
+      -4.316,
+      22.072
+     ]
+    ],
+    "z": [
+     "ground",
+     1.88
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north tread 2",
+    "area": [
+     [
+      -4.337,
+      21.273
+     ],
+     [
+      -0.838,
+      21.18
+     ],
+     [
+      -0.815,
+      22.079
+     ],
+     [
+      -4.313,
+      22.172
+     ]
+    ],
+    "z": [
+     1.88,
+     2.01
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north step 3",
+    "area": [
+     [
+      -4.316,
+      22.072
+     ],
+     [
+      -0.817,
+      21.979
+     ],
+     [
+      -0.796,
+      22.779
+     ],
+     [
+      -4.295,
+      22.872
+     ]
+    ],
+    "z": [
+     "ground",
+     1.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north tread 3",
+    "area": [
+     [
+      -4.316,
+      22.072
+     ],
+     [
+      -0.817,
+      21.979
+     ],
+     [
+      -0.793,
+      22.879
+     ],
+     [
+      -4.292,
+      22.972
+     ]
+    ],
+    "z": [
+     1.36,
+     1.49
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north step 4",
+    "area": [
+     [
+      -4.295,
+      22.872
+     ],
+     [
+      -0.796,
+      22.779
+     ],
+     [
+      -0.775,
+      23.579
+     ],
+     [
+      -4.274,
+      23.672
+     ]
+    ],
+    "z": [
+     "ground",
+     0.84
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north tread 4",
+    "area": [
+     [
+      -4.295,
+      22.872
+     ],
+     [
+      -0.796,
+      22.779
+     ],
+     [
+      -0.772,
+      23.679
+     ],
+     [
+      -4.271,
+      23.772
+     ]
+    ],
+    "z": [
+     0.84,
+     0.97
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north rail 1 post",
+    "area": [
+     [
+      2.123,
+      20.051
+     ],
+     [
+      2.383,
+      20.044
+     ],
+     [
+      2.388,
+      20.244
+     ],
+     [
+      2.128,
+      20.251
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north rail 2 post",
+    "area": [
+     [
+      -1.196,
+      20.139
+     ],
+     [
+      -0.936,
+      20.132
+     ],
+     [
+      -0.931,
+      20.332
+     ],
+     [
+      -1.191,
+      20.339
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north rail 3 post",
+    "area": [
+     [
+      -4.415,
+      20.224
+     ],
+     [
+      -4.155,
+      20.217
+     ],
+     [
+      -4.15,
+      20.417
+     ],
+     [
+      -4.41,
+      20.424
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north rail 4 post",
+    "area": [
+     [
+      -4.504,
+      16.875
+     ],
+     [
+      -4.244,
+      16.869
+     ],
+     [
+      -4.239,
+      17.068
+     ],
+     [
+      -4.499,
+      17.075
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north rail 5 post",
+    "area": [
+     [
+      2.034,
+      16.702
+     ],
+     [
+      2.294,
+      16.695
+     ],
+     [
+      2.299,
+      16.895
+     ],
+     [
+      2.039,
+      16.902
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail handrail",
+    "area": [
+     [
+      -1.068,
+      20.085
+     ],
+     [
+      2.381,
+      19.994
+     ],
+     [
+      2.389,
+      20.294
+     ],
+     [
+      -1.06,
+      20.385
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       6.05
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 1",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.57
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 2",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.21
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 3",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.85
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 4",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.49
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 5",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.13
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 6",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.77
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north front rail cable 7",
+    "area": [
+     [
+      -1.064,
+      20.22
+     ],
+     [
+      2.385,
+      20.129
+     ],
+     [
+      2.386,
+      20.159
+     ],
+     [
+      -1.063,
+      20.25
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.41
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail handrail",
+    "area": [
+     [
+      -4.525,
+      16.826
+     ],
+     [
+      -4.225,
+      16.818
+     ],
+     [
+      -4.13,
+      20.417
+     ],
+     [
+      -4.43,
+      20.425
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       6.05
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 1",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.57
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 2",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.21
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 3",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.85
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 4",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.49
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 5",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.13
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 6",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.77
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north west rail cable 7",
+    "area": [
+     [
+      -4.39,
+      16.822
+     ],
+     [
+      -4.36,
+      16.822
+     ],
+     [
+      -4.265,
+      20.42
+     ],
+     [
+      -4.295,
+      20.421
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.41
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail handrail",
+    "area": [
+     [
+      2.012,
+      16.652
+     ],
+     [
+      2.312,
+      16.645
+     ],
+     [
+      2.408,
+      20.243
+     ],
+     [
+      2.108,
+      20.251
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       6.05
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 1",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.57
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 2",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.21
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 3",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.85
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 4",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.49
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 5",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.13
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 6",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.77
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north east rail cable 7",
+    "area": [
+     [
+      2.147,
+      16.649
+     ],
+     [
+      2.177,
+      16.648
+     ],
+     [
+      2.273,
+      20.247
+     ],
+     [
+      2.243,
+      20.248
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.41
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east handrail",
+    "area": [
+     [
+      -1.214,
+      20.239
+     ],
+     [
+      -0.914,
+      20.231
+     ],
+     [
+      -0.846,
+      22.78
+     ],
+     [
+      -1.146,
+      22.788
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       21.101
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 1",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       20.621
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 2",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       20.261
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 3",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       19.901
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 4",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       19.541
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 5",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       19.181
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 6",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       18.821
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail east cable 7",
+    "area": [
+     [
+      -1.079,
+      20.236
+     ],
+     [
+      -1.049,
+      20.235
+     ],
+     [
+      -0.981,
+      22.784
+     ],
+     [
+      -1.011,
+      22.785
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       18.461
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west handrail",
+    "area": [
+     [
+      -4.432,
+      20.325
+     ],
+     [
+      -4.133,
+      20.317
+     ],
+     [
+      -4.065,
+      22.866
+     ],
+     [
+      -4.365,
+      22.874
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       21.101
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 1",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       20.621
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 2",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       20.261
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 3",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       19.901
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 4",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       19.541
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 5",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       19.181
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 6",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       18.821
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "north stair rail west cable 7",
+    "area": [
+     [
+      -4.297,
+      20.321
+     ],
+     [
+      -4.267,
+      20.32
+     ],
+     [
+      -4.2,
+      22.869
+     ],
+     [
+      -4.23,
+      22.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0198,
+       -0.7448,
+       18.461
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north stair rail east post",
+    "area": [
+     [
+      -1.133,
+      22.538
+     ],
+     [
+      -0.873,
+      22.531
+     ],
+     [
+      -0.867,
+      22.731
+     ],
+     [
+      -1.127,
+      22.738
+     ]
+    ],
+    "z": [
+     1.45,
+     4.12
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "north stair rail west post",
+    "area": [
+     [
+      -4.351,
+      22.623
+     ],
+     [
+      -4.092,
+      22.616
+     ],
+     [
+      -4.086,
+      22.816
+     ],
+     [
+      -4.346,
+      22.823
+     ]
+    ],
+    "z": [
+     1.45,
+     4.12
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window well curb north",
+    "area": [
+     [
+      4.716,
+      19.382
+     ],
+     [
+      9.964,
+      19.242
+     ],
+     [
+      9.975,
+      19.642
+     ],
+     [
+      4.726,
+      19.782
+     ]
+    ],
+    "z": [
+     "ground",
+     0.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window well curb east",
+    "area": [
+     [
+      9.587,
+      16.351
+     ],
+     [
+      9.937,
+      16.342
+     ],
+     [
+      10.022,
+      19.541
+     ],
+     [
+      9.672,
+      19.55
+     ]
+    ],
+    "z": [
+     "ground",
+     0.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window well curb west",
+    "area": [
+     [
+      4.589,
+      16.484
+     ],
+     [
+      4.939,
+      16.475
+     ],
+     [
+      5.024,
+      19.674
+     ],
+     [
+      4.674,
+      19.683
+     ]
+    ],
+    "z": [
+     "ground",
+     0.75
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "south landing",
+    "area": [
+     [
+      -0.349,
+      -20.698
+     ],
+     [
+      5.349,
+      -20.849
+     ],
+     [
+      5.467,
+      -16.401
+     ],
+     [
+      -0.231,
+      -16.25
+     ]
+    ],
+    "z": [
+     2.9,
+     3.05
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south landing skirt",
+    "area": [
+     [
+      -0.247,
+      -20.601
+     ],
+     [
+      5.252,
+      -20.747
+     ],
+     [
+      5.367,
+      -16.398
+     ],
+     [
+      -0.131,
+      -16.252
+     ]
+    ],
+    "z": [
+     2.05,
+     2.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 1",
+    "area": [
+     [
+      -0.197,
+      -20.602
+     ],
+     [
+      0.163,
+      -20.612
+     ],
+     [
+      0.166,
+      -20.512
+     ],
+     [
+      -0.194,
+      -20.502
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 2",
+    "area": [
+     [
+      0.263,
+      -20.614
+     ],
+     [
+      0.623,
+      -20.624
+     ],
+     [
+      0.626,
+      -20.524
+     ],
+     [
+      0.266,
+      -20.514
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 3",
+    "area": [
+     [
+      0.723,
+      -20.626
+     ],
+     [
+      1.083,
+      -20.636
+     ],
+     [
+      1.086,
+      -20.536
+     ],
+     [
+      0.726,
+      -20.526
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 4",
+    "area": [
+     [
+      1.183,
+      -20.639
+     ],
+     [
+      1.543,
+      -20.648
+     ],
+     [
+      1.545,
+      -20.548
+     ],
+     [
+      1.186,
+      -20.539
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 5",
+    "area": [
+     [
+      1.643,
+      -20.651
+     ],
+     [
+      2.003,
+      -20.66
+     ],
+     [
+      2.005,
+      -20.56
+     ],
+     [
+      1.645,
+      -20.551
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 6",
+    "area": [
+     [
+      2.103,
+      -20.663
+     ],
+     [
+      2.463,
+      -20.673
+     ],
+     [
+      2.465,
+      -20.573
+     ],
+     [
+      2.105,
+      -20.563
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 7",
+    "area": [
+     [
+      2.562,
+      -20.675
+     ],
+     [
+      2.922,
+      -20.685
+     ],
+     [
+      2.925,
+      -20.585
+     ],
+     [
+      2.565,
+      -20.575
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 8",
+    "area": [
+     [
+      3.022,
+      -20.687
+     ],
+     [
+      3.382,
+      -20.697
+     ],
+     [
+      3.385,
+      -20.597
+     ],
+     [
+      3.025,
+      -20.587
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 9",
+    "area": [
+     [
+      3.482,
+      -20.7
+     ],
+     [
+      3.842,
+      -20.709
+     ],
+     [
+      3.845,
+      -20.609
+     ],
+     [
+      3.485,
+      -20.6
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 10",
+    "area": [
+     [
+      3.942,
+      -20.712
+     ],
+     [
+      4.302,
+      -20.721
+     ],
+     [
+      4.305,
+      -20.621
+     ],
+     [
+      3.945,
+      -20.612
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 11",
+    "area": [
+     [
+      4.402,
+      -20.724
+     ],
+     [
+      4.762,
+      -20.734
+     ],
+     [
+      4.764,
+      -20.634
+     ],
+     [
+      4.404,
+      -20.624
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing slat 12",
+    "area": [
+     [
+      4.862,
+      -20.736
+     ],
+     [
+      5.222,
+      -20.746
+     ],
+     [
+      5.224,
+      -20.646
+     ],
+     [
+      4.864,
+      -20.636
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 1",
+    "area": [
+     [
+      5.156,
+      -20.594
+     ],
+     [
+      5.256,
+      -20.597
+     ],
+     [
+      5.265,
+      -20.237
+     ],
+     [
+      5.165,
+      -20.234
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 2",
+    "area": [
+     [
+      5.168,
+      -20.134
+     ],
+     [
+      5.268,
+      -20.137
+     ],
+     [
+      5.277,
+      -19.777
+     ],
+     [
+      5.177,
+      -19.774
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 3",
+    "area": [
+     [
+      5.18,
+      -19.674
+     ],
+     [
+      5.28,
+      -19.677
+     ],
+     [
+      5.289,
+      -19.317
+     ],
+     [
+      5.189,
+      -19.314
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 4",
+    "area": [
+     [
+      5.192,
+      -19.214
+     ],
+     [
+      5.292,
+      -19.217
+     ],
+     [
+      5.302,
+      -18.857
+     ],
+     [
+      5.202,
+      -18.855
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 5",
+    "area": [
+     [
+      5.204,
+      -18.755
+     ],
+     [
+      5.304,
+      -18.757
+     ],
+     [
+      5.314,
+      -18.397
+     ],
+     [
+      5.214,
+      -18.395
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 6",
+    "area": [
+     [
+      5.217,
+      -18.295
+     ],
+     [
+      5.317,
+      -18.297
+     ],
+     [
+      5.326,
+      -17.938
+     ],
+     [
+      5.226,
+      -17.935
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 7",
+    "area": [
+     [
+      5.229,
+      -17.835
+     ],
+     [
+      5.329,
+      -17.838
+     ],
+     [
+      5.338,
+      -17.478
+     ],
+     [
+      5.238,
+      -17.475
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 8",
+    "area": [
+     [
+      5.241,
+      -17.375
+     ],
+     [
+      5.341,
+      -17.378
+     ],
+     [
+      5.35,
+      -17.018
+     ],
+     [
+      5.251,
+      -17.015
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south landing east slat 9",
+    "area": [
+     [
+      5.253,
+      -16.915
+     ],
+     [
+      5.353,
+      -16.918
+     ],
+     [
+      5.363,
+      -16.558
+     ],
+     [
+      5.263,
+      -16.555
+     ]
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south step 1",
+    "area": [
+     [
+      -1.046,
+      -20.579
+     ],
+     [
+      -0.247,
+      -20.601
+     ],
+     [
+      -0.154,
+      -17.102
+     ],
+     [
+      -0.953,
+      -17.081
+     ]
+    ],
+    "z": [
+     "ground",
+     2.4
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south tread 1",
+    "area": [
+     [
+      -1.146,
+      -20.577
+     ],
+     [
+      -0.247,
+      -20.601
+     ],
+     [
+      -0.154,
+      -17.102
+     ],
+     [
+      -1.053,
+      -17.078
+     ]
+    ],
+    "z": [
+     2.4,
+     2.53
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south step 2",
+    "area": [
+     [
+      -1.846,
+      -20.558
+     ],
+     [
+      -1.046,
+      -20.579
+     ],
+     [
+      -0.953,
+      -17.081
+     ],
+     [
+      -1.753,
+      -17.059
+     ]
+    ],
+    "z": [
+     "ground",
+     1.88
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south tread 2",
+    "area": [
+     [
+      -1.946,
+      -20.556
+     ],
+     [
+      -1.046,
+      -20.579
+     ],
+     [
+      -0.953,
+      -17.081
+     ],
+     [
+      -1.853,
+      -17.057
+     ]
+    ],
+    "z": [
+     1.88,
+     2.01
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south step 3",
+    "area": [
+     [
+      -2.646,
+      -20.537
+     ],
+     [
+      -1.846,
+      -20.558
+     ],
+     [
+      -1.753,
+      -17.059
+     ],
+     [
+      -2.553,
+      -17.038
+     ]
+    ],
+    "z": [
+     "ground",
+     1.36
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south tread 3",
+    "area": [
+     [
+      -2.746,
+      -20.534
+     ],
+     [
+      -1.846,
+      -20.558
+     ],
+     [
+      -1.753,
+      -17.059
+     ],
+     [
+      -2.653,
+      -17.036
+     ]
+    ],
+    "z": [
+     1.36,
+     1.49
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south step 4",
+    "area": [
+     [
+      -3.445,
+      -20.516
+     ],
+     [
+      -2.646,
+      -20.537
+     ],
+     [
+      -2.553,
+      -17.038
+     ],
+     [
+      -3.353,
+      -17.017
+     ]
+    ],
+    "z": [
+     "ground",
+     0.84
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south tread 4",
+    "area": [
+     [
+      -3.545,
+      -20.513
+     ],
+     [
+      -2.646,
+      -20.537
+     ],
+     [
+      -2.553,
+      -17.038
+     ],
+     [
+      -3.453,
+      -17.014
+     ]
+    ],
+    "z": [
+     0.84,
+     0.97
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south rail 1 post",
+    "area": [
+     [
+      -0.257,
+      -20.6
+     ],
+     [
+      0.003,
+      -20.607
+     ],
+     [
+      0.009,
+      -20.407
+     ],
+     [
+      -0.251,
+      -20.401
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south rail 2 post",
+    "area": [
+     [
+      5.022,
+      -20.741
+     ],
+     [
+      5.282,
+      -20.747
+     ],
+     [
+      5.287,
+      -20.547
+     ],
+     [
+      5.027,
+      -20.541
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south rail 3 post",
+    "area": [
+     [
+      5.124,
+      -16.892
+     ],
+     [
+      5.384,
+      -16.899
+     ],
+     [
+      5.389,
+      -16.699
+     ],
+     [
+      5.129,
+      -16.692
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south rail 4 post",
+    "area": [
+     [
+      -0.164,
+      -17.102
+     ],
+     [
+      0.096,
+      -17.109
+     ],
+     [
+      0.102,
+      -16.909
+     ],
+     [
+      -0.158,
+      -16.902
+     ]
+    ],
+    "z": [
+     3.05,
+     5.93
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail handrail",
+    "area": [
+     [
+      -0.248,
+      -20.651
+     ],
+     [
+      5.25,
+      -20.797
+     ],
+     [
+      5.258,
+      -20.497
+     ],
+     [
+      -0.24,
+      -20.351
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       6.05
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 1",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.57
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 2",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.21
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 3",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.85
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 4",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.49
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 5",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.13
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 6",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.77
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south front rail cable 7",
+    "area": [
+     [
+      -0.244,
+      -20.516
+     ],
+     [
+      5.254,
+      -20.662
+     ],
+     [
+      5.255,
+      -20.632
+     ],
+     [
+      -0.243,
+      -20.486
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.41
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail handrail",
+    "area": [
+     [
+      5.002,
+      -20.74
+     ],
+     [
+      5.302,
+      -20.748
+     ],
+     [
+      5.412,
+      -16.599
+     ],
+     [
+      5.112,
+      -16.591
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       6.05
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 1",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.57
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 2",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       5.21
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 3",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.85
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 4",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.49
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 5",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       4.13
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 6",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.77
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south east rail cable 7",
+    "area": [
+     [
+      5.137,
+      -20.744
+     ],
+     [
+      5.167,
+      -20.744
+     ],
+     [
+      5.277,
+      -16.596
+     ],
+     [
+      5.247,
+      -16.595
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       3.41
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south handrail",
+    "area": [
+     [
+      -2.647,
+      -20.587
+     ],
+     [
+      -0.128,
+      -20.654
+     ],
+     [
+      -0.12,
+      -20.354
+     ],
+     [
+      -2.639,
+      -20.287
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       5.733
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 1",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       5.253
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 2",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       4.893
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 3",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       4.533
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 4",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       4.173
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 5",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       3.813
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 6",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       3.453
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail south cable 7",
+    "area": [
+     [
+      -2.643,
+      -20.452
+     ],
+     [
+      -0.124,
+      -20.519
+     ],
+     [
+      -0.124,
+      -20.489
+     ],
+     [
+      -2.643,
+      -20.422
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       3.093
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "south stair rail south post",
+    "area": [
+     [
+      -2.626,
+      -20.538
+     ],
+     [
+      -2.366,
+      -20.544
+     ],
+     [
+      -2.36,
+      -20.345
+     ],
+     [
+      -2.62,
+      -20.338
+     ]
+    ],
+    "z": [
+     1.45,
+     4.12
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north handrail",
+    "area": [
+     [
+      -2.554,
+      -17.088
+     ],
+     [
+      -0.035,
+      -17.155
+     ],
+     [
+      -0.027,
+      -16.855
+     ],
+     [
+      -2.546,
+      -16.788
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       5.733
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 1",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       5.253
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 2",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       4.893
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 3",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       4.533
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 4",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       4.173
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 5",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       3.813
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 6",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       3.453
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "south stair rail north cable 7",
+    "area": [
+     [
+      -2.551,
+      -16.953
+     ],
+     [
+      -0.031,
+      -17.02
+     ],
+     [
+      -0.031,
+      -16.99
+     ],
+     [
+      -2.55,
+      -16.923
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7537,
+       -0.02,
+       3.093
+      ]
+     ]
+    },
+    "thick": 0.03,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "south stair rail north post",
+    "area": [
+     [
+      -2.533,
+      -17.039
+     ],
+     [
+      -2.273,
+      -17.046
+     ],
+     [
+      -2.268,
+      -16.846
+     ],
+     [
+      -2.528,
+      -16.839
+     ]
+    ],
+    "z": [
+     1.45,
+     4.12
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "south door",
+    "wall": "right",
+    "at": -16.35,
+    "box": [
+     1.4,
+     4.5,
+     3.25,
+     10.35
+    ],
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "south upper window",
+    "wall": "right",
+    "at": -16.35,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "panes": 2,
+    "post": 0.03,
+    "box": [
+     0.4,
+     5.6,
+     16.5,
+     22.1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "south lower window 1",
+    "wall": "right",
+    "at": -16.35,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     6.7,
+     9.3,
+     6.6,
+     12.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "south lower window 2",
+    "wall": "right",
+    "at": -16.35,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     10.3,
+     12.9,
+     6.6,
+     12.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "east upper window 1",
+    "wall": "back",
+    "at": 13.75,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     -11.4,
+     -8.6,
+     16.7,
+     22
+    ]
+   },
+   {
+    "type": "window",
+    "name": "east upper window 2",
+    "wall": "back",
+    "at": 13.75,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     -1.4,
+     1.4,
+     16.7,
+     22
+    ]
+   },
+   {
+    "type": "window",
+    "name": "east upper window 3",
+    "wall": "back",
+    "at": 13.75,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     8.6,
+     11.4,
+     16.7,
+     22
+    ]
+   },
+   {
+    "type": "window",
+    "name": "east lower window 1",
+    "wall": "back",
+    "at": 13.75,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     -11.4,
+     -8.6,
+     7,
+     12.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "east lower window 2",
+    "wall": "back",
+    "at": 13.75,
+    "style": "casement",
+    "turn": [
+     0,
+     0,
+     -1.52
+    ],
+    "from": "guess",
+    "box": [
+     8.6,
+     11.4,
+     7,
+     12.2
+    ]
+   }
+  ],
+  "colors": {
+   "wood": "#8a8c91",
+   "trim": "#717378",
+   "frame": "#1b1c1f",
+   "door": "#1b1c1f",
+   "roof": "#8f9194",
+   "concrete": "#a8a59b",
+   "panel": "#717378",
+   "deck": "#7d4f3a",
+   "metal": "#26272a",
+   "metal on * cable*": "#8d9093",
+   "metal on electric*": "#8f9294"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.7
+    ],
+    "color": "#a8a59b"
+   }
+  ],
+  "blank": [
+   "front A",
+   "back A",
+   "right A",
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "north upper window": [
+    0.43,
+    6.3,
+    16.54,
+    22.09
+   ],
+   "north transom": [
+    -4.69,
+    0.49,
+    11.1,
+    12.54
+   ],
+   "north bay east transom": [
+    10.46,
+    13.51,
+    11.33,
+    12.74
+   ],
+   "north bay middle transom": [
+    5.07,
+    10.05,
+    11.33,
+    12.64
+   ],
+   "north bay west transom": [
+    1.85,
+    4.62,
+    11.31,
+    12.62
+   ],
+   "north bay east window": [
+    10.39,
+    13.41,
+    6.78,
+    11.26
+   ],
+   "north bay middle window": [
+    5.12,
+    9.89,
+    6.79,
+    11.17
+   ],
+   "north bay west window": [
+    1.76,
+    4.6,
+    6.68,
+    11.18
+   ],
+   "west upper window": [
+    -14.73,
+    -9.28,
+    15.9,
+    21.6
+   ],
+   "west stair window": [
+    -3.14,
+    0.8,
+    11.86,
+    15.69
+   ],
+   "west small window": [
+    5.43,
+    8.35,
+    8.82,
+    12.69
+   ],
+   "west lower window": [
+    -13.59,
+    -11.22,
+    6.39,
+    12.14
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -10.1,
+     -16.9
+    ],
+    [
+     -10.5,
+     16.9
+    ],
+    [
+     10.4,
+     16.7
+    ],
+    [
+     10.2,
+     -17.1
+    ],
+    [
+     -10.1,
+     -16.9
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     50.4,
+     18.7
+    ],
+    [
+     119.8,
+     21.5
+    ],
+    [
+     119.7,
+     23.0
+    ],
+    [
+     123.9,
+     23.2
+    ],
+    [
+     123.9,
+     22.0
+    ],
+    [
+     125.1,
+     20.5
+    ],
+    [
+     125.8,
+     19.6
+    ],
+    [
+     127.2,
+     19.7
+    ],
+    [
+     127.5,
+     11.4
+    ],
+    [
+     125.9,
+     11.3
+    ],
+    [
+     124.7,
+     9.7
+    ],
+    [
+     127.5,
+     9.8
+    ],
+    [
+     127.9,
+     0.4
+    ],
+    [
+     125.3,
+     0.3
+    ],
+    [
+     126.6,
+     -1.0
+    ],
+    [
+     128.0,
+     -1.0
+    ],
+    [
+     128.3,
+     -9.9
+    ],
+    [
+     127.2,
+     -9.9
+    ],
+    [
+     125.4,
+     -11.9
+    ],
+    [
+     125.4,
+     -13.5
+    ],
+    [
+     121.4,
+     -13.6
+    ],
+    [
+     121.3,
+     -11.7
+    ],
+    [
+     51.7,
+     -15.4
+    ],
+    [
+     50.4,
+     18.7
+    ]
+   ],
+   [
+    [
+     -72.9,
+     14.4
+    ],
+    [
+     -55.0,
+     13.7
+    ],
+    [
+     -55.7,
+     1.4
+    ],
+    [
+     -63.5,
+     1.2
+    ],
+    [
+     -65.9,
+     -36.8
+    ],
+    [
+     -56.1,
+     -37.2
+    ],
+    [
+     -56.8,
+     -53.4
+    ],
+    [
+     -77.9,
+     -52.7
+    ],
+    [
+     -77.8,
+     -50.5
+    ],
+    [
+     -86.8,
+     -50.2
+    ],
+    [
+     -86.2,
+     -35.1
+    ],
+    [
+     -84.9,
+     -10.9
+    ],
+    [
+     -84.7,
+     0.6
+    ],
+    [
+     -82.2,
+     0.5
+    ],
+    [
+     -73.3,
+     0.3
+    ],
+    [
+     -72.9,
+     14.4
+    ]
+   ],
+   [
+    [
+     54.2,
+     98.5
+    ],
+    [
+     122.5,
+     97.0
+    ],
+    [
+     122.2,
+     82.2
+    ],
+    [
+     121.3,
+     43.4
+    ],
+    [
+     53.1,
+     44.5
+    ],
+    [
+     19.7,
+     45.1
+    ],
+    [
+     19.8,
+     49.8
+    ],
+    [
+     20.2,
+     61.9
+    ],
+    [
+     20.8,
+     80.3
+    ],
+    [
+     33.6,
+     80.1
+    ],
+    [
+     33.6,
+     79.3
+    ],
+    [
+     41.5,
+     79.2
+    ],
+    [
+     41.6,
+     85.9
+    ],
+    [
+     53.7,
+     85.7
+    ],
+    [
+     54.2,
+     98.5
+    ]
+   ],
+   [
+    [
+     3.8,
+     57.2
+    ],
+    [
+     4.6,
+     68.1
+    ],
+    [
+     12.5,
+     67.9
+    ],
+    [
+     12.2,
+     62.3
+    ],
+    [
+     20.2,
+     61.9
+    ],
+    [
+     19.8,
+     49.8
+    ],
+    [
+     4.8,
+     50.5
+    ],
+    [
+     3.5,
+     50.6
+    ],
+    [
+     3.8,
+     57.2
+    ]
+   ],
+   [
+    [
+     -18.4,
+     65.2
+    ],
+    [
+     -18.7,
+     57.2
+    ],
+    [
+     -31.2,
+     57.8
+    ],
+    [
+     -30.8,
+     65.8
+    ],
+    [
+     -18.4,
+     65.2
+    ]
+   ],
+   [
+    [
+     3.8,
+     57.2
+    ],
+    [
+     -3.9,
+     57.6
+    ],
+    [
+     -4.0,
+     55.8
+    ],
+    [
+     -7.2,
+     56.0
+    ],
+    [
+     -7.2,
+     57.0
+    ],
+    [
+     -7.1,
+     70.1
+    ],
+    [
+     4.7,
+     69.6
+    ],
+    [
+     3.8,
+     57.2
+    ]
+   ],
+   [
+    [
+     -40.7,
+     18.5
+    ],
+    [
+     -20.4,
+     18.0
+    ],
+    [
+     -21.3,
+     -16.2
+    ],
+    [
+     -41.6,
+     -15.7
+    ],
+    [
+     -40.7,
+     18.5
+    ]
+   ],
+   [
+    [
+     -11.1,
+     -37.7
+    ],
+    [
+     9.8,
+     -37.7
+    ],
+    [
+     8.2,
+     -71.2
+    ],
+    [
+     -11.7,
+     -70.9
+    ],
+    [
+     -11.1,
+     -37.7
+    ]
+   ],
+   [
+    [
+     -40.3,
+     -38.1
+    ],
+    [
+     -19.5,
+     -38.1
+    ],
+    [
+     -21.0,
+     -71.6
+    ],
+    [
+     -41.0,
+     -71.3
+    ],
+    [
+     -40.3,
+     -38.1
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -17.5,
+    22.456,
+    27
+   ],
+   "y": [
+    -27.849,
+    30.772,
+    40
+   ],
+   "hundredths": [
+    "-48 -49 -48 -45 -42 -40 -36 -31 -26 -24 -25 -28 -29 -29 -29 -27 -26 -25 -25 -26 -27 -28 -25 -20 -15 -9 -2 7 16 24 30 35 39 46 51 54 56 55 52 49",
+    "-49 -50 -50 -48 -45 -42 -39 -33 -28 -27 -28 -31 -32 -32 -32 -30 -29 -29 -28 -28 -29 -28 -26 -21 -16 -12 -5 2 10 17 25 32 38 45 51 55 57 56 53 51",
+    "-48 -49 -51 -49 -46 -43 -40 -36 -32 -31 -32 -34 -36 -36 -36 -34 -33 -34 -33 -31 -30 -28 -25 -20 -16 -12 -7 -1 6 14 23 32 38 45 52 57 59 58 55 54",
+    "-44 -45 -47 -47 -44 -42 -39 -36 -34 -34 -35 -35 -36 -37 -38 -37 -37 -38 -37 -35 -32 -28 -22 -17 -12 -8 -3 3 10 18 26 34 40 47 53 58 60 59 56 55",
+    "-39 -41 -43 -43 -40 -38 -36 -34 -34 -36 -35 -34 -34 -35 -37 -38 -39 -40 -40 -38 -34 -27 -21 -15 -10 -4 2 8 15 21 28 35 42 48 53 58 59 58 56 54",
+    "-36 -38 -39 -38 -36 -35 -34 -33 -33 -34 -33 -30 -31 -33 -36 -38 -38 -39 -39 -37 -34 -28 -22 -16 -11 -6 1 9 16 22 28 35 42 48 53 56 57 57 55 53",
+    "-31 -34 -35 -34 -32 -31 -30 -29 -30 -29 -27 -26 -28 -32 -35 -36 -35 -34 -33 -32 -31 -28 -24 -19 -15 -11 -4 5 14 21 27 34 41 47 51 54 55 55 53 51",
+    "-24 -28 -30 -29 -28 -27 -26 -25 -25 -24 -24 -25 -30 -34 -36 -35 -32 -29 -28 -28 -29 -28 -26 -22 -19 -15 -10 0 10 19 25 32 38 45 49 51 53 52 51 49",
+    "-18 -21 -24 -24 -24 -24 -24 -23 -23 -23 -25 -28 -33 -36 -36 -33 -29 -26 -26 -28 -29 -28 -26 -23 -20 -16 -11 -3 6 15 23 28 35 41 46 50 51 51 50 49",
+    "-15 -18 -20 -19 -20 -22 -24 -24 -24 -25 -28 -32 -36 -37 -35 -31 -27 -24 -25 -28 -29 -28 -25 -21 -18 -14 -9 -3 5 13 21 26 32 38 44 48 50 50 50 48",
+    "-14 -17 -18 -16 -17 -21 -25 -26 -27 -29 -32 -36 -38 -37 -33 -28 -24 -23 -25 -28 -30 -28 -24 -19 -16 -12 -6 0 6 14 21 26 30 36 42 48 50 50 49 47",
+    "-11 -15 -16 -15 -16 -21 -26 -28 -30 -32 -35 -38 -38 -36 -31 -26 -22 -21 -24 -29 -30 -28 -22 -17 -14 -9 -4 2 8 15 22 27 31 36 42 47 49 49 47 45",
+    "-7 -13 -15 -14 -16 -21 -27 -30 -32 -35 -37 -38 -39 -35 -28 -23 -20 -20 -24 -29 -30 -27 -21 -15 -11 -7 -2 4 11 17 23 29 33 37 41 45 47 48 46 44",
+    "-7 -13 -15 -14 -16 -22 -28 -32 -35 -37 -38 -39 -39 -34 -26 -20 -18 -19 -24 -30 -31 -26 -19 -13 -9 -5 0 7 13 19 26 32 36 40 42 44 46 46 46 45",
+    "-9 -14 -16 -15 -16 -21 -28 -33 -36 -38 -39 -39 -39 -33 -24 -18 -16 -18 -25 -30 -31 -26 -18 -11 -7 -3 3 9 15 22 29 35 40 43 44 44 45 46 46 45",
+    "-12 -16 -17 -16 -16 -20 -26 -32 -36 -38 -39 -40 -38 -32 -22 -15 -14 -18 -25 -31 -31 -25 -16 -9 -5 -1 5 11 18 25 33 40 45 48 47 45 44 45 45 44",
+    "-13 -16 -17 -16 -16 -18 -22 -28 -34 -38 -39 -40 -37 -30 -19 -13 -13 -18 -25 -31 -30 -24 -15 -8 -3 1 7 13 21 29 38 45 50 52 49 45 43 43 42 41",
+    "-13 -15 -16 -16 -16 -17 -19 -24 -31 -36 -39 -39 -36 -27 -16 -10 -11 -17 -26 -31 -30 -23 -14 -6 -1 4 9 16 25 35 43 48 51 53 49 44 41 41 40 39",
+    "-13 -14 -15 -15 -16 -17 -18 -20 -25 -32 -37 -39 -35 -24 -13 -8 -10 -17 -26 -31 -29 -21 -12 -4 1 6 12 20 30 40 46 47 48 49 46 43 42 41 41 39",
+    "-13 -14 -13 -13 -15 -16 -15 -15 -19 -26 -32 -36 -32 -21 -10 -7 -10 -18 -27 -31 -28 -20 -11 -3 3 8 14 23 33 42 46 44 43 43 44 43 43 42 42 40",
+    "-13 -12 -12 -12 -12 -12 -10 -9 -12 -18 -24 -28 -27 -18 -9 -7 -11 -19 -27 -30 -25 -17 -9 -2 4 8 15 23 32 39 42 40 38 39 41 43 43 43 42 41",
+    "-10 -9 -9 -9 -9 -8 -6 -5 -6 -10 -15 -18 -19 -15 -11 -9 -12 -18 -23 -24 -19 -12 -7 -2 2 6 12 19 25 31 34 35 36 37 39 42 43 43 41 40",
+    "-7 -6 -5 -5 -5 -5 -3 -3 -4 -7 -10 -11 -12 -12 -10 -9 -10 -11 -14 -14 -11 -8 -6 -4 0 3 8 13 18 23 27 31 35 37 39 42 43 42 40 38",
+    "-5 -3 -2 -2 -2 -1 0 -1 -3 -5 -7 -8 -8 -7 -6 -5 -5 -4 -5 -6 -6 -5 -4 -2 1 4 8 13 17 21 26 31 35 38 40 41 41 40 38 37",
+    "-4 -2 0 1 1 2 3 3 1 -1 -2 -3 -3 -2 0 3 5 6 5 3 2 3 6 9 11 12 14 18 21 24 27 31 35 38 40 39 38 36 35 35",
+    "-7 -4 -1 0 1 3 5 5 5 4 2 1 2 4 8 13 18 19 16 13 13 18 25 31 32 30 29 30 30 30 31 33 36 39 40 39 36 33 32 32",
+    "-10 -7 -5 -3 -1 1 3 5 6 6 3 2 5 9 14 20 25 26 23 21 23 31 42 52 54 48 44 42 40 38 36 36 38 42 43 41 36 32 30 31"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -6.91,
+   -20.85,
+   -2.01,
+   15.46,
+   23.77,
+   24.7
+  ],
+  "sqft": {
+   "concrete": 79.0,
+   "deck": 198.9,
+   "door": 101.0,
+   "frame": 263.0,
+   "glass": 626.7,
+   "metal": 35.0,
+   "metal on * cable*": 26.8,
+   "metal on electric*": 9.3,
+   "panel": 108.7,
+   "roof": 1422.0,
+   "trim": 4063.9,
+   "wood": 3876.5,
+   "wood on A 1": 1708.2
+  }
+ }
+}

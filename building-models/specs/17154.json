@@ -1,0 +1,969 @@
+{
+ "address": "182 Charles St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17154,
+ "lot": "27-16",
+ "building_id": "999-5037",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768774.821480504,
+   2959266.278821597
+  ],
+  "x_axis_deg": -103.1034600022779,
+  "z0_navd88_ft": 10.006541666666516
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1559.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:37:51 GMT",
+    "sha256": "328246fd0504f08a1a85432356cdde48f2b9e724512f7b405b44d88bd5eea204"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1559.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:43:10 GMT",
+    "sha256": "5992aa3a9e6d0edd2357993975e9bf14b51db2ba52ed5e110186ea0a8251f869"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/1560.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:36:26 GMT",
+    "sha256": "affc00155914396b7680dc46d922181e36f25ce8f7a87184110ab612d963d83d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1559",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2057"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bb1fac46ed71443ae7473f8589ac377afe6becf1",
+   "local_edits": false,
+   "fingerprint": "ea180ae61f02"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 273,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 273,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": 0.07,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 13
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match photo-1"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.8913737410935904,
+    -1.3416268874436876,
+    1.6438612022641073,
+    -129.9797078686722,
+    10.492643896143418,
+    2.8274117668404175,
+    813.0037151002037
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 1.6991700447599318,
+   "renamed": {},
+   "eye_ft": 2.6
+  },
+  "photo-0": {
+   "cam": [
+    0.7543538142816029,
+    -1.193108289953699,
+    1.637676162261376,
+    -111.43386268983814,
+    -0.7517417909551898,
+    4.075049015267875,
+    1164.459334395827
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 0.53545235345915,
+   "renamed": {},
+   "eye_ft": 3.8
+  }
+ },
+ "spec": {
+  "title": "182 Charles St",
+  "notes": [
+   "Photo-1 is stamped 29 November 2018. The date of photo-0 is unknown; the server date is 25 May 2019.",
+   "The row is the low flat-roofed garage at the end of the driveway, not the three-story house at 180-182 in front of it.",
+   "Too few garage corners show to place a camera alone. The cameras are tied to the roof corners of the house in front, at positions taken from the City outline and the 2021 laser. Photo-1 is also tied to two door corners measured in photo-0, and to the foot of the white wall.",
+   "Photo-2 shows the same garage past the side of number 172: a gray roof edge, a stained band, then white boards. It was used to understand the front, not measured.",
+   "The front wall is drawn square at x -9.85. The City outline there slants by about 0.7 ft.",
+   "The double door is drawn upright as two leaves. Each leaf is measured in photo-0 from its top left corner to its bottom right corner, because the doors lean in that picture. The center seam agrees with photo-1 within about 0.2 ft."
+  ],
+  "unresolved": [
+   "The gate's outline score for photo-1 is low (about 0.45, chance is 0.5). Ivy, a fence and the house's rear stair cover both ends of the garage there, so the score measures those. The roof edge, the band, the white wall, the doors and the window line up in compare.png. A photo from the driveway would settle the two ends.",
+   "The brown wall at each side of the white front is read as brick, under ivy at the left and mostly behind the stair at the right. The side and back walls were not seen: their brick and lack of openings are guesses. The big neighboring building stands against the back.",
+   "The white front could sit up to about 1 ft farther left or right.",
+   "The white boards are vertical and are drawn as a plain wall. The small dark red object left of the window is drawn as a plain block; it could be a bell or a sign.",
+   "The laser shows a flat, gently sloping surface at 6.8 to 7.9 ft past the right side, about x -12.7 to -5.5 and y -17 to -10. One plane fits 28 returns there within 0.1 ft, so it is probably a lean-to or shed roof, not a fence or plants. It is outside the City outline and hidden in all the photos, so it is not modeled. A photo of the right side would settle what it is.",
+   "No other way in or out than the front doors is known."
+  ],
+  "corners": {
+   "A.fl": [
+    -9.7,
+    11.1,
+    9.6
+   ],
+   "A.fr": [
+    -9.7,
+    -8.9,
+    9.6
+   ],
+   "A.bl": [
+    8.3,
+    11.1,
+    8.3
+   ],
+   "A.br": [
+    8.3,
+    -8.9,
+    8.3
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      288,
+      328,
+      -53.7,
+      -0.7,
+      21.6
+     ],
+     [
+      442,
+      181,
+      -90.6,
+      -2.9,
+      21.6
+     ],
+     [
+      634,
+      89,
+      -89.8,
+      -15.7,
+      31.1
+     ],
+     [
+      788,
+      270,
+      -89.0,
+      -28.6,
+      21.2
+     ],
+     [
+      158,
+      494,
+      -10,
+      7.75,
+      7.05
+     ],
+     [
+      204,
+      495,
+      -10,
+      2.0,
+      6.9
+     ],
+     [
+      268,
+      547,
+      -10,
+      -7.0,
+      0.35
+     ]
+    ],
+    "edges": [],
+    "align": false
+   },
+   "photo-0": {
+    "marks": [
+     [
+      341,
+      652,
+      -53.7,
+      -0.7,
+      21.6
+     ],
+     [
+      495,
+      156,
+      -90.6,
+      -2.9,
+      21.6
+     ],
+     [
+      964,
+      4,
+      -89.8,
+      -15.7,
+      31.1
+     ],
+     [
+      1354,
+      388,
+      -89.0,
+      -28.6,
+      21.2
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -9.85,
+      10.9
+     ],
+     [
+      -9.85,
+      -9.0
+     ],
+     [
+      9.9,
+      -13.4
+     ],
+     [
+      8.3,
+      12.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.073,
+       -0.002,
+       8.87
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "gable roof, mean miss 0.08 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "infill",
+    "area": [
+     -10.0,
+     -9.0,
+     -7.0,
+     8.6
+    ],
+    "top": 8.2,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front lintel",
+    "area": [
+     -9.95,
+     -9.6,
+     -7.0,
+     8.6
+    ],
+    "z": [
+     8.2,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge",
+    "area": [
+     -10.1,
+     -9.6,
+     -9.0,
+     10.9
+    ],
+    "z": [
+     9.2,
+     9.62
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall lamp",
+    "area": [
+     -10.45,
+     -9.95,
+     -3.95,
+     -3.4
+    ],
+    "z": [
+     7.0,
+     7.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door handle left",
+    "area": [
+     -10.18,
+     -9.5,
+     5.0,
+     5.1
+    ],
+    "z": [
+     2.75,
+     3.45
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door handle right",
+    "area": [
+     -10.18,
+     -9.5,
+     4.2,
+     4.3
+    ],
+    "z": [
+     2.75,
+     3.45
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door left",
+    "wall": "front",
+    "at": -10.0,
+    "glass": false,
+    "trim": "none",
+    "from": "photo",
+    "snap": false,
+    "px": [
+     "photo-0",
+     187,
+     1005.3,
+     222,
+     1104
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front door right",
+    "wall": "front",
+    "at": -10.0,
+    "glass": false,
+    "trim": "none",
+    "from": "photo",
+    "snap": false,
+    "px": [
+     "photo-0",
+     233,
+     1004,
+     262,
+     1102
+    ]
+   },
+   {
+    "type": "block",
+    "name": "door seam",
+    "area": [
+     -9.83,
+     -9.6,
+     4.63,
+     4.69
+    ],
+    "z": [
+     0.4,
+     6.91
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall bell",
+    "area": [
+     -10.12,
+     -9.95,
+     -2.6,
+     -2.3
+    ],
+    "z": [
+     5.4,
+     5.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#6b5148",
+   "wood": "#e4e3df",
+   "trim": "#e6e5e1",
+   "door": "#dfded9",
+   "frame": "#2e2f31",
+   "concrete": "#a3957f",
+   "roof": "#6c6e70",
+   "panel": "#56606a",
+   "metal": "#3a3b3d",
+   "metal on door seam": "#6a6b6b",
+   "metal on wall bell": "#5a3034"
+  },
+  "openings": [
+   {
+    "on": "front infill",
+    "px": [
+     [
+      240,
+      497,
+      265,
+      522
+     ]
+    ],
+    "style": "casement",
+    "snap": false,
+    "door": []
+   }
+  ],
+  "blank": [
+   "front A",
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "front door left": [
+    4.66,
+    7.74,
+    0.01,
+    6.94
+   ],
+   "front door right": [
+    1.99,
+    4.66,
+    -0.03,
+    6.91
+   ],
+   "front infill window 1": [
+    -6.32,
+    -2.67,
+    3.77,
+    7.1
+   ]
+  },
+  "footprint": [
+   [
+    [
+     8.3,
+     12.0
+    ],
+    [
+     9.9,
+     -13.4
+    ],
+    [
+     -9.5,
+     -9.1
+    ],
+    [
+     -10.2,
+     9.7
+    ],
+    [
+     -10.2,
+     10.9
+    ],
+    [
+     8.3,
+     12.0
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -24.3,
+     37.9
+    ],
+    [
+     -18.7,
+     38.3
+    ],
+    [
+     -17.1,
+     14.9
+    ],
+    [
+     -72.5,
+     11.0
+    ],
+    [
+     -74.4,
+     34.4
+    ],
+    [
+     -71.2,
+     34.6
+    ],
+    [
+     -69.0,
+     34.8
+    ],
+    [
+     -55.0,
+     35.8
+    ],
+    [
+     -36.3,
+     37.1
+    ],
+    [
+     -24.3,
+     37.9
+    ]
+   ],
+   [
+    [
+     -89.3,
+     -2.9
+    ],
+    [
+     -54.3,
+     -0.8
+    ],
+    [
+     -54.2,
+     -2.4
+    ],
+    [
+     -51.6,
+     -2.3
+    ],
+    [
+     -51.3,
+     -7.1
+    ],
+    [
+     -51.0,
+     -12.4
+    ],
+    [
+     -53.9,
+     -12.6
+    ],
+    [
+     -53.3,
+     -22.6
+    ],
+    [
+     -53.1,
+     -26.2
+    ],
+    [
+     -87.9,
+     -28.4
+    ],
+    [
+     -88.7,
+     -28.5
+    ],
+    [
+     -90.2,
+     -5.4
+    ],
+    [
+     -90.3,
+     -3.0
+    ],
+    [
+     -89.3,
+     -2.9
+    ]
+   ],
+   [
+    [
+     9.9,
+     -13.4
+    ],
+    [
+     8.3,
+     12.0
+    ],
+    [
+     2.1,
+     108.2
+    ],
+    [
+     -1.2,
+     158.8
+    ],
+    [
+     -3.4,
+     192.2
+    ],
+    [
+     36.1,
+     194.7
+    ],
+    [
+     34.5,
+     219.6
+    ],
+    [
+     29.4,
+     219.3
+    ],
+    [
+     19.3,
+     218.6
+    ],
+    [
+     10.4,
+     226.4
+    ],
+    [
+     8.5,
+     255.7
+    ],
+    [
+     -7.7,
+     254.7
+    ],
+    [
+     -11.3,
+     310.3
+    ],
+    [
+     17.2,
+     312.1
+    ],
+    [
+     89.0,
+     316.8
+    ],
+    [
+     111.2,
+     -45.5
+    ],
+    [
+     46.7,
+     -49.4
+    ],
+    [
+     16.0,
+     -52.1
+    ],
+    [
+     12.2,
+     -52.3
+    ],
+    [
+     10.9,
+     -28.7
+    ],
+    [
+     9.9,
+     -13.4
+    ]
+   ],
+   [
+    [
+     -6.0,
+     57.3
+    ],
+    [
+     4.0,
+     57.8
+    ],
+    [
+     4.5,
+     49.6
+    ],
+    [
+     -5.6,
+     49.1
+    ],
+    [
+     -6.0,
+     57.3
+    ]
+   ],
+   [
+    [
+     16.0,
+     -52.1
+    ],
+    [
+     46.7,
+     -49.4
+    ],
+    [
+     111.2,
+     -45.5
+    ],
+    [
+     112.2,
+     -45.4
+    ],
+    [
+     119.2,
+     -162.6
+    ],
+    [
+     54.3,
+     -166.8
+    ],
+    [
+     48.8,
+     -81.9
+    ],
+    [
+     37.9,
+     -82.5
+    ],
+    [
+     38.3,
+     -88.6
+    ],
+    [
+     37.3,
+     -88.6
+    ],
+    [
+     41.0,
+     -145.5
+    ],
+    [
+     19.1,
+     -147.0
+    ],
+    [
+     17.6,
+     -147.0
+    ],
+    [
+     15.2,
+     -109.2
+    ],
+    [
+     12.2,
+     -52.3
+    ],
+    [
+     16.0,
+     -52.1
+    ]
+   ],
+   [
+    [
+     10.9,
+     -28.7
+    ],
+    [
+     15.2,
+     -109.2
+    ],
+    [
+     13.1,
+     -109.3
+    ],
+    [
+     -3.7,
+     -110.4
+    ],
+    [
+     -6.3,
+     -110.9
+    ],
+    [
+     -45.9,
+     -113.5
+    ],
+    [
+     -83.1,
+     -115.6
+    ],
+    [
+     -84.1,
+     -115.6
+    ],
+    [
+     -89.3,
+     -35.2
+    ],
+    [
+     -87.5,
+     -35.1
+    ],
+    [
+     10.9,
+     -28.7
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -17.45,
+    16.9,
+    23
+   ],
+   "y": [
+    -20.4,
+    19.0,
+    27
+   ],
+   "hundredths": [
+    "89 89 87 86 87 87 78 58 40 32 30 29 28 27 26 26 26 24 23 19 2 -32 -64 -79 -85 -89 -91",
+    "90 89 89 90 93 93 83 62 43 34 32 31 29 28 28 30 30 30 28 23 3 -33 -66 -82 -87 -90 -92",
+    "92 92 92 96 100 100 89 67 46 38 36 35 32 31 31 34 36 37 35 27 4 -34 -69 -86 -91 -93 -94",
+    "95 96 99 105 110 108 95 73 52 42 39 38 35 33 33 35 38 39 38 28 2 -37 -72 -90 -95 -97 -97",
+    "102 104 110 119 124 123 110 88 65 51 46 42 36 32 31 31 32 33 31 21 -3 -40 -76 -94 -99 -101 -102",
+    "113 117 125 135 142 142 132 111 86 68 58 48 38 29 24 21 20 20 18 10 -11 -46 -80 -98 -103 -105 -105",
+    "128 132 141 150 158 159 151 130 105 85 69 54 40 27 18 12 8 6 4 -3 -20 -50 -83 -102 -107 -108 -108",
+    "138 143 151 158 165 167 158 138 114 92 73 56 41 28 17 7 -1 -6 -9 -14 -26 -52 -84 -104 -110 -110 -110",
+    "143 147 154 159 164 165 156 136 112 91 72 57 44 31 18 6 -4 -13 -20 -25 -33 -54 -83 -104 -111 -112 -112",
+    "145 147 151 155 159 158 148 129 107 88 73 59 47 34 21 8 -4 -15 -25 -33 -41 -58 -83 -102 -111 -114 -115",
+    "147 147 148 150 151 150 140 122 104 89 75 62 50 37 24 11 -1 -14 -26 -36 -46 -62 -84 -101 -111 -115 -117",
+    "149 148 148 147 147 144 135 121 106 92 79 66 53 40 28 15 2 -11 -23 -36 -48 -65 -86 -103 -113 -117 -119",
+    "152 151 149 148 148 146 139 126 113 99 86 72 59 46 33 20 7 -7 -19 -32 -46 -64 -87 -105 -115 -119 -120",
+    "156 154 151 151 153 153 148 136 123 109 95 82 68 54 41 27 14 0 -13 -26 -41 -59 -83 -103 -114 -118 -119",
+    "166 163 159 157 160 162 156 145 132 119 105 91 77 63 49 35 21 8 -6 -20 -34 -52 -76 -97 -109 -114 -115",
+    "187 181 174 169 168 166 159 149 137 125 112 99 85 69 51 35 21 9 -4 -17 -31 -47 -68 -88 -101 -105 -106",
+    "204 195 186 179 175 169 162 154 147 138 129 120 106 80 42 16 3 -6 -15 -25 -36 -48 -62 -78 -90 -95 -95",
+    "200 190 184 181 178 174 170 167 166 164 161 156 143 99 30 -15 -28 -33 -38 -43 -48 -54 -61 -71 -83 -89 -90",
+    "184 179 179 180 179 178 176 176 177 179 180 179 167 112 22 -34 -48 -51 -53 -55 -56 -58 -61 -68 -80 -87 -89",
+    "180 178 179 180 180 179 178 177 178 180 182 182 168 109 15 -42 -55 -57 -58 -58 -59 -59 -61 -68 -80 -87 -88",
+    "200 189 182 180 180 179 178 177 178 178 179 176 152 83 -2 -48 -58 -59 -59 -59 -59 -59 -61 -68 -80 -87 -88",
+    "234 205 185 181 180 180 179 178 177 177 177 168 125 42 -27 -54 -59 -59 -59 -59 -59 -59 -61 -68 -80 -87 -88",
+    "255 215 187 181 180 180 179 178 177 177 176 164 110 18 -41 -57 -59 -59 -59 -59 -59 -59 -61 -68 -80 -87 -88"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -10.45,
+   -13.4,
+   -2.7,
+   9.9,
+   12.0,
+   9.62
+  ],
+  "sqft": {
+   "brick": 1792.8,
+   "concrete": 42.8,
+   "door": 88.4,
+   "frame": 8.2,
+   "glass": 17.1,
+   "metal": 4.7,
+   "metal on door seam": 3.8,
+   "metal on wall bell": 0.6,
+   "panel": 37.0,
+   "roof": 900.0,
+   "trim": 13.8,
+   "wood": 407.1
+  }
+ }
+}

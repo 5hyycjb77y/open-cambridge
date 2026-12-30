@@ -1,0 +1,1473 @@
+{
+ "address": "43 New St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17501,
+ "lot": "273-2",
+ "building_id": "98-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753114.7253551908,
+   2966590.26413917
+  ],
+  "x_axis_deg": 173.4567661925355,
+  "z0_navd88_ft": 8.234891666666638
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/21869.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:40:56 GMT",
+    "sha256": "6bd80a9342c76defa1f86ed0d52176eeffe29462dde0eff335622117a36d07f0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21869",
+    "exterior": [
+     [
+      "Style",
+      "STORAGE-WHSE"
+     ],
+     [
+      "Occupancy",
+      "RETAIL-STORE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2223"
+     ],
+     [
+      "Year Built",
+      "1965"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 450,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.958,
+   "over_3ft": 0.018,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 450,
+   "covered": 1.0,
+   "median_ft": 6.39,
+   "bias_ft": 6.39,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 465,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 50,
+   "guess": 6
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9353889181763907,
+    -1.4623246163430967,
+    1.592947547907101,
+    -42.42842353745572,
+    24.287647376922152,
+    5.801214348736043,
+    1394.799951506877
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.142907484764958,
+   "renamed": {},
+   "eye_ft": 6.0,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.809,
+    "outline_after": 0.814,
+    "wire_before": 0.739,
+    "wire_after": 0.754
+   }
+  }
+ },
+ "spec": {
+  "title": "43 New St",
+  "notes": [
+   "Photo 0 is undated; the server date is May 25, 2019, and the laser is from spring 2021.",
+   "The roof sign, the gap between the two roofs and the mast on the back slope are in the same place in the photo and the laser.",
+   "The farthest red section with a door and more display flues is the separate outline to the west, so the model stops before it.",
+   "The unlettered panels are signs. Their lettering and pictures are left out."
+  ],
+  "unresolved": [
+   "The north and west walls are not in the photo. North wall windows are guesses, and the west wall is close to the next building. A photo from the north would settle them.",
+   "The photo cuts off the front wall north of its middle, so the widths of the second front window and the front sign are guesses, as is anything farther north.",
+   "The door by the brick landing stood open in the photo. It is drawn closed, and its solid leaf is read from its dark edge.",
+   "A tall dark tapered shape stands on the brick landing in front of the door and hides part of the door's right edge and foot, and part of the window beside it. It may be a separate object, or the open leaf and its shadow. It is not modeled, and the hidden door edges are estimates.",
+   "The firewood, dumpster, door lamps, roof sign braces, weathervane by the west end and small overhead wires are not modeled.",
+   "The roof sign hides the north slope stack in the photo. It rests on only four laser returns, 18.6 to 18.9 ft high, spread over about 1.4 by 1.6 ft and classed as high vegetation. Its size and use are guesses, and it may not be a stack.",
+   "The brick landing and its step sit about 0.2 ft high so that they show above the laser ground.",
+   "The narrow link between the two roofs is hidden in the photo. Its roof comes from the laser, and its south wall position is a guess.",
+   "The laser has a surface about 1 ft high along the wall just east of the brick landing. The photo shows stacked firewood there."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.6,
+    6.7,
+    10.3
+   ],
+   "A.fr": [
+    -25.6,
+    -6.3,
+    9.7
+   ],
+   "A.bl": [
+    5.9,
+    6.7,
+    10.3
+   ],
+   "A.br": [
+    5.9,
+    -6.3,
+    9.7
+   ],
+   "A.r0": [
+    -25.6,
+    0.4,
+    16.5
+   ],
+   "A.r1": [
+    5.9,
+    0.4,
+    16.5
+   ],
+   "B.fl": [
+    5.9,
+    6.7,
+    9.8
+   ],
+   "B.fr": [
+    5.9,
+    -6.3,
+    8.8
+   ],
+   "B.bl": [
+    26.9,
+    6.7,
+    9.8
+   ],
+   "B.br": [
+    26.9,
+    -6.3,
+    8.8
+   ],
+   "B.r0": [
+    5.9,
+    0.7,
+    15.4
+   ],
+   "B.r1": [
+    26.9,
+    0.7,
+    15.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1305,
+      480,
+      -26.1,
+      7.4,
+      9.5
+     ],
+     [
+      1579,
+      124,
+      -26.1,
+      0.45,
+      16.7
+     ],
+     [
+      654,
+      592,
+      4.4,
+      7.4,
+      9.5
+     ],
+     [
+      1210,
+      181,
+      -20.5,
+      4.4,
+      16.9
+     ],
+     [
+      794,
+      372,
+      -0.8,
+      4.4,
+      16.9
+     ],
+     [
+      1323,
+      1068,
+      -25.5,
+      6.5,
+      0.1
+     ],
+     [
+      511,
+      795,
+      26.6,
+      6.5,
+      1.0
+     ]
+    ],
+    "edges": [
+     [
+      1323,
+      517,
+      1322,
+      993,
+      -25.5,
+      6.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -25.5,
+     4.5,
+     -6.4,
+     6.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       1.037,
+       16.23
+      ],
+      [
+       0.0,
+       -1.037,
+       17.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.1,
+     0.9,
+     0.7
+    ],
+    "note": "gable roof, mean miss 0.22 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7.3,
+     26.6,
+     -5.9,
+     6.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.961,
+       14.83
+      ],
+      [
+       0.0,
+       -0.961,
+       16.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.4,
+     0.9,
+     0.7
+    ],
+    "note": "gable roof, mean miss 0.15 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "link",
+    "area": [
+     4.4,
+     7.4,
+     -5.8,
+     5.6
+    ],
+    "top": {
+     "gable": "x",
+     "at": 0,
+     "z": 13.2,
+     "slope": 1.0
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     1.2,
+     0.4
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front window 1",
+    "wall": "front",
+    "at": -25.5,
+    "box": [
+     1.9,
+     4.65,
+     4.6,
+     8.5
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window 2",
+    "wall": "front",
+    "at": -25.5,
+    "box": [
+     -2.0,
+     0.5,
+     6.45,
+     8.42
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable octagon window",
+    "wall": "front",
+    "at": -25.5,
+    "box": [
+     -0.9,
+     1.2,
+     11.8,
+     14.15
+    ],
+    "style": "octagonal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable octagon muntin 1",
+    "area": [
+     -25.48,
+     -25.42,
+     -0.17,
+     -0.12
+    ],
+    "z": [
+     11.96,
+     14.0
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable octagon muntin 2",
+    "area": [
+     -25.48,
+     -25.42,
+     0.42,
+     0.47
+    ],
+    "z": [
+     11.96,
+     14.0
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable octagon muntin 3",
+    "area": [
+     -25.48,
+     -25.42,
+     -0.75,
+     1.05
+    ],
+    "z": [
+     12.61,
+     12.66
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable octagon muntin 4",
+    "area": [
+     -25.48,
+     -25.42,
+     -0.75,
+     1.05
+    ],
+    "z": [
+     13.3,
+     13.35
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front air conditioner",
+    "area": [
+     -27.0,
+     -25.4,
+     1.65,
+     3.66
+    ],
+    "z": [
+     9.68,
+     11.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front sign",
+    "area": [
+     -25.7,
+     -25.45,
+     -3.2,
+     1.1
+    ],
+    "z": [
+     8.93,
+     11.93
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window air conditioner",
+    "area": [
+     -7.24,
+     -5.4,
+     6.0,
+     8.17
+    ],
+    "z": [
+     4.85,
+     6.28
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall vent",
+    "area": [
+     -13.85,
+     -12.5,
+     6.4,
+     7.38
+    ],
+    "z": [
+     4.92,
+     5.88
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof sign",
+    "area": [
+     -20.4,
+     -0.1,
+     3.95,
+     4.25
+    ],
+    "z": [
+     13.6,
+     16.95
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall sign",
+    "area": [
+     13.2,
+     21.4,
+     6.4,
+     6.65
+    ],
+    "z": [
+     4.92,
+     8.88
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall banner",
+    "area": [
+     8.4,
+     10.15,
+     6.4,
+     6.6
+    ],
+    "z": [
+     2.5,
+     8.25
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck",
+    "area": [
+     -1.0,
+     21,
+     5.5,
+     9.7
+    ],
+    "z": [
+     "ground",
+     2.5
+    ],
+    "material": "deck",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       -0.022,
+       0,
+       1.68
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "deck step",
+    "area": [
+     -2.3,
+     15.5,
+     9.6,
+     11.0
+    ],
+    "z": [
+     "ground",
+     2.5
+    ],
+    "material": "stone",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0.008,
+       0,
+       1.08
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "roof sign leg 1",
+    "area": [
+     -20.23,
+     -19.970000000000002,
+     3.75,
+     4.15
+    ],
+    "z": [
+     12.6,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof sign leg 2",
+    "area": [
+     -15.430000000000001,
+     -15.17,
+     3.75,
+     4.15
+    ],
+    "z": [
+     12.6,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof sign leg 3",
+    "area": [
+     -10.33,
+     -10.069999999999999,
+     3.75,
+     4.15
+    ],
+    "z": [
+     12.6,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof sign leg 4",
+    "area": [
+     -5.33,
+     -5.07,
+     3.75,
+     4.15
+    ],
+    "z": [
+     12.6,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof sign leg 5",
+    "area": [
+     -0.78,
+     -0.52,
+     3.75,
+     4.15
+    ],
+    "z": [
+     12.6,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof floodlight 1",
+    "area": [
+     -15.35,
+     -14.9,
+     6.3,
+     6.7
+    ],
+    "z": [
+     10.2,
+     11.55
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof floodlight 2",
+    "area": [
+     -5.5,
+     -5.05,
+     6.3,
+     6.7
+    ],
+    "z": [
+     10.2,
+     11.55
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 1",
+    "at": [
+     [
+      20.56,
+      5.64
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     10.179960000000001,
+     13.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 1 cap",
+    "at": [
+     [
+      20.56,
+      5.64
+     ]
+    ],
+    "d": 0.7,
+    "z": [
+     13.25,
+     14.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 2",
+    "at": [
+     [
+      18.4,
+      5.62
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     10.19918,
+     15.200000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 2 cap",
+    "at": [
+     [
+      18.4,
+      5.62
+     ]
+    ],
+    "d": 0.95,
+    "z": [
+     15.05,
+     15.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 3",
+    "at": [
+     [
+      15.3,
+      5.9
+     ]
+    ],
+    "d": 0.55,
+    "z": [
+     9.9301,
+     13.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 3 cap",
+    "at": [
+     [
+      15.3,
+      5.9
+     ]
+    ],
+    "d": 0.8,
+    "z": [
+     13.25,
+     14.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 4",
+    "at": [
+     [
+      12.4,
+      6.0
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     9.834,
+     13.5
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 4 cap",
+    "at": [
+     [
+      12.4,
+      6.0
+     ]
+    ],
+    "d": 0.7,
+    "z": [
+     13.35,
+     14.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 5",
+    "at": [
+     [
+      11.17,
+      6.02
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     9.814779999999999,
+     13.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 5 cap",
+    "at": [
+     [
+      11.17,
+      6.02
+     ]
+    ],
+    "d": 0.85,
+    "z": [
+     13.25,
+     14.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 6",
+    "at": [
+     [
+      8.1,
+      6.3
+     ]
+    ],
+    "d": 0.55,
+    "z": [
+     9.5457,
+     13.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "display flue 6 cap",
+    "at": [
+     [
+      8.1,
+      6.3
+     ]
+    ],
+    "d": 0.95,
+    "z": [
+     13.45,
+     14.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "service mast",
+    "at": [
+     [
+      16,
+      -2.95
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     11.7,
+     20.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "north slope stack",
+    "at": [
+     [
+      0.1,
+      -3.8
+     ]
+    ],
+    "d": 1.0,
+    "z": [
+     12.0,
+     18.85
+    ],
+    "material": "metal",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#782a27",
+   "trim": "#6e2522",
+   "frame": "#b9b2a6",
+   "door": "#4a1c1b",
+   "roof": "#a89069",
+   "panel on front sign": "#d8d8d6",
+   "metal on wall vent": "#26262a",
+   "panel on roof sign": "#e4e3df",
+   "panel on wall sign": "#deddd8",
+   "panel on wall banner": "#dfb878",
+   "deck on deck": "#7d4438",
+   "stone on deck step": "#8f8d84",
+   "metal on roof sign leg 1": "#4b4843",
+   "metal on roof sign leg 2": "#4b4843",
+   "metal on roof sign leg 3": "#4b4843",
+   "metal on roof sign leg 4": "#4b4843",
+   "metal on roof sign leg 5": "#4b4843",
+   "metal on roof floodlight 1": "#8d8c88",
+   "metal on roof floodlight 2": "#8d8c88",
+   "metal on display flue 1": "#1f1f22",
+   "metal on display flue 1 cap": "#1f1f22",
+   "metal on display flue 2": "#1f1f22",
+   "metal on display flue 2 cap": "#1f1f22",
+   "metal on display flue 3": "#1f1f22",
+   "metal on display flue 3 cap": "#1f1f22",
+   "metal on display flue 4": "#1f1f22",
+   "metal on display flue 4 cap": "#1f1f22",
+   "metal on display flue 5": "#1f1f22",
+   "metal on display flue 5 cap": "#1f1f22",
+   "metal on display flue 6": "#1f1f22",
+   "metal on display flue 6 cap": "#1f1f22",
+   "metal on service mast": "#1f1f22",
+   "metal on north slope stack": "#1f1f22"
+  },
+  "openings": [
+   {
+    "on": "left A",
+    "px": [
+     [
+      1014,
+      572,
+      1099,
+      775
+     ],
+     [
+      1109,
+      558,
+      1214,
+      788
+     ]
+    ],
+    "trim": "none",
+    "snap": false,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      715,
+      619,
+      756,
+      746
+     ],
+     [
+      778,
+      599,
+      823,
+      747
+     ]
+    ],
+    "trim": "none",
+    "snap": false,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "door": [
+     [
+      676,
+      625,
+      704,
+      827
+     ]
+    ],
+    "glass": false,
+    "snap": false,
+    "px": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.26
+    ],
+    "color": "#77746d"
+   }
+  ],
+  "blank": [
+   "front A",
+   "left B",
+   "left link",
+   "front B",
+   "back A"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "left A window 1": [
+    -19.7,
+    -16.67,
+    4.47,
+    8.79
+   ],
+   "left A window 2": [
+    -22.99,
+    -20.0,
+    4.41,
+    8.82
+   ],
+   "left A window 3": [
+    -2.64,
+    0.46,
+    4.44,
+    8.53
+   ],
+   "left A window 4": [
+    -7.44,
+    -4.26,
+    4.57,
+    8.91
+   ],
+   "left A door 1": [
+    1.09,
+    4.2,
+    1.6,
+    8.48
+   ]
+  },
+  "footprint": [
+   [
+    [
+     6.4,
+     -6.3
+    ],
+    [
+     4.4,
+     -6.3
+    ],
+    [
+     4.4,
+     -7.1
+    ],
+    [
+     1.5,
+     -7.1
+    ],
+    [
+     -26.1,
+     -7.3
+    ],
+    [
+     -26.0,
+     -4.4
+    ],
+    [
+     -25.8,
+     6.8
+    ],
+    [
+     -5.4,
+     7.0
+    ],
+    [
+     4.3,
+     6.9
+    ],
+    [
+     26.7,
+     6.8
+    ],
+    [
+     26.7,
+     3.1
+    ],
+    [
+     26.7,
+     -5.6
+    ],
+    [
+     26.7,
+     -6.5
+    ],
+    [
+     6.4,
+     -6.3
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -45.8,
+     -10.2
+    ],
+    [
+     -45.7,
+     -4.1
+    ],
+    [
+     -29.4,
+     -4.3
+    ],
+    [
+     -29.5,
+     -9.4
+    ],
+    [
+     -29.5,
+     -10.5
+    ],
+    [
+     -45.8,
+     -10.2
+    ]
+   ],
+   [
+    [
+     26.7,
+     -5.6
+    ],
+    [
+     26.7,
+     3.1
+    ],
+    [
+     28.9,
+     3.1
+    ],
+    [
+     28.9,
+     7.0
+    ],
+    [
+     33.4,
+     7.3
+    ],
+    [
+     33.4,
+     10.6
+    ],
+    [
+     33.4,
+     11.8
+    ],
+    [
+     50.2,
+     12.0
+    ],
+    [
+     52.2,
+     24.8
+    ],
+    [
+     53.5,
+     24.6
+    ],
+    [
+     54.4,
+     28.5
+    ],
+    [
+     56.9,
+     40.6
+    ],
+    [
+     60.8,
+     39.6
+    ],
+    [
+     61.9,
+     46.1
+    ],
+    [
+     67.3,
+     79.0
+    ],
+    [
+     79.7,
+     77.0
+    ],
+    [
+     83.4,
+     76.4
+    ],
+    [
+     82.9,
+     72.7
+    ],
+    [
+     78.2,
+     47.7
+    ],
+    [
+     76.2,
+     36.7
+    ],
+    [
+     74.2,
+     27.6
+    ],
+    [
+     73.2,
+     22.6
+    ],
+    [
+     72.7,
+     20.3
+    ],
+    [
+     70.3,
+     20.8
+    ],
+    [
+     66.6,
+     -2.0
+    ],
+    [
+     65.4,
+     -8.9
+    ],
+    [
+     47.0,
+     -5.3
+    ],
+    [
+     47.0,
+     -6.4
+    ],
+    [
+     40.0,
+     -6.4
+    ],
+    [
+     28.7,
+     -6.5
+    ],
+    [
+     28.7,
+     -5.6
+    ],
+    [
+     26.7,
+     -5.6
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -34.0,
+    33.7,
+    46
+   ],
+   "y": [
+    -14.3,
+    18.0,
+    22
+   ],
+   "hundredths": [
+    "-68 -63 -55 -47 -39 -32 -28 -26 -27 -28 -30 -31 -30 -29 -28 -27 -28 -27 -27 -27 -26 -26",
+    "-69 -62 -54 -45 -36 -29 -25 -23 -23 -25 -27 -28 -28 -27 -26 -26 -26 -25 -24 -25 -25 -26",
+    "-69 -62 -52 -42 -33 -26 -22 -20 -19 -19 -20 -21 -22 -23 -23 -23 -23 -23 -22 -22 -23 -24",
+    "-69 -61 -50 -40 -31 -26 -22 -20 -16 -14 -13 -13 -15 -17 -18 -19 -21 -21 -20 -20 -20 -20",
+    "-69 -61 -50 -39 -31 -26 -23 -19 -13 -9 -6 -6 -7 -9 -11 -14 -17 -18 -18 -18 -18 -17",
+    "-68 -61 -51 -39 -31 -26 -22 -16 -8 -2 2 4 3 2 0 -5 -12 -15 -16 -16 -15 -15",
+    "-69 -63 -54 -41 -30 -26 -21 -13 -4 3 9 13 14 14 11 2 -8 -12 -13 -13 -13 -13",
+    "-70 -65 -55 -41 -30 -26 -20 -12 -3 5 13 19 23 23 18 7 -5 -10 -11 -10 -10 -10",
+    "-70 -64 -53 -38 -28 -25 -20 -12 -3 5 13 21 27 28 23 10 -2 -8 -8 -8 -7 -7",
+    "-70 -62 -50 -35 -26 -23 -19 -11 -3 5 13 21 28 32 27 14 1 -4 -5 -5 -4 -4",
+    "-69 -62 -49 -34 -24 -22 -17 -10 -2 7 15 22 30 35 32 19 5 -1 -1 -1 -1 -2",
+    "-68 -61 -48 -33 -23 -19 -14 -6 2 11 19 27 35 40 38 24 9 3 2 2 2 2",
+    "-65 -57 -45 -31 -21 -16 -10 -2 6 15 24 32 40 46 43 29 13 6 5 4 4 5",
+    "-61 -54 -41 -27 -17 -14 -9 -2 7 16 25 34 42 48 45 31 15 7 6 6 7 7",
+    "-60 -53 -40 -24 -14 -12 -10 -4 5 13 22 31 39 45 42 30 15 8 8 8 9 9",
+    "-59 -52 -39 -22 -11 -8 -7 -1 6 14 21 29 37 43 43 34 21 13 10 10 10 11",
+    "-58 -51 -37 -19 -6 -2 1 6 13 20 28 35 42 49 52 48 36 23 15 12 12 12",
+    "-55 -48 -33 -14 1 7 10 16 23 31 38 45 53 60 66 67 55 35 21 15 14 15",
+    "-50 -42 -26 -7 8 15 20 27 34 42 49 57 65 73 81 83 68 44 25 18 18 19",
+    "-45 -36 -19 0 14 21 27 35 43 52 61 69 78 87 96 96 77 49 29 21 21 24",
+    "-38 -29 -13 5 19 26 33 43 52 63 73 84 95 105 113 110 88 56 34 25 26 28",
+    "-32 -24 -9 9 23 32 41 51 63 74 86 99 111 122 129 122 98 64 38 30 30 31",
+    "-27 -19 -6 11 26 36 45 57 69 81 93 106 118 130 136 129 105 70 42 33 33 34",
+    "-20 -14 -3 14 29 39 49 60 71 83 95 107 119 130 136 130 108 73 47 37 37 37",
+    "-13 -8 2 18 34 45 55 65 76 87 98 109 120 130 135 130 109 76 51 40 39 40",
+    "-8 -2 7 23 40 52 63 73 84 94 104 113 123 131 135 129 108 78 53 43 42 42",
+    "-3 3 12 28 45 58 69 79 89 99 108 118 127 134 136 128 108 79 56 46 44 44",
+    "1 8 18 34 51 63 72 82 91 101 110 119 128 135 136 128 108 80 58 49 47 47",
+    "5 13 25 41 58 70 79 87 95 103 111 119 127 133 133 125 106 81 61 52 50 50",
+    "9 18 31 47 65 78 86 92 99 106 112 119 125 129 128 119 101 79 63 56 54 54",
+    "13 21 34 51 70 82 89 94 100 106 111 116 121 124 123 114 97 77 64 58 57 57",
+    "17 22 34 52 70 82 88 93 97 102 107 112 116 119 118 110 94 76 64 59 58 58",
+    "18 23 33 52 70 81 87 91 95 99 103 107 111 114 114 107 93 76 65 61 59 59",
+    "20 25 35 54 73 84 88 91 95 98 101 104 107 110 109 104 91 76 67 63 62 62",
+    "22 27 40 60 79 89 92 94 97 99 102 104 106 108 106 100 90 77 70 66 65 65",
+    "24 31 46 67 86 95 98 100 101 103 105 106 107 108 105 97 88 78 72 69 68 67",
+    "28 36 52 74 93 102 105 106 107 107 108 108 109 108 103 94 85 79 74 71 70 70",
+    "34 42 59 81 100 109 110 110 109 109 109 108 108 106 99 91 84 79 76 75 74 74",
+    "40 49 66 89 108 115 113 110 108 107 106 105 103 100 93 87 83 81 79 79 79 78",
+    "48 56 74 97 115 119 114 109 105 103 102 100 97 93 89 86 84 83 83 83 83 82",
+    "56 63 81 104 121 124 116 108 102 99 96 93 89 87 87 86 85 85 86 86 86 85",
+    "62 71 89 112 128 130 120 110 103 97 91 87 84 84 85 85 86 88 88 88 88 87",
+    "68 78 97 119 135 136 126 115 107 99 91 86 83 82 84 87 90 92 91 89 89 89",
+    "75 85 104 126 141 142 133 122 112 103 95 89 85 83 86 91 96 98 96 91 90 90",
+    "82 93 111 131 145 146 137 125 115 107 101 95 91 88 90 98 104 104 100 95 93 92",
+    "87 98 115 133 146 147 137 126 117 110 105 100 96 92 95 103 108 107 103 99 96 96"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -27.0,
+   -7.1,
+   -2.2,
+   27.0,
+   11.0,
+   20.2
+  ],
+  "sqft": {
+   "deck on deck": 376.5,
+   "door": 47.2,
+   "frame": 116.2,
+   "glass": 242.6,
+   "metal on display flue 1": 5.0,
+   "metal on display flue 1 cap": 2.2,
+   "metal on display flue 2": 7.5,
+   "metal on display flue 2 cap": 3.3,
+   "metal on display flue 3": 5.9,
+   "metal on display flue 3 cap": 2.6,
+   "metal on display flue 4": 5.0,
+   "metal on display flue 4 cap": 2.2,
+   "metal on display flue 5": 5.5,
+   "metal on display flue 5 cap": 2.8,
+   "metal on display flue 6": 6.8,
+   "metal on display flue 6 cap": 3.3,
+   "metal on north slope stack": 21.1,
+   "metal on roof floodlight 1": 2.7,
+   "metal on roof floodlight 2": 2.7,
+   "metal on roof sign leg 1": 5.8,
+   "metal on roof sign leg 2": 5.8,
+   "metal on roof sign leg 3": 5.8,
+   "metal on roof sign leg 4": 5.8,
+   "metal on roof sign leg 5": 5.8,
+   "metal on service mast": 7.5,
+   "metal on wall vent": 7.1,
+   "panel on front sign": 29.4,
+   "panel on roof sign": 150.2,
+   "panel on wall banner": 23.1,
+   "panel on wall sign": 71.0,
+   "roof": 2272.7,
+   "stone on deck step": 177.7,
+   "trim": 24.3,
+   "wood": 3604.8,
+   "wood on A 1": 1070.7
+  }
+ }
+}

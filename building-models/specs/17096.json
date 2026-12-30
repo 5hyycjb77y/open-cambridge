@@ -1,0 +1,2920 @@
+{
+ "address": "78 Holworthy St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17096,
+ "lot": "254-31",
+ "building_id": "279-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750498.2836690074,
+   2962469.8079021503
+  ],
+  "x_axis_deg": -165.42226642738206,
+  "z0_navd88_ft": 32.77552500000003
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0147/IMG_0001_147373.JPG",
+    "taken": "2023-05-23",
+    "server_date": "Tue, 23 May 2023 15:33:40 GMT",
+    "sha256": "4223e9efb96ffdcd6187d2e7760691f5c486ebba38e5f66a88ac78df7ebc9618"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0147/IMG_0002_147374.JPG",
+    "taken": "2023-05-23",
+    "server_date": "Tue, 23 May 2023 15:34:34 GMT",
+    "sha256": "c41e140cc8a83eeba563f9946732c5979c965e9b8e48e4cc457fa240a4247800"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/20937.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:55:08 GMT",
+    "sha256": "bd242309fb3caf87c8c45fc9f6226ea238163e1d93bf5d65a37708308d323a3f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20937",
+    "exterior": [
+     [
+      "Style",
+      "CONTEMPORARY"
+     ],
+     [
+      "Occupancy",
+      "MULTIPLE-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,592"
+     ],
+     [
+      "Year Built",
+      "2019"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5777fb4bd725245ccdd6b643e68bfdeed236a074",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1627,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.934,
+   "over_3ft": 0.066,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1627,
+   "covered": 1.0,
+   "median_ft": 0.4,
+   "bias_ft": 0.37,
+   "within_1ft": 0.859,
+   "over_3ft": 0.086
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1327,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 26,
+   "guess": 71,
+   "photo": 103
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.9595135632470263,
+    -1.3578033416377118,
+    1.4959083593322757,
+    -66.38292209802015,
+    18.280876116061556,
+    5.182752401276101,
+    2191.3168272877956
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.032539507312764,
+   "renamed": {},
+   "eye_ft": 5.9
+  }
+ },
+ "spec": {
+  "title": "78 Holworthy St",
+  "notes": [
+   "Built from photo-1, taken 23 May 2023. photo-0 (23 May 2023) and photo-2 (5 April 2018) show the house in front, row 8426, painted red in the first and tan in the second.",
+   "The laser roof sits about 4 ft to the left of the City outline. The model follows the laser.",
+   "The louvered screens are modeled as thin slats about 0.28 ft apart, a spacing read from the photo.",
+   "The laser shows a sunken yard about 6 ft deep against the left side of the front wing, from about 21 to 12 ft in front of the middle. The railings at the photo's left edge probably guard it. The smoothed ground shows it only roughly.",
+   "The upper floor's front left corner is cut back under the big roof. The photo shows the corner post, at 8.0 ft left of the middle, and glazing on the side wall behind it."
+  ],
+  "unresolved": [
+   "The left, right and back walls and the entry can't be seen. Their windows are guesses. So is the ground-level glass door in the left notch, placed there because the laser reached points inside behind that wall and shows no steps. Any basement door in the sunken yard isn't modeled. A photo from the yard would settle these.",
+   "The lower roof hides the bottoms of the five high front windows, so those boxes run on past what the photo shows. Their tops and sides are measured. The sill at 15.4 ft is a guess.",
+   "The City outline and the 2021 laser differ by about 4 ft sideways. The model follows the laser, which also fits the photo.",
+   "The depth of the covered notch at the upper front left corner, about 6.8 ft, is an estimate. It fits where the soffit line ends in the photo and where the laser starts to hit the left wall. The size and panes of the glazing on its side wall, and the notch's floor, are guesses, because shadow and the lower roof hide them.",
+   "The front wing's right wall is set at 9.7 ft right of the middle, from its corner in the photo and some laser points. A few laser points farther back are 0.4 to 0.8 ft farther right, so that wall may step out or carry something the photo doesn't show."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.0,
+    9.4,
+    14.4
+   ],
+   "A.fr": [
+    -23.0,
+    -13.6,
+    14.4
+   ],
+   "A.bl": [
+    -13.3,
+    9.4,
+    14.4
+   ],
+   "A.br": [
+    -13.3,
+    -13.6,
+    14.4
+   ],
+   "B.fl": [
+    -13.3,
+    9.4,
+    22.8
+   ],
+   "B.fr": [
+    -13.3,
+    -13.6,
+    22.8
+   ],
+   "B.bl": [
+    25.5,
+    9.4,
+    22.8
+   ],
+   "B.br": [
+    25.5,
+    -13.6,
+    22.8
+   ],
+   "C.fl": [
+    -0.5,
+    13.9,
+    21.3
+   ],
+   "C.fr": [
+    -0.5,
+    9.4,
+    21.3
+   ],
+   "C.bl": [
+    25.5,
+    13.9,
+    21.3
+   ],
+   "C.br": [
+    25.5,
+    9.4,
+    21.3
+   ],
+   "D.fl": [
+    -23.5,
+    14.9,
+    14.5
+   ],
+   "D.fr": [
+    -23.5,
+    9.4,
+    14.5
+   ],
+   "D.bl": [
+    -6.0,
+    14.9,
+    14.5
+   ],
+   "D.br": [
+    -6.0,
+    9.4,
+    14.5
+   ],
+   "c1.fl": [
+    -12.1,
+    12.3,
+    22.0
+   ],
+   "c1.fr": [
+    -12.1,
+    9.7,
+    22.0
+   ],
+   "c1.bl": [
+    -6.5,
+    12.3,
+    22.0
+   ],
+   "c1.br": [
+    -6.5,
+    9.7,
+    22.0
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      96,
+      350,
+      -23.6,
+      17.8,
+      14.45
+     ],
+     [
+      773,
+      335,
+      -27.75,
+      5.55,
+      14.45
+     ],
+     [
+      710,
+      385,
+      -23.6,
+      5.55,
+      14.45
+     ],
+     [
+      346,
+      170,
+      -12.1,
+      11.9,
+      21.9
+     ],
+     [
+      1181,
+      237,
+      -12.1,
+      -11.9,
+      21.9
+     ],
+     [
+      805,
+      1160,
+      -27.2,
+      5.0,
+      -0.7
+     ]
+    ],
+    "edges": [
+     [
+      803,
+      425,
+      803,
+      975,
+      -27.2,
+      5.0
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -25.6,
+     -7.8,
+     -9.7,
+     5.0
+    ],
+    "top": 14.0,
+    "material": "wood",
+    "roof": "trim",
+    "thick": 0.5,
+    "overhang": [
+     2.3,
+     0,
+     0.9,
+     1.75
+    ],
+    "from": "laser",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "mass",
+    "name": "screen",
+    "area": [
+     -27.2,
+     -25.5,
+     -4.75,
+     5.0
+    ],
+    "top": 13.8,
+    "material": "wood",
+    "from": "laser",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     -22.6,
+     -6.9,
+     4.9,
+     17.1
+    ],
+    "top": 14.0,
+    "material": "wood",
+    "roof": "trim",
+    "thick": 0.5,
+    "overhang": [
+     1.25,
+     0.9,
+     0.9,
+     0
+    ],
+    "from": "laser",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -1.0,
+     26.4,
+     10.5,
+     16.9
+    ],
+    "top": 11.55,
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.5,
+    "overhang": [
+     1.0,
+     1.3,
+     1.1,
+     0
+    ],
+    "from": "laser",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -7.8,
+     26.4,
+     -10.6,
+     8.0
+    ],
+    "top": 22.0,
+    "material": "wood",
+    "roof": "trim",
+    "thick": 0.9,
+    "overhang": [
+     4.2,
+     1.2,
+     3.8,
+     1.2
+    ],
+    "from": "laser",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "mass",
+    "name": "B left",
+    "area": [
+     -1.0,
+     26.4,
+     7.9,
+     10.6
+    ],
+    "top": 21.5,
+    "material": "wood",
+    "roof": "trim",
+    "from": "laser",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "mass",
+    "name": "B notch floor",
+    "area": [
+     -7.8,
+     -0.9,
+     7.9,
+     10.6
+    ],
+    "top": 14.4,
+    "material": "wood",
+    "roof": "roof",
+    "from": "guess",
+    "plinth": {
+     "to": 2.3,
+     "material": "concrete",
+     "out": 0
+    }
+   },
+   {
+    "type": "window",
+    "name": "notch glazing",
+    "wall": "left",
+    "at": 8.0,
+    "box": [
+     -6.6,
+     -2.2,
+     14.9,
+     20.3
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof A",
+    "area": [
+     -27.7,
+     -7.7,
+     -11.4,
+     5.55
+    ],
+    "z": [
+     13.8,
+     14.45
+    ],
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof D",
+    "area": [
+     -23.6,
+     -6.3,
+     5.5,
+     17.8
+    ],
+    "z": [
+     13.8,
+     14.46
+    ],
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof B",
+    "area": [
+     -10.7,
+     26.3,
+     -10.9,
+     10.9
+    ],
+    "z": [
+     21.8,
+     22.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0.22,
+       0,
+       24.42
+      ],
+      [
+       -0.5,
+       0,
+       35.1
+      ],
+      [
+       0,
+       -0.85,
+       31.25
+      ],
+      [
+       0,
+       0.85,
+       31.25
+      ],
+      [
+       0,
+       0,
+       22.88
+      ]
+     ]
+    },
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right ledge",
+    "area": [
+     -0.5,
+     27.7,
+     -11.8,
+     -10.5
+    ],
+    "z": [
+     10.5,
+     10.95
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back ledge",
+    "area": [
+     26.3,
+     27.7,
+     -11.8,
+     10.6
+    ],
+    "z": [
+     10.5,
+     10.95
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "batten D 1",
+    "area": [
+     -22.76,
+     -22.5,
+     5.0,
+     5.18
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten D 2",
+    "area": [
+     -22.76,
+     -22.5,
+     7.99,
+     8.17
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten D 3",
+    "area": [
+     -22.76,
+     -22.5,
+     10.99,
+     11.17
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten D 4",
+    "area": [
+     -22.76,
+     -22.5,
+     14.01,
+     14.19
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten D 5",
+    "area": [
+     -22.76,
+     -22.5,
+     16.91,
+     17.09
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 1",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     2.4,
+     2.59
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 2",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     2.68,
+     2.87
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 3",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     2.96,
+     3.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 4",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     3.24,
+     3.43
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 5",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     3.52,
+     3.71
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 6",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     3.8,
+     3.99
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 7",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     4.08,
+     4.27
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 8",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     4.36,
+     4.55
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 9",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     4.64,
+     4.83
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 10",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     4.92,
+     5.11
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 11",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     5.2,
+     5.39
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 12",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     5.48,
+     5.67
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 13",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     5.76,
+     5.95
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 14",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     6.04,
+     6.23
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 15",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     6.32,
+     6.51
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 16",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     6.6,
+     6.79
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 17",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     6.88,
+     7.07
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 18",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     7.16,
+     7.35
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 19",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     7.44,
+     7.63
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 20",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     7.72,
+     7.91
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 21",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     8.0,
+     8.19
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 22",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     8.28,
+     8.47
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 23",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     8.56,
+     8.75
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 24",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     8.84,
+     9.03
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 25",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     9.12,
+     9.31
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 26",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     9.4,
+     9.59
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 27",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     9.68,
+     9.87
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 28",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     9.96,
+     10.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 29",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     10.24,
+     10.43
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 30",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     10.52,
+     10.71
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 31",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     10.8,
+     10.99
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 32",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     11.08,
+     11.27
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 33",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     11.36,
+     11.55
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 34",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     11.64,
+     11.83
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 35",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     11.92,
+     12.11
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 36",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     12.2,
+     12.39
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 37",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     12.48,
+     12.67
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver D 38",
+    "area": [
+     -22.7,
+     -22.5,
+     5.02,
+     17.08
+    ],
+    "z": [
+     12.76,
+     12.95
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver sill D",
+    "area": [
+     -22.78,
+     -22.5,
+     5.0,
+     17.1
+    ],
+    "z": [
+     2.2,
+     2.36
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten screen 1",
+    "area": [
+     -27.36,
+     -27.1,
+     -4.75,
+     -4.57
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten screen 2",
+    "area": [
+     -27.36,
+     -27.1,
+     -1.49,
+     -1.31
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten screen 3",
+    "area": [
+     -27.36,
+     -27.1,
+     1.81,
+     1.99
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten screen 4",
+    "area": [
+     -27.36,
+     -27.1,
+     4.81,
+     4.99
+    ],
+    "z": [
+     2.3,
+     13.1
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 1",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     2.4,
+     2.59
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 2",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     2.68,
+     2.87
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 3",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     2.96,
+     3.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 4",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     3.24,
+     3.43
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 5",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     3.52,
+     3.71
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 6",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     3.8,
+     3.99
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 7",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     4.08,
+     4.27
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 8",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     4.36,
+     4.55
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 9",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     4.64,
+     4.83
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 10",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     4.92,
+     5.11
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 11",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     5.2,
+     5.39
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 12",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     5.48,
+     5.67
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 13",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     5.76,
+     5.95
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 14",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     6.04,
+     6.23
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 15",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     6.32,
+     6.51
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 16",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     6.6,
+     6.79
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 17",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     6.88,
+     7.07
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 18",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     7.16,
+     7.35
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 19",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     7.44,
+     7.63
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 20",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     7.72,
+     7.91
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 21",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     8.0,
+     8.19
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 22",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     8.28,
+     8.47
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 23",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     8.56,
+     8.75
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 24",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     8.84,
+     9.03
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 25",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     9.12,
+     9.31
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 26",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     9.4,
+     9.59
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 27",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     9.68,
+     9.87
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 28",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     9.96,
+     10.15
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 29",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     10.24,
+     10.43
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 30",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     10.52,
+     10.71
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 31",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     10.8,
+     10.99
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 32",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     11.08,
+     11.27
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 33",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     11.36,
+     11.55
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 34",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     11.64,
+     11.83
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 35",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     11.92,
+     12.11
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 36",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     12.2,
+     12.39
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 37",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     12.48,
+     12.67
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver screen 38",
+    "area": [
+     -27.3,
+     -27.1,
+     -4.73,
+     4.98
+    ],
+    "z": [
+     12.76,
+     12.95
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "louver sill screen",
+    "area": [
+     -27.38,
+     -27.1,
+     -4.75,
+     5.0
+    ],
+    "z": [
+     2.2,
+     2.36
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout 1",
+    "area": [
+     -22.95,
+     -22.55,
+     16.55,
+     16.85
+    ],
+    "z": [
+     -1.4,
+     13.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout 2",
+    "area": [
+     -27.6,
+     -27.15,
+     4.45,
+     4.75
+    ],
+    "z": [
+     -1.2,
+     13.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 10.6,
+    "box": [
+     -5.5,
+     -2.4,
+     -0.95,
+     6.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows upper",
+    "wall": "back",
+    "at": 26.4,
+    "centers": [
+     -6,
+     0,
+     6
+    ],
+    "width": 3,
+    "z": [
+     15.4,
+     19.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows lower",
+    "wall": "back",
+    "at": 26.4,
+    "centers": [
+     -6,
+     0,
+     6
+    ],
+    "width": 3,
+    "z": [
+     5,
+     9.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows upper",
+    "wall": "right",
+    "at": -10.6,
+    "centers": [
+     0,
+     10,
+     20
+    ],
+    "width": 3,
+    "z": [
+     15.4,
+     19.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows lower",
+    "wall": "right",
+    "at": -10.6,
+    "centers": [
+     2,
+     10,
+     20
+    ],
+    "width": 3,
+    "z": [
+     5,
+     9.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left windows upper",
+    "wall": "left",
+    "at": 10.6,
+    "centers": [
+     4,
+     12,
+     20
+    ],
+    "width": 3,
+    "z": [
+     15.4,
+     19.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows front",
+    "wall": "right",
+    "at": -9.7,
+    "centers": [
+     -20,
+     -12
+    ],
+    "width": 3,
+    "z": [
+     5,
+     9.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left windows lower",
+    "wall": "left",
+    "at": 16.9,
+    "centers": [
+     5,
+     13,
+     21
+    ],
+    "width": 3,
+    "z": [
+     5,
+     9.3
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5e514b",
+   "trim": "#8e9aa3",
+   "frame": "#3b3a3b",
+   "roof": "#77787a",
+   "concrete": "#aeb1ae",
+   "door": "#4a403c"
+  },
+  "openings": [
+   {
+    "on": "front B",
+    "px": [
+     [
+      503,
+      278,
+      612,
+      466
+     ],
+     [
+      618,
+      285,
+      721,
+      471
+     ],
+     [
+      729,
+      294,
+      830,
+      475
+     ],
+     [
+      838,
+      303,
+      935,
+      480
+     ],
+     [
+      944,
+      310,
+      1036,
+      484
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "door": []
+   },
+   {
+    "on": "left screen",
+    "px": [
+     [
+      752,
+      435,
+      786,
+      768
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1246,
+      470,
+      1372,
+      655
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     13.1,
+     14
+    ],
+    "color": "#8e9aa3"
+   },
+   {
+    "on": "D",
+    "z": [
+     13.1,
+     14
+    ],
+    "color": "#8e9aa3"
+   },
+   {
+    "on": "screen",
+    "z": [
+     13.1,
+     14
+    ],
+    "color": "#8e9aa3"
+   }
+  ],
+  "blank": [
+   "front D",
+   "front screen",
+   "left D",
+   "back B",
+   "right B",
+   "left B",
+   "right A",
+   "left C",
+   "back C",
+   "front B left",
+   "left B left",
+   "back B left",
+   "right B left",
+   "left B notch floor",
+   "front B notch floor",
+   "back B notch floor",
+   "right B notch floor"
+  ],
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "front B window 1": [
+    3.87,
+    6.93,
+    15.4,
+    20.53
+   ],
+   "front B window 2": [
+    0.71,
+    3.67,
+    15.39,
+    20.55
+   ],
+   "front B window 3": [
+    -2.55,
+    0.42,
+    15.41,
+    20.51
+   ],
+   "front B window 4": [
+    -5.8,
+    -2.88,
+    15.39,
+    20.47
+   ],
+   "front B window 5": [
+    -9.03,
+    -6.2,
+    15.4,
+    20.48
+   ],
+   "left screen window 1": [
+    -26.49,
+    -24.09,
+    6.44,
+    13.28
+   ],
+   "front A window 1": [
+    -8.6,
+    -5.66,
+    8.86,
+    12.79
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -27.0,
+     -13.6
+    ],
+    [
+     -27.0,
+     1.2
+    ],
+    [
+     -23.0,
+     1.0
+    ],
+    [
+     -23.4,
+     14.8
+    ],
+    [
+     -6.2,
+     14.7
+    ],
+    [
+     -6.0,
+     9.6
+    ],
+    [
+     -0.7,
+     9.6
+    ],
+    [
+     -0.3,
+     14.5
+    ],
+    [
+     25.5,
+     14.1
+    ],
+    [
+     25.3,
+     -13.4
+    ],
+    [
+     -27.0,
+     -13.6
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     32.7,
+     27.1
+    ],
+    [
+     46.1,
+     27.1
+    ],
+    [
+     46.2,
+     18.2
+    ],
+    [
+     32.7,
+     18.2
+    ],
+    [
+     32.7,
+     27.1
+    ]
+   ],
+   [
+    [
+     67.4,
+     7.9
+    ],
+    [
+     78.3,
+     7.2
+    ],
+    [
+     77.5,
+     -4.8
+    ],
+    [
+     66.6,
+     -4.0
+    ],
+    [
+     67.4,
+     7.9
+    ]
+   ],
+   [
+    [
+     -15.7,
+     38.5
+    ],
+    [
+     -15.5,
+     43.2
+    ],
+    [
+     -18.1,
+     43.3
+    ],
+    [
+     -17.7,
+     54.4
+    ],
+    [
+     -15.4,
+     54.3
+    ],
+    [
+     -15.1,
+     60.3
+    ],
+    [
+     -10.9,
+     60.1
+    ],
+    [
+     -3.8,
+     59.8
+    ],
+    [
+     -3.5,
+     67.4
+    ],
+    [
+     -2.5,
+     67.4
+    ],
+    [
+     11.4,
+     66.8
+    ],
+    [
+     13.2,
+     66.4
+    ],
+    [
+     13.0,
+     61.3
+    ],
+    [
+     12.9,
+     59.2
+    ],
+    [
+     18.2,
+     59.0
+    ],
+    [
+     18.3,
+     60.9
+    ],
+    [
+     18.4,
+     61.9
+    ],
+    [
+     19.8,
+     61.9
+    ],
+    [
+     31.2,
+     61.4
+    ],
+    [
+     30.7,
+     49.8
+    ],
+    [
+     30.7,
+     48.7
+    ],
+    [
+     28.3,
+     48.8
+    ],
+    [
+     27.8,
+     38.8
+    ],
+    [
+     27.7,
+     36.8
+    ],
+    [
+     11.2,
+     37.5
+    ],
+    [
+     11.1,
+     35.1
+    ],
+    [
+     -2.2,
+     35.7
+    ],
+    [
+     -2.1,
+     37.9
+    ],
+    [
+     -15.7,
+     38.5
+    ]
+   ],
+   [
+    [
+     -91.0,
+     34.2
+    ],
+    [
+     -91.0,
+     35.9
+    ],
+    [
+     -95.4,
+     36.1
+    ],
+    [
+     -95.3,
+     37.4
+    ],
+    [
+     -95.2,
+     43.5
+    ],
+    [
+     -95.1,
+     44.3
+    ],
+    [
+     -91.0,
+     44.2
+    ],
+    [
+     -90.9,
+     47.6
+    ],
+    [
+     -90.8,
+     48.9
+    ],
+    [
+     -91.9,
+     49.0
+    ],
+    [
+     -92.0,
+     52.3
+    ],
+    [
+     -90.6,
+     55.5
+    ],
+    [
+     -90.5,
+     60.3
+    ],
+    [
+     -53.0,
+     59.1
+    ],
+    [
+     -40.7,
+     58.8
+    ],
+    [
+     -41.4,
+     34.5
+    ],
+    [
+     -57.0,
+     35.0
+    ],
+    [
+     -57.0,
+     33.2
+    ],
+    [
+     -91.0,
+     34.2
+    ]
+   ],
+   [
+    [
+     -97.1,
+     -13.4
+    ],
+    [
+     -97.0,
+     -12.0
+    ],
+    [
+     -96.8,
+     -5.9
+    ],
+    [
+     -90.8,
+     -5.5
+    ],
+    [
+     -90.7,
+     -4.2
+    ],
+    [
+     -91.6,
+     -3.9
+    ],
+    [
+     -93.7,
+     -1.0
+    ],
+    [
+     -93.9,
+     2.9
+    ],
+    [
+     -91.5,
+     6.8
+    ],
+    [
+     -91.4,
+     10.8
+    ],
+    [
+     -61.6,
+     9.9
+    ],
+    [
+     -60.2,
+     9.9
+    ],
+    [
+     -60.2,
+     7.6
+    ],
+    [
+     -43.1,
+     7.1
+    ],
+    [
+     -43.5,
+     -1.4
+    ],
+    [
+     -43.7,
+     -5.3
+    ],
+    [
+     -38.1,
+     -5.4
+    ],
+    [
+     -35.5,
+     -5.6
+    ],
+    [
+     -36.0,
+     -15.0
+    ],
+    [
+     -61.3,
+     -14.3
+    ],
+    [
+     -61.3,
+     -15.3
+    ],
+    [
+     -92.2,
+     -14.4
+    ],
+    [
+     -92.1,
+     -13.5
+    ],
+    [
+     -96.1,
+     -13.4
+    ],
+    [
+     -97.1,
+     -13.4
+    ]
+   ],
+   [
+    [
+     -25.6,
+     -28.7
+    ],
+    [
+     19.4,
+     -29.5
+    ],
+    [
+     19.3,
+     -31.6
+    ],
+    [
+     18.8,
+     -58.6
+    ],
+    [
+     18.8,
+     -60.7
+    ],
+    [
+     -26.2,
+     -59.8
+    ],
+    [
+     -25.6,
+     -28.7
+    ]
+   ],
+   [
+    [
+     -109.2,
+     -63.8
+    ],
+    [
+     -108.5,
+     -50.8
+    ],
+    [
+     -105.2,
+     -50.9
+    ],
+    [
+     -102.9,
+     -51.1
+    ],
+    [
+     -102.6,
+     -44.7
+    ],
+    [
+     -102.4,
+     -41.3
+    ],
+    [
+     -99.9,
+     -41.4
+    ],
+    [
+     -63.6,
+     -43.3
+    ],
+    [
+     -61.9,
+     -43.4
+    ],
+    [
+     -57.6,
+     -43.7
+    ],
+    [
+     -57.6,
+     -45.3
+    ],
+    [
+     -58.6,
+     -63.1
+    ],
+    [
+     -70.4,
+     -62.5
+    ],
+    [
+     -70.7,
+     -66.7
+    ],
+    [
+     -103.6,
+     -65.0
+    ],
+    [
+     -103.5,
+     -64.1
+    ],
+    [
+     -109.2,
+     -63.8
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -34.7,
+    34.7,
+    47
+   ],
+   "y": [
+    -20.6,
+    24.8,
+    31
+   ],
+   "hundredths": [
+    "40 24 -8 -41 -60 -65 -65 -66 -67 -69 -70 -70 -69 -69 -70 -70 -69 -69 -69 -69 -69 -70 -70 -70 -71 -72 -72 -71 -72 -79 -90",
+    "41 25 -7 -42 -62 -67 -68 -70 -72 -74 -74 -74 -74 -74 -73 -73 -72 -71 -71 -70 -70 -71 -72 -71 -72 -72 -72 -71 -72 -79 -89",
+    "41 25 -8 -43 -65 -71 -73 -75 -76 -77 -77 -77 -77 -77 -75 -73 -72 -71 -71 -71 -71 -72 -73 -73 -73 -73 -72 -70 -72 -80 -91",
+    "40 23 -8 -43 -65 -72 -74 -76 -77 -77 -76 -74 -74 -73 -73 -71 -70 -69 -70 -71 -72 -74 -75 -75 -76 -76 -75 -73 -74 -83 -94",
+    "41 27 -1 -33 -55 -65 -68 -70 -71 -71 -70 -67 -66 -66 -67 -67 -65 -65 -67 -70 -73 -76 -79 -80 -82 -83 -83 -82 -84 -91 -100",
+    "42 32 12 -13 -34 -46 -51 -53 -56 -59 -59 -57 -56 -58 -61 -61 -60 -60 -64 -71 -78 -86 -91 -92 -93 -95 -95 -96 -99 -106 -111",
+    "42 35 22 4 -13 -23 -28 -31 -37 -42 -45 -46 -48 -51 -54 -56 -56 -58 -66 -79 -98 -118 -128 -124 -118 -114 -112 -111 -114 -119 -122",
+    "40 34 23 10 0 -7 -10 -14 -21 -28 -33 -37 -41 -45 -49 -51 -54 -60 -77 -104 -140 -175 -194 -189 -171 -156 -146 -133 -124 -124 -127",
+    "40 33 22 11 4 2 0 -4 -11 -19 -26 -32 -36 -41 -45 -49 -54 -67 -97 -143 -195 -243 -274 -277 -259 -244 -230 -192 -147 -128 -127",
+    "38 32 22 11 6 5 4 1 -5 -13 -21 -27 -31 -36 -41 -46 -53 -69 -108 -171 -241 -304 -349 -370 -370 -373 -366 -293 -188 -134 -126",
+    "36 31 22 12 7 6 6 4 -1 -9 -16 -22 -27 -32 -37 -43 -51 -64 -98 -164 -253 -340 -408 -453 -477 -498 -486 -378 -221 -138 -124",
+    "35 30 21 11 6 6 7 6 2 -5 -12 -18 -23 -29 -35 -42 -49 -58 -79 -131 -222 -331 -431 -506 -552 -574 -542 -407 -230 -138 -122",
+    "36 31 21 10 5 5 6 6 4 -2 -9 -14 -21 -27 -34 -40 -47 -55 -67 -99 -170 -279 -403 -508 -573 -594 -546 -398 -224 -137 -121",
+    "37 31 20 9 4 3 4 5 4 -1 -7 -13 -20 -26 -33 -40 -46 -53 -62 -79 -123 -211 -336 -459 -540 -567 -520 -375 -212 -134 -120",
+    "38 30 18 7 1 0 0 2 1 -4 -9 -16 -22 -28 -34 -40 -47 -53 -60 -70 -94 -152 -255 -372 -458 -495 -455 -328 -192 -129 -118",
+    "40 31 16 4 -2 -4 -3 -2 -4 -10 -16 -22 -28 -33 -39 -45 -50 -56 -62 -69 -81 -113 -179 -268 -348 -392 -361 -259 -164 -124 -118",
+    "40 31 16 3 -4 -7 -7 -8 -11 -17 -24 -30 -36 -42 -48 -53 -58 -63 -68 -74 -81 -96 -129 -185 -249 -292 -272 -201 -142 -122 -118",
+    "37 29 16 3 -5 -9 -11 -14 -18 -25 -31 -38 -44 -50 -56 -62 -68 -73 -78 -83 -88 -95 -111 -139 -179 -209 -201 -161 -130 -120 -118",
+    "33 26 15 2 -6 -10 -13 -17 -23 -30 -36 -43 -49 -56 -62 -69 -75 -81 -87 -92 -98 -103 -110 -122 -139 -152 -150 -133 -121 -117 -116",
+    "31 25 14 1 -6 -10 -12 -15 -21 -29 -36 -43 -50 -57 -64 -71 -77 -84 -90 -97 -103 -108 -112 -116 -120 -123 -123 -118 -115 -114 -114",
+    "33 27 15 2 -6 -10 -10 -11 -16 -23 -31 -39 -47 -54 -62 -69 -76 -82 -89 -96 -102 -107 -109 -110 -112 -113 -113 -112 -111 -111 -112",
+    "43 35 21 6 -4 -8 -8 -7 -10 -17 -25 -33 -41 -49 -57 -65 -72 -79 -86 -93 -99 -103 -103 -104 -106 -108 -109 -109 -108 -109 -109",
+    "55 46 30 12 1 -4 -5 -4 -7 -14 -21 -29 -37 -44 -52 -60 -67 -75 -82 -89 -95 -99 -100 -100 -101 -102 -103 -104 -105 -105 -105",
+    "57 51 36 18 5 0 -1 -2 -6 -12 -20 -27 -34 -41 -48 -56 -63 -70 -78 -85 -91 -96 -98 -97 -95 -95 -97 -100 -100 -99 -100",
+    "51 49 39 22 8 4 5 3 -2 -9 -16 -23 -30 -37 -45 -52 -60 -67 -74 -81 -88 -93 -95 -94 -92 -97 -111 -117 -105 -94 -93",
+    "42 44 39 25 12 10 12 10 4 -3 -11 -18 -26 -33 -42 -50 -57 -64 -71 -78 -84 -88 -90 -90 -91 -105 -134 -146 -117 -91 -86",
+    "36 40 39 28 16 15 18 16 10 1 -8 -16 -24 -32 -40 -47 -54 -61 -67 -73 -79 -82 -84 -83 -84 -95 -121 -134 -109 -86 -81",
+    "34 40 41 31 19 17 19 17 9 1 -8 -16 -24 -31 -38 -44 -51 -57 -63 -69 -73 -76 -76 -75 -74 -76 -86 -93 -85 -77 -76",
+    "38 43 44 34 20 16 18 15 8 0 -7 -14 -21 -28 -34 -40 -46 -52 -58 -64 -68 -69 -69 -67 -65 -64 -65 -67 -69 -71 -73",
+    "46 49 47 35 21 17 18 15 9 2 -5 -11 -17 -23 -30 -36 -42 -48 -54 -59 -62 -62 -61 -60 -58 -56 -55 -58 -62 -67 -71",
+    "57 59 52 37 23 19 20 17 12 6 0 -7 -13 -19 -25 -31 -37 -43 -49 -53 -55 -55 -53 -52 -50 -49 -49 -52 -59 -65 -69",
+    "69 68 57 37 24 21 23 20 16 10 4 -2 -8 -14 -20 -27 -33 -39 -44 -47 -48 -47 -46 -44 -42 -41 -42 -47 -55 -62 -66",
+    "77 73 58 37 24 23 26 24 19 14 8 2 -4 -10 -16 -22 -28 -34 -39 -41 -41 -40 -38 -36 -35 -35 -37 -43 -51 -58 -62",
+    "74 69 54 34 24 26 29 27 22 17 12 7 1 -5 -11 -17 -24 -29 -33 -34 -34 -32 -30 -29 -28 -29 -33 -40 -48 -54 -56",
+    "64 58 46 32 24 27 30 28 23 19 15 10 5 -1 -7 -13 -19 -24 -27 -27 -26 -24 -23 -21 -21 -24 -29 -37 -44 -49 -51",
+    "55 47 37 28 23 24 27 25 21 18 15 12 8 3 -3 -8 -14 -18 -20 -20 -18 -16 -15 -14 -15 -19 -26 -34 -41 -46 -48",
+    "50 39 28 20 15 14 17 18 17 14 12 11 9 5 1 -4 -9 -13 -13 -12 -10 -8 -6 -7 -10 -16 -23 -32 -39 -44 -46",
+    "46 33 19 10 3 2 4 8 9 8 7 6 6 4 2 -1 -5 -7 -6 -4 -1 1 1 -1 -7 -14 -22 -31 -38 -43 -44",
+    "44 31 15 4 -3 -6 -4 -1 0 0 0 0 0 0 0 -2 -3 -3 -1 2 5 8 7 2 -4 -12 -21 -30 -36 -40 -41",
+    "46 33 15 2 -4 -7 -8 -7 -7 -7 -7 -6 -5 -4 -4 -5 -6 -5 -3 1 6 9 8 4 -2 -9 -19 -28 -33 -35 -35",
+    "53 37 16 2 -3 -6 -8 -9 -10 -11 -11 -10 -10 -9 -9 -10 -11 -10 -7 -4 0 4 4 3 -1 -8 -18 -26 -30 -31 -31",
+    "61 42 18 3 -3 -6 -8 -11 -12 -13 -12 -13 -13 -14 -14 -14 -14 -13 -11 -9 -8 -6 -5 -4 -6 -12 -20 -26 -29 -29 -28",
+    "69 49 23 5 -3 -6 -9 -12 -13 -13 -13 -14 -15 -16 -16 -15 -15 -15 -14 -14 -15 -15 -14 -13 -14 -17 -22 -26 -28 -28 -26",
+    "73 54 27 7 -3 -7 -10 -12 -13 -13 -13 -14 -16 -17 -17 -16 -16 -16 -16 -16 -17 -18 -18 -18 -18 -19 -22 -25 -26 -25 -23",
+    "72 55 29 7 -4 -7 -10 -12 -13 -13 -14 -15 -16 -18 -18 -18 -17 -16 -17 -17 -18 -18 -18 -18 -19 -19 -20 -21 -21 -21 -21",
+    "69 53 28 5 -5 -8 -10 -12 -14 -15 -15 -15 -17 -18 -18 -18 -16 -16 -17 -18 -17 -17 -17 -17 -17 -17 -16 -16 -17 -17 -18",
+    "68 53 27 5 -5 -8 -10 -13 -15 -16 -15 -15 -16 -17 -17 -17 -16 -16 -17 -17 -16 -16 -16 -16 -15 -14 -12 -12 -14 -15 -15"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -27.9,
+   -11.8,
+   -7.44,
+   27.7,
+   18.0,
+   22.88
+  ],
+  "sqft": {
+   "concrete": 6606.4,
+   "door": 48.5,
+   "frame": 326.1,
+   "glass": 683.7,
+   "roof": 3385.2,
+   "trim": 3925.4,
+   "wood": 9144.7,
+   "wood on A 1": 18.3,
+   "wood on D 2": 406.5,
+   "wood on screen 3": 49.2
+  }
+ }
+}

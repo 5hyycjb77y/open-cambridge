@@ -28,6 +28,31 @@ export const courts = new Map([
       [-10956.011, -779.588, 2.291, 3.13, "upright"],
     ],
   }],
+  // The Griswold street planting runs behind the board screen. The
+  // rear bed wraps the light well and stops short of the garden walk.
+  [18001, {
+    trees: [],
+    shrubs: [
+      [-11891.732, 5523.41, 3.1, 4.24, "upright"],
+      [-11894.699, 5511.864, 2.31, 3.55, "upright"],
+      [-11898.704, 5504.711, 2.8, 3.8, "upright"],
+      [-11902.307, 5494.616, 2.93, 3.9, "upright"],
+    ],
+  }],
+  [18000, {
+    trees: [],
+    shrubs: [
+      [-11945.757, 5555.106, 2.49, 4.44, "upright"],
+      [-11947.037, 5553.096, 1.32, 1.3],
+      [-11949.543, 5551.142, 1.77, 1.4],
+      [-11952.094, 5544.946, 2.04, 1.3],
+      [-11953.079, 5542.539, 2.08, 1.4],
+      [-11954.96, 5539.337, 3.13, 4.31, "upright"],
+      [-11956.275, 5518.475, 1.61, 2.13],
+      [-11955.86, 5516.752, 1.5, 1.95],
+      [-11954.127, 5516.377, 1.38, 1.79],
+    ],
+  }],
   // The small bed beside the landing and cable rail at 9 Decatur.
   [4186, {
     trees: [],
