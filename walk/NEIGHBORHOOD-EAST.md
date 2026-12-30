@@ -8,6 +8,29 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Two houses on Thingvalla Avenue
+
+Checked December 30, 2026. The City lists two new houses on 255-13. The permits distinguish [8 at the street](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1145170) from [10 at the rear](https://data.cambridgema.gov/resource/9qm7-wbdc.json?id=1145171). City points 10898 and 35527 name the respective buildings but fall 0.32 and 1.05 ft outside their outlines. Neither locates a threshold. Walk retains the shared parcel and both permit notices.
+
+The [Planning Board decision, page 6](https://www.cambridgema.gov/-/media/Files/CDD/ZoningDevel/specialpermitsadvisory/sp404/sp404_decision_20241105.pdf#page=6) identifies the approved drawings. Compare Moskow Linn Architects’ [plans and elevations A1.0–A2.2](https://www.cambridgema.gov/-/media/Files/CDD/ZoningDevel/specialpermitsadvisory/sp404/sp404_applnvol2_20240827.pdf#page=7) with [the 2026 flight](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=749962%2C2962142%2C750158%2C2962338&bboxSR=2249&imageSR=2249&size=1568%2C1568&format=jpg&f=image) and [MLS PIN 73502709, particularly photos 1, 25 and 26](https://careyandgiampa.com/ma-real-estate/cambridge/10-thingvalla-ave-10-mls-73502709). The 2021 survey predates both houses.
+
+- [8 Thingvalla Avenue](../walk.html?light=day#F_750059_2962228~row-18018) · 18018 / 311-12. Follow the four driveway windows over the low rail to the gray-green gable. Photo 1 shows the driveway side of 8, and photo 26 looks past 10 to the back of 8. The upper gable extends over the slider and steps, closing the space shown as an open deck in the proposal. Walk extends the roof to about 39 ft and omits that deck. The covered street entry, paired windows and projecting stair bay rely more heavily on the elevations. Only the front flight interrupts the old fence drawing on segment 1 of 6284.
+- [10 Thingvalla Avenue](../walk.html?light=day#F_750059_2962228~row-18019) · 18019 / 311-16. Look for the small 10 next to the high light inside the recessed entrance. The short gable has unequal slopes. Behind it the long gable runs across the lot. The approved 29 ft 10 in width, both end walls in the photographs and the aerial support carrying the east end past the mapped outline under the tree. The illustrated roof spans about 22½ ft from front eave to back eave. At the back two sets of sliders open to a cable-railed deck with steps set into the west end. One side has a basement well and stepping stones, the other two raised condensers.
+
+### Checking the rear house against the photographs
+
+At 1,024 pixels across, align the corners of the eaves, recesses and landings first. Compare the positions of the openings separately. The figures below are distances in pixels between projected and marked points. The photographs informed the adjustments, so these are visual fit checks only. No survey or independent camera pass is claimed for either house.
+
+| Photo of 10 | Corner marks | Median / largest error | Opening marks | Median / largest error |
+| --- | ---: | ---: | ---: | ---: |
+| 1, entrance | 16 | 3.71 / 14.05 | 6 | 4.41 / 5.49 |
+| 25, deck from west | 14 | 3.59 / 7.07 | 8 | 5.75 / 12.62 |
+| 26, deck from east | 14 | 3.78 / 23.38 | 8 | 4.60 / 9.12 |
+
+Projecting the proposed opening positions into the last two views gave median differences of 28.81 and 27.22 pixels. The illustration uses the later positions. The east ridge still projects low in photo 26. Heights, concealed faces, finishes, planting and the rise from Walk’s ground to each landing remain estimates. The two mapped outlines are 16.52 ft apart. The rendered trim clears the other house by 10.91 ft and the closest checked neighbor, 1144, by 8.04 ft. Four existing yard crowns yield where they cross a wall, railing or eave. Their locations stay fixed.
+
+The district drawings require terrain. Turning either off restores the ordinary 30.6 and 27.2 ft roof estimates. Geometry keeps the original City outlines.
+
 ## [XS House at 19 Clifton Street](../walk.html?light=day#F_754506_2968924~row-2979) · 2979 / 52-57
 
 Checked December 30, 2026. Stand in the opening between the two street houses and look east. The City places address point 4033 at this house, behind the blue gable on the same parcel (193-220). Point 12743 belongs to [17 Clifton](../walk.html?light=day#F_754506_2968924~row-13025). A direct Illustrated link starts in the yard. Address searches still start at the street.

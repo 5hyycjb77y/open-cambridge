@@ -2,6 +2,17 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Two small evergreens along the 10 Thingvalla entrance, a low
+  // planting at the north corner and another beside the west path.
+  [18019, {
+    trees: [],
+    shrubs: [
+      [-10943.685, -770.402, 2.967, 4.14, "upright"],
+      [-10940.444, -769.957, 2.086, 2.73],
+      [-10934.569, -782.112, 2.441, 3.73, "upright"],
+      [-10956.011, -779.588, 2.291, 3.13, "upright"],
+    ],
+  }],
   // The small bed beside the landing and cable rail at 9 Decatur.
   [4186, {
     trees: [],
