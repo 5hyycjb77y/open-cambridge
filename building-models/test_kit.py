@@ -2105,6 +2105,32 @@ class Kit(unittest.TestCase):
             self.assertIs(secondary_flight(k, "side steps", v, None)[0], v)
         self.assertIs(secondary_flight(key, "front steps", v, None)[0], v)
 
+    def test_green_passage_fits_four_rear_flights_and_leaves_the_street_unchanged(self):
+        from walk_details import GREEN_PASSAGE, secondary_flight
+
+        for side, start, end, grade, corner, old in [
+            ("left", 29.9, 34.85, -.634, -.533, .2336),
+            ("right", -35.35, -30.4, -.546, -.491, .1019),
+        ]:
+            vertices = np.array([[35.3, start, -2.05], [38.4, end, 3.1]])
+            name = "rear " + side + " porch steps"
+            v, f = secondary_flight(GREEN_PASSAGE, name, vertices, None)
+            np.testing.assert_allclose(v.min(0), vertices[0], atol=1e-5)
+            np.testing.assert_allclose(v.max(0)[:2], vertices[1, :2])
+            np.testing.assert_allclose(np.unique(v[:, 2])[1:], np.linspace(grade, 3.7, 8)[1:-1])
+            self.assertTrue(len(f))
+            foot = v[v[:, 1].argmax() if side == "left" else v[:, 1].argmin(), 1]
+            self.assertAlmostEqual(v[np.isclose(v[:, 1], foot), 2].max(), grade + (3.7 - grade) / 7, places=5)
+            for key in ((4971, "558-22", "changed"), (4971, "another", GREEN_PASSAGE[2])):
+                self.assertIs(secondary_flight(key, name, vertices, None)[0], vertices)
+            for part in (side + " porch steps", "rear " + side + " porch floor"):
+                self.assertIs(secondary_flight(GREEN_PASSAGE, part, vertices, None)[0], vertices)
+            vertices[:, 2] = [3.45, old]
+            name = "rear " + side + " corner porch steps"
+            fitted, _ = secondary_flight(GREEN_PASSAGE, name, vertices, None)
+            np.testing.assert_array_equal(fitted[:, :2], vertices[:, :2])
+            np.testing.assert_allclose(fitted[:, 2], [3.45, corner])
+
     def test_garden_flights_keep_the_landings_and_handrail_heights(self):
         from walk_details import GARDEN_FLIGHTS, garden_grade
 
