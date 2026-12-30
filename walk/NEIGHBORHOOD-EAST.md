@@ -8,6 +8,24 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## The house on Inman Place
+
+### 5654 / 473-8 · [7 Inman Place](../walk.html?light=day#F_763181_2960180~row-5654)
+
+Checked December 30, 2026. [Address point 6990](../data/addresses.csv) puts the door on the small blue house across the yard from 352–354 Broadway. The [lot](https://gis.cambridgema.gov/blockmaps/Block_108.pdf) reads 354 Broadway. Keep row 5742 on that lot and nearby 5674 separate.
+
+The [City’s 2023 and 2024 views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show two different window patterns. On the southeast wall a short pair sits over the return of the deck. The northwest wall has three sashes toward the back and a long stretch of uninterrupted boards. Trees obscure both gable ends. The [2023 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=763050,2960034,763286,2960270&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=763050,2960034,763286,2960270&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) help locate the small flue on the west pitch. The large block in the 2010 ridge is missing in the newer views.
+
+The [illustration](../viewer/neighborhood-east-place.mjs) uses the original plan corners and the two roof pitches from the [2021 laser scan](https://www.fisheries.noaa.gov/inport/item/69417). The scan puts both decks about 4½ ft above Walk’s building base. The front steps face out. The longer flight turns along the rear wall. Each uses its own surveyed outline and local ground level. The individual treads, rails, placement of the gable openings, brickwork and colors are estimates. Three yard trees have shorter illustrated branches beside the walls and decks. The roots stay put.
+
+| Check | Result |
+| --- | --- |
+| Roof fit | Fitted both pitches to 676 building returns, reserving every third 3 ft square on a staggered grid and leaving out the ridge strip. Compared the roof triangles at all 359 reserved building returns at least 1.25 ft inside the footprint, including the ridge. |
+| Absolute height difference | Median 0.90 to 0.12 ft and 95th percentile 16.19 to 15.60 ft. All 60 remaining differences over 5 ft are below the roof. Of those, 58 are within 2.4 ft of a side wall. The largest difference is 25.11 ft. |
+| Side windows | The eight glass outlines projected onto the two long walls average 0.90 intersection over union with marks in 2023 and 0.87 in 2024. These comparisons use the same views that guided placement. They exclude the obscured gable ends. |
+
+Geometry keeps the original surveyed roof, chimney and tree shapes. The Illustrated changes apply only to this building and its three yard tree drawings.
+
 ## The Antrim side of the Broadway lot
 
 ### 5903 / 368-7 · [14 Antrim Street](../walk.html?light=day#F_763374_2960287~row-5903)
