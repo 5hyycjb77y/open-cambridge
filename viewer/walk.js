@@ -46,6 +46,7 @@ import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
+import { photoCrowns } from "./photo-crowns.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
 import { fitCivicCrowns, squareLindens } from "./civic/yard-crowns.mjs";
 import { windsorElm } from "./neighborhood-east-windsor.mjs";
@@ -7261,7 +7262,7 @@ async function start() {
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   const surveyed = treeShapes(inventory, shapeData);
   const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed :
-    courtTree(inventory, yards, elmwoodTrees(inventory, surveyed));
+    photoCrowns(inventory, yards, courtTree(inventory, yards, elmwoodTrees(inventory, surveyed)));
   const withLindens = squareLindens(inventory, illustrated);
   treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
   crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));

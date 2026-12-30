@@ -102,9 +102,10 @@ const stairGrades = [
   // The passage through the Putnam Avenue arch is level. The bottom of
   // the door is at .10 ft. Leave a small lip above the concrete.
   ...(current ? [[3731, "0aa35d1c1ee4", [[932.596, -7322.597, .075]], pathHeight, true]] : []),
-  // Sciarappa and Winter open directly onto paving. Match the bottoms
-  // of the two illustrated doors (1.95 and -.05 ft) with a small lip.
+  // Match the illustrated sills at Sciarappa, Winter and Murdock
+  // (1.95, -.05 and .60 ft) to the pavement with a small lip.
   ...(current ? [
+    [6234, "448031284446", [[3575.112, -2415.07, .45]], pathHeight, true],
     [5694, "7b6e32c6db20", [[8217.093, -2811.285, 1.84]], pathHeight, true],
     [6973, "7ddb9da50efe", [[7943.362, -1872.812, -.12]], pathHeight, true],
   ] : []),
@@ -401,6 +402,10 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  ["3839.bin?v=6ee674e3293e", [[1517.94, -6977.738, 1535.64, -6996.406, 11.4],
+    streets => streets.trees?.[11983]?.join() === "15174,-69993,7.6"]],
+  ["6107.bin?v=83ea4a5c3ec7", [[4470.944, -2474.711, 4495.582, -2494.016, 11],
+    streets => streets.trees?.[30]?.join() === "44507,-24777,9.7"]],
   // 292 Prospect. The lot view points at 6753. Face the three-sided
   // bay above the straight run of the picket fence.
   ["6779.bin?v=7a294beacd8c", [[3569.559, -2012.642, 3599.192, -2028.049, 15],
@@ -709,6 +714,10 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Cream brick around the two high round windows at 8 Tremont.
+  ["5346.bin?v=460006c541cc", ["441-40", { "#c9b697": "buffBrick" }]],
+  // Short horizontal stone courses below the white gable on Norfolk.
+  ["6799.bin?v=2e08db644930", ["381-16", { "#7d5a4c": "stripStone" }]],
   // The scalloped bands stop at the corners of the projecting Webster bay.
   ["5746.bin?v=d9bfcae92c2c", ["463-5", { "#cbc5b8": "scallop" }]],
   // Brick behind the Thorndike porch and below the clapboards on Winter.
@@ -769,9 +778,13 @@ function readDeltas(bytes, offset, target, stride) {
 // The lower mansard slopes at 6 Tremont and 330 Windsor rise 7.5
 // and 8 feet per foot. Their slate courses show in both photographs.
 // Keep the other roofs, vertical fascia and dormer returns as drawn.
+// Absolute vertical component of the face normal on each slate skirt.
+// Exclude the cornice and dormers, particularly the arched ones on Inman.
 const mansards = new Map([
-  ["5303.bin?v=4bca6488af6b", ["441-42", "#8d6660"]],
-  ["5337.bin?v=ee8d06619dc4", ["503-14", "#4b4848"]],
+  ["5371.bin?v=a5e085d038d2", ["503-11", "#4d5157", .07, .095]],
+  ["5939.bin?v=3d9b862cdf92", ["368-8", "#7d7d82", .31, .34]],
+  ["5303.bin?v=4bca6488af6b", ["441-42", "#8d6660", .10, .16]],
+  ["5337.bin?v=ee8d06619dc4", ["503-14", "#4b4848", .10, .16]],
 ]);
 
 export function readDetail(data, entry, scale = index.scale) {
@@ -805,13 +818,18 @@ export function readDetail(data, entry, scale = index.scale) {
   const groups = entry.groups.map(([kind, paint, count]) => {
     const indices = corners.subarray(n, n + count * 3);
     const swatch = finishes?.[paint];
+    const stripStone = swatch === "stripStone" && (kind === "paint" || kind === "wall");
+    let finish;
+    if (kind === "paint") finish = stripStone ? "wall" : swatch;
+    if (kind === "wall" && swatch === "stucco") finish = swatch;
+    if (kind === "brick" && swatch === "buffBrick") finish = swatch;
     n += count * 3;
     return {
       kind, paint, indices,
-      finish: kind === "paint" || (kind === "wall" && swatch === "stucco") ? swatch : undefined,
+      finish,
       westReturn: swatch === "buffBrick" && entry.id === "464-7",
-      stripStone: kind === "wall" && swatch === "stripStone",
-      slate: kind === "roof" && mansard?.[0] === entry.id && mansard?.[1] === paint,
+      stripStone,
+      slate: kind === "roof" && mansard?.[0] === entry.id && mansard[1] === paint ? mansard : undefined,
       get faces() {
         return Array.from({ length: count }, (_, i) =>
           [point(indices[3 * i]), point(indices[3 * i + 1]), point(indices[3 * i + 2])]);
@@ -932,7 +950,7 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         continue;
       }
       const n = normal(tri), level = Math.abs(n[2]);
-      if (slate && level > .10 && level < .16) {
+      if (slate && level > group.slate[2] && level < group.slate[3]) {
         // Local coordinates keep adjacent courses together after rounding.
         const local = tri.map(([x, y, z]) => [x - X, y - Y, z]);
         put("roof", tri, [slate, slate, slate], residentialRoofUV(local));

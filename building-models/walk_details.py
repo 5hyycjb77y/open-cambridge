@@ -257,6 +257,99 @@ def geometry(data, entry):
     return v, f.reshape(-1, 3)
 
 
+def entrance_joinery(row, building_id, digest, name, v):
+    """Relief estimated from photo-0 at four street entrances.
+    Keep the measured leaf edges and the recess behind the casing.
+    """
+    key = row, building_id, digest
+    hamilton = key == (3858, "713-22", "ba6a1449e240") and name in ("door 124", "door 126")
+    tremont = key == (5346, "441-40", "213e03cb6b7f") and name in (
+        "front door left", "front door middle", "front door right"
+    )
+    brookline = key == (3839, "716-3", "a4bc047179e6") and name in ("door left", "door right")
+    norfolk = key == (6799, "381-16", "6d5e8980ac58") and name == "front door"
+    if not (hamilton or tremont or brookline or norfolk):
+        return
+    face, left, foot = v.min(axis=0)
+    _, right, head = v.max(axis=0)
+    mid, width, height = (left + right) / 2, right - left, head - foot
+
+    def plate(color, depth, y, z, w, h):
+        solid = build.box(face - depth, face + .01, y - w/2, y + w/2, z - h/2, z + h/2)
+        mesh = solid.to_mesh()
+        return color, mesh.vert_properties, mesh.tri_verts
+
+    if norfolk:
+        # Crossbuck below the glass in the white storm door at 329.
+        z = foot + .256 * height
+        yield plate("#babbb8", .03, mid, z, 2.65, 2.74)
+        for angle, depth in ((45, .08), (-45, .09)):
+            rail = build.box(-depth, .01, -1.68, 1.68, -.14, .14)
+            m = rail.rotate([angle, 0, 0]).translate([face, mid, z]).to_mesh()
+            yield "#eeefed", m.vert_properties, m.tri_verts
+        return
+
+    if brookline:
+        # On each door at 214 Brookline, two short panels above the
+        # glass and four below. The long ones span nearly the full leaf.
+        for level, count in ((.91, 2), (.465, 1), (.315, 2), (.17, 1)):
+            for i in range(count):
+                y = mid + (i - (count - 1)/2) * .39 * width
+                z, w = foot + level * height, width * (.73 if count == 1 else .32)
+                yield plate("#412516", .028, y, z, w, .094 * height)
+                yield plate("#795039", .053, y, z, w - .14, .094 * height - .14)
+        return
+
+    if hamilton:
+        # Each navy door has a long brass letter plate with a dark slot.
+        z = foot + .43 * height
+        yield plate("#bd9b56", .036, mid, z, .47 * width, .26)
+        yield plate("#4b3823", .06, mid, z + .015, .41 * width, .065)
+        return
+
+    # Three pairs of wood doors, eight fielded panels on each leaf.
+    # The centre stiles carry two brass backplates and vertical pulls.
+    yield plate("#35261d", .02, mid, (foot + head) / 2, .047, height - .04)
+    for sign in (-1, 1):
+        for offset in (.105, .295):
+            y = mid + sign * offset * width
+            for level in (.18, .40, .62, .84):
+                z = foot + level * height
+                yield plate("#3b291c", .028, y, z, .129 * width, .174 * height)
+                yield plate("#755740", .052, y, z, .098 * width, .147 * height)
+        y, z = mid + sign * .039 * width, foot + .405 * height
+        yield plate("#d7ac57", .078, y, z, .067 * width, .18 * height)
+        yield plate("#523820", .145, y, z, .09, .087 * height)
+
+
+def tremont_glazing():
+    """Photo-0 at 8 Tremont shows twelve lobes in each high window.
+    Trace them as one piece over the existing glass strips. Centers and
+    outside radius from the model, lead widths and projection estimated.
+    """
+    circle = build.CrossSection.circle
+    rose = circle(1.965, 60) - circle(.14, 12)
+    angles = np.radians(np.linspace(-105, 105, 9))
+    arc = np.array([1.44 + .335 * np.cos(angles), .335 * np.sin(angles)]).T
+    petal = build.outline([[.21, -.023], *arc, [.21, .023]])
+    for angle in range(15, 360, 30):
+        rose -= petal.rotate(angle)
+    lead = build.Manifold.extrude(rose, .065).rotate([90, 0, 90])
+    for y in (2.75, -3.45):
+        yield lead.translate([-37.25, y, 27.7]).to_mesh()
+
+
+def windsor_course():
+    """The red course on 336 Windsor in photo-0 is visible only on
+    the front slope. Follow the 12:1 pitch, stopping at the dormers.
+    The height above the eave and the relief are estimates.
+    """
+    pitch = np.degrees(np.arctan(1/12))
+    for a, b in [(-10.93, -6.1), (-1.6, 4.9), (9., 9.83)]:
+        band = build.box(-.055, .015, a, b, 0., .56)
+        yield band.rotate([0, pitch, 0]).translate([-30.4 + 1.05/12, 0., 18.05]).to_mesh()
+
+
 def otis_panels(name, v):
     """167 Otis, photo-1 (December 2018). Three light squares on each
     red shutter, including the pair on the return beside the entrance.
@@ -444,9 +537,18 @@ def pack(row, compact=False, fit_grid=False):
     amory = row == 6273 and saved["building_id"] == "394-25" and digest == "99970dfe1b74"
     winter = row == 6973 and saved["building_id"] == "393-6" and digest == "542f99077425"
     groups, panes = {}, []
+    if row == 5346 and saved["building_id"] == "441-40" and digest == "213e03cb6b7f":
+        for m in tremont_glazing():
+            groups.setdefault(("paint", "#c3c2bc"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
+    if row == 5371 and saved["building_id"] == "503-11" and digest == "4a442be67fc3":
+        for m in windsor_course():
+            groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     for name, material, _, v, f in built["parts"]:
         if material == "ground":
             continue
+        if material == "door":
+            for paint, piece, faces in entrance_joinery(row, saved["building_id"], digest, name, v):
+                groups.setdefault(("paint", paint), []).append((turn(piece, saved["frame"]), faces))
         if name in rails:
             v, f = rail_mesh(rails[name])
         elif norfolk:

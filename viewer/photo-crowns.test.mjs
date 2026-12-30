@@ -1,0 +1,148 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { gunzipSync } from "node:zlib";
+import { Box3, DataUtils, Ray, Triangle, Vector3 } from "three";
+import index from "../walk/house-details/index.json" with { type: "json" };
+import { houseSeats, readDetail } from "./house-details.mjs";
+import { createTerrain } from "./terrain.js";
+import { generateTrees } from "./green.js";
+import { photoCrowns } from "./photo-crowns.mjs";
+import { addExtraTrees, yardTrees } from "./tree-records.mjs";
+import { treeShapes } from "./tree-mesh.mjs";
+import extra from "../tree-models/extra-trees.json" with { type: "json" };
+
+const read = name => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name + ".json.gz", import.meta.url))));
+const inventory = read("tree-inventory"), shapes = read("tree-shapes"), yards = read("yard-trees");
+const points = inventory.records.map(row => row.slice(0, 3));
+addExtraTrees(points, inventory, shapes, [...extra.trees, ...yardTrees(yards)]);
+const survey = treeShapes(inventory, shapes);
+const fitted = photoCrowns(inventory, yards, survey);
+const ids = [754, 755, 3898, 5364, 6255, 7360, 37878, 53164, 53169, 53347, 53350, 54842, 54846, 55585, 55590, 55911, 55912];
+
+function point(i, level, shape) {
+  const [x, y, dbh] = points[i];
+  return [x / 10, -y / 10, dbh, level === 2, "", i, shape(i), level];
+}
+
+function draw(input) {
+  return generateTrees({ Vector3 }, input, 0, true, true);
+}
+
+test("the photo fits keep the surveyed trees and skip changed records", () => {
+  assert.equal(photoCrowns({ ...inventory, sha256: "" }, yards, survey), survey);
+  assert.equal(photoCrowns(inventory, { ...yards, sha256: "" }, survey), survey);
+  assert.deepEqual(points.flatMap((_, i) => fitted(i)?.facade ? [i] : []), ids);
+  for (const i of ids) {
+    const source = survey(i);
+    assert.equal(source.facade, undefined);
+    const { facade, ...other } = fitted(i);
+    assert.deepEqual(source, other);
+    for (const [east, north, gap, height] of facade) {
+      assert.ok(Math.abs(Math.hypot(east, north) - 1) < .000001);
+      assert.ok(gap > source.row[0] / 240 && height > 0);
+    }
+    for (const stale of [{ row: [] }, { seed: source.seed + 1 }, { near: [0] }, { lean: [1, 0, 5] }]) {
+      const changed = { ...source, ...stale };
+      assert.equal(photoCrowns(inventory, yards, j => i === j ? changed : survey(j))(i), changed);
+    }
+  }
+});
+
+// A wide leaf card can span an eave even with all its corners outside.
+// Test both directions against the delivered faces and panes, including
+// their actual heights on the terrain. Index in five-foot cells.
+function houseFaces(terrain) {
+  const rows = [3858, 5260, 5371, 5939, 6234, 6491, 6799, 8108];
+  const houses = new Map(rows.map(n => [n, [index.rows[n].id, , "BLDG", , n]]));
+  const seats = houseSeats(houses, () => true, terrain, () => ({ bottom: 0 }));
+  const grid = new Map(), box = new Box3();
+  function cells(tri, visit) {
+    box.setFromPoints([tri.a, tri.b, tri.c]);
+    for (let x = Math.floor(box.min.x / 5); x <= Math.floor(box.max.x / 5); x++)
+      for (let y = Math.floor(box.min.y / 5); y <= Math.floor(box.max.y / 5); y++)
+        for (let z = Math.floor(box.min.z / 5); z <= Math.floor(box.max.z / 5); z++) visit(x * 1e6 + y * 100 + z);
+  }
+  for (const [row, b] of houses) {
+    const bytes = readFileSync(new URL("../walk/house-details/" + row + ".bin", import.meta.url));
+    const detail = readDetail(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), index.rows[row]);
+    const { base } = seats.get(b);
+    function face(points) {
+      const tri = new Triangle(...points.map(([x, y, z]) => new Vector3(x, y, z + base)));
+      const item = { row, tri, bounds: new Box3().setFromPoints([tri.a, tri.b, tri.c]) };
+      cells(tri, key => {
+        if (!grid.has(key)) grid.set(key, []);
+        grid.get(key).push(item);
+      });
+    }
+    for (const group of detail.groups) for (const f of group.faces) face(f);
+    for (const { X, Y, u, v, width, low, height } of detail.panes) {
+      const pt = (s, t) => [X - v * width * s, Y + u * width * s, low + height * t];
+      face([pt(-.5, 0), pt(.5, 0), pt(.5, 1)]);
+      face([pt(-.5, 0), pt(.5, 1), pt(-.5, 1)]);
+    }
+  }
+  const ray = new Ray(), hit = new Vector3();
+  function cuts(a, b, f) {
+    ray.origin.copy(a);
+    ray.direction.subVectors(b, a).normalize();
+    return ray.intersectTriangle(f.a, f.b, f.c, false, hit) && a.distanceToSquared(hit) <= a.distanceToSquared(b);
+  }
+  const crosses = (a, b) => cuts(a.a, a.b, b) || cuts(a.b, a.c, b) || cuts(a.c, a.a, b);
+  return (leaf, label) => cells(leaf, key => {
+    for (const { row, tri, bounds } of grid.get(key) ?? []) {
+      if (bounds.intersectsBox(box) && (crosses(leaf, tri) || crosses(tri, leaf)))
+        assert.fail(label + " intersects building " + row);
+    }
+  });
+}
+
+test("the house side of each crown clears the building while changing detail", () => {
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  terrain.enabled = true;
+  const clear = houseFaces(terrain);
+  for (const i of ids) for (const level of [0, 1, 2]) {
+    const p = point(i, level, fitted);
+    const mesh = draw([p]), ground = terrain.elevationAt(p[0], -p[1]);
+    for (const { pos, ix, leafFade } of [mesh.wood, mesh.leaves]) {
+      // Leaf movement is stored as a half-float vector. The canopy
+      // subtracts it as the card collapses. Wood stays still.
+      const delta = leafFade instanceof Uint16Array ? j => DataUtils.fromHalfFloat(leafFade[j]) : j => leafFade[j];
+      for (const shift of leafFade ? [0, .5, .99] : [0]) {
+        function at(j) {
+          const t = shift && (level === 0 || delta(4 * j + 3)) ? shift : 0;
+          const axis = k => pos[3 * j + k] - (t ? t * delta(4 * j + k) : 0);
+          return new Vector3(axis(0), -axis(2), axis(1) + ground);
+        }
+        const label = "tree " + i + " level " + level + " shift " + shift;
+        for (let j = 0; j < ix.length; j += 3) clear(new Triangle(at(ix[j]), at(ix[j + 1]), at(ix[j + 2])), label);
+      }
+    }
+  }
+});
+
+test("a core before the Lee sprays does not split the leaf cards or affect other trees", () => {
+  const trees = shape => [point(755, 1, survey), point(53347, 0, shape), point(55585, 2, survey)];
+  const before = draw(trees(survey)), after = draw(trees(fitted));
+  assert.deepEqual(draw(trees(survey)), before);
+  assert.deepEqual(draw(trees(fitted)), after);
+  for (const part of ["wood", "leaves"]) {
+    const a = before[part], b = after[part];
+    assert.deepEqual(b.ix, a.ix);
+    assert.deepEqual(b.root, a.root);
+    let touched = 0;
+    for (let i = 0; i < a.pos.length / 3; i++) {
+      const lee = a.root[2 * i] === Math.round(points[53347][0] / 10);
+      if (a.pos[3 * i] !== b.pos[3 * i] || a.pos[3 * i + 2] !== b.pos[3 * i + 2]) {
+        assert.ok(lee);
+        touched++;
+      }
+      assert.equal(b.pos[3 * i + 1], a.pos[3 * i + 1]);
+      if (part === "leaves") {
+        assert.equal(a.leafFade[4 * i + 3], b.leafFade[4 * i + 3]);
+        if (!lee) for (let k = 0; k < 3; k++) assert.equal(a.leafFade[4*i+k], b.leafFade[4*i+k]);
+      }
+    }
+    assert.ok(touched > 0);
+  }
+});
