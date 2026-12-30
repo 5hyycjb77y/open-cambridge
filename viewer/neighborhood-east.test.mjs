@@ -25,6 +25,7 @@ import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { exteriorSource } from "./district-sources.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { districtStudy, districtHeight, stationWork } from "./districts.mjs";
+import { fittedPeak, needsFittedRoof } from "./summer-fallback.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
 import { draw, studies } from "./neighborhood-east.mjs";
 
@@ -161,6 +162,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [4186, sites.get(4186).study.courtView],
     [1275, sites.get(1275).study.courtView],
     [2369, sites.get(2369).study.courtView],
+    [18014, sites.get(18014).study.courtView],
     [3778, sites.get(3778).study.courtView],
     [4078, sites.get(4078).study.courtView],
     [4089, sites.get(4089).study.courtView],
@@ -229,6 +231,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [5753, [55894], 2], [5903, [54493], 1],
     [1169, [47394], 0],
     [2979, [41372, 41379], 0],
+    [18014, [41337], 0],
     [2369, [48796, 48798, 48803, 48804], 0],
     [2811, [40755, 40756, 40760, 40761, 40763, 40764], 0],
     [2823, [40770, 40771], 0],
@@ -385,7 +388,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
-      const fitName = { 376: "franklin-corner", 2979: "clifton", 2369: "lancaster", 6609: "amory-court", 5987: "broadway-court", 4186: "decatur", 3841: "allston-court", 6279: "elm-porch", 6727: "elm-bay", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
+      const fitName = { 376: "franklin-corner", 2979: "clifton", 2369: "lancaster", 18014: "jefferson-five", 6609: "amory-court", 5987: "broadway-court", 4186: "decatur", 3841: "allston-court", 6279: "elm-porch", 6727: "elm-bay", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
       if (fitName) {
         const { variant, facade, ...retained } = fitted;
         assert.equal(variant, fitName);
@@ -403,9 +406,11 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         const X = point[0] / 10, Y = point[1] / 10, lift = terrain.elevationAt(X, Y) - floor;
         // Check the three projecting strips of the Prince eave and the
         // full Erie wall with its 0.434 ft maximum trim projection.
-        const side = i === 51536 ? sites.get(row).frames[2] :
+        const side = i === 41337 ? sites.get(row).frames.find(f => Math.abs(f.w - 81.62) < .01) :
+          i === 51536 ? sites.get(row).frames[2] :
           i === 52727 ? sites.get(row).frames[7] : i === 11531 ? sites.get(row).frames[1] : undefined;
-        const boxes = i === 11531 ? [[0, side.w, -.39, .5, 13.61]] :
+        const boxes = i === 41337 ? [[0, side.w, -.55, .1, 10.1], [0, side.w+3, -2.81, 0, 12.67, 10.02]] :
+          i === 11531 ? [[0, side.w, -.39, .5, 13.61]] :
           i === 52727 ? [[0, side.w, -.434, .5, side.h + .22]] :
           i === 51536 ? trace(row).box
             .filter(({ f, args: [, z, , w] }) => f.X === side.X && f.Y === side.Y && z > 18 && w > 18)
@@ -806,6 +811,98 @@ function closedShell(display) {
   }
   for (const e of edges) assert.ok(edges.has(e.split("/").reverse().join("/")));
 }
+
+test("Jefferson Park keeps the ten-corner footprint, low roofs and raised stair bay separate", () => {
+  const { b, study, frames, display, roof } = sites.get(18014);
+  assert.equal(b[0], "59-53");
+  assert.deepEqual(b[5], [[60, 100]]);
+  assert.equal(P[60][1], "268A-53");
+  assert.equal(b.address, "268 Rindge Ave");
+  assert.equal(study.address, undefined);
+  assert.equal(b[1], null);
+  assert.equal(b[6], null);
+  assert.equal(districtStudy(b), study);
+  assert.equal(districtStudy(b, false), undefined);
+  assert.equal(districtHeight(b), 46);
+  assert.equal(needsFittedRoof(b), false);
+  assert.equal(needsFittedRoof(b, true), true);
+  assert.equal(fittedPeak(b, true), 86.6);
+  assert.match(exteriorSource(18014, study).url, /revisedpart4updated\.pdf#page=19$/);
+  assert.match(study.exteriorNote, /predates/);
+  for (const changed of [b.with(0, "59-49"), b.with(1, 46), b.with(3, [[b[3][0][0].with(2, -64227)]]),
+    b.with(4, 17943), b.with(5, [[60, 99]]), b.with(6, ["2026-12-23"])]) {
+    assert.equal(districtStudy(changed), undefined);
+    assert.equal(study.fittedFallback(changed), undefined);
+  }
+  closedShell(display);
+  const ring = unpack(b[3][0][0]);
+  assert.equal(ring.length, 10);
+  for (const [x,y] of ring) assert.ok(frames.some(f => !f.base && Math.hypot(f.X-x, f.Y-y) < .001));
+  const front = frames[0];
+  assert.ok(front.front && Math.abs(front.w - 140.574) < .001);
+  const top = (east, south) => {
+    const a = front.w - east;
+    const x = front.X + front.u*a - front.v*south, y = front.Y + front.v*a + front.u*south;
+    return Math.max(...roof.map(t => roofHeight(x, y, t)));
+  };
+  for (const [x, y, height] of [[80,24,42.115], [8,104,42.115], [25,138,42.115], [0,135,12.83],
+    [120,60,12.26], [87,60,41.62], [63,119,41.25]]) assert.ok(Math.abs(top(x,y) - height) < .001);
+  assert.equal(top(63,108), -Infinity);
+  const bay = frames.find(f => Math.abs(f.w - 15.76) < .001 && f.base);
+  assert.equal(bay.base, 12.42);
+});
+
+test("Building 5 retains the divided lights, door leaves and corner transoms at both ranges", () => {
+  const { faces } = sites.get(18014);
+  for (const view of [trace(18014), trace(18014, 206, true)]) {
+    checkBacking(18014, view, faces);
+    const panes = view.glass;
+    assert.equal(panes.length, 442);
+    assert.deepEqual([0,2,3,5].map(k => panes.filter(({ args }) => args[5] === k).length), [345,41,8,48]);
+    const hall = panes.filter(({ f }) => Math.abs(f.w - 81.62) < .01);
+    assert.equal(hall.length, 40);
+    assert.equal(hall.filter(({ args }) => args[5] === 5).length, 21);
+    for (let i = 0; i < panes.length; i++) {
+      const { f, args: [x,y,,w,h] } = panes[i];
+      for (let j = 0; j < i; j++) {
+        if (panes[j].f !== f) continue;
+        const [a,b,,s,t] = panes[j].args;
+        assert.ok(Math.abs(a-x) >= (w+s)/2 || b+t <= y || y+h <= b, "overlap at " + [f.bearing,x,y]);
+      }
+    }
+  }
+});
+
+test("Building 5 thresholds sit on local grades and all four long pads reach the road edges", () => {
+  const { b } = sites.get(18014);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const near = trace(18014, 35, false, (x,y) => terrain.elevationAt(x,y) - base);
+  const sills = near.box.filter(({ args }) => args[5] === 1.05);
+  assert.equal(sills.length, 9);
+  for (const { f, args: [x,y,,w,h] } of sills) for (const edge of [x-w/2,x+w/2]) {
+    const step = y + h - f.rise(edge, 1.005) - .36;
+    assert.ok(step > .06 && step < .16, step);
+  }
+  const curbs = near.apron.filter(({ f, args: [ring] }) => ring[2][1] > 15 && Math.abs(f.w-81.62) > .01);
+  assert.equal(curbs.length, 4);
+  for (const { f, args: [ring] } of curbs) for (const [x,d] of ring.slice(2)) {
+    const road = z => [924,962].some(i => insidePolygon(streets.roads[i],
+      10*(f.X + f.u*x + f.v*z), 10*(f.Y + f.v*x - f.u*z)));
+    assert.ok(!road(d) && road(d+.01), [f.bearing, x, d]);
+  }
+  const racks = near.column.filter(({ args }) => args[3] === .168);
+  assert.equal(racks.length, 4);
+  assert.ok(racks.every(({ args: [x] }) => x < 20));
+  const beds = near.apron.filter(({ args }) => args[3] === "bed");
+  assert.equal(beds.length, 2);
+  for (const [X,Y,w] of courts.get(18014).shrubs) {
+    assert.ok(beds.some(({ f, args: [ring] }) => {
+      const x = (X-f.X)*f.u + (Y-f.Y)*f.v, d = (X-f.X)*f.v - (Y-f.Y)*f.u;
+      return inside(x,d,ring) && d-w/2 > .55 && (x+w/2 < 43.53 || x-w/2 > 51.51);
+    }));
+  }
+});
 
 test("Clifton turns three equal boxes around one center and lights the eight exposed corners", () => {
   const { study, frames, shape, display, faces, roof } = sites.get(2979);

@@ -50,7 +50,7 @@ const area = (r) => {
   return sum / 2;
 };
 
-// One building's triangles, in feet. emit(x, up, z, normal, "wall" | "roof", u, v)
+// One building's triangles, in feet. emit(x, up, z, normal, part, u, v, optionalTint)
 export function shell(polygons, height, emit) {
   for (const [outer] of polygons) drawRing(simplify(outer), height, emit);
 }
@@ -162,7 +162,7 @@ export function* farCitySteps({
       const height = heightOf(b) || (summer && fittedPeak(b, true)) || 12;
       const profile = roofProfileFor?.(b, height);
       if (profile) {
-        extra += profile.index.length;
+        extra += profile.capacity ?? profile.index.length;
         parts.push({ b, height, profile, ring: b[3][0][0] });
       } else for (const [outer] of b[3]) {
         const ring = simplify(outer);
@@ -188,7 +188,7 @@ export function* farCitySteps({
       const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
       // Every flat deck lines up with the footprint, stepped or not.
       let roof;
-      const emit = (x, y, z, normal, part, u, v) => {
+      const emit = (x, y, z, normal, part, u, v, tint) => {
         if (part === "roof") [u, v] = (roof ??= roofPlan(ring, row))(x, -z);
         const i = used++, j = 4 * i;
         indices[countIndex++] = i;
@@ -197,7 +197,7 @@ export function* farCitySteps({
         points[3 * i + 2] = z;
         for (let k = 0; k < 3; k++) normals[j + k] = Math.round(normal[k] * 127);
         // Ground shade matches the distant avenue.
-        const c = part === "wall" ? wall : part === "hip" ? pitched : flat;
+        const c = tint ?? (part === "wall" ? wall : part === "hip" ? pitched : flat);
         const light = part === "wall" && y <= 0 ? .72 : 1;
         tints[j] = Math.round(Math.min(1, c.r * light) * 255);
         tints[j + 1] = Math.round(Math.min(1, c.g * light) * 255);

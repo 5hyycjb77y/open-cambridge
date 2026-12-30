@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readCity } from "./context.js";
+import { insidePolygon } from "./footprint.mjs";
 import { readFileSync } from "node:fs";
 import { Group, Matrix4, MeshLambertMaterial } from "three";
 import { drawPerimeters } from "./perimeters.js";
@@ -18,12 +19,13 @@ import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { jeffersonFive } from "./neighborhood-east-jefferson.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
 import { elmBay } from "./neighborhood-east-elm-bay.mjs";
-const studies = { ...elmBay, ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+const studies = { ...elmBay, ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...jeffersonFive, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
 
 test("The timber screen at 229 Elm replaces only the long street segment of fence 198", () => {
   const [{ id, path }] = gates.filter(g => g.row === 6727);
@@ -296,6 +298,38 @@ test("each illustrated approach matches an existing perimeter in this snapshot",
     }
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+test("Building 5 clears the roads on its three frontages up to each mapped edge", async () => {
+  const saved = globalThis.fetch;
+  globalThis.fetch = async path => new Response(readFileSync(new URL("../" + path, import.meta.url)));
+  try {
+    const { streets } = await readCity();
+    const apply = gateOpenings(new Set([18014]), gates);
+    const off = gateOpenings(new Set([2811,2823]), gates);
+    const road = (x,y) => [924,962].some(i => insidePolygon(streets.roads[i], x, y));
+    for (const id of [6394,6397,6398,7430,7444,7445,8315]) {
+      const [,kind,,path] = streets.perimeters.fences.find(r => r[0] === id);
+      const runs = apply(id,kind,path);
+      assert.equal(off?.(id,kind,path), undefined);
+      assert.equal(apply(id,"WALL",path), undefined);
+      assert.equal(apply(id,kind,path.with(0, path[0]+1)), undefined);
+      assert.equal(runs.length === 0, id === 7430 || id === 7445);
+      for (const run of runs) for (let k = 2; k < run.length; k += 2) {
+        const [x,y,a,b] = run.slice(k-2,k+2);
+        assert.ok(!road((x+a)/2,(y+b)/2));
+      }
+      for (const { segment, from, to } of gates.filter(g => g.row === 18014 && g.id === id)) {
+        const [x,y,a,b] = path.slice(segment*2, segment*2+4);
+        const onRoad = t => road(x+(a-x)*t, y+(b-y)*t);
+        for (let k = 0; k < 64; k++) assert.ok(onRoad(from+(to-from)*(k+.5)/64));
+        if (from > 0) assert.ok(!onRoad(from-.00001) && onRoad(from+.00001));
+        if (to < 1) assert.ok(onRoad(to-.00001) && !onRoad(to+.00001));
+      }
+    }
+  } finally {
+    globalThis.fetch = saved;
   }
 });
 

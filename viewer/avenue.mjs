@@ -1,4 +1,5 @@
 import { finishNow } from "./slices.mjs";
+import { riverProfile } from "./river-houses.mjs";
 import { flatNormals } from "./flat-normals.mjs";
 import { splitFronts } from "./avenue-harvard.mjs";
 // Street-level details on real wall planes, with a hard boundary between
@@ -307,10 +308,14 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     if (!broad && h < (corridor && distance <= radius ? 12 : 48)) continue;
     // A stepped tower is recognizable well beyond the trim and glazing
     // range. Use its actual survey silhouette whenever its tile is in
-    // memory. No extra tile requests, wall analysis or window geometry.
-    const model = (h >= 55 && modelFor?.(b[4])) || roofProfileFor?.(b, h);
+    // memory. The illustrated river landmarks also color those same
+    // triangles and carry a few details on the measured faces.
+    const survey = h >= 55 && modelFor?.(b[4]);
+    const model = survey
+      ? (roofProfileFor && riverProfile(b, h, survey)) || survey
+      : roofProfileFor?.(b, h);
     plan.push({ b, h, model });
-    if (model) capacity += model.index.length;
+    if (model) capacity += model.capacity ?? model.index.length;
     else for (const [ring] of b[3]) capacity += 3 * ring.length;
   }
   if (!capacity) return;
@@ -327,6 +332,14 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     if (++count % 64 === 0) yield;
     const study = studyFor(b) || genericStudy(b);
     const col = new T.Color(study?.[2] ?? displayColor?.(b, h) ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
+    if (model?.river) {
+      const start = vertex;
+      model.draw((x, y, z, normal, part, u, v, color) =>
+        add(x, Math.max(0, y), z, color, part === "wall" ? wallTone(y) : 1, u, v));
+      rows.fill(b[4], face, face + (vertex - start) / 3);
+      face += (vertex - start) / 3;
+      continue;
+    }
     if (model) {
       const { base } = dimensions(model);
       const swatch = roofColorOf?.(b);

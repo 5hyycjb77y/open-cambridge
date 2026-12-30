@@ -65,6 +65,7 @@ import { sodenCourt, drawSodenCourt } from "./neighborhood-east-soden-court.mjs"
 import { rollins, drawRollins } from "./neighborhood-east-rollins.mjs";
 import { corcoran, drawCorcoran } from "./neighborhood-east-corcoran.mjs";
 import { lancaster, drawLancaster } from "./neighborhood-east-lancaster.mjs";
+import { jeffersonFive, drawJeffersonFive } from "./neighborhood-east-jefferson.mjs";
 import { riceGable, drawRiceGable } from "./neighborhood-east-rice-gable.mjs";
 import { elmGable, drawElmGable } from "./neighborhood-east-elm-gable.mjs";
 import { broadwayCourt, drawBroadwayCourt } from "./neighborhood-east-broadway-court.mjs";
@@ -83,6 +84,7 @@ export const studies = {
   ...riceGable,
   ...corcoran,
   ...lancaster,
+  ...jeffersonFive,
   ...allstonCourt,
   ...elmBay,
   ...elmPorch,
@@ -153,6 +155,7 @@ export function draw(f, pen, study) {
   if (amoryCourt[f.row]) return drawAmoryCourt(f, pen);
   if (corcoran[f.row]) return drawCorcoran(f, pen);
   if (lancaster[f.row]) return drawLancaster(f, pen);
+  if (jeffersonFive[f.row]) return drawJeffersonFive(f, pen);
   if (perryPath[f.row]) return drawPerryPath(f, pen);
   if (pearlYard[f.row]) return drawPearlYard(f, pen);
   if (elmGable[f.row]) return drawElmGable(f, pen);
