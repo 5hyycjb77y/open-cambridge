@@ -283,6 +283,13 @@ const fragmentShader = `
     vec3 n = normalize(outward);
     vec3 tangent = vec3(n.z,0.,-n.x);
     vec3 ray = vec3(dot(eye,tangent),eye.y,-dot(eye,n));
+    #ifdef RAKED_GLASS
+    // Use the pane's own up direction for the view into the room.
+    if(n.y!=0.) {
+      tangent = normalize(tangent);
+      ray.xy = vec2(dot(eye,tangent),dot(eye,cross(n,tangent)));
+    }
+    #endif
     vec3 reflected = reflect(eye,n);
     float id = clamp(pane.z,0.,.99999);
     float variation = fract(id*17.38+.43);
@@ -366,7 +373,7 @@ const fragmentShader = `
   }
 `;
 
-// The geometry is a batch of vertical, world-space quads. Its room attribute
+// The geometry is a batch of world-space quads. Its room attribute
 // stores width and height in feet, a stable [0,1] seed, and a pane class
 // (0 home, 1 office, 2 shop, 3 door, 4 smoked office, 5 reflective curtain wall,
 // 6 additional street display, 7 matching door, 8 library / gallery, 9 its door,

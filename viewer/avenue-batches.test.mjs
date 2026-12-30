@@ -184,6 +184,45 @@ test("fine trim keeps its wall transform and fades without the permanent frame o
   dispose(group);
 });
 
+test("the plant windows lean from their sills, reflect in the pane plane and keep the picking row", t => {
+  const doc = globalThis.document;
+  t.after(() => {
+    if (doc === undefined) delete globalThis.document;
+    else globalThis.document = doc;
+  });
+  const ctx = new Proxy({}, { get: () => () => ({ width: 128, addColorStop() {} }), set: () => true });
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  const sky = {}, field = { texture: {}, center: {}, span: 500 };
+  for (const mobile of [true, false]) {
+    const group = new Group();
+    const layer = facadeBatches(group, sky, field, mobile);
+    const screen = { X: 12, Y: 14, base: 7, w: 10, row: 717, u: .8, v: -.6 };
+    layer.writer(screen).glass(5, 2, .25, 4, 4, 5, .25, Math.PI / 2, 3);
+    layer.writer({ ...screen, row: 6496 }).glass(5, 2, .25, 4, 4, 1, .25);
+    layer.finish();
+    assert.equal(group.children.length, 1);
+    const [mesh] = group.children;
+    const { position, normal, room, uv } = mesh.geometry.attributes;
+    assert.deepEqual([...mesh.userData.rows], [717,717,6496,6496]);
+    assert.equal(mesh.material.defines.RAKED_GLASS, 1);
+    const point = i => new Vector3().fromBufferAttribute(position, i);
+    const at = point(0), across = point(1).sub(at), up = point(3).sub(at);
+    assert.ok(at.distanceTo(new Vector3(14.65, 9, -9.2)) < 1e-5);
+    assert.ok(up.distanceTo(new Vector3(2.4, 4, 1.8)) < 1e-5);
+    assert.ok(Math.abs(across.length() - 4) < 1e-5);
+    const perpendicular = across.cross(up).normalize();
+    for (let i = 0; i < 4; i++) {
+      assert.ok(perpendicular.distanceTo(new Vector3().fromBufferAttribute(normal,i)) < 1e-5);
+      assert.equal(room.getY(i), 5);
+      assert.equal(room.getY(i + 4), 4);
+      assert.equal(uv.getX(i), uv.getX(i + 4));
+      assert.equal(uv.getY(i), uv.getY(i + 4));
+    }
+    assert.ok(point(7).sub(point(4)).distanceTo(new Vector3(0,4,0)) < 1e-5);
+    dispose(group);
+  }
+});
+
 test("only modeled atriums add a clear glass draw, with no room canvas", () => {
   for (const mobile of [true, false]) {
     const group = new Group();
