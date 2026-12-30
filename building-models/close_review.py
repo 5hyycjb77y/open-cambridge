@@ -8,7 +8,8 @@ saved records or coverage. Each JSON line is a review request or a hold.
 When present, preview.overlaps indexes panes from zero in the delivered order.
 Coincident glass is a hold. Check offset pairs against the photo and the wall
 before deciding whether a second layer belongs there. preview.sealed names panes
-inside closed wall cavities in the rebuilt model.
+inside closed wall cavities in the rebuilt model. preview.screened marks
+near-total coverage of a packed pane by other faces for visual review.
 """
 
 import argparse
@@ -121,6 +122,61 @@ def pane_overlaps(data, count):
     return conflicts
 
 
+def screened_panes(data, entry):
+    """Flag panes almost covered by nearby faces in a head-on view of the Walk pack."""
+    if not entry["panes"]:
+        return []
+    import numpy as np
+    from shapely import Polygon, box, union_all
+    import walk_details
+
+    def clip(points, limit, sign):
+        # Clip in depth before projecting. A return can cross the plane
+        # of the glass or recede beyond the part we want to inspect.
+        result = []
+        for i, b in enumerate(points):
+            a = points[i - 1]
+            da, db = sign * (a[2] - limit), sign * (b[2] - limit)
+            if (da >= 0) != (db >= 0):
+                result.append(a + (b - a) * (da / (da - db)))
+            if db >= 0:
+                result.append(b)
+        return result
+
+    vertices, faces = walk_details.geometry(data, entry)
+    triangles = (vertices / walk_details.SCALE)[faces]
+    low, high = triangles.min(axis=1), triangles.max(axis=1)
+    panes = struct.Struct("<7f")
+    tail = memoryview(data)[-entry["panes"] * panes.size:]
+    # Ignore grid rounding at the glass and objects farther than a
+    # deep reveal. Opaque doors can legitimately cover a kit opening.
+    near, far = .007, .68
+    hits = []
+    for i, (x, y, z, u, v, w, h) in enumerate(panes.iter_unpack(tail)):
+        dx, dy = abs(v) * w / 2 + abs(u) * far, abs(u) * w / 2 + abs(v) * far
+        nearby = ((low[:, 0] < x + dx) & (high[:, 0] > x - dx)
+                  & (low[:, 1] < y + dy) & (high[:, 1] > y - dy)
+                  & (low[:, 2] < z + h) & (high[:, 2] > z))
+        # Local coordinates across the pane, up and outward.
+        local = (triangles[nearby] - [x, y, z]) @ [[-v, 0, u], [u, 0, v], [0, 1, 0]]
+        front = ((local[:, :, 0].min(1) < w / 2) & (local[:, :, 0].max(1) > -w / 2)
+                 & (local[:, :, 2].min(1) < far) & (local[:, :, 2].max(1) > near))
+        patches = []
+        for triangle in local[front]:
+            points = clip(clip(triangle, near, 1), far, -1)
+            if len(points) >= 3:
+                shape = Polygon([(a, b) for a, b, _ in points])
+                if shape.area > 1e-9:
+                    patches.append(shape)
+        if patches:
+            # Both sides of a board can project to the same patch.
+            pane = box(-w / 2, 0, w / 2, h)
+            fraction = pane.intersection(union_all(patches)).area / pane.area
+            if fraction > .90:
+                hits.append(dict(pane=i, fraction=round(fraction, 5)))
+    return hits
+
+
 def sealed_glass(parts):
     """Find panes in window cuts that never reached the outside of a wall."""
     import numpy as np
@@ -210,6 +266,9 @@ def rebuild(row, path, d, record, facts, fit_grid=False):
             if sealed:
                 sizes["sealed"] = sealed
                 reasons.append("glass inside a sealed wall cavity")
+            screened = screened_panes(data, entry)
+            if screened:
+                sizes["screened"] = screened
             overlaps = pane_overlaps(data, entry["panes"])
             if overlaps:
                 sizes["overlaps"] = overlaps
