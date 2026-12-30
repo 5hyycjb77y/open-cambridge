@@ -79,6 +79,8 @@ class Guide(unittest.TestCase):
             Image.new("RGB", (40, 30)).save(photo)
             page.write_text("<html>")
             self.assertEqual(prepare.city_photo(photo, at.replace("www.cambridgema.gov/Assess", "WWW.cambridgema.gov/assess") + "?x=1"), (photo, at))
+            other = at.replace("/Assess/", "/")
+            self.assertEqual(prepare.city_photo(photo, other), (photo, other), "the address is kept as found")
             for file, address in ((page, at), (photo, "https://www.cambridgema.gov/propertydatabase/123"), (Path(t) / "none.jpg", at)):
                 with self.subTest(file=file.name, address=address), self.assertRaises(SystemExit):
                     prepare.city_photo(file, address)
@@ -233,6 +235,97 @@ class Guide(unittest.TestCase):
         self.assertIn("differ in color", neighbors.compare(*colors)[0])
         missing = house("1", 0, [], seen), house("2", 20, [])
         self.assertIn("one thing across the wall", neighbors.compare(*missing)[0])
+
+    def test_panes_drawn_over_each_other_are_named(self):
+        import pickle
+
+        import apply_row
+        import numpy as np
+        from build import as_mesh, box as solid
+
+        def glass(name, y0, y1, x=0.0):
+            m = as_mesh(solid(x, x + 0.1, y0, y1, 3, 7))
+            return (name + " glass", "glass", "photo", np.array(m.vertices), np.array(m.faces))
+
+        with tempfile.TemporaryDirectory() as t:
+            for parts, want in (([glass("a", 0, 3), glass("b", 2, 5), glass("c", 8, 9)], [("a", "b", 1.0, 4.0)]),
+                                ([glass("a", 0, 3), glass("b", 2, 5, x=2)], []), ([], [])):
+                (Path(t) / "parts.pkl").write_bytes(pickle.dumps({"parts": parts}))
+                self.assertEqual(list(apply_row.layered(Path(t))), want)
+
+    def test_reading_says_what_it_ignored(self):
+        import apply
+
+        spec = {"parts": [{"name": "steps 1"}]}
+        reading = {"drop": ["steps 1", "steps *"], "set": {"bay 9": {}}, "openings": [{"on": "front A", "glass_from": 0.2}]}
+        self.assertEqual([line.split(":")[0] for line in apply.ignored(spec, reading)], ["drop", "set", "openings, front A"])
+
+    def test_corners_next_door_need_a_clear_height(self):
+        import contextlib
+        import io
+
+        import corners
+        import numpy as np
+
+        xs, ys = (v.ravel() for v in np.meshgrid(np.arange(20.5, 40), np.arange(0.5, 20)))
+        z = np.where(xs < 30, 25.0, 18.0 + 6 * (np.arange(len(xs)) % 2))  # flat on the near side, broken on the far side
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            square = lambda a, b: [[a, 0], [b, 0], [b, 20], [a, 20], [a, 0]]  # noqa: E731
+            (d / "facts.json").write_text(json.dumps({"footprint": [square(0, 10)], "around": {"neighbors": [square(20, 40)]}}))
+            np.save(d / "points.npy", np.c_[xs, ys, z, np.full(len(xs), 6), np.ones(len(xs))])
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                corners.neighbors(d)
+        self.assertEqual(sorted(re.findall(r"PY, (.*?)\]", out.getvalue())), ["20.0, 0.0, 25.0", "20.0, 20.0, 25.0"])
+
+    def test_scan_names_outlines_that_are_not_buildings(self):
+        import scan
+        from shapely.geometry import box
+
+        self.assertEqual(scan.not_a_building(box(0, 0, 60, 4), 1, {1: ["1-1"]}), "SLIVER")
+        self.assertEqual(scan.not_a_building(box(0, 0, 60, 30), 1, {}), "NO LOT")
+        self.assertEqual(scan.not_a_building(box(0, 0, 60, 30), 1, {1: ["1-1"]}), "")
+
+    def test_find_lists_a_persons_own_photos(self):
+        from unittest import mock
+
+        import find
+
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict("os.environ", {find.LOCAL: t}):
+            (Path(t) / "index.csv").write_text("file,map_rows,city_account,city_url\na.jpg,5,77,\nb.jpg,6 8,,\nc.jpg,9,,\n")
+            self.assertEqual([f.name for f, _ in find.local_photos(8, {"77"})], ["a.jpg", "b.jpg"])
+        with mock.patch.dict("os.environ", clear=True):
+            self.assertEqual(find.local_photos(8, {"77"}), [])
+
+    def test_queue_finishes_buildings_before_starting_more(self):
+        import shutil
+        import subprocess
+
+        if not shutil.which("node"):
+            self.skipTest("needs Node")
+        source = (HERE / "workflows/model-queue.js").read_text().replace("export const meta", "const meta")
+        play = """
+const order = [], args = {do: 'model', rows: Array.from({length: 20}, (_, i) => ({row: i + 1})), repo: '', python: '', scratch: ''};
+let busy = 0, most = 0;
+const log = () => {}, parallel = (f) => Promise.all(f.map((g) => g()));
+const agent = async (_, {label}) => {
+  most = Math.max(most, ++busy); order.push(label); await new Promise((r) => setTimeout(r, 1)); busy--;
+  const [kind, n] = label.split(' '), row = +n, lesson = '';
+  if (kind === 'model') { if (row === 2) throw Error('boom'); return row === 1 ? null : {row, status: row === 3 ? 'skipped' : 'built', lesson}; }
+  if (kind === 'review') return {row, verdict: label.endsWith('again') || row > 6 ? 'accept' : 'fix', findings: ['x'], lesson};
+  if (kind === 'fix') return {row, builds: row !== 4, shape_changed: row === 5, done: '', lesson};
+  return {row, verdict: 'accept', findings: [], lesson};
+};
+(async () => {
+const got = await (async () => {""" + source + """})();
+console.log(JSON.stringify({order, most, status: got.rows.map((r) => r.status)}));
+})()"""
+        r = json.loads(subprocess.run(["node", "-e", play], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(r["status"], ["failed", "failed", "skipped", "needs lead", *["ready"] * 16])
+        self.assertLessEqual(r["most"], 8)
+        self.assertLess(r["order"].index("review 7"), r["order"].index("model 20"))
+        self.assertIn("review 5 again", r["order"])
+        self.assertIn("check 6", r["order"])
 
     def test_clean_keeps_what_it_says(self):
         import contextlib

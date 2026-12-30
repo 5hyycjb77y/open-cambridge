@@ -59,8 +59,10 @@ def city_photo(file, address):
     from PIL import Image
 
     f = Path(file).expanduser()
-    address = re.sub("^" + re.escape(identity.CITY_PHOTOS), identity.CITY_PHOTOS, address.strip().split("?")[0].split("#")[0], flags=re.I)
-    if not address.startswith(identity.CITY_PHOTOS) or address == identity.CITY_PHOTOS:
+    address = address.strip().split("?")[0].split("#")[0]
+    for folder in identity.CITY_PHOTO_FOLDERS:
+        address = re.sub("^" + re.escape(folder), folder, address, flags=re.I)
+    if not address.startswith(identity.CITY_PHOTO_FOLDERS) or address in identity.CITY_PHOTO_FOLDERS:
         sys.exit(f"the photo's address should start with {identity.CITY_PHOTOS}")
     if not f.is_file():
         sys.exit(f"no file at {f}")
@@ -111,10 +113,15 @@ def look(f):
     return np.asarray(ImageOps.exif_transpose(Image.open(f)).convert("L").resize((64, 48)), float).ravel()
 
 
+def same(a, b):
+    import numpy as np
+
+    return np.corrcoef(look(a), look(b))[0, 1] > 0.9
+
+
 def one(row, account, city=(), from_city=False):
     import gather
     import identity
-    import numpy as np
 
     old = WORK / str(row)
     if old.exists() and (not from_city or (old / "reading.json").exists()):
@@ -143,16 +150,18 @@ def one(row, account, city=(), from_city=False):
             sys.exit(f"account {main} is on lot {elsewhere}, not on this building's lot {lot}")
         if not use:
             sys.exit(f"account {main} is not on this building's lot, or has no photo. Use find.py {row}")
-    saved = []
+    saved, repeats = [], 0
     for p in sorted(found, key=lambda p: p["property_id"] != main):
         mine = [(download(name, p["property_id"]), f"{SITE}/{name}/{p['property_id']}.jpg") for key, name in COLLECTIONS.items() if p[key] == "1"]
-        if len(mine) == 2 and np.corrcoef(look(mine[0][0]), look(mine[1][0]))[0, 1] > 0.9:
-            mine = mine[:1]
         if len(saved) >= 3:
             break
-        saved += mine
+        for photo in mine:  # both collections, or two accounts on one lot, can hold the same picture
+            if any(same(photo[0], s[0]) for s in saved):
+                repeats += 1
+            else:
+                saved.append(photo)
     if from_city:
-        use = [c for c in use if not any(np.corrcoef(look(c[0]), look(s[0]))[0, 1] > 0.9 for s in saved)]
+        use = [c for c in use if not any(same(c[0], s[0]) for s in saved)]
         if not use:
             sys.exit("the City's page has only the photo(s) already saved")
     dated = [from_city] * len(use) + [True] * 3
@@ -199,7 +208,8 @@ def one(row, account, city=(), from_city=False):
         if photo and len(use) > 1:
             shutil.copyfile(d / "read.png", d / f"read-{photo[0]}.png")
     check = "" if main in known or from_city else f". Check that the City page for this account says lot {lot}"
-    print(f"READY {len(use)} photo(s), account {main}{check}" + (f". Compare read-photo-0.png to read-photo-{len(use) - 1}.png" if len(use) > 1 else ""))
+    left = f", {repeats} repeated picture(s) left out" if repeats else ""
+    print(f"READY {len(use)} photo(s){left}, account {main}{check}" + (f". Compare read-photo-0.png to read-photo-{len(use) - 1}.png" if len(use) > 1 else ""))
 
 
 def main():

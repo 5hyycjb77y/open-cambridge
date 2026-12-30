@@ -71,6 +71,21 @@ def tiny(d, solved):
             yield name, (round(u1 - u0, 1), round(z1 - z0, 1))
 
 
+def layered(d):
+    """Panes drawn over each other on one wall, as (first, second, feet wide, feet tall). Two copies in one place flicker."""
+    import numpy as np
+    from close_review import pane_overlaps
+    from walk_details import pane
+
+    glass = [(n, V, F) for n, m, _, V, F in pickle.loads((d / "parts.pkl").read_bytes())["parts"] if m == "glass"]
+    middle = np.mean([V[:, :2].mean(0) for _, V, _ in glass], axis=0) if glass else None
+    flat = [(n, p) for n, V, F in glass if (p := pane(V, F, middle))]
+    data = np.array([p for _, p in flat], "<f4").tobytes()
+    for o in pane_overlaps(data, len(flat)):
+        a, b = (flat[i][0].removesuffix(" glass") for i in o["panes"])
+        yield a, b, o["width_ft"], o["height_ft"]
+
+
 def unmodeled(d, least=12):
     """Patches of laser roof with no model under them: decks, ells and porches, or a part torn down since."""
     import numpy as np
@@ -148,16 +163,19 @@ def main(row, *flags):
     with tempfile.TemporaryDirectory() as t:
         wrapped = Path(t) / "readings.json"
         wrapped.write_text(json.dumps({row: reading}))
-        run(KIT / "apply.py", wrapped, *flags)
+        applied = run(KIT / "apply.py", wrapped, *flags)
     built = run(KIT / "model.py", "finish", d)
     print(run(KIT / "review.py", d, "--quick"))
     say = ("loose pieces", "ouches nothing", "Not watertight", "near x", "off the wall", "renamed to fit")
     print("\n".join(line for line in built.splitlines() if any(s in line for s in say)))
+    print("\n".join(line for line in applied.splitlines() if line.startswith("LOOK")))
     solved, facts = (json.loads((d / n).read_text()) for n in ("solved.json", "facts.json"))
     for a, b in twice(d, solved):
         print(f"LOOK: {a} and {b} are the same place, seen in two photos. Keep the one that shows it best")
     for name, (w, h, w1, h1) in moved(d, solved):
         print(f"LOOK: the kit changed {name}. Your mark is {w} by {h} ft, the model has {w1} by {h1} ft, or it sits elsewhere. Compare openings.png with the whole frame. See 'Keep a window box' in review.md")
+    for a, b, w, h in layered(d):
+        print(f"LOOK: the glass of {a} and {b} overlaps by {w:.1f} by {h:.1f} ft on one wall. If one is a guess, put its wall in blank. If both are in the photo, correct their edges")
     for q in unmodeled(d):
         (x0, y0), (x1, y1) = q[:, :2].min(0), q[:, :2].max(0)
         print(f"LOOK: the laser has {len(q)} roof points at about {sorted(q[:, 2])[len(q) // 2]:.0f} ft with no model under them, x {x0:.0f} to {x1:.0f}, y {y0:.0f} to {y1:.0f}. Model that part, or say in unresolved why not")

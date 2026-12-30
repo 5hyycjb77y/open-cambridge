@@ -21,4 +21,4 @@ The same as in [modeler.md](modeler.md): no network, no Git command that changes
 
 ## Report
 
-For each finding: fixed, refused with the reason, or left open. Say whether the camera or the main shape changed, because that calls for a second review.
+For each finding: fixed, refused with the reason, or left open. Say whether the camera or the main shape changed, because that calls for a second review. Otherwise a reviewer checks only the places you were asked to fix, so name any other place you touched.

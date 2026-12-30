@@ -38,6 +38,9 @@
 | `has no solved camera` | That photo needs more marks or edges |
 | `loose pieces` or `Not watertight` | A part doesn't touch the building. The message gives its place. Move or drop it |
 | `corners renamed to fit` | The kit changed a corner name for you. Check that it was right |
+| `LOOK: the glass of ... overlaps` | Two windows are drawn over each other. Usually one is an automatic guess: put its wall in `blank`. If both are real, correct their edges |
+| `LOOK: drop: no drafted part is called`, or `set:` | The name must match exactly, and `*` doesn't work. `part.py DIR list` prints the names |
+| `LOOK: openings, ...: glass_from does nothing here` | Take that door out of `openings` and add it under `parts` |
 | `LOOK: no camera was solved` | Add marks |
 | `was changed after the last build` | `reading.json` is newer than the model. Run `apply_row.py`, look at the pictures again, then save |
 | `doesn't rebuild the same`, `no longer builds as saved` | Look for `steps` marked `guess`. The kit chooses their number from the height above the ground, and a tiny rounding can add or remove one. Give them `to`, the height of the ground at their foot in feet. Then build and save again |

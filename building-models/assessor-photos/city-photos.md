@@ -10,7 +10,9 @@ You can look for one yourself in the [Property Database](https://www.cambridgema
 .venv/bin/python building-models/assessor-photos/tools/prepare.py 8004 --account 12345 --city-photo ~/Downloads/house.jpg "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0123/house.jpg"
 ```
 
-This contacts nobody at the City. Repeat `--city-photo` to add another, up to three.
+This contacts nobody at the City. The address may also start with `https://www.cambridgema.gov/PropertyDatabase/Photos/`. Keep it as you found it. Repeat `--city-photo` to add another, up to three.
+
+**If you keep many photos**, put them in one folder with an `index.csv` that has the columns `file`, `map_rows`, `city_account` and `city_url`. Set `OPEN_CAMBRIDGE_PHOTOS` to that folder, and `find.py` also lists your copies for a row, including ones filed under another building on the same account. It says when two photos are the same file. Nothing is uploaded.
 
 ## Direct access
 

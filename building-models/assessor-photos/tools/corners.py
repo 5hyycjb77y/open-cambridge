@@ -3,6 +3,7 @@
 
   python corners.py ROW
   python corners.py ROW --windows    where the last build put each measured window, as marks for another photo
+  python corners.py ROW --neighbors  roof corners of the buildings next door, for a photo that shows too few of its own
 
 A ground mark ties the foot of a wall corner in the photo to its place on the building. Copy the line for a corner
 whose foot you can see, and put its read.png pixel in place of PX, PY. The height is the ground's, so the pixel must be
@@ -34,6 +35,29 @@ def windows(d, spec):
             print(f"  [PX, PY, {x:.1f}, {y:.1f}, {z:.1f}]   {label} of {p['name']}, from {p['px'][0]}")
 
 
+def neighbors(d):
+    """Corners of the outlines nearby, with the height of the laser roof just inside each."""
+    import numpy as np
+    import shapely
+
+    facts, P = json.loads((d / "facts.json").read_text()), np.load(d / "points.npy")
+    P = P[P[:, 3] == 6]
+    print("Roof corners next door, nearest first. The City outline follows the wall or the eave, so expect up to 2 ft of error.")
+    print("Use one only if the photo shows that corner and nothing has changed there.")
+    here = shapely.union_all([shapely.Polygon(r).buffer(0) for r in facts["footprint"]])
+    found = []
+    for ring in facts["around"]["neighbors"]:
+        g = shapely.Polygon(ring).buffer(0)
+        for x, y in shapely.get_coordinates(g.simplify(1).normalize())[:-1]:
+            near = P[(np.hypot(P[:, 0] - x, P[:, 1] - y) < 3) & shapely.contains_xy(g, P[:, 0], P[:, 1])]
+            if len(near) >= 4 and np.ptp(np.percentile(near[:, 2], [20, 80])) < 2:
+                found.append((here.distance(shapely.Point(x, y)), x, y, float(np.median(near[:, 2]))))
+    for away, x, y, z in sorted(found)[:12]:
+        print(f"  [PX, PY, {x:.1f}, {y:.1f}, {z:.1f}]   {away:.0f} ft from this building")
+    if not found:
+        print("  none with a clear laser height")
+
+
 def main(row, *flags):
     from shorthand import spot
 
@@ -41,6 +65,8 @@ def main(row, *flags):
     if not (d / "spec.json").exists():
         sys.exit(f"building-models/work/{row} is not prepared. Run prepare.py {row} first")
     spec, survey = (json.loads((d / n).read_text()) for n in ("spec.json", "survey.json"))
+    if "--neighbors" in flags:
+        return neighbors(d)
     if "--windows" in flags:
         return windows(d, spec)
     ground = survey["ground"]

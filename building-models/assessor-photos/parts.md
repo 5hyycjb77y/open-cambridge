@@ -5,7 +5,7 @@ Most buildings never need this page. Use it when the drafted roof or walls are w
 Make changes in `reading.json`, never in `spec.json`:
 
 - `set`: change a drafted part, as in `{"bay 1": {"top": 12}}`
-- `drop`: remove parts, as in `["steps 1"]`
+- `drop`: remove parts, as in `["steps 1"]`. Names must match exactly, so `*` does nothing
 - `parts`: add parts, in the form described below
 
 To find positions in feet, use `corners.py` and `photo.py`, as [review.md](review.md#helpful-commands) lists.
@@ -189,12 +189,21 @@ Four things earlier models ran into:
 - A door that opens onto a deck gets automatic steps. Set `"stoop": false`, and draw any real steps yourself.
 - A picture window over 6 ft wide counts as an odd size at the gate. If the photo shows one, keep it and say so in `unresolved`.
 
+- **Windows you add under `parts` don't stop the automatic ones.** Only an entry in `openings` or `blank` does. List their wall in `blank`, also for guessed windows, doors placed in feet, and every wall of a mass you added. Otherwise a second window is drawn over yours.
+- A list of `panes` widths starts at the right as seen from outside on `front` and `left` walls, and at the left on `back` and `right` walls.
+- With a casing, the box includes the sill: the glass opening starts 0.3 ft above the bottom of the box.
+- To frame a measured window with thin blocks, build once, copy its size from `corners.py ROW --windows`, and make the frame 0.04 ft larger on each side.
+
 **Solids**
 
 - A `mass` with a `base` and a `roof` has a roof slab 0.5 ft thick. For a thin canopy or hood, set `thick`.
 - Two parts that share a face flicker in the viewer. Set a `block` 0.04 ft in or out from the wall it lies on.
 - A chimney or pipe has to start below the roof, but above the ceiling line of any wall next to it, or it shows through that wall. Check it in `views.png`.
 - Balusters are about 0.42 ft apart whatever you write. For a rail with wide gaps, use a few thin blocks.
+- `overhang` does nothing on a mass that has no `roof` material.
+- `overhang` is `[front, back, left, right]`, but `area` is `[x0, x1, y0, y1]`, and left is the high `y` side. So the last two are in the opposite order.
+- The upper `z` of a block also cuts off a sloped `top`. Set it above the highest point of the slope.
+- For a plain sloping handrail, use a thin `coping` whose `top` is `{"planes": [[slope, 0, height]]}`, where `height` is its height at x = 0.
 - For a valley between two ridges, make two masses that overlap. One list of `planes` can't do it, because the lowest plane wins.
 - Entries in `paint` apply in order, and the first one to reach a surface keeps it. Put an entry for one side before an entry for the whole mass.
 - If you replace a drafted mass with several of your own, list their unseen walls in `blank`, or each gets guessed windows.

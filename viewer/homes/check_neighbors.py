@@ -109,7 +109,8 @@ def missing(chosen):
                 lots.setdefault(i, set()).add(b[4])
     for b in buildings:
         near = set().union(*(lots.get(i, set()) for i, _ in b[5]))
-        if near and (not chosen or near & chosen) and b[4] not in saved and str(b[4]) not in pairs:
+        listed = {n[0] for n in pairs.get(str(b[4]), [])[1:]}
+        if (near & chosen if chosen else near) - listed and b[4] not in saved:
             beside[b[4]] = b[0], sorted(near)
     city, bodies = outlines(set(beside)), {}
     for key, (name, near) in sorted(beside.items()):
@@ -123,7 +124,7 @@ def missing(chosen):
                 break
             entry.append([row, round(gap, 3), sha256(saved[row]).hexdigest()])
         else:
-            print(f'  "{key}": {json.dumps(entry, separators=(",", ":"))},')
+            print(f'  "{key}": {json.dumps(entry, separators=(",", ":"))},' + ("  << replaces its entry" if str(key) in pairs else ""))
 
 
 def check():

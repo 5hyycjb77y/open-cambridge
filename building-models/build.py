@@ -10,7 +10,7 @@ import fnmatch, json, pickle, sys
 from pathlib import Path
 import numpy as np, trimesh
 from manifold3d import CrossSection, JoinType, Manifold, Mesh, OpType
-from scipy.interpolate import NearestNDInterpolator, LinearNDInterpolator
+from scipy.interpolate import NearestNDInterpolator, LinearNDInterpolator, RegularGridInterpolator
 from scipy.ndimage import gaussian_filter
 import made
 from shorthand import SHAPED_WINDOWS, expand
@@ -38,6 +38,9 @@ COLORS = dict(
 SIDE = dict(front=(0, -1), back=(0, 1), left=(1, 1), right=(1, -1))
 FIXED_TINTS = ("glass", "ground", "brick", "wood", "wall", "roof", "slate")
 FENCE_STYLES = dict(picket=("trim", 8, 0.5), iron=("metal", 6, 0.42), chain=("metal", 8, 0.6), board=("deck", 0, 0), wall=("concrete", 0, 0))
+
+
+GROUND = 3.0  # feet between ground points. Finer adds bulk to every record and moves almost nothing
 
 
 def tints(colors):
@@ -233,11 +236,15 @@ class Building:
         m = s.spec.get("margin", 7)
         x0, x1 = min([x0] + [e[0] for e in ext]) - m, max([x1] + [e[1] for e in ext]) + m
         y0, y1 = min([y0] + [e[2] for e in ext]) - m, max([y1] + [e[3] for e in ext]) + m
-        s.gx, s.gy = np.linspace(x0, x1, int((x1 - x0) / 1.5) + 1), np.linspace(y0, y1, int((y1 - y0) / 1.5) + 1)
-        X, Y = np.meshgrid(s.gx, s.gy, indexing="ij")
-        Z = LinearNDInterpolator(G[:, :2], G[:, 2])(X, Y)
-        Z = np.where(np.isnan(Z), NearestNDInterpolator(G[:, :2], G[:, 2])(X, Y), Z)
-        s.gz = gaussian_filter(Z, 1.0)
+        if saved := s.facts.get("ground_grid"):  # rebuild.py: keep the grid and heights the record was saved with
+            s.gx, s.gy, s.gz = np.linspace(*saved["x"]), np.linspace(*saved["y"]), np.array(saved["z"], float)
+            X, Y = np.meshgrid(s.gx, s.gy, indexing="ij")
+        else:
+            s.gx, s.gy = (np.linspace(a, b, int((b - a) / GROUND) + 1) for a, b in ((x0, x1), (y0, y1)))
+            X, Y = np.meshgrid(s.gx, s.gy, indexing="ij")
+            Z = LinearNDInterpolator(G[:, :2], G[:, 2])(X, Y)
+            Z = np.where(np.isnan(Z), NearestNDInterpolator(G[:, :2], G[:, 2])(X, Y), Z)
+            s.gz = gaussian_filter(Z, 1.5 / GROUND)  # smooth over 1.5 ft
         s.floor = float(s.gz.min()) - 2
         n, k = X.size, s.gz.shape
         V = np.r_[np.c_[X.ravel(), Y.ravel(), s.gz.ravel()], np.c_[X.ravel(), Y.ravel(), np.full(n, s.floor)]]
@@ -263,7 +270,10 @@ class Building:
         )
 
     def ground(s, x, y):
-        return float(s.gz[abs(s.gx - x).argmin(), abs(s.gy - y).argmin()])
+        if s.gx[1] - s.gx[0] < 2:  # records saved on the older 1.5 ft grid took the nearest point. Keep their steps as they were
+            return float(s.gz[abs(s.gx - x).argmin(), abs(s.gy - y).argmin()])
+        x, y = np.clip(x, s.gx[0], s.gx[-1]), np.clip(y, s.gy[0], s.gy[-1])
+        return float(RegularGridInterpolator((s.gx, s.gy), s.gz)((x, y)))
 
     def add(s, name, mat, src, m):
         if m is not None and not m.is_empty():

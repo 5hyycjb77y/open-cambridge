@@ -73,6 +73,8 @@ It finds the pairs that touch, and needs no network. For each `LOOK` line, compa
 | The roof misses the laser | Middle error over 0.5 ft, or under 90% covered. "Covered" is the share of the roof the laser saw that the model has something under. A part the laser never saw doesn't count against it |
 | A door has an unlikely size, or its sill is high with nothing under it | See the message |
 
+A garage or truck door really can be 13 ft tall, and the gate always stops on it. Check it against the laser, keep it, and say so in `unresolved`.
+
 You can accept a warning only if you can explain why it's harmless. Write the reason in `unresolved`. The roof limits have no exceptions: don't save a model that misses them.
 
 ## Fix the camera
@@ -98,7 +100,9 @@ Do these in order.
 6. **Check both ends of each wall edge.** The gate can pass with a wall corner right at the bottom and a foot off at the top. If they disagree, the eave is probably deeper than you assumed. Compare the outline with where the laser roof ends.
 
 7. **If two photos show the roof edge at different heights**, trust the one that agrees with the laser.
-8. **If leaves hide the ends of a wall**, the outline score measures the leaves. Judge by the corners and windows you can see, and give the reason in `unresolved`.
+8. **If the photo shows too few corners of the building**, as with a rear garage, use roof corners of the house next door. `corners.py ROW --neighbors` prints them with their laser heights. Don't trust the outline score of a small, partly hidden building.
+9. **On clapboard seen at a steep angle**, the alignment can lock onto the siding lines. The score goes up while the back corners drift. Compare the back marks before and after, and consider `"align": false`.
+10. **If leaves hide the ends of a wall**, the outline score measures the leaves. Judge by the corners and windows you can see, and give the reason in `unresolved`.
 
 Don't change a mark only to clear a warning, and don't use positions from your own earlier result as new marks.
 
@@ -118,6 +122,7 @@ With two photos, `review.png` shows the boxes on both, and the summary has a lin
 | What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1`, as numbers. It works before the first build |
 | Is a porch or bay roof missing? | `low_roofs.py DIR` |
 | Where are the corners, in feet? | `assessor-photos/tools/corners.py ROW` |
+| Which roof corners next door could be marks? | `assessor-photos/tools/corners.py ROW --neighbors` |
 | Where did the windows end up, as marks for a second photo? | `assessor-photos/tools/corners.py ROW --windows` |
 | What parts are there? | `part.py DIR list` |
 | Change one thing in the reading | `part.py DIR set`, `add`, `drop`, `put` or `cut` |

@@ -18,8 +18,8 @@ Look at the photos first, all of the `photo-0.png`, `photo-1.png` files in the f
 1. **Right building?** Do the outline, stories, roof and house number agree with the plan in `read.png`?
 2. **Camera.** Do the red lines follow real edges at both ends of the building and at the ground? Is the camera 4 to 7 ft up? Also check window heights on the lowest floor against the laser, as [reading.md](../reading.md) explains. A camera can fit the roof and still be a foot off down there.
 3. **Missing or extra.** Is everything on your list there? Is there anything the photo contradicts?
-4. **Sizes.** Are doors, windows and steps believable? Do windows that line up in the photo line up in the model?
-5. **Attached houses.** If a house next door has a model in `building-models/work/` too, run `PY building-models/assessor-photos/tools/neighbors.py <row> <other row>`, where `PY` is `.venv/bin/python`. Do shared chimneys and wall colors agree?
+4. **Sizes.** Are doors, windows and steps believable? Do windows that line up in the photo line up in the model? Is any window drawn over another one or over a door?
+5. **Attached houses.** If a house next door has a model in `building-models/work/` too, run `PY building-models/assessor-photos/tools/neighbors.py <row> <other row>`, where `PY` is `.venv/bin/python`. Do shared chimneys and wall colors agree? Open the photos in the other row's folder as well. They may show this house's side or corner better than its own.
 6. **Honesty.** Do `notes` and `unresolved` in `reading.json` admit what is guessed or hidden? Do they name anyone? They shouldn't.
 
 A gate pass isn't evidence. Models have passed with whole chimneys missing.
