@@ -8,6 +8,35 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Rear houses at Allston and Elm
+
+Checked December 30, 2026. On each parcel the assessor photograph centers the house nearer the street. Use the [City address points](../data/addresses.csv), [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) and [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) to distinguish the gables. Compare the illustrated entrance with Geometry at the same link.
+
+### [145 Allston Street](../walk.html?light=day#F_762174_2955970~row-3841) · 3841 / 713-26
+
+Point 2445 is five feet inside the rear house on [97-61](https://gis.cambridgema.gov/blockmaps/Block_97.pdf), with 0.071% of the footprint on 97-60. The [Historical Commission card](https://cdash.cambridgema.gov/s/cdash/item/73740) identifies the offset entry beside 147. Three upper sashes and an attic window face the court above a three-sided bay and a yellow stair. Two roof lights sit on one pitch above the projecting garden window. A third sits over a low wing visible through the trees. The porch and stair footprints follow the mapped features. Treat the sheltered openings, wing trim, small projection, rail profiles, colors and extent of the paving as estimates.
+
+The automatic eave and trim at the short end already cross the drawing at 3845. In a close comparison, 126 pairs of triangles intersect with that drawing, eight pairs with the unadorned City neighbor. The new drawing stops short. The nearest surfaces are 0.232 ft apart with the neighbor at either level of detail or on the City shell. Turning district illustrations off restores the automatic treatment, including the existing overlap. The drawings, linework and records at 3822, 3832, 3845 and 130 stay unchanged.
+
+### [185½ Elm Street](../walk.html?light=day#F_765163_2960604~row-6279) · 6279 / 385-54
+
+The parcel label is 185R. Point 3694 and the [corrected inventory card](https://cdash.cambridgema.gov/s/cdash/item/92237) identify the rear house on [85-47](https://gis.cambridgema.gov/blockmaps/Block_85.pdf), with a small overlap on 85-46. Point 3692 belongs to the flat-roofed three-decker at 185. The narrow blue house has a long open porch below three upper sashes. The short flight runs beside the wall toward a smaller window. The 2024 view shows three box units. The door and lower sash in the shade of the porch, posts, paving, stair spacing and finishes are estimates. Trees hide the opposite side, which keeps the eight previous estimated sash positions. Both narrow ends stay plain. The roof retains the earlier aerial sample `a4a9a3`.
+
+At 725 the gap between the rendered buildings increases from 0.231 to 1.210 ft. The gap to 6250 is 2.104 ft in Walk and the projection of its saved detailed landing still clears this drawing by 1.182 ft. Its existing separation check and the hold on 6264 remain. Fence 62 follows the outside of the porch without crossing the steps.
+
+### Checking the roofs and openings
+
+Reserve one in three staggered three-foot cells in the [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417). Compare building returns at least 1.25 ft inside each City footprint with the highest rendered triangle after terrain placement, including the eaves. The table gives absolute vertical differences in feet where both the original City solid and the new drawing have a surface. Allston gains coverage at another 50 of the 284 reserved points, largely on the wing.
+
+| House | Common returns | Median, City → Illustrated | 95th percentile, City → Illustrated | Largest, City → Illustrated |
+| --- | ---: | ---: | ---: | ---: |
+| Allston | 234 | 1.76 → 0.07 | 6.56 → 6.16 | 18.52 → 17.52 |
+| Elm | 218 | 0.15 → 0.05 | 0.49 → 0.31 | 8.20 → 8.32 |
+
+The largest differences remain in the totals. At Allston one return about six feet above grade falls well below the upper roof. At Elm the largest difference increases slightly where a porch return lies under the eave. At these two levels a vertical ray can meet both roofs.
+
+As a separate fitting check, project the rendered glass into the same City views used to place it. Mean overlap with the traced openings was 0.81 across 19 observations of six windows at Allston and 0.73 across nine observations of three windows at Elm. The largest corner differences were 27.4 and 23.9 pixels respectively on 1,320 × 880 views. These are in-sample comparisons of an illustrated model with the City scene. They do not establish survey accuracy or a camera pass for a saved model.
+
 ## Corcoran Park maintenance garage
 
 [13 Corcoran Lane](../walk.html?light=day#F_749641_2962593~row-1275) · row 1275 / 267-30 · checked December 30, 2026.
