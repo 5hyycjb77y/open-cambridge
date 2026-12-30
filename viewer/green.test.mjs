@@ -83,8 +83,25 @@ test("tree sheets survive block disposal while geometry and lighting are local",
   dispose(third);
 });
 
+test("upright garden shrubs taper without stretching across the path", () => {
+  for (const [w, h] of [[3.97, 10.03], [4.43, 19.54], [4.14, 13.32]]) {
+    const { leaves, wood } = generateTrees(T, [["shrub", 0, 0, w, h, "upright"]], 0, false);
+    assert.ok(wood && leaves);
+    let top = 0, spread = 0;
+    for (let i = 0; i < leaves.pos.length; i += 3) {
+      const y = leaves.pos[i + 1], r = Math.hypot(leaves.pos[i], leaves.pos[i + 2]);
+      top = Math.max(top, y);
+      spread = Math.max(spread, r);
+      assert.ok(y >= 0 && y <= h);
+      assert.ok(r < (y > .9 * h ? .32 : .50) * w);
+    }
+    assert.ok(top > .96 * h && spread > .37 * w);
+  }
+});
+
 test("tree geometry transfers without a canvas and mounts with the same data as inline trees", (t) => {
   const points = [[10, 20], [1.3, -2.6, 6], [-8, -10, 36, true], ["shrub", 6, -2, 4.5, 3.2]];
+  points.push(["shrub", 7, -8, 4.43, 19.54, "upright"]);
   const dense = Array.from({ length: 85 }, (_, i) => [i * 4.3, -20, 28]);
   const cases = [[points, false], [dense, true], [[], true]].map(([trees, castShadows]) => {
     const buffers = generateTrees({ Vector3: T.Vector3 }, trees, 3, castShadows);

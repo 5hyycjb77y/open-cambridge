@@ -962,15 +962,16 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
   function* seatShell(mesh, owner) {
     const p = mesh.geometry.attributes.position, index = mesh.geometry.index?.array;
     const row = mesh.userData.measuredRow;
-    let edges;
+    let edges, skirtLimit = .6;
     if (row !== undefined) {
       const b = find(row);
       if (!b) return;
-      const base = site(b).base;
+      const seat = site(b), base = seat.base;
+      skirtLimit = seat.skirtLimit ?? skirtLimit;
       if (!seatedHouses.has(group)) seatedHouses.set(group, new Map());
       const current = seatedHouses.get(group);
       const cached = prior?.get(row);
-      if (cached && cached.source === p.array && cached.base === base) {
+      if (cached && cached.source === p.array && cached.base === base && cached.skirtLimit === skirtLimit) {
         // Like a retained landmark, leave the active mesh in place until
         // publication. Only the foundation belongs to the replacement block.
         for (const edge of cached.edges) skirt(b, ...edge);
@@ -982,7 +983,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
         return;
       }
       edges = [];
-      current.set(row, { source: p.array, base, mesh, edges });
+      current.set(row, { source: p.array, base, mesh, edges, skirtLimit });
       // Never add an elevation to the cached local positions.
       p.array = p.array.slice();
     }
@@ -1022,7 +1023,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
       if (b && !solid && !index) {
         for (let c = 0; c < 3; c++) {
           const a = first + c, e = first + (c + 1) % 3, o = first + (c + 2) % 3;
-          if (p.getY(a) >= 0.6 || p.getY(e) >= 0.6 || !upright(p, a, e, o)) continue;
+          if (p.getY(a) >= skirtLimit || p.getY(e) >= skirtLimit || !upright(p, a, e, o)) continue;
           // A measured house has steps and post bases lower than this. Only their bottom edges go
           // down to the ground. A skirt from the top edge would lie on the face itself.
           if (own(b) && p.getY(o) <= Math.max(p.getY(a), p.getY(e))) continue;

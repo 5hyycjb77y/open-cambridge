@@ -76,6 +76,12 @@ export function roofSheet() {
   return sheet;
 }
 
+// Aerial colors vary from roof to roof, so the color can't choose the print.
+// Carry the choice in whole repeats of the tile, where the sampler ignores
+// it. A roof would need 64 repeats in one direction to reach its neighbor.
+const PRINTS = [0, 1, 3, 2];
+export const roofPrint = (row) => 64 + 128 * PRINTS[row % 4];
+
 // The longest mapped edge sets the direction of the membrane rolls. Fit
 // whole runs across the roof, repeating on long wings instead of stretching.
 export function roofPlan(ring, row = 0) {
@@ -101,8 +107,8 @@ export function roofPlan(ring, row = 0) {
   const size = Math.max(48, Math.min(180, 1.25 * Math.min(width, depth)));
   const sx = Math.max(1, Math.round(width / size)) / width, sy = Math.max(1, Math.round(depth / size)) / depth;
   // Neighboring roofs of the same finish need not share a maintenance layout.
-  const a = row & 4 ? -sx : sx, b = row & 8 ? -sy : sy;
-  return (x, y) => [(x*u + y*v - left) * a, (y*u - x*v - low) * b];
+  const a = row & 4 ? -sx : sx, b = row & 8 ? -sy : sy, print = roofPrint(row);
+  return (x, y) => [(x*u + y*v - left) * a + print, (y*u - x*v - low) * b];
 }
 
 // Both materials already use shadeArchitecture. Its ocOn switch follows
@@ -120,8 +126,7 @@ export function finishSkyline(shader) {
     if (abs(vTurn.z) > .98) {
       if (ocOn > .5 && dot(vUv, vUv) > 0.) {
         vec4 prints = textureGrad(ocRoofSheet, vUv, uvDx, uvDy);
-        // The four roof tints occupy distinct sixteenths in linear light.
-        int pattern = int(mod(floor(diffuseColor.r * 16. + .5), 4.));
+        int pattern = int(clamp(floor(vUv.x / 128.), 0., 3.));
         diffuseColor.rgb *= .12 + 1.6 * prints[pattern];
       }
     } else if (abs(vTurn.z) < .34) {

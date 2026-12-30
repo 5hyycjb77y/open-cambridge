@@ -14,7 +14,7 @@
   "x_axis_deg": 137.55994057708102,
   "z0_navd88_ft": 15.387108333333138
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -44,11 +44,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "227292bc1613b9c50e5549c6f1183676c71db8cc",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -67,6 +67,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -90,14 +102,14 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1617,
+   "model_sqft": 1616,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 7,
    "photo": 145,
-   "guess": 51
+   "guess": 45
   }
  },
  "gate": {
@@ -107,31 +119,42 @@
  "cameras": {
   "photo-1": {
    "cam": [
-    0.7135395521847406,
-    -1.2921030028584786,
-    1.7132692834641645,
-    -48.73160453292181,
-    21.89793600760855,
-    7.313736607668632,
-    860.9213027627138
+    0.7125689136739386,
+    -1.291914132989936,
+    1.7139272330872903,
+    -48.75947883681473,
+    21.927087139331203,
+    7.259706530138031,
+    860.7609412993435
    ],
    "size": [
     1024,
     768
    ],
-   "median_px": 2.8130737828352292,
-   "renamed": {}
+   "median_px": 2.88067066186276,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.644,
+    "outline_after": 0.671,
+    "wire_before": 0.53,
+    "wire_after": 0.548
+   }
   }
  },
  "spec": {
   "title": "27 Pleasant St",
   "notes": [
    "Photo match: two photos were read. In the camera solved for the second one, both front bays, the side wing with its own door and the flat eave at 25.4 ft land on the laser and the City outline. The front door shows the number 27.",
-   "Olive clapboard with cream trim, a dark red line below the eave, and two three-sided bays on either side of a red front door under a bracketed hood.",
+   "The 2019 view shows olive clapboards and cream trim. The two three-sided bays and the bracketed hood still flank the entry in the 2023 and 2024 City views, now with red paint and pale trim.",
    "The side wing has a second entrance facing the street, behind the front part of the house.",
    "The laser shows a small room on the roof near the back, about 6 ft high. The photos cannot show it.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9709.jpg (SHA-256 fc8b8a6cc551fce75b7e11df852c5865f25660463671932302a1303a30a4940e, taken 2019-07-07), corners missed by a median 2.8 px of 1024.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The two visible rows on the side of the wing include its end pair. No extra window is drawn behind either end sash.",
+   "The right side steps outward at the rear wing. The two estimated rows follow each section of that wall separately. The second photographed entrance faces the street in the recess beside the wing.",
+   "Cambridge GIS, 2023 and 2024 comparison, checked 2026-12-30. The later view also shows dark banks on the flat roof around the four roof lights. Their divisions and the paint colors are estimates. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
    "The back and right walls are not in either photo. Their windows and trim are guesses, and so are the windows on the hidden right side of the right bay.",
@@ -140,11 +163,11 @@
    "A parked car hides the steps to the side door. The landing depth and those steps are guesses."
   ],
   "colors": {
-   "wood": "#a4a68c",
-   "trim": "#cbc9b5",
-   "frame": "#e2e5e6",
+   "wood": "#b3533b",
+   "trim": "#e6dfd1",
+   "frame": "#eae9dc",
    "door": "#77302c",
-   "belt": "#6b3130",
+   "belt": "#8d4033",
    "roof": "#7d7f80",
    "stone": "#a39c89",
    "deck": "#77785a"
@@ -3444,7 +3467,7 @@
     "type": "fill",
     "name": "right house 2",
     "wall": "right",
-    "at": -16.28,
+    "at": 0,
     "centers": [
      -20.0,
      -12.5
@@ -3453,13 +3476,18 @@
     "z": [
      7.1,
      12.9
+    ],
+    "turn": [
+     0,
+     -15.94671,
+     1.56935
     ]
    },
    {
     "type": "fill",
     "name": "right house 3",
     "wall": "right",
-    "at": -16.28,
+    "at": 0,
     "centers": [
      -20.0,
      -12.5
@@ -3468,13 +3496,18 @@
     "z": [
      16.6,
      22.7
+    ],
+    "turn": [
+     0,
+     -15.94671,
+     1.56935
     ]
    },
    {
     "type": "fill",
     "name": "right house 4",
     "wall": "right",
-    "at": -16.28,
+    "at": 0,
     "centers": [
      3.8,
      13.1
@@ -3483,13 +3516,18 @@
     "z": [
      7.1,
      12.9
+    ],
+    "turn": [
+     0,
+     -20.34963,
+     1.79501
     ]
    },
    {
     "type": "fill",
     "name": "right house 5",
     "wall": "right",
-    "at": -16.28,
+    "at": 0,
     "centers": [
      3.8,
      13.1
@@ -3498,34 +3536,11 @@
     "z": [
      16.6,
      22.7
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left wing 6",
-    "wall": "left",
-    "at": 19.03,
-    "centers": [
-     4.6
     ],
-    "width": 3.1,
-    "z": [
-     7.1,
-     12.9
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left wing 7",
-    "wall": "left",
-    "at": 19.03,
-    "centers": [
-     4.6
-    ],
-    "width": 3.2,
-    "z": [
-     16.6,
-     22.7
+    "turn": [
+     0,
+     -20.34963,
+     1.79501
     ]
    }
   ],

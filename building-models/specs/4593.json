@@ -14,7 +14,7 @@
   "x_axis_deg": -41.09443023056984,
   "z0_navd88_ft": 17.74930833333323
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -73,11 +73,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "227292bc1613b9c50e5549c6f1183676c71db8cc",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -96,6 +96,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -119,14 +131,14 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1076,
+   "model_sqft": 1075,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 35,
-   "photo": 84,
-   "guess": 71
+   "photo": 81,
+   "guess": 106
   }
  },
  "gate": {
@@ -136,20 +148,32 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    1.24778115136826,
-    -0.6640880926136645,
-    0.6939574000438303,
-    -36.51825515088697,
-    -24.72804289633502,
-    7.081136875445774,
-    1068.9733903564018
+    1.2558338092243655,
+    -0.661026209108939,
+    0.6871158656185031,
+    -36.346062797244755,
+    -24.89863194239632,
+    7.217672001047706,
+    1059.9040710654565,
+    0.004482586038005343
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 8.37717620698803,
-   "renamed": {}
+   "median_px": 7.801630845793246,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.738,
+    "outline_after": 0.757,
+    "wire_before": 0.602,
+    "wire_after": 0.639,
+    "matched_edges": 1473,
+    "edge_median_px": 5.11,
+    "mark_median_before": 8.38,
+    "mark_median_after": 7.8
+   }
   }
  },
  "spec": {
@@ -159,23 +183,32 @@
    "The steep slate roof, its flatter top, the dormer roofs and two chimneys were measured again from the 2021 laser, because the draft had read them as one large hip.",
    "Nine roof corners fix the camera.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6365.jpg (SHA-256 c4f55cf7a12884fedef5a558a1bd9b5e15d2033b2760ed1a606adab5282b8de3, date unknown), corners missed by a median 8.4 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The 2023 Cambridge Historical Commission preservation awards, Charles Hancock House, pp. 132, 137\u2013138 and 193, show the finished exterior. Photographs credited to Warren Patterson. Checked 2026-12-30. https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2023_slides_sm.pdf#page=132",
+   "The later photographs show pale blue boards, white bays and frames, the stone stair and the dark side lift. On the left, three caps lead up to the oval between two upper windows. The wall estimates use the cornice and foundation band in the angled view on p. 138. The calibrated opening marks still refer to the earlier assessment photo.",
+   "The 2023 City comparison view shows six treads between the landing and the street. The opening between the two surveyed fence runs sets their width. The narrow U in the side fence record lines up with the lift. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035",
+   "At the back, p. 137 shows a glazed door above the narrow stairs against the house. Their position follows the mapped stair beside the wing. The double doors across the walk belong to a separate structure."
   ],
   "unresolved": [
-   "No photo shows the left side or the back. Their windows and dormer faces are guesses, although the laser measured the dormer roofs.",
+   "The widths of the caps, divisions of the oval and details of the lift and iron gates are estimates. The rear windows and hidden parts of the dormers remain uncertain. The rise and run of the back steps are estimates.",
    "A tree hides the left half of the front bay, and a tree hides much of the bay on the right side. Their windows partly repeat the ones that can be seen.",
    "The back of the open porch, including its door, is in deep shade and is a guess.",
-   "The white panels and landing by the side door are drawn at estimated sizes, and the ramp is left out.",
-   "The carved trim is simplified."
+   "The carved trim is simplified.",
+   "The pictured rear steps have open sides. No rail is inferred on the adjacent landing."
   ],
   "colors": {
-   "wood": "#857e77",
-   "roof": "#626b74",
-   "trim": "#cfc9be",
-   "frame": "#25272b",
-   "door": "#6b3834",
-   "deck": "#7d7a76",
-   "brick": "#7a4a40"
+   "wood": "#9ab8cc",
+   "roof": "#535b70",
+   "trim": "#eeeae1",
+   "frame": "#efece3",
+   "door": "#dad8cf",
+   "deck": "#98948d",
+   "brick": "#7a4a40",
+   "metal": "#33343a",
+   "stone": "#aaa9a5",
+   "metal on iron*": "#20232b",
+   "metal on rain*": "#84604d",
+   "trim on lift base": "#dbdcda"
   },
   "paint": [
    {
@@ -1660,7 +1693,12 @@
      31.0
     ],
     "trim": "none",
-    "from": "photo"
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "mass",
@@ -2986,7 +3024,12 @@
      -312.51
     ],
     "from": "photo",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3005,7 +3048,12 @@
      -40.6
     ],
     "from": "guess",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3019,7 +3067,12 @@
      12.6
     ],
     "from": "photo",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3033,7 +3086,12 @@
      12.6
     ],
     "from": "photo",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3052,7 +3110,12 @@
      -312.51
     ],
     "from": "photo",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3071,7 +3134,12 @@
      -40.6
     ],
     "from": "guess",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3085,7 +3153,12 @@
      22.3
     ],
     "from": "guess",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3099,7 +3172,12 @@
      22.3
     ],
     "from": "photo",
-    "trim": "none"
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3112,7 +3190,12 @@
      17.2,
      22.4
     ],
-    "from": "photo"
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "door",
@@ -3142,54 +3225,6 @@
     "from": "guess"
    },
    {
-    "type": "block",
-    "name": "side landing",
-    "area": [
-     -14.6,
-     -5.5,
-     -19.3,
-     -15.4
-    ],
-    "z": [
-     "ground",
-     3.8
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "landing panel front",
-    "area": [
-     -14.7,
-     -14.5,
-     -19.4,
-     -16.6
-    ],
-    "z": [
-     "ground",
-     6.6
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "landing panel side",
-    "area": [
-     -14.7,
-     -8.5,
-     -19.4,
-     -19.2
-    ],
-    "z": [
-     "ground",
-     6.9
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
     "type": "window",
     "name": "right A window 1",
     "wall": "right",
@@ -3201,7 +3236,12 @@
      308,
      838,
      465
-    ]
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3215,7 +3255,12 @@
      569,
      964,
      822
-    ]
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -3235,21 +3280,26 @@
      582,
      1109,
      802
-    ]
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
    },
    {
-    "type": "fill",
-    "name": "back A 0",
+    "type": "door",
+    "name": "yard door",
     "wall": "back",
     "at": 17.1,
-    "centers": [
-     0.0
+    "box": [
+     -3.2,
+     -0.33,
+     3.79,
+     10.65
     ],
-    "width": 2.4,
-    "z": [
-     6.7,
-     11.8
-    ]
+    "glass_from": 0.4,
+    "from": "guess"
    },
    {
     "type": "fill",
@@ -3266,34 +3316,61 @@
     ]
    },
    {
-    "type": "fill",
-    "name": "left A 2",
+    "type": "windows",
+    "name": "drive lower sashes",
     "wall": "left",
     "at": 15.5,
     "centers": [
-     -11.1,
-     0.2
+     -10.85,
+     1,
+     7.58
     ],
-    "width": 2.6,
+    "width": 3.32,
     "z": [
-     6.7,
-     11.8
-    ]
+     6.16,
+     12.57
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
    },
    {
-    "type": "fill",
-    "name": "left A 3",
+    "type": "windows",
+    "name": "drive upper sashes",
     "wall": "left",
     "at": 15.5,
     "centers": [
-     -11.1,
-     0.2
+     -10.85,
+     7.58
     ],
-    "width": 3.1,
+    "width": 3.36,
     "z": [
-     16.4,
-     21.5
-    ]
+     15.97,
+     22.03
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "oval",
+    "wall": "left",
+    "at": 15.5,
+    "box": [
+     -0.74,
+     2.74,
+     13.92,
+     18.84
+    ],
+    "style": "round",
+    "from": "guess"
    },
    {
     "type": "fill",
@@ -3378,6 +3455,509 @@
      16.4,
      21.5
     ]
+   },
+   {
+    "type": "block",
+    "name": "drive frieze 1",
+    "area": [
+     -12.58,
+     -9.12,
+     15.46,
+     15.68
+    ],
+    "z": [
+     12.52,
+     13.19
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive crown 1",
+    "area": [
+     -12.815,
+     -8.885,
+     15.475,
+     15.865
+    ],
+    "z": [
+     13.15,
+     13.44
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive drip 1",
+    "area": [
+     -12.975,
+     -8.725,
+     15.47,
+     16.05
+    ],
+    "z": [
+     13.38,
+     13.61
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive frieze 2",
+    "area": [
+     -0.73,
+     2.73,
+     15.46,
+     15.68
+    ],
+    "z": [
+     12.52,
+     13.19
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive crown 2",
+    "area": [
+     -0.965,
+     2.965,
+     15.475,
+     15.865
+    ],
+    "z": [
+     13.15,
+     13.44
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive drip 2",
+    "area": [
+     -1.125,
+     3.125,
+     15.47,
+     16.05
+    ],
+    "z": [
+     13.38,
+     13.61
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive frieze 3",
+    "area": [
+     5.85,
+     9.31,
+     15.46,
+     15.68
+    ],
+    "z": [
+     12.52,
+     13.19
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive crown 3",
+    "area": [
+     5.615,
+     9.545,
+     15.475,
+     15.865
+    ],
+    "z": [
+     13.15,
+     13.44
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive drip 3",
+    "area": [
+     5.455,
+     9.705,
+     15.47,
+     16.05
+    ],
+    "z": [
+     13.38,
+     13.61
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "oval upright",
+    "area": [
+     0.943,
+     1.058,
+     15.22,
+     15.45
+    ],
+    "z": [
+     14.19,
+     18.55
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "oval cross",
+    "area": [
+     -0.485,
+     2.485,
+     15.223,
+     15.449
+    ],
+    "z": [
+     16.32,
+     16.44
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "brackets",
+    "name": "drive brackets",
+    "wall": "left",
+    "at": 15.83,
+    "span": [
+     -17.17,
+     16.95
+    ],
+    "every": 1.46,
+    "width": 0.35,
+    "out": 0.5,
+    "z": [
+     23.3,
+     24.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive skirt",
+    "area": [
+     -17.26,
+     16.96,
+     15.41,
+     15.66
+    ],
+    "z": [
+     3.28,
+     3.86
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "drive corner",
+    "area": [
+     -17.32,
+     -16.51,
+     15.39,
+     15.64
+    ],
+    "z": [
+     3.58,
+     23.64
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rain leader 1",
+    "area": [
+     -17.365,
+     -17.155,
+     15.585,
+     15.815
+    ],
+    "z": [
+     2.18,
+     23.95
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rain leader 2",
+    "area": [
+     -17.435,
+     -17.225,
+     -4.915,
+     -4.685
+    ],
+    "z": [
+     1.7,
+     23.9
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rain leader 3",
+    "area": [
+     -17.295,
+     -17.085,
+     -15.515,
+     -15.285
+    ],
+    "z": [
+     1.08,
+     13.65
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "stone stair",
+    "wall": "front",
+    "at": -17.12,
+    "z": 3.75,
+    "span": [
+     -9.06,
+     -5.61
+    ],
+    "count": 7,
+    "run": 0.919,
+    "to": -0.23,
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lift base",
+    "area": [
+     -15.95,
+     -11.32,
+     -19.36,
+     -15.29
+    ],
+    "z": [
+     "ground",
+     3.875
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lift tower",
+    "area": [
+     -15.92,
+     -14.94,
+     -19.38,
+     -15.38
+    ],
+    "z": [
+     0.28,
+     8.84
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lift shield",
+    "area": [
+     -15.53,
+     -11.48,
+     -19.45,
+     -19.26
+    ],
+    "z": [
+     3.84,
+     7.44
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lift gate",
+    "area": [
+     -11.54,
+     -11.32,
+     -19.32,
+     -15.38
+    ],
+    "z": [
+     3.84,
+     7.44
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lift jamb",
+    "area": [
+     -15.97,
+     -15.7,
+     -16.56,
+     -15.35
+    ],
+    "z": [
+     0.18,
+     8.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "fence",
+    "name": "iron gate 1",
+    "line": [
+     [
+      -23.635,
+      -21.38
+     ],
+     [
+      -23.635,
+      -17.4
+     ]
+    ],
+    "style": "iron",
+    "post": 6,
+    "gap": 0.385,
+    "z": [
+     -0.28,
+     [
+      3.67,
+      4.29
+     ]
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "fence",
+    "name": "iron gate 2",
+    "line": [
+     [
+      -23.635,
+      -17.4
+     ],
+     [
+      -23.635,
+      -13.42
+     ]
+    ],
+    "style": "iron",
+    "post": 6,
+    "gap": 0.385,
+    "z": [
+     -0.28,
+     [
+      4.29,
+      3.67
+     ]
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "fence",
+    "name": "iron gate 3",
+    "line": [
+     [
+      -23.635,
+      -13.42
+     ],
+     [
+      -23.635,
+      -9.255
+     ]
+    ],
+    "style": "iron",
+    "post": 6,
+    "gap": 0.385,
+    "z": [
+     -0.28,
+     [
+      3.58,
+      3.58
+     ]
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "fence",
+    "name": "iron return",
+    "line": [
+     [
+      -23.635,
+      -9.255
+     ],
+     [
+      -16.92,
+      -9.255
+     ]
+    ],
+    "style": "iron",
+    "post": 7,
+    "gap": 0.39,
+    "z": [
+     -0.26,
+     3.58
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard landing",
+    "area": [
+     16.98,
+     20.08,
+     -3.93,
+     0.34
+    ],
+    "z": [
+     "ground",
+     3.72
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "yard steps",
+    "wall": "right",
+    "at": -3.93,
+    "z": 3.72,
+    "span": [
+     17.14,
+     20.08
+    ],
+    "count": 6,
+    "run": 0.882,
+    "to": 0.44,
+    "material": "deck",
+    "from": "guess"
    }
   ],
   "fill": false,

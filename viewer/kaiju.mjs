@@ -6,32 +6,16 @@
 // Lengths are feet. Local axes are x right, y up and -z forward. Headings run clockwise from grid north.
 import * as T from "three";
 import { bendArm, clear, drape, foothold, hurdle, layTip, tipWay, widest } from "./kaiju-reach.mjs";
+export { SPELL, spelling } from "./kaiju-word.mjs";
 
-export const SPELL = "kaiju";
 export const EYE = 78; // ft from the ground to the eyes
 export const STROLL = 34, CHARGE = 68; // ft/s, about 23 and 46 miles an hour
 const REACH = 275; // ft from the monster to the camera
-const PAUSE = 1500; // ms between letters before the word starts over
-
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const smooth = (x) => x * x * (3 - 2 * x);
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = (from, to, rate, dt) => mix(to, from, Math.exp(-rate * dt));
-
-// Listens to single keys. Returns true on the last letter of the word.
-export function spelling(word = SPELL) {
-  let typed = "", last = -Infinity;
-  return (key, now) => {
-    if (key.length !== 1) return false;
-    if (now - last > PAUSE) typed = "";
-    last = now;
-    typed = (typed + key.toLowerCase()).slice(-word.length);
-    if (typed !== word) return false;
-    typed = "";
-    return true;
-  };
-}
 
 // Held keys ask for a direction (a unit vector, or null). Something this heavy swings
 // around slowly, and walks the way it faces. In first person it goes where it is told.

@@ -36,6 +36,9 @@ void main() {
   float air = 1. - exp(-3.2 * h);
   vec3 sky = mix(low, high, air);
   float g = max(0., dot(dir, towardSun));
+  #ifdef USE_CAMBRIDGE_SKY
+    sky = clearSky(sky, dir, towardSun, .83);
+  #endif
   float sunset = 1. - smoothstep(.02, .28, towardSun.y);
   float daylight = 1. - nightFactor;
   sky += halo * daylight * pow(g, 5.) * (.18 + .23 * sunset);

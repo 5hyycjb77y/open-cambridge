@@ -27,6 +27,9 @@ import {
 export { fallback };
 import { chimneyRow, finishParts, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
 import { detailFor, detailsNear, drawDetailSteps, isMeasured, measuredApproach } from "./house-details.mjs";
+import { prospectTiles } from "./prospect-tiles.mjs";
+import { parkFiles } from "./alden-park.mjs";
+import { fieldFiles } from "./sacramento-field.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -67,7 +70,7 @@ export async function ensureTiles(x, y, plain = false, extraTile) {
   );
   if (!plain && extraTile) needed.push(["walk/", extraTile, models]);
   const result = await Promise.allSettled([
-    ...(plain ? [] : detailsNear(x, y)),
+    ...(plain ? [] : [...detailsNear(x, y), ...parkFiles(x, y), ...fieldFiles(x, y)]),
     ...needed.map(([folder, t, into]) => {
       const id = folder + t.id;
       if (!tiles.has(id))
@@ -113,7 +116,8 @@ function* wallMaterialSteps(key, variant, plain) {
   map.anisotropy = sharpness;
   const mat = new T.MeshLambertMaterial({ map, side: T.DoubleSide, vertexColors: true });
   mat.userData.shared = true;
-  shadeArchitecture(mat, plain ? "wall" : "facade");
+  const surface = key === "wood" ? "wood" : ["brick", "stone", "stucco"].includes(key) ? "masonry" : "";
+  shadeArchitecture(mat, plain ? "wall" : "facade", surface);
   cache.set(id, mat);
   return mat;
 }
@@ -224,6 +228,12 @@ function distanceTo(b, x, y) {
     Math.max(b.box[0] - x, x - b.box[2], 0),
     Math.max(b.box[1] - y, y - b.box[3], 0),
   );
+}
+
+// Mirror the close-detail choice for the gate pass, which runs before
+// the building meshes. A recovering tile keeps its previous fallback.
+export function hasCloseDetail(b, x, y, range, previous) {
+  return distanceTo(b, x, y) < range && hasHouse(b, previous) && hasOpenings(b);
 }
 
 const palette = new Map();
@@ -511,16 +521,27 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         brick: { batch: batch(mats.brick.mat), tint: paintOver(look.brick, mats.brick.mat).toArray() },
         paint: { batch: batch(neutral) },
       };
+      if (finished.materials?.has("stucco"))
+        surfaces.stucco = { batch: batch(yield* wallMaterialSteps("stucco", 0, true)) };
+      if (finished.materials?.has("boards")) surfaces.boards = { batch: batch(mats.boards.mat) };
+      if (finished.materials?.has("cedar")) surfaces.cedar = { batch: batch(cedarShingles()) };
+      if (finished.materials?.has("scallop") && homes?.fishScaleShingles)
+        surfaces.scallop = { batch: batch(homes.fishScaleShingles()) };
+      // The pale masonry on Seventh has little contrast between bricks.
+      if (finished.materials?.has("buffBrick"))
+        surfaces.buffBrick = { batch: batch(yield* wallMaterialSteps("brick", 3, true)) };
       const dark = paint("#374754").toArray();
+      const tiles = row === 5748 && prospectTiles(b);
+      if (tiles && typeof document !== "undefined") surfaces.tiles = { ...tiles, batch: batch(tiles.material()) };
       (group.userData.measuredHouses ??= new Set()).add(row);
       view.windows = yield* drawDetailSteps(finished, row, {
         surfaces, group, previous,
         paintMesh: (list, row) => paintedHouse(group, list, row),
         linear: (hex) => paint(hex).toArray(),
-        pane({ X, Y, u, v, low, width, height }) {
+        pane({ X, Y, u, v, low, width, height, exterior }) {
           // Seat the room behind the glass on the floor under the window.
           const base = low - Math.min(2.3, Math.max(0, low));
-          if (homes) return homes.entry(row, { X, Y, u, v, base, top: base + 8.4 }).pane(0, width, low, low + height, .01);
+          if (homes) return homes.entry(row, { X, Y, u, v, base, top: base + 8.4 }).pane(0, width, low, low + height, .01, exterior);
           const at = (s, z) => [X - v * s * width / 2 + u * .01, Y + u * s * width / 2 + v * .01, z];
           const [a, c, d, e] = [at(-1, low), at(1, low), at(1, low + height), at(-1, low + height)];
           for (const tri of [[a, c, d], [a, d, e]])

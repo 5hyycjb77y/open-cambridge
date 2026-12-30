@@ -14,7 +14,73 @@ import { studies as civic } from "./civic/index.mjs";
 import { brickShops } from "./shopfronts/spinelli-brick.mjs";
 import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
-const studies = { ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { mansard } from "./neighborhood-east-mansard.mjs";
+import { mason } from "./neighborhood-east-mason.mjs";
+import { hamilton } from "./neighborhood-east-hamilton.mjs";
+import { prospect } from "./neighborhood-east-prospect.mjs";
+import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
+import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
+const studies = { ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("The steps at 64 Otis reach the sidewalk between two retained runs of fence", () => {
+  const [{ id, path }] = gates.filter(g => g.row === 5764);
+  const apply = gateOpenings(new Set([5764]), gates);
+  const [a, b] = apply(id, "FENCE", path);
+  assert.equal(id, 2891);
+  assert.deepEqual(a.slice(0, 2), path.slice(0, 2));
+  assert.deepEqual(b.slice(-2), path.slice(-2));
+  const gap = Math.hypot(a[2] - b[0], a[3] - b[1]) / 10;
+  assert.ok(gap > 6.9 && gap < 7);
+  assert.equal(apply(id, "FENCE", path.with(2, path[2] + 1)), undefined);
+  assert.equal(apply(id, "WALL", path), undefined);
+  assert.equal(gateOpenings(new Set([5702]), gates)?.(id, "FENCE", path), undefined);
+});
+
+test("The two low walls beside the split stair at 190 Prospect stop at the garden path", () => {
+  const cuts = gates.filter(g => g.row === 5577);
+  assert.deepEqual(cuts.map(g => g.id), [5333,5334]);
+  const split = gateOpenings(new Set([5577]), gates);
+  for (const { id, path } of cuts) {
+    assert.deepEqual(split(id, "WALL", path), []);
+    assert.equal(split(id, "FENCE", path), undefined);
+    assert.equal(split(id, "WALL", path.with(1, 0)), undefined);
+    assert.equal(gateOpenings(new Set([5489,5600]), gates)?.(id, "WALL", path), undefined);
+  }
+  const [a,b] = cuts.map(g => g.path);
+  assert.ok(Math.hypot(a[2]-b[0], a[3]-b[1]) > 48);
+});
+
+test("Only the four garden partitions meeting the Hamilton lean-tos replace their iron spans", () => {
+  const runs = gates.filter(g => g.row === 4579);
+  const split = gateOpenings(new Set([4579]), gates);
+  assert.deepEqual(runs.map(g => g.id), [3330, 5755, 5756, 14808]);
+  for (const { id, path } of runs) {
+    assert.deepEqual(split(id, "FENCE", path), id === 3330 ? [path.slice(0, 6)] : []);
+    assert.equal(split(id, "FENCE", path.with(-1, 0)), undefined);
+    assert.equal(split(id, "HEDGE", path), undefined);
+    assert.equal(gateOpenings(new Set([4554, 4591]), gates)?.(id, "FENCE", path), undefined);
+  }
+});
+
+test("The path at 4 Mason crosses the bend without widening either opening at 12", () => {
+  const [{ id, path }] = gates.filter(g => g.row === 1169);
+  const apply = (...rows) => gateOpenings(new Set(rows), gates)(id, "FENCE", path);
+  const pair = apply(8245), single = apply(1169), all = apply(8245, 1169);
+  assert.equal(id, 17759);
+  assert.equal(pair.length, 3);
+  assert.equal(single.length, 2);
+  assert.equal(all.length, 4);
+  assert.deepEqual(all.slice(2), pair.slice(1));
+  assert.deepEqual(all[0], single[0]);
+  assert.deepEqual(all[1].slice(0, 2), single[1].slice(0, 2));
+  assert.deepEqual(all[1].slice(-2), pair[0].slice(-2));
+  const along = ([x, y]) => (x / 10 + 3199.382) * -0.99968 + (y / 10 + 703.088) * 0.02522;
+  assert.ok(along(single[0].slice(-2)) > 5.8 && along(single[1]) < 1.1);
+  const split = gateOpenings(new Set([1169]), gates);
+  assert.equal(split(id, "FENCE", path.with(-1, 0)), undefined);
+  assert.equal(split(id, "HEDGE", path), undefined);
+  assert.equal(apply(777), undefined);
+});
 
 test("the wall at 186 ends beside the kiosk door only when the study is present", () => {
   const [{id, path}] = gates.filter(g => g.row === 777);
@@ -80,6 +146,17 @@ test("Marsh Post keeps the river fence, the south fence and the service pen", ()
   assert.equal(split(16656, "FENCE", path), undefined);
   assert.equal(split(id, "FENCE", path.with(0,path[0]+1)), undefined);
   assert.equal(gateOpenings(new Map([[5155, {}]]), gates)(id, "FENCE", path), undefined);
+});
+
+test("the Broadway approach keeps the long run and its break beside the steps", () => {
+  const [{id, path}] = gates.filter(g => g.row === 5452);
+  const split = gateOpenings(new Map([[5452, mansard[5452]]]), gates);
+  assert.equal(id, 1652);
+  assert.deepEqual(split(id, "FENCE", path), []);
+  assert.equal(split(1651, "FENCE", path), undefined);
+  assert.equal(split(id, "FENCE", path.with(2, path[2] + 1)), undefined);
+  assert.equal(split(id, "WALL", path), undefined);
+  assert.equal(gateOpenings(new Map([[5155, hancock[5155]]]), gates)(id, "FENCE", path), undefined);
 });
 
 test("the Hancock pickets replace only the photographed front section", () => {

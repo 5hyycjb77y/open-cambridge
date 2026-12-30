@@ -6,7 +6,7 @@ import { splitFronts } from "./avenue-harvard.mjs";
 import * as T from "three";
 import { dimensions, wallTone } from "./building-geometry.mjs";
 import { shadeArchitecture } from "./architecture.js";
-import { finishSkyline, roofPlan } from "./skyline-finish.mjs";
+import { finishSkyline, roofPlan, roofPrint } from "./skyline-finish.mjs";
 import { wallSupports } from "./entry.js";
 import { districtFrames, insideRing as within, openWallRuns, wallDirection } from "./district-frames.mjs";
 import { closest, axisSegments, studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
@@ -284,7 +284,7 @@ export function isAvenueStudy(b) {
 // avoids a white hole at the end of the block without a second city mesh load.
 // On ordinary streets haze hides low walls first. Carry just the taller
 // silhouettes past the geometry tiles so they don't appear against the sky.
-export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0, modelFor, displayHeight = illustrationHeight, displayColor }, corridor = false) {
+export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0, modelFor, roofProfileFor, displayHeight = illustrationHeight, displayColor, roofColorOf }, corridor = false) {
   const radius = corridor ? (mobile ? 1320 : 1970) : (mobile ? 1150 : 1500);
   // At the Avenue's lower haze density, distant towers still silhouette
   // against the sky. Carry those simple walls to the camera's far plane.
@@ -308,7 +308,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     // A stepped tower is recognizable well beyond the trim and glazing
     // range. Use its actual survey silhouette whenever its tile is in
     // memory. No extra tile requests, wall analysis or window geometry.
-    const model = h >= 55 && modelFor?.(b[4]);
+    const model = (h >= 55 && modelFor?.(b[4])) || roofProfileFor?.(b, h);
     plan.push({ b, h, model });
     if (model) capacity += model.index.length;
     else for (const [ring] of b[3]) capacity += 3 * ring.length;
@@ -329,10 +329,11 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     const col = new T.Color(study?.[2] ?? displayColor?.(b, h) ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
     if (model) {
       const { base } = dimensions(model);
+      const swatch = roofColorOf?.(b);
       // Some compact waterfront records carry only the survey triangles.
       // Use a world-aligned tile when there is no footprint edge to follow.
-      const ring = b[3][0]?.[0];
-      const roof = ring?.length ? roofPlan(ring, b[4]) : (x,y) => [x/80, y/80];
+      const ring = b[3][0]?.[0], print = roofPrint(b[4]);
+      const roof = ring?.length ? roofPlan(ring, b[4]) : (x,y) => [(x-b.box[0])/80 + print, (y-b.box[1])/80];
       const { vertices: v, index } = model;
       for (let j = 0; j < index.length; j += 3) {
         if (j && !(j % 3072)) yield;
@@ -345,9 +346,10 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
         const u = wall ? -ny / (length * 8.5) : 0, w = wall ? nx / (length * 8.5) : 0;
         for (let k = j; k < j+3; k++) {
           const p = index[k]*3, z = Math.max(0, v[p+2] - base);
-          const light = wall ? wallTone(z) : .46;
+          const top = !wall && nz > 0 && swatch;
+          const light = wall ? wallTone(z) : top ? 1 : .46;
           if (wall) add(v[p], z, -v[p+1], col, light, v[p]*u + v[p+1]*w, z/11.6);
-          else add(v[p], z, -v[p+1], col, light, ...roof(v[p], v[p+1]));
+          else add(v[p], z, -v[p+1], top || col, light, ...roof(v[p], v[p+1]));
         }
         rows[face++] = b[4];
       }
@@ -381,7 +383,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
   geo.setAttribute("uv", new T.BufferAttribute(uv.subarray(0, 2 * vertex), 2));
   yield;
   geo.setAttribute("normal", flatNormals(geo.attributes.position.array));
-  const material = shadeArchitecture(new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }));
+  const material = shadeArchitecture(new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }), "wall", "skyline");
   material.defines = { USE_UV: "" };
   const shade = material.onBeforeCompile;
   material.customProgramCacheKey = () => "oc-skyline";
@@ -402,9 +404,9 @@ export function avenueLayer(options) {
   return finishNow(avenueLayerSteps(options));
 }
 
-export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, overlap = 0, skylineRange, modelFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor }) {
+export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, overlap = 0, skylineRange, modelFor, roofProfileFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor, roofColorOf }) {
   const lines = axis(streets);
-  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, skylineRange, modelFor, displayHeight, displayColor }, !facadesOnly);
+  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, skylineRange, modelFor, roofProfileFor, displayHeight, displayColor, roofColorOf }, !facadesOnly);
   // Buildings on the Avenue can still be seen from side streets well
   // beyond the loading radius for traffic, lane paint and park furniture.
   let life, brookTrees, bridge;

@@ -93,7 +93,7 @@ export function flatCover(b, illustratedFlat = false) {
   map.generateMipmaps=true;
   map.colorSpace=T.SRGBColorSpace;
   map.needsUpdate=true;
-  const mat=shadeArchitecture(new T.MeshLambertMaterial({map,side:T.DoubleSide,vertexColors:true}));
+  const mat=shadeArchitecture(new T.MeshLambertMaterial({map,side:T.DoubleSide,vertexColors:true}), "wall", "flat");
   mat.name="Flat roof "+kind;
   mat.userData.shared=true;
   flatMaps.set(kind,mat);

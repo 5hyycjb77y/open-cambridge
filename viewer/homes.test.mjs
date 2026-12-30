@@ -20,7 +20,7 @@ import { visibleRuns } from "./perimeters.js";
 import { fenceClearance, perimeterRadius } from "./homes/streets.mjs";
 import { onBow } from "./homes/terrace.mjs";
 import rows from "./homes/rows.json" with { type:"json" };
-import { localCity, savedModelRows } from "./homes/select.mjs";
+import { availableForDrawing, localCity, savedModelRows } from "./homes/select.mjs";
 import { inspect, models } from "./homes/check.mjs";
 import { drawStudy, houseOpenings, match } from "./homes/index.mjs";
 import { dimensions, wallPlanes } from "./building-geometry.mjs";
@@ -48,6 +48,20 @@ test("No selected rows in the reserve. Each elevation cites its public evidence"
     if (kind==="plan") assert.equal(record.url,"https://www.cambridgema.gov/specialpermits/pb"+id);
     else if (kind!=="hri") assert.ok(record.url.endsWith("/"+id));
   }
+});
+
+test("Court drawings keep automatic housing only on matching surveyed sites",async()=>{
+  const {B,P}=await localCity();
+  const eligible=availableForDrawing(B,P);
+  for (const n of [993, 1275, 3049, 3778, 3860, 3870, 4078, 4089, 4106, 4132, 4152, 4172, 4298, 4316, 4340, 4579, 4917, 5536, 5577, 5600, 5634, 5764]) {
+    const b = B.find(b => b[4]===n);
+    assert.ok(rows.includes(n) && !studies[n] && eligible(b));
+    for (const changed of [
+      b.with(0,"630-6"), b.with(2,"OUTBLDG"), b.with(5,[[8314,99.98]]),
+      b.with(1,b[1]+1), b.with(6,b[6].with(0,"2021-03-01")),
+    ]) assert.ok(!eligible(changed));
+  }
+  for (const n of [4591,2811]) assert.ok(!eligible(B.find(b=>b[4]===n)));
 });
 
 test("A duplicate City ID cannot carry an elevation to a different lot or mesh",()=>{

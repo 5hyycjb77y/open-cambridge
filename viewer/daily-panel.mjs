@@ -35,7 +35,7 @@ export function createDailyPanel(root, actions) {
     const resident = selection;
     choices.hidden = true;
     try {
-      await actions.start(resident, k, elapsed);
+      if (await actions.start(resident, k, elapsed) === false) return; // closed while it loaded
       selection = resident;
       index = k;
       root.hidden = trip.hidden = false;

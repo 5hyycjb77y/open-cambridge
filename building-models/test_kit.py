@@ -10,7 +10,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-import apply, build, check, draft, drape, gate, gather, identity, made, model, pack, paint, shorthand, solve, survey
+import apply, build, check, draft, drape, gate, gather, identity, look, made, model, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -41,6 +41,46 @@ def house(d):
 
 
 class Kit(unittest.TestCase):
+    def test_sealed_window_inside_a_stepped_wall(self):
+        from close_review import sealed_glass
+
+        def part(name, material, solid):
+            mesh = build.as_mesh(solid)
+            return name, material, "guess", mesh.vertices, mesh.faces
+
+        # At 27 Pleasant the recess cutter stopped well short of the
+        # outside. Its back touched the glass 0.02 ft into a 0.13 ft pane.
+        rear = build.box(0, 20, -20, 0, 0, 22)
+        recess = build.box(2.61, 4.99, -16.88, -15.93, 7.4, 12.54)
+        pane = build.box(2.61, 4.99, -16.04, -15.91, 7.4, 12.54)
+
+        def check_wall(name, wall):
+            parts = [part(name, "wood", wall), part("rear light", "glass", pane)]
+            return sealed_glass(dict(parts=parts, walls=["house"]))
+
+        hit = dict(wall="house", pane="rear light", fraction=.846)
+        self.assertEqual(check_wall("house", rear - recess), [hit])
+        self.assertEqual(check_wall("house on 1", rear - recess), [dict(hit, wall="house on 1")])
+        # Same opening exposed to the outside, even opposite another wall.
+        aligned = build.box(0, 20, -16, 0, 0, 22) - recess
+        self.assertEqual(check_wall("house", aligned), [])
+        self.assertEqual(check_wall("house", aligned + build.box(0, 20, -22, -19, 0, 22)), [])
+        self.assertEqual(check_wall("unrelated trim", rear - recess), [])
+
+    def test_glass_clear_of_a_concave_pocket(self):
+        from close_review import sealed_glass
+
+        # The lit recess and the enclosed L share a bounding box but
+        # none of the pane is inside the L.
+        pocket = build.box(1, 8, 1, 3, 1, 8) + build.box(1, 3, 1, 8, 1, 8)
+        recess = build.box(4, 6, 5, 11, 2, 7)
+        house = build.as_mesh(build.box(0, 10, 0, 10, 0, 10) - pocket - recess)
+        light = build.as_mesh(build.box(4, 6, 5, 5.13, 2, 7))
+        parts = [("room", "wood", "laser", house.vertices, house.faces),
+                 ("side", "glass", "photo", light.vertices, light.faces)]
+        self.assertEqual(sealed_glass(dict(parts=parts, walls=["room"])), [])
+        self.assertEqual(sealed_glass(dict(parts=parts[:1], walls=["room"])), [])
+
     def test_packed_decks_must_still_meet_the_wall(self):
         from walk import fits_decks
         # A 20 ft square roof at 25 ft. Deck rings are in tenths of a foot.
@@ -320,6 +360,70 @@ class Kit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 b.window(dict(p, box=[-0.4, 0.4, 10, 12]))
 
+    def test_octagonal_light_meets_the_flats_and_leaves_the_corners_intact(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="gable", wall=wall, at=4, style="octagonal",
+                     box=[-1.16, 1.16, 18, 20.52], **{"from": "photo"})
+            b.window(p)
+            self.assertEqual([m for _, m, _, _ in b.out], ["trim", "frame", "glass"])
+            hole = b.holes[0][1]
+            self.assertAlmostEqual(hole.volume(), 8 * np.tan(np.pi / 8) * 1 * 1.1 * .95, places=5)
+            def probe(u, z):
+                return b.on(wall, 4, u - .01, u + .01, -.21, -.11, z - .01, z + .01)
+            # The cut reaches the entire middle of each flat, beyond a round light.
+            for u, z in [(.37, 18.19), (-.37, 20.33), (.97, 19.64), (-.97, 18.88)]:
+                self.assertFalse((hole ^ probe(u, z)).is_empty())
+                self.assertFalse((b.out[1][3] ^ probe(u, z)).is_empty())
+            self.assertTrue((hole ^ probe(.81, 20.15)).is_empty())
+            self.assertTrue((b.out[1][3] ^ probe(0, 19.26)).is_empty())
+            with self.assertRaises(ValueError):
+                b.window(dict(p, box=[-.45, .45, 18, 20]))
+
+    def test_diamond_keeps_the_four_corners_and_even_diagonal_trim(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="garden", wall=wall, at=4, style="diamond",
+                     box=[2, 6, 5, 8], **{"from": "photo"})
+            b.window(p)
+            hole = b.holes[0][1]
+            trim, frame, glass = [m for _, _, _, m in b.out]
+            # Two unequal diagonals, 6 sq ft outside the trim, inradius 1.2 ft.
+            cut = 6 * (1 - .16 / 1.2) ** 2
+            clear = 6 * (1 - .26 / 1.2) ** 2
+            self.assertAlmostEqual(hole.volume(), cut * .95, places=5)
+            self.assertAlmostEqual(trim.volume(), (6 - cut) * .16, places=5)
+            self.assertAlmostEqual(frame.volume(), (cut - clear) * .23, places=5)
+            self.assertAlmostEqual(glass.volume(), cut * .13, places=5)
+            for u, z in [(3, 5.8), (5, 5.8), (3, 7.2), (5, 7.2)]:
+                probe = b.on(wall, 4, u - .01, u + .01, -.2, -.1, z - .01, z + .01)
+                self.assertTrue((hole ^ probe).is_empty())
+            with self.assertRaises(ValueError):
+                b.window(dict(p, box=[2, 6, 5, 6]))
+
+    def test_quarter_arch_meets_both_jambs_with_a_concentric_frame(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="sun", wall=wall, at=4, style="quarter-arch",
+                     box=[2, 6, 11, 18], **{"from": "photo"})
+            b.window(p)
+            hole, frame = b.holes[0][1], b.out[1][3]
+            def probe(u, z):
+                return b.on(wall, 4, u - .01, u + .01, -.22, -.13, z - .01, z + .01)
+            # Radial thickness on the arc, and straight runs on all three sides.
+            d = (4 - .29) / np.sqrt(2)
+            for u, z in [(6 - d, 14 + d), (2.29, 14), (5.71, 17.5), (3, 11.29)]:
+                self.assertFalse((frame ^ probe(u, z)).is_empty())
+            self.assertTrue((hole ^ probe(2.5, 17.5)).is_empty())
+            self.assertFalse((hole ^ probe(5.5, 17.5)).is_empty())
+            self.assertTrue((frame ^ probe(5.5, 17.5)).is_empty())
+            for box in [[2, 3, 11, 18], [2, 6, 13, 18]]:
+                with self.assertRaises(ValueError):
+                    b.window(dict(p, box=box))
+
     def test_arched_window_keeps_a_square_sill_and_a_curved_head(self):
         for wall in build.SIDE:
             b = build.Building.__new__(build.Building)
@@ -406,6 +510,174 @@ class Kit(unittest.TestCase):
                 self.assertGreater(glass, recess + 0.01)
                 self.assertLess(glass, front - 0.01)
 
+    def test_street_door_relief_follows_the_measured_leaf_and_version(self):
+        import walk_details
+
+        for row, site, version, names, width, count in (
+            (4544, "641-8", "4939c4ded215", ["front porch wall door 1", "front porch wall door 2"], 4.16, 9),
+            (4730, "623-14", "31d738ece952", ["front door"], 2.7, 9),
+            (4730, "623-14", "207914414d6e", ["front door"], 2.7, 9),
+            (4578, "642-7", "77ab0d70c72a", ["entry door"], 2.41, 2),
+            (4659, "630-31", "f98e0903c10a", ["front door"], 2.45, 5),
+            (6799, "381-16", "6d5e8980ac58", ["front door"], 3.4, 3),
+            (3839, "716-3", "a4bc047179e6", ["door left", "door right"], 3.46, 12),
+            (3858, "713-22", "ba6a1449e240", ["door 124", "door 126"], 2.31, 2),
+            (5346, "441-40", "213e03cb6b7f", ["front door left", "front door middle", "front door right"], 5.06, 37),
+        ):
+            door = build.box(-18.1, -17.88, 4, 4 + width, 3.4, 10).to_mesh().vert_properties
+            for name in names:
+                details = list(walk_details.entrance_joinery(row, site, version, name, door))
+                self.assertEqual(len(details), count)
+                for _, panel, faces in details:
+                    self.assertEqual(len(faces), 12)
+                    self.assertTrue((panel[:, 0] > -18.25).all())
+                    self.assertLess(panel[:, 0].min(), -18.1)
+                    self.assertGreater(panel[:, 0].max(), -18.1)
+                    self.assertTrue((panel[:, 1:] > door[:, 1:].min(axis=0)).all())
+                    self.assertTrue((panel[:, 1:] < door[:, 1:].max(axis=0)).all())
+                for key in ((row, site, version, "rear"), (row, site, "stale", name),
+                            (row + 1, site, version, name), (row, "other", version, name)):
+                    self.assertFalse(list(walk_details.entrance_joinery(*key, door)))
+
+    def test_porch_profiles_follow_the_saved_block_samples(self):
+        import walk_details
+
+        for row, site, version, expected in (
+            (4212, "691-2", "c49eb1a040d4", 68),
+            (4349, "682-5", "5c360610692c", 18),
+        ):
+            for wrong in ((row + 1, site, version), (row, "other", version), (row, site, "old")):
+                self.assertFalse(walk_details.porch_profiles(*wrong))
+            profiles = walk_details.porch_profiles(row, site, version)
+            parts = json.loads((walk_details.HERE / "specs" / f"{row}.json").read_bytes())["spec"]["parts"]
+            hits = 0
+            for name, mesh in profiles.items():
+                blocks = [p for p in parts if p["name"].rpartition(" ")[0] == name]
+                side = name == "right arch"
+                axis, depth = (0, 1) if side else (1, 0)
+                bounds = np.asarray([p["area"] for p in blocks]).reshape(-1, 2, 2)
+                v = mesh.vert_properties
+                np.testing.assert_allclose(v[:, :2].min(axis=0), bounds[:, :, 0].min(axis=0), atol=1e-5)
+                np.testing.assert_allclose(v[:, :2].max(axis=0), bounds[:, :, 1].max(axis=0), atol=1e-5)
+                outward = v[v[:, depth] == v[:, depth].min()]
+                trim = name.endswith("trim")
+                rim = outward if trim else outward[outward[:, 2] < outward[:, 2].max()]
+                if trim:
+                    center = (v[:, axis].min() + v[:, axis].max()) / 2
+                    rim = rim[np.hypot(rim[:, axis] - center, rim[:, 2] - 9.25) > 2.2]
+                rim = rim[rim[:, axis].argsort()]
+                z = np.interp(bounds[:, axis].mean(axis=1), rim[:, axis], rim[:, 2])
+                np.testing.assert_allclose(z, [part["z"][int(trim)] for part in blocks], atol=.035)
+                hits += len(blocks)
+            self.assertEqual(hits, expected)
+
+    def test_entrance_rails_on_measured_steps(self):
+        from walk_details import entrance_rails
+
+        for row, site, version, lines, low, high in (
+            (4130, "693-12", "b46a91163485", [-7.04, 0, 7.04], (-35.15, 1.294), (-29.53, 4.70)),
+            (4322, "683-3", "a7993b202fd6", [-4.84], (-27.19, 1.476), (-21.64, 5.20)),
+        ):
+            for wrong in ((row + 1, site, version), (row, "other", version), (row, site, "old")):
+                self.assertFalse(list(entrance_rails(*wrong)))
+            rails = list(entrance_rails(row, site, version))
+            posts = set()
+            for piece in rails:
+                v = piece.vert_properties
+                low_point, high_point = v.min(axis=0), v.max(axis=0)
+                x, y, _ = (low_point + high_point) / 2
+                self.assertLess(min(abs(y - line) for line in lines), .001)
+                self.assertGreaterEqual(low_point[0], -35.32 if row == 4130 else -27.4)
+                self.assertLessEqual(high_point[0], -27.9 if row == 4130 else -20.8)
+                if high_point[2] - low_point[2] > 2.5 and high_point[0] - low_point[0] < .12:
+                    posts.add((round(float(x), 2), round(float(y), 2), round(float(low_point[2] + .03), 3)))
+            expected = {(x, y, z) for y in lines for x, z in (low, high)}
+            if row == 4130:
+                expected.update((-30.95, y, 4.7) for y in lines)
+                self.assertEqual(sum(len(m.tri_verts) == 64 for m in rails), 2 * 14 * 3)
+            self.assertEqual(posts, expected)
+
+    def test_tremont_lead_and_windsor_slate_follow_the_two_surfaces(self):
+        import walk_details
+
+        for y, rose in zip((2.75, -3.45), walk_details.tremont_glazing(), strict=True):
+            v = rose.vert_properties
+            # Each petal and the small central circle pass through the metal.
+            self.assertEqual(len(v) - len(rose.tri_verts) // 2, 2 - 2 * 13)
+            r = np.hypot(v[:, 1] - y, v[:, 2] - 27.7)
+            self.assertAlmostEqual(r.min(), .14, places=4)
+            self.assertAlmostEqual(r.max(), 1.965, places=4)
+            self.assertTrue(v[:, 0].min() < -37.2 < v[:, 0].max())
+        bands = list(walk_details.windsor_course())
+        self.assertEqual(len(bands), 3)
+        for band in bands:
+            x, y, z = band.vert_properties.T
+            depth = x - (z - 381.8) / 12
+            self.assertTrue(-.06 < depth.min() < 0 < depth.max() < .02)
+            for a, b in [(-6.1, -1.6), (4.9, 9.)]:
+                self.assertTrue(y.max() <= a + .001 or y.min() >= b - .001)
+
+    def test_illustrated_shutter_panels_only_on_the_observed_faces(self):
+        import walk_details
+
+        shutter = build.box(-10.2, -10, 1, 2.4, 5, 10).to_mesh().vert_properties
+        self.assertFalse(list(walk_details.otis_panels("back B 1 1 shutters", shutter)))
+        for name, axis in [("shutter left", 0), ("right A window 1 shutters", 1)]:
+            boxes = list(walk_details.otis_panels(name, shutter))
+            self.assertEqual(len(boxes), 3)
+            for (v, f), height in zip(boxes, (6.25, 7.5, 8.75)):
+                self.assertEqual(f.shape, (12, 3))
+                self.assertAlmostEqual(v[:, 2].mean(), height, places=4)
+                self.assertAlmostEqual(v[:, axis].min(), shutter[:, axis].min() - .055, places=4)
+                self.assertTrue(np.allclose(np.ptp(v[:, [1 - axis, 2]], axis=0), np.ptp(v[:, 2])))
+
+    def test_illustrated_rake_keeps_its_top_and_has_a_closed_scalloped_edge(self):
+        import walk_details
+
+        top = [(-12, 19), (.2, 28), (12, 18)]
+        edge = np.array([[x, y, z - t] for x in (-22, -21.75) for y, z in top for t in (0, 1)])
+        v, f = walk_details.amory_rake(edge)
+        self.assertEqual(set(v[:, 0]), {-22, -21.75})
+        for y, z in top:
+            self.assertTrue(np.any(np.all(np.isclose(v, [-22, y, z]), axis=1)))
+        front = v[v[:, 0] == -22]
+        depth = np.interp(front[:, 1], *np.array(top).T) - front[:, 2]
+        self.assertEqual(np.count_nonzero(np.isclose(depth, .99)), 30)
+        self.assertTrue(np.isclose(depth.max(), 1.46))
+        directed = [(a, b) for face in f for a, b in zip(face, np.roll(face, 1))]
+        self.assertEqual(len(set(directed)), len(directed))
+        self.assertEqual(set(directed), {(b, a) for a, b in directed})
+        for angle in (-27.36, 19, 76):
+            points = walk_details.turn(v, {"x_axis_deg": angle, "origin": walk_details.ORIGIN})
+            rounded = np.rint(points * walk_details.SCALE).astype(np.int64)
+
+            def normals(coords):
+                a, b, c = coords[f].transpose(1, 0, 2)
+                return np.cross(b - a, c - a)
+
+            # Positive dot products rule out both collapsed and inverted triangles.
+            self.assertTrue(np.all((normals(points) * normals(rounded)).sum(axis=1) > 0))
+
+    def test_winter_metalwork_attaches_to_the_existing_hood(self):
+        import walk_details
+
+        hood = np.array([[-21, -9.3, 7.28], [-17.7, -2.6, 8.041]])
+        pieces = list(walk_details.winter_hood(hood))
+        self.assertEqual(len(pieces), 14)
+        for v, f in pieces:
+            self.assertTrue(np.all(v[:, 1] >= -9.301) and np.all(v[:, 1] <= -2.599))
+            # Each support reaches into both the wall and the inclined
+            # metal cap. The individual folds hang from the outer edge.
+            if v[:, 2].min() < 6:
+                self.assertGreater(v[:, 0].max(), -17.8)
+            else:
+                self.assertLess(v[:, 0].min(), -21)
+                self.assertGreater(v[:, 0].max(), -21)
+            inset = 11.05 + .17 * v[:, 0] - v[:, 2]
+            self.assertTrue(np.any((v[:, 0] > -21) & (inset > 0) & (inset < .2)))
+            a, b, c = v[f].astype(float).transpose(1, 0, 2)
+            self.assertGreater(np.sum(a * np.cross(b, c)), 0)
+
     def test_walk_packs_the_exposed_face_of_recessed_court_glass(self):
         import walk_details
         spec = dict(parts=[
@@ -425,6 +697,231 @@ class Kit(unittest.TestCase):
         for faces in (f, f[::-1]):
             pane = walk_details.pane(v, faces, np.zeros(2), normals["end glass"])
             np.testing.assert_allclose(pane, [-3, 3.5, 4, 1, 0, 5, 4])
+
+    def test_walk_trim_changes_a_folded_diagonal_but_not_a_crease(self):
+        import walk_details
+        # A thin triangle flips when its tip snaps to y=0.
+        v = np.array([[0, 0, 0], [200, 3.4, 0], [12.6, .34, 0], [185, -31, 0]]) / walk_details.SCALE
+        f = np.array([[0, 1, 2], [1, 0, 3]])
+        fixed = walk_details.stable_diagonals(v, f)
+        np.testing.assert_array_equal(fixed, [[2, 0, 3], [2, 3, 1]])
+        t = np.round(v[fixed] * walk_details.SCALE)
+        self.assertTrue((np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, 2] > 0).all())
+        np.testing.assert_array_equal(walk_details.stable_diagonals(v, fixed), fixed)
+        np.testing.assert_array_equal(walk_details.stable_diagonals(v, f[:1]), f[:1])
+        v[3, 2] = .1
+        np.testing.assert_array_equal(walk_details.stable_diagonals(v, f), f)
+
+    def test_walk_preserves_the_solid_bars_of_long_and_sloping_rails(self):
+        import walk_details
+        for end in ([20, -48.4, 19.15], [-33.5, -48.4, 17.85]):
+            part = dict(type="rail", name="edge", line=[[-36, -48.4, 19.15], end], h=3.3)
+            saved = dict(building_id="464-7", spec=dict(parts=[part]))
+            self.assertEqual(walk_details.packed_rails(5722, saved, "other"), {})
+            self.assertEqual(walk_details.packed_rails(5721, saved, "18f38d1498bd"), {})
+            stale = dict(saved, building_id="other")
+            self.assertEqual(walk_details.packed_rails(5722, stale, "18f38d1498bd"), {})
+            self.assertEqual(walk_details.packed_rails(5722, saved, "18f38d1498bd"), {"edge": part})
+            v, f = walk_details.rail_mesh(part)
+            self.assertEqual(len(f), 12 * (1 + int((end[0] + 36) / .42)))
+            bars = build.rail_members(part)
+            solid = build.as_mesh(build.total(bars))
+            np.testing.assert_allclose([v.min(0), v.max(0)], solid.bounds, atol=.0001)
+            for angle in (0, 24.1, -156.35):
+                x = walk_details.turn(v, dict(origin=walk_details.ORIGIN, x_axis_deg=angle))
+                a = x[f]
+                b = np.round(a * walk_details.SCALE)
+                normal = lambda t: np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+                self.assertTrue(np.all((normal(a) * normal(b)).sum(1) > 0))
+
+    def test_howard_shortens_only_the_rear_risers_in_walk(self):
+        from walk_details import howard_grade
+
+        tread = np.array([[16, 4.098, 2.117], [16, 5.104, 1.607], [16, 6.110, 1.097]])
+        original = tread.copy()
+        draw = howard_grade("wing flight", tread)
+        np.testing.assert_allclose(np.diff([2.627, *draw[:, 2], .888]), -.43475)
+        np.testing.assert_array_equal(draw[:, :2], original[:, :2])
+        np.testing.assert_array_equal(tread, original)
+        rail = np.array([[18, 1.69, 5.078], [18, 2.673, 5.078], [18, 5.716, 3.536]])
+        np.testing.assert_allclose(howard_grade("rear handrail", rail)[:, 2], [5.078, 5.078, 3.837])
+        np.testing.assert_allclose(howard_grade("rear post 2", rail)[:, 2], rail[:, 2] + .301)
+        for part in ("rear post 1", "rear platform", "stair to drive", "garden flight"):
+            self.assertIs(howard_grade(part, tread), tread)
+
+    def test_prince_and_cottage_keep_the_front_stairs_and_landing_heights(self):
+        from walk_details import side_grade
+
+        for row, name, count, top, old, foot in (
+            (4162, "side steps", 6, 3.232, .185, -.392),
+            (4439, "garden flight", 4, 2.061, .021, -.188),
+            (4439, "rear flight", 5, 2.766, .014, -.419),
+        ):
+            z = np.linspace(top, old, count + 1)
+            stairs = np.column_stack([z * 2, z - 5, z])
+            src = stairs.copy()
+            draw = side_grade(row, name, stairs)
+            np.testing.assert_allclose(draw[:, 2], np.linspace(top, foot, count + 1))
+            np.testing.assert_array_equal(draw[:, :2], stairs[:, :2])
+            np.testing.assert_array_equal(stairs, src)
+            for part in ("Prince steps", "court steps", "rear boards", "garden landing", "ell return"):
+                self.assertIs(side_grade(row, part, stairs), stairs)
+            self.assertIs(side_grade(0, name, stairs), stairs)
+
+    def test_cottage_rail_ends_follow_the_first_tread(self):
+        from walk_details import side_grade
+
+        for name, post, lower, upper, delta in (
+            ("garden rail", "garden outer", [-2.124, -16.477, .652], [.409, -16.477, 2.082], -.15675),
+            ("rear rail", "ell newel", [14.187, 12.327, .704], [14.187, 8.837, 2.768], -.3464),
+        ):
+            v = np.array([lower, upper, np.mean([lower, upper], axis=0)])
+            for suffix in (" 0", " 1"):
+                rail = side_grade(4439, name + suffix, v)
+                np.testing.assert_allclose(rail[:, 2] - v[:, 2], [delta, 0, delta / 2])
+                np.testing.assert_allclose(side_grade(4439, post + suffix, v)[:, 2], v[:, 2] + delta)
+                self.assertIs(side_grade(4162, name + suffix, v), v)
+
+    def test_perry_steps_keep_the_landing_and_the_two_rail_heights(self):
+        from walk_details import perry_grade
+
+        site = (4355, "676-25", "5dd990662826")
+        for prefix, a, b, top, foot, walk in (
+            ("mid deck ", -11.098, -8.881, 1.901, -.14, .16),
+            ("end deck ", 12.002, 14.919, 1.908, -.486, -.104),
+        ):
+            steps = np.array([[a, 0, z] for z in np.linspace(foot, top, 5)])
+            source = steps.copy()
+            draw = perry_grade(site, prefix + "stairs", steps)
+            np.testing.assert_allclose(draw[:, 2], np.linspace(walk, top, 5))
+            np.testing.assert_array_equal(draw[:, :2], steps[:, :2])
+            rail = np.array([[a, 0, 3], [(a + b) / 2, 0, 4], [b, 0, 5]])
+            shift = draw[1, 2] - source[1, 2]
+            for i in ("0", "1"):
+                r = perry_grade(site, prefix + "handrail " + i, rail)
+                np.testing.assert_allclose(r[:, 2] - rail[:, 2], [shift, shift / 2, 0])
+                for end in ("newel ", "button "):
+                    post = perry_grade(site, prefix + end + i, rail)
+                    np.testing.assert_allclose(post[:, 2] - rail[:, 2], shift)
+            for key in ("surface", "post 1", "return", "garden"):
+                self.assertIs(perry_grade(site, prefix + key, steps), steps)
+            for other in ((0, *site[1:]), (4355, "old", site[2]), (*site[:2], "old")):
+                self.assertIs(perry_grade(other, prefix + "stairs", steps), steps)
+            np.testing.assert_array_equal(steps, source)
+        for part in ("curve ", "nose "):
+            for i in range(2):
+                v = perry_grade(site, part + str(i), steps)
+                np.testing.assert_allclose(v[:, 2] - steps[:, 2], -.105 * (i + 1))
+        for part in ("turning stone", "court tread", "covered nosing", "lower bluestone"):
+            self.assertIs(perry_grade(site, part, steps), steps)
+        np.testing.assert_array_equal(steps, source)
+
+    def test_norfolk_lower_flight_meets_the_flat_sidewalk_in_walk(self):
+        from walk_details import norfolk_grade
+
+        tread = np.array([[-49.9, 10.37, .92], [-46.6, 10.37, 1.1], [-49.9, 11.27, 1.1]])
+        original = tread.copy()
+        for step in range(1, 12):
+            drawn = norfolk_grade(f"lower tread {step}", tread)
+            np.testing.assert_allclose(drawn[:, :2], tread[:, :2])
+            np.testing.assert_allclose(drawn[:, 2], 8 - step * 8 / 12 + np.array([-.18, 0, 0]))
+        np.testing.assert_array_equal(tread, original)
+        edge = np.array([[-50, 2.2, 8], [-50, 11.6, .6]])
+        for name in ("lower stringer wall", "lower rail bar 2"):
+            np.testing.assert_allclose(norfolk_grade(name, edge)[:, 2], [8, .11])
+        np.testing.assert_allclose(norfolk_grade("end upright 4", edge)[:, 2], [7.51, .11])
+        for name in ("street door", "middle landing", "upper tread 1", "end upright 3"):
+            self.assertIs(norfolk_grade(name, edge), edge)
+
+    def test_compact_walk_layout(self):
+        import walk_details
+        # Same seven vertices and three triangles as the viewer's sample.
+        v = np.array([[0, 0, 0], [0, 20, 0], [0, 20, 9], [0, 0, 9], [-3, 4, .5], [-3, 8, .5], [0, 8, .5]]) * 200
+        f = np.array([0, 1, 2, 0, 2, 3, 4, 5, 6])
+        entry = dict(layout="delta16", vertices=7, groups=[["paint", "", 1], ["wall", "", 2]], panes=0)
+        data = walk_details.align(walk_details.deltas(v.T)) + walk_details.align(walk_details.deltas(f))
+        self.assertEqual(data.hex(), "00000000a8005800a00060202000000008005c000000000000fd0002000f00f003030000000700f900000000"
+                                    "000101fe0201010101000000ff00000000000000")
+        vertices, faces = walk_details.geometry(data, entry)
+        np.testing.assert_array_equal(vertices, v)
+        np.testing.assert_array_equal(faces.ravel(), f)
+        with self.assertRaisesRegex(ValueError, "padding"):
+            walk_details.geometry(data[:-1] + b"\x01", entry)
+        with self.assertRaisesRegex(ValueError, "index"):
+            walk_details.geometry(data[:44] + b"\x07" + data[45:], entry)
+        with self.assertRaisesRegex(ValueError, "layout"):
+            walk_details.geometry(data, dict(entry, layout="other"))
+
+    def test_walk_grid_failure_preserves_the_existing_batch(self):
+        import walk_details as w
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.json").write_text('{"rows": {"1": {}}}')
+            previous = (root / "index.json").read_bytes()
+            (root / "1.bin").write_bytes(b"previous")
+            trial = [(b"new", {"groups": []}), ValueError("ambiguous")]
+            with patch.object(w, "OUT", root), patch.object(w, "pack", side_effect=trial):
+                with self.assertRaisesRegex(SystemExit, "Row 2: ambiguous"):
+                    w.main(["--fit-grid", "1", "2"])
+            self.assertEqual((root / "index.json").read_bytes(), previous)
+            self.assertEqual((root / "1.bin").read_bytes(), b"previous")
+            self.assertFalse((root / "2.bin").exists())
+
+    def test_walk_fits_shared_vertices_only_within_their_grid_cells(self):
+        import walk_details as w
+
+        # A reversed tip at y=.34 is also a vertex of the next piece.
+        points = np.array([[0, 0, 0], [200, 3.4, 0], [12.6, .34, 0],
+                           [0, 100, 1], [13, 0, 2], [-12, 1, -2]], float)
+        triangles = points[[[0, 1, 2], [2, 3, 4], [0, 2, 5]]]
+        n = w.grid_normals(triangles)
+        before = (w.grid_normals(np.rint(triangles)) * n).sum(axis=1)
+        self.assertLess(before[0], 0)
+        self.assertTrue((before[1:] > 0).all())
+        q = w.fit_faces(triangles)
+        self.assertTrue(((w.grid_normals(q) * n).sum(axis=1) > 0).all())
+        for tip in (q[1, 0], q[2, 1]):
+            np.testing.assert_array_equal(q[0, 2], tip)
+        np.testing.assert_array_equal(q[0, 0], q[2, 0])
+        self.assertTrue(np.logical_or(q == np.floor(triangles), q == np.ceil(triangles)).all())
+        np.testing.assert_array_equal(w.fit_faces(triangles), q)
+        np.testing.assert_array_equal(w.fit_faces(q), q)
+
+    def test_walk_stops_on_impossible_grid_fits(self):
+        import walk_details as w
+
+        flat = np.array([[[0., 0, 0], [1, 0, 0], [2, 0, 0]]])
+        with self.assertRaisesRegex(ValueError, "collapsed or reversed"):
+            w.fit_faces(flat)
+        # A missing corner can be restored without changing adjacent edges.
+        thin = np.array([[[0., 0, 0], [1, 0, 0], [0, .2, 0]]])
+        np.testing.assert_array_equal(w.fit_faces(thin)[0, 2], [0, 1, 0])
+        with self.assertRaisesRegex(ValueError, "range"):
+            w.fit_faces(thin + 33000)
+        thin[0, 0, 1] = np.nan
+        with self.assertRaisesRegex(ValueError, "Non-finite"):
+            w.fit_faces(thin)
+
+    def test_walk_only_replaces_a_verified_rail_union_on_a_fold(self):
+        import walk_details as w
+
+        part = dict(name="slope", type="rail", line=[[0, 0, 10], [24, 0, 13]])
+        mesh = build.total(build.rail_members(part)).to_mesh()
+        v, f = mesh.vert_properties[:, :3], mesh.tri_verts
+        frame = dict(origin=w.ORIGIN.tolist(), x_axis_deg=26.5)
+        local = w.turn(v, frame)
+        source = local[f] * w.SCALE
+        self.assertTrue(((w.grid_normals(source) * w.grid_normals(np.rint(source))).sum(axis=1) <= 0).any())
+        checked = w.fit_rail(part, v, f, local)
+        for field, result in zip(w.rail_mesh(part), checked):
+            np.testing.assert_array_equal(field, result)
+        with self.assertRaisesRegex(ValueError, "slope"):
+            w.fit_rail(dict(part, h=5), v, f, local)
+        # A run that already fits needs no new geometry.
+        a, b = w.fit_rail(part, v, f, v)
+        self.assertIs(a, v)
+        self.assertIs(b, f)
 
     def test_walk_packs_a_model_with_or_without_glass(self):
         import walk_details
@@ -450,6 +947,16 @@ class Kit(unittest.TestCase):
                 (root / "work/1/parts.pkl").write_bytes(pickle.dumps(dict(colors={"stucco": plaster}, parts=parts)))
                 with patch.multiple(walk_details, HERE=root, ROOT=root):
                     data, entry = walk_details.pack(1)
+                    compact, small = walk_details.pack(1, compact=True)
+                self.assertNotIn("layout", entry)
+                self.assertEqual(small["layout"], "delta16")
+                self.assertLess(len(compact), len(data))
+                for key in ("groups", "origin", "vertices", "panes", "footing", "bbox"):
+                    self.assertEqual(entry[key], small[key])
+                for old, new in zip(walk_details.geometry(data, entry), walk_details.geometry(compact, small)):
+                    np.testing.assert_array_equal(old, new)
+                if entry["panes"]:
+                    self.assertEqual(data[-28*entry["panes"]:], compact[-28*entry["panes"]:])
                 corners = 12 * sum(g[2] for g in entry["groups"])
                 self.assertEqual(len(data), entry["bytes"])
                 self.assertEqual(len(data), -(-entry["vertices"] * 6 // 4) * 4 + corners + 28 * entry["panes"])
@@ -461,6 +968,23 @@ class Kit(unittest.TestCase):
             self.assertEqual(none["groups"], [["wall", build.COLORS["wood"], 2]])
             self.assertEqual((blank, none["groups"]), (data[:-28], one["groups"]))
             self.assertNotIn("siding", one)
+            # A refresh without the flag must keep a compact row compact.
+            out = root / "walk/house-details"
+            with patch.multiple(walk_details, HERE=root, ROOT=root, OUT=out), patch("builtins.print"):
+                walk_details.main(["1"])
+                self.assertEqual((out / "1.bin").read_bytes(), data)
+                walk_details.main(["--compact", "1"])
+                compact = (out / "1.bin").read_bytes()
+                self.assertEqual(walk_details.load()["1"]["layout"], "delta16")
+                self.assertLess(len(compact), len(data))
+                walk_details.main(["1"])
+                self.assertEqual((out / "1.bin").read_bytes(), compact)
+                self.assertNotIn("fitGrid", walk_details.load()["1"])
+                walk_details.main(["--fit-grid", "--compact", "1"])
+                self.assertTrue(walk_details.load()["1"]["fitGrid"])
+                walk_details.main(["1"])
+                self.assertTrue(walk_details.load()["1"]["fitGrid"])
+                self.assertEqual((out / "1.bin").read_bytes(), compact)
             # A larger stucco base can carry the same clapboards as the
             # next house. Only the explicitly retained boards get courses.
             base = ("base", "stucco", None, square, faces)
@@ -496,7 +1020,7 @@ class Kit(unittest.TestCase):
 
     def test_shared_buildings_say_how_they_were_made(self):
         for f in (Path(__file__).parent / "specs").glob("*.json"):
-            self.assertEqual(made.problems(json.load(open(f))), [], f.name)
+            self.assertEqual(made.problems(json.loads(f.read_bytes())), [], f.name)
 
     def test_wall_hits_inside_the_outline_are_not_scored_as_roof(self):
         """16 Marney St: the outline sat a foot outside the walls, and wall hits outnumbered the roof."""
@@ -583,6 +1107,24 @@ class Kit(unittest.TestCase):
             sparse = result()
             self.assertNotIn("photos", sparse)
             self.assertEqual(sparse["why"], ["almost no openings read"])
+
+    def test_comparison_keeps_photo_edges_and_render_aligned_across_camera_sizes(self):
+        def row(h, w):
+            image = np.arange(h * w * 3, dtype=np.uint8).reshape(h, w, 3)
+            return image, image[::-1], image[:, ::-1]
+
+        a, b = row(7, 9), row(4, 13)
+        np.testing.assert_array_equal(look.comparison([a]), np.hstack(a))
+        np.testing.assert_array_equal(look.comparison([a, a]), np.vstack([np.hstack(a)] * 2))
+        for first, second in ((a, b), (b, a)):
+            sheet = look.comparison([first, second])
+            self.assertEqual(sheet.shape, (11, 39, 3))
+            for y, group in ((0, first), (len(first[0]), second)):
+                for i, image in enumerate(group):
+                    h, w = image.shape[:2]
+                    x = 13 * i
+                    np.testing.assert_array_equal(sheet[y:y + h, x:x + w], image)
+                    self.assertTrue(np.all(sheet[y:y + h, x + w:x + 13] == 255))
 
     def test_drape_keeps_every_pixel_at_different_photo_aspects(self):
         widths = [96, 90, 90, 90, 97, 90, 90, 90]
@@ -755,8 +1297,12 @@ class Kit(unittest.TestCase):
     def test_preserve_measured_boxes_outside_the_straight_wall_frame(self):
         parts = [dict(type="window", name="gable", px=["front", 2, 2, 8, 9], turn=[0, 0, 80], measure_turn=True),
                  dict(type="window", name="light", px=["front", 1, 2, 5, 6], style="round"),
-                 dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched")]
-        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14]}
+                 dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched"),
+                 dict(type="window", name="vent", px=["front", 8, 3, 11, 6], style="octagonal"),
+                 dict(type="window", name="garden", px=["front", 12, 4, 16, 8], style="diamond"),
+                 dict(type="window", name="sun", px=["front", 17, 2, 21, 9], style="quarter-arch")]
+        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14],
+                 "vent": [6, 8, 9, 11], "garden": [9, 13, 3, 7], "sun": [14, 18, 8, 15]}
         fitted, pixels, stats = solve.snap_opening_boxes(parts, boxes, {}, {}, {})
         self.assertEqual(fitted, boxes)
         self.assertEqual(pixels, {})
@@ -784,6 +1330,489 @@ class Kit(unittest.TestCase):
             (d / "solved.json").write_text(json.dumps(dict(cameras={"photo-0": dict(median_px=4)}, boxes=boxes, snapped_px=snapped)))
             gate.main(d)
             self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
+
+    def test_door_lights_fit_the_original_glass(self):
+        from walk_details import rounded_lights
+
+        for key, name, width, count in (
+            ((4544, "641-8", "4939c4ded215"), "front porch wall door 1", 4.17, 3),
+            ((4544, "641-8", "4939c4ded215"), "front porch wall door 2", 4.16, 3),
+            ((4636, "633-7", "814c583b1173"), "front door", 2.9, 1),
+        ):
+            door = build.box(-18.1, -17.88, 4, 4 + width, 3.4, 10).to_mesh().vert_properties
+            v, f = rounded_lights(key, name, door, None)
+            np.testing.assert_allclose(v.min(axis=0), door.min(axis=0))
+            np.testing.assert_allclose(v.max(axis=0), door.max(axis=0))
+            # A closed extrusion with one handle for each light.
+            self.assertEqual(len(f), 2 * len(v) - 4 + 4 * count)
+            inner = v[(v[:, 1] > 4.01) & (v[:, 1] < 3.99 + width)]
+            self.assertTrue(len(inner) >= 26 * count)
+            self.assertTrue(np.all(inner[:, 1:] > [4.4, 3.9]))
+            self.assertTrue(np.all(inner[:, 1:] < [3.6 + width, 9.6]))
+            self.assertIs(rounded_lights(key, "rear", door, None)[0], door)
+            self.assertIs(rounded_lights((*key[:2], "old"), name, door, None)[0], door)
+
+    def test_kenwood_rail_and_river_arch_returns(self):
+        import walk_details as w
+
+        deck = (4087, "693-23", "7f852033abd2")
+        river = (4617, "628-21", "8e03bc49c3c5")
+        for key in (deck, river, (4560, "642-15", "7078f79eaa5f")):
+            for bad in ((-1, *key[1:]), (key[0], "other", key[2]), (*key[:2], "old")):
+                self.assertEqual(list(w.entrance_edges(bad)), [])
+            for _, item in w.entrance_edges(key):
+                self.assertGreater(item.volume(), 0)
+        rail = [item.to_mesh().vert_properties for _, item in w.entrance_edges(deck)]
+        self.assertEqual(len(rail), 11)
+        # One sloping rail and seven uprights between the two posts.
+        points = np.vstack(rail)
+        self.assertLess(points[:, 0].max(), -18.43)
+        self.assertLess(points[:, 2].min(), .64)
+        self.assertLess(rail[2][:, 1].max(), -15.9)
+        self.assertGreater(rail[2][:, 1].max(), -16.3)
+        for picket in rail[4:]:
+            t = (picket[:, 1].mean() + 20.22) / 4.07
+            self.assertAlmostEqual(picket[:, 2].max(), 3.45 + 2.94 * t, places=4)
+        arches = [edge.to_mesh().vert_properties for _, edge in w.entrance_edges(river)][:12:4]
+        self.assertEqual(len(arches), 3)
+        for i, arch in enumerate(arches):
+            # Spring at the columns, touch the beam and leave the arch open.
+            center = 4.55 if not i else -27.4
+            half = 3.1 if not i else 1.65
+            span = arch[:, 1 if not i else 0] - center
+            self.assertGreater(span.max(), half)
+            self.assertLess(span.min(), -half)
+            self.assertGreater(arch[:, 2].max(), 14.2)
+            self.assertGreater(arch[np.abs(span) < .4, 2].min(), 13.93)
+
+    def test_pleasant_place_screen_reveals_only_the_existing_pane(self):
+        import walk_details as w
+
+        key = (4560, "642-15", "7078f79eaa5f")
+        name = "front entry surround door 1"
+        door = np.array([[-26.9, 4.02, .21], [-26.68, 7.29, 7.49]])
+        points, faces = w.rounded_lights(key, name, door, None)
+        self.assertEqual(len(points), 16)
+        self.assertEqual(len(faces), 32)
+        inner = points[(points[:, 1] > 4.03) & (points[:, 1] < 7.28)]
+        np.testing.assert_allclose(inner.min(axis=0), [-26.9, 4.52, .92], atol=1e-5)
+        np.testing.assert_allclose(inner.max(axis=0), [-26.68, 6.79, 6.99], atol=1e-5)
+        self.assertTrue(np.all(inner[:, 1:] > [4.42, .71]))
+        self.assertTrue(np.all(inner[:, 1:] < [6.89, 7.09]))
+        self.assertIs(w.rounded_lights(key, "rear", door, None)[0], door)
+        self.assertIs(w.rounded_lights((*key[:2], "old"), name, door, None)[0], door)
+
+    def test_paired_porch_and_william_returns_are_versioned(self):
+        import walk_details as w
+
+        pair, william = (4544, "641-8", "4939c4ded215"), (4636, "633-7", "814c583b1173")
+        for row, site, version in (pair, william):
+            for bad in ((row + 1, site, version), (row, "other", version), (row, site, "old")):
+                self.assertFalse(w.porch_profiles(*bad))
+                self.assertFalse(list(w.entrance_edges(bad)))
+                self.assertFalse(list(w.entrance_rails(*bad)))
+        arches = w.porch_profiles(*pair)["arch corner"].vert_properties
+        for mid in (3.05, -3.25):
+            one = arches[abs(arches[:, 1] - mid) <= 3]
+            np.testing.assert_allclose(one.min(axis=0), [-24.25, mid - 2.95, 11.1], atol=1e-5)
+            np.testing.assert_allclose(one.max(axis=0), [-23.96, mid + 2.95, 13.29], atol=1e-5)
+        self.assertEqual(len(list(w.entrance_edges(pair))), 15)
+        edges = list(w.entrance_edges(william))
+        bars = list(w.entrance_rails(*william))
+        self.assertEqual(len(bars), 6)
+        for i in range(2):
+            cheek = edges[i][1].to_mesh().vert_properties
+            foot = bars[i * 3 + 2].vert_properties
+            self.assertGreater(foot[:, 1].min(), cheek[:, 1].min())
+            self.assertLess(foot[:, 1].max(), cheek[:, 1].max())
+            x = foot[:, 0].min()
+            self.assertLess(foot[:, 2].min(), 1.49 + (x + 36.5) * 3.59 / 6.94)
+
+    def test_dana_double_flight_follows_the_crossfall_below_a_level_porch(self):
+        import walk_details as w
+
+        key = (6654, "399-7", "6ccc1e35d711")
+        for name, count, survey, grade in (
+            ("front steps", 4, .7984, [.5284, 1.0684]),
+            ("left porch steps", 5, .8069, [1.216, 1.216]),
+            ("right porch steps", 5, .0826, [-.424, -.424]),
+        ):
+            z = np.repeat(np.linspace(3.3, survey, count+1), 2)
+            v = np.column_stack((np.arange(len(z)), np.tile([-9.8, 8.2], count+1), z))
+            original = v.copy()
+            out, _ = w.secondary_flight(key, name, v, None)
+            np.testing.assert_array_equal(v, original)
+            np.testing.assert_array_equal(out[:, :2], v[:, :2])
+            np.testing.assert_allclose(out[:, 2].reshape(-1, 2), np.linspace([3.3, 3.3], grade, count+1))
+            self.assertIs(w.secondary_flight((*key[:2], "stale"), name, v, None)[0], v)
+        posts = np.array([[-47, -9.6, .6], [-47, -9.6, 4.7]])
+        np.testing.assert_allclose(w.secondary_flight(key, "step posts 3", posts, None)[0][:, 2], [.35, 4.7])
+        self.assertIs(w.secondary_flight(key, "step posts 1", posts, None)[0], posts)
+
+    def test_lower_tread_and_rail_ends_on_pleasant(self):
+        import walk_details as w
+
+        key = (4863, "604-1", "901b9552c321")
+        tread, *rails = [piece.bounding_box() for _, piece in w.entrance_edges(key)]
+        np.testing.assert_allclose(tread, [-25.57, -5.3, -.55, -24.64, 1.9, .6])
+        self.assertEqual(len(rails), 4)
+        for post, bar in zip(rails[::2], rails[1::2]):
+            self.assertLess(post[2], tread[5])
+            self.assertGreater(post[5], bar[2])
+            self.assertGreater(bar[3], -24.2)
+            self.assertTrue(tread[1] < post[1] < post[4] < tread[4])
+        self.assertEqual(list(w.entrance_edges((*key[:2], "stale"))), [])
+
+    def test_thorndike_recess_is_open_from_sill_to_head(self):
+        import walk_details as w
+
+        key = (5740, "458-33", "e3ffc321ee7b")
+        for name, face, base, top in (
+            ("A", -20, -4.38, 28),
+            ("arched gable", -21.3, .9, 30),
+            ("arched gable on 5", -21.3, -4.38, .9),
+        ):
+            panel = build.box(face, -15, -5.2, 5.2, base, top).to_mesh()
+            v, f = panel.vert_properties, panel.tri_verts
+            new_v, new_f = w.thorndike_entry(key, name, v, f)
+            solid = build.Manifold(build.Mesh(vert_properties=new_v, tri_verts=new_f))
+            self.assertGreater(solid.volume(), 0)
+            self.assertAlmostEqual((solid ^ build.box(-22, -17.54, -4, 1.4, 0, 7.9)).volume(), 0)
+            self.assertIs(w.thorndike_entry((*key[:2], "old"), name, v, f)[0], v)
+        door = np.array([[-21.1, -3.78, .68], [-20.88, .46, 6.69]])
+        for name in ("entry", "entry glass"):
+            moved, _ = w.thorndike_entry(key, name, door, None)
+            np.testing.assert_allclose(moved, [[-17.8, -3.42, 1.82], [-17.58, .82, 7.83]])
+        self.assertIs(w.thorndike_entry(key, "entry post right", door, None)[0], door)
+        nosings = [edge.bounding_box()[5] for color, edge in w.entrance_edges(key) if color == "#c4c0b4"]
+        np.testing.assert_allclose(nosings, [1.212, 1.812])
+        self.assertEqual(list(w.entrance_edges((5740, "other", key[2]))), [])
+
+    def test_thorndike_recess_keeps_a_continuous_soffit_above_the_mansard_light(self):
+        import walk_details as w
+
+        key = (5740, "458-33", "e3ffc321ee7b")
+        for i in range(3):
+            self.assertFalse(w.porch_profiles(*key[:i], None, *key[i+1:]))
+        arch = w.porch_profiles(*key)["arch band"]
+        v = arch.vert_properties
+        np.testing.assert_allclose(v.min(0), [-22.6, -5.2, 23])
+        np.testing.assert_allclose(v.max(0), [-21.2, 5.2, 29.77])
+        soffit = np.unique(v[(v[:, 1]**2 + (v[:, 2]-24.5)**2 < 4.21**2) & (v[:, 2] >= 24.5), 1:], axis=0)
+        self.assertEqual(len(soffit), 33)
+        np.testing.assert_allclose(soffit[:, 0]**2 + (soffit[:, 1]-24.5)**2, 4.2**2, atol=.00002)
+
+    def test_thorndike_recess_neighbor_has_a_curved_sash_with_the_original_jambs(self):
+        import walk_details as w
+
+        v, f = w.thorndike_sash("attic frame", None, None)
+        np.testing.assert_allclose(v.min(0), [-33.3, -2.82, 24.97])
+        np.testing.assert_allclose(v.max(0), [-33.07, -.27, 30.21])
+        self.assertTrue(np.allclose(v[v[:, 2] > 30.205, 1], -1.545))
+        glass = np.array([[-33.16, -2.82, 24.97], [-33.03, -.27, 29.32]])
+        new, _ = w.thorndike_sash("attic glass", glass, None)
+        np.testing.assert_allclose(new-glass, [[0, 0, 0], [0, 0, .89]])
+        self.assertIs(w.thorndike_sash("front glass", glass, None)[0], glass)
+        self.assertEqual(glass[1, 2], 29.32)
+
+    def test_kenwood_and_pleasant_keep_their_street_flights(self):
+        from walk_details import secondary_flight
+
+        faces = np.array([[0, 1, 2]])
+        for key, name, count, scan, lawn in (
+            ((4087, "693-23", "7f852033abd2"), "steps 1", 5, -.572, -.03),
+            ((4578, "642-7", "f10cbb55887e"), "steps 2", 3, .883, .48),
+        ):
+            v = np.column_stack([np.arange(count + 1), np.ones(count + 1), np.linspace(2.6, scan, count + 1)])
+            original = v.copy()
+            draw, f = secondary_flight(key, name, v, faces)
+            self.assertIs(f, faces)
+            np.testing.assert_array_equal(v, original)
+            np.testing.assert_array_equal(draw[:, :2], v[:, :2])
+            np.testing.assert_allclose(draw[:, 2], np.linspace(2.6, lawn, count + 1))
+            self.assertIs(secondary_flight(key, "entry steps", v, faces)[0], v)
+            self.assertIs(secondary_flight((*key[:2], "later"), name, v, faces)[0], v)
+
+    def test_paired_lights_are_inside_the_measured_backs(self):
+        import walk_details as w
+
+        for key, leaves, holes, fittings in (
+            (w.WINDSOR_OVALS, [(1.64, 4.34, 5.22, 11.17), (-3.64, -1.18, 5.05, 11.32)], 1, 3),
+            (w.THORNDIKE_FANS, [(.34, 2.84, 3.82, 11.08), (-2.64, -.27, 3.39, 11.02)], 4, 11),
+        ):
+            row, city, version = key
+            for i, (a, b, low, top) in enumerate(leaves, 1):
+                name = f"front A door {i}"
+                sheet = w.glazed_leaf(key, a, b, low, top)
+                self.assertEqual(len(sheet.to_polygons()), holes + 1)
+                plain = build.outline([(a, low), (b, low), (b, top), (a, top)])
+                light = plain - sheet
+                u, z, v, h = light.bounds()
+                self.assertGreater(light.area(), 1)
+                self.assertTrue(a + .4 < u < v < b - .4 and low + .5 < z < h < top - .4)
+                original = np.array([[0., a, low], [.22, b, top]])
+                verts, faces = w.rounded_lights(key, name, original, None)
+                self.assertGreater(len(faces), 12)
+                np.testing.assert_allclose([verts.min(axis=0), verts.max(axis=0)], original, atol=.00001)
+                trim = list(w.entrance_joinery(*key, name, original))
+                self.assertEqual(len(trim), fittings)
+                for _, vertex, _ in trim:
+                    self.assertLess(vertex[:, 0].min(), 0)
+                    self.assertGreater(vertex[:, 0].max(), 0)
+                    # No plate, overlay or raised oval covers a light.
+                    from shapely.geometry import MultiPoint
+                    if key == w.WINDSOR_OVALS and len(vertex) > 8:
+                        # The convex hull fills the oval, so check the actual inside edge.
+                        y, z = vertex[:, 1:].T
+                        self.assertTrue(np.all(((y - (a + b)/2)/.54)**2 + ((z - top + 2.34)/1.56)**2 > 1))
+                    else:
+                        self.assertTrue(all(MultiPoint(vertex[:, 1:]).convex_hull.disjoint(Polygon(p))
+                                            for p in light.to_polygons()))
+                for other in ((0, city, version), (row, "", version), (row, city, "changed")):
+                    self.assertIs(w.rounded_lights(other, name, original, None)[0], original)
+                    self.assertEqual(list(w.entrance_joinery(*other, name, original)), [])
+                self.assertIs(w.rounded_lights(key, "side door", original, None)[0], original)
+
+    def test_porch_iron_connects_to_the_two_uprights(self):
+        import walk_details as w
+
+        for key, name, width, count in (
+            (w.SECKEL_CANOPY, "porch post 3", .4, 18),
+            (w.WINDSOR_OVALS, "porch posts 4", .45, 16),
+        ):
+            row, city, version = key
+            post = np.array([[0., -width/2, 3.], [width, width/2, 11.]])
+            members = list(w.iron_pier(key, name, post))
+            self.assertEqual(len(members), count)
+            union = build.total(members)
+            self.assertEqual(len(union.decompose()), 1)
+            self.assertGreater(union.volume(), 0)
+            self.assertLess(union.volume(), width * width * 8 / 3)
+            self.assertTrue(union.bounding_box()[2] <= 3 and union.bounding_box()[5] >= 11)
+            self.assertEqual(list(w.iron_pier(key, "porch posts 5", post)), [])
+            for other in ((0, city, version), (row, "", version), (row, city, "changed")):
+                self.assertEqual(list(w.iron_pier(other, name, post)), [])
+
+    def test_side_flights_keep_their_own_landings_and_runs(self):
+        import walk_details as w
+
+        for key, name, landing, old, new in (
+            (w.SECKEL_CANOPY, "steps 1", 2.94, 1.06, .32),
+            (w.WINDSOR_OVALS, "bottom court steps", 4.57, .44, -.29),
+            (w.THORNDIKE_FANS, "stoop foot", 3.1, 1.92, 1.1),
+        ):
+            row, city, version = key
+            points = np.array([[0., 0., -3.], [1., 2., old], [2., 5., landing]])
+            v, f = w.secondary_flight(key, name, points, None)
+            if key == w.THORNDIKE_FANS:
+                self.assertGreater(len(f), 12)
+                np.testing.assert_allclose(np.unique(v[:, 2]), [-3, new + 2/3, landing - 2/3], atol=.00001)
+                np.testing.assert_allclose(np.unique(v[:, 1]), [-16.96, -16.10, -15.04], atol=.00001)
+                np.testing.assert_allclose(np.unique(v[:, 0]), [10.9, 14.8], atol=.00001)
+            else:
+                np.testing.assert_allclose(v[:, :2], points[:, :2])
+                np.testing.assert_allclose(v[1:, 2], [new, landing])
+            self.assertEqual(points[1, 2], old)
+            self.assertIs(w.secondary_flight(key, "porch steps", points, None)[0], points)
+            for other in ((0, city, version), (row, "", version), (row, city, "changed")):
+                self.assertIs(w.secondary_flight(other, name, points, None)[0], points)
+
+    def test_photo_hoods_and_porch_details_check_all_three_identifiers(self):
+        from walk_details import porch_woodwork
+
+        for row, city, version, count in (
+            (3940, "704-32", "68c41bd3c662", 7),
+            (5705, "465-28", "95efc0a19dd5", 10),
+            (5331, "462-33", "da723ae02105", 101),
+            (6137, "449-5", "ea09a1f73e1f", 40),
+            (6499, "418-11", "5945759eeb58", 39),
+            (6826, "392-10", "b9378f14ca4d", 42),
+            (6924, "381-13", "45f85c698c6a", 12),
+        ):
+            pieces = list(porch_woodwork((row, city, version)))
+            self.assertEqual(len(pieces), count)
+            self.assertTrue(all(piece.volume() > 0 for _, piece in pieces))
+            for other in ((0, city, version), (row, "other", version), (row, city, "changed")):
+                self.assertEqual(list(porch_woodwork(other)), [])
+
+    def test_windsor_sash_bars_leave_both_door_lights_open(self):
+        from walk_details import porch_woodwork
+
+        bars = [piece.bounding_box() for paint, piece in porch_woodwork((6499, "418-11", "5945759eeb58"))
+                if paint == "#582628"]
+        for a, b, low, high in ((2.61, 5.61, 5.237, 10.01), (-5.29, -2.43, 5.413, 9.96)):
+            frame = [bb for bb in bars if a < (bb[1] + bb[4])/2 < b]
+            self.assertEqual(len(frame), 7)
+            for u in (.125, .375, .625, .875):
+                for v in (.1, .3, .5, .7, .9):
+                    y, z = a + u*(b-a), low + v*(high-low)
+                    self.assertFalse(any(y0 <= y <= y1 and z0 <= z <= z1 for _, y0, z0, _, y1, z1 in frame))
+            self.assertTrue(all(x0 < -22.76 < x1 for x0, _, _, x1, _, _ in frame))
+
+    def test_pleasant_and_gilmore_entry_detail_stays_with_its_drawing(self):
+        import walk_details as w
+
+        garden = (4578, "642-7", "77ab0d70c72a")
+        for key, count in ((garden, 26), ((4593, "642-2", "4038075c3131"), 11),
+                           ((4730, "623-14", "207914414d6e"), 11), ((4659, "630-31", "f98e0903c10a"), 5)):
+            edges = list(w.entrance_edges(key))
+            self.assertEqual(len(edges), count)
+            self.assertTrue(all(piece.volume() > 0 for _, piece in edges))
+            for bad in ((*key[:2], "old"), (key[0], "other", key[2]), (key[0] + 1, *key[1:])):
+                self.assertFalse(list(w.entrance_edges(bad)))
+        door = np.array([[-18.25, .52, 2.52], [-18.03, 2.93, 9.07]])
+        points, faces = w.rounded_lights(garden, "entry door", door, None)
+        inner = points[(points[:, 1] > .53) & (points[:, 1] < 2.92)]
+        self.assertEqual(len(faces), 32)
+        np.testing.assert_allclose(inner.min(axis=0), [-18.25, 1.02, 3.23], atol=1e-5)
+        np.testing.assert_allclose(inner.max(axis=0), [-18.03, 2.43, 8.57], atol=1e-5)
+        self.assertIs(w.rounded_lights(garden, "garden door", door, None)[0], door)
+
+    def test_pleasant_roof_lights_and_later_arrays_follow_their_planes(self):
+        from walk_details import pleasant_roofs
+
+        wing = (4730, "623-14", "207914414d6e")
+        garden = (4578, "642-7", "77ab0d70c72a")
+        for key, lights in ((wing, 4), (garden, 2)):
+            parts = list(pleasant_roofs(key))
+            self.assertEqual(len(parts), 46)
+            self.assertEqual(sum(color == "#68838c" for color, _ in parts), lights)
+            bounds = []
+            for i in range(0, len(parts), 2):
+                rim, top = (parts[j][1] for j in (i, i + 1))
+                self.assertGreater(top.volume(), 0)
+                self.assertGreater((rim ^ top).volume(), 0)
+                x, y, _, u, v, _ = rim.bounding_box()
+                for a, b, c, d in bounds:
+                    self.assertTrue(u <= a or c <= x or v <= b or d <= y)
+                bounds.append((x, y, u, v))
+                if key == wing:
+                    a, b, h = 0, 0, 25.25
+                elif x > 18:
+                    a, b, h = -.273, 0, 17.88
+                elif y > 9:
+                    a, b, h = (.6, 0, 31.35) if x < -6.25 else (-.6, 0, 23.85)
+                else:
+                    a, b, h = (0, .445, 28.86) if y < -3 else (0, -.445, 26.26)
+                X, Y, Z = rim.to_mesh().vert_properties[:, :3].T
+                gap = Z - (a * X + b * Y + h)
+                self.assertAlmostEqual(float(gap.min()), -.04, places=4)
+                self.assertAlmostEqual(float(gap.max()), .35 if parts[i + 1][0] == "#68838c" else .145, places=4)
+            for other in ((key[0], "other", key[2]), (key[0] + 1, *key[1:]), (*key[:2], "later")):
+                self.assertEqual(list(pleasant_roofs(other)), [])
+        self.assertEqual(list(pleasant_roofs((4730, "623-14", "31d738ece952"))), [])
+        self.assertEqual(list(pleasant_roofs((4578, "642-7", "f10cbb55887e"))), [])
+
+    def test_pleasant_yard_stair_meets_the_court_without_moving_the_front(self):
+        from walk_details import secondary_flight
+
+        key = (4593, "642-2", "4038075c3131")
+        v = np.array([[17.14, -8.34, .44], [20.08, -8.34, .44 + 3.28 / 6], [20.08, -3.73, 3.72]])
+        stair, _ = secondary_flight(key, "yard steps", v, None)
+        np.testing.assert_array_equal(stair[:, :2], v[:, :2])
+        np.testing.assert_allclose(stair[:, 2], [.15, .15 + 3.57 / 6, 3.72])
+        for k in ((4594, *key[1:]), (4593, "other", key[2]), (*key[:2], "later")):
+            self.assertIs(secondary_flight(k, "yard steps", v, None)[0], v)
+        self.assertIs(secondary_flight(key, "stone stair", v, None)[0], v)
+
+    def test_pleasant_wing_step_count_preserves_the_run(self):
+        from walk_details import secondary_flight
+
+        key = (4730, "623-14", "31d738ece952")
+        v = np.array([[-8.4, 13.9, -2.493], [-4.2, 17.2, 4.568]])
+        stair, faces = secondary_flight(key, "side steps", v, None)
+        np.testing.assert_allclose(stair.min(axis=0), [-10, 13.9, -2.493])
+        np.testing.assert_allclose(stair.max(axis=0), [-4.2, 17.2, 5.2 - 4.97 / 8])
+        for i in range(1, 8):
+            tread = stair[np.isclose(stair[:, 2], 5.2 - 4.97 * i / 8)]
+            self.assertAlmostEqual(float(tread[:, 0].min()), -4.4 - .8 * i, places=5)
+        self.assertEqual(len(faces), 2 * len(stair) - 4)
+        repair, triangles = secondary_flight((4730, "623-14", "207914414d6e"), "side steps", v, None)
+        np.testing.assert_array_equal(repair, stair)
+        np.testing.assert_array_equal(triangles, faces)
+        for k in ((4730, "623-14", "later"), (4730, "other", key[2]), (4731, *key[1:])):
+            self.assertIs(secondary_flight(k, "side steps", v, None)[0], v)
+        self.assertIs(secondary_flight(key, "front steps", v, None)[0], v)
+
+    def test_garden_flights_keep_the_landings_and_handrail_heights(self):
+        from walk_details import GARDEN_FLIGHTS, garden_grade
+
+        checked = []
+        for (row, city, digest), flights in GARDEN_FLIGHTS.items():
+            self.assertNotIn((row, city, "other"), GARDEN_FLIGHTS)
+            self.assertNotIn((row, "other", digest), GARDEN_FLIGHTS)
+            for steps, rails, feet, axis, start, end, count, landing, foot, grade in flights:
+                checked.append(row)
+                t = np.linspace(0, 1, count)
+                edges = np.zeros((count, 3))
+                edges[:, axis] = start + t * (end - start)
+                edges[:, 2] = np.linspace(landing, foot, count + 1)[:-1]
+                original = edges.copy()
+                drawn = garden_grade(flights, steps, edges)
+                np.testing.assert_array_equal(edges, original)
+                np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+                np.testing.assert_allclose(drawn[:, 2], np.linspace(landing, grade, count + 1)[:-1])
+                self.assertTrue(.45 < (landing - grade) / count < .70)
+                for rail in rails:
+                    bar = garden_grade(flights, rail + " 1", edges + [0, 0, 3])
+                    np.testing.assert_allclose(bar, drawn + [0, 0, 3])
+                for name in feet:
+                    post = np.array([edges[-1], edges[-1] + [0, 0, 3.2]])
+                    fitted = garden_grade(flights, name + " post", post)
+                    np.testing.assert_allclose(fitted, [drawn[-1], drawn[-1] + [0, 0, 3.2]])
+                for name in ("front steps", "entry steps left", "deck long guard", "rear 1 2 landing rail"):
+                    self.assertIs(garden_grade(flights, name, edges), edges)
+        self.assertEqual(sorted(checked), [5312, 5420, 5555, 5555, 5555, 5777, 5777, 5777, 8192])
+
+    def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
+        from walk_details import laurel_grade
+
+        # The landing and the three treads of the estimated flight.
+        steps = np.arange(4)
+        edges = np.column_stack([np.full(4, 24.3), -5.2 - .97 * steps, 2.6 - steps * (2.6 - .199) / 4])
+        original = edges.copy()
+        drawn = laurel_grade("steps 1", edges)
+        np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+        np.testing.assert_allclose(drawn[:, 2], np.linspace(2.6, -.186, 5)[:-1])
+        np.testing.assert_array_equal(edges, original)
+        for name in ("entry step lower", "entry step upper", "entry door"):
+            self.assertIs(laurel_grade(name, edges), edges)
+
+    def test_ellery_grade_keeps_the_court_and_matches_the_garden_rail(self):
+        from walk_details import ellery_grade
+
+        site = (5644, "453-11", "a2b044992143")
+        edges = np.column_stack([-2.373 + .931 * np.arange(6), np.full(6, 19.941),
+                                 np.linspace(4.117, .418, 7)[:-1]])
+        original = edges.copy()
+        steps = ellery_grade(site, "garden stair", edges)
+        np.testing.assert_array_equal(edges, original)
+        np.testing.assert_array_equal(steps[:, :2], original[:, :2])
+        np.testing.assert_allclose(steps[:, 2], np.linspace(4.117, .646, 7)[:-1])
+        rail = np.array([[x, 19.779, z + h] for x, z in ((-2.511, 4.09), (2.173, 1.043))
+                         for h in (.30, 3.058)])
+        delta = ellery_grade(site, "garden handrail", rail) - rail
+        np.testing.assert_array_equal(delta[:, :2], 0)
+        np.testing.assert_allclose(delta[:, 2], [0, 0, .19, .19])
+        self.assertAlmostEqual(delta[2, 2], steps[-1, 2] - edges[-1, 2])
+        for name in ("court steps", "north edge", "north platform"):
+            self.assertIs(ellery_grade(site, name, edges), edges)
+        for other in ((5644, "453-11", "later"), (5644, "other", site[2]), (5645, *site[1:])):
+            self.assertIs(ellery_grade(other, "garden stair", edges), edges)
+            self.assertIs(ellery_grade(other, "garden handrail", rail), rail)
+
+    def test_putnam_garden_flight_keeps_the_landing_and_run(self):
+        from walk_details import putnam_grade
+
+        steps = np.arange(6)
+        edges = np.column_stack([21.73 + steps * .83, np.full(6, -10.2), 3.66 - steps * .568])
+        original = edges.copy()
+        drawn = putnam_grade("garden flight", edges)
+        np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+        np.testing.assert_allclose(drawn[:, 2], np.linspace(3.66, .30, 6))
+        np.testing.assert_array_equal(edges, original)
+        for name in ("garden exit", "blue porch steps"):
+            self.assertIs(putnam_grade(name, edges), edges)
 
 
 if __name__ == "__main__":

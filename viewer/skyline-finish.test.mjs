@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { roofPlan, roofSheet } from "./skyline-finish.mjs";
+import { roofPlan, roofPrint, roofSheet } from "./skyline-finish.mjs";
 import { farCitySteps } from "./far-city.mjs";
 import { skylineSteps } from "./avenue.mjs";
+import { aerialRoof } from "./aerial-roof.mjs";
+import { roofLevels } from "./roof-levels.mjs";
 import { finishNow } from "./slices.mjs";
 
 test("one mipmapped roof sheet contains four distinct finishes with aggregate and weathering", () => {
@@ -55,6 +57,7 @@ function compile(material) {
   assert.equal(shader.uniforms.ocRoofSheet.value, roofSheet());
   assert.match(shader.fragmentShader, /textureGrad\(ocRoofSheet/);
   assert.match(shader.fragmentShader, /if \(ocOn > .5/);
+  assert.doesNotMatch(shader.fragmentShader, /pattern = [^;]*diffuseColor/);
   assert.match(shader.fragmentShader, /mix\(bay, farTone, blur\)/);
   return shader;
 }
@@ -101,4 +104,57 @@ test("the intermediate skyline uses the same roof sheet for a loaded survey mesh
   assert.ok(mesh.geometry.attributes.uv.array.slice(0,12).some(x => x !== 0));
   assert.deepEqual(mesh.userData.modeled, [91234]);
   compile(mesh.material);
+});
+
+// Repeat the shader's lookup on the finished geometry.
+const choice = u => Math.min(3, Math.max(0, Math.floor(u / 128)));
+
+test("every mapped roof keeps one of the four prints, whatever its aerial color", () => {
+  const { B } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
+  const seen = new Set();
+  for (const b of B) for (const [ring] of b[3]) {
+    const plan = roofPlan(ring, b[4]), expected = choice(roofPrint(b[4]));
+    for (let i = 0; i < ring.length; i += 2) assert.equal(choice(plan(ring[i]/10, ring[i+1]/10)[0]), expected);
+    seen.add(expected);
+  }
+  assert.deepEqual([...seen].sort(), [0,1,2,3]);
+});
+
+test("stepped, plain and ringless Kendall roofs share their print and aerial color near and far", () => {
+  const { B } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
+  for (const row of [14626, 14574]) {
+    const b = structuredClone(B.find(b => b[4] === row)), xy = b[3][0][0];
+    const x = xy.filter((_,i) => !(i%2)), y = xy.filter((_,i) => i%2), swatch = aerialRoof(b), tall = b[6]?.[4] ?? b[1];
+    b.box = [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)].map(v => v/10);
+    const profile = roofLevels(b, tall);
+    assert.equal(!!profile, row === 14626);
+    const stand = [b.box[0]-500, b.box[1]];
+    const far = roofColorOf => finishNow(farCitySteps({
+      buildings: [b], from: stand, group: new T.Group(), heightOf: () => tall, colorOf: () => 0x916557,
+      terrain: { elevationAt: () => 0 }, roofProfileFor: roofLevels, roofColorOf,
+    })).tiles[0].meshes[0].geometry.attributes;
+    const near = roofColorOf => finishNow(skylineSteps({
+      group: new T.Group(), all: [b], near: [], x: stand[0], y: stand[1], displayHeight: () => tall, roofProfileFor: roofLevels, roofColorOf,
+    }))?.geometry.attributes;
+    for (const draw of [far, near]) {
+      const base = draw(), next = draw(aerialRoof);
+      assert.deepEqual(next.position.array, base.position.array);
+      assert.deepEqual(next.uv.array, base.uv.array);
+      const decks = new Set();
+      for (let i = 0; i < next.position.count; i++) {
+        if (next.normal.getY(i) < .99) continue;
+        assert.equal(choice(next.uv.getX(i)), choice(roofPrint(row)));
+        if (swatch) assert.ok(Math.abs(next.color.getX(i) - swatch.r) < .003);
+        decks.add(next.position.getY(i));
+      }
+      // The near pass draws a plain building as walls alone.
+      if (draw === far || profile) assert.equal(decks.size, profile ? new Set(profile.vertices.filter((z,i) => i%3 === 2 && z > 0)).size : 1);
+    }
+    // Survey triangles without a footprint fall back to a tile on the world axes.
+    if (!profile) continue;
+    const bare = { ...b, 3: [], length: b.length };
+    const mesh = finishNow(skylineSteps({ group: new T.Group(), all: [bare], near: [], x: stand[0], y: stand[1], modelFor: () => profile, displayHeight: () => tall, roofColorOf: aerialRoof }));
+    const { uv, normal } = mesh.geometry.attributes;
+    for (let i = 0; i < uv.count; i++) if (normal.getY(i) > .99) assert.equal(choice(uv.getX(i)), choice(roofPrint(row)));
+  }
 });
