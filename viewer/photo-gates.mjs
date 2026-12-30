@@ -1,0 +1,38 @@
+// Survey runs can continue across a gate. Only open them for the same
+// close model and stair as the one used to locate each entrance.
+import stairs from "./photo-stairs.json" with { type: "json" };
+import details from "../walk/house-details/index.json" with { type: "json" };
+import { current } from "./homes/identity.mjs";
+import { gateOpenings } from "./neighborhood-gates.mjs";
+
+// 134 and 136 Gore each show a separate gate in photo-1.
+// The City's continuous run crosses the two short metal gates. Estimate
+// their clear spans at the feet of the photographed entrance flights.
+const gore = [74240, -20854, 74727, -20943, 75029, -20994, 75329, -21054, 75421, -20575, 74351, -20393];
+const cuts = [
+  { row: 6732, id: 2647, path: gore, segment: 4, from: .042, to: .078 },
+  { row: 6741, id: 2647, path: gore, segment: 4, from: .317, to: .353 },
+  // The steps at 99 Thorndike sit on the left, behind the tree in
+  // photo-1. Estimate the gate span from the door and posts in photo-0.
+  { row: 5711, id: 2523, path: [79802, -28596, 79797, -28629, 79684, -28609, 79548, -28594, 79556, -28554],
+    segment: 2, from: .465, to: .785 },
+  // 19 Trowbridge. Estimate the clearance beside the photographed
+  // flight. The short return would otherwise grow through its right edge.
+  { row: 6096, id: 20016, kind: "HEDGE", path: [-1031, -25559, -1006, -25575, -1111, -25766, -1157, -25747],
+    segment: 0, from: 0, to: 1 },
+  { row: 6096, id: 20016, kind: "HEDGE", path: [-1031, -25559, -1006, -25575, -1111, -25766, -1157, -25747],
+    segment: 1, from: 0, to: .045 },
+  { row: 6096, id: 20181, kind: "HEDGE", path: [-919, -25301, -882, -25325, -961, -25494],
+    segment: 1, from: .94, to: 1 },
+];
+const versions = new Map(stairs.map(([row, version]) => [row, version]));
+const rows = new Set(cuts.map(cut => cut.row));
+
+export function photoGates(active, other) {
+  if (!current) return other;
+  const near = new Set();
+  for (const row of rows)
+    if (details.rows[row]?.file === row + ".bin?v=" + versions.get(row) && active(row)) near.add(row);
+  const gates = gateOpenings(near, cuts);
+  return gates ? (...run) => gates(...run) ?? other?.(...run) : other;
+}

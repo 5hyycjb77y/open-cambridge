@@ -141,7 +141,8 @@ import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGr
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
 import { courtPaving, courtTree, houseCourt, houseSeats } from "./house-details.mjs";
-import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
+import { photoGates } from "./photo-gates.mjs";
+import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, hasCloseDetail, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit, yardTrees } from "./tree-records.mjs";
@@ -2563,7 +2564,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const showHomes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0";
   const districtGates = gateOpenings(frontages, gates);
-  const openings = showHomes ? houseOpenings(group, P, modelFor, frontages, districtGates) : districtGates;
+  const yardGates = showHomes ? houseOpenings(group, P, modelFor, frontages, districtGates) : districtGates;
+  const openings = state.plain ? yardGates : photoGates(row => {
+    const b = byRow.get(row);
+    return b && group.includes(b) && hasCloseDetail(b, x, y, walkDetail.entry, force ? undefined : solids);
+  }, yardGates);
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),

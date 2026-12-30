@@ -2,6 +2,7 @@
 // Up close, Illustrated draws the finished model from building-models/
 // instead of placing its own openings. See building-models/walk_details.py.
 import index from "../walk/house-details/index.json" with { type: "json" };
+import photoStairs from "./photo-stairs.json" with { type: "json" };
 import { finishNow } from "./slices.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
@@ -59,6 +60,9 @@ const stairGrades = [
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
   court,
   [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
+  // Both ends of each bottom tread in Walk feet. Z is a riser below
+  // its top in model feet. The last number is the mapped surface lift.
+  ...(current ? photoStairs : []),
 ];
 
 // The pale runs in the 2021 and 2026 flights cross the mapped lawn
