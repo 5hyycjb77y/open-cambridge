@@ -178,6 +178,9 @@ export const gates = [
     [8315, "FENCE", [-65701,51168,-66125,51155], [[0,.1541227,.8402714]]],
   ].flatMap(([id, kind, path, gaps]) =>
     gaps.map(([segment, from, to]) => ({ row: 18014, id, kind, path, segment, from, to }))),
+  // 8 Thingvalla. On A2.1 only the flight interrupts the street fence.
+  { row: 18018, id: 6284, path: [-109581,-7310,-109605,-7132,-109273,-7063,-109239,-7247],
+    segment: 1, from: 0.199, to: 0.48 },
   // Amigos entrance from Upton. See NEIGHBORHOOD-TECH.md.
   {
     row: 4531,

@@ -19,13 +19,28 @@ import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { thingvalla } from "./neighborhood-east-thingvalla.mjs";
 import { jeffersonFive } from "./neighborhood-east-jefferson.mjs";
 import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
 import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
 import { elmBay } from "./neighborhood-east-elm-bay.mjs";
-const studies = { ...elmBay, ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...jeffersonFive, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+const studies = { ...elmBay, ...websterCorner, ...otisDormers, ...prospect, ...hamilton, ...mason, ...thingvalla, ...jeffersonFive, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("Only the front house at Thingvalla opens the mapped fence at its stairs", () => {
+  const { path } = gates.find(g => g.id === 6284);
+  const apply = gateOpenings(new Set([18018]), gates);
+  const [west, east] = apply(6284, "FENCE", path);
+  assert.deepEqual(west.slice(0, 4), path.slice(0, 4));
+  assert.deepEqual(east.slice(2), path.slice(4));
+  const gap = Math.hypot(west.at(-2) - east[0], west.at(-1) - east[1]) / 10;
+  assert.ok(gap > 9.5 && gap < 9.54);
+  assert.equal(apply(6284, "FENCE", path.with(0, path[0] + 1)), undefined);
+  assert.equal(apply(6284, "WALL", path), undefined);
+  assert.equal(apply(6283, "FENCE", path), undefined);
+  assert.equal(gateOpenings(new Set([18019]), gates), undefined);
+});
 
 test("The timber screen at 229 Elm replaces only the long street segment of fence 198", () => {
   const [{ id, path }] = gates.filter(g => g.row === 6727);
