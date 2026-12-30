@@ -2,6 +2,7 @@
 // the eastern railing. Signed offsets, in feet, use the final two City nodes.
 // This is an illustration, never a replacement network or a height survey.
 // See walk/AVENUE-BRIDGE.md for the sections, dates and image comparisons.
+import { addBarrier } from "./bridge-barriers.mjs";
 import * as T from "three";
 import { greenery } from "./green.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -256,7 +257,7 @@ const sealant = [350, 337.5, 331.7, 319.3, 306, 301.7, 288, 279, 249.9, 231.5, 2
 const plates = [196, 138.5];
 const hatches = [351.2, 288.6, 171, 121.3, 88];
 
-function rails(box, rod, eye, mobile) {
+function rails(parent, box, rod, eye, mobile) {
   for (const side of [-1, 1]) {
     for (let i = 0; i < Math.ceil((end - start) / PANEL); i++) {
       const a = start + i * PANEL,
@@ -268,6 +269,8 @@ function rails(box, rod, eye, mobile) {
         c = mid(t);
       const outside = c + side * 35.65,
         inside = c + side * 26.47;
+      addBarrier(parent, [[a, outside], [b, outside]], 0.55, h + 4.45);
+      addBarrier(parent, [[a, inside], [b, inside]], 1.05, h + 2.19);
       // Preserve the picket spacing in front of a walker at the edge of a block.
       const near = dist < (mobile ? 365 : 440);
       const count = near ? 30 : dist < (mobile ? 535 : 740) ? 11 : 3;
@@ -674,6 +677,7 @@ function onWall(t, d) {
   return Math.abs(t - a[0] - ((d - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) < 4;
 }
 function riverRailing(parent, box, rod, eye, mobile) {
+  addBarrier(parent, wallLine, 0.55, 4.2);
   const rings = parts(parent, "River railing rings", new T.TorusGeometry(0.5, 0.08, 3, 8));
   const green = 0x2f7f6d,
     h = 0.089;
@@ -908,7 +912,7 @@ export function* avenueBridgeSteps(group, streets, x, y, mats, mobile, ground) {
   deck.finish();
   paint(post, markings.run);
   markings.finish();
-  rails(post, rods.rod, t, mobile);
+  rails(parent, post, rods.rod, t, mobile);
   riverRailing(parent, post, rods.rod, [t, d], mobile);
   yield;
   underside(parent, { mid, grade, eye: t, mobile });

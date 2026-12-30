@@ -157,7 +157,7 @@ export function saveWalker(storage, { view, look }) {
 export const createMotion = () => ({
   arriving: true, x: null, y: null, heading: 0, cycle: 0, speed: 0, effort: 0, push: 0, range: RANGE, time: 0,
   drive: 0, keyed: false, steering: false, way: 0, // the speed and direction asked for by held keys
-  feet: null, rise: 0, air: 0, lead: 1, land: 0, // a jump, with the feet's height while off the ground
+  feet: null, rise: 0, vault: null, air: 0, lead: 1, land: 0, // a jump, with the feet's height while off the ground
   px: null, py: null, eye: null, // the point the camera follows
 });
 
@@ -226,17 +226,19 @@ export function steer(m, { dir, speed, dt, turning = true }) {
 }
 
 const GRAVITY = 32, LEAP = 11.6; // ft/s2, and ft/s for a jump of about two feet
-export function leap(m, surface) {
+// Assisted rail vaults need clearance for the tallest handrails, including
+// time to carry the body across. Keep the ordinary street jump unchanged.
+export function leap(m, surface, vault = null) {
   if (m.feet !== null) return m;
   // The leg swinging through leads the jump.
-  return { ...m, feet: surface, rise: LEAP, lead: m.cycle < 0.5 ? 1 : -1, land: 0 };
+  return { ...m, feet: surface, vault, rise: vault ? 20 : LEAP, lead: m.cycle < 0.5 ? 1 : -1, land: 0 };
 }
 
 export function fly(m, surface, dt) {
   if (m.feet === null || !(dt > 0)) return m;
   const feet = m.feet + m.rise * dt - 0.5 * GRAVITY * dt * dt, rise = m.rise - GRAVITY * dt;
   if (feet > surface || rise > 0) return { ...m, feet: Math.max(feet, surface), rise };
-  return { ...m, feet: null, rise: 0, land: clamp(-rise / 15) * (m.speed > 8 ? 0.45 : 0.85) };
+  return { ...m, feet: null, rise: 0, vault: null, land: clamp(-rise / 15) * (m.speed > 8 ? 0.45 : 0.85) };
 }
 
 // Everything poseWalker needs, with the eyes drawn toward the view.

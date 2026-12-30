@@ -111,6 +111,7 @@ import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.mjs";
 import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
+import { bridgeBarriers } from "./bridge-barriers.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverDistance, lakeDistance, nearMemorial, memorialDistance, memorialRecords, courtBuildings } from "./memorial-bounds.mjs";
@@ -233,7 +234,7 @@ let renderer,
   byRow,
   pos,
   foot = null, // [east, north] after leaving the mapped centerline
-  walls,
+  walls, barriers,
   ground,
   solids,
   trees,
@@ -2913,6 +2914,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
+  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null);
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
@@ -3052,6 +3054,7 @@ function updateMap(s) {
   shownMap = s;
 }
 function updateHUD(s) {
+  $("jumpRail").hidden = !onFoot() || !!kaiju || !!fall || motion.feet !== null || !railAhead(s);
   syncPlaces(s);
   updateMap(s);
   if (s.name !== lastStreet) {
@@ -4399,6 +4402,16 @@ function checkWater(dt) {
 // Walk with WASD, run with Shift and jump with Space, in either view.
 function controlWalker(dir, dt) {
   if (kaiju) return controlKaiju(dir, dt);
+  if (motion.vault && motion.feet !== null) {
+    // Keep the push directed across the rail only until the body clears it.
+    // Every step still has to pass both the wall and rail collision tests.
+    const { dir: normal, distance } = motion.vault, before = at();
+    roam(normal, Math.min(distance, Math.max(10, motion.drive) * dt));
+    const after = at();
+    const left = distance - (after.x - before.x) * normal[0] - (after.y - before.y) * normal[1];
+    motion.vault = left > 0.001 ? { dir: normal, distance: left } : null;
+    return;
+  }
   const third = thirdPerson();
   const speed = footSpeed(state.pace, held.has("Shift"));
   if (dir) stepsAhead = 0;
@@ -4498,12 +4511,20 @@ function moveKaiju(dt) {
   if (!kaiju.tick(dt, { ...s, heading: facing, speed: motion.speed, yaw: state.yaw })) return endKaiju();
   dirty = true;
 }
+function railAhead({ x, y }, dir = [Math.sin(state.yaw), Math.cos(state.yaw)]) {
+  return !state.plain && barriers?.vault(x, y, standingHeight(x, y), dir);
+}
 function jumpWalker() {
   if (kaiju) return inkBlast();
-  if (fall) return;
+  if (fall || motion.feet !== null) return;
   if (motion.x === null) motion = { ...stepMotion(motion, { ...at(), yaw: state.yaw, dt: 0 }) };
   const { x, y } = at();
-  motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0));
+  const vault = railAhead({ x, y }, bearing(held, state.yaw) ?? undefined);
+  if (vault) {
+    setWalk(false);
+    clearTurn();
+  }
+  motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0), vault);
   motion.arriving = false;
   dirty = true;
 }
@@ -4741,7 +4762,7 @@ function step(feet) {
     if (result.blocked) {
       setWalk(false);
       pauseRide();
-      notice("Building in the way. Use WASD to go around it or tap the map to return to the street.");
+      notice("Path blocked. Use WASD to go around, jump a rail with Space or tap the map to return to the street.");
       return;
     }
     foot = result.foot;
@@ -6734,6 +6755,9 @@ function controls(locate) {
   }
   compact.addEventListener("change", fitDisplay);
   fitDisplay();
+  $("jumpRail").onclick = () => {
+    if (onFoot() && railAhead(at())) jumpWalker();
+  };
   $("walk").onclick = () => {
     if (ride?.drone || ride?.trip || ride?.rider) return getOut("Back on foot.");
     if (ride) trips.stopFollowing();
@@ -7429,8 +7453,11 @@ async function start() {
     inside: (x, y) => cityWalls.inside(x, y) || (!state.plain && annex.inside(x, y)),
     reach: (...line) => state.plain ? cityWalls.reach(...line) : Math.min(cityWalls.reach(...line), annex.reach(...line)),
     move(x, y, dx, dy) {
-      const end = cityWalls.move(x, y, dx, dy);
-      return state.plain || !westNear(x, y) ? end : annex.move(x, y, end[0] - x, end[1] - y);
+      let end = cityWalls.move(x, y, dx, dy);
+      if (state.plain) return end;
+      if (westNear(x, y)) end = annex.move(x, y, end[0] - x, end[1] - y);
+      if (!barriers || kaiju || !(onFoot() || cycling())) return end;
+      return barriers.move(x, y, end, motion.feet ?? standingHeight(x, y));
     },
   };
   travelSurfaces = createSurfaces(streets);

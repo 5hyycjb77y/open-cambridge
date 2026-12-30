@@ -2,6 +2,14 @@
 
 The [bridge renderer](../viewer/avenue-bridge.mjs) covers Massachusetts Avenue from the Charles River side of Memorial Drive to the end of Cambridge’s street graph. All distances here are in local US survey feet. These are present-day drawings based on records from different years. They have no effect on the 1916 scene.
 
+## Crossing a railing in Walk
+
+[Start on the Harvard Bridge facing the east sidewalk](../walk.html?view=first#point=5663,-8446). Hold **W** or scroll forward to reach the roadside rail. You can move along it, but walking and biking stop at the rail. On foot, face the rail and press **Space** or select **Jump rail**. The same controls work in third person. After landing on the sidewalk, the outer rail separates you from the river.
+
+The [collision checks](../viewer/bridge-barriers.mjs) use the visible bridge drawings for Harvard, BU, Longfellow, Weeks, Anderson, Western Avenue, River Street and Eliot. They include the Harvard curb rails and the Longfellow sidewalk and track dividers. Below a raised deck, the path stays open. Switching to Geometry removes the illustrated barriers.
+
+The character uses a short assisted jump when facing a rail within five feet. The animation uses a higher takeoff speed and the usual gravity. Ordinary jumps keep their original height. Rail heights, body clearance and vault distance are simulation settings. The checks approximate continuous barriers and omit individual lamps and ornamental posts. Guided street routes and traffic simulations keep their mapped paths.
+
 ## Where the map ends
 
 The [City street snapshot](street-sources.json) gives this part of the route a different name. In [the street data](streets.json.gz), Massachusetts Ave ends at node 1661 at (5298.5, −7554.0). The Harvard Bridge record runs through (5322.9, −7665.0) and (5813.2, −8999.9) to node 1673 at (6007.3, −9528.2). The stored order is the reverse of that walk. The graphic uses station zero at the first point after node 1661. Its axis points from there to node 1673 at station 1984.92. Offsets are positive on the east side.

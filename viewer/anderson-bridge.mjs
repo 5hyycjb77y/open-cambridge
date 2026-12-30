@@ -3,6 +3,7 @@
 // downstream, toward Weld Boathouse. Deck heights, parapet lines, pillars and
 // lamps follow 2021 USGS lidar. Brickwork and inscriptions follow photographs
 // taken on December 27, 2026. See walk/ANDERSON-BRIDGE.md.
+import { addBarrier } from "./bridge-barriers.mjs";
 import * as T from "three";
 import { crossing, floor, offset, parapet, skirt, vaults, wall } from "./river-spans.mjs";
 
@@ -262,6 +263,7 @@ function draw(kit) {
     // Brick parapet with granite panels and coping, over a granite belt and
     // four projecting courses of brick.
     const inner = cut(line, start, end).map(([s, p]) => [s, p - out * 1.05]);
+    addBarrier(kit.group, inner, 2.25, 3.85, g);
     parapet(solid, g, inner, [
       [-0.1, 3.1, 1.6, brick],
       [3.1, 3.85, 2.25, granite],

@@ -1,5 +1,6 @@
 // Three concrete arches with stone trim and solid parapets, shared by the
 // Western Avenue and River Street bridges.
+import { addBarrier } from "./bridge-barriers.mjs";
 import { floor, offset, parapet, skirt, vaults, wall } from "./river-spans.mjs";
 
 export function stoneArches(kit, river, { arches, flare, ends, paved, tone, poles }) {
@@ -22,6 +23,7 @@ export function stoneArches(kit, river, { arches, flare, ends, paved, tone, pole
     skirt(skin, g, cut(last, ends[out < 0 ? 0 : 1][1]), foot, tone.ashlar);
     // Parapet with a moulded cap, and a cornice below the deck.
     const rail = cut(...ends[out < 0 ? 0 : 1]).map(([s, p]) => [s, p - out * 0.9]);
+    addBarrier(kit.group, rail, 2.1, 3.9, g);
     parapet(solid, g, rail, [
       [-0.2, 3.1, 1.5, tone.wall],
       [3.1, 3.4, 2.1, tone.dark],
