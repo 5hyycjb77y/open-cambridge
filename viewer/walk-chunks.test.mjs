@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { bundleWalk, LATER, tables } from "./walk-build.mjs";
 import * as packs from "./walk-packs.mjs";
+import { tripSeat } from "./ride-camera.js";
 import { slot, supply } from "./walk-data.mjs";
 
 const url = (path) => new URL("../" + path, import.meta.url), read = (path) => readFileSync(url(path));
@@ -315,15 +316,21 @@ test("Drive from Geometry offers cars however the packs arrive", async () => {
 test("closing the commute form while it loads cancels the trip", async () => {
   const start = () => {
     const route = {}, extras = slow(), env = calls({ packs: { extras }, departure: packs.request(), tripPaths: new Map([[route, {}]]), state: { plain: false }, fitted: true, ride: null, localView: null,
-      cars: null, coach: null, ownCar: null, motion: null, tripSky: 0, walker: {}, held: new Set(), city: { add() {} }, $: page(), timeMachine: { pause() {} }, document: { body: { dataset: {} } },
+      cars: null, coach: null, ownCar: null, motion: null, tripSky: 0, tripSeat, walker: { view: "first" }, held: new Set(), city: { add() {} }, $: page(), timeMachine: { pause() {} }, document: { body: { dataset: {} } },
       createCommute: () => ({}), createBikeState: () => ({}), createMotion: () => ({}), tripInstant: () => 0 },
       "getOut", "offerCars", "toStreet", "setBike", "hideTreeCard", "showTrainCard", "openWardrobe", "syncLighting", "updateBikeUI", "setTripCars", "advanceTrip");
-    return { env, extras, begin: () => env.startTrip({ route, mode: "walk", day: "weekday", minute: 480 }), ...Object.assign(env, lift(["startTrip"], env)) };
+    return { env, extras, begin: (mode = "walk") => env.startTrip({ route, mode, day: "weekday", minute: 480 }), ...Object.assign(env, lift(["startTrip"], env)) };
   };
   const goes = start(), going = goes.begin();
   await goes.extras.arrive();
   assert.notEqual(await going, false);
   assert.ok(goes.env.ride.trip);
+  assert.equal(goes.env.ride.seat, true);
+
+  const cyclist = start(), cycling = cyclist.begin("bike");
+  await cyclist.extras.arrive();
+  assert.notEqual(await cycling, false);
+  assert.equal(cyclist.env.ride.seat, false);
 
   const closed = start(), waiting = closed.begin();
   // The form's own way out, which its Close button and Escape use while it says Starting.
