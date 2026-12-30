@@ -332,7 +332,7 @@ export function drawStudy(b, faces, style, spec, batch, streets, fine = true, ri
 }
 
 export function residentialFronts(group, mats, streets, detail, lots, ground, x, y, riseAt, buildings) {
-  const paving = paths(streets,lots,ground,mats.walk,x,y,Math.max(detail.windows,detail.entry));
+  const paving = paths(streets,lots,ground,mats.walk,x,y,Math.max(detail.windows,detail.entry),mats.grass);
   const batch = houseBatch(detail.facadeCell);
   const shrubs=[];
   let nearby;

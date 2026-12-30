@@ -7,7 +7,8 @@ import { dispose } from "./dispose.js";
 import { drawGround } from "./ground.js";
 import { localStreets } from "./memorial-layer.mjs";
 import { grassFinish, lawnShader } from "./memorial-lawn.mjs";
-import { isCharles, riverWater } from "./memorial-water.mjs";
+import { lookConditions, typical } from "../river/conditions.mjs";
+import { isCharles, riverWater, setRiverConditions } from "./memorial-water.mjs";
 
 const { water } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
 
@@ -58,6 +59,52 @@ test("Only the Charles receives the river finish. Walk's original water and othe
   });
   dispose(detailed);
   assert.ok(!dropped);
+});
+
+test("Walk breaks up midday reflections but leaves live readings and the boats' wind alone", () => {
+  const { rippleGain, breeze, current, surfaceMap } = riverWater().uniforms;
+  for (const light of ["morning", "golden", "blueHourEmber", "day", "autumn", "springAfterRain"]) {
+    const c = lookConditions(light);
+    setRiverConditions(c, light);
+    assert.equal(breeze.value.z, c.wind);
+    if (c.hour >= 12 && c.hour <= 15) assert.ok(rippleGain.value > 1, light);
+    else assert.ok(rippleGain.value < .5, light);
+  }
+  const c = typical(10, 8);
+  setRiverConditions(c, "time");
+  const map = surfaceMap.value, version = map.version, flow = current.value;
+  const gains = [8, 10, 12, 15, 18].map(hour => {
+    setRiverConditions({ ...c, hour }, "time");
+    return rippleGain.value;
+  });
+  assert.ok(gains[0] < gains[1] && gains[1] < gains[2] && gains[2] > gains[3] && gains[3] > gains[4]);
+  setRiverConditions({ ...c, wind: 0, flow: c.flow * 2 }, "live");
+  assert.equal(rippleGain.value, 1);
+  assert.equal(breeze.value.z, 0);
+  assert.equal(current.value, flow * 2);
+  assert.equal(map.version, version, "changing the clock, flow or speed reuses the same shelter map");
+  setRiverConditions({ ...c, from: c.from + 10 }, "live");
+  assert.equal(map.version, version + 1);
+  setRiverConditions(lookConditions("day"));
+  assert.equal(rippleGain.value, 1, "standalone water has no preset adjustment");
+});
+
+test("Both wind patch channels are distinct and cross the texture seam smoothly", () => {
+  const { data, width, height } = riverWater().uniforms.slopes.value.image;
+  let aa = 0, ab = 0, bb = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 2] - 127.5, b = data[i + 3] - 127.5;
+    aa += a * a;
+    ab += a * b;
+    bb += b * b;
+  }
+  assert.ok(aa > width * height * 100 && bb > width * height * 100);
+  assert.ok(Math.abs(ab / Math.sqrt(aa * bb)) < .1);
+  for (const channel of [2, 3]) {
+    const cell = (x, y) => data[(x + y * width) * 4 + channel];
+    for (let x = 0; x < width; x++) assert.ok(Math.abs(cell(x, 0) - cell(x, height - 1)) < 16);
+    for (let y = 0; y < height; y++) assert.ok(Math.abs(cell(0, y) - cell(width - 1, y)) < 16);
+  }
 });
 
 test("The reflection camera owns its render target and clock while texture fields are reused", () => {

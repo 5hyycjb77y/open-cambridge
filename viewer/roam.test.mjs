@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { alongPath, bearing, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
+import { alongPath, bearing, courtFoot, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
 import { placeFor, promenade } from "./places.mjs";
 
 const close = (a, b) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-6, a + " ≠ " + b));
@@ -70,6 +70,29 @@ test("returning to Walk never steps through a building to reach a clear street",
     assert.equal(rejoin(walls, foot, rail, step).blocked, true);
   }
   assert.deepEqual(rejoin(walls, [3, 4], rail, -28), { foot: null, feet: -23 });
+});
+
+test("A rear court can rejoin around a corner with either sign of step", () => {
+  const rail = { x: 0, y: 0 }, via = { x: 60, y: 0 };
+  const view = [60, 25, 72, 22, 0, 0, via];
+  const walls = createWalls([block([10, 8, 48, 8, 48, 20, 10, 20])]);
+  assert.deepEqual(courtFoot(view.slice(0, 6)), [60, 25]);
+  for (const sign of [-1, 1]) {
+    const first = rejoin(walls, courtFoot(view), rail, 10 * sign);
+    assert.equal(first.foot.via, via);
+    close(first.foot, [60, 15]);
+    const corner = rejoin(walls, first.foot, rail, sign * 15);
+    assert.deepEqual(corner, { foot: [60, 0], feet: 0 });
+    close(rejoin(walls, courtFoot(view), rail, sign * 36).foot, [49, 0]);
+    assert.deepEqual(rejoin(walls, courtFoot(view), rail, sign * 92), { foot: null, feet: 7 * sign });
+    for (const obstruction of [[55, 9, 66, 9, 66, 15, 55, 15], square]) {
+      const blocked = createWalls([block(obstruction)]);
+      const partial = rejoin(blocked, courtFoot(view), rail, sign * 92);
+      assert.ok(partial.foot);
+      assert.equal(partial.foot.via, obstruction === square ? undefined : via);
+      assert.equal(rejoin(blocked, partial.foot, rail, sign * 92).blocked, true);
+    }
+  }
 });
 
 test("forward and reverse stay consistent through Central Square's first bend", () => {

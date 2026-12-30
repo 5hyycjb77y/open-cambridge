@@ -14,7 +14,7 @@
   "x_axis_deg": 52.72900554589696,
   "z0_navd88_ft": 9.186333333333183
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -44,11 +44,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "d53691c16d972194e27d369cfe4692171031fe43",
+   "commit": "7045105a9dd181fc8a386de743c0798af964d9a6",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -61,6 +61,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -91,7 +97,7 @@
   "parts_by_source": {
    "laser": 10,
    "photo": 50,
-   "guess": 13
+   "guess": 8
   }
  },
  "gate": {
@@ -101,20 +107,28 @@
  "cameras": {
   "photo-1": {
    "cam": [
-    1.3014757523891909,
-    -0.7837784260481045,
-    0.8552318441305169,
-    -60.670351117477985,
-    -29.115941245832854,
-    6.417721474650535,
-    921.574860349387
+    1.3015233124492431,
+    -0.7837441127514015,
+    0.8553524755415133,
+    -60.67181608784777,
+    -29.115621566778657,
+    6.418522989195273,
+    921.5981341332516
    ],
    "size": [
     1024,
     768
    ],
-   "median_px": 3.9546876119979766,
-   "renamed": {}
+   "median_px": 3.9838922673681916,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.856,
+    "outline_after": 0.853,
+    "wire_before": 0.736,
+    "wire_after": 0.765
+   }
   }
  },
  "spec": {
@@ -125,7 +139,8 @@
    "The roof slopes gently down to the back in the laser survey.",
    "The bay's right and front windows were measured in the photo. The far left side is seen nearly edge-on, so its window width copies the others.",
    "The right wall also has one bricked-up upper opening, which is left out.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The front bay has three photographed lights on each floor. Two automatic repeats on the wall behind the center lights were inside the house and are omitted."
   ],
   "unresolved": [
    "No photo shows the left wall or the back. The left wall stands close to the next house and is drawn plain, which does not mean it has no windows. The back windows are guesses.",
@@ -862,7 +877,8 @@
    }
   ],
   "blank": [
-   "left A"
+   "left A",
+   "front front section"
   ],
   "fill": true
  }

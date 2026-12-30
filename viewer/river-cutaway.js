@@ -1,6 +1,6 @@
 import * as T from "three";
 import { grid, onBlock } from "./river-route.mjs";
-import { makeUnderground, depthText, layers } from "./river-utilities.js";
+import { depthText, layers } from "./river-layers.mjs";
 
 const $ = (id) => document.getElementById(id);
 const views = ["underground", "below", "block"];
@@ -70,7 +70,7 @@ export function transparentStreet(group, alpha) {
   }
 }
 
-export function utilityViewer({ scene, redraw, switchMode, stopWalk }) {
+export function utilityViewer({ scene, redraw, switchMode, stopWalk, load, failed }) {
   const top = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 1800);
   const modes = [...document.querySelectorAll("[data-cut]")];
   const labels = [...document.querySelectorAll("[data-station]")];
@@ -127,12 +127,23 @@ export function utilityViewer({ scene, redraw, switchMode, stopWalk }) {
       more.href = item.relatedUrl;
     }
   }
+  // The survey is a pack of its own. Show the panel at once, and the pipes when
+  // they arrive, if someone is still looking.
+  let opening = null;
+  function open() {
+    opening ??= load().then((makeUnderground) => {
+      field = makeUnderground();
+      field.root.visible = !!mode;
+      scene.add(field.root);
+      syncFilters();
+    }).catch((e) => {
+      console.warn("Underground layer unavailable", e);
+      if (mode) failed();
+    }).finally(() => { opening = null; });
+  }
   function setView(next) {
     if (!views.includes(next)) next = "";
-    if (!field && next) {
-      field = makeUnderground();
-      scene.add(field.root);
-    }
+    if (!field && next) open();
     if (next !== mode) select(null);
     mode = next;
     if (mode === "block" && innerWidth < innerHeight) fold(true);
@@ -160,17 +171,19 @@ export function utilityViewer({ scene, redraw, switchMode, stopWalk }) {
   for (const b of modes) b.onclick = () => switchMode(b.dataset.cut);
   const all = $("showNetworks");
   function visibility(button, visible) {
+    if (!field) return;
     const key = button.dataset.line;
     field.groups[key].visible = visible;
     button.setAttribute("aria-pressed", String(visible));
     if (!visible && selection?.layer === key) select(null);
   }
   function syncFilters() {
+    if (!field) return;
     all.textContent = filters.every((b) => field.groups[b.dataset.line].visible) ? "Hide all" : "Show all";
     redraw();
   }
   all.onclick = () => {
-    const show = filters.some((b) => !field.groups[b.dataset.line].visible);
+    const show = filters.some((b) => !field?.groups[b.dataset.line].visible);
     for (const b of filters) visibility(b, show);
     syncFilters();
   };
@@ -178,7 +191,7 @@ export function utilityViewer({ scene, redraw, switchMode, stopWalk }) {
     const key = b.dataset.line;
     b.style.setProperty("--hue", "#" + layers[key].color.toString(16).padStart(6, "0"));
     b.onclick = () => {
-      visibility(b, !field.groups[key].visible);
+      visibility(b, !field?.groups[key].visible);
       syncFilters();
     };
   }
@@ -198,7 +211,7 @@ export function utilityViewer({ scene, redraw, switchMode, stopWalk }) {
   };
 
   function aim(camera, position, state) {
-    field.track(position, mode === "block");
+    field?.track(position, mode === "block");
     if (mode === "block") {
       // North-west side up in landscape, increasing stations up in portrait.
       const vertical = innerWidth < innerHeight * 0.96;
@@ -288,7 +301,7 @@ export function utilityViewer({ scene, redraw, switchMode, stopWalk }) {
       new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight),
       mode === "block" ? top : cam,
     );
-    const item = field.pick(ray);
+    const item = field?.pick(ray);
     select(item);
     if (item) stopWalk();
     redraw();

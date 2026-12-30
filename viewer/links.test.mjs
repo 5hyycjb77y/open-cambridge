@@ -110,7 +110,7 @@ test("returning to a plain Walk link resets the lighting, finishes, speed and cy
 
 test("Walk starts with street layers on and preserves explicit switches and simulation times", () => {
   const query = new URLSearchParams();
-  for (const name of ["stops", "cars", "riders", "trains", "buses", "bikes", "art"]) {
+  for (const name of ["stops", "cars", "riders", "art"]) {
     assert.equal(layerValue(query, name), "1");
     setLayer(query, name, "1");
     assert.equal(query.has(name), false);
@@ -119,8 +119,14 @@ test("Walk starts with street layers on and preserves explicit switches and simu
     setLayer(query, name, "1");
     assert.equal(layerValue(query, name), "1");
   }
-  for (const name of ["xray", "construction", "gj", "shops"]) {
+  assert.equal(query.toString(), "");
+  // Live feeds wait to be asked for, and switching one off again leaves a plain link.
+  for (const name of ["trains", "buses", "bikes", "xray", "construction", "gj", "shops"]) {
     assert.equal(layerValue(query, name), "0");
+    setLayer(query, name, "1");
+    assert.equal(query.get(name), "1");
+    setLayer(query, name, "0");
+    assert.equal(query.has(name), false);
   }
   for (const [name, time] of [["cars", "weekday-780"], ["riders", "9-tuesday-495"]]) {
     setLayer(query, name, time);
@@ -158,7 +164,8 @@ test("Walk preloads exactly the city files the bundle fetches, with the same cac
   for (const hint of hints) assert.match(hint, /\bcrossorigin\b/);
   const preloads = hints.map(hint => hint.match(/href="([^"]+)"/)[1]);
   assert.deepEqual(preloads.sort(), requested.sort());
-  const bundle = bytes("walk/app.js");
+  // The opening scripts only. A pack may name these files too.
+  const bundle = Buffer.concat([bytes("walk/app.js"), bytes("walk/packs/core.js")]);
   for (const url of preloads) assert.ok(bundle.includes(url), url);
   for (const worker of ["walk/tree-worker.js", "walk/building-worker.js", "walk/stata-worker.js", "walk/finish-worker.js", "walk/ground-worker.js"]) {
     const key = createHash("sha256").update(bytes(worker)).digest("hex").slice(0, 12);

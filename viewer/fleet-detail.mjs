@@ -143,6 +143,9 @@ function workshop(articulated = false) {
   };
 }
 
+/** Where a route number goes on the back of the bus, and its size, in the model's feet (front toward +z). */
+export const BUS_REAR_SIGN = { x: -2.35, y: 9.13, z: -20.02, w: 2.5, h: 0.9 };
+
 export function busGeometry() {
   const { box, disc, rod, roundel, finish } = workshop();
   // Rounded coachwork over a dark inset chassis. Break the skirts around the tires.
@@ -274,9 +277,6 @@ export function busGeometry() {
     for (const z of [17.4, -4.5]) {
       if (s < 0) side(z, 0.875, 4.09, 0.089, metal, 0.12);
     }
-    box(s * 3.55, 4.65, -19.84, 0.72, 4.35, 0.12, rubber);
-    for (let j = 0; j < 5; j++)
-      disc(s * 3.55, 3.1 + j * 0.77, -19.93, 0.255, 0.1, [ruby, white, ruby, amber, ruby][j], "z");
   }
   for (const s of both) {
     box(0, 1.61, s * 19.68, 8.37, 0.85, 0.64, rubber, 0.24);
@@ -292,15 +292,46 @@ export function busGeometry() {
     for (let i = 0; i < 3; i++) box(t * 1.64, 2.53 + i * 0.139, 19.979, 1.55, 0.034, 0.029, metal);
   }
   roundel(0, 2.82, 19.95, 1, "z");
-  box(0, 4.88, -19.81, 6.24, 5.69, 0.16, white);
-  for (let i = 0; i < 11; i++) box(0, 2.48 + i * 0.195, -19.92, 5.64, 0.103, 0.09, shadow);
-  box(0, 7.76, -19.9, 3.7, 1.24, 0.06, recess);
-  roundel(0, 5.52, -19.93, -1, "z");
+  // The back, laid out as on the MBTA's 40 ft New Flyer buses (from a photograph of one in service):
+  // a cap with the engine-bay grille and the route number at its right, a dark rear window between white
+  // corner posts with brake-light bars under it, a white engine door with the T, and the yellow band and
+  // blue stripe across the bottom, carrying two of each side's four round lamps. No advertisement,
+  // lettering or registration is drawn. From behind, the viewer's right is -x.
+  const back = -19.9;
+  box(0, 9.13, back, 8.1, 1.26, 0.14, white, 0.1);
+  for (let i = 0; i < 4; i++) box(1.35, 8.64 + i * 0.15, back - 0.08, 4.7, 0.085, 0.05, shadow);
+  for (const x of [-0.05, 0.6, 1.25, 3.6]) box(x, 9.5, back - 0.085, 0.34, 0.15, 0.05, ruby);
+  box(BUS_REAR_SIGN.x, BUS_REAR_SIGN.y, back - 0.06, BUS_REAR_SIGN.w + 0.3, BUS_REAR_SIGN.h + 0.22, 0.1, recess, 0.05);
+  box(0, 6.95, back - 0.01, 5.95, 3.02, 0.1, 0x1b232c, 0.05);
+  box(0, 6.95, back - 0.03, 5.7, 2.78, 0.08, 0x2a3742, 0.04, 0.3);
   for (const side of both) {
-    box(side * 2.56, 6.41, -19.951, 0.72, 1.56, 0.069, shadow);
-    for (let k = 0; k < 5; k++) box(side * 2.56, 5.83 + k * 0.27, -19.991, 0.65, 0.086, 0.047, metal);
+    box(side * 1.5, 5.6, back - 0.09, 1.55, 0.11, 0.05, ruby);
+    // Corner post, its slim marker lamp, and the lamp column below: amber, red, red, reversing.
+    box(side * 3.55, 6.95, back, 1.22, 3.02, 0.14, white, 0.1);
+    box(side * 3.55, 7.95, back - 0.085, 0.24, 0.8, 0.05, rubber, 0.05);
+    box(side * 3.55, 7.95, back - 0.1, 0.12, 0.62, 0.04, 0xa9b1b4);
+    box(side * 3.55, 4.5, back, 1.22, 1.86, 0.14, white, 0.12);
+    [amber, ruby, ruby, 0x5d6468].forEach((c, j) => {
+      const y = [5.0, 4.22, 3.08, 2.34][j];
+      disc(side * 3.55, y, back - 0.09, 0.4, 0.05, j < 2 ? 0xd8d8d2 : 0xd9a321, "z", 24);
+      disc(side * 3.55, y, back - 0.115, 0.31, 0.06, c, "z", 24);
+    });
     box(side * 2.67, 1.27, -19.97, 0.93, 0.12, 0.08, ruby);
   }
+  // Vent and the blue accessibility badge on the left post.
+  box(3.55, 6.75, back - 0.085, 0.5, 1.3, 0.05, 0x8b9092, 0.04);
+  for (let i = 0; i < 6; i++) box(3.55, 6.2 + i * 0.22, back - 0.105, 0.42, 0.05, 0.04, shadow);
+  box(3.55, 5.72, back - 0.085, 0.46, 0.46, 0.05, 0x2f437a, 0.03);
+  // Engine door, the band and stripe, a blank plate under its lamp, and the exhaust stack.
+  box(0, 4.5, back, 5.75, 1.86, 0.14, white, 0.06);
+  box(0, 5.27, back - 0.085, 2.5, 0.14, 0.04, 0xe9e4d2);
+  box(-1.0, 5.27, back - 0.095, 0.5, 0.14, 0.04, amber);
+  roundel(0, 4.42, back - 0.09, -1, "z");
+  box(0, 2.76, back, 8.1, 1.56, 0.14, gold, 0.1);
+  box(0, 3.56, back - 0.08, 8.0, 0.1, 0.05, 0x307b91);
+  box(0, 2.45, back - 0.085, 1.05, 0.52, 0.05, 0xe9e9e4, 0.03);
+  box(0, 2.8, back - 0.085, 0.4, 0.12, 0.07, rubber, 0.03);
+  rod([2.75, 9.6, -19.45], [2.75, 10.95, -19.45], 0.17, rubber, 10);
   // Folded bicycle carrier.
   for (const x of [-2.34, -1.86, 1.86, 2.34]) rod([x, 1.59, 20], [x, 3.16, 20.48], 0.064, shadow);
   for (const y of [1.75, 2.11, 3.12]) rod([-2.53, y, 20.45], [2.53, y, 20.45], 0.072, metal);

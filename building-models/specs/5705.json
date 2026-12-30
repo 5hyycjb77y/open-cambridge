@@ -14,7 +14,7 @@
   "x_axis_deg": 80.03978979198467,
   "z0_navd88_ft": 37.95924166666646
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -37,17 +37,31 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "45c80732bb1120cb171f392bc25b0213f0c605f6",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -69,14 +83,14 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 2422,
+   "model_sqft": 2421,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 16,
-   "photo": 57,
-   "guess": 56
+   "photo": 63,
+   "guess": 61
   }
  },
  "gate": {
@@ -86,34 +100,45 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    0.816771695416673,
-    -1.406735832266351,
-    1.6643934816896437,
-    -65.31735267291941,
-    22.326090203185313,
-    5.802030054054308,
-    1181.2830440779699
+    0.8166444053289053,
+    -1.407739127267267,
+    1.6642966829092642,
+    -65.23354601281294,
+    22.317663466261845,
+    5.847772857578462,
+    1178.8837278390326
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 3.1539126333125056,
-   "renamed": {}
+   "median_px": 3.092357665027653,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.738,
+    "outline_after": 0.739,
+    "wire_before": 0.671,
+    "wire_after": 0.752
+   }
   }
  },
  "spec": {
   "title": "89-91 Thorndike St",
   "notes": [
    "Match: the numbers 91 and 89 are on the two front doors. The photo shows a wide two-story house with its ridge along the street, a porch at the center and a tan block chimney at the left end. The laser has the same ridge and eave, a porch roof 13 to 13.9 ft up over the central projection in the City outline, and a chimney top at 33.7 ft in the same place.",
-   "The camera was solved from two eave ends, the chimney top and two wall corners taken from the laser and City outline (median miss 3.2 px)."
+   "The camera was solved from two eave ends, the chimney top and two wall corners taken from the laser and City outline (median miss 3.2 px).",
+   "The street photo shows dark iron finials on the brick steps, a downpipe tucked under the left gutter and two white doors with fanlights. The right threshold runs below the brass plate.",
+   "In the 2023 City view the leaves look blue-green in the shade. The 2024 view also shows the two roof lights. The 2023 view from the yard shows a door just before the low wing, beside a short light and a pair of windows."
   ],
   "unresolved": [
-   "The right and rear walls and most of the left wall are not visible. Their windows are guesses. A second opening low on the left wall shows only as a sliver and is left out.",
+   "The side door, porch paint and side window spacing are estimates from City obliques. The street photograph does not show the rear. I retained estimates on hidden walls.",
    "A flat-topped box on the rear ridge, about 4 by 4.6 ft and 3.5 ft high, is known only from laser returns. No photo shows what it is; its material is a guess.",
    "Parked car and plants hide the bottom of the front steps; the number of steps is estimated.",
    "The two skylights are seen edge-on, so their distance up the roof is approximate.",
-   "The right end of the porch is hidden and is copied from the left."
+   "The right end of the porch is hidden and is copied from the left.",
+   "The pale blue-green is approximate. The relief on the front doors uses the older photo. The back step count and the hidden fixings on the handrails are estimates."
   ],
   "corners": {
    "A.fl": [
@@ -783,7 +808,7 @@
      ],
      [
       -38,
-      2.2,
+      1.89,
       3.3
      ]
     ],
@@ -797,7 +822,7 @@
     "line": [
      [
       -38,
-      -2.8,
+      -2.49,
       3.3
      ],
      [
@@ -815,13 +840,13 @@
     "name": "porch rail 3",
     "line": [
      [
-      -37.8,
-      5.9,
+      -37.78,
+      5.68,
       3.3
      ],
      [
-      -34.2,
-      5.9,
+      -33.94,
+      5.68,
       3.3
      ]
     ],
@@ -834,17 +859,17 @@
     "name": "porch rail 4",
     "line": [
      [
-      -38.3,
-      2.1,
-      3.1
+      -38.21,
+      1.89,
+      3.3
      ],
      [
-      -42.3,
-      2.1,
-      0.1
+      -42.24,
+      1.89,
+      0.05
      ]
     ],
-    "h": 3,
+    "h": 2.95,
     "material": "metal",
     "from": "photo"
    },
@@ -853,17 +878,17 @@
     "name": "porch rail 5",
     "line": [
      [
-      -38.3,
-      -2.7,
-      3.1
+      -38.21,
+      -2.49,
+      3.3
      ],
      [
-      -42.3,
-      -2.7,
-      0.1
+      -42.24,
+      -2.49,
+      0.05
      ]
     ],
-    "h": 3,
+    "h": 2.95,
     "material": "metal",
     "from": "photo"
    },
@@ -872,13 +897,13 @@
     "name": "porch rail right",
     "line": [
      [
-      -37.8,
-      -5.9,
+      -37.78,
+      -5.36,
       3.3
      ],
      [
-      -34.2,
-      -5.9,
+      -33.94,
+      -5.36,
       3.3
      ]
     ],
@@ -934,14 +959,14 @@
     "name": "downspout",
     "at": [
      [
-      -34.2,
-      18.0
+      -34.245,
+      18.12
      ]
     ],
-    "d": 0.35,
+    "d": 0.29,
     "z": [
-     0.5,
-     18.9
+     0.48,
+     18.97
     ],
     "square": true,
     "material": "trim",
@@ -1035,10 +1060,9 @@
     "wall": "right",
     "at": -19.8,
     "centers": [
-     -27,
-     -10
+     -9.7
     ],
-    "width": 2.6,
+    "width": 5.4,
     "z": [
      6,
      10.6
@@ -1047,7 +1071,9 @@
      0,
      0
     ],
-    "from": "guess"
+    "from": "guess",
+    "panes": 2,
+    "post": 0.21
    },
    {
     "type": "fill",
@@ -1055,10 +1081,9 @@
     "wall": "right",
     "at": -19.8,
     "centers": [
-     -27,
-     -10
+     -9.7
     ],
-    "width": 2.6,
+    "width": 5.4,
     "z": [
      15.2,
      19
@@ -1067,7 +1092,9 @@
      0,
      0
     ],
-    "from": "guess"
+    "from": "guess",
+    "panes": 2,
+    "post": 0.21
    },
    {
     "type": "fill",
@@ -1102,26 +1129,6 @@
     "z": [
      15.2,
      19
-    ],
-    "grid": [
-     0,
-     0
-    ],
-    "from": "guess"
-   },
-   {
-    "type": "fill",
-    "name": "rear right guess 1",
-    "wall": "right",
-    "at": -13,
-    "centers": [
-     5,
-     13
-    ],
-    "width": 2.6,
-    "z": [
-     6,
-     10.6
     ],
     "grid": [
      0,
@@ -1175,10 +1182,10 @@
     "wall": "right",
     "at": -12,
     "centers": [
-     25,
-     37
+     26.8,
+     40.2
     ],
-    "width": 2.6,
+    "width": 3.16,
     "z": [
      5,
      9.5
@@ -1208,17 +1215,253 @@
      0
     ],
     "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "landing newel 4",
+    "area": [
+     -38.24,
+     -38.08,
+     1.81,
+     1.97
+    ],
+    "z": [
+     3.12,
+     6.37
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bottom newel 4",
+    "area": [
+     -42.265,
+     -42.115,
+     1.815,
+     1.965
+    ],
+    "z": [
+     -0.16,
+     3.11
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing newel 5",
+    "area": [
+     -38.24,
+     -38.08,
+     -2.57,
+     -2.41
+    ],
+    "z": [
+     3.12,
+     6.37
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bottom newel 5",
+    "area": [
+     -42.265,
+     -42.115,
+     -2.565,
+     -2.415
+    ],
+    "z": [
+     -0.16,
+     3.11
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pipe bracket 1",
+    "area": [
+     -34.31,
+     -33.94,
+     17.94,
+     18.3
+    ],
+    "z": [
+     1.45,
+     1.565
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pipe bracket 2",
+    "area": [
+     -34.31,
+     -33.94,
+     17.94,
+     18.3
+    ],
+    "z": [
+     10.85,
+     10.965
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pipe bracket 3",
+    "area": [
+     -34.31,
+     -33.94,
+     17.94,
+     18.3
+    ],
+    "z": [
+     18.65,
+     18.764999999999997
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rain head",
+    "area": [
+     -35.7,
+     -34.12,
+     17.97,
+     18.27
+    ],
+    "z": [
+     18.86,
+     19.53
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry threshold",
+    "area": [
+     -34.73,
+     -33.52,
+     -3.03,
+     3.07
+    ],
+    "z": [
+     3.24,
+     3.39
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sill",
+    "area": [
+     -34.66,
+     -33.53,
+     0.11,
+     3.02
+    ],
+    "z": [
+     3.37,
+     3.82
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "small pair beside side stoop",
+    "wall": "right",
+    "at": -13,
+    "box": [
+     2.33,
+     6.87,
+     6.4,
+     9.6
+    ],
+    "panes": 2,
+    "post": 0.16,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "side stoop entry",
+    "wall": "right",
+    "at": -13,
+    "box": [
+     11.39,
+     14.31,
+     3.1,
+     9.8
+    ],
+    "glass_from": 0.51,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side stoop",
+    "area": [
+     10.7,
+     14.99,
+     -15.25,
+     -12.86
+    ],
+    "z": [
+     "ground",
+     3.1
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "stoop foot",
+    "wall": "right",
+    "at": -15.24,
+    "z": 3.1,
+    "span": [
+     10.9,
+     14.8
+    ],
+    "count": 2,
+    "run": 0.86,
+    "to": 1.92,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "short side light",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     17.495,
+     20.445,
+     7.01,
+     8.74
+    ],
+    "style": "casement",
+    "from": "guess"
    }
   ],
   "colors": {
    "wood": "#b8ab9b",
    "trim": "#e6e6ea",
    "frame": "#e6e6ea",
-   "door": "#dedfe4",
+   "door": "#7c989c",
    "roof": "#5d5650",
    "brick": "#8d4c40",
    "stone": "#aca399",
-   "metal": "#26282b"
+   "metal": "#26282b",
+   "door on side stoop entry": "#dad9cf"
   },
   "openings": [
    {
@@ -1304,10 +1547,10 @@
       889
      ],
      [
-      958,
-      652,
-      1031,
-      876
+      946,
+      647,
+      1038,
+      882
      ]
     ],
     "glass_from": 0.72

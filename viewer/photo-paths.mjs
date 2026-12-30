@@ -1,0 +1,724 @@
+// Short connections between a measured stair and an identified edge of
+// the City's pavement, in Walk feet. Approach and gate widths are estimates.
+// house-details checks the footprint, snapshot and close model version.
+function edge(layer, id, offset, line, ringIndex = 0) {
+  return streets => {
+    const ring = streets[layer]?.[id]?.[ringIndex];
+    // Pearl's stair faces the closing edge, from the last point to the first.
+    return !!ring && offset < ring.length && line.length <= ring.length &&
+      line.every((v, i) => ring[(offset + i) % ring.length] === v);
+  };
+}
+
+// 219–221 Pearl. The 2024 City view shows diagonal checks only on
+// the small landing by the drive. Estimate the repeat from the width
+// of the stair. Half diamonds close the edges without a second slab.
+function checks([o, u, , v]) {
+  const grid = (i, j) => o.map((x, d) => x + ((u[d] - x) * i + (v[d] - x) * j) / 10);
+  const light = [], dark = [];
+  for (let i = 0; i <= 10; i++) {
+    for (let j = i % 2; j <= 10; j += 2) {
+      const ring = [];
+      if (i > 0) ring.push(grid(i - 1, j));
+      if (j > 0) ring.push(grid(i, j - 1));
+      if (i < 10) ring.push(grid(i + 1, j));
+      if (j < 10) ring.push(grid(i, j + 1));
+      if (ring.length === 2) {
+        ring.push(grid(i, j));
+        if (i === 10 && j === 0) ring.reverse();
+      }
+      (i % 2 ? dark : light).push(ring);
+    }
+  }
+  return [[0xd5cec2, light], [0x66666b, dark]];
+}
+const pearlPad = [[965.733, -6782.976], [962.816, -6780.7], [960.539, -6783.617],
+      [963.456, -6785.893]];
+
+export const photoPaths = [
+  // 219–221 Pearl. The two flights have separate walks.
+  [3940, {
+    street: [987.339, -6792.204, 964.363, -6766.659, 13],
+    onCourt: edge("walks", 2787, 2, [9525, -68044, 10195, -67202]),
+    axis: [-0.78829, 0.6153],
+    pavers: [],
+    patio: [[968.239, -6784.933], [965.733, -6782.976], [963.456, -6785.893],
+      [965.947, -6787.837]],
+    stones: [pearlPad,
+      [[987.811, -6760.199], [982.94, -6756.397], [980.614, -6759.377],
+      [985.446, -6763.148]]],
+    inlay: { pad: pearlPad, tiles: checks(pearlPad) },
+    // The taller planting beside the bay reaches 7.9 ft in the 2021 scan.
+    shrubs: [[974.468, 6768.584, 3.98, 7.05],
+      [977.884, 6765.897, 4.93, 4.67],
+      [978.326, 6762.893, 3.38, 4.56]],
+  }],
+  // 10–16 Seckel. Short pads beneath the side stairs. The brick
+  // step in the yard faces the drive instead of the street.
+  [5406, {
+    street: [4953.451, -3026.273, 4958.658, -3047.372, 10],
+    onCourt: edge("walks", 2330, 6, [50323, -30213, 49499, -30427]),
+    axis: [0.23867, -0.9711],
+    pavers: [],
+    patio: [[4969.377, -3036.685], [4970.022, -3039.307], [4972.566, -3038.681],
+      [4971.921, -3036.059]],
+    stones: [[[4943.978, -3042.948], [4944.618, -3045.55], [4947.074, -3044.946],
+      [4946.435, -3042.344]],
+      [[4950.586, -3097.487], [4950.932, -3098.895], [4955.399, -3097.797],
+      [4955.053, -3096.389]]],
+  }],
+  // 370–372 Windsor. The foot of the stair meets a narrow gap in the fence.
+  [5699, {
+    street: [4812.52, -2810.988, 4846.603, -2820.323, 10],
+    onCourt: edge("walks", 451, 116, [48501, -27628, 48231, -28601]),
+    axis: [0.96454, -0.26392],
+    pavers: [],
+    patio: [[4834.235, -2819.448], [4835.103, -2819.686], [4836.381, -2815.017],
+      [4835.532, -2814.785]],
+    // Planting flanks the porch in the photo, higher on the right in the scan.
+    shrubs: [[4835.604, 2830.097, 3.72, 4.55],
+      [4834.577, 2832.864, 3.55, 5.72],
+      [4840.689, 2807.57, 2.41, 2.63]],
+  }],
+  // 89–91 Thorndike. The 2023 City view shows the turn of a brick
+  // path in the garden. Estimate its width and stop at the wing.
+  [5705, {
+    street: [8079.731, -2904.407, 8079.236, -2872.577, 9.4],
+    onCourt: edge("walks", 3673, 0, [79837, -28648, 81016, -28835]),
+    axis: [0.17296, 0.98493],
+    pavers: [[[8107.703, -2845.127], [8110.136, -2831.269], [8105.596, -2830.471],
+      [8105.767, -2829.496], [8103.827, -2829.156], [8103.078, -2833.42],
+      [8105.018, -2833.761], [8105.196, -2832.747], [8107.491, -2833.15],
+      [8105.457, -2844.732]]],
+  }],
+  // 3–5 Tremont. The broad flight stops just short of the brick sidewalk.
+  [5331, {
+    street: [3333.491, -3176.023, 3308.475, -3153.732, 9.6],
+    onCourt: edge("walks", 4624, 14, [33120, -31738, 33483, -31043]),
+    axis: [-0.88206, 0.47113],
+    pavers: [],
+    patio: [[3319.311, -3157.853], [3315.712, -3164.592], [3316.717, -3165.129],
+      [3320.246, -3158.352]],
+  }],
+  // 442–448 Windsor. The landing spans both pairs of red doors.
+  [6499, {
+    street: [4974.382, -2223.522, 5010.315, -2232.811, 10],
+    onCourt: edge("walks", 2338, 96, [50182, -21533, 49850, -22795]),
+    axis: [0.92124, -0.389],
+    pavers: [],
+    patio: [[4998.746, -2234.732], [5003.313, -2223.917], [4999.84, -2222.451],
+      [4996.821, -2233.919]],
+  }],
+  // 473–475 Windsor. Taper the path between the gate piers beside the pink gable.
+  [6826, {
+    street: [5030.036, -2018.948, 5001.623, -2001.687, 8.3],
+    onCourt: edge("walks", 2325, 134, [49941, -20639, 50267, -19368]),
+    axis: [-0.97505, 0.22201],
+    pavers: [],
+    patio: [[5001.055, -2003.732], [5000.098, -2007.935], [5003.508, -2008.722],
+      [5008.302, -2009.649], [5009.045, -2006.7], [5004.392, -2004.841]],
+  }],
+  // 76–80 Tremont. Estimate both side paths through the existing gaps in the fence.
+  [6924, {
+    street: [3970.666, -1881.98, 4009.623, -1915.841, 11.7],
+    onCourt: edge("walks", 2284, 90, [39911, -18846, 39567, -19625]),
+    axis: [0.91361, -0.40659],
+    pavers: [],
+    patio: [[4019.907, -1904.81], [4024.639, -1906.916], [4026.018, -1903.819],
+      [4019.951, -1901.119], [3998.12, -1892.498], [3988.972, -1888.952],
+      [3987.974, -1891.145], [3996.555, -1896.015], [4018.522, -1905.682]],
+    // A clipped hedge below the street windows. End short of the drive,
+    // following the low vegetation in the 2021 point cloud (east, south).
+    shrubs: [[3993.172, 1920.834, 3.46, 2.97], [3993.876, 1918.882, 3.83, 3.03],
+      [3994.557, 1916.886, 3.69, 2.96], [3995.297, 1914.829, 3.81, 3.11],
+      [3996.108, 1912.76, 3.86, 2.96], [3997.122, 1910.825, 3.97, 3.09],
+      [3998.053, 1908.832, 3.99, 3.08], [3998.985, 1906.838, 3.74, 3.2],
+      [4000.062, 1904.909, 3.39, 3.06]],
+    stones: [[[4004.399, -1949.002], [4009.131, -1951.108], [4008.733, -1952.004],
+      [4002.01, -1948.935], [3977.853, -1935.579], [3973.585, -1931.151],
+      [3970.816, -1929.821], [3972.118, -1926.897], [3975.352, -1928.336],
+      [3979.847, -1932.329], [4001.825, -1944.923], [4004.139, -1946.117]]],
+  }],
+  // 14 Jay. Join the left porch to the end of the drive.
+  [4679, {
+    street: [613.387, -4945.033, 647.65, -4939.327, 10.2],
+    onCourt: edge("drives", 692, 4, [6435, -49150, 6442, -49230]),
+    axis: [0.99035, 0.13862],
+    pavers: [],
+    patio: [[646.707, -4923.424], [646.188, -4919.72], [643.804, -4920.074],
+      [644.068, -4922.895]],
+  }],
+  // The stair at Callender comes down behind the white pickets.
+  [4806, {
+    street: [170.863, -4603.419, 181.71, -4635.441, 11.6],
+    onCourt: edge("walks", 2576, 114, [1796, -46232, 575, -46373]),
+    axis: [0.11684, -0.99315],
+    pavers: [],
+    patio: [[175.388, -4629.036], [180.314, -4628.457], [179.677, -4623.034],
+      [174.751, -4623.614]],
+  }],
+  // 27 Jay. Estimate the short approach under the tree.
+  [4820, {
+    street: [571.665, -4589.64, 544.064, -4600.031, 10],
+    onCourt: edge("walks", 2604, 10, [5527, -45989, 5510, -45801]),
+    axis: [-0.99271, -0.12055],
+    pavers: [],
+    patio: [[547.844, -4594.988], [548.326, -4598.959], [552.783, -4598.418],
+      [552.43, -4594.431]],
+  }],
+  // 9 Soden. Only the street door needs a walk through the fence.
+  [4846, {
+    street: [1047.99, -4528.252, 1081.936, -4508.769, 11.2],
+    onCourt: edge("walks", 2618, 8, [10652, -45032, 10810, -46411]),
+    axis: [0.99172, 0.12841],
+    pavers: [],
+    patio: [[1072.203, -4507.579], [1071.702, -4503.711], [1065.216, -4504.551],
+      [1065.657, -4508.427]],
+  }],
+  // The short edge below the red stair faces Pleasant.
+  [4848, {
+    street: [1574.407, -4472.806, 1590.045, -4503.719, 12.4],
+    onCourt: edge("walks", 254, 142, [15940, -44819, 15096, -45785]),
+    axis: [0.76287, -0.64655],
+    pavers: [],
+    patio: [[1576.924, -4502.063], [1580.57, -4497.761], [1580.219, -4497.463],
+      [1576.504, -4501.708]],
+  }],
+  // 14 Soden. Turn onto the drive beside the two-story wing.
+  [4874, {
+    street: [1037.845, -4441.267, 994.334, -4430.975, 10],
+    onCourt: edge("drives", 830, 0, [9998, -44522, 9977, -44368]),
+    axis: [-0.99179, -0.12791],
+    pavers: [],
+    patio: [[986.501, -4438.489], [986.968, -4442.109], [998.373, -4440.638],
+      [997.877, -4437.022]],
+  }],
+  // The drive on Howard stops just short of one side of the porch.
+  [4964, {
+    street: [273.747, -4104.875, 302.944, -4087.928, 10.5],
+    onCourt: edge("drives", 938, 10, [3034, -40922, 3038, -40951]),
+    axis: [0.99139, 0.13092],
+    pavers: [],
+    patio: [[304.283, -4095.851], [303.779, -4092.034], [303.285, -4092.341],
+      [303.758, -4095.92]],
+  }],
+  // The Franklin stoop turns toward the drive.
+  [4981, {
+    street: [672.77, -3974.642, 675.446, -4012.629, 10.5],
+    onCourt: edge("drives", 961, 6, [6764, -40017, 6573, -40290]),
+    axis: [-0.57365, -0.8191],
+    pavers: [],
+    patio: [[674.88, -4006.324], [673.406, -4008.43], [672.136, -4007.54],
+      [673.611, -4005.435]],
+  }],
+  // The Centre walk narrows between the two fence returns.
+  [5458, {
+    street: [912.559, -3080.837, 931.012, -3036.968, 13.5],
+    onCourt: edge("walks", 2481, 2, [8894, -30445, 10133, -30983]),
+    axis: [0.40546, 0.91411],
+    pavers: [],
+    patio: [[931.602, -3052.261], [922.662, -3048.295], [922.476, -3048.716],
+      [923.023, -3052.022], [920.322, -3058.11], [926.136, -3060.59],
+      [928.747, -3054.703], [931.363, -3052.8]],
+  }],
+  // A narrow sill under the half-round hood on Thorndike.
+  [5740, {
+    street: [7699.901, -2840.967, 7689.945, -2806.948, 11],
+    onCourt: edge("walks", 3318, 4, [76672, -28115, 77072, -28180]),
+    axis: [0.16064, 0.98701],
+    pavers: [],
+    patio: [[7691.068, -2814.861], [7685.58, -2813.968], [7685.476, -2814.61],
+      [7690.964, -2815.503]],
+  }],
+  // The gable on Thorndike faces a thin strip along the sidewalk.
+  [5743, {
+    street: [7868.702, -2869.113, 7882.92, -2834.187, 11.3],
+    onCourt: edge("walks", 438, 98, [78052, -28339, 79147, -28520]),
+    axis: [0.15993, 0.98713],
+    pavers: [],
+    patio: [[7882.084, -2845.286], [7875.865, -2844.279], [7875.632, -2845.72],
+      [7881.85, -2846.727]],
+  }],
+  // The double flight on Dana shares a broad concrete apron.
+  [6654, {
+    street: [861.521, -2187.06, 826.292, -2166.827, 13],
+    onCourt: edge("walks", 3775, 24, [8423, -21817, 8920, -20773]),
+    axis: [-0.90161, 0.43256],
+    pavers: [],
+    patio: [[842.614, -2164.731], [834.694, -2181.24], [841.176, -2184.35],
+      [849.097, -2167.841]],
+  }],
+  // 27 Pleasant.
+  // Join the red stair to the angled edge of the sidewalk.
+  [4730, {
+    street: [1241.179, -4857.563, 1212.85, -4842.271, 13.2],
+    onCourt: edge("walks", 4863, 62, [11471, -49352, 12232, -48466]),
+    axis: [-0.73798, 0.67482],
+    pavers: [],
+    patio: [[1222.151, -4847.51], [1218.601, -4851.392], [1219.037, -4851.79],
+      [1222.476, -4847.807]],
+  }],
+  // 48 Pleasant.
+  // The broad entry straddles the sidewalk edge. The back steps face the drive.
+  [4578, {
+    street: [938.678, -5206.163, 970.193, -5214.397, 10.8],
+    onCourt: edge("walks", 3500, 14, [9736, -51961, 9483, -52260]),
+    axis: [0.77126, -0.63652],
+    pavers: [],
+    patio: [[961.349, -5210.974], [965.633, -5205.784], [965.286, -5205.497],
+      [960.925, -5210.624]],
+    stones: [[[981.125, -5248.313], [985.321, -5251.776], [983.807, -5253.768],
+      [979.534, -5250.242]]],
+  }],
+  // 46 Pleasant.
+  // The lift and stair have separate approaches.
+  // Beds and court follow the 2023 Historical Commission awards, pp. 132 and 137.
+  [4593, {
+    street: [968.784, -5171.536, 993.808, -5188.187, 12.25],
+    onCourt: edge("walks", 4880, 6, [10025, -51626, 9813, -51871]),
+    axis: [0.75363, -0.6573],
+    pavers: [],
+    patio: [[987.292, -5180.049], [988.679, -5181.258], [986.076, -5184.242],
+      [985.217, -5183.493], [982.542, -5186.56], [987.561, -5190.938],
+      [985.793, -5192.965], [986.961, -5193.984], [984.555, -5196.742],
+      [984.005, -5196.263], [982.979, -5197.438], [976.852, -5192.094]],
+    stones: [[[1016.625, -5209.295], [1019.158, -5211.503], [1021.675, -5208.617],
+      [1023.642, -5210.333], [1012.816, -5222.745], [1009.191, -5219.583],
+      [1011.821, -5216.569], [1010.946, -5215.806]]],
+    stoneTint: 0x67727a,
+    shrubs: [[984.986, 5186.131, 2.52, 2.85], [987.04, 5187.99, 2.28, 2.68],
+      [989.899, 5180.133, 2.03, 2.23], [991.572, 5181.592, 2.14, 2.55]],
+  }],
+  // On Kenwood the walk turns beside the fence to meet the road.
+  [4087, {
+    street: [289.503, -6381.789, 314.755, -6387.896, 10.5],
+    onCourt: edge("roads", 1134, 58, [3231, -63558, 2706, -64218]),
+    axis: [0.78099, -0.62455],
+    pavers: [],
+    patio: [[306.276, -6395.777], [304.583, -6397.893], [295.368, -6390.523], [297.041, -6388.43]],
+  }],
+  // The Kelly approach aligns with the stair below the hip roof.
+  [4435, {
+    street: [811.761, -5693.478, 846.737, -5681.895, 13],
+    onCourt: edge("walks", 3474, 38, [7482, -56188, 8535, -57033]),
+    axis: [0.62661, 0.77933],
+    pavers: [],
+    patio: [[838.585, -5685.938], [834.953, -5683.018], [832.233, -5686.401], [835.865, -5689.321]],
+  }],
+  // Pleasant Place has a low doorstep between the two lawns.
+  [4560, {
+    street: [1040.714, -5319.547, 1062.031, -5304.386, 12],
+    onCourt: edge("walks", 174, 8, [10242, -52878, 11186, -53630]),
+    axis: [0.6293, 0.77716],
+    pavers: [],
+    patio: [[1058.272, -5306.438], [1055.093, -5303.864], [1050.783, -5309.187], [1053.967, -5311.753]],
+  }],
+  // Fill the narrow strip from the Jay steps to the curb walk.
+  [4594, {
+    street: [638.414, -5154.561, 608.565, -5169.739, 12],
+    onCourt: edge("walks", 210, 8, [6276, -52305, 6168, -51343]),
+    axis: [-0.99108, -0.13328],
+    pavers: [],
+    patio: [[618.232, -5163.293], [618.898, -5168.248], [620.702, -5168.006], [620.155, -5163.034]],
+  }],
+  // Concrete apron below the flanking masonry on William.
+  [4636, {
+    street: [1400.92, -5095.954, 1440.544, -5075.616, 14],
+    onCourt: edge("walks", 3510, 8, [14158, -50839, 15823, -52171]),
+    axis: [0.6291, 0.77733],
+    pavers: [],
+    patio: [[1435.305, -5091.277], [1428.184, -5085.515], [1424.039, -5090.637], [1431.19, -5096.361]],
+  }],
+  // The walk at 7 Decatur lines up with the concrete flight behind the fence.
+  [4166, {
+    street: [1886.178, -6213.564, 1916.326, -6191.304, 16.0],
+    onCourt: edge("walks", 2895, 4, [18810, -61848, 19278, -62224]),
+    axis: [0.60594, 0.79551],
+    pavers: [],
+    patio: [[1910.441, -6203.338], [1906.853, -6200.605], [1904.393, -6203.835], [1907.914, -6206.655]],
+  }],
+  // The brick at 199 Hamilton wraps the toes of the two angled flights.
+  [4041, {
+    street: [861.985, -6555.427, 878.414, -6532.661, 15],
+    onCourt: edge("walks", 4894, 14, [8220, -65000, 8784, -65446, 10219, -66599]),
+    axis: [0.6132, 0.78992],
+    pavers: [
+      [[867.118, -6536.678], [867.782, -6536.409], [865.849, -6531.756], [863.871, -6534.272]],
+      [[882.058, -6548.352], [883.992, -6545.827], [878.974, -6545.198], [878.866, -6545.874]],
+    ],
+  }],
+  // 196 Erie. Stop beside the end of the short picket run.
+  [4043, {
+    street: [1109.463, -6446.661, 1099.118, -6479.991, 14],
+    onCourt: edge("walks", 2797, 6, [11106, -64732, 10779, -64468]),
+    axis: [-0.6307, -0.77602],
+    pavers: [],
+    patio: [[1099.739, -6464.941], [1104.294, -6468.644], [1104.748, -6468.085], [1100.136, -6464.452]],
+  }],
+  // Valentine. The white double doors share a flight.
+  [4059, {
+    street: [1691.616, -6429.835, 1658.436, -6449.512, 13],
+    onCourt: edge("walks", 2903, 16, [17209, -64784, 16351, -64102]),
+    axis: [-0.61635, -0.78747],
+    pavers: [],
+    patio: [[1662.785, -6436.915], [1668.895, -6441.698], [1671.336, -6438.58], [1665.207, -6433.821]],
+  }],
+  // Angle the walk at 99 Magazine to meet the opening in the fence.
+  [4107, {
+    street: [666.041, -6395.115, 614.776, -6370.645, 13],
+    onCourt: edge("walks", 3434, 2, [6253, -64067, 7219, -62877]),
+    axis: [-0.78072, 0.62489],
+    pavers: [],
+    patio: [[629.046, -6376.405], [626.284, -6379.856], [638.002, -6391.604], [640.611, -6388.313]],
+  }],
+  // 46 Prince. The steps already meet the sidewalk. Low 2021
+  // returns and the photo place shrubs between each iron rail and bay.
+  // Shrub coordinates use render z (south), unlike the paving rings.
+  [4130, {
+    onCourt: edge("walks", 88, 16, [5622, -64175, 2818, -61945]),
+    pavers: [],
+    shrubs: [[374.055, 6270.448, 2.39, 3.52], [375.593, 6271.617, 2.43, 3.66],
+      [359.315, 6258.429, 2.38, 3.66], [357.937, 6257.159, 2.18, 3.43]],
+  }],
+  // 27 Prince. Estimate the threshold under the portico from the canopy and columns.
+  [4149, {
+    street: [444.999, -6304.448, 465.237, -6278.457, 15],
+    onCourt: edge("drives", 339, 18, [4540, -62847, 4600, -62894]),
+    axis: [0.61357, 0.78964],
+    pavers: [],
+    patio: [[462.255, -6286.385], [458.363, -6283.36], [455.878, -6286.558], [459.746, -6289.615]],
+  }],
+  // 41 Prince. A single landing serves both flights beside the pickets.
+  [4161, {
+    street: [403.492, -6271.435, 420.471, -6246.809, 14],
+    onCourt: edge("walks", 2734, 4, [4013, -62511, 4212, -62669]),
+    axis: [0.62133, 0.78355],
+    pavers: [],
+    patio: [[416.545, -6261.142], [407.025, -6253.593], [405.851, -6255.074], [415.396, -6262.592]],
+  }],
+  // Pearl. Narrow landing along the bottom of the paired arch stair.
+  [4212, {
+    street: [1553.867, -6082.475, 1584.29, -6096.527, 14],
+    onCourt: edge("walks", 4914, 22, [15909, -60683, 15284, -61467]),
+    axis: [0.78148, -0.62393],
+    pavers: [],
+    patio: [[1570.661, -6094.397], [1578.116, -6085.058], [1577.53, -6084.59], [1570.043, -6093.904]],
+  }],
+  // 77 Magazine. Follow the jog in the sidewalk at the corner.
+  [4259, {
+    street: [954.346, -6038.296, 909.185, -6025.292, 14],
+    onCourt: edge("walks", 3443, 2, [9100, -60551, 9266, -60351]),
+    axis: [-0.78145, 0.62396],
+    pavers: [],
+    patio: [[920.484, -6030.052], [914.837, -6037.124], [921.245, -6042.241], [926.63, -6035.497]],
+  }],
+  // 38 Fairmont. Narrow the foot of the stair between the two rails.
+  [4322, {
+    street: [269.477, -5868.979, 245.127, -5885.165, 14],
+    onCourt: edge("walks", 115, 4, [2981, -59150, 2416, -58661]),
+    axis: [-0.64957, -0.7603],
+    // Two evergreens in photo-0. Estimate their widths from the opening
+    // between fences 5486 and 5487 and the heights at the metal hood.
+    shrubs: [[254.151, 5880.314, 4.82, 12.43, "upright"], [247.174, 5874.656, 4.79, 11.32, "upright"]],
+    pavers: [],
+    patio: [[250.235, -5874.706], [253.55, -5877.538], [254.041, -5876.393], [251.139, -5873.848]],
+  }],
+  // 30 Chalk. Estimate the walk under the arch behind the pole.
+  [4349, {
+    street: [565.282, -5806.575, 551.641, -5839.27, 14],
+    onCourt: edge("walks", 2740, 20, [7090, -59459, 5377, -58087]),
+    axis: [-0.62987, -0.7767],
+    pavers: [],
+    patio: [[555.319, -5827.575], [559.381, -5830.87], [561.926, -5827.732], [557.845, -5824.461]],
+  }],
+  // Laurel. Front porch along the angled sidewalk. The side flight ends on grass.
+  [4499, {
+    street: [402.079, -5518.419, 431.07, -5504.266, 13],
+    onCourt: edge("walks", 2693, 16, [3720, -54683, 4533, -55503], 1),
+    axis: [0.76552, 0.64342],
+    pavers: [],
+    patio: [[423.144, -5512.522], [419.315, -5507.967], [414.753, -5511.802], [418.903, -5516.086]],
+  }],
+  // The board gate on Hamilton opens opposite the pair of blue doors.
+  [3858, {
+    street: [1338.497, -6938.765, 1314.185, -6959.767, 12.5],
+    onCourt: edge("walks", 4916, 14, [13864, -70021, 13023, -69362]),
+    axis: [-0.62169, -0.78326],
+    pavers: [],
+    patio: [[1318.58, -6952.927], [1324.76, -6957.832], [1326.811, -6955.248], [1320.6, -6950.382]],
+  }],
+  // Lee. Estimate the walk below the enclosed entrance from the lowest tread.
+  [5260, {
+    street: [1423.58, -3347.212, 1382.486, -3328.449, 15],
+    onCourt: edge("walks", 4766, 14, [13867, -33621, 14330, -32941]),
+    axis: [-0.82176, 0.56983],
+    pavers: [],
+    patio: [[1391.131, -3330.196], [1387.382, -3335.604], [1399.289, -3343.86], [1402.981, -3338.413]],
+  }],
+  // The wide landing serves all three sets of double doors at 8 Tremont.
+  [5346, {
+    street: [3366.961, -3111.335, 3417.445, -3122.041, 17],
+    onCourt: edge("walks", 4631, 74, [33963, -30979, 33154, -32526]),
+    axis: [0.88473, -0.46611],
+    pavers: [],
+    patio: [[3400.99, -3128.066], [3411.85, -3107.451], [3395.637, -3098.91], [3384.835, -3119.554]],
+  }],
+  // Short landing between the Windsor porch and the sidewalk.
+  [5371, {
+    street: [4746.312, -3050.646, 4780.271, -3077.894, 12],
+    onCourt: edge("walks", 2330, 66, [47702, -30534, 47551, -31103]),
+    axis: [0.96569, -0.25971],
+    pavers: [],
+    patio: [[4768.495, -3076.477], [4770.051, -3070.692], [4765.763, -3069.539], [4764.237, -3075.331]],
+  }],
+  // Follow the front steps on Inman. The second flight ends on the grass.
+  [5939, {
+    street: [2575.261, -2653.983, 2539.756, -2652.079, 15],
+    onCourt: edge("walks", 5641, 94, [24634, -28279, 25624, -26372]),
+    axis: [-0.88974, 0.45646],
+    pavers: [],
+    patio: [[2551.034, -2651.301], [2548.665, -2655.919], [2551.931, -2657.594], [2554.344, -2653.0]],
+  }],
+  // 12 Murdock. Estimate the hidden threshold and the walk through the gate.
+  [6234, {
+    street: [3553.968, -2410.893, 3569.21, -2408.624, 9],
+    onCourt: edge("roads", 1600, 10, [35765, -23885, 35622, -24154]),
+    axis: [0.88885, -0.4582],
+    pavers: [],
+    patio: [[3574.56, -2416.839], [3576.178, -2413.701], [3565.734, -2408.317], [3564.099, -2411.446]],
+  }],
+  // The two glazed doors at the Murdock corner face the jog in the Hampshire sidewalk.
+  [6491, {
+    street: [3631.667, -2194.99, 3614.297, -2231.822, 10.5],
+    onCourt: edge("walks", 2256, 24, [36298, -22390, 36198, -22279]),
+    axis: [-0.869, 0.49481],
+    pavers: [],
+    patio: [[3621.3, -2233.933], [3615.068, -2227.336], [3616.053, -2225.606],
+      [3618.946, -2228.669], [3619.923, -2227.822], [3622.908, -2231.109]],
+  }],
+  // Narrow walk from the stone-faced Norfolk bay to the pavement.
+  [6799, {
+    street: [4148.665, -2014.331, 4110.933, -2023.737, 9.3],
+    onCourt: edge("walks", 2285, 72, [41057, -20629, 41492, -19651]),
+    axis: [-0.91278, 0.40846],
+    pavers: [],
+    patio: [[4118.083, -2020.024], [4116.033, -2024.606], [4121.747, -2027.163], [4123.779, -2022.573]],
+  }],
+  // 226 Brattle. Narrow the walk to the opening between the two surviving fence runs.
+  [8108, {
+    street: [-7946.224, -745.829, -7942.288, -803.951, 10.5],
+    onCourt: edge("walks", 1620, 48, [-78902, -7602, -79594, -7774]),
+    axis: [0.01281, -0.99992],
+    pavers: [],
+    patio: [[-7936.835, -790.88], [-7932.456, -790.824], [-7932.714, -770.625], [-7937.081, -771.711]],
+  }],
+  // A narrow strip between the Webster steps and the sidewalk.
+  [5746, {
+    street: [5020.956, -2774.976, 5048.526, -2779.31, 15],
+    onCourt: edge("walks", 2337, 8, [50346, -27316, 50524, -28027], 1),
+    axis: [0.97002, 0.24301],
+    pavers: [],
+    patio: [[5047.036, -2777.642], [5045.374, -2771.007], [5044.384, -2771.255], [5046.046, -2777.89]],
+  }],
+  // The stone flight at 71 Tremont ends just short of the walk.
+  [6854, {
+    // Face the shuttered windows from Tremont. At the parcel-centre
+    // angle a pedestrian can stay in front of the door in reduced motion.
+    street: [3925.690, -1983.297, 3897.5, -1980.5, 15],
+    onCourt: edge("walks", 2252, 46, [38842, -20263, 39338, -19179]),
+    axis: [-0.91419, 0.40528],
+    pavers: [],
+    patio: [[3908.787, -1971.556], [3905.986, -1977.873], [3906.425, -1978.067], [3909.29, -1971.779]],
+  }],
+  // At Inman the hedge obscures the last few feet below the arched porch.
+  [5788, {
+    street: [2551.558, -2699.934, 2573.465, -2736.384, 16],
+    onCourt: edge("walks", 473, 30, [25825, -26840, 24971, -28470]),
+    axis: [0.88495, -0.46569],
+    pavers: [],
+    patio: [[2559.705, -2733.392], [2563.016, -2727.1], [2560.459, -2725.754], [2557.165, -2732.055]],
+  }],
+  // Turn from the Otis sidewalk toward the side entrance behind the tree.
+  [6247, {
+    street: [6887.676, -2448.962, 6899.686, -2428.029, 11],
+    onCourt: edge("walks", 3311, 8, [69061, -24384, 69182, -24406], 1),
+    axis: [0.14368, 0.98962],
+    pavers: [],
+    patio: [[6912.145, -2422.532], [6908.721, -2422.034], [6906.985, -2432.736],
+      [6905.987, -2438.502], [6909.737, -2439.188]],
+  }],
+  // The pale apron under the paired Windsor doors meets the angled walk.
+  [6442, {
+    street: [4968.585, -2244.654, 4998.155, -2263.239, 13],
+    onCourt: edge("walks", 2338, 96, [50182, -21533, 49850, -22795]),
+    axis: [0.91659, -0.39983],
+    pavers: [],
+    patio: [[4992.872, -2262.167], [4996.135, -2254.688], [4991.864, -2252.825], [4989.783, -2260.82]],
+  }],
+  // At 84 Amory the red door and steps are beside the driveway.
+  [6273, {
+    street: [3036.867, -2391.912, 3078.888, -2392.255, 12],
+    onCourt: edge("drives", 1840, 4, [30606, -23896, 31022, -24115]),
+    axis: [0.88811, -0.45963],
+    pavers: [],
+    patio: [[3079.054, -2399.637], [3081.076, -2395.729], [3078.572, -2394.433], [3076.572, -2398.297]],
+  }],
+  // Continue the brick apron into the recess below the Sciarappa oriel.
+  [5694, {
+    street: [8192.381, -2806.377, 8221.351, -2814.12, 12],
+    onCourt: edge("walks", 3681, 90, [82173, -28039, 82072, -28700]),
+    axis: [0.98688, -0.16147],
+    pavers: [[[8217.04, -2813.343], [8217.687, -2809.386], [8216.355, -2809.168], [8215.757, -2813.133]]],
+  }],
+  // The low sill at 98 Winter faces the walk below a shed hood.
+  [6973, {
+    street: [7943.574, -1847.709, 7945.568, -1878.81, 12],
+    onCourt: edge("walks", 5570, 90, [79468, -18704, 79415, -18695], 2),
+    axis: [-0.16222, -0.98675],
+    pavers: [],
+    patio: [[7941.808, -1872.831], [7944.887, -1873.337], [7945.432, -1870.021], [7942.357, -1869.495]],
+  }],
+  // The 2015 photo shows brick between the two low walls. Keep both runs.
+  [6086, {
+    onCourt: edge("walks", 3700, 4, [-183, -24840, -345, -25157, -1616, -27734]),
+    axis: [0.89904, -0.43786],
+    pavers: [[[-27.575, -2524.351], [-21.515, -2511.908], [-23.063, -2511.843],
+      [-30.606, -2507.691], [-34.611, -2515.64], [-36.81, -2520.086], [-28.915, -2524.065]]],
+  }],
+  // Two stone flights end on a pale apron above the Harvard Street pavers.
+  [5907, {
+    onCourt: edge("walks", 4769, 8, [8029, -26882, 6860, -26434]),
+    axis: [-0.3604, -0.9328],
+    pavers: [],
+    patio: [[693.457, -2648.156], [705.881, -2652.956], [706.595, -2651.109], [694.156, -2646.346]],
+  }],
+  // Turn from the side stair through the break in the Merrill hedge.
+  [6309, {
+    onCourt: edge("walks", 504, 124, [12221, -23316, 11930, -23873]),
+    axis: [0.87679, -0.48087],
+    pavers: [[[1217.309, -2352.809], [1221.062, -2354.867], [1223.096, -2351.158],
+      [1214.152, -2346.253], [1212.18, -2349.996]]],
+  }],
+  // The pale walk turns towards Hancock at the iron gate.
+  [5498, {
+    onCourt: edge("walks", 4765, 36, [13972, -29098, 13368, -29848]),
+    axis: [0.76856, -0.63978],
+    pavers: [],
+    patio: [[1347.018, -2973.596], [1350.131, -2976.187], [1347.61, -2979.215],
+      [1343.683, -2975.946], [1346.142, -2972.867]],
+  }],
+  // At Seventh, follow the inner notch of the walk up to both recessed flights.
+  [6736, {
+    onCourt: edge("walks", 5595, 14, [72227, -20640, 72150, -20791], 1),
+    axis: [0.89658, -0.44287],
+    pavers: [],
+    patio: [[7217.642, -2079.559], [7223.984, -2066.72], [7221.68, -2065.581], [7215.149, -2078.328]],
+  }],
+  // Close the half-foot gap from the paired Willow doors to the sidewalk.
+  [6578, {
+    onCourt: edge("walks", 2342, 22, [53201, -22384, 53907, -20687], 1),
+    axis: [-0.92605, 0.3774],
+    pavers: [],
+    patio: [[5344.62, -2177.676], [5342.257, -2183.473], [5343.035, -2183.79], [5345.444, -2178.012]],
+  }],
+  // At Windsor, the flight beside the iron rail turns towards the sidewalk.
+  [6395, {
+    onCourt: edge("walks", 2338, 98, [49850, -22795, 49594, -23726]),
+    axis: [0.92486, -0.3803],
+    pavers: [],
+    patio: [[4977.149, -2310.806], [4980.303, -2312.103], [4979.098, -2315.035],
+      [4975.454, -2313.537], [4976.289, -2310.453]],
+  }],
+  // Pale walk from the Putnam Avenue fence opening into the recessed arch.
+  [3731, {
+    onCourt: edge("walks", 51, 24, [8784, -73001, 9857, -73813]),
+    axis: [0.60509, 0.79616],
+    pavers: [],
+    patio: [[934.286, -7323.793], [931.102, -7321.373], [928.252, -7325.123],
+      [921.538, -7332.982], [924.993, -7335.608], [931.436, -7327.543]],
+  }],
+  // Acorn. The concrete flight in photo-0 comes almost to the sidewalk.
+  [3696, {
+    onCourt: edge("walks", 45, 68, [7942, -74383, 8147, -74108]),
+    axis: [-.79778, .60295],
+    pavers: [],
+    patio: [[813.323,-7410.245], [807.993,-7417.297], [809.27,-7418.262], [814.552,-7411.174]],
+  }],
+  // Lee. Follow the red brick visible in the 2024 City view between
+  // the two existing fence ends, narrowing beyond the concrete steps.
+  [5191, {
+    onCourt: edge("walks", 2467, 20, [12321, -35809, 12804, -35131]),
+    axis: [-.81924, .57345],
+    pavers: [
+      [[1240.74,-3522.053], [1235.418,-3529.656], [1236.442,-3530.372], [1238.599,-3530.43],
+        [1258.384,-3544.279], [1262.736,-3538.183], [1242.894,-3524.294], [1241.764,-3522.77]],
+    ],
+  }],
+  // Clinton. The later City views show a straight flight over the brick
+  // walk. Aim at the opening in photo-gates, clear of the drive on the right.
+  [5259, {
+    onCourt: edge("walks", 4759, 2, [16985, -33504, 17199, -33209, 17439, -32859]),
+    axis: [-.82465, .56564],
+    pavers: [
+      [[1714.013,-3313.508], [1710.133,-3319.165], [1712.829,-3321.014], [1716.92,-3322.547],
+        [1718.231,-3323.446], [1720.987,-3319.552], [1719.618,-3318.613], [1716.71,-3315.357]],
+    ],
+  }],
+  // Spring at Seventh. The pale path in photo-0 runs along the inside
+  // of fence 535 and reaches the driveway. Keep the whole run in place.
+  [5565, {
+    onCourt: edge("drives", 1510, 4, [70655, -29443, 71061, -29509]),
+    axis: [.16115, .98693],
+    pavers: [],
+    patio: [[7075.651,-2909.966], [7072.7,-2909.484], [7066.533,-2944.518], [7069.919,-2945.071]],
+  }],
+  // Turn left from the green steps at Union. The lower walk is hidden by the car.
+  [5558, {
+    street: [4544.411, -2938.959, 4522.739, -2925.919, 11.5],
+    onCourt: edge("walks", 2312, 46, [45171, -29659, 45727, -28322]),
+    axis: [-0.9271, 0.37481],
+    pavers: [],
+    patio: [[4523.159, -2932.831], [4521.899, -2935.946], [4528.667, -2938.682],
+      [4529.925, -2935.544], [4526.263, -2934.064]],
+  }],
+  // The low brick cheeks almost meet the public sidewalk at Seventh.
+  [5749, {
+    onCourt: edge("walks", 3300, 158, [70562, -27773, 70569, -27724]),
+    axis: [-0.99081, 0.13527],
+    pavers: [],
+    patio: [[7056.491, -2773.095], [7056.112, -2775.87], [7056.528, -2775.927], [7056.927, -2773.155]],
+  }],
+  // The 2017 and 2019 views show the brick strip under both flights at Norfolk.
+  [6423, {
+    street: [4017.262, -2309.62, 4050.999, -2302.687, 12.6],
+    onCourt: edge("roads", 1612, 10, [40511, -22687, 40138, -23518]),
+    axis: [0.91456, -0.40444],
+    pavers: [[[4040.658, -2312.547], [4053.693, -2283.07], [4046.039, -2279.685], [4032.829, -2309.085]]],
+  }],
+  // Carry the broad concrete stair at Elm out to the angled sidewalk.
+  [6716, {
+    street: [4377.105, -2086.61, 4407.697, -2091.066, 14],
+    onCourt: edge("walks", 2298, 92, [44081, -20656, 43753, -21406]),
+    axis: [0.91867, -0.39502],
+    pavers: [],
+    patio: [[4398.666, -2095.64], [4404.496, -2082.081], [4401.29, -2080.702], [4395.386, -2094.23]],
+  }],
+  // At Columbia the public sidewalk already reaches the left foot of the stone steps.
+  [6880, {
+    street: [4674.238, -1986.568, 4651.21, -1966.245, 12.5],
+    onCourt: edge("walks", 2300, 6, [46549, -19755, 46607, -19615]),
+    axis: [-0.98529, 0.17087],
+    pavers: [],
+    patio: [[4657.483, -1964.836], [4655.833, -1974.354], [4656.148, -1974.409],
+      [4659.099, -1965.705], [4659.02, -1965.103]],
+  }],
+  // The concrete landing at Tremont turns just short of the street tree.
+  [6974, {
+    street: [3957.994, -1910.525, 3932.352, -1898.488, 13.5],
+    onCourt: edge("walks", 4621, 10, [39338, -19179, 39442, -18950]),
+    axis: [-0.90814, 0.41868],
+    pavers: [],
+    patio: [[3942.302, -1892.383], [3939.467, -1898.531], [3942.219, -1899.8],
+      [3944.315, -1895.206], [3944.381, -1893.342]],
+  }],
+];

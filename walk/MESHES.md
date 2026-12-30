@@ -56,3 +56,7 @@ The conversion reads the exact snapshot of `buildings.json` recorded in `mesh_so
 The files in `house-models/` use the same format. A row in its `index.json` holds the building ID, wall kind, wall, roof, trim and brick colors, whether the photo check passed and the median roof error in feet. A building with more than one wall finish has a ninth value, a list of `[kind, color, first triangle]`. Its triangles are sorted by finish. Those before the first listed triangle have the main finish. The last entry can have the kind `roof`. It lists roof faces that are as steep as a wall.
 
 The catalog ground may differ from a model's lowest vertex, especially on slopes. Some meshes have reversed face winding. Render both sides and skip zero-area faces when computing face normals. The checker found 31 tiny or degenerate triangles after Float32 conversion. It verified vertex bounds, finite coordinates, checksums, index ranges, unique source-row mappings and facade keys. These are geometric and data-integrity checks. No survey, on-site verification or photographic comparison is implied.
+
+## Distant roof levels
+
+Around Kendall and MIT, [129 measured profiles](roof-levels/README.md) give distant Illustrated buildings lower wings and setbacks while keeping the catalog peak. A loaded survey or custom drawing takes precedence. Geometry retains the City reference.

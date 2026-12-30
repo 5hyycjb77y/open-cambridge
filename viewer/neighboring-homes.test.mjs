@@ -11,6 +11,8 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   const { B, P } = await localCity(),
     byRow = new Map(B.map((b) => [b[4], b]));
   const selected = new Set(rows);
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
   const parts = JSON.parse(readFileSync("building-models/walk-parts.json"));
   const digest = (n) =>
     createHash("sha256")
@@ -36,7 +38,33 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 2550));
       assert.deepEqual([...other], [6079, 6125]);
     }
-    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring || otis) && separateBuildings(b, other, digest, parts));
+    // The Amory rear houses have their own drawings. Retain the original
+    // City-to-model checks as well as the clearance of their new steps.
+    const amory = +key === 782 || +key === 825;
+    if (amory) {
+      const [front, gap, roof] = +key === 782 ? [6574, 8.738, "#898b89"] : [6691, 28.553, "#82675e"];
+      assert.deepEqual(pairs, [[front, gap, digest(front)]]);
+      assert.equal(models[front][0], byRow.get(front)[0]);
+      assert.equal(models[key][0], id);
+      assert.equal(models[key][3], roof);
+      assert.equal(details[key].id, id);
+      assert.equal(details[key].spec, +key === 782 ? "1657db3b92c7" : "84bfc8f324be");
+      assert.ok(!selected.has(+key) && !match(b, P));
+    }
+    // Retain the old clearance to the street house even after a
+    // court house receives its first individual drawing.
+    const court = +key === 655 || +key === 3887;
+    if (court) {
+      const [street, gap] = +key === 655 ? [5975, 32.666] : [3869, 26.716];
+      assert.deepEqual(pairs, [[street, gap, digest(street)]]);
+      assert.ok(!selected.has(+key) && !match(b, P));
+    }
+    assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || amory || court, "Check selection of row " + key);
+    if (!separateBuildings(b, other, digest, parts)) {
+      const changed = pairs.filter(([n, , hash]) => hash !== digest(n)).map(([n]) => n);
+      assert.fail("Recheck clearance for row " + key + " beside " + (changed.length ? changed : [...other]).join(", ") +
+        " with viewer/homes/check_neighbors.py");
+    }
     assert.ok(!separateBuildings(b, other, () => "changed", parts));
     assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
     assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));
@@ -50,25 +78,103 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   // One shared wing spans a #289 main and a #306 wing. Both gaps matter.
   assert.deepEqual(reviewed[5634].slice(1).map(([n]) => n), [520, 5663]);
   // These close wings keep their details beside bare models only.
-  const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
   // Keep all three existing drawings at 203 Pemberton. Each is clear of
-  // both new models, including the projecting trim under the north gable.
+  // all four models, including the projecting trim under the north gables.
   for (const [n, id] of [[12306, "90-2"], [12312, "90-5"], [12314, "90-4"]]) {
     assert.ok(selected.has(n) && !details[n]);
     assert.equal(reviewed[n][0], id);
-    assert.deepEqual(reviewed[n].slice(1).map(([row]) => row), [18078, 18079]);
+    assert.deepEqual(reviewed[n].slice(1).map(([row]) => row), [18078, 18079, 18080, 18081]);
   }
   for (const [wing, model, gap] of [[6279, 6250, 5.185], [7009, 6958, 3.084]]) {
     assert.ok(selected.has(wing));
     assert.deepEqual(reviewed[wing].slice(1), [[model, gap, digest(model)]]);
     assert.ok(!details[model]);
   }
-  for (const n of [4338, 5571, 15735]) assert.ok(selected.has(n));
-  for (const n of [368, 782, 820, 825, 1295, 3778, 3924, 4162, 4413, 4917, 5062, 5153, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  // 391 clears the two older models. Its gap to the new deck is under
+  // one foot, so the existing reviews cannot clear the whole lot.
+  assert.deepEqual(reviewed[391].slice(1).map(([n]) => n), [5055, 5069]);
+  assert.ok(!separateBuildings(byRow.get(391), new Set([5055, 5069, 5062]), digest, parts));
+  for (const n of [4338, 15735]) assert.ok(selected.has(n));
+  // The two rear houses now have their own doors. Keep the three
+  // neighboring City shells, even though they have saved records.
+  for (const [wing, rear] of [[3808, 3811], [3817, 3811], [5560, 5571]]) {
+    assert.ok(selected.has(wing) && !details[wing]);
+    assert.ok(!selected.has(rear) && details[rear]);
+    assert.deepEqual(reviewed[wing].slice(1).map(([n]) => n), [rear]);
+  }
+  for (const n of [820, 1295, 3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
   for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
+});
+
+test("The Putnam, Farrell and Ellery courts retain the street houses and sampled roof colors", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [rear, id, roof, front, pairs] of [
+    [655, "368-68", "#827367", 6027, [655, 5975]],
+    [3887, "711-13", "#3a3d43", 3899, [3869, 3887]],
+    [5644, "453-11", "#484c52", 5668, [5644]],
+  ]) {
+    assert.ok(!rows.includes(rear) && rows.includes(front));
+    assert.equal(details[rear].id, id);
+    assert.equal(models[rear][0], id);
+    assert.equal(models[rear][3], roof);
+    assert.deepEqual(reviewed[front].slice(1).map(([n]) => n), pairs);
+    assert.ok(!models[front] && !details[front]);
+  }
+  assert.ok(models[5975] && models[3869] && details[3869]);
+});
+
+test("64 Prince faces the street and 14½ Cottage faces the court on their shared lots", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const close = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [n, id, entrance] of [[4162, "693-4", "red entrance"], [4439, "660-14", "court door"]]) {
+    const { spec } = JSON.parse(readFileSync("building-models/specs/" + n + ".json"));
+    assert.ok(spec.parts.some(p => p.type === "door" && p.name === entrance && p.wall === "front"));
+    assert.equal(models[n][0], id);
+    assert.equal(close[n].id, id);
+    assert.ok(!rows.includes(n) && !reviewed[n]);
+  }
+  // Keep 62 Prince and both outbuildings, and leave 14 Cottage on the automatic list.
+  assert.ok(models[4147]);
+  for (const n of [211, 219]) assert.deepEqual(reviewed[n].slice(1).map(([id]) => id), [4147, 4162]);
+  assert.ok(rows.includes(4467) && reviewed[4467].some(pair => pair[0] === 4439));
+});
+
+test("Three rear homes have separate entrances and keep the street buildings", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const close = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [n, id, sides] of [
+    [368, "578-22", ["left", "front"]], [3924, "710-14", ["left", "right"]], [5153, "515-25", ["front"]],
+  ]) {
+    const { spec } = JSON.parse(readFileSync("building-models/specs/" + n + ".json"));
+    assert.deepEqual(spec.parts.filter(p => p.type === "door").map(p => p.wall), sides);
+    assert.equal(models[n][0], id);
+    assert.equal(close[n].id, id);
+    assert.ok(!rows.includes(n) && !reviewed[n]);
+  }
+  // Hamilton's street house keeps its City wall and automatic openings.
+  assert.ok(rows.includes(3908) && !models[3908] && !close[3908]);
+  assert.deepEqual(reviewed[3908].slice(1).map(([n, gap]) => [n, gap]), [[3924, 2.238]]);
+  assert.ok(rows.includes(16610));
+  assert.deepEqual(reviewed[16610].slice(1).map(([n]) => n), [5127, 5130, 5153]);
+  assert.ok(models[4895] && models[5130]);
+});
+
+test("Kelly and Franklin have their own doors alongside the previous models", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const close = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [n, id, sides] of [[4413, "670-7", ["front"]], [5062, "562-3", ["right", "back"]]]) {
+    const { spec } = JSON.parse(readFileSync("building-models/specs/" + n + ".json"));
+    assert.deepEqual(spec.parts.filter(p => p.type === "door").map(p => p.wall), sides);
+    assert.equal(models[n][0], id);
+    assert.equal(close[n].id, id);
+    assert.ok(!rows.includes(n) && !reviewed[n]);
+  }
+  for (const [n, id] of [[3463, "670-14"], [5055, "562-4"], [5069, "562-2"]])
+    assert.equal(models[n][0], id);
 });
 
 test("The new Porter end model leaves the Regent houses and shed clear", () => {

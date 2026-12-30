@@ -14,7 +14,7 @@
   "x_axis_deg": 142.9187368632383,
   "z0_navd88_ft": 15.255874999999927
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,11 +70,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "commit": "2d8f3be98d36f4bd544f2e55a6c63b0c37d5c198",
    "local_edits": false,
-   "fingerprint": "102a508dbe89"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -87,6 +87,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -117,32 +123,38 @@
   "parts_by_source": {
    "laser": 16,
    "guess": 108,
-   "photo": 44
+   "photo": 64
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "0 openings off the wall, 3 an odd size"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    -2.0329452929668976,
-    2.3450258743079977,
-    -2.9503494475466887,
-    -50.86205632033321,
-    4.6302319773399025,
-    10.298453814113419,
-    949.1155860550962
+    0.9499028597744219,
+    -1.0957741202382294,
+    1.3787680508776115,
+    -50.867075044028766,
+    4.631807055578409,
+    10.293281006285843,
+    949.359879737231
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 2.3406885243652495,
-   "renamed": {}
+   "median_px": 2.3392545680466377,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.778,
+    "outline_after": 0.796,
+    "wire_before": 0.633,
+    "wire_after": 0.638
+   }
   }
  },
  "spec": {
@@ -151,12 +163,16 @@
    "Photo matched by the canted front bay beside a flat front wall: the four bay cornice corners and the front left roof corner of the City footprint, at the 2021 laser cornice height, all land within about 5 px of the photo.",
    "The porch roof is where the laser has it, 11.9 ft up, left of the bay.",
    "Third row of windows, belt course and cornice read from the photo.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "Read the three sashes on each cheek on its own wall. The centers and rotations come from the two diagonal edges of the front bay. The middle opening on the right includes the casing and white sill.",
+   "The front scan rises from about 0.3 ft at x \u221230, through 0.8 ft at \u221228 and 1.4 ft at \u221227 to 2 ft just past \u221226. The steps run into the porch between the posts. Set the landing behind the front of the roof."
   ],
   "unresolved": [
-   "The check flags three windows as an odd size. They are on the slanted right side of the front bay, seen almost edge on, and are drawn at a normal width.",
+   "The right cheek is strongly foreshortened. Small changes at the casing affect its width. The sash divisions are approximate.",
    "Side and rear walls are not in the photo. Their windows are guesses. The bay on the right side is known only from the footprint and laser; its walls are assumed to run full height.",
-   "A tree hides much of the front left. The second floor window there is partly seen and the left porch column is taken from a glimpse of its base."
+   "A tree hides much of the front left. The second floor window there is partly seen and the left porch column is taken from a glimpse of its base.",
+   "A tree hides most of the porch in the later City views. The concrete landing and low thresholds are approximate. No rear exit is visible from Acorn.",
+   "The porch insets, letterbox and dark lamp are visible in the archive. Fitting depths and handle positions are estimated. Omitted lettering, screen reflections and small bends in the fittings."
   ],
   "corners": {
    "A.fl": [
@@ -318,7 +334,7 @@
     "material": "wood",
     "roof": "roof",
     "type": "mass",
-    "name": "bay 1",
+    "name": "street bay",
     "area": [
      [
       -22.0,
@@ -730,7 +746,7 @@
     "type": "block",
     "name": "porch floor",
     "area": [
-     -26.4,
+     -25.1,
      -22.4,
      2.3,
      12.0
@@ -762,11 +778,11 @@
     "name": "porch columns",
     "at": [
      [
-      -25.8,
+      -24.86,
       2.7
      ],
      [
-      -25.8,
+      -24.86,
       11.6
      ]
     ],
@@ -783,15 +799,486 @@
     "type": "steps",
     "name": "porch steps",
     "wall": "front",
-    "at": -26.4,
+    "at": -25.1,
     "z": 3.0,
     "span": [
      2.8,
      11.6
     ],
     "count": 5,
-    "run": 0.9,
+    "run": 0.91,
     "material": "concrete",
+    "from": "photo",
+    "to": 0.26
+   },
+   {
+    "type": "window",
+    "wall": "front",
+    "name": "left cheek window 1",
+    "px": [
+     "photo-0",
+     806,
+     252,
+     873,
+     396
+    ],
+    "turn": [
+     -24.05,
+     0.35,
+     -45.881404
+    ],
+    "measure_turn": true,
+    "at": 0,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "wall": "front",
+    "name": "left cheek window 2",
+    "px": [
+     "photo-0",
+     816,
+     514,
+     887,
+     684
+    ],
+    "turn": [
+     -24.05,
+     0.35,
+     -45.881404
+    ],
+    "measure_turn": true,
+    "at": 0,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "wall": "front",
+    "name": "left cheek window 3",
+    "px": [
+     "photo-0",
+     827,
+     830,
+     911,
+     1044
+    ],
+    "turn": [
+     -24.05,
+     0.35,
+     -45.881404
+    ],
+    "measure_turn": true,
+    "at": 0,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "wall": "front",
+    "name": "right cheek window 1",
+    "px": [
+     "photo-0",
+     1109,
+     246,
+     1157,
+     406
+    ],
+    "turn": [
+     -24.1,
+     -9.675,
+     42.847037
+    ],
+    "measure_turn": true,
+    "at": 0,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "wall": "front",
+    "name": "right cheek window 2",
+    "px": [
+     "photo-0",
+     1146,
+     508,
+     1199,
+     692
+    ],
+    "turn": [
+     -24.1,
+     -9.675,
+     42.847037
+    ],
+    "measure_turn": true,
+    "at": 0,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "wall": "front",
+    "name": "right cheek window 3",
+    "px": [
+     "photo-0",
+     1184,
+     806,
+     1248,
+     1031
+    ],
+    "turn": [
+     -24.1,
+     -9.675,
+     42.847037
+    ],
+    "measure_turn": true,
+    "at": 0,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 1",
+    "wall": "front",
+    "at": -22.4,
+    "px": [
+     "photo-0",
+     494,
+     865,
+     595,
+     1124
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 2",
+    "wall": "front",
+    "at": -22.4,
+    "px": [
+     "photo-0",
+     670,
+     868,
+     769,
+     1118
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "name": "left threshold",
+    "type": "block",
+    "area": [
+     -22.95,
+     -22.33,
+     7.44,
+     10.6
+    ],
+    "z": [
+     2.96,
+     3.26
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "name": "right threshold",
+    "type": "block",
+    "area": [
+     -22.95,
+     -22.33,
+     2.78,
+     5.77
+    ],
+    "z": [
+     2.96,
+     3.53
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "name": "corner bead 1",
+    "type": "block",
+    "area": [
+     -25.82,
+     -25.52,
+     -8.1,
+     -7.8
+    ],
+    "z": [
+     2.65,
+     30.74
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "corner bead 2",
+    "type": "block",
+    "area": [
+     -25.82,
+     -25.52,
+     -1.4,
+     -1.1
+    ],
+    "z": [
+     2.65,
+     30.74
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "corner bead 3",
+    "type": "block",
+    "area": [
+     -22.62,
+     -22.32,
+     -11.55,
+     -11.25
+    ],
+    "z": [
+     2.65,
+     30.74
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "corner bead 4",
+    "type": "block",
+    "area": [
+     -22.52,
+     -22.22,
+     1.8,
+     2.1
+    ],
+    "z": [
+     2.65,
+     30.74
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "porch panel",
+    "type": "block",
+    "area": [
+     -22.47,
+     -22.38,
+     5.99,
+     7.17
+    ],
+    "z": [
+     3.44,
+     9.99
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "porch inset 1",
+    "type": "block",
+    "area": [
+     -22.51,
+     -22.45,
+     6.11,
+     7.05
+    ],
+    "z": [
+     4.03,
+     5.3500000000000005
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "name": "porch inset 2",
+    "type": "block",
+    "area": [
+     -22.51,
+     -22.45,
+     6.11,
+     7.05
+    ],
+    "z": [
+     6.47,
+     7.01
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "name": "porch inset 3",
+    "type": "block",
+    "area": [
+     -22.51,
+     -22.45,
+     6.11,
+     7.05
+    ],
+    "z": [
+     9.04,
+     9.579999999999998
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "name": "letterbox",
+    "type": "block",
+    "area": [
+     -22.77,
+     -22.42,
+     6.2,
+     6.99
+    ],
+    "z": [
+     5.62,
+     7.02
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "letterbox lip",
+    "type": "block",
+    "area": [
+     -22.81,
+     -22.72,
+     6.16,
+     7.03
+    ],
+    "z": [
+     6.78,
+     6.89
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "bell plate",
+    "type": "block",
+    "area": [
+     -22.58,
+     -22.41,
+     6.22,
+     6.96
+    ],
+    "z": [
+     7.09,
+     7.48
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "name": "lamp back",
+    "type": "block",
+    "area": [
+     -22.74,
+     -22.41,
+     6.35,
+     6.9
+    ],
+    "z": [
+     9.07,
+     9.81
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "lamp pane",
+    "type": "block",
+    "area": [
+     -22.77,
+     -22.68,
+     6.44,
+     6.81
+    ],
+    "z": [
+     9.17,
+     9.63
+    ],
+    "material": "light",
+    "from": "photo"
+   },
+   {
+    "name": "lamp cap",
+    "type": "block",
+    "area": [
+     -22.87,
+     -22.43,
+     6.28,
+     6.95
+    ],
+    "z": [
+     9.72,
+     9.9
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "right door shoe",
+    "type": "block",
+    "area": [
+     -22.62,
+     -22.15,
+     3.08,
+     5.61
+    ],
+    "z": [
+     3.47,
+     3.91
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "name": "storm handle",
+    "type": "block",
+    "area": [
+     -22.64,
+     -22.12,
+     5.38,
+     5.47
+    ],
+    "z": [
+     6.54,
+     7.15
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "left door shoe",
+    "type": "block",
+    "area": [
+     -22.35,
+     -22.16,
+     7.61,
+     10.44
+    ],
+    "z": [
+     3.19,
+     3.5
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "name": "left grip",
+    "type": "block",
+    "area": [
+     -22.41,
+     -22.1,
+     7.64,
+     7.75
+    ],
+    "z": [
+     6.41,
+     6.96
+    ],
+    "material": "iron",
     "from": "photo"
    }
   ],
@@ -799,8 +1286,12 @@
    "wood": "#d9a77f",
    "trim": "#eceae6",
    "frame": "#e6e6e4",
-   "door": "#43191a",
-   "roof": "#8d8d8b"
+   "door": "#693234",
+   "roof": "#8d8d8b",
+   "panel": "#ccad98",
+   "iron": "#353833",
+   "light": "#d8cfad",
+   "brass": "#9a835a"
   },
   "openings": [
    {
@@ -819,24 +1310,10 @@
       692
      ]
     ],
-    "door": [
-     [
-      496,
-      868,
-      593,
-      1115
-     ],
-     [
-      672,
-      868,
-      763,
-      1103
-     ]
-    ],
     "glass_from": 0.1
    },
    {
-    "on": "front bay 1",
+    "on": "front street bay",
     "px": [
      [
       939,
@@ -855,49 +1332,13 @@
       806,
       1138,
       1041
-     ],
-     [
-      806,
-      252,
-      873,
-      396
-     ],
-     [
-      816,
-      514,
-      887,
-      684
-     ],
-     [
-      827,
-      830,
-      911,
-      1044
-     ],
-     [
-      1109,
-      246,
-      1157,
-      406
-     ],
-     [
-      1147,
-      508,
-      1196,
-      689
-     ],
-     [
-      1184,
-      806,
-      1248,
-      1031
      ]
     ],
     "door": []
    }
   ],
   "windows": {
-   "front bay 1 window 3": {
+   "front street bay window 3": {
     "grid": [
      2,
      1
@@ -906,7 +1347,7 @@
   },
   "paint": [
    {
-    "on": "bay 1",
+    "on": "street bay",
     "z": [
      -5,
      2.6
@@ -937,7 +1378,7 @@
    "right bay 2",
    "left bay 2",
    "back bay 2",
-   "right bay 1"
+   "right street bay"
   ],
   "fill": true
  }

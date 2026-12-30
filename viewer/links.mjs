@@ -71,15 +71,16 @@ export function linkedBuilding(modes, byRow, lot) {
 }
 
 // A missing layer parameter means its default. Cars and riders can also
-// carry a simulation time instead of a simple on/off flag.
-const defaultLayers = new Set(["stops", "cars", "riders", "trains", "buses", "bikes", "art"]);
+// carry a simulation time instead of a simple on/off flag. Live feeds
+// (trains, buses, bikes) stay off until asked for, so Walk opens without them.
+const defaultLayers = new Set(["stops", "cars", "riders", "art"]);
 export function layerValue(params, name) {
   return params.get(name) ?? (defaultLayers.has(name) ? "1" : "0");
 }
 
 export function setLayer(params, name, value) {
-  if (value === layerValue(params, name)) return;
-  params.set(name, value);
+  if (value === (defaultLayers.has(name) ? "1" : "0")) params.delete(name);
+  else params.set(name, value);
 }
 
 // Use the same defaults on first load and when returning to an earlier street.

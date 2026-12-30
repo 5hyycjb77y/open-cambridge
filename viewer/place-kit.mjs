@@ -84,7 +84,7 @@ export function postAndRail(b, line, ground, { gap = 8, post, rail, heights, siz
   }
 }
 
-function canvasOf(w, h, paint) {
+export function canvasOf(w, h, paint) {
   if (typeof document === "undefined") return null;
   const canvas = document.createElement("canvas");
   canvas.width = w;

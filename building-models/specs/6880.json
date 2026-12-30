@@ -14,7 +14,7 @@
   "x_axis_deg": 170.1614734324026,
   "z0_navd88_ft": 10.662708333333333
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,11 +70,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "commit": "3bc851c6b5933a8a097c09dabeaf9ad8870987be",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-29",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -99,6 +99,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -128,33 +134,39 @@
   },
   "parts_by_source": {
    "laser": 17,
-   "photo": 94,
-   "guess": 63
+   "photo": 99,
+   "guess": 72
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "0 openings off the wall, 2 an odd size"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    -1.494998773763366,
-    2.331383882492896,
-    -3.0325007364022634,
-    -54.726899938828275,
-    18.480126848958026,
-    4.676025424038736,
-    1292.2947999889702
+    0.7922622256323415,
+    -1.2356219929817012,
+    1.6069006097247076,
+    -54.7298253631998,
+    18.483837160038455,
+    4.682514028516923,
+    1292.2932449769596
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 6.399857953984355,
-   "renamed": {}
+   "median_px": 6.410976458075512,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.7,
+    "outline_after": 0.716,
+    "wire_before": 0.638,
+    "wire_after": 0.649
+   }
   }
  },
  "spec": {
@@ -163,16 +175,15 @@
    "Match: photo 3673 shows a detached three-story flat-roofed house whose doors carry the numbers 395 and 397. The City address list gives those two numbers to this building (391-5) and 395 1/2 and 397 1/2 to the house behind it (391-4, row 6889). The laser and City outline have the same bay right of center, door hood at the left, raised side roof edges at 32 ft and driveway on the left.",
    "The windows on the left wall were placed with the solved camera from their edges, which the photo shows at a steep angle. The mailbox bank on that wall also shows in the photo of 389-391 Columbia St.",
    "The photo is undated. It was on the City server by May 2019.",
-   "The windows on the left slanted side of the bay show in the photo. They are drawn at the heights of the front windows of the bay, which their sight lines support within about 0.3 ft; their width is a guess."
+   "The three narrow sashes on the visible side of the bay now use the angled face, rotated along the City wall. The photograph shows the white frames above the brick-colored base. The upper two are partly obscured by branches.",
+   "The red doors each show four short panes above the dark panel and a brass kick plate. Three divisions sit in each light above. The narrow black handrails turn down near the lower treads. Thickness and offsets are estimates."
   ],
   "unresolved": [
    "The right wall and the back are not in the photo. Their windows are guesses.",
    "The right slanted side of the bay faces away from the camera. Its windows are repeated from the bay and are guesses.",
    "Windows on the left wall are set in feet, good to about one foot. The rearmost ones on the second and third floors are the least certain, and the count could be one more or less.",
-   "The rooftop box at the back is in the laser only. The black pipe handrails and the chain-link fence are left out.",
-   "The gate fails on the two transom windows over the doors as an odd size. They really are about 1 ft tall in the photo, and only nine openings are read from photo boxes, so two are enough to fail it.",
-   "Windows on some slanted bay sides are seen in the photo, but the kit measured their heights up to about 1.5 ft off there. They are drawn at the heights of the front windows of the same bay instead, which the sight lines through the photo agree with to within about 1 ft. Their width is a guess.",
-   "Windows on some slanted bay sides are seen in the photo, but the kit measured their heights up to about 1.5 ft off there. They are drawn at the heights of the front windows of the same bay instead, which the sight lines through the photo agree with to within about 1 ft. Their width is a guess."
+   "The rooftop box at the back is in the laser only. The low pipe rails and door fittings are simplified. Fence geometry is separate.",
+   "Two transoms are shallow three-pane lights over the doors, each a little over a foot high. Retain those proportions. The muntins and angled window trim are approximate."
   ],
   "corners": {
    "A.fl": [
@@ -386,7 +397,7 @@
    },
    {
     "type": "mass",
-    "name": "bay 1",
+    "name": "street bay 1",
     "area": [
      [
       -19.15,
@@ -1058,6 +1069,356 @@
     "base": 29,
     "note": "inner slope of the raised roof edge, from laser returns",
     "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 left sash 1",
+    "px": [
+     "photo-0",
+     922,
+     256,
+     990,
+     419
+    ],
+    "turn": [
+     -21.075,
+     -1.075,
+     -52.275005
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 left sash 2",
+    "px": [
+     "photo-0",
+     944,
+     507,
+     1015,
+     692
+    ],
+    "turn": [
+     -21.075,
+     -1.075,
+     -52.275005
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 left sash 3",
+    "px": [
+     "photo-0",
+     970,
+     820,
+     1040,
+     1020
+    ],
+    "turn": [
+     -21.075,
+     -1.075,
+     -52.275005
+    ],
+    "at": 0,
+    "measure_turn": true,
+    "wall": "front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 hidden right sash 1",
+    "box": [
+     -1.15,
+     1.15,
+     3.45,
+     9.05
+    ],
+    "turn": [
+     -21.075,
+     -7.775,
+     56.5601308
+    ],
+    "at": 0,
+    "wall": "front",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 hidden right sash 2",
+    "box": [
+     -1.15,
+     1.15,
+     13.0,
+     18.9
+    ],
+    "turn": [
+     -21.075,
+     -7.775,
+     56.5601308
+    ],
+    "at": 0,
+    "wall": "front",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "street bay 1 hidden right sash 3",
+    "box": [
+     -1.15,
+     1.15,
+     22.1,
+     27.95
+    ],
+    "turn": [
+     -21.075,
+     -7.775,
+     56.5601308
+    ],
+    "at": 0,
+    "wall": "front",
+    "from": "guess"
+   },
+   {
+    "name": "kick plate 395",
+    "type": "block",
+    "area": [
+     -19.61,
+     -19.52,
+     9.94,
+     12.55
+    ],
+    "z": [
+     1.84,
+     2.33
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "name": "upper door strip 395 0",
+    "type": "block",
+    "area": [
+     -19.6,
+     -19.49,
+     10.7845,
+     10.8605
+    ],
+    "z": [
+     7.4,
+     8.11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "upper door strip 395 1",
+    "type": "block",
+    "area": [
+     -19.6,
+     -19.49,
+     11.206999999999999,
+     11.283
+    ],
+    "z": [
+     7.4,
+     8.11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "upper door strip 395 2",
+    "type": "block",
+    "area": [
+     -19.6,
+     -19.49,
+     11.6295,
+     11.7055
+    ],
+    "z": [
+     7.4,
+     8.11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "kick plate 397",
+    "type": "block",
+    "area": [
+     -19.61,
+     -19.52,
+     5.6,
+     8.15
+    ],
+    "z": [
+     1.84,
+     2.33
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "name": "upper door strip 397 0",
+    "type": "block",
+    "area": [
+     -19.6,
+     -19.49,
+     6.4295,
+     6.5055000000000005
+    ],
+    "z": [
+     7.4,
+     8.11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "upper door strip 397 1",
+    "type": "block",
+    "area": [
+     -19.6,
+     -19.49,
+     6.837,
+     6.913
+    ],
+    "z": [
+     7.4,
+     8.11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "upper door strip 397 2",
+    "type": "block",
+    "area": [
+     -19.6,
+     -19.49,
+     7.2444999999999995,
+     7.3205
+    ],
+    "z": [
+     7.4,
+     8.11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "name": "left pipe top",
+    "type": "block",
+    "area": [
+     -20.214,
+     -20.086,
+     13.276,
+     13.404
+    ],
+    "z": [
+     1.43,
+     4.82
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "left pipe foot",
+    "type": "block",
+    "area": [
+     -23.784,
+     -23.656,
+     13.276,
+     13.404
+    ],
+    "z": [
+     0.28,
+     3.57
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "left grip",
+    "area": [
+     -23.76,
+     -20.08,
+     13.267,
+     13.413
+    ],
+    "top": {
+     "planes": [
+      [
+       0.35,
+       0,
+       11.86
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "right pipe top",
+    "type": "block",
+    "area": [
+     -20.214,
+     -20.086,
+     4.4559999999999995,
+     4.584
+    ],
+    "z": [
+     1.43,
+     4.82
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "name": "right pipe foot",
+    "type": "block",
+    "area": [
+     -23.784,
+     -23.656,
+     4.4559999999999995,
+     4.584
+    ],
+    "z": [
+     0.28,
+     3.57
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "right grip",
+    "area": [
+     -23.76,
+     -20.08,
+     4.446999999999999,
+     4.593
+    ],
+    "top": {
+     "planes": [
+      [
+       0.35,
+       0,
+       11.86
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "iron",
+    "from": "photo"
    }
   ],
   "colors": {
@@ -1070,7 +1431,9 @@
    "brick": "#4a2522",
    "sill": "#54646c",
    "slate": "#8b8a88",
-   "metal": "#a9abad"
+   "metal": "#a9abad",
+   "brass": "#b18d54",
+   "iron": "#2f3337"
   },
   "openings": [
    {
@@ -1093,7 +1456,7 @@
     "door": []
    },
    {
-    "on": "front bay 1",
+    "on": "front street bay 1",
     "px": [
      [
       1009,
@@ -1115,11 +1478,6 @@
      ]
     ],
     "door": []
-   },
-   {
-    "on": "front bay 1",
-    "px": [],
-    "door": []
    }
   ],
   "paint": [
@@ -1132,7 +1490,7 @@
     "color": "#4a2522"
    },
    {
-    "on": "bay 1",
+    "on": "street bay 1",
     "z": [
      -5,
      0.7

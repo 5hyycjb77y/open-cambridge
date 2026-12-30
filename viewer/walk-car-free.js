@@ -4,14 +4,8 @@
 import * as T from "three";
 import { Batch, curb } from "./ground.js";
 import { createActor, poseActor } from "./vehicles.js";
-import { CENTER } from "./car-free.js";
+export { nearSquare, visiblePlaza } from "./car-free.js";
 
-export const nearSquare = (x, y, feet = 1000) => Math.hypot(x - CENTER[0], y - CENTER[1]) < feet;
-// Keep the selected scenario for the return to Illustrated. Geometry shows
-// only the existing streets regardless of the selection or shared link.
-export function visiblePlaza(square, plain, x, y) {
-  return !plain && square && nearSquare(x, y, 1700) ? square : null;
-}
 const HEIGHT = 0.4, POST_FT = 6, STEP = 26, CLEAR_EDGE = 7, FIRE_LANE = 10, GATE_FT = 34, LANE_EDGE = 6;
 
 function edges(paving) {

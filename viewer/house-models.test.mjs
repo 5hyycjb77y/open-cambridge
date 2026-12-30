@@ -103,6 +103,35 @@ test("Extra wall finishes split the triangles of a building in order", () => {
   }
 });
 
+test("Shared lot cards identify the dwelling and distinguish the parcel photos from its sources", () => {
+  for (const [row, id, address] of [[368, "578-22", "56½ Howard Street"],
+    [5153, "515-25", "529 Franklin Street"], [3924, "710-14", "147 Hamilton Street"],
+    [4162, "693-4", "64 Prince Street"], [4439, "660-14", "14½ Cottage Street"]]) {
+    for (const measured of [false, true]) {
+      const note = modelNote([id, , , , row], measured);
+      assert.ok(note.startsWith(address));
+      assert.equal(note.includes("rear house"), row !== 4162);
+      assert.match(note, /parcel photos show a different building/);
+      assert.doesNotMatch(note, /photo measurements/);
+      assert.equal(note.includes("95 scan points"), row === 3924);
+      assert.equal(note.includes("estimates the openings"), !measured);
+      assert.equal(modelNote(["wrong", , , , row], measured), "");
+    }
+  }
+});
+
+test("37-A Hubbard explains the later roof and keeps both comparisons with the older scan", () => {
+  const house = ["107-20", , "BLDG", , 2542];
+  for (const measured of [true, false]) {
+    const note = modelNote(house, measured);
+    assert.match(note, /^37-A Hubbard Avenue is behind 37\. Check the roof\./);
+    assert.match(note, /2022 photos.*2023 and 2026 aerials.*2021 scan/);
+    assert.match(note, /2\.08 feet across 557.*1\.97 feet for the 190/);
+    assert.equal(note.includes("estimates the openings"), !measured);
+    assert.equal(modelNote(["107-30", , "BLDG", , 2542], measured), "");
+  }
+});
+
 test("An uncertain roof stays flagged even when a shape is available", () => {
   for (const [row, [id]] of Object.entries(index.rows)) {
     const b = [id, , , , +row], note = modelNote(b);

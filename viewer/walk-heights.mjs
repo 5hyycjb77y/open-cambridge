@@ -2,7 +2,7 @@ import { isAvenueStudy } from "./avenue.mjs";
 import { illustrationHeight, studyFor } from "./avenue-catalog.mjs";
 import { districtHeight, districtStudy } from "./districts.mjs";
 import { squareBuilding, specHeight } from "./harvard-square-data.mjs";
-import { courtWingHeight } from "./memorial-layer.mjs";
+import { courtWingHeight } from "./memorial-bounds.mjs";
 
 // A parcel height can describe a tower on another wing. Use the same
 // illustrated roof for the distant city and the block behind the walker.

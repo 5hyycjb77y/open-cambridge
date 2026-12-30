@@ -48,7 +48,7 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
   for (const key of ["solid", "boards", "shingle", "brick"]) {
     const mat = source[key].mat.clone();
     mat.userData.shared = true;
-    mats[key] = { ...source[key], mat: shadeArchitecture(mat) };
+    mats[key] = { ...source[key], mat: shadeArchitecture(mat, "wall", key === "shingle" ? "flat" : "") };
     if (key === "shingle") roofFinish(mat);
   }
 

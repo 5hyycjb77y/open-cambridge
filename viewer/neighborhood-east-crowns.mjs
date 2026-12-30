@@ -1,13 +1,39 @@
 // The ordinary eight-way reaches on these tight lots can
 // grow branches through these walls and the railings of the open balconies.
 // Check the inventory position, diameter, growth seed, species, size and
-// original crowding limits. The last column gives the new horizontal caps
+// original crowding limits. After those come the new horizontal caps
 // in half feet, counterclockwise from east. Keep the eight shade heights.
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
+import { mason } from "./neighborhood-east-mason.mjs";
+import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
+import { brookline } from "./neighborhood-east-brookline.mjs";
+import { perryPath } from "./neighborhood-east-perry-path.mjs";
+import { pearlYard } from "./neighborhood-east-pearl-yard.mjs";
+import { riceGable } from "./neighborhood-east-rice-gable.mjs";
+import { elmGable } from "./neighborhood-east-elm-gable.mjs";
+import { putnamCourt } from "./neighborhood-east-putnam.mjs";
+import { prince } from "./neighborhood-east-prince.mjs";
+import { hamiltonGable } from "./neighborhood-east-hamilton-gable.mjs";
+import { otisDormers } from "./neighborhood-east-otis-dormers.mjs";
+import { lopezBays } from "./neighborhood-east-lopez-bays.mjs";
+import { rollins } from "./neighborhood-east-rollins.mjs";
+import { sodenCourt } from "./neighborhood-east-soden-court.mjs";
+import { websterCorner } from "./neighborhood-east-webster-corner.mjs";
+import { prospect } from "./neighborhood-east-prospect.mjs";
+import { tremont } from "./neighborhood-east-tremont.mjs";
+import { courtside } from "./neighborhood-east-courtside.mjs";
+import { hamilton } from "./neighborhood-east-hamilton.mjs";
+import { brickworks } from "./neighborhood-east-brickworks.mjs";
+import { rindge } from "./neighborhood-east-rindge.mjs";
+import { place } from "./neighborhood-east-place.mjs";
 import { pilgrim } from "./neighborhood-east-pilgrim.mjs";
 import { fairmont } from "./neighborhood-east-fairmont.mjs";
+import { mansard } from "./neighborhood-east-mansard.mjs";
+import { carriage } from "./neighborhood-east-perry.mjs";
 import { franklin } from "./neighborhood-east-franklin.mjs";
+import { elm } from "./neighborhood-east-elm.mjs";
+import { antrim } from "./neighborhood-east-antrim.mjs";
 
 const fits = new Map([
   // The east rooms, front decks and rear corner of 41 Pilgrim.
@@ -35,6 +61,27 @@ const fits = new Map([
     "98,29,18", "18,17,18,18,18,18,18,18,0,23,23,0,0,0,0,0", [18, 17, 18, 18, 9, 18, 18, 18]]],
   // The yard estimates have no species or neighbor limits. Keep their
   // measured heights, origins and seeds. Restrict just the illustration.
+  // 312 Rindge. The two tall rear crowns spread over the roof. In
+  // front the compact garden trees leave the two walks and metal hood clear.
+  [40755, [2811, "-66817,52128,5.8", -40756, "",
+    "58,16,9,24,15,19,25,27,15,20,30,20,16,10,12,14,13", undefined, [11, 11, 11, 13, 14, 13, 13, 13]]],
+  [40756, [2811, "-66505,52130,3.8", -40757, "",
+    "38,17,4,10,13,13,8,11,12,14,7,20,18,17,16,15,13", undefined, [10, 12, 8, 7, 8, 11, 13, 7]]],
+  [40760, [2811, "-67064,52353,5.4", -40761, "",
+    "54,19,5,18,15,15,21,12,15,19,19,20,18,17,16,15,13", undefined, [7, 7, 8, 11, 12, 11, 10, 8]]],
+  [40761, [2811, "-66546,52389,18.9", -40762, "",
+    "189,51,9,35,51,32,28,30,45,35,34,20,13,12,16,16,14", undefined, [35, 51, 32, 28, 30, 45, 35, 34], undefined, 22]],
+  [40763, [2811, "-66821,52646,27.1", -40764, "",
+    "271,61,11,61,66,83,35,37,57,53,48,19,16,20,17,15,11", undefined, [61, 66, 83, 35, 37, 57, 53, 48], undefined, 21]],
+  [40764, [2811, "-67332,52657,4.1", -40765, "",
+    "41,15,8,17,13,9,16,16,10,13,16,20,15,0,0,0,0", undefined, [8, 7, 7, 10, 11, 10, 11, 10]]],
+  // At 310 Rindge the 2021 returns reach well over the roof. Raise
+  // the low sprays in the drawing instead of cutting off both crowns.
+  // The last value sets the local crown base, in feet above each root.
+  [40770, [2823, "-67246,53034,20.3", -40771, "",
+    "203,58,8,41,41,25,24,50,45,30,22,20,20,16,16,13,14", undefined, [41, 41, 25, 24, 50, 45, 30, 22], undefined, 22]],
+  [40771, [2823, "-67317,53443,24.5", -40772, "",
+    "245,55,8,52,54,59,61,44,55,60,56,20,14,14,16,14,12", undefined, [52, 54, 59, 61, 44, 50, 60, 56], undefined, 25.5]],
   // Fairmont's gable end and the corner beside the front steps.
   [51570, [4317, "5171,-59325,14.4", -51571, "",
     "144,48,11,34,25,10,8,34,9,17,30,20,18,19,18,16,16", undefined, [31.5, 15, 2, 1, 5, 9, 16, 30]]],
@@ -47,17 +94,201 @@ const fits = new Map([
     "99,33,8,15,20,25,31,16,11,31,31,20,18,17,16,15,13", undefined, [15, 8, 12, 30, 16, 11, 31, 31]]],
   [52824, [4878, "11749,-43803,12.3", -52825, "",
     "123,30,11,31,37,46,36,26,36,49,33,19,20,19,18,15,15", undefined, [31, 37, 46, 36, 26, 36, 42, 33]]],
+  // Broadway's rear terrace, canted bay and entrance tower.
+  [54811, [5452, "26242,-30576,21", -54812, "",
+    "210,47,17,54,50,53,52,53,50,52,53,15,19,20,19,18,16", undefined, [50, 19, 18, 22, 26, 50, 50, 50]]],
+  [54815, [5452, "25805,-30282,18.2", -54816, "",
+    "182,55,15,30,39,29,30,32,35,35,26,20,20,19,16,13,9", undefined, [17, 23, 29, 30, 32, 35, 35, 16]]],
+  [54819, [5452, "25958,-30012,19.7", -54820, "",
+    "197,63,18,28,34,31,32,29,32,31,28,20,19,18,17,15,12", undefined, [10, 34, 31, 32, 29, 32, 25, 8]]],
+  // The two ends of the west gable at Perry.
+  [53670, [4405, "15562,-57358,7.8", -53671, "",
+    "78,23,12,26,19,23,29,25,20,23,26,19,20,17,17,16,14", undefined, [16, 9, 19, 29, 25, 20, 23, 26]]],
+  [53673, [4405, "15681,-57061,7.5", -53674, "",
+    "75,32,8,17,16,16,12,17,17,14,11,0,13,20,19,18,0", undefined, [9, 16, 16, 12, 17, 17, 4, 3]]],
+  // The estimated maple canopy by the Prospect stair leans over
+  // the sidewalk. The second tree stands in the narrow north drive.
+  [9403, [5577, "31498,-28867,7.5", 13182, "Acer saccharum",
+    "75,26,14", undefined, [1, 8, 16, 16, 10, 15, 4, 1], [-2.54, 1.32, 11]]],
+  [55376, [5577, "32002,-28969,13.3", -55377, "",
+    "133,46,7,24,18,26,28,28,17,18,32,20,15,17,14,13,0", undefined, [21, 18, 26, 24, 19, 7, 8, 24]]],
+  // 17 Tremont. Keep the linden over the sidewalk clear of the
+  // porch. The supplemental canopy leans toward the street.
+  [760, [5536, "34263,-29656,9", 1030, "Tilia cordata",
+    "90,24,5,16,20,34,28,22,21,26,13,0,20,17,13,11,9", undefined, [16, 16, 25, 18, 12, 13, 24, 13]]],
+  [55554, [5536, "34084,-29796,9.5", -55555, "",
+    "95,30,8,26,26,26,21,21,27,22,21,20,18,17,16,15,13", undefined, [26, 23, 5, 12, 12, 20, 20, 21], [1.567, -1.657, 10]]],
+  // Court ends and the line of three dormers at 188 Prospect. Keep the
+  // tree positions and all survey heights. Lean three crowns outward.
+  [55369, [5600, "32219,-30232,7.6", -55370, "",
+    "76,24,6,25,12,13,32,26,14,15,32,20,18,17,16,15,13", undefined, [8,1,1,20,22,14,15,26], [-.959,-1.846,11]]],
+  [55370, [5600, "32879,-30037,42.5", -55371, "",
+    "425,81,11,90,76,92,70,81,96,74,77,20,15,16,14,13,12", undefined, [89,66,70,37,42,76,66,77]]],
+  [55371, [5600, "31905,-29980,10.9", -55372, "",
+    "109,27,8,38,27,26,50,35,24,32,47,20,15,14,12,13,15", undefined, [25,17,23,50,35,19,21,34]]],
+  [55378, [5600, "32697,-28721,18", -55379, "",
+    "180,38,10,40,72,62,23,32,72,51,22,20,18,17,16,15,13", undefined, [10,61,58,23,32,66,34,7], [-2.928,1.521,16]]],
+  [55561, [5600, "33156,-28758,17.9", -55562, "",
+    "179,58,8,33,29,24,29,36,23,27,33,20,14,11,11,13,15", undefined, [30,29,24,25,27,10,11,25], [.632,1.216,13]]],
+  // Mildred Hamilton Place. One compact crown in the return between
+  // the doors at 4 and 6. Two larger ones overhang the end at 18.
+  [51012, [4579, "2682,-53182,3.8", -51013, "",
+    "38,17,4,10,9,12,12,9,9,12,11,20,18,17,16,15,13", undefined, [2, 2, 2, 5, 7, 5, 7, 2]]],
+  [51014, [4579, "2126,-52453,14.7", -51015, "",
+    "147,37,6,38,42,38,36,41,35,40,37,20,13,15,15,13,8", undefined, [26, 30, 38, 36, 41, 35, 40, 31]]],
+  [51015, [4579, "2776,-51881,24.3", -51016, "",
+    "243,57,18,43,62,53,41,51,53,65,25,19,19,20,18,15,13", undefined, [43, 62, 53, 41, 29, 31, 43, 25]]],
+  // 4 Mason. Keep the low sprays out of the gable and away from
+  // the taller brick wall across the rear yard.
+  [47394, [1169, "-32055,-7428,17.5", -47395, "",
+    "175,67,17,23,18,9,33,33,13,16,27,20,18,17,16,15,13", undefined, [23, 9, 3, 18, 23, 13, 16, 19]]],
+  // The front step on Inman Place and the wraparound deck at the back.
+  // The last tuple leans the upper branches away from the gable.
+  [54484, [5654, "21540,-28672,12.9", -54485, "",
+    "129,38,8,42,20,22,33,32,29,23,29,20,20,14,13,12,8", undefined, [18, 12, 10, 18, 17, 19, 15, 19], [-0.9, -1.79, 11]]],
+  [54488, [5654, "21797,-28335,12.8", -54489, "",
+    "128,49,19,28,25,26,15,15,12,12,25,20,16,20,13,14,10", undefined, [28, 25, 26, 15, 13, 8, 9, 22], [1.91, 3.78, 20]]],
+  [54489, [5654, "21605,-28228,13.8", -54490, "",
+    "138,44,21,28,24,27,30,28,29,26,31,17,13,18,20,20,14", undefined, [28, 24, 27, 30, 28, 29, 16, 12]]],
+  // Keep the west deck and the wall beside it clear at Elm.
+  [55894, [5753, "39369,-27915,29.9", -55895, "",
+    "299,69,7,45,43,47,74,27,7,62,74,17,20,11,17,18,17", undefined, [30, 38, 47, 74, 27, 7, 62, 74]]],
+  // Only the three directions reaching the south gable of 14 Antrim.
+  [54493, [5903, "23550,-27046,25.7", -54494, "",
+    "257,66,15,50,43,48,42,51,45,43,44,19,7,20,20,18,14", undefined, [28, 13, 27, 42, 51, 45, 43, 44]]],
 ]);
 
+// One-sided clearances for the court trees. Each limit is a horizontal
+// unit normal toward a wall, the gap in feet and the height where the
+// branches can start to reach over it. Keep the open side of the tree.
+// For inventory trees, also check the seed, species and original
+// eight-way limits. The absence of those limits is part of the check.
+const clearances = new Map([
+  // The roof access box at Perry is higher than the main roof.
+  [53222, [4298, "14498,-59666,28.8", "288,72,35,53,44,55,48,41,51,50,52,20,19,18,16,16,18",
+    [[.6087, .7934, 16.01, 45.1]]]],
+  [53223, [4298, "14278,-59217,32.1", "321,72,9,71,51,70,55,58,67,58,52,18,20,20,18,18,16",
+    [[.7934, -.6087, 30.23, 44.9]]]],
+  // The first tree grazes the corner of the screened rear porch.
+  // The other two face one wall each.
+  [52088, [3860, "6643,-69720,23.4", "234,57,27,20,59,53,44,55,41,55,54,20,20,18,16,15,17",
+    [[.85809234, .51349541, 22.61, 34.5]]]],
+  [52089, [3860, "6868,-69706,17.2", "172,59,28,14,19,34,25,25,19,33,30,17,17,13,16,20,18",
+    [[.6254411, .78027138, 6.11, 34.5]]]],
+  [52090, [3860, "6996,-69345,13.2", "132,38,12,43,42,16,17,38,44,10,7,20,18,9,13,9,7",
+    [[.78027138, -.6254411, 3.433, 34.5]]]],
+  // Rear corners of 321 Elm. Fit the side facing the parapet.
+  [56207, [993, "44847,-14353,16.6", "166,47,10,39,38,28,38,21,37,30,33,0,18,20,18,15,16",
+    [[.84162542,.54006171,15.43,30.77]]]],
+  [56483, [993, "45004,-14026,16.3", "163,46,7,37,40,32,33,34,44,34,29,9,0,5,20,16,13",
+    [[.48654293,-.87365667,9.41,28.76]]]],
+  // A low branch reaches the right eave of 41 Rice.
+  [45175, [3049, "-47511,61686,21.8", "218,50,8,50,66,40,39,62,59,55,33,20,18,19,17,15,9",
+    [[-.75587086,-.65472074,26.88,18.42]]]],
+  // The tree in the court reaches past both faces of the corner
+  // glazing. Limit only the diagonal toward that corner.
+  [54024, [4172, "20214,-61757,7.6", "76,28,8,20,13,15,23,14,16,19,23,20,13,11,0,0,0",
+    [[-.88943028, -.45707088, 3.88, 29]]]],
+  // Only the two crowns reaching Putnam's west eave and back screens.
+  [52079, [3778, "8735,-71621,28.6", "286,70,21,47,54,53,37,45,66,48,38,20,19,18,16,16,13",
+    [[.7694677, -.6386857, 16.64, 30]]]],
+  [52686, [3778, "9391,-71542,27.5", "275,66,25,49,52,47,53,48,51,50,49,18,18,20,18,17,12",
+    [[-.6386857, -.7694677, 12.465, 26.8]]]],
+  // Hamilton's front corner, long porch, court canopy and blank return.
+  [12108, [3870, "13746,-69494,26.4", "264,43,10,59,37,49,45,38,30,47,64,20,9,16,15,14,11",
+    [[0.99684596, 0.07936071, 16.53, 25.4]], 17022, "Quercus palustris", "59,37,49,45,38,29,47,64,0,0,0,0,64,64,0,0"]],
+  [53168, [3870, "14338,-69638,23.8", "238,62,7,53,30,45,49,47,50,49,43,15,13,20,17,18,14",
+    [[-0.78301831, 0.62199866, 15.08, 14.189], [-0.78301831, 0.62199866, 21.58, 24.35]]]],
+  [53171, [3870, "14524,-69228,33.8", "338,69,7,67,50,61,87,63,53,71,82,20,17,14,15,14,8",
+    [[-0.78301831, 0.62199866, 7.02, 13.30], [-0.78301831, 0.62199866, 14.49, 22.626], [-0.9139185, -0.40589774, 23.089, 30.151]]]],
+  [53172, [3870, "14045,-69224,10.9", "109,33,7,20,29,33,26,22,39,23,17,10,12,20,8,8,8",
+    [[0.78301831, -0.62199866, 5.68, 22.145]]]],
+  // Clear the low porch before the higher street wall on Otis.
+  [1482, [5764, "84953,-27379,16.1", "161,32,12,43,55,63,68,29,16,13,43,20,10,13,10,12,9",
+    [[-0.17389087, -0.98476493, 7.619, 14.31], [-0.17389087, -0.98476493, 12.51, 34.75]], 2018, "Styphnolobium japonicum", "43,55,63,68,29,16,13,43,0,0,0,28,28,0,0,0"]],
+  // Lopez bay and opposite corner of the passage.
+  [3340, [4340, "19053,-59039,25", "250,43,19,21,12,18,39,39,38,35,32,20,20,19,19,16,10",
+    [[0.623769, 0.78160875, 10.29, 36.112]], 4597, "Fraxinus americana"]],
+  [54044, [4340, "20011,-58885,12.9", "129,36,8,49,17,22,45,32,32,17,31,20,15,15,14,11,10",
+    [[-0.78160875, 0.623769, 22.197, 36.12]]]],
+  // Room for the back return at 212–214 Erie, then the bay cornice.
+  [52126, [4078, "8553,-64106,41.7", "417,77,12,86,60,74,110,85,59,99,99,20,19,17,15,14,12",
+    [[.79333963, -.60877929, 20.32, 39]]]],
+  // The low sprays reach across the yard to the opposite Erie wall.
+  [52727, [4078, "9423,-64683,25.4", "254,54,6,67,47,59,77,55,41,34,79,20,18,14,12,13,11",
+    [[-.7929094, .60933954, 35.68, 38.32]]]],
+  [52733, [4078, "9496,-63996,12", "120,35,9,14,34,35,33,34,29,18,10,20,18,17,16,15,13",
+    [[-.60877929, -.79333963, 9.8, 12.1], [-.60877929, -.79333963, 12.15, 39]]]],
+  // Low screen between the sliders, then the roof behind it.
+  [51534, [4089, "4277,-64425,23.8", "238,61,8,50,34,58,45,39,45,50,46,20,19,16,17,14,13",
+    [[.62499134, .78063168, 13.28, 7.3], [.62499134, .78063168, 18.54, 26]]]],
+  // The low branches turn the corner beside the first stair. Keep the
+  // high end of the wide street-distance leaf clear of the gutter too.
+  [51536, [4089, "4639,-64081,25.6", "256,63,11,50,41,45,73,36,42,54,46,20,9,7,7,9,9",
+    [[-.86465042, -.50237401, 2.24, 9], [-.62499134, -.78063168, 2.01, 24]]]],
+  // The corner honey locust overhangs the roof at Webster. Keep its
+  // lower sprays off the angled return below the surveyed canopy.
+  [11531, [5693, "50855,-28124,16.2", "162,31,6,34,37,29,30,26,31,35,31,16,6,15,20,18,15",
+    [[-.92324488, .38421203, 4.33, 14.5]], 16186, "Gleditsia triacanthos"]],
+  // The tall crowns extend above both ends of the Soden eaves. Leave
+  // the upper canopy alone where it clears the roof and the stack.
+  [52830, [4917, "9462,-43173,28.2", "282,64,13,37,83,53,49,51,61,70,42,20,12,12,13,12,8",
+    [[-.102604, .994722, 18.53, 35.91]]]],
+  [52832, [4917, "9034,-43138,19.7", "197,54,8,40,35,30,40,46,24,32,49,20,20,19,19,14,15",
+    [[-.102604, .994722, 10.66, 35.91]]]],
+  // The peach is behind the last pair of Rollins balconies. Two
+  // yard trees just graze the low end roof and the outer deck post.
+  [28369, [4316, "21058,-58808,12", "120,14,6,25,26,28,31,47,47,20,47,20,10,9,7,7,6",
+    [[-.62688891, -.77910865, 15.24, 22.68]], 39712, "Prunus persica"]],
+  [54041, [4316, "20531,-59208,5.4", "54,17,9,19,27,23,11,12,27,22,15,18,19,20,20,19,18",
+    [[.90857484, .41772211, 9.12, 28.63]]]],
+  [54045, [4316, "20894,-58788,7.8", "78,26,7,22,25,22,17,19,23,22,19,20,18,17,16,15,13",
+    [[-.12004168, -.99276885, 9.14, 22.63]]]],
+]);
+
+function besideWall([row, position, size, facade, seed, species = "", near], i, point, shape, buildings, terrainEnabled) {
+  if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
+      shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
+  const b = buildings?.get(row);
+  const study = riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
+  const variant = riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
+    perryPath[row] ? "perry-path" : pearlYard[row] ? "pearl-yard" :
+    putnamCourt[row] ? "putnam-bay" :
+    rollins[row] ? "rollins-court" :
+    sodenCourt[row] ? "soden-court" :
+    websterCorner[row] ? "webster-corner" :
+    prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
+    brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
+  return { ...shape, facade, variant };
+}
+
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
+  const clearance = clearances.get(i);
+  if (i === 52727 && shape?.facade) {
+    // Only combine the opposite Erie wall with the single known limit
+    // from 199 Hamilton (4041, 697-14, photo pack 671586fb2e50).
+    const { facade, ...stock } = shape;
+    if (!Array.isArray(facade) || facade.length !== 1 || !Array.isArray(facade[0]) ||
+        facade[0].length !== 4 || ![-.613204, -.789925, 23.56, 36.8].every((v, k) => facade[0][k] === v)) return shape;
+    const fit = besideWall(clearance, i, point, stock, buildings, terrainEnabled);
+    return fit === stock ? shape : { ...fit, facade: [...facade, ...fit.facade], variant: "erie-hamilton" };
+  }
+  if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);
   if (!fit) return shape;
-  const [row, position, seed, species, size, near, reach] = fit;
+  const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
   const b = buildings?.get(row);
-  const study = pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row];
+  const study = mason[row] ?? brickworks[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
+    carriage[row] ?? elm[row] ?? antrim[row] ?? hamilton[row] ?? prospect[row] ?? tremont[row] ?? courtside[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
-  if (near === undefined) return { ...shape, near: [...reach, ...Array(8).fill(0)], variant: "rear-courts" };
+  if (near === undefined) {
+    const fitted = { ...shape, near: [...reach, ...Array(8).fill(0)], variant: "rear-courts" };
+    if (crownBase !== undefined) fitted.row = shape.row.with(2, crownBase);
+    if (lean) fitted.lean = lean;
+    return fitted;
+  }
   return { ...shape, near: [...reach, ...shape.near.slice(8)], variant: "auburn-court" };
 }
