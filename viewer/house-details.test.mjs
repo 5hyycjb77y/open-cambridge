@@ -248,13 +248,23 @@ test("The court views face their own footprints and can return to the street", a
   const { streets, B } = await localCity();
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
-  assert.deepEqual(links.map(b => b[4]).sort(), [18078, 18079, ...bellis].sort());
+  assert.deepEqual(links.map(b => b[4]).sort(), [4839, 18078, 18079, ...bellis].sort());
   for (const b of links) {
-    const rear = bellis.includes(b[4]);
+    const rear = bellis.includes(b[4]), jay = b[4] === 4839;
     assert.equal(houseCourt(b, { ...streets, parking: [], drives: [] }), undefined);
     assert.equal(houseCourt(["changed", ...b.slice(1)], streets), undefined);
     const [x, y, e, n, sx, sy] = houseCourt(b, streets);
-    if (!rear) for (const dx of [-2, 0, 2]) for (const dy of [-2, 0, 2])
+    if (jay) {
+      // From the street the nearer blue house at 33 obscures 31 Jay.
+      // Keep the camera on the drive and the view clear up to the rear house.
+      assert.ok(insidePolygon(streets.drives[796], 10 * x, 10 * y));
+      const others = createWalls(B.filter(other => other !== b));
+      assert.equal(others.reach(x, y, e - x, n - y), 1);
+      const drives = streets.drives.slice();
+      drives[796] = structuredClone(drives[796]);
+      drives[796][0][0]++;
+      assert.equal(houseCourt(b, { ...streets, drives }), undefined);
+    } else if (!rear) for (const dx of [-2, 0, 2]) for (const dy of [-2, 0, 2])
       assert.ok(insidePolygon(streets.parking[920], 10 * (x + dx), 10 * (y + dy)));
     assert.ok(!walls.inside(x, y) && b[3].some(r => insidePolygon(r, 10 * e, 10 * n)));
     if (b[4] === 18098) {
@@ -269,7 +279,7 @@ test("The court views face their own footprints and can return to the street", a
       assert.ok(Math.abs(aimX - midX) < 1, "Frame the gable at 1 Bellis Court");
     }
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
-    assert.equal(road.name, rear ? "Bellis Ct" : "Pemberton St");
+    assert.equal(road.name, jay ? "Jay St" : rear ? "Bellis Ct" : "Pemberton St");
     assert.equal(walls.reach(x, y, road.x - x, road.y - y), 1);
     for (const stride of [.25, 12]) {
       let foot = [x, y];

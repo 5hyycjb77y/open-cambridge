@@ -78,6 +78,11 @@ function onPembertonCourt(streets) {
   const ring = streets.parking?.[920]?.[0];
   return ring && edge.every((v, i) => v === ring[30 + i]);
 }
+function onJayDrive(streets) {
+  return streets.drives?.[796]?.[0]?.join() ===
+    "5477,-45555,5443,-45556,5199,-45601,5192,-45535,5032,-45555,5018,-45397,5411,-45360,5453,-45382";
+}
+
 // The brick walk between 111 Sherman and the row starts at the west
 // edge of the mapped drive. Use the court photograph in MLS PIN 72278693
 // and the two City flights. The south limits are estimated in shade.
@@ -138,8 +143,7 @@ const approaches = new Map([
   // slabs from the brick drive. Follow drive 796, closing the grass gap
   // up to the two doors. Estimate the patio edge in the 2023 aerial.
   [4844, {
-    onCourt: streets => streets.drives?.[796]?.[0]?.join() ===
-      "5477,-45555,5443,-45556,5199,-45601,5192,-45535,5032,-45555,5018,-45397,5411,-45360,5453,-45382",
+    onCourt: onJayDrive,
     axis: [.99244, .12274],
     pavers: [
       [[547.7,-4555.5], [544.3,-4555.6], [519.9,-4560.1], [519.2,-4553.5], [503.2,-4555.5],
@@ -160,6 +164,10 @@ function approachFor(b) {
 // the row. Each view gives the eye, target and a street point reachable
 // from that court without cutting through another house.
 export function houseCourt(b, streets) {
+  // 31 Jay stands behind 33. Face it from their shared driveway.
+  // This house has a packed shape but no measured stair or paving.
+  if (current && b[4] === 4839 && b[0] === "578-35" && b[2] === "BLDG" && onJayDrive(streets))
+    return [526, -4548, 480, -4553, 566, -4542];
   const study = approachFor(b);
   if (study?.onCourt?.(streets)) return study.view;
 }
