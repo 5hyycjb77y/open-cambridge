@@ -1107,7 +1107,7 @@ def storm_woodwork(key):
                                          for x, z in ((14.264, 10.709), (16.29, 11.389))
                                          for dy in (-.045, .045) for dz in (-.05, .05)])
         # Iron at both edges in the 2024 view. Estimate the open
-        # ornament from the better view of the right landing in 2014.
+        # ornament from the better view of the right landing in photo-0.
         ink = "#302f32"
         for y in (4.834, 9.266):
             for x, z in ((14.71, 3.53), (15.29, 3.53), (16.59, 3.53), (17.18, 3.53), (20.767, 1.017)):
@@ -2611,7 +2611,7 @@ def pack(row, compact=False, fit_grid=False):
         kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if wall else "paint"
         if site == HAMLIN_SCREEN and material == "wood":
             # Teal clapboards in both 2023 and 2024 City views. The
-            # 2014 survey and distant model keep their older green.
+            # earlier photograph and distant model keep their older green.
             kind, paint = "paint", "#43bfc3"
         if site == FRANKLIN_PLACE and name == "brick body":
             # Smooth salmon finish in photo-0, including the narrow
