@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Rebuild chosen saved models from local surveys and queue close views for inspection.
+
+    python building-models/close_review.py 123 456 --resume
+
+Use only trusted local work folders. One row at a time. No edits to Walk,
+saved records or coverage. Each JSON line is a review request or a hold.
+"""
+
+import argparse
+from collections import Counter
+import contextlib
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+
+import identity
+import made
+import model
+
+HERE = Path(__file__).resolve().parent
+RESULTS = """spec.json reader.json made.json solved.json parts.pkl gate.json check.json
+             windows.json paint.json survey.json surfaces.json backs.json review.png compare.png views.png openings.png
+             drape.png windows.png paint.png model.glb close-review.log""".split()
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def digest(paths):
+    h = hashlib.sha256()
+    for file in paths:
+        h.update(file.name.encode() + b"\0")
+        with file.open("rb") as f:
+            h.update(hashlib.file_digest(f, "sha256").digest())
+    return h.hexdigest()
+
+
+def sources(row, record, facts, source, d):
+    if record["row"] != row:
+        raise ValueError("The file name and saved row disagree.")
+    identity.require_sources(record, facts, source)
+    identity.require_local_photos(d, facts)
+    if (d / "spec.json").exists() and read(d / "spec.json") != record["spec"]:
+        raise ValueError("Keep the local edits. Reconcile the spec before rebuilding.")
+    if (d / "reader.json").exists():
+        reader, saved = read(d / "reader.json"), record["made_with"]
+        signature = made.digest(json.dumps(record["spec"], sort_keys=True).encode())
+        if (reader.get("reading") != saved.get("reading") or reader.get("edits", []) != saved.get("edits", [])
+                or not (d / "spec.json").exists() or reader.get("spec") != signature):
+            raise ValueError("Reconcile the local reader credits before rebuilding.")
+    cameras = set(record["cameras"])
+    if not cameras or cameras != set(record["spec"].get("photos", {})):
+        raise ValueError("Missing or unplaced camera.")
+    for name in cameras:
+        file = name + ".png"
+        photos = [p for p in record["sources"]["photos"] if p["file"] == file]
+        if len(photos) != 1:
+            raise ValueError(f"Check the source for {name}.")
+        identity.require_photo_source(photos[0])
+        if not re.fullmatch("[0-9a-f]{64}", photos[0].get("sha256", "")):
+            raise ValueError(f"Check the original source checksum for {name}.")
+        local = [p for p in facts["photos"] if p["file"] == file]
+        if len(local) != 1 or not local[0].get("prepared_sha256") or local[0]["size"] != record["cameras"][name]["size"]:
+            raise ValueError(f"Check the local image checksum and dimensions for {name}.")
+
+
+def findings(gate, build, observed):
+    reasons = list(gate["why"])
+    if not gate["pass"] and not reasons:
+        reasons.append("gate stopped")
+    if not re.search(r"^\d+ parts, watertight True, \d+ triangles, loose pieces none$", build, re.M):
+        reasons.append("check watertightness and loose parts")
+    if not observed:
+        reasons.append("no visible photo openings placed")
+    if gate.get("buried") or gate.get("off_the_wall"):
+        reasons.append("check missing or buried openings")
+    return reasons
+
+
+def rebuild(row, path, d, record, facts):
+    from shorthand import expand
+    import walk_details
+
+    # Use the normal kit in process, including its camera, drape, roof and opening checks.
+    log = io.StringIO()
+    start = time.perf_counter()
+    try:
+        with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+            model.main(["rebuild", str(path), "--reuse"])
+            for stage in ("review", "backs"):
+                print(model.run(stage, d))
+    finally:
+        (d / "close-review.log").write_text(log.getvalue())
+    solved = read(d / "solved.json")
+    if set(solved["cameras"]) != set(record["cameras"]):
+        raise ValueError("Rebuilt camera list differs.")
+    gate = read(d / "gate.json")
+    visible = {p["name"] for p in expand(record["spec"], facts, solved["boxes"])}
+    observed = Counter()
+    for part in expand(record["spec"], facts):
+        if part.get("hidden") or not part.get("px") or part.get("from") != "photo":
+            continue
+        if part["type"] not in ("door", "window"):
+            continue
+        if part["name"] in solved["boxes"] and part["name"] in visible:
+            observed[part["type"]] += 1
+    reasons = findings(gate, log.getvalue(), observed)
+    if not record["gate"]["pass"]:
+        reasons.append("review and save a corrected fit before packing")
+    fit = {name: [record["cameras"][name]["median_px"], cam["median_px"]]
+           for name, cam in solved["cameras"].items()}
+    sizes = None
+    if not reasons:
+        data, entry = walk_details.pack(row)
+        sizes = dict(bytes=len(data), gzip=len(gzip.compress(data, compresslevel=6, mtime=0)),
+                     triangles=sum(g[2] for g in entry["groups"]), panes=entry["panes"], file=entry["file"])
+    return dict(row=row, building_id=record["building_id"], lot=record["lot"],
+                status="hold" if reasons else "inspect", reasons=reasons, gate=gate,
+                camera_px=fit, measured=dict(observed), parts=read(d / "check.json")["parts_by_source"],
+                rear=read(d / "backs.json"), preview=sizes,
+                stages_s={k: float(v) for k, v in re.findall(r"^\[(\w+) ([\d.]+) s\]$", log.getvalue(), re.M)},
+                total_s=round(time.perf_counter() - start, 3))
+
+
+def review(row, source, looks, kit, resume):
+    path, d = HERE / "specs" / f"{row}.json", HERE / "work" / str(row)
+    record, facts = read(path), read(d / "facts.json")
+    sources(row, record, facts, source, d)
+    look = looks.get(str(row))
+    if not look or look[0] != record["building_id"]:
+        raise ValueError("Check the base shape in walk/house-models first.")
+    inputs = [path, d / "facts.json", d / "points.npy"]
+    if (d / "mesh.npz").exists():
+        inputs.append(d / "mesh.npz")
+    key = [kit, look, digest(inputs), os.environ.get("ALIGN_MODE")]
+    checkpoint = d / "close-review.json"
+    products = [d / name for name in RESULTS]
+    if resume and checkpoint.is_file() and all(p.is_file() for p in products):
+        cache = read(checkpoint)
+        if cache.get("inputs") == key and cache.get("outputs") == digest(products):
+            return dict(cache["result"], resumed=True)
+    checkpoint.unlink(missing_ok=True)
+    result = rebuild(row, path, d, record, facts)
+    tmp = checkpoint.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dict(inputs=key, outputs=digest(products), result=result), indent=1) + "\n")
+    tmp.replace(checkpoint)
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("rows", nargs="+", type=int)
+    parser.add_argument("--resume", action="store_true", help="Reuse matching local checks including holds.")
+    args = parser.parse_args(argv)
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[name] = "1"
+    import cv2
+    cv2.setNumThreads(1)
+    source = identity.source_rows()
+    looks = read(HERE.parent / "walk/house-models/index.json")["rows"]
+    scripts = sorted(p for p in HERE.glob("*.py") if not p.name.startswith("test_"))
+    kit = digest([*scripts, HERE / "requirements.txt", HERE / "photo-sources.json"])
+    failed = False
+    for row in dict.fromkeys(args.rows):
+        try:
+            result = review(row, source, looks, kit, args.resume)
+        except (Exception, SystemExit) as error:
+            result = dict(row=row, status="error", reason=str(error))
+        print(json.dumps(result), flush=True)
+        failed |= result["status"] != "inspect"
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
