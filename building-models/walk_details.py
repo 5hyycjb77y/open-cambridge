@@ -101,6 +101,24 @@ def jay_grade(name, vertices):
     return v
 
 
+def montgomery_grade(name, vertices):
+    """Keep 59 Montgomery's court stair fixed and meet Walk's higher rear lawn."""
+    # The two stair feet are about .08 ft apart in height in the scan.
+    # After the court is seated, the lawn at the bottom of the garden
+    # flight is +.34 in the model frame. Keep the back landing level.
+    landing, measured, lawn = 4.547, -.179, .34
+    if name == "garden flight":
+        v = np.array(vertices, float)
+        v[:, 2] = landing + (v[:, 2] - landing) * ((landing - lawn) / (landing - measured))
+    elif name in ("garden slant", "back newel"):
+        # Keep the handrail height as the bottom tread rises.
+        v = np.array(vertices, float)
+        v[:, 2] += (lawn - measured) * (6 / 7) * np.clip((4.916 - v[:, 1]) / (4.916 + .155), 0, 1)
+    else:
+        return vertices
+    return v
+
+
 def pack(row):
     saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
     digest = made.digest(json.dumps(saved["spec"], sort_keys=True).encode())
@@ -120,12 +138,15 @@ def pack(row):
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
     normals = opening_normals(saved["spec"], saved["frame"])
     jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
+    montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
     groups, panes = {}, []
     for name, material, _, v, f in built["parts"]:
         if material == "ground":
             continue
         if jay:
             v = jay_grade(name, v)
+        elif montgomery:
+            v = montgomery_grade(name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if material == "glass" and (flat := pane(v, f, middle, normals.get(name))):
             panes.append(flat)

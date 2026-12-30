@@ -32,7 +32,7 @@ from scipy.optimize import least_squares
 import shapely
 from shapely.geometry import Polygon
 
-from shorthand import SIDE, expand, face, shape, spot, surface, top_at
+from shorthand import SHAPED_WINDOWS, SIDE, expand, face, shape, spot, surface, top_at
 
 HERE = Path(__file__).resolve().parent
 WALL = {"front": (0, 1), "back": (0, 1), "left": (1, 0), "right": (1, 0)}  # fixed axis, running axis
@@ -875,8 +875,8 @@ def snap_opening_boxes(parts, boxes, cameras, photos_bgr, spec):
     openings = [p for p in parts if "px" in p and p["name"] in boxes and not p.get("hidden") and p.get("type") in ("window", "door")]
     for p in openings:
         # The edge search and supporting masses use straight sides in the
-        # building frame. Keep the measured box on curved or turned openings.
-        if "turn" in p or p.get("style") in ("round", "arched"):
+        # building frame. Keep the measured box on shaped or turned openings.
+        if "turn" in p or p.get("style") in SHAPED_WINDOWS:
             continue
         stats["total"] += 1
         ph_name = p["px"][0]

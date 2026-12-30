@@ -13,7 +13,7 @@ from manifold3d import CrossSection, JoinType, Manifold, Mesh, OpType
 from scipy.interpolate import NearestNDInterpolator, LinearNDInterpolator
 from scipy.ndimage import gaussian_filter
 import made
-from shorthand import expand
+from shorthand import SHAPED_WINDOWS, expand
 
 FROM = {"laser", "photo", "record", "reported", "guess"}
 COLORS = dict(
@@ -303,34 +303,45 @@ class Building:
         def on(*a):
             return place(s.on(W, A, *a))
 
-        if p.get("style") in ("round", "arched"):
+        if p.get("style") in SHAPED_WINDOWS:
             # The marked box circumscribes the outside of the casing. Cut the
-            # actual curved aperture, including on a turned gable wall.
+            # actual aperture, including on a turned gable wall.
             axis, sign = SIDE[W]
             u, z = (u0 + u1) / 2, (z0 + z1) / 2
             ru, rz = (u1 - u0) / 2, (z1 - z0) / 2
             arch = p["style"] == "arched"
+            octagon = p["style"] == "octagonal"
             if arch:
                 rz, z = ru, z1 - ru  # semicircle springs from the tops of the jambs
             if min(ru, rz) <= .52 or (arch and z - z0 <= 1.04):
                 raise ValueError(f"{n} is too small for {p['style']} trim and frame")
 
-            def opening(inset, near, far):
+            if octagon:
+                # Flat sill and head. Scale by the apothem so all four flats
+                # land on the measured box, even on a slightly taller light.
+                t = np.arange(8) * np.pi / 4 + np.pi / 8
+                dx, dz = np.cos(t) / np.cos(np.pi / 8), np.sin(t) / np.cos(np.pi / 8)
+                casing, inner = .16, .26
+            else:
                 t = np.linspace(0, np.pi, 21) if arch else np.linspace(0, 2 * np.pi, 40, endpoint=False)
-                rim = np.c_[u + (ru - inset) * np.cos(t), z + (rz - inset) * np.sin(t)]
+                dx, dz = np.cos(t), np.sin(t)
+                casing, inner = .36, .52
+
+            def opening(inset, near, far):
+                rim = np.c_[u + (ru - inset) * dx, z + (rz - inset) * dz]
                 if arch:
                     rim = np.vstack([rim, [u0 + inset, z0 + inset], [u1 - inset, z0 + inset]])
                 return place(hull([np.insert(q, axis, A + sign * d) for d in (near, far) for q in rim]))
 
-            hole = opening(.36, -.35, .6)
+            hole = opening(casing, -.35, .6)
             s.holes.append((W, hole))
             s.add(n + " casing", "trim", src, opening(0, -.02, .14) - hole)
-            frame = opening(.36, -.33, -.1) - opening(.52, -.38, 0)
+            frame = opening(casing, -.33, -.1) - opening(inner, -.38, 0)
             if arch:
                 for rail in (z, (z0 + .36 + z) / 2):
                     frame += on(u0 + .43, u1 - .43, -.32, -.1, rail - .08, rail + .08)
             s.add(n + " frame", "frame", src, frame)
-            s.add(n + " glass", "glass", src, opening(.36, -.37, -.24))
+            s.add(n + " glass", "glass", src, opening(casing, -.37, -.24))
             return
 
         panes = p.get("panes", 1)
