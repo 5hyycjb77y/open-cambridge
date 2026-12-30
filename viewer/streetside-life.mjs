@@ -307,6 +307,13 @@ export function streetsideLife(scene, mobile = false) {
     function include(p, id, list, limit) {
       const d2 = (p.x - a) ** 2 + (p.y - b) ** 2;
       if (d2 > limit || d2 < 3.6) return;
+      // Multiple schedules can share a path. Leave space around both walkers.
+      if (layers.neighbor) {
+        const { walker, neighbor } = layers;
+        const gap = Math.min(Math.hypot(p.x - walker[0], p.y - walker[1]), Math.hypot(p.x - neighbor.x, p.y - neighbor.y));
+        if (gap < 2.4) return;
+        p.fade *= clamp(gap - 2.4);
+      }
       p.ground = layers.terrain?.elevationAt(p.x, p.y) ?? 0;
       sphere.center.set(p.x, p.ground + p.h + 2.8, -p.y);
       sphere.radius = p.role === "bike" ? 4.51 : 3.61;

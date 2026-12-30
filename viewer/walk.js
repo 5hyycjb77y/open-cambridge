@@ -194,6 +194,7 @@ import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
 import { createTripMap, drawRoute } from "./commute-map.mjs";
 import { dailyLifeSteps, travelPath, localSeconds } from "./daily-life.mjs";
+import { walkBeside, addNeighbor } from "./neighbor-walk.mjs";
 import { createDailyPanel } from "./daily-panel.mjs";
 import { dailyBus } from "./daily-bus.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
@@ -1385,7 +1386,7 @@ function dailyClock() {
   const hour = { morning: 8, golden: 17, evening: 18, night: 23, blueHourEmber: 20 }[state.light] ?? 12;
   return hour * 3600 + streetTime;
 }
-function followNeighbor(resident, i, elapsed) {
+function walkWithNeighbor(resident, i, elapsed) {
   const leg = resident.legs[i], mode = leg.bus ? "drive" : "walk";
   const path = travelPath(leg, elapsed);
   const route = { legs: [{ points: leg.line.points }], resident, bus: leg.bus };
@@ -1457,6 +1458,13 @@ async function startTrip({ route, mode, day, minute }) {
     before: { light: state.light, cars: cars && { day: cars.day, minute: cars.minute, seed: cars.seed } },
     self: { x: 0, y: 0, size: mode === "drive" ? 15.5 : mode === "bike" ? 6 : 2 }, cars: true, failed: false,
   };
+  if (route.resident && mode === "walk") {
+    ride.beside = walkBeside(trip, {
+      walk: travelSurfaces.walk, road: travelSurfaces.road,
+      clear: (x, y, dx, dy) => cameraReach(x, y, dx, dy) === 1 &&
+        !walls.inside(x + dx, y + dy) && !recovery.open(x + dx, y + dy, false),
+    });
+  }
   document.body.dataset.riding = "commute";
   $("carPanel").hidden = true;
   if (cars) cars.choose(null);
@@ -1515,7 +1523,8 @@ function advanceTrip(dt) {
   // Wait for the city rather than leave the picture behind.
   const share = canopy?.jumping ? 0 : allowance(trip, anchor, dt, pendingCenter), going = !trip.paused && !trip.arrived;
   ride.wait = share < 1 && going ? ride.wait + dt : 0;
-  const seconds = ride.seconds = trip.advance(dt * share), { x, y, heading, speed, street } = trip.pose, rate = trip.rate * share;
+  const seconds = ride.seconds = trip.advance(dt * share), { heading, speed, street } = trip.pose, rate = trip.rate * share;
+  const { x, y } = ride.beside ? ride.beside() : trip.pose;
   const lift = trip.mode === "drive" ? tripGround(x, y) : standingHeight(x, y);
   const [east, north] = !terrain.enabled ? [0, 0] : !underBridge(trip.pose, x, y) ? terrain.slopeAt(x, y)
     : [(tripGround(x + 1, y) - tripGround(x - 1, y)) / 2, (tripGround(x, y + 1) - tripGround(x, y - 1)) / 2];
@@ -1606,6 +1615,10 @@ function endTrip(message, dropOff) {
 // The traveler on foot or on a bike, from behind or through their eyes.
 function seeTraveler(s, wet) {
   if (!ride.seat) return followWalker(s);
+  if (ride.beside) {
+    beginFigures();
+    person.draws.finish();
+  }
   const riding = (ride.trip ?? ride.rider).mode === "bike", look = ride.yaw + ride.orbit;
   const eye = ride.pose.lift + (riding ? BIKE_EYE_HEIGHT : WALK_EYE_HEIGHT);
   cam.clearViewOffset();
@@ -3981,7 +3994,7 @@ function draw() {
     }
   }
   const abroad = !!ride && !ride.seat && (!!ride.rider || (!!ride.trip && ride.trip.mode !== "drive"));
-  if (person && (kaiju || !chasing()) && !abroad) person.group.visible = false;
+  if (person && (kaiju || !chasing()) && !abroad && !ride?.beside) person.group.visible = false;
   showWalkerControls();
   yieldTraffic(roof ? null : s, solids, carsShown());
   if (cars) {
@@ -4105,18 +4118,23 @@ function draw() {
     !(trains?.visible && trains.xray) && $("activity").checked;
   if (moving && !dailyRequested) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
   streetMotion = !!(longView || daily) && moving;
-  const dog = onFoot() && !kaiju && !fall && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
-  if (dog || streetMotion) {
+  const neighbor = ride?.neighbor;
+  const theirDog = neighbor && !state.plain && dogFor(neighbor.resident.id, neighbor);
+  const dog = (onFoot() || neighbor) && !kaiju && !fall && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
+  if (dog || theirDog || streetMotion) {
     companions ??= dogs(city, pocket.matches);
     companions.begin();
     if (dog) {
-      const yaw = thirdPerson() ? -motion.heading : -state.yaw;
-      const grip = thirdPerson() ? person.grip :
+      const third = neighbor ? !ride.seat : thirdPerson();
+      const yaw = third || neighbor ? -motion.heading : -state.yaw;
+      const grip = third ? person.grip :
         [s.x - .56 * Math.cos(yaw), standingHeight(s.x, s.y) + 2.63, -s.y + .56 * Math.sin(yaw)];
-      companions.add({ x: s.x, y: s.y, yaw, ground: standingHeight(s.x, s.y), h: thirdPerson() ? footing.to : 0,
-        effort: motion.effort, fade: 1, grip }, -1, dog,
-        { cam, height: standingHeight, reach: cameraReach, time: motion.time }, !thirdPerson());
+      companions.add({ x: s.x, y: s.y, yaw, ground: standingHeight(s.x, s.y), h: third ? footing.to : 0,
+        effort: motion.effort, fade: 1, grip, avoid: neighbor }, -1, dog,
+        { cam, height: standingHeight, reach: cameraReach, time: motion.time }, !third);
     }
+    if (theirDog) companions.add({ ...neighbor, avoid: s }, neighbor.resident.id, theirDog,
+      { cam, height: standingHeight, reach: cameraReach, time: streetTime });
   } else if (companions) companions.group.visible = false;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, simulatedBikes: riders.shown, walker: chasing() || ride?.trip || ride?.rider ? [s.x, s.y] : null };
@@ -4125,13 +4143,13 @@ function draw() {
       cam, height: (x,y) => terrain.elevationAt(x,y), reach: cameraReach, time: streetTime,
     });
     life ??= streetsideLife(city, pocket.matches);
-    life.update(cam, streetTime, { ...areas, daily, clock: dailyClock(), omit: ride?.resident?.id });
+    life.update(cam, streetTime, { ...areas, daily, clock: dailyClock(), omit: ride?.resident?.id, neighbor });
     if (longView && !$("buses").checked && !carsShown() && !ride?.trip) {
       traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
       traffic.update(cam, streetTime, areas);
     }
   }
-  if (dog || streetMotion) companions.finish();
+  if (dog || theirDog || streetMotion) companions.finish();
   if (!streetMotion && life) life.group.visible = false;
   if ((!longView || !streetMotion || $("buses").checked || carsShown() || ride?.trip) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
@@ -4212,6 +4230,17 @@ const cycling = () => bikeActive() && !embedded && !utilities?.mode && !network?
 const cameraReach = (...line) => Math.min(walls.reach(...line), state.plain ? 1 : trunks(...line));
 const chasing = () => walker.view === "third" && (onFoot() || cycling());
 let shoulder = SHOULDER;
+function beginFigures() {
+  if (!person) {
+    const group = new T.Group();
+    group.name = "Your character";
+    city.add(group);
+    person = { group, grip: [], draws: figureBatch(group, true, "Your character") };
+  }
+  person.group.visible = true;
+  person.draws.begin(city.children.find((o) => o.isDirectionalLight));
+  if (ride?.beside) ride.neighbor = addNeighbor(person.draws, ride.resident, ride.trip, standingHeight);
+}
 function followWalker(s) {
   const trip = ride?.trip ?? ride?.rider, front = trip ? ride.pose.heading : state.yaw;
   motion = stepMotion(motion, { ...s, yaw: front, dt: 0 });
@@ -4226,9 +4255,11 @@ function followWalker(s) {
   // Gates and the race line are centered, so the rider is too. Ease across.
   const side = document.body.dataset.racing ? 0 : SHOULDER, off = (shoulder - side) * Math.exp(-4 * walkerDt);
   shoulder = Math.abs(off) < .01 ? side : side + off;
+  const neighbor = ride?.beside && trip.pose;
   const view = followCamera(motion, {
-    side: shoulder,
-    x: motion.px, y: motion.py, yaw, tilt: trip ? clamp(5 * rad - ride.elevation, -1.05, 1.32) : state.tilt, reach: cameraReach, dt: walkerDt,
+    side: neighbor ? 0 : shoulder,
+    x: neighbor ? (s.x + neighbor.x) / 2 : motion.px, y: neighbor ? (s.y + neighbor.y) / 2 : motion.py,
+    yaw, tilt: trip ? clamp(5 * rad - ride.elevation, -1.05, 1.32) : state.tilt, reach: cameraReach, dt: walkerDt,
     range: wardrobe ? (sheet ? 11 : 8.5) : RANGE * (trip ? ride.zoom : walkerZoom) * (riding ? 1.2 : 1),
   });
   walkerDt = 0;
@@ -4238,30 +4269,27 @@ function followWalker(s) {
   cam.position.set(view.x, eye, -view.y);
   cam.lookAt(view.x + Math.sin(yaw), eye + Math.tan(view.tilt), -view.y - Math.cos(yaw));
   if (sheet) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.24, innerWidth, innerHeight);
-  if (!person) {
-    const group = new T.Group();
-    group.name = "Your character";
-    city.add(group);
-    person = { group, grip: [], draws: figureBatch(group, true, "Your character") };
+  if (neighbor) {
+    if (innerWidth <= 740 || innerHeight <= 590) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .16, innerWidth, innerHeight);
+    else cam.clearViewOffset();
   }
-  const neighbor = ride?.resident;
-  const role = riding ? "bike" : neighbor?.role ?? "walk";
-  const look = neighbor ? neighbor.id : costumed && !riding ? beaver : walker.look;
+  beginFigures();
+  const role = riding ? "bike" : "walk";
+  const look = costumed && !riding ? beaver : walker.look;
   if (person.look !== look || person.role !== role) {
     person.figure?.geometry.dispose();
-    const figure = neighbor ? streetFigure(role, (neighbor.id * 37) % 31 + 97, true) : streetFigure(role, 0, true, false, look);
+    const figure = streetFigure(role, 0, true, false, look);
     Object.assign(person, { look, role, figure });
   }
-  person.group.visible = view.fade > 0;
+  person.group.visible = !!neighbor || view.fade > 0;
   // Figures turn counterclockwise, the reverse of a compass heading.
-  person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
     x: s.x, y: s.y, ground: base - sink, h: lift, grip: person.grip, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
-    ...(neighbor ? { travel: trip.pose.travel ?? trip.pose.d, effort: trip.arrived ? 0 : trip.pose.effort ?? 1 } : riding ? {
+    ...(riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
     } : {
-    air: motion.feet === null ? 0 : Math.max(0, motion.feet - base - lift), gait: gaitOf(motion, trip ? front : state.yaw),
+      air: motion.feet === null ? 0 : Math.max(0, motion.feet - base - lift), gait: gaitOf(motion, trip ? front : state.yaw),
     }),
   }, 0, true, person.figure);
   person.draws.finish();
@@ -6176,7 +6204,7 @@ function controls(locate) {
   }
   if ($("dailyPanel")) {
     dailyPanel = createDailyPanel($("dailyPanel"), {
-      start: followNeighbor, load: loadDaily, now: dailyClock, change: steerTrip,
+      start: walkWithNeighbor, load: loadDaily, now: dailyClock, change: steerTrip,
       end: () => { if (ride?.resident) getOut(); },
       nearby: () => life?.group.visible ? life.residents : [],
     });

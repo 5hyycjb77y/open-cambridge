@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=e3e6597b8b" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=46e8cbd311" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -1788,7 +1788,7 @@
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="#" id="commuteOpen">My commute <span>→</span></a>
-          <a href="#" id="dailyOpen">Follow a neighbor <span>→</span></a>
+          <a href="#" id="dailyOpen">Walk with a neighbor <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
@@ -2067,8 +2067,8 @@
       </details>
       <small>Simulated from City counts, call totals, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
     </section>
-    <section id="dailyPanel" class="card" aria-label="Follow a neighbor" hidden>
-      <div class="walkerHead"><strong id="dailyPerson"></strong><button type="button" id="dailyOff" aria-label="Stop following">✕</button></div>
+    <section id="dailyPanel" class="card" aria-label="Walk with a neighbor" hidden>
+      <div class="walkerHead"><strong id="dailyPerson"></strong><button type="button" id="dailyOff" aria-label="Leave this trip">✕</button></div>
       <p id="dailyInfo" role="status"></p>
       <div id="dailyChoices"></div>
       <div id="dailyTrip" hidden>
