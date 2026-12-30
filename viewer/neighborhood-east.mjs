@@ -51,7 +51,9 @@ import { elm, drawElm } from "./neighborhood-east-elm.mjs";
 import { columbia, drawColumbia } from "./neighborhood-east-columbia.mjs";
 import { place, drawPlace } from "./neighborhood-east-place.mjs";
 import { antrim, drawAntrim } from "./neighborhood-east-antrim.mjs";
+import { brookline, drawBrookline } from "./neighborhood-east-brookline.mjs";
 export const studies = {
+  ...brookline,
   ...antrim,
   ...columbia,
   ...place,
@@ -101,6 +103,7 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (brookline[f.row]) return drawBrookline(f, pen);
   if (antrim[f.row]) return drawAntrim(f, pen);
   if (columbia[f.row]) return drawColumbia(f, pen);
   if (place[f.row]) return drawPlace(f, pen);
