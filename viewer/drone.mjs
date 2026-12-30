@@ -1,6 +1,8 @@
 // Drone flight for Walk. Positions are local east/north feet, z is feet on the scene's height scale,
 // and yaw runs clockwise from grid north. The sticks follow the usual Mode 2 layout: the left stick
 // climbs and turns, the right stick flies forward, back and sideways. Let go and it holds its place.
+import { impact } from "./drone-impacts.mjs";
+
 export const CEILING = 400; // ft above the ground, the usual U.S. limit for small drones
 // Optional Walk simulation range. Keep the original low-altitude controls.
 export const AIR_CEILING = 5200;
@@ -14,7 +16,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (rate, dt) => 1 - Math.exp(-rate * dt);
 
 export function launch(x, y, ground, yaw) {
-  return { x, y, z: ground + GEAR, vx: 0, vy: 0, vz: 0, yaw, turn: 0, pitch: 0, roll: 0, spin: 0, landed: false, rise: ground + 13, home: [x, y] };
+  return { x, y, z: ground + GEAR, vx: 0, vy: 0, vz: 0, yaw, turn: 0, pitch: 0, roll: 0, spin: 0, landed: false, rise: ground + 13, home: [x, y], homeYaw: yaw };
 }
 
 // Two on-screen sticks, a gamepad and the keyboard add up. Each axis stays within -1 to 1.
@@ -34,11 +36,12 @@ export function sticks(held, pads = {}, gamepad = null) {
   };
 }
 
-// What is above and below one spot. land is the walking surface, including a bridge deck. water is
-// the river, which carries on under it. top is the drawn building, or -Infinity where there is none.
-export function column({ land, water = land, top = -Infinity }, z) {
-  let floor = land, ceiling = Infinity;
-  if (land - water > 7 && z < land - DECK / 2) [floor, ceiling] = [water, land - DECK];
+// The terrain's water field extends under dry land. Only an actual water
+// polygon supplies a waterline, at the height of the rendered waves.
+export function column({ land, water = land, waterline, top = -Infinity }, z) {
+  const bridge = land - water > 7;
+  let floor = bridge ? land : waterline ?? land, ceiling = Infinity;
+  if (bridge && z < land - DECK / 2) [floor, ceiling] = [waterline ?? water, land - DECK];
   if (top > floor + 1) {
     if (z >= top - 0.5) floor = top;
     else return { floor, ceiling, solid: true };
@@ -46,10 +49,8 @@ export function column({ land, water = land, top = -Infinity }, z) {
   return { floor, ceiling, solid: false };
 }
 
-export function flyDrone(from, stick, dt, survey, highFlight = false) {
-  const d = { ...from }, pace = stick.sport ? PACE.sport : PACE.normal;
-  const here = (x, y) => column(survey(x, y), d.z);
-  const active = !!(stick.climb || stick.turn || stick.ahead || stick.side);
+function poweredFlight(d, stick, dt, survey, highFlight) {
+  const pace = stick.sport ? PACE.sport : PACE.normal;
   if (d.rise !== null && (stick.climb || d.z >= d.rise - 0.1)) d.rise = null;
   if (d.landed && stick.climb > 0) d.landed = false;
 
@@ -77,6 +78,23 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
   const px = ax + d.vx * 0.3, py = ay + d.vy * 0.3, tilt = ease(9, dt);
   d.pitch += ((d.landed ? 0 : Math.atan((px * s + py * c) / G)) - d.pitch) * tilt;
   d.roll += ((d.landed ? 0 : Math.atan((px * c - py * s) / G)) - d.roll) * tilt;
+}
+
+export function flyDrone(from, stick, dt, survey, highFlight = false) {
+  const d = { damage: 0, ...from };
+  if (d.crashed) return d;
+  const here = (x, y) => column(survey(x, y), d.z);
+  const active = !!(stick.climb || stick.turn || stick.ahead || stick.side);
+  if (d.failed) {
+    // Motors out. Drag limits the dive and slows horizontal drift. Let
+    // the model tumble independently of the stabilized chase camera.
+    const drag = Math.exp(-.33*dt);
+    d.vx *= drag;
+    d.vy *= drag;
+    d.vz = Math.max(-130, d.vz - G*dt);
+    d.pitch += 2.4*dt;
+    d.roll += 3.8*dt;
+  } else poweredFlight(d, stick, dt, survey, highFlight);
 
   // Small steps, so a fast pass cannot jump through a wall. East and north are separate, so it
   // slides along a wall instead of sticking to it.
@@ -92,29 +110,54 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
       probe[axis] += Math.sign(d[speed]) * RADIUS;
       const wall = here(probe.x, probe.y);
       if (!inside && (wall.solid || wall.floor > d.z + 1.5 || wall.ceiling < d.z + GEAR)) {
-        d[speed] = 0;
+        impact(d, Math.abs(d[speed]));
+        d[speed] = Math.abs(d[speed]) > 9 ? -.22 * d[speed] : 0;
         d.bumped = true;
       } else d[axis] = next[axis];
     }
-    const land = survey(d.x, d.y).land, { floor, ceiling } = here(d.x, d.y);
+    const spot = survey(d.x, d.y), { land } = spot, { floor, ceiling } = column(spot, d.z);
     d.z += d.vz * h;
     const high = Math.min(land + (highFlight ? AIR_CEILING : CEILING), ceiling - GEAR);
     if (d.z > high) {
       d.z = Math.max(floor + GEAR, high);
-      d.vz = Math.min(0, d.vz);
+      // The simulated flight limit is soft. A bridge underside is solid.
+      if (high === ceiling - GEAR && d.vz > 0) {
+        impact(d, d.vz);
+        d.vz *= -.22;
+        d.bumped = true;
+      } else d.vz = Math.min(0, d.vz);
       d.capped = ceiling === Infinity;
     } else if (d.z < high - 1) d.capped = false;
     if (d.z <= floor + GEAR) {
       d.z = floor + GEAR;
+      // Check each swept step, even if the pilot released the stick
+      // while the craft was still descending.
+      if (floor === spot.waterline) {
+        d.splash = true;
+        return d;
+      }
       if (stick.climb < 0) {
         d.landed = true;
         d.vx = d.vy = 0;
+      }
+      impact(d, -d.vz, true);
+      if (d.failed) {
+        d.crashed = true;
+        d.landed = false;
+        d.vx = d.vy = d.vz = 0;
+        return d;
       }
       d.vz = Math.max(0, d.vz);
     }
   }
   d.moving = active || !d.landed;
   return d;
+}
+
+// A normal exit drops the pilot on the nearest street. Water contact
+// returns to the launch position and heading, even after orbiting.
+export function droneExit({ craft, pose, yaw, orbit }) {
+  return craft.splash ? [craft.home, craft.homeYaw] : [pose.at, yaw + orbit];
 }
 
 export const mph = (d) => Math.hypot(d.vx, d.vy, d.vz) * 0.681818;

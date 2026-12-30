@@ -123,9 +123,12 @@ import { Held, rideControls } from "./ride-controls.js";
 import { screenshotMode } from "./screenshot-mode.mjs";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
-import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
+import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
+import { distantBoston } from "./boston-distance.mjs";
+import { regionView } from "./region.mjs";
 import { neighborhood } from "./towns.mjs";
 import { clear, haze, openAir } from "./river-haze.mjs";
 import { isCharles } from "./charles.mjs";
@@ -175,7 +178,7 @@ import {
   serviceFinish, setFacadeSharpness, setRiverConditions, setWaterSurvey, shellInputs, sheltersAt,
   skylineHeight, skylinePaint, skylineSteps, skylineStyle, squareLamps, squareLindens,
   squareTrees, stationWork, stopStatus, streetMaterials, streetscapeSteps, studyFor, studyRoofs,
-  summerBank, summerGround, summerPlantingSteps, summerPonds, summerTurfSteps, summerWater,
+  summerBank, summerGround, summerPlantingSteps, summerPonds, summerTurfSteps, summerWater, flightPonds,
   terraceLift, twinGlobe, useCampusModel, useHouseShell, walkBuses, walkGrandJunction, walkPilot,
   walkTraffic, walkTrains, westWalkSteps, windsorElm, yieldTraffic,
 } from "./walk-packs.mjs";
@@ -1652,6 +1655,7 @@ const tripMap = createTripMap(mini, {
 const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "live"]);
 const BOSTON_NEAR = 900, standIns = new Set(["Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers"]);
 let riverShape = null, boston = null, bostonLoading = null, standInsOf = [];
+let outerBoston;
 const bostonFar = () => innerWidth < 700 ? 9000 : 17000;
 // A reflection can see a distant ground map before the main camera ever does.
 // Decode off the draw path so the first water pass never has to unpack a
@@ -1717,7 +1721,7 @@ function endFlyby() {
   }
 }
 function spotFlight() {
-  if (!ride?.drone || state.plain || !$("airTraffic").checked) return;
+  if (!ride?.drone || ride.craft.failed || state.plain || !$("airTraffic").checked) return;
   if (ride.preview) return endFlyby();
   ride.preview = flyby(flightIndex++);
   $("spotFlight").setAttribute("aria-pressed", "true");
@@ -1726,6 +1730,7 @@ function spotFlight() {
   canvas.focus({ preventScroll: true });
   dirty = true;
 }
+let region, groundMap;
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
@@ -1778,12 +1783,15 @@ const survey = (x, y) => {
     const ground = boston.groundAt(x, y);
     return neighbors.survey(x, y, { land: ground, water: ground, top: boston.topAt(x, y) });
   }
-  return neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
+  const spot = neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
+  if (recovery.flightWater(x, y, !state.plain && state.districts, spot.land - spot.water > 7))
+    spot.waterline = spot.water - (ground?.userData.waterOffset ?? .13);
+  return spot;
 };
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
 // path against the stonework as it is drawn.
 const flight = new T.Raycaster(), heading = new T.Vector3();
-function toBridge(a, b, room) {
+function toBridge(a, b, room, physical = false) {
   const { land, water: wet } = survey(b.x, b.y);
   if (land - wet < 5 || b.z > land + 6) return Infinity;
   const near = [["BU Bridge", nearBridge], ...riverCrossings.map(([span]) => [span.name, span.near])]
@@ -1796,7 +1804,20 @@ function toBridge(a, b, room) {
   if (far < 1e-4) return Infinity;
   flight.set(cam.position.clone().set(a.x, a.z, -a.y), heading.divideScalar(far));
   flight.far = far + room;
-  return flight.intersectObjects(near, true)[0]?.distance ?? Infinity;
+  const hit = flight.intersectObjects(near, true)[0];
+  if (physical && hit?.face) {
+    const matrix = hit.object.matrixWorld.clone();
+    if (hit.instanceId != null) {
+      const instance = new T.Matrix4();
+      hit.object.getMatrixAt(hit.instanceId, instance);
+      matrix.multiply(instance);
+    }
+    const n = hit.face.normal.clone().applyNormalMatrix(new T.Matrix3().getNormalMatrix(matrix));
+    if (n.dot(heading) > 0) n.negate();
+    // The landing gear is closer to the hub than the propeller tips.
+    if (n.y < .6 || hit.distance <= far + GEAR) strikeBridge(a, b, [n.x, -n.z, n.y]);
+  }
+  return hit?.distance ?? Infinity;
 }
 const touchSticks = () => $("dronePads").offsetWidth > 0;
 function flyOff(illustrate = true) {
@@ -1813,6 +1834,7 @@ function flyOff(illustrate = true) {
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
   below ??= farGround(streets, water, terrain, innerWidth < 700, summerPreview, B);
+  if (groundMap) below.backdrop(groundMap);
   city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
@@ -1820,6 +1842,8 @@ function flyOff(illustrate = true) {
   document.body.dataset.riding = "drone";
   $("flyDrone").classList.add("on");
   $("flyDrone").setAttribute("aria-pressed", "true");
+  $("droneHealth").textContent = "100";
+  $("droneHealth").removeAttribute("data-low");
   $("droneBar").hidden = false;
   $("droneView").textContent = "Drone's camera";
   updateBikeUI();
@@ -1848,17 +1872,21 @@ function advanceDrone(dt) {
     if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
   }
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
-  if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
+  toBridge(before, next, 1.4, true);
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
   const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
   if (road.dist > 1500 && road.dist > (ride.road ?? 0)) {
-    Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0 });
+    Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0, splash: false });
     if (!ride.edge) notice("That's the edge of the map.");
     ride.edge = true;
   } else {
     ride.edge = false;
     ride.road = road.dist;
+  }
+  if (next.splash) {
+    ride.craft = next;
+    return landDrone("Drone fell in the water. Back at the launch point.", true);
   }
   if (!ride.highNotice && next.z > CEILING + survey(next.x, next.y).land) {
     ride.highNotice = true;
@@ -1866,6 +1894,14 @@ function advanceDrone(dt) {
   }
   if (next.capped && !before.capped) notice(AIR_CEILING + " ft · top of the simulated airspace.");
   ride.craft = next;
+  if (next.crashed) return landDrone("Drone crashed. Back at the launch point.", true);
+  if (next.damage > (before.damage ?? 0)) {
+    endFlyby();
+    if (next.failed && ride.seat) droneView();
+    notice(next.failed ? "Motors failed. The drone is falling." : "Impact · " + (100 - next.damage) + "% health left.");
+    $("droneHealth").textContent = String(100 - next.damage);
+    $("droneHealth").toggleAttribute("data-low", next.damage >= 65);
+  }
   ride.pose = { at: [next.x, next.y] };
   // The view turns with the drone. After a look around, it swings back behind once you fly on.
   if (!ride.dragging && ride.orbit && (stick.turn || stick.ahead || stick.side)) {
@@ -1889,7 +1925,7 @@ function advanceDrone(dt) {
 const poseNormal = new T.Vector3();
 function poseDrone() {
   const enabled = !state.plain && $("airTraffic").checked && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
-  $("spotFlight").hidden = !enabled;
+  $("spotFlight").hidden = !enabled || !!ride.craft.failed;
   if (!enabled) endFlyby();
   drone.group.visible = !ride.preview;
   if (ride.preview) return frameFlight(cam, ride.preview);
@@ -1897,7 +1933,7 @@ function poseDrone() {
   if (floor === spot.land && terrain.enabled) terrain.normalAt(d.x, d.y, poseNormal);
   else poseNormal.set(0, 1, 0);
   const night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? embedNight?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
-  drone.pose(d, { floor, normal: poseNormal, seat: ride.seat, night });
+  drone.pose(d, { floor, normal: poseNormal, seat: ride.seat, night, overWater: floor === spot.waterline });
   const { eye, target } = droneCamera(d, ride, (x, y, z) => {
     const c = column(survey(x, y), z);
     return c.solid || z < c.floor + 0.8 || z > c.ceiling - 0.8;
@@ -1911,8 +1947,11 @@ function poseDrone() {
   cam.lookAt(target[0], target[2], -target[1]);
 }
 function landDrone(message, dropOff) {
+  // Leaving the ride mid-fall also returns to the pilot. Ordinary exits
+  // still drop the walker on the nearest street below the aircraft.
+  if (ride.craft.failed) Object.assign(ride, crashLanding(ride.craft));
   endFlyby();
-  const { pose, yaw, orbit } = ride;
+  const exit = droneExit(ride);
   ride = null;
   drone.group.removeFromParent();
   below.group.removeFromParent();
@@ -1924,7 +1963,7 @@ function landDrone(message, dropOff) {
   $("droneBar").hidden = true;
   held.clear();
   lastUI = 0;
-  if (dropOff) stepOut(pose.at, yaw + orbit);
+  if (dropOff) stepOut(...exit);
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
@@ -2564,6 +2603,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
+  g.userData.waterOffset = bank || deck ? 4.5 : .13;
   const drawnWater = illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater,
     summerPreview ? null : nextMats.solid.mat, terrain) : water;
   const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled, state.plain ? null : water);
@@ -4121,11 +4161,31 @@ function draw() {
   city.fog.density = openAir(city.fog.density, height, Math.max(openWater, lake), innerWidth < 700, poorVisibility);
   if (kaiju) city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * kaiju.size;
   if (overRiver) boston.update(city.fog.density, airy);
+  if (ride?.drone || outerBoston) {
+    outerBoston ??= distantBoston(city, () => { dirty = true; });
+    const flying = ride?.drone && nearRiver && !(trains?.visible && trains.xray);
+    outerBoston.update(cam, flying ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0, innerWidth < 700,
+      timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0),
+      state.light === "rain" || !!(liveLook?.precipitation || liveLook?.foggy));
+  }
   neighbors.update({
     x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
     reach: ride?.drone || kaiju ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
     density: city.fog.density, river: overRiver && airy ? haze.value : city.fog.density, leaves: state.light === "autumn" ? 0xffb060 : 0xffffff,
   });
+  // The outer relief stays behind the local depth buffer, even when the
+  // drone looks beyond the normal clipping distance.
+  region ??= regionView(city, map => {
+    groundMap = map;
+    below?.backdrop(map);
+    dirty = true;
+  });
+  const regional = !state.plain && !localView && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
+  // Keep the large relief maps off ordinary street and waterfront visits.
+  region.update(regional && !!ride?.drone,
+    ride?.drone ? ride.craft.z - terrain.elevationAt(s.x, s.y) : 0,
+    timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0),
+    state.light === "rain" || !!(liveLook?.precipitation || liveLook?.foggy));
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
@@ -4214,8 +4274,18 @@ function draw() {
       embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
     const status = ready && !fieldLight.settling ? "ready" : "ambient";
     if(canvas.dataset.summerLight !== status) canvas.dataset.summerLight = status;
-    summerWater(renderer, city, cam, illustrated && !wet, ground, skybox,
-      pocket.matches ? Math.min(1,summerBudget.tier) : summerBudget.tier, streetTime);
+  }
+  // Reuse the cropped water mirror, including in rain and Light mode
+  // during low flight. A high or distant drone needs no additional pass.
+  if (summerPreview || drone) {
+    const flying = ride?.drone && !ride.preview;
+    const low = flying && ride.craft.z - y0 < 80;
+    if (!summerPreview) flightPonds(ground, flying);
+    const tier = summerBudget ? (pocket.matches ? Math.min(1, summerBudget.tier) : summerBudget.tier) : 0;
+    const reflect = () => summerWater(renderer, city, cam, summerStreet(roof) && (low || (summerPreview && !wet)),
+      ground, skybox, low ? Math.max(1, tier) : tier, streetTime);
+    if (flying) drone.reflect(reflect);
+    else reflect();
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life?.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
@@ -4335,6 +4405,9 @@ function dryDeck(x, y) {
   if (nav.nearest(x, y, { maxDist: 4 })) return true;
   if (!solids || state.plain || !state.districts || !river?.visible) return false;
   const h = terrain.waterAt?.(x, y) ?? 0;
+  // Survey the drawn dock boards only on a low approach. Building a
+  // fresh patch of triangles every 45 feet is wasted work at altitude.
+  if (ride?.drone && ride.craft.z > h + 20) return false;
   if (deckPatch?.root !== solids || !deckPatch.surface.contains(x, y))
     deckPatch = { root: solids, surface: levelSurfaces([solids], x, y, h) };
   return (deckPatch.surface.under(x, y, h + 2) ?? -Infinity) > h - 4.35;

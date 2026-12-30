@@ -82,14 +82,27 @@ export function droneModel() {
   return {
     group,
     at: craft.position,
-    pose(d, { floor, normal, seat, night }) {
+    // The first-person lens hides the hull in the main pass. The water
+    // mirror still sees the moving craft, never its flat contact shadow.
+    reflect(draw) {
+      const show = craft.visible, shadow = shade.visible;
+      try {
+        craft.visible = true;
+        shade.visible = false;
+        draw();
+      } finally {
+        craft.visible = show;
+        shade.visible = shadow;
+      }
+    },
+    pose(d, { floor, normal, seat, night, overWater = false }) {
       craft.visible = !seat;
       craft.position.set(d.x, d.z, -d.y);
       craft.rotation.set(-d.pitch, -d.yaw, -d.roll);
       for (const prop of props) prop.rotation.y = d.spin * prop.userData.way;
       blurMat.opacity = d.landed ? 0.05 : 0.16;
       const height = d.z - floor, wide = 2.6 + height * 0.05;
-      shade.visible = height < 130;
+      shade.visible = !overWater && height < 130;
       shade.position.set(d.x, floor + 0.12, -d.y);
       shade.scale.set(wide, 1, wide);
       shade.quaternion.setFromUnitVectors(shade.up, normal);

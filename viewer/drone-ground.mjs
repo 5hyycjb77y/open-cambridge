@@ -4,6 +4,7 @@
 // and one of the whole city beneath it.
 import * as T from "three";
 import { runSlices } from "./slices.mjs";
+import { METRO } from "./region.mjs";
 import { graphics } from "./summer-preview.mjs";
 import { aerialFinish } from "./aerial-surface.mjs";
 import { joinAerial, lowerBanks } from "./shoreline.mjs";
@@ -37,12 +38,19 @@ function sheet(terrain, across, down, size, under, cell, summer, buildings, wate
     mesh.material.customProgramCacheKey = () => "summer-drone-lawn";
   }
   mesh.frustumCulled = mesh.visible = false;
-  function* draw(layers, trees, x, y) {
+  function* draw(layers, trees, x, y, backdrop) {
     const X = x * 10, Y = y * 10, w = across * 5, h = down * 5;
     let count = 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "#6c8450";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Fill gaps outside the mapped streets with the same regional texture
+    // visible farther out, instead of painting an abrupt rectangular lawn.
+    if (backdrop) {
+      const scale = backdrop.width / (2 * METRO);
+      ctx.drawImage(backdrop, (METRO + x - across/2)*scale, (METRO - y - down/2)*scale,
+        across*scale, down*scale, 0, 0, canvas.width, canvas.height);
+    }
     ctx.setTransform(k / 10, 0, 0, -k / 10, canvas.width / 2 - (k * X) / 10, canvas.height / 2 + (k * Y) / 10);
     for (const [shapes, color] of layers) {
       for (const [b, poly] of shapes) {
@@ -120,9 +128,15 @@ export function farGround(streets, water, terrain, compact = false, summer = fal
   const join = joinAerial(near.mesh, all.mesh, terrain, water, under);
   group.name = "Ground from the air";
   group.add(near.mesh, all.mesh);
-  let at = null, busy = false, whole = false;
+  let at = null, busy = false, whole = false, backdrop = null;
   return {
     group,
+    backdrop(image) {
+      if (backdrop === image) return;
+      backdrop = image;
+      at = null;
+      whole = false;
+    },
     async update(x, y) {
       if (busy) return;
       // A parked drone can switch between measured and level terrain.
@@ -134,17 +148,19 @@ export function farGround(streets, water, terrain, compact = false, summer = fal
       }
       if (at && whole && Math.hypot(x - at[0], y - at[1]) <= MOVE) return;
       busy = true;
+      const image = backdrop;
       const close = !at || Math.hypot(x - at[0], y - at[1]) > MOVE;
       try {
         if (close) {
-          await runSlices(near.draw(layers, trees, x, y), () => true);
+          await runSlices(near.draw(layers, trees, x, y, image), () => true);
           at = [x, y];
         } else {
-          await runSlices(all.draw(layers, trees, (west + east) / 2, (south + north) / 2), () => true);
+          await runSlices(all.draw(layers, trees, (west + east) / 2, (south + north) / 2, image), () => true);
           whole = true;
         }
         if (whole) join();
       } finally {
+        if (image !== backdrop) { at = null; whole = false; }
         busy = false;
       }
     },

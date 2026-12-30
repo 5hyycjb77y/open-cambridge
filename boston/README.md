@@ -4,6 +4,8 @@ Walk draws Boston and a little of Brookline as a view from Cambridge: from the r
 
 It loads the first time a visitor comes within 900 feet of the Charles or takes off with the drone, and adds about 820 KB. In rain and mist the haze still closes in.
 
+A separate [aerial layer](DISTANCE.md) fills the view beyond this footprint with simplified roof blocks for Roxbury, Dorchester and other Boston neighborhoods. It loads as the drone climbs.
+
 ## Files
 
 - `fetch.py FOLDER` downloads the inputs.

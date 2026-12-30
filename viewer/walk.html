@@ -548,6 +548,7 @@
       #droneBar dt {font-size:11px;color:#5b6675}
       #droneBar dd {margin:0;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
       #droneBar b {font-size:19px}
+      #droneHealth[data-low] {color:#a13620}
       #droneBar p {flex-basis:100%;margin:0;text-align:center;font-size:12px;color:#5b6675}
       #droneBar kbd {display:inline-block;min-width:18px;margin-left:3px;padding:1px 4px;border:1px solid var(--edge);border-radius:5px;background:white;color:var(--ink);font:600 11px system-ui;text-align:center}
       #droneBar .droneActions {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
@@ -588,7 +589,9 @@
           bottom:auto;top:274px;
           top:calc(anchor(--flight bottom, 262px) + 12px);
         }
-        #droneBar dl {gap:10px}
+        #droneBar dl {gap:clamp(5px,2vw,10px)}
+        #droneBar dl div {min-width:0}
+        #droneBar b {font-size:clamp(15px,4.5vw,19px)}
         body[data-riding=drone] #map {display:none}
         body[data-riding=drone] #dronePads {display:flex;justify-content:space-between;position:fixed;left:18px;right:18px;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;pointer-events:none}
         #dronePads > div {position:relative;width:132px;height:132px;border-radius:50%;background:#fcf4e58c;border:2px solid #fcf4e5e0;box-shadow:0 2px 14px #26375233;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -2289,8 +2292,8 @@
       <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
-      <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div></dl>
-      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button></div>
+      <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div><div><dt>Health</dt><dd><b id="droneHealth">100</b>%</dd></div></dl>
+      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button><a href="region/" target="_blank" rel="noopener" title="Regional map sources and limits">Map credits</a></div>
       <p><span><kbd>W</kbd><kbd>S</kbd> up, down</span><span><kbd>A</kbd><kbd>D</kbd> turn</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly</span><span><kbd>Shift</kbd> sport</span><span><kbd>V</kbd> camera</span></p>
     </section>
     <div id="dronePads" role="group" aria-label="Fly the drone">

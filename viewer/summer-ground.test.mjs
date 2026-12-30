@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as T from "three";
-import { summerGround, summerPonds, summerWater, mirrorTravel } from "./summer-ground.mjs";
+import { summerGround, summerPonds, summerWater, mirrorTravel, flightPonds } from "./summer-ground.mjs";
 import { sidewalkStone } from "./paving-stone.mjs";
 import { grassFinish } from "./memorial-lawn.mjs";
 import { aerialFinish } from "./drone-ground.mjs";
@@ -141,6 +141,25 @@ test("summer ponds retain survey holes and datum without duplicating the Charles
   summerPonds(distant,survey,2000,2000,true,true);
   assert.equal(distant.children.length,0);
   assert.equal(distant.userData.pondMotion,undefined);
+});
+
+test("Standard can reflect a drone on the first pond block and restore its flat finish", () => {
+  const group = new T.Group(), still = new T.MeshLambertMaterial({vertexColors:true});
+  const lake = [[0,0, 0,600, 600,600, 600,0]];
+  summerPonds(group,[lake],0,0,false,false,still);
+  const [mesh] = group.children, {geometry} = mesh;
+  assert.equal(mesh.material,still);
+  assert.equal(group.userData.pondMotion,undefined);
+  assert.equal(new T.Color().fromBufferAttribute(geometry.attributes.color,0).getHex(),0x517f93);
+  flightPonds(group,true);
+  assert.equal(mesh.material,riverWater());
+  assert.equal(mesh.geometry,geometry);
+  flightPonds(group,false);
+  assert.equal(mesh.material,still);
+  const xray = mesh.material = still.clone();
+  flightPonds(group,true);
+  flightPonds(group,false);
+  assert.equal(mesh.material,xray);
 });
 
 test("the mirror uses the terrain water surface, hides both river meshes and restores renderer state", () => {
