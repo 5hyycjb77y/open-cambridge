@@ -17,6 +17,8 @@ import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
 import { raisedAt, station, streetLevel } from "./harvard-deck.mjs";
 import pathGrade from "./greenway-grades.json" with { type: "json" };
+import pondGrade from "./fresh-pond-grades.json" with { type: "json" };
+import { nearFreshPond } from "./fresh-pond.mjs";
 import { EAST, WEST, basinLevels } from "./river-level.mjs";
 
 const LATTICE = 25;         // ft between draped vertices
@@ -140,28 +142,32 @@ export function createTerrain(data, water = []) {
     for (let i = 0; i < cols; i++) z[j * cols + i] = sampleGrid(data, west + i * LATTICE, north - j * LATTICE);
   const waterMask = levelWater(z, cols, rows, west, north, water);
 
-  // Both illustrated corridors share one lattice. Keep the measured grid
+  // All illustrated corridors share one lattice. Keep the measured grid
   // for water and Geometry, and rebuild only when the chosen layers change.
   const basin = water.length ? basinLevels(water, (x, y) => sampleGrid(data, x, y)) : null;
-  const field = { west, north, cols, rows, width: cols, start: 0, waterMask, z, street: z, avenue: false, memorial: false };
+  const field = { west, north, cols, rows, width: cols, start: 0, waterMask, z, street: z, avenue: false, memorial: false, pond: false };
   const sample = (x, y) => surface(field, x, y, z);
-  function setRoutes(avenue, memorial) {
-    if (field.avenue === avenue && field.memorial === memorial) return false;
+  function setRoutes(avenue, memorial, pond = avenue || memorial) {
+    if (field.avenue === avenue && field.memorial === memorial && field.pond === pond) return false;
+    field.pond = pond;
     field.avenue = avenue;
     field.memorial = memorial;
-    if (!basin || (!avenue && !memorial)) {
+    if (!basin || (!avenue && !memorial && !pond)) {
       field.street = z;
       field.paved = field.natural;
       return true;
     }
     const street = field.street = z.slice();
-    // Only apply the offline greenway fit on its original lattice.
-    // Keep z intact for water, the bed and the unillustrated view.
-    if (memorial && LATTICE === pathGrade.step && west === pathGrade.west && north === pathGrade.north &&
-        cols === pathGrade.cols && rows - padding === pathGrade.rows) {
-      for (const run of pathGrade.runs)
+    // Apply each offline path fit only on its own lattice. Preserve z
+    // for the water, the bed and the unillustrated view.
+    function apply(fit) {
+      if (LATTICE !== fit.step || west !== fit.west || north !== fit.north ||
+          cols !== fit.cols || rows - padding !== fit.rows) return;
+      for (const run of fit.runs)
         for (let n = 1; n < run.length; n++) street[run[0] + n - 1] = run[n] / 100;
     }
+    if (memorial) apply(pathGrade);
+    if (pond) apply(pondGrade);
     for (let j = 0; j < rows; j++) {
       const y = north - j * LATTICE;
       if (y > -7000 || y < -10300) continue;
@@ -230,7 +236,7 @@ function terrainWindow(field, x, y) {
   return { west, north, cols, rows, width, start: top * width + left,
     waterMask: field.waterMask && copy(field.waterMask, 1),
     z: ground, natural: slope, street: street === z ? ground : copy(street, 1),
-    paved: paved === natural ? slope : copy(paved, 2), avenue: field.avenue, memorial: field.memorial };
+    paved: paved === natural ? slope : copy(paved, 2), avenue: field.avenue, memorial: field.memorial, pond: field.pond };
 }
 
 // The drawn surface. It matches the bilinear grid at every lattice point. Inside a cell it follows
@@ -249,6 +255,7 @@ export function terrainSurface(field, basin) {
   const { west, north, cols, rows, width, start, z, natural } = field;
   function levels(x, y) {
     if (field.street === z) return z;
+    if (field.pond && nearFreshPond(x, y)) return field.street;
     // The basin wall and Harvard Bridge have their own land / water
     // boundaries. Elsewhere only the greenway changes the street grid.
     if (field.memorial) {
@@ -270,7 +277,14 @@ export function terrainSurface(field, basin) {
     floorAt(x, y) {
       const cover = field.waterMask ? surface(field, x, y, field.waterMask) : 0;
       const base = surface(field, x, y, z) - .27 - (4.65 - .27) * cover;
-      return field.memorial && cover < 1 ? Math.min(base, surface(field, x, y, field.street) - .27) : base;
+      const fitted = field.memorial || (field.pond && nearFreshPond(x, y));
+      return fitted && cover < 1 ? Math.min(base, surface(field, x, y, field.street) - .27) : base;
+    },
+    // With no river deck this floor is only 0.14 ft below open water.
+    // Keep the gap-filling plane below the reservoir and below the paths.
+    shallowAt(x, y) {
+      if (!field.pond || !nearFreshPond(x, y)) return this.elevationAt(x, y);
+      return Math.min(surface(field, x, y, z), surface(field, x, y, field.street));
     },
     // The river itself, which runs on under the bridge.
     waterAt(x, y) {
@@ -303,7 +317,11 @@ export function terrainSurface(field, basin) {
 // Heights that ground.js gives to open water and to the plane under it. These
 // follow the river, even where a bridge or a river wall stands above.
 const wet = (h) => Math.abs(h + 0.13) < 0.004 || Math.abs(h + 4.5) < 0.004 || Math.abs(h + 4.65) < 0.004;
-const levelFor = (terrain, h, x, y) => (terrain.waterAt && wet(h) ? terrain.waterAt(x, y) : terrain.elevationAt(x, y));
+function levelFor(terrain, h, x, y) {
+  if (terrain.waterAt && wet(h)) return terrain.waterAt(x, y);
+  if (terrain.shallowAt && Math.abs(h + .27) < .004) return terrain.shallowAt(x, y);
+  return terrain.elevationAt(x, y);
+}
 
 // Cut every triangle along the lattice and its diagonals, then lift the pieces. All attributes are
 // interpolated. With a center, ground outside the window around it is dropped.

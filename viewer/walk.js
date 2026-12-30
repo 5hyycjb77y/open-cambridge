@@ -2355,7 +2355,7 @@ function courtInView(x, y) {
 async function buildBlock(seq, x, y, force) {
   const bank = !state.plain && state.memorial && (nearMemorial(x, y, parkRange) || nearBridge(x, y, parkRange) || distanceToWater(x, y, parkRange) < parkRange ||
     nearNewell(x, y, parkRange) || riverCrossings.some(([span]) => span.near(x, y, parkRange)));
-  const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
+  const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial, !state.plain);
   // Walk uses the district facades instead of the park's simplified boat bays.
   // Rebuild the cached landings when the user switches those facades on or off.
   if (river && (changed || river.userData.boathouses !== state.districts)) {
@@ -2536,7 +2536,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
   const drawnWater = summerPreview && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
-  const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
+  const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled, state.plain ? null : water);
   if (finish) {
     drawTactile(g, x, y);
     yield;
