@@ -334,13 +334,18 @@ class Building:
             u, z = (u0 + u1) / 2, (z0 + z1) / 2
             ru, rz = (u1 - u0) / 2, (z1 - z0) / 2
             arch = p["style"] == "arched"
-            octagon = p["style"] == "octagonal"
+            diamond = p["style"] == "diamond"
             if arch:
                 rz, z = ru, z1 - ru  # semicircle springs from the tops of the jambs
             if min(ru, rz) <= .52 or (arch and z - z0 <= 1.04):
                 raise ValueError(f"{n} is too small for {p['style']} trim and frame")
 
-            if octagon:
+            if diamond:
+                # One point at the middle of each box edge. Inset perpendicular
+                # to the sloping edges, including when the diagonals differ.
+                dx, dz = np.array([1, 0, -1, 0]), np.array([0, 1, 0, -1])
+                casing, inner = .16, .26
+            elif p["style"] == "octagonal":
                 # Flat sill and head. Scale by the apothem so all four flats
                 # land on the measured box, even on a slightly taller light.
                 t = np.arange(8) * np.pi / 4 + np.pi / 8
@@ -352,7 +357,11 @@ class Building:
                 casing, inner = .36, .52
 
             def opening(inset, near, far):
-                rim = np.c_[u + (ru - inset) * dx, z + (rz - inset) * dz]
+                if diamond:
+                    scale = 1 - inset * np.hypot(1 / ru, 1 / rz)
+                    rim = np.c_[u + scale * ru * dx, z + scale * rz * dz]
+                else:
+                    rim = np.c_[u + (ru - inset) * dx, z + (rz - inset) * dz]
                 if arch:
                     rim = np.vstack([rim, [u0 + inset, z0 + inset], [u1 - inset, z0 + inset]])
                 return place(hull([np.insert(q, axis, A + sign * d) for d in (near, far) for q in rim]))

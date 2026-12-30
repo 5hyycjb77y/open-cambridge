@@ -14,7 +14,7 @@ from shapely.geometry import Polygon, box
 
 SIDE = dict(front=(0, -1), back=(0, 1), left=(1, 1), right=(1, -1))
 # The photo box encloses the opening. Its full sides are not edges to snap to.
-SHAPED_WINDOWS = ("round", "arched", "octagonal")
+SHAPED_WINDOWS = ("round", "arched", "octagonal", "diamond")
 KEEP = ("shutters", "hood", "panes", "post", "grid", "both", "style", "trim", "lintel", "sill")
 
 
