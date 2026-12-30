@@ -10,7 +10,7 @@ WORK = KIT / "work"  # ignored by Git
 PHOTOS = WORK / "photos"
 SITE = "https://housing.crschmidt.net"
 COLLECTIONS = {"photo_2019": "prop-images", "photo_2021": "cambma-images-2021"}
-CITY = "https://www.cambridgema.gov/propertydatabase"  # for the links find.py prints, and for one record a person is authorized to fetch. See city-photos.md
+CITY = "https://www.cambridgema.gov/propertydatabase"  # only for the links find.py prints for a person to open
 MOST = 6  # a lot with many condo accounts repeats one picture
 
 sys.path.insert(0, str(KIT))

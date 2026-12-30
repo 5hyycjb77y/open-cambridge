@@ -85,51 +85,21 @@ class Guide(unittest.TestCase):
                 with self.subTest(file=file.name, address=address), self.assertRaises(SystemExit):
                     prepare.city_photo(file, address)
 
-    def test_direct_access_rejects_lists_before_any_request_or_write(self):
-        from unittest.mock import patch
-        import prepare
-
-        with patch.object(prepare, "WORK") as work, patch.object(prepare, "one") as one, patch.object(prepare.subprocess, "run") as run:
-            for extra in ([], ["--one"]):
-                with patch("sys.argv", ["prepare.py", "8004", "8067", "--from-city", *extra]):
-                    with self.assertRaisesRegex(SystemExit, "single authorized row"):
-                        prepare.main()
-            work.mkdir.assert_not_called()
-            one.assert_not_called()
-            run.assert_not_called()
-
-    def test_city_page_gives_only_its_photos(self):
+    def test_no_option_fetches_city_pages(self):
+        import contextlib
         import io
-        from unittest import mock
+        from unittest.mock import patch
 
-        import gather
         import prepare
-        from PIL import Image
 
-        page = """<p>Owner PRIVATE PERSON</p><h2>Building Information</h2><table><tr><td>Style</td><td>COLONIAL</td></tr>
-            <tr><td>Owner</td><td>PRIVATE PERSON</td></tr></table>""" + "".join(
-            f'<a href="/Assess/PropertyDatabase/Photos/0123/{n}.jpg">x</a>' for n in "abcd")
-        raw = io.BytesIO()
-        Image.new("RGB", (40, 30)).save(raw, "JPEG")
-        asked = []
-
-        def city(path):
-            asked.append(path)
-            return (page.encode(), None) if path.startswith("/propertydatabase/") else (raw.getvalue(), "Sat, 25 May 2019 12:25:16 GMT")
-
-        with tempfile.TemporaryDirectory() as t, mock.patch.object(prepare, "PHOTOS", Path(t)), mock.patch.object(gather, "city", city):
-            with mock.patch.object(gather, "records", lambda lot: [{"pid": "5", "stateclasscode": "101"}]):
-                got = prepare.fetch_city(1, "1-1", None, {})
-                self.assertEqual(asked, ["/propertydatabase/5"] + [f"/Assess/PropertyDatabase/Photos/0123/{n}.jpg" for n in "abc"])
-                self.assertNotIn("PRIVATE", str(got))
-                self.assertEqual([f.suffix for f in Path(t).rglob("*") if f.is_file()], [".jpg"] * 3)
-                prepare.fetch_city(1, "1-1", "5", {})
-                self.assertEqual(len(asked), 5, "photos already here are not asked for again")
-                with self.assertRaises(SystemExit):
-                    prepare.fetch_city(1, "1-1", "6", {})
-            with mock.patch.object(gather, "records", lambda lot: [{"pid": "5"}, {"pid": "6"}]), self.assertRaises(SystemExit):
-                prepare.fetch_city(1, "1-1", None, {})
-            self.assertEqual(len(asked), 5)
+        with patch.object(prepare, "WORK") as work, patch.object(prepare.subprocess, "run") as run, patch("sys.argv", ["prepare.py", "8004", "--from-city"]):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                prepare.main()
+        work.mkdir.assert_not_called()
+        run.assert_not_called()
+        for f in [*HERE.rglob("*.md"), *(HERE / "tools").glob("*.py")]:
+            if f.name != "test_guide.py":
+                self.assertNotIn("--from-city", f.read_text(), f.name)
 
     def test_scan_measures_the_share_with_a_roof(self):
         from unittest import mock
