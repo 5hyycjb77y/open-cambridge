@@ -523,10 +523,29 @@ function treeGeometry(T, curb, castShadows, canopy) {
     shadePatch(p0.x, p0.z, 4.1 + radius * 3, 3.3 + radius * 3, 0.6, true);
     shadePatch(p0.x - 0.5, p0.z - 0.23, 3.45 + radius, 1.98 + radius, 0.44, true);
   }
-  function shrub(x, z, width = 4, height = 3) {
+  // Tall, narrow evergreens beside a path. A single tilted spray the
+  // height of the hedge would extend several feet beyond its footprint.
+  // Stack short whorls and narrow them towards the leader instead.
+  function upright(x, z, w, h, r) {
+    const count = clamp(Math.ceil(2.6 * h / w), 4, 18), step = h / (count + 1.4);
+    limb([pt(x, -.08, z), pt(x, .88 * h, z)], [w * .026, .025], 5, r);
+    const palette = [.79, .98, .72];
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1), width = w * (1 - .65 * t ** 3 - Math.max(0, .20 - t));
+      for (let j = 0; j < 6; j++) {
+        const a = 2.4 * i + TAU * j / 6 + .20 * r(), d = width * (.21 + .05 * r());
+        const c = pt(x + d * Math.sin(a), (i + 1.16 + .08 * r()) * step, z + d * Math.cos(a));
+        card(c, width * (.48 + .08 * r()), 2.13 * step, a, .19 - .15 * t, .19 * (r() - .5),
+          .69 + .33 * t + .18 * Math.sin(a) + .17 * r(), 4 + j % 2, palette);
+      }
+    }
+    shadePatch(x, z, 1.43 * w, 1.36 * w, .82, true);
+  }
+  function shrub(x, z, width = 4, height = 3, form) {
     const w = Math.max(0.25, width),
       h = Math.max(0.25, height);
     const r = random((Math.round(x * 1733 + z * 7451) ^ Math.round(3841 * h)) | 0);
+    if (form === "upright") return upright(x, z, w, h, r);
     const palette = [
       [0.83, 0.93, 0.71],
       [1.05, 0.9, 0.49],
@@ -644,7 +663,7 @@ export function* generateTreeSteps(T, points, curb = 0, castShadows = false, can
   for (const point of points) {
     // Grown trees cost a few milliseconds each. Keep fallback frames short.
     if (++count % 8 === 0 || (point[6] && !point[3])) yield;
-    if (point[0] === "shrub") shrub(point[1], point[2], point[3], point[4]);
+    if (point[0] === "shrub") shrub(point[1], point[2], point[3], point[4], point[5]);
     else tree(...point);
   }
   yield;

@@ -62,8 +62,12 @@ const cogswell = [
 // 20 Decatur. The front flight lands on the short walk and the deck
 // stair on the gravel path at nearly the same level.
 const decatur = [216, "b7dfec3b150f", [[1726.878, -6203.433, .047], [1696.202, -6222.827, -.193]], pathHeight];
+// 25 Jay. The landing to the right of the three lights steps down
+// parallel to the wall. Seat the last tread on the court paving.
+const jay = [4815, "1dd83c26f52f", [[484.156, -4614.260, 1.058]], pathHeight];
 const stairGrades = [
   decatur,
+  jay,
   // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
   // street stair and garage panels meet the flatter paving in walk_details.py.
   [4844, "7519dba0a0a3", [[495.427, -4519.298, -1.147]], pathHeight],
@@ -133,6 +137,25 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // 25 Jay stands behind two street façades. The 2023 and 2026
+  // flights show the narrow court, three upright shrubs and a strip
+  // beside the steps. Estimate the edges in shade. The 2021 heights
+  // put the tallest crown between the other two.
+  [4815, {
+    onCourt: streets =>
+      streets.drives?.[7367]?.[0]?.join() ===
+        "5558,-46249,5502,-46256,5501,-46248,5373,-46265,5356,-46160,5547,-46136" &&
+      streets.perimeters?.fences?.[14972]?.join() === "14973,FENCE,0,4951,-46322,4914,-46042,4894,-45913",
+    view: [487.450, -4616.317, 482.201, -4614.206, 574.747, -4616.064, { x: 488.875, y: -4624.649 }],
+    axis: [.114339, -.993442],
+    pavers: [
+      [[485.946,-4613.887], [482.282,-4614.309], [485.042,-4636.475], [489.055,-4636.048],
+        [488.339,-4625.758], [494.077,-4625.026], [493.760,-4622.647], [488.794,-4623.259],
+        [487.617,-4615.798], [486.220,-4615.953]],
+    ],
+    shrubs: [[490.326,4612.714,3.97,10.03,"upright"], [491.157,4620.558,4.43,19.54,"upright"],
+      [492.145,4627.791,4.14,13.32,"upright"]],
+  }],
   // 22 Decatur hides the rear house. Look down the mapped parking court
   // and continue the concrete strip to the stair under the curved hood.
   [216, {
@@ -513,6 +536,25 @@ function decaturTrees(fit) {
     [72,72,105,65,47,108,88,62]);
 }
 
+function jayTrees(fit) {
+  // The north wing stands just two feet from the estimated stem.
+  // Within 7.5 ft of it, three vegetation returns between 5.1 and
+  // 26 ft sit at 19.39–20.87 ft above the datum. Start the full crown
+  // at 26 ft so even its lowest distant sprays clear the two roofs.
+  const north = fit(51631, 4700, -46002, "177,47,11,54,27,13,37,54,31,13,39,20,20,19,17,12,11",
+    [54,27,13,37,54,25,13,24]);
+  if (north) {
+    north.row = north.row.slice();
+    north.row[2] = 26;
+    north.row[11] = 10;
+  }
+  // At the other end the garden eave is 10.4 ft to the north. The
+  // 42 vegetation returns at 8–21 ft within 15 ft of the point have
+  // a median offset of 1.64 ft west and 4.61 ft south. Lean partway.
+  fit(51628, 4590, -46503, "138,44,7,21,33,22,25,22,32,30,21,19,18,20,19,17,10",
+    [18,16,14,25,22,32,30,21], [-1,-2.5,12]);
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -523,7 +565,8 @@ export function courtTree(inventory, yards, surveyed) {
   const lofts = fitCourt(inventory, surveyed, porter, "porter", porterTrees);
   const court = fitCourt(inventory, lofts, bellis, "bellis", bellisTrees);
   const rowHouses = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
-  const shape = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
+  const garden = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
+  const shape = fitCourt(inventory, garden, [jay], "jay", jayTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
