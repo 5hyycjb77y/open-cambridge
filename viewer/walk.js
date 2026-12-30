@@ -5260,7 +5260,7 @@ function syncPrecipitation(kind) {
 }
 // Wind and flow on the Charles. The fixed lights use a typical October hour, the
 // Time Machine its own month and hour, and Live the weather and the USGS gauge.
-let riverNow, riverKey, riverGauge, riverAsked = 0;
+let riverNow, riverGauge, riverAsked = 0;
 // Crews follow the same clock, running on from the hour of the chosen light.
 let launches = null;
 let crews = null, sails = null, riverLight, riverHour, riverSeconds = 0, riverSince = 0;
@@ -5277,9 +5277,7 @@ function syncRiver() {
       : presetStart(riverHour);
   }
   riverLight = state.light;
-  const key = [riverNow.wind.toFixed(1), Math.round(riverNow.from), riverNow.flow].join();
-  if (key !== riverKey) setRiverConditions(riverNow);
-  riverKey = key;
+  setRiverConditions(riverNow, state.light);
   if (river) river.userData.conditions = describeRiver(riverNow);
   // Ask for the gauge only in Live, near the river, and at most every 30 minutes.
   if (isLive && river?.visible && performance.now() > riverAsked) {
@@ -7274,7 +7272,7 @@ function fitDrawings() {
   fitted = true;
   const yards = yardData;
   setWaterSurvey(water, streets.trees);
-  if (riverNow) setRiverConditions(riverNow);
+  if (riverNow) setRiverConditions(riverNow, state.light);
   const homes = new URLSearchParams(location.search).get("homes") !== "0";
   if (homes) {
     clearYardDoors(inventory, shapeData, yards, streets.trees);
