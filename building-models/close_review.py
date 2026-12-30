@@ -169,9 +169,12 @@ def screened_panes(data, entry):
                 if shape.area > 1e-9:
                     patches.append(shape)
         if patches:
-            # Both sides of a board can project to the same patch.
+            # Opposite faces can project to nearly coincident edges.
+            # Union on a grid 5,000 times finer than the packed vertices
+            # so rounding noise cannot fill the space between trim boards.
             pane = box(-w / 2, 0, w / 2, h)
-            fraction = pane.intersection(union_all(patches)).area / pane.area
+            mask = union_all(patches, grid_size=1e-6)
+            fraction = pane.intersection(mask).area / pane.area
             if fraction > .90:
                 hits.append(dict(pane=i, fraction=round(fraction, 5)))
     return hits
