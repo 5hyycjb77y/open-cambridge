@@ -109,8 +109,11 @@ export function works(f, p, study) {
   if (w < 4 || h < 28) return false;
   const old = f.row === 16586;
   if (old && front) {
-    p.box(59.1, h - 0.16, -66.6, 29.8, study.peak - h + 0.16, 37.8, 0x909288);
-    p.box(59.1, study.peak - 0.47, -66.6, 30.18, 0.47, 38.13, 0x6b736e);
+    // End the body inside the cap. Only the wider top face reaches the
+    // surveyed peak, so the two colors cannot alternate in the drone view.
+    const cap = 0.47, base = h - 0.16;
+    p.box(59.1, base, -66.6, 29.8, study.peak - cap / 2 - base, 37.8, 0x909288);
+    p.box(59.1, study.peak - cap, -66.6, 30.18, cap, 38.13, 0x6b736e);
     p.box(59.1, h + 2, -47.54, 19.41, 7.26, 0.41, louver);
     if (f.fine) for (let i = 0; i < 6; i++) p.box(59.1, h + 2.23 + i * 1.21, -47.26, 19.52, 0.18, 0.26, pipe);
   }
@@ -150,11 +153,12 @@ function mechanical(f, p, study, older) {
   const w = older ? 51.4 : 47,
     d = older ? 168 : 106;
   const roof = study.peak,
+    cap = 0.62,
     base = study.height,
     split = older ? 68.4 : 45.91;
   p.box(x, base - 0.21, z, w, split - base + 0.21, d, louver);
-  p.box(x, split, z, w + 0.38, roof - split, d + 0.44, panel);
-  p.box(x, roof - 0.62, z, w + 0.87, 0.62, d + 0.91, trim);
+  p.box(x, split, z, w + 0.38, roof - cap / 2 - split, d + 0.44, panel);
+  p.box(x, roof - cap, z, w + 0.87, cap, d + 0.91, trim);
   p.box(x, split - 0.69, z, w + 0.5, 0.76, d + 0.58, 0x858777);
   if (!near(f)) return;
   for (let j = 1; j <= 5; j++)

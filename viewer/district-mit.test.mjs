@@ -150,6 +150,25 @@ test("Surveyed stepped roofs stay inside the original City footprints", () => {
   for (const [x, , z] of plan.args[0]) assert.ok(main.inside(...world(plan.ref, x, z)));
 });
 
+test("the utility penthouse and both cooling towers expose a single roof cap", () => {
+  for (const row of [16586, 16949, 17486]) {
+    const { study } = sites.get(row);
+    for (const [distance, mobile] of [[32, false], [435, true]]) {
+      const boxes = trace(row, distance, mobile)
+        .filter(({ name, args: [, , , w, , d] }) => name === "box" && w > 20 && d > 30)
+        .map(({ args: [x, y, z, w, h, d] }) => ({ x, y, z, w, d, top: y + h }))
+        .sort((a, b) => b.top - a.top);
+      const [cap, body] = boxes;
+      assert.ok(Math.abs(cap.top - study.peak) < 1e-3, String(row));
+      assert.ok(body.top < cap.top - 0.1, `row ${row} has competing roof faces`);
+      assert.ok(body.top >= cap.y, `row ${row} has a gap below its cap`);
+      assert.equal(body.x, cap.x);
+      assert.equal(body.z, cap.z);
+      assert.ok(body.w < cap.w && body.d < cap.d);
+    }
+  }
+});
+
 function polygons(polys) {
   return createWalls(
     polys.map((poly) => {
