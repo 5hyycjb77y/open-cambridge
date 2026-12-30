@@ -405,6 +405,23 @@ def laurel_grade(name, vertices):
     return fit_flight(vertices, 2.60, .199, -.186)
 
 
+def ellery_grade(site, name, vertices):
+    """Meet the garden without shifting the landing or the court stairs."""
+    if site != (5644, "453-11", "a2b044992143"):
+        return vertices
+    # Seated at the parking court, the north lawn in Walk is
+    # 42.641 + .31 - 42.305 = +.646 ft. The scan puts it at +.418.
+    if name == "garden stair":
+        return fit_flight(vertices, 4.117, .418, .646)
+    if name == "garden handrail":
+        # The rail ends on the last tread, five of the six rises down.
+        # Vary the shift along its run so the uprights keep their height.
+        v = np.array(vertices, float)
+        v[:, 2] += (.646 - .418) * 5 / 6 * (v[:, 0] + 2.511) / (2.173 + 2.511)
+        return v
+    return vertices
+
+
 def putnam_grade(name, vertices):
     """Keep the street steps and back landing fixed at 543 Putnam."""
     # At the illustrated porch grade, the lawn at the garden foot
@@ -1551,6 +1568,8 @@ def pack(row, compact=False, fit_grid=False):
             v = side_grade(row, name, v)
         elif row == 4355:
             v = perry_grade(site, name, v)
+        elif row == 5644:
+            v = ellery_grade(site, name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)

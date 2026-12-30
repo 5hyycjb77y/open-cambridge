@@ -85,6 +85,18 @@ export function addressesByLot(addresses) {
   return lots;
 }
 
+// A single building can have two City points, as at 2 and 3 Farrell Way.
+// Require both literal addresses. A hyphen could be a unit or a range.
+export function buildingAddressList(labels = [], caption = "", escape) {
+  const pair = /^(\d+) and (\d+) (.+)$/.exec(caption);
+  if (pair && pair[1] !== pair[2]) {
+    const first = pair[1] + " " + pair[3], second = pair[2] + " " + pair[3];
+    if (labels.includes(first) && labels.includes(second))
+      labels = labels.filter(label => label !== first && label !== second);
+  }
+  return addressList(labels, caption, escape);
+}
+
 // A small link that opens the lot's remaining addresses in a tooltip. The card already
 // shows the parcel label, so leave that one out.
 export function addressList(labels = [], parcelLabel = "", escape) {

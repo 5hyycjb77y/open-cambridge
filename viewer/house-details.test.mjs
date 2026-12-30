@@ -175,6 +175,75 @@ test("The rear houses at Pearl and Sixth keep their own addresses and stair leve
   }
 });
 
+test("the steep slate at 10-2 Ellery ends at the original flat roof", () => {
+  const entry = index.rows[5644], data = bytes(5644);
+  const roofs = readDetail(data, entry).groups.filter(g => g.kind === "roof");
+  const slope = roofs.find(g => g.slate);
+  assert.equal(slope.paint, "#434b5a");
+  assert.equal(roofs.find(g => g.paint === "#484c52").slate, undefined);
+  const levels = slope.faces.map(face => {
+    const [a, b, c] = face.map(p => new Vector3(...p));
+    return Math.abs(new Triangle(a, b, c).getNormal(new Vector3()).z);
+  });
+  assert.equal(levels.filter(z => z > slope.slate[2] && z < slope.slate[3]).length, 12);
+  for (const changed of [{ id: "other" }, { file: "5644.bin?v=replaced" }])
+    assert.ok(readDetail(data, { ...entry, ...changed }).groups.every(g => !g.slate));
+});
+
+test("The court houses keep their own doors, current lot, and two ends of every stair", async () => {
+  const { B, P, streets } = await localCity();
+  const checks = [
+    [655, "2 and 3 Farrell Way", /do not assign a number/, 11, ["screen door", "fan door"]],
+    [3887, "462 Putnam Ave", /two three-story bays/, 54, ["entrance 1", "entrance 2"]],
+    [5644, "10-2 Ellery St", /four dormers.*three above the garden/, 24, ["return entrance", "north return"]],
+  ];
+  const byRow = new Map(checks.map(([n]) => [n, B.find(b => b[4] === n)]));
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const site = () => ({ base: 0, bottom: 0 });
+  assert.equal(houseSeats(byRow, (_, close) => !close, terrain, site), undefined);
+  const seats = houseSeats(byRow, () => true, terrain, site);
+  for (const [n, label, note, panes, doors] of checks) {
+    const b = byRow.get(n), parcel = P[b[5][0][0]], detail = readDetail(bytes(n), index.rows[n]);
+    assert.equal(houseAddress(b, parcel), label);
+    assert.equal(houseAddress(b, parcel.with(1, "new lot")), undefined);
+    assert.equal(houseAddress(b, parcel.with(2, "new parcel")), undefined);
+    assert.equal(houseAddress(b.with(0, "changed"), parcel), undefined);
+    assert.equal(houseAddress(b.with(2, "OUTBLDG"), parcel), undefined);
+    assert.match(modelNote(b, true), note);
+    assert.match(modelNote(b), /Walk estimates the openings/);
+    assert.equal(houses.rows[n][6], 0);
+    assert.equal(detail.panes.length, panes);
+    const { spec } = JSON.parse(readFileSync(new URL("building-models/specs/" + n + ".json", root)));
+    assert.deepEqual(spec.parts.filter(p => p.type === "door").map(p => p.name), doors);
+    if (n === 3887) assert.equal(spec.parts.filter(p => /floor [123] return [01]$/.test(p.name)).length, 12);
+    if (n === 5644) assert.equal(spec.parts.filter(p => /dormer \d sash$/.test(p.name)).length, 9);
+    const vertices = detail.groups.flatMap(g => g.faces.flat());
+    // Probe the outside corners in the actual packed mesh. The garden
+    // stair at Ellery must also reach the higher lawn across the house.
+    const flights = n === 655 ? [
+      [2507.926, -2575.712, (3.647 + .02) / 7], [2504.751, -2581.974, (3.647 + .02) / 7],
+    ] : n === 3887 ? [
+      [509.995, -6909.714, .405], [501.896, -6903.326, .405],
+    ] : [
+      [241.218, -2862.752, .575], [243.740, -2857.389, .575],
+      [273.441, -2840.118, .5785], [274.523, -2837.818, .5785],
+    ];
+    for (const [x, y, rise] of flights) {
+      const top = Math.max(...vertices.filter(([u, v]) => Math.hypot(x - u, y - v) < .01).map(p => p[2]));
+      const ground = insidePolygon(streets.parking[431], x*10, y*10) ? .34 :
+        insidePolygon(streets.drives[n === 655 ? 1744 : 226], x*10, y*10) ? .33 : .31;
+      const actual = top + seats.get(b).base - terrain.elevationAt(x, y) - ground;
+      assert.ok(Math.abs(actual - rise) < (n === 5644 ? .02 : .13), n + " bottom rise " + actual);
+    }
+  }
+  for (const n of [143, 3869, 3899, 5668, 5975, 6027, 6081]) {
+    const b = B.find(b => b[4] === n);
+    assert.equal(houseAddress(b, P[b[5][0][0]]), undefined);
+    assert.equal(houseCourt(b, streets), undefined);
+  }
+});
+
 test("Maple has a new entrance on the drive and a wide garden opening", async () => {
   const { B, streets } = await localCity();
   const house = B.find(b => b[4] === 775);
@@ -1158,9 +1227,9 @@ test("The court views face their own footprints and can return to the street", a
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
   assert.deepEqual(links.map(b => b[4]).sort(), [
-    216, 368, 775, 782, 825, 936, 2542, 3811, 3918, 3924, 4439, 4675, 4815, 4839, 5153, 5571, 18049, ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
+    216, 368, 655, 775, 782, 825, 936, 2542, 3811, 3887, 3918, 3924, 4439, 4675, 4815, 4839, 5153, 5571, 5644, 18049, ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
   ].sort());
-  const drivesByRow = new Map([[368, 855], [775, 1951], [782, 1936], [825, 7442], [936, 7253], [2542, 6901], [3811, 206],
+  const drivesByRow = new Map([[368, 855], [655, 1744], [775, 1951], [782, 1936], [825, 7442], [936, 7253], [2542, 6901], [3811, 206], [3887, 226],
     [3924, 242], [4439, 497], [4675, 676], [4839, 796], [18049, 8311]]);
   for (const b of links) {
     const rear = bellis.includes(b[4]), drive = drivesByRow.get(b[4]);
@@ -1203,8 +1272,8 @@ test("The court views face their own footprints and can return to the street", a
       drives[7367] = structuredClone(drives[7367]);
       drives[7367][0][0]++;
       assert.equal(houseCourt(b, { ...streets, drives }), undefined);
-    } else if (b[4] === 216 || b[4] === 3918) {
-      const lot = b[4] === 216 ? 143 : 99;
+    } else if (b[4] === 216 || b[4] === 3918 || b[4] === 5644) {
+      const lot = b[4] === 216 ? 143 : b[4] === 5644 ? 431 : 99;
       assert.ok(insidePolygon(streets.parking[lot], 10 * x, 10 * y));
       const others = createWalls(B.filter(other => other !== b));
       assert.equal(others.reach(x, y, e - x, n - y), 1);
@@ -1244,6 +1313,7 @@ test("The court views face their own footprints and can return to the street", a
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
     assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" :
       b[4] === 782 || b[4] === 825 ? "Amory St" :
+      b[4] === 655 ? "Farrell Way" : b[4] === 3887 ? "Putnam Ave" : b[4] === 5644 ? "Ellery St" :
       b[4] === 3811 ? "Pearl St" : b[4] === 5571 ? "Sixth St" :
       b[4] === 775 ? "Maple Ave" : b[4] === 368 ? "Howard St" : b[4] === 3924 ? "Hamilton St" : b[4] === 5153 ? "Franklin St" : b[4] === 4439 ? "Cottage St" :
       b[4] === 2542 ? "Hubbard Ave" : b[4] === 3918 ? "Glenn Ter" : b[4] === 18049 ? "Montgomery St" :
@@ -1483,8 +1553,8 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   assert.deepEqual(points[plant], [-36099, 47674, 3.6]);
   assert.equal(treeIndex(points, inv).get(points[plant])[1], plant);
   const source = treeShapes(inv, shapes), ids = [4618, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 46725, 48119, 48125, 48126, 48524,
-    50947, 51073, 51084, 51086, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
-    54182, 55399, 55400, 55404, 55407, 58012, 58013, 58015];
+    50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
+    54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015];
   const before = structuredClone(ids.map(source)), fitted = courtTree(inv, yards, source);
   assert.deepEqual(ids.map(source), before);
   const linden = inv.records[4618];
@@ -1498,11 +1568,13 @@ test("The fitted street and yard trees clear the packed houses at all three dist
       continue;
     }
     assert.equal(fitted(i).row[1], source(i).row[1]);
-    if ([46114, 50947, 51084, 51086, 51643, 52081, 52082, 52083, 53178, 53229,
-        54182, 55399, 55400, 55404, 55407, 58012, 58013, 58015].includes(i)) {
+    if ([46114, 50947, 51084, 51086, 51117, 51508, 51511, 51513, 51643, 52081, 52082, 52083, 53178, 53229,
+        54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015].includes(i)) {
       const [[east, north, gap, height]] = fitted(i).facade;
       assert.ok(Math.abs(Math.hypot(east, north) - 1) < .00001);
       if (i === 46114) assert.deepEqual([gap, height], [9.76, 14]);
+      else if (i === 51513) assert.deepEqual([gap, height], [7.14, 36.8]);
+      else if (i === 54847) assert.deepEqual([gap, height], [8.06, 7]);
       else if (i === 53229) assert.deepEqual([gap, height], [3.3, 22]);
       else if (i === 54182) assert.deepEqual([gap, height], [7.73, 11]);
       else if ([55399, 55400, 55404, 55407].includes(i)) {
@@ -1521,7 +1593,8 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   }
 
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
-  const byRow = new Map([216, 368, 775, 782, 825, 2542, 3811, 3924, 4162, 4355, 4413, 4439, 4815, 5062, 5153, 5571, ...bellis, ...cogswell, 18080, 18081, 18099, 18100, 18101, 18102]
+  const byRow = new Map([216, 368, 655, 775, 782, 825, 2542, 3811, 3887, 3924, 4162, 4355, 4413, 4439, 4815, 5062, 5153, 5571, 5644,
+    ...bellis, ...cogswell, 18080, 18081, 18099, 18100, 18101, 18102]
     .map(row => [row, [index.rows[row].id, , "BLDG", , row]]));
   const seats = houseSeats(byRow, () => true, terrain, () => ({ bottom: 0 }));
   // The branches can block a walker well before reaching the wall.
@@ -1609,8 +1682,8 @@ test("Only the fitted crowns change, clearing 15 and its approach even at a dist
     if (shape(j)?.row !== fitted(j)?.row || shape(j)?.near !== fitted(j)?.near || shape(j)?.facade !== fitted(j)?.facade)
       changed.push(j);
   assert.deepEqual(changed, [4618, i, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 48119, 48125, 48126, 48524,
-    50947, 51073, 51084, 51086, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
-    54182, 55399, 55400, 55404, 55407, 58012, 58013, 58015]);
+    50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
+    54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015]);
 
   // Build both ways with independent caches. A switch to Geometry and
   // back must match a fresh visit, even though both trees share a seed.

@@ -103,6 +103,11 @@ const perry = [4355, "48048aa10c97", [[1432.845, -5818.277, 1.018], [1428.656, -
   [1425.63, -5818.659, 1.018]], pathHeight, true];
 // Rear house at 252 Pearl. The entry flight ends on the drive.
 const pearl = [3811, "9f8717c4eaee", [[853.237, -7080.837, -.371], [855.768, -7077.554, -.371]], .33, true];
+// Both ends of each lower tread. At Ellery the landing faces the
+// parking court. At Farrell and Putnam the outer corners touch grass.
+const farrell = [655, "002b2bdb41bb", [[2507.926, -2575.712, -.02], [2504.751, -2581.974, -.02]], .33, true];
+const putnam = [3887, "3d07b8961b32", [[509.995, -6909.714, 1.056], [501.896, -6903.326, 1.056]], .33, true];
+const ellery = [5644, "2d460972469f", [[241.218, -2862.752, -.362], [243.740, -2857.389, -.362]], .34, true];
 // 61 A/B Sixth. The two lower flights turn in opposite directions
 // from a shared landing. Sample both sides of each bottom tread.
 const sixth = [5571, sixthVersion, [[7160.702, -2916.699, .064], [7160.068, -2920.098, .064],
@@ -116,6 +121,9 @@ const stairGrades = [
   // stair meets the higher lawn at the side of the new deck.
   [6860, "60f7bbebbdb5", [[8454.478, -1971.028, 1.567]], pathHeight],
   pearl,
+  farrell,
+  putnam,
+  ellery,
   sixth,
   [...amoryYard, pathHeight, true],
   [...amoryDrive, .33, true],
@@ -732,6 +740,20 @@ export function fitCogswellBed(inventory, shapes, yards, streets, buildings) {
   shapes.rows[i] = [36,7,1,4,4,4,4,5,5,4,4,20,19,18,17,14,10];
 }
 
+// The parcel addresses face other buildings. These courts give a
+// clear view of the rear house and a straight walk out to the road.
+const rearViews = new Map([
+  [farrell[0], [farrell[1], "drives", 1744,
+    "25246,-25650,25220,-25638,25203,-25672,25239,-25688,25251,-25662,25344,-25712,25315,-25766,25803,-26028,25748,-26134,25261,-25877,25170,-26056,25151,-26046,25146,-26056,24993,-25978,25069,-25830,25047,-25819,25093,-25729,25064,-25714,25102,-25640,25125,-25495,25162,-25499,25291,-25561",
+    [2525.973, -2583.048, 2500.011, -2575.663, 2592.203, -2615.396]]],
+  [putnam[0], [putnam[1], "drives", 226,
+    "5017,-69055,5049,-69009,5160,-69095,5186,-69061,5243,-69106,5027,-69403,4787,-69709,4673,-69870,4611,-69824,4973,-69301,4880,-69238,4959,-69122,4882,-69066,4936,-68995",
+    [496.205, -6928.072, 512.873, -6897.336, 456.128, -6995.378]]],
+  [ellery[0], [ellery[1], "parking", 431,
+    "2465,-28652,2659,-28742,2650,-28760,2696,-28779,2662,-28841,2133,-28587,1837,-28417,1870,-28347,2338,-28583,2498,-28259,2622,-28317",
+    [225.421, -2861.7, 251.437, -2861.026, 167.683, -2829.358]]],
+]);
+
 // Pemberton Street faces garages. On Sherman the nearer house hides
 // the row. Each view gives the eye, target and a street point reachable
 // from that court without cutting through another house.
@@ -744,6 +766,11 @@ export function houseCourt(b, streets) {
   if (current && b[2] === "BLDG" && b[4] === pearl[0] && entryFor(b)?.file === "3811.bin?v=" + pearl[1] &&
       streets.drives?.[206]?.[0]?.join() === "8610,-70673,8607,-70693,8619,-70724,8815,-70881,8779,-70935,8575,-70778,8384,-71025,8313,-70970,8430,-70813,8419,-70804,8450,-70762,8436,-70751,8440,-70745,8301,-70641,8292,-70654,8196,-70578,8177,-70554,8179,-70497,8132,-70462,8209,-70365")
     return [852.427, -7068.188, 858.253, -7082.174, 802.355, -7035.953];
+  const rear = rearViews.get(b[4]);
+  if (rear && current && b[2] === "BLDG") {
+    const [version, kind, id, path, view] = rear;
+    if (entryFor(b)?.file === b[4] + ".bin?v=" + version && streets[kind]?.[id]?.[0]?.join() === path) return view;
+  }
   const study = approachFor(b);
   if (study?.onCourt?.(streets)) return study.view;
 }
@@ -1039,6 +1066,28 @@ function galleryTree(fit) {
   if (tree) tree.facade = [[.884492, -.466556, 7.27, 21]];
 }
 
+// Where a generated branch enters one of the rear houses, ease that
+// side of the crown back to the outer edge of the trim. The Farrell
+// deck is low. Let the tree spread again above its seven-foot canopy.
+function farrellTree(fit) {
+  const end = fit(54847, 24673, -25953, "174,51,6,37,37,31,26,40,37,33,26,20,14,18,18,19,19");
+  if (end) end.facade = [[.609120, .793078, 8.06, 7]];
+}
+
+function putnamTrees(fit) {
+  const south = fit(51508, 5525, -68992, "250,68,15,32,50,54,25,24,55,47,26,20,17,15,14,16,16");
+  if (south) south.facade = [[-.785139, .619320, 11.46, 37.2]];
+  const north = fit(51511, 4893, -68736, "159,60,21,31,25,19,22,24,25,27,12,20,19,16,15,19,18");
+  if (north) north.facade = [[.967166, -.254145, 9.68, 35.8]];
+  const rear = fit(51513, 5402, -68645, "89,36,9,17,16,17,15,20,15,17,17,20,18,17,16,15,13");
+  if (rear) rear.facade = [[-.621707, -.783250, 7.14, 36.8]];
+}
+
+function elleryTree(fit) {
+  const garden = fit(51117, 2679, -28242, "155,56,9,7,23,28,24,25,21,23,33,20,11,13,13,10,12");
+  if (garden) garden.facade = [[-.311760, -.950161, 9.62, 22.4]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -1064,7 +1113,10 @@ export function courtTree(inventory, yards, surveyed) {
   const withPearl = fitCourt(inventory, withPerry, [pearl], "pearl", pearlTrees);
   const withSixth = fitCourt(inventory, withPearl, [sixth], "sixth", sixthTrees);
   const withYard = fitCourt(inventory, withSixth, [amoryYard], "amory-yard", amoryTrees);
-  const shape = fitCourt(inventory, withYard, [amoryDrive], "amory-drive", galleryTree);
+  const withAmory = fitCourt(inventory, withYard, [amoryDrive], "amory-drive", galleryTree);
+  const withFarrell = fitCourt(inventory, withAmory, [farrell], "farrell", farrellTree);
+  const withPutnam = fitCourt(inventory, withFarrell, [putnam], "putnam", putnamTrees);
+  const shape = fitCourt(inventory, withPutnam, [ellery], "ellery", elleryTree);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
@@ -1167,6 +1219,9 @@ function readDeltas(bytes, offset, target, stride) {
 // Absolute vertical component of the face normal on each slate skirt.
 // Exclude the cornice and dormers, particularly the arched ones on Inman.
 const mansards = new Map([
+  // The four lower slopes at 10-2 Ellery rise 7.15 to 8.27 per foot.
+  // The cap keeps its sampled charcoal color.
+  ["5644.bin?v=2d460972469f", ["453-11", "#434b5a", .11, .17]],
   ["4661.bin?v=b5e25244528e", ["633-4", "#7a6156", .10, .16]],
   ["5371.bin?v=a5e085d038d2", ["503-11", "#4d5157", .07, .095]],
   ["5939.bin?v=3d9b862cdf92", ["368-8", "#7d7d82", .31, .34]],
