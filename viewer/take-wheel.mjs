@@ -1,14 +1,15 @@
 // Drive a car yourself on Cambridge streets with the Charles Circuit's own driving.
 // circuit-race.mjs decides speed, braking, boost and how fast the wheel turns. The race follows
-// a fixed course, so this file adds what open streets need: heading, reverse, curbs and other cars.
+// a fixed course, so this file adds what open streets need: heading, reverse, terrain and collisions.
 // Positions are local feet, headings clockwise from north in radians.
 import { advance, newRace } from "./circuit-race.mjs";
+import { collide, move, undamaged } from "./car-contact.mjs";
 
 const CRUISE = 40 * 1.467, FAST = 60 * 1.467; // ft/s, 40 mph, or 60 with boost, so the city can load ahead of the car
-const REVERSE = 11, CELL = 120, WIDTH = 6.6;
+const REVERSE = 11, CELL = 120;
 const { sin, cos, abs, min, max, hypot, sign } = Math;
 
-// How far a car's middle may be from each street's center line.
+// Estimate the road surface from lane widths where outlines are missing, e.g. bridges.
 export function roadway(streets) {
   const cells = new Map(), key = (i, j) => i + "," + j;
   for (const s of streets) {
@@ -34,7 +35,7 @@ export function roadway(streets) {
 
 // Whether a point is on the City's mapped road surface. roads and islands are Walk's outlines:
 // lists of rings, each a flat list of tenths of a foot.
-export function pavement({ roads, islands }) {
+export function pavement({ roads = [], islands = [] } = {}) {
   const cells = new Map(), key = (i, j) => i + "," + j;
   for (const [solid, list] of [[true, roads], [false, islands]]) for (const rings of list) {
     let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -66,87 +67,86 @@ export function pavement({ roads, islands }) {
   };
 }
 
-export function takeWheel({ x, y, heading }, speed, size) {
-  const car = { x, y, heading, size, back: 0, hit: 0, bumped: false, rolled: 0, braking: false, steer: 0, speed, charge: 0.75 };
-  // A straight, endless course. Curbs are handled here, in the city's own coordinates.
+export function takeWheel({ x, y, heading }, speed, size, kind, service) {
+  const car = {
+    x, y, heading, size, kind, service, speed, vx: speed * sin(heading), vy: speed * cos(heading),
+    back: 0, spin: 0, hit: 0, bumped: false, rolled: 0, braking: false, steer: 0, charge: .75, damage: undamaged(),
+  };
   car.race = newRace({ length: 1e9, sample: () => ({ bend: 0, left: 1e9, right: 1e9, limit: car.race.boost ? FAST : CRUISE, target: FAST }) });
   car.race.racers.length = 1;
   car.race.player.speed = max(0, speed);
   return car;
 }
 
-const circles = ({ x, y, heading, size }) => [-0.32, 0, 0.32].map((k) => [x + sin(heading) * size * k, y + cos(heading) * size * k]);
+const slow = (v, by) => sign(v) * max(0, abs(v) - by);
 
-// input is {gas, brake, left, right, boost}. others are {x, y, heading, size}.
-// paved(x, y) finds the real curb. road keeps the car on a street where none is mapped, as on bridges.
-export function drive(car, input, seconds, road, others = [], paved = null) {
+function accelerate(car, input, dt, road, paved, blocked) {
+  const me = car.race.player;
+  // Road data only affects grip. A missed outline, turn across a median,
+  // or even an empty cell can never steer the car or change its position.
+  car.offroad = !paved?.(car.x, car.y) && (road?.(car.x, car.y)?.over ?? Infinity) > 0;
+  const reversing = input.brake && !input.gas && me.speed < .5;
+  if (car.back > REVERSE) car.back = max(REVERSE, car.back - 24 * dt);
+  else car.back = reversing ? min(REVERSE, car.back + 9 * dt) : max(0, car.back - 24 * dt);
+  const previous = me.speed;
+  advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
+  // Bleed off overspeed smoothly when leaving pavement or releasing boost.
+  const grip = car.offroad ? .67 : 1;
+  const top = (car.race.boost ? FAST : CRUISE) * grip;
+  me.speed = min(me.speed, max(top, previous - 35 * dt));
+  me.offset = me.side = 0;
+  const v = me.speed - car.back, slip = slow(car.vx * cos(car.heading) - car.vy * sin(car.heading), 24 * grip * dt);
+  const steer = me.steer * sign(v) * min(abs(v) / 20, 27 * grip / max(abs(v), 1)) * dt;
+  // Steering turns the tyres. Impact spin turns the chassis underneath
+  // its momentum, so a sideswipe can push even a stationary car sideways.
+  const s = sin(car.heading + steer), c = cos(car.heading + steer);
+  car.vx = v * s + slip * c;
+  car.vy = v * c - slip * s;
+  move(car, dt, steer + car.spin * dt, blocked);
+  car.spin = slow(car.spin, 2.8 * dt);
+  car.rolled += v * dt;
+  car.hit = max(0, car.hit - dt);
+}
+
+function coast(o, dt, blocked) {
+  if (!o.vx && !o.vy && !o.spin) return;
+  move(o, dt, o.spin * dt, blocked);
+  const speed = hypot(o.vx, o.vy), scale = speed ? max(0, 1 - 18 * dt / speed) : 0;
+  o.vx *= scale; o.vy *= scale;
+  o.spin = slow(o.spin, 1.9 * dt);
+  o.rolled = (o.rolled ?? 0) + (sin(o.heading) * o.vx + cos(o.heading) * o.vy) * dt;
+}
+
+// Others are {x,y,heading,size,speed,kind}. Only a collision transfers
+// control of scripted traffic to the solver, marked by loose = true.
+export function drive(car, input, seconds, road, others = [], paved = null, blocked = null) {
   car.bumped = false;
-  const steps = max(1, Math.ceil(seconds * 60)), dt = seconds / steps, me = car.race.player;
-  const near = others.filter((o) => hypot(o.x - car.x, o.y - car.y) < 60 + seconds * FAST);
-  for (let n = 0; n < steps && dt > 0; n++) {
-    const reversing = input.brake && !input.gas && me.speed < 0.5;
-    car.back = reversing ? min(REVERSE, car.back + 9 * dt) : max(0, car.back - 24 * dt);
-    const previous = me.speed;
-    advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
-    // Circuit assists allow a little overspeed. Here the street limits are
-    // actual caps. Bleed boost speed off smoothly on release.
-    me.speed = min(me.speed, car.race.boost ? FAST : max(CRUISE, previous - 35 * dt));
-    me.offset = me.side = 0;
-    const v = me.speed - car.back;
-    // Tight at walking pace, and limited by grip as the car speeds up.
-    car.heading += me.steer * sign(v) * min(abs(v) / 20, 27 / max(abs(v), 1)) * dt;
-    car.x += sin(car.heading) * v * dt;
-    car.y += cos(car.heading) * v * dt;
-    car.rolled += v * dt;
-    car.hit = max(0, car.hit - dt);
-
-    const edge = road(car.x, car.y);
-    if (edge?.over > 0) {
-      car.x -= edge.nx * edge.over;
-      car.y -= edge.ny * edge.over;
-      // The race's own bump: lose speed once, then slide along.
-      const into = abs(sin(car.heading) * edge.nx + cos(car.heading) * edge.ny);
-      if (car.hit === 0 && me.speed > 24 && into > 0.2) {
-        me.speed *= 0.62;
-        car.hit = 0.48;
-        car.bumped = true;
-      } else me.speed = max(0, me.speed - into * 60 * dt);
-    }
-    if (paved?.(car.x, car.y)) {
-      // Each wheel past the curb pushes the car back the other way.
-      let px = 0, py = 0;
-      const s = sin(car.heading), c = cos(car.heading);
-      for (const along of [-0.36, 0.36]) for (const side of [-2.9, 2.9]) {
-        const wx = s * along * car.size + c * side, wy = c * along * car.size - s * side;
-        if (!paved(car.x + wx, car.y + wy)) { px -= wx; py -= wy; }
-      }
-      const push = hypot(px, py);
-      if (push) {
-        const by = min(0.8, abs(v) * dt * 1.1 + 0.02), head = -(px * s + py * c) / push * sign(v);
-        car.x += (px / push) * by;
-        car.y += (py / push) * by;
-        if (car.hit === 0 && me.speed > 24) {
-          me.speed *= 0.62;
-          car.hit = 0.48;
-          car.bumped = true;
-        } else if (head > 0.5) { me.speed *= 1 - 3 * dt; car.back *= 1 - 3 * dt; }
-      }
-    }
-    for (const o of near) for (const [ox, oy] of circles(o)) for (const [cx, cy] of circles(car)) {
-      const gap = hypot(cx - ox, cy - oy);
-      if (gap >= WIDTH) continue;
-      const nx = (cx - ox) / (gap || 1), ny = (cy - oy) / (gap || 1);
-      car.x += nx * (WIDTH - gap);
-      car.y += ny * (WIDTH - gap);
-      const closing = -(sin(car.heading) * nx + cos(car.heading) * ny) * sign(v);
-      if (closing <= 0.2) continue;
-      if (abs(v) > 6 && car.hit === 0) { car.bumped = true; car.hit = 0.48; }
-      me.speed *= 1 - 0.92 * closing;
-      car.back *= 1 - 0.92 * closing;
-    }
+  if (!Number.isFinite(seconds) || seconds <= 0) return car;
+  const steps = Math.ceil(seconds * 60), dt = seconds / steps;
+  const bodies = [car, ...others];
+  for (const o of others) if (!o.loose) {
+    o.vx = sin(o.heading) * (o.speed ?? 0);
+    o.vy = cos(o.heading) * (o.speed ?? 0);
+    o.spin = 0;
   }
-  car.speed = me.speed - car.back;
-  car.steer = me.steer;
+  for (let n = 0; n < steps; n++) {
+    accelerate(car, input, dt, road, paved, blocked);
+    for (const o of others) if (o.loose) coast(o, dt, blocked);
+    // A second pass settles contacts in a chain, including a car pushed
+    // against a wall. Pairs still under traffic control don't interact here.
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < bodies.length; i++) {
+      const a = bodies[i];
+      if (i && !a.loose) continue;
+      for (let j = 1; j < bodies.length; j++) {
+        const b = bodies[j];
+        if (j !== i && (j > i || !b.loose)) collide(a, b, blocked);
+      }
+    }
+    car.speed = sin(car.heading) * car.vx + cos(car.heading) * car.vy;
+    car.race.player.speed = max(0, car.speed);
+    car.back = max(0, -car.speed);
+  }
+  car.steer = car.race.player.steer;
   car.braking = !!input.brake && !car.back;
   car.charge = car.race.charge;
   return car;

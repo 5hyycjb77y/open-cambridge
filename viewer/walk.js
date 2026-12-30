@@ -954,7 +954,7 @@ function carPanel(machine, paused = false) {
   const card = cars.card();
   $("carDetail").hidden = !card;
   if (!card) return;
-  put("carStatus", card.status);
+  put("carStatus", ride?.wheel && ride.drivingStatus || card.status);
   $("carRide").hidden = !!ride?.car || cars.ended();
   const rows = card.rows.flat().join("|");
   if ($("carRows").dataset.rows === rows) return;
@@ -1069,17 +1069,31 @@ function takeTheWheel() {
   if (!ride?.car || ride.wheel || !cars.takeOver()) return;
   held.clear();
   ride.wheel = true;
-  ride.orbit = ride.elevation = 0;
+  seatView(false);
   document.body.dataset.driving = "";
   canvas.focus({ preventScroll: true });
   carsUI = 0;
   notice($("carPad").offsetWidth ? "Hold Go to drive. Steer with the arrows." : "W or ↑ to go, S or ↓ to brake and reverse, A and D or ← and → to steer, Space to boost.", 6500);
 }
+// Pavement affects traction only. Leave mapped roadways open through
+// building overhangs and across decks, even outside the traffic network.
+function carBlocked(x, y) {
+  if (travelSurfaces.road(x, y)) return false;
+  return !cars.covers(x, y) || walls.inside(x, y) || recovery.open(x, y, false);
+}
 function steerCar(dt) {
   if (!ride?.wheel || !carsShown()) return;
   const has = (...keys) => keys.some((k) => held.has(k));
-  const w = cars.steer({ gas: has("w", "ArrowUp"), brake: has("s", "ArrowDown"), left: has("a", "ArrowLeft"), right: has("d", "ArrowRight"), boost: has(" ") }, dt);
+  const w = cars.steer({ gas: has("w", "ArrowUp"), brake: has("s", "ArrowDown"), left: has("a", "ArrowLeft"), right: has("d", "ArrowRight"), boost: has(" ") }, dt, carBlocked);
   ride.steer = w.steer;
+  const mph = Math.round(Math.abs(w.speed) / 1.467);
+  const damage = Math.round(100 * Math.max(...Object.values(w.damage)));
+  ride.drivingStatus = (w.speed < -.7 ? "R · " : "") + mph + " mph" +
+    (w.offroad ? " · Off road" : "") + (damage ? " · Worst dent " + damage + "%" : "");
+  if (w.bumped) {
+    carsUI = 0;
+    if (ride.seat) notice("Impact. Switch to Outside view to see the damage.", 2000);
+  }
   $("carBoost").setAttribute("width", (166 * w.charge).toFixed(1));
 }
 function seatView(seat) {
