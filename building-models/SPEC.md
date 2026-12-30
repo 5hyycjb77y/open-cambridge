@@ -85,6 +85,8 @@ For a diamond window, use `"style": "diamond"`. Measure tip to tip across the ou
 
 For a tall double sash with a semicircular light, use `"style": "arched"`. Its box includes the trim from the sill to the top of the curve. The arch springs half the width below the top, with a rail across its base and another between the two sashes. The width and the straight height below the arch must each exceed 1.04 ft.
 
+Use `"style": "quarter-arch"` for a single light with a circular quadrant at the head. Measure the entire casing. The jamb at the higher wall coordinate reaches the top. The other jamb meets the curve one full width below it. Both the width and the shorter jamb must exceed 1.04 ft. The casing is .22 ft wide and the frame .14 ft wide.
+
 For an oblique window wall, `"turn": [x, y, degrees]` rotates the window counterclockwise about the building origin, then translates it in feet. Add `"measure_turn": true` when reading `px` directly on that plane. Give `wall` and `at` in its local axes. For example, `"wall": "front", "at": 0, "turn": [10, 5, 30], "measure_turn": true` reads a window on the plane through (10, 5) whose outward normal is the front normal rotated 30 degrees. A plain `turn` still moves the window after measuring it on the original wall.
 
 ## Porches and trim

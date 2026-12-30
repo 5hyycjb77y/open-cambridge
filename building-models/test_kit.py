@@ -363,6 +363,27 @@ class Kit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 b.window(dict(p, box=[2, 6, 5, 6]))
 
+    def test_quarter_arch_meets_both_jambs_with_a_concentric_frame(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="sun", wall=wall, at=4, style="quarter-arch",
+                     box=[2, 6, 11, 18], **{"from": "photo"})
+            b.window(p)
+            hole, frame = b.holes[0][1], b.out[1][3]
+            def probe(u, z):
+                return b.on(wall, 4, u - .01, u + .01, -.22, -.13, z - .01, z + .01)
+            # Radial thickness on the arc, and straight runs on all three sides.
+            d = (4 - .29) / np.sqrt(2)
+            for u, z in [(6 - d, 14 + d), (2.29, 14), (5.71, 17.5), (3, 11.29)]:
+                self.assertFalse((frame ^ probe(u, z)).is_empty())
+            self.assertTrue((hole ^ probe(2.5, 17.5)).is_empty())
+            self.assertFalse((hole ^ probe(5.5, 17.5)).is_empty())
+            self.assertTrue((frame ^ probe(5.5, 17.5)).is_empty())
+            for box in [[2, 3, 11, 18], [2, 6, 13, 18]]:
+                with self.assertRaises(ValueError):
+                    b.window(dict(p, box=box))
+
     def test_arched_window_keeps_a_square_sill_and_a_curved_head(self):
         for wall in build.SIDE:
             b = build.Building.__new__(build.Building)
@@ -1093,9 +1114,10 @@ class Kit(unittest.TestCase):
                  dict(type="window", name="light", px=["front", 1, 2, 5, 6], style="round"),
                  dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched"),
                  dict(type="window", name="vent", px=["front", 8, 3, 11, 6], style="octagonal"),
-                 dict(type="window", name="garden", px=["front", 12, 4, 16, 8], style="diamond")]
+                 dict(type="window", name="garden", px=["front", 12, 4, 16, 8], style="diamond"),
+                 dict(type="window", name="sun", px=["front", 17, 2, 21, 9], style="quarter-arch")]
         boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14],
-                 "vent": [6, 8, 9, 11], "garden": [9, 13, 3, 7]}
+                 "vent": [6, 8, 9, 11], "garden": [9, 13, 3, 7], "sun": [14, 18, 8, 15]}
         fitted, pixels, stats = solve.snap_opening_boxes(parts, boxes, {}, {}, {})
         self.assertEqual(fitted, boxes)
         self.assertEqual(pixels, {})
