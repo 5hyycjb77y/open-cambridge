@@ -2,6 +2,18 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // The small bed beside the landing and cable rail at 9 Decatur.
+  [4186, {
+    trees: [],
+    shrubs: [
+      [1931.194, -6166.312, 2.94, 5.605, "upright"],
+      [1930.049, -6164.048, 1.058, 1.048],
+      [1929.042, -6165.343, 1.143, 1.164],
+      [1928.327, -6166.88, 1.34, 0.969],
+      [1929.78, -6168.025, 1.365, 1.102],
+      [1931.791, -6169.19, 1.966, 1.658],
+    ],
+  }],
   // Narrow evergreens on the two walks. Keep the open end of
   // each stair clear even at the widest point of the foliage.
   [3049, {

@@ -35,6 +35,22 @@ Many points under the roof outline fall far below it. The median error on the re
 The [2021 assessor mirror](https://housing.crschmidt.net/cambma-images-2021/16163.jpg) shows the west door and high window. The camera fit uses ten visible corners and eight vertical edges of the three boxes. It omits corners concealed by the projecting floors. The median corner error is 1.18 pixels in the 1024 by 768 image. Projecting the two drawn frames back into that view puts all eight frame corners within 2.4 pixels of the marks. The remaining four openings rely on the other photographs. This is a check of the visible faces only.
 
 The nearest rendered trim stays 6.29 ft from row 13025 and 13.50 ft from row 13002. Both neighbors retain their original shapes and trim. Two estimated tree crowns give way only toward the projecting corners. Their trunks stay in place. No photographs are distributed with the drawing.
+## The rear house at 9 Decatur Street
+
+[9 Decatur Street](../walk.html?light=day#F_762935_2956837~row-4186) · 4186 / 684-21 on [94-61](https://gis.cambridgema.gov/blockmaps/Block_94.pdf) · checked December 30, 2026.
+
+Look through the parking bay to the screen at the far end. The white upper floor spans the bay. Five steps run sideways to a landing with a cable rail. From Rooftops, look for the three skylights over the entrance and the stair enclosure between two levels of roof.
+
+[City point 11286](../data/addresses.csv) falls 4.6 ft inside this outline. The [two building records](https://data.cambridgema.gov/resource/52p4-36ct.json?parcelnumber=94-61) distinguish the detached rear structure BLDR-013640-2017 from BLDR-013639-2017 at the street. The construction photo on the parcel belongs to [7 Decatur Street](../walk.html?light=day#F_762935_2956837~row-4166), where point 33009 identifies 684-2. That photograph was excluded from this fit.
+
+The first exterior in [MLS PIN 72441386](https://www.compass.com/homedetails/9-Decatur-St-Unit-2-Cambridge-MA-02139/1ZJVXO_pid/), listed in January 2019, shows the projecting floor, unequal sash divisions, low window beside the steps and recessed entrance. [City views in 2023 and 2024](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) give the returns, rear window bands and skylights. The [aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=762821,2956724,763071,2956974&bboxSR=2249&imageSR=2249&size=768,768&format=jpg&f=image) also shows the lighter deck beside the stair. The door glass, screened portions of the walls, boards, planting, furniture and exact trim are estimates. No unit assignment is inferred.
+
+### Checks at Decatur
+
+- The [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) includes 92 ground returns within a 10 by 26.4 ft strip under the projection. The pictured underside is about 13.2 ft above the seated base. The entry slope rises 0.283 ft per foot back toward the house. The three panes follow that slope, with their corners 0.239 ft above it.
+- Compared the highest surface at 385 building returns in sampled cells at least 1.25 ft inside the footprint. The median absolute difference is 0.41 ft for the City mesh, 0.44 ft with the previous automatic trim and 0.13 ft for the finished drawing. The 90th percentile is 3.41, 7.10 and 1.69 ft respectively. Some low returns under the upper floor differ substantially from a top-down measurement. The new 95th percentile is 8.42 ft and the largest difference is 22.29 ft. The stair enclosure was adjusted after reviewing the discrepancies, so this is a fitting check.
+- Projected the rendered panes onto 14 marked openings in the 904-pixel exterior. The mean intersection over union increased from 0.052 to 0.808. This measures the fit to the same photograph used for placement. A few edges behind the railing and slope are approximate.
+- The two City house outlines leave 11.66 ft. The existing 11.87 ft separation check against the saved front model stays in place. Including the screens, the closest drawn features leave 5.33 ft to 7 Decatur and 4.27 ft to outbuilding 227. Only the house-facing branches on yard tree 54029 have reduced reach. The driveway remains on the original collision map. Turning the district drawings off restores the automatic windows and entrance.
 
 ## The rear court on Amory Street
 
