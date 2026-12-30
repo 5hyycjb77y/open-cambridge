@@ -42,6 +42,27 @@ function yard(lawn, sidewalk) {
 }
 
 export const photoPaths = [
+  // 283 Allston. The rail and three low risers face the cross street.
+  [4076, {
+    street: [269.865, -6452.495, 295.883, -6436.026, 13],
+    onCourt: edge("walks", 2717, 22, [2772, -64326, 2933, -64443]),
+    axis: [0.77878, -0.62729],
+    pavers: [],
+    patio: [[289.588,-6440.047], [293.046,-6442.832], [292.262,-6443.806], [288.666,-6441.192]],
+  }],
+  // Green Street. The drive goes under the apartments. Connect only
+  // the two surveyed ends, leaving the sidewalk and rear lot intact.
+  [4971, {
+    street: [1219.128, -4069.053, 1192.432, -4087.407, 13.5],
+    onCourt: yard(edge("parking", 280, 0, [11760, -40742, 11689, -40691]),
+      edge("parking", 275, 68, [11537, -40901, 11579, -40931, 11567, -40947, 11596, -40970])),
+    axis: [-0.57619, -0.81732],
+    asphalt: true,
+    pavers: [
+      [[1168.993,-4069.023], [1153.72,-4090.324], [1157.726,-4093.197],
+        [1156.495,-4094.96], [1159.36,-4097.127], [1176.027,-4074.006]],
+    ],
+  }],
   // 12 Prince. Continue the foot of the central flight.
   [4082, {
     street: [538.568, -6378.871, 517.228, -6405.679, 14],

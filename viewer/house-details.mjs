@@ -636,6 +636,9 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // River. Look between the polygonal bays toward the four front doors.
+  ["4566.bin?v=3ffd727c70a6", [[717.028, -5217.136, 731.356, -5243.488, 12.5],
+    streets => streets.walks?.[181]?.[0]?.slice(12, 16).join() === "7351,-52350,7145,-52451"]],
   // 6–8 Gilmore. Face the red entry beside the low glass blocks.
   ["4672.bin?v=f76f97d3ea37", [[160.219, -4950.42, 184.494, -4945.478, 12.1],
     streets => streets.walks?.[2647]?.[0]?.slice(114, 118).join() === "1779,-49906,1647,-48663"]],
@@ -887,6 +890,8 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // Keep the Windsor cellar casings and low greenhouse frames at
     // Madison free. Only their supporting walls extend to the ground.
     if (row === 5555) seat.skirtLimit = -.84;
+    // Only extend the brick below River Street’s low cellar frames.
+    if (row === 4566) seat.skirtLimit = -.18;
     // Exclude the casing of Gilmore’s low glass block from the footing.
     if (row === 4672) seat.skirtLimit = -.2;
     if (row === 1949) seat.skirtLimit = -.03;
@@ -1274,6 +1279,10 @@ const lobbyGlass = new Map([
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // River's brick base stops below the pale water table. The gray
+  // clapboards in the Green Street passage stop above the concrete.
+  ["4566.bin?v=3ffd727c70a6", ["641-3", { "#74483f": "brick" }]],
+  ["4971.bin?v=ddcf119e395f", ["558-22", { "#9b9d99": "boards" }]],
   // On Prince the large blocks wrap the two bays at the ground floor.
   // The lintels and the bands between the brick stories stay smooth.
   ["4082.bin?v=1038bc67c604", ["693-24", { "#bcbcb0": "ashlar" }]],

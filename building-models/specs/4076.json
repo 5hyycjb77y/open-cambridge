@@ -14,7 +14,7 @@
   "x_axis_deg": -38.85059482149727,
   "z0_navd88_ft": 7.381875
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -50,11 +50,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "c98e4c67636dcd7acf40a8d0469c1ed58b42fdf1",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "734bf056dae5"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -73,6 +73,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -80,10 +86,10 @@
   "model": {
    "returns": 978,
    "covered": 1.0,
-   "median_ft": 0.22,
-   "bias_ft": 0.08,
-   "within_1ft": 0.981,
-   "over_3ft": 0.015,
+   "median_ft": 0.2,
+   "bias_ft": 0.09,
+   "within_1ft": 0.983,
+   "over_3ft": 0.013,
    "inset_ft": 2.5
   },
   "walk_today": {
@@ -101,9 +107,9 @@
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 17,
-   "photo": 47,
-   "guess": 25
+   "laser": 18,
+   "photo": 48,
+   "guess": 42
   }
  },
  "gate": {
@@ -113,20 +119,29 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    1.2894215098183262,
-    -0.5947691600834052,
-    0.6813547594776584,
-    -48.87904716122047,
-    -40.688965999978336,
-    3.829504475171687,
-    1308.6118147089333
+    1.2893965720653011,
+    -0.5947199173935114,
+    0.6813522623722872,
+    -48.88442150530781,
+    -40.69582812401474,
+    3.825601515410945,
+    1308.855467737681
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 13.354136034882547,
-   "renamed": {}
+   "median_px": 13.350583233914598,
+   "renamed": {},
+   "eye_ft": 4.1,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.864,
+    "outline_after": 0.85,
+    "wire_before": 0.68,
+    "wire_after": 0.799
+   }
   }
  },
  "spec": {
@@ -136,11 +151,16 @@
    "The drafted roof ran over the one-story rear 6 ft. The laser shows the ridge stopping at the rear wall, and the model follows it.",
    "In the 2017 photo the dormer was new, with bare wood edges and bluer siding. It is colored like the house.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/192319.jpg (SHA-256 20227d3c37ec2cab5936f8d1ce6eb58d9b4a0aab409a91a3728dcbb958e508ca, date unknown), corners missed by a median 13.4 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "A short window and taller paired lights sit on the 6.5 ft end of the one-story wing. Their casings were overlapping. The 2017 photograph establishes the heads and the pair. The 2024 view from Allston checks the widths within the wall. The fence hides their lower edges, so those dimensions are approximate.",
+   "The angled photograph shows only a sliver of the lower window behind the porch. Its original mark spans 0.79 ft on the wall. The unobstructed 2024 side view confirms that the full opening is about the width of the one upstairs. The saved 2.4 ft casing is retained, not a new full-width measurement.",
+   "The low wing has a pair, a shorter window and a high light across the back. Two more windows sit in the gable above it. Both roof lights match raised returns on the slopes. A group at 16.2 to 16.3 ft by the rear wall fixes the top of the box above the wing. Its function is unknown.",
+   "Checked on 30 December 2026 against the Cambridge GIS 2023 and 2024 comparison, Bluesky Geospatial and Esri ArcGIS Reality, https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035 and City 2026 orthophoto, dormer and wing on the Allston corner, https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer . These views guide estimates only.",
+   "On Allston the landing is at about 1.36 ft. The 2021 scan falls from 1.35 near the leaf to 1.02, 0.56 and 0.1 ft outward, consistent with three risers. The slender rail is visible against the wall and door. The approach, hardware and rail dimensions are estimated."
   ],
   "unresolved": [
    "The photo shows a brick chimney near the ridge. The 2021 laser has no point above the ridge there, so it was probably removed and is left out.",
-   "No photo shows the left side or back wall. Their windows are guesses. The two-story bump and small hood on the left come from the laser.",
+   "The 2017 exposure misses the back. Rear sash sizes, spacing, equipment shape and roof light depths are estimated from later oblique views and the 2021 returns. Most of the Kenwood side is hidden, including the entrance for the second address. No opening is assigned by address alone.",
    "The rear part's windows are partly behind a fence and seen at a sharp angle.",
    "A fence, car and shrubs hide the foot of the walls, so foundation height is approximate."
   ],
@@ -149,7 +169,14 @@
    "trim": "#e9ebe6",
    "frame": "#e9ebe6",
    "door": "#e6e8e8",
-   "roof": "#6d6a68"
+   "roof": "#6d6a68",
+   "iron": "#999a92",
+   "handle": "#725f44",
+   "inset": "#cad1ca",
+   "ridge": "#737777",
+   "glint": "#506471",
+   "cowl": "#a39a8a",
+   "lip": "#6f7777"
   },
   "paint": [
    {
@@ -586,7 +613,8 @@
      708,
      1206,
      902
-    ]
+    ],
+    "glass_from": 0.513
    },
    {
     "type": "window",
@@ -595,8 +623,8 @@
     "at": -14.3,
     "from": "photo",
     "box": [
-     16.56,
-     18.96,
+     15.69,
+     17.89,
      5.06,
      8.62
     ],
@@ -616,8 +644,8 @@
     "from": "photo",
     "panes": 2,
     "box": [
-     18.03,
-     21.3,
+     18.28,
+     21.19,
      5.09,
      9.96
     ],
@@ -627,7 +655,8 @@
      715,
      1332,
      809
-    ]
+    ],
+    "snap_limit_px": 3
    },
    {
     "type": "window",
@@ -668,10 +697,10 @@
     "name": "right entry door 1 landing",
     "wall": "right",
     "area": [
-     -4.35,
-     -0.30000000000000004,
-     -21.1,
-     -18.1
+     -4.62,
+     -0.3,
+     -19.32,
+     -18.04
     ],
     "z": [
      "ground",
@@ -684,15 +713,17 @@
     "type": "steps",
     "name": "right entry door 1 steps",
     "wall": "right",
-    "at": -21.1,
+    "at": -19.32,
     "z": 1.36,
     "span": [
-     -4.35,
-     -0.30000000000000004
+     -4.62,
+     -0.3
     ],
-    "count": 2,
+    "count": 3,
     "material": "concrete",
-    "from": "guess"
+    "from": "guess",
+    "run": 0.96,
+    "to": 0.1
    },
    {
     "type": "fill",
@@ -720,22 +751,6 @@
     "z": [
      13.2,
      18.6
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back rear 2",
-    "wall": "back",
-    "at": 21.6,
-    "centers": [
-     -9.3,
-     -0.3,
-     8.7
-    ],
-    "width": 2.4,
-    "z": [
-     4.3,
-     9.3
     ]
    },
    {
@@ -779,6 +794,295 @@
      13.2,
      18.6
     ]
+   },
+   {
+    "type": "window",
+    "name": "paired lower rear",
+    "wall": "back",
+    "at": 21.6,
+    "box": [
+     -12.375,
+     -6.565,
+     4.52,
+     10.54
+    ],
+    "panes": 2,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "middle lower rear",
+    "wall": "back",
+    "at": 21.6,
+    "box": [
+     -3.095,
+     -0.485,
+     6.13,
+     10.26
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "high lower rear",
+    "wall": "back",
+    "at": 21.6,
+    "box": [
+     6.385,
+     10.055,
+     6.94,
+     10.22
+    ],
+    "style": "fixed",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper rear 1",
+    "wall": "back",
+    "at": 15.1,
+    "box": [
+     -8.62,
+     -6.08,
+     13.54,
+     18.98
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper rear 2",
+    "wall": "back",
+    "at": 15.1,
+    "box": [
+     5.37,
+     7.91,
+     13.54,
+     18.98
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "shed roof rim",
+    "area": [
+     4.64,
+     7.84,
+     -8.92,
+     -4.81
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.12,
+       30.96
+      ]
+     ]
+    },
+    "thick": 0.324,
+    "material": "ridge",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "shed roof light",
+    "area": [
+     4.83,
+     7.65,
+     -8.73,
+     -5.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.12,
+       30.998
+      ]
+     ]
+    },
+    "thick": 0.09,
+    "material": "glint",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "wing roof rim",
+    "area": [
+     16.36,
+     19.61,
+     4.1,
+     8.53
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.17,
+       0,
+       15.47
+      ]
+     ]
+    },
+    "thick": 0.434,
+    "material": "ridge",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "wing roof light",
+    "area": [
+     16.55,
+     19.42,
+     4.29,
+     8.34
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.17,
+       0,
+       15.508
+      ]
+     ]
+    },
+    "thick": 0.09,
+    "material": "glint",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear roof housing",
+    "area": [
+     14.85,
+     16.69,
+     -0.08,
+     3.33
+    ],
+    "z": [
+     11.92,
+     16.18
+    ],
+    "material": "cowl",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "housing lip",
+    "area": [
+     14.8,
+     16.74,
+     -0.15,
+     3.39
+    ],
+    "z": [
+     16.115,
+     16.25
+    ],
+    "material": "lip",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "stoop upright 0",
+    "area": [
+     -4.449,
+     -4.372,
+     -19.069,
+     -18.992
+    ],
+    "z": [
+     1.24,
+     4.146
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "stoop upright 1",
+    "area": [
+     -4.449,
+     -4.372,
+     -21.028,
+     -20.951
+    ],
+    "z": [
+     0.41,
+     3.244
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "thin stoop rail",
+    "area": [
+     -4.465,
+     -4.355,
+     -21.14,
+     -18.86
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.46,
+       12.933
+      ]
+     ]
+    },
+    "thick": 0.11,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop rail return",
+    "area": [
+     -4.465,
+     -4.355,
+     -19.06,
+     -18.031
+    ],
+    "z": [
+     4.09,
+     4.197
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "Allston door lower panel",
+    "area": [
+     -3.32,
+     -0.57,
+     -17.941,
+     -17.884
+    ],
+    "z": [
+     2.04,
+     4.891
+    ],
+    "material": "inset",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "Allston door lock",
+    "area": [
+     -3.518,
+     -3.409,
+     -18.12,
+     -17.86
+    ],
+    "z": [
+     4.189,
+     4.628
+    ],
+    "material": "handle",
+    "from": "guess"
    }
   ],
   "fill": false,
