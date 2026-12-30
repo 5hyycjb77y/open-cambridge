@@ -57,6 +57,8 @@ const stairGrades = [
   ...porter,
   ...pemberton,
   ...bellis,
+  // 13 Jay. The center of the low door stone sits over the paved court.
+  [4675, "a2cce8e31d32", [[519.379, -4949.911, .915]], pathHeight],
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -98,6 +100,21 @@ function bellisApproach(eyeX, eyeY, targetX, targetY, ...pavers) {
 }
 
 const approaches = new Map([
+  // 13 Jay faces the back of 15. The 2023 photo looks along drive 676.
+  // Carry its west edge to the court in the 2021, 2023 and 2026 flights.
+  // The south edge under the shrubs is an estimate.
+  [4675, {
+    onCourt: streets => streets.drives?.[676]?.[0]?.join() ===
+      "5546,-49652,5947,-49605,5960,-49711,5456,-49774,5436,-49614,5540,-49601",
+    view: [547.843, -4970.238, 513.727, -4967.549, 604.472, -4963.711],
+    axis: [.99195, .12670],
+    asphalt: true,
+    pavers: [
+      [[545.6,-4977.4], [543.6,-4961.4], [533.688,-4962.620], [530.775,-4939.453],
+        [526.859,-4936.183], [513.075,-4937.066], [517.764,-4974.131], [523.179,-4972.884],
+        [530.095,-4970.993], [534.393,-4973.065], [542.231,-4977.609]],
+    ],
+  }],
   [18098, bellisApproach(-5673.95, 4184.8, -5672.9, 4165.6, [
     [-5683.7,4174.2], [-5679.1,4174.2], [-5678.8,4172.9], [-5673.6,4172.9],
     [-5673.1,4176.8], [-5669.2,4179.3], [-5663.4,4176.7], [-5659.97,4176.55],
@@ -176,6 +193,10 @@ export function measuredApproach(b, homes) {
   const row = b[4], study = approachFor(b);
   if (!study) return;
   if (homes.paving.add(b, null, null, study) === false) return;
+  // The small tree in the driveway photo hides the south bay. The
+  // lower clusters follow the 2021 vegetation returns beside the drive.
+  if (row === 4675) homes.shrubs.push(
+    [523.49,4974.86,3.46,5.45], [527.42,4975.92,6.4,10.54], [531.8,4977.19,4.74,7.26]);
   // The 2026 aerial shows one round bed in the middle of the court.
   // The lower group lies between the two outer steps in the snow view.
   if (row === 18096) homes.shrubs.push([-5706.5,-4190.1,4.43,2.56]);
