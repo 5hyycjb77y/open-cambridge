@@ -1771,6 +1771,45 @@ class Kit(unittest.TestCase):
             self.assertIs(ellery_grade(other, "garden stair", edges), edges)
             self.assertIs(ellery_grade(other, "garden handrail", rail), rail)
 
+    def test_valentine_flights_meet_four_grades_without_moving_the_decks(self):
+        from walk_details import valentine_flights, valentine_grade
+
+        parts = []
+        names = ("west entry", "east entry", "west garden", "east garden")
+        # 15-1 and 15-2. The two entry stairs run down in opposite
+        # directions. Both back stairs end on higher surveyed ground.
+        for key, start, end, z, to, n in zip(names, [-9.87, 10.36, -13.88, 14.66],
+                                              [-16.78, 18.22, -18.33, 19.04],
+                                              [5.77, 5.77, 5.85, 5.85], [.31, -.77, 1.57, 1.68], [9, 11, 7, 7]):
+            parts.extend([dict(name=key + " risers", z=z, to=to, count=n),
+                          dict(name=key + " 0 slope", line=[[start, 0, z], [end, 0, to + (z - to) / n]])])
+        site = (4105, "691-25", "852f3fd09d60")
+        for other in ((4106, *site[1:]), (4105, "other", site[2]), (4105, site[1], "later")):
+            self.assertFalse(valentine_flights(other, parts))
+        flights = valentine_flights(site, parts)
+        for key, foot in zip(names, [.94, .856, .949, .851]):
+            step, line, _ = flights[key]
+            n = step["count"]
+            t = np.linspace(*line, n)
+            before = t.copy()
+            risers = valentine_grade(flights, key + " risers", t)
+            np.testing.assert_array_equal(t, before)
+            np.testing.assert_array_equal(risers[:, :2], before[:, :2])
+            np.testing.assert_allclose(risers[:, 2], np.linspace(step["z"], foot, n + 1)[:-1])
+            delta = risers[:, 2] - t[:, 2]
+            for side in ("0", "1"):
+                for h in (.18, 3.05):
+                    rail = valentine_grade(flights, key + " " + side + " slope", t + [0, 0, h])
+                    np.testing.assert_allclose(rail, risers + [0, 0, h])
+                for label in ("cap", "newel"):
+                    post = valentine_grade(flights, key + " " + side + " " + label, t)
+                    np.testing.assert_allclose(post - t, np.tile([0, 0, delta[-1]], (n, 1)))
+            for i in range(1, n):
+                board = valentine_grade(flights, key + " nose " + str(i), t)
+                np.testing.assert_allclose(board - t, np.tile([0, 0, delta[i]], (n, 1)))
+            for name in ("west entry door", "west entry 1 head", "garden guard", "towers", "east garden 0 post"):
+                self.assertIs(valentine_grade(flights, name, t), t)
+
     def test_putnam_garden_flight_keeps_the_landing_and_run(self):
         from walk_details import putnam_grade
 
