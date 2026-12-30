@@ -14,7 +14,7 @@
   "x_axis_deg": 139.31289148111466,
   "z0_navd88_ft": 59.90801666666664
  },
- "checked": "2026-12-27",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,11 +70,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "commit": "578470ea64b78258c908c9c09d4e8c6b083bbb1b",
    "local_edits": false,
-   "fingerprint": "102a508dbe89"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -87,6 +87,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -115,9 +121,9 @@
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 12,
-   "photo": 25,
-   "guess": 21
+   "laser": 14,
+   "photo": 70,
+   "guess": 24
   }
  },
  "gate": {
@@ -127,20 +133,28 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    0.8040451448693531,
-    -1.5065990677322156,
-    1.6828338450066571,
-    -30.40235527457666,
-    27.55548157028558,
-    6.318742568526284,
-    1166.0978796370218
+    0.8041206428073266,
+    -1.506065870898965,
+    1.6830597099522575,
+    -30.42687321887063,
+    27.561386390467376,
+    6.305057980089083,
+    1167.3464431503353
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 7.525502825609877,
-   "renamed": {}
+   "median_px": 7.541102028593773,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.677,
+    "outline_after": 0.68,
+    "wire_before": 0.592,
+    "wire_after": 0.605
+   }
   }
  },
  "spec": {
@@ -148,14 +162,15 @@
   "notes": [
    "Assessor photo, undated (saved copy, file time May 2019). Match: only building on the lot. Seen from the front left: the left gable, a deck and steps where the City maps them, and a front dormer, all in the laser.",
    "The laser shows a wide shed dormer on the back slope, set in from both ends. The front dormer's roof falls to the back at both sides; its planes are fitted to the laser.",
-   "The two-part greenhouse at the left front corner is outside the City footprint. Its height and outline are from the laser and photo; it is drawn as a solid tan shape, without its curved eave, frame or door.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The 2021 returns give two distinct sloping greenhouse roofs. The archived street view shows four curved bays on the tall part and the timber door facing the steps. The taller roof and frame are also visible in the 2023 and 2024 City views.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The wide fifth opening on the gable is the glazed slider to the deck. Its measured two-leaf frame stays in the window list. The 2021 returns put the deck surface near 2.84 ft and the top of its open-edge rail near 5.2 ft. The hidden end of the rail is inferred. The dormer on the unseen back slope has no confirmed window."
   ],
   "unresolved": [
    "Right and back walls are not in any photo; their windows are guesses, including any on the back dormer.",
    "Shade and trees hide the right half of the front wall; other windows there would be missed.",
    "The greenhouse hides the bottoms of two ground-floor windows.",
-   "Whether the greenhouse still stands is known only to the 2021 laser date."
+   "Greenhouse bounds from the return clusters and the oblique photo. The radius, panel widths, low end divisions, footing, board thicknesses and obscured back are estimates. The lights are exterior glazing. The bent upper sheets are represented by a warm tint."
   ],
   "corners": {
    "A.fl": [
@@ -412,33 +427,49 @@
     "type": "mass",
     "name": "greenhouse",
     "area": [
-     -14.9,
-     -10.0,
-     11.9,
-     18.4
+     -14.95,
+     -10,
+     11.48,
+     17.65
     ],
     "top": {
      "planes": [
       [
-       0.38,
+       0.445,
        0,
-       12.7
+       13.37
+      ],
+      [
+       0.853833,
+       0,
+       19.344487
+      ],
+      [
+       1.539543,
+       0,
+       29.475529
+      ],
+      [
+       3.375352,
+       0,
+       56.810458
       ]
      ]
     },
     "material": "greenhouse",
-    "roof": "greenhouse",
+    "roof": "sheet",
     "overhang": 0,
-    "from": "laser"
+    "from": "laser",
+    "thick": 0.095
    },
    {
     "type": "mass",
     "name": "greenhouse low end",
     "area": [
-     -14.2,
-     -10.0,
-     5.8,
-     11.9
+     -14.26,
+     -10,
+     5.63,
+     11.49
     ],
     "top": {
      "planes": [
@@ -446,13 +477,29 @@
        0.47,
        0,
        11.3
+      ],
+      [
+       0.881003,
+       0,
+       17.034481
+      ],
+      [
+       1.574943,
+       0,
+       26.818932
+      ],
+      [
+       3.440539,
+       0,
+       53.320017
       ]
      ]
     },
     "material": "greenhouse",
-    "roof": "greenhouse",
+    "roof": "sheet",
     "overhang": 0,
-    "from": "laser"
+    "from": "laser",
+    "thick": 0.095
    },
    {
     "type": "block",
@@ -465,7 +512,7 @@
     ],
     "z": [
      "ground",
-     3.0
+     2.84
     ],
     "material": "deck",
     "from": "laser"
@@ -474,33 +521,1018 @@
     "type": "steps",
     "name": "deck steps",
     "wall": "front",
-    "at": -9.9,
-    "z": 3.0,
+    "at": -10.68,
+    "z": 2.84,
     "span": [
      18.5,
      22.9
     ],
     "count": 5,
-    "run": 1.05,
-    "material": "deck",
-    "from": "photo"
+    "run": 0.84,
+    "material": "white",
+    "from": "photo",
+    "to": -0.01
    },
    {
     "type": "rail",
     "name": "deck rail",
     "line": [
      [
-      -9.6,
-      18.4,
-      3.0
+      -9.64,
+      18.41,
+      2.84
      ],
      [
-      -9.6,
-      14.3,
-      3.0
+      -9.64,
+      14.34,
+      2.84
      ]
     ],
     "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "greenhouse lights",
+    "wall": "front",
+    "at": -14.95,
+    "box": [
+     11.6,
+     17.53,
+     0.14,
+     6.12
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     4,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse sill",
+    "area": [
+     -15.005,
+     -14.84,
+     11.48,
+     17.65
+    ],
+    "z": [
+     "ground",
+     0.15000000000000002
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse rib 1",
+    "area": [
+     -14.97,
+     -10.25,
+     11.497,
+     11.579
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.445,
+       0,
+       13.428
+      ],
+      [
+       0.853833,
+       0,
+       19.402487
+      ],
+      [
+       1.539543,
+       0,
+       29.533529
+      ],
+      [
+       3.375352,
+       0,
+       56.868458
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse corner 1",
+    "area": [
+     -15.002,
+     -14.897,
+     11.486,
+     11.591
+    ],
+    "z": [
+     0.09,
+     6.42
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse rib 2",
+    "area": [
+     -14.97,
+     -10.25,
+     13.011,
+     13.093
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.445,
+       0,
+       13.428
+      ],
+      [
+       0.853833,
+       0,
+       19.402487
+      ],
+      [
+       1.539543,
+       0,
+       29.533529
+      ],
+      [
+       3.375352,
+       0,
+       56.868458
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse rib 3",
+    "area": [
+     -14.97,
+     -10.25,
+     14.524,
+     14.606
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.445,
+       0,
+       13.428
+      ],
+      [
+       0.853833,
+       0,
+       19.402487
+      ],
+      [
+       1.539543,
+       0,
+       29.533529
+      ],
+      [
+       3.375352,
+       0,
+       56.868458
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse rib 4",
+    "area": [
+     -14.97,
+     -10.25,
+     16.037,
+     16.119
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.445,
+       0,
+       13.428
+      ],
+      [
+       0.853833,
+       0,
+       19.402487
+      ],
+      [
+       1.539543,
+       0,
+       29.533529
+      ],
+      [
+       3.375352,
+       0,
+       56.868458
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse rib 5",
+    "area": [
+     -14.97,
+     -10.25,
+     17.551,
+     17.633
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.445,
+       0,
+       13.428
+      ],
+      [
+       0.853833,
+       0,
+       19.402487
+      ],
+      [
+       1.539543,
+       0,
+       29.533529
+      ],
+      [
+       3.375352,
+       0,
+       56.868458
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse corner 5",
+    "area": [
+     -15.002,
+     -14.897,
+     17.54,
+     17.644
+    ],
+    "z": [
+     0.09,
+     6.42
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse lintel",
+    "area": [
+     -14.99,
+     -14.85,
+     11.48,
+     17.65
+    ],
+    "z": [
+     6.08,
+     6.2
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "greenhouse low end lights",
+    "wall": "front",
+    "at": -14.26,
+    "box": [
+     5.75,
+     11.37,
+     0.21,
+     4.04
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     4,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse low end sill",
+    "area": [
+     -14.315,
+     -14.15,
+     5.63,
+     11.49
+    ],
+    "z": [
+     "ground",
+     0.22
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse low end rib 1",
+    "area": [
+     -14.28,
+     -10.25,
+     5.647,
+     5.729
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       11.358
+      ],
+      [
+       0.881003,
+       0,
+       17.092481
+      ],
+      [
+       1.574943,
+       0,
+       26.876932
+      ],
+      [
+       3.440539,
+       0,
+       53.378017
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse low end corner 1",
+    "area": [
+     -14.312,
+     -14.207,
+     5.635,
+     5.74
+    ],
+    "z": [
+     0.16,
+     4.34
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse low end rib 2",
+    "area": [
+     -14.28,
+     -10.25,
+     7.083,
+     7.165
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       11.358
+      ],
+      [
+       0.881003,
+       0,
+       17.092481
+      ],
+      [
+       1.574943,
+       0,
+       26.876932
+      ],
+      [
+       3.440539,
+       0,
+       53.378017
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse low end rib 3",
+    "area": [
+     -14.28,
+     -10.25,
+     8.519,
+     8.601
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       11.358
+      ],
+      [
+       0.881003,
+       0,
+       17.092481
+      ],
+      [
+       1.574943,
+       0,
+       26.876932
+      ],
+      [
+       3.440539,
+       0,
+       53.378017
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse low end rib 4",
+    "area": [
+     -14.28,
+     -10.25,
+     9.955,
+     10.037
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       11.358
+      ],
+      [
+       0.881003,
+       0,
+       17.092481
+      ],
+      [
+       1.574943,
+       0,
+       26.876932
+      ],
+      [
+       3.440539,
+       0,
+       53.378017
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "greenhouse low end rib 5",
+    "area": [
+     -14.28,
+     -10.25,
+     11.391,
+     11.473
+    ],
+    "thick": 0.092,
+    "material": "rib",
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       11.358
+      ],
+      [
+       0.881003,
+       0,
+       17.092481
+      ],
+      [
+       1.574943,
+       0,
+       26.876932
+      ],
+      [
+       3.440539,
+       0,
+       53.378017
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse low end corner 5",
+    "area": [
+     -14.312,
+     -14.207,
+     11.38,
+     11.485
+    ],
+    "z": [
+     0.16,
+     4.34
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse low end lintel",
+    "area": [
+     -14.3,
+     -14.16,
+     5.63,
+     11.49
+    ],
+    "z": [
+     4.0,
+     4.12
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "greenhouse door",
+    "wall": "left",
+    "at": 17.65,
+    "box": [
+     -14.46,
+     -12.08,
+     0.035,
+     6.52
+    ],
+    "trim": "none",
+    "glass_from": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "greenhouse end light",
+    "wall": "left",
+    "at": 17.65,
+    "box": [
+     -11.895,
+     -10.465,
+     0.18,
+     7.12
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse lock rail",
+    "area": [
+     -14.18,
+     -12.37,
+     17.375,
+     17.464
+    ],
+    "z": [
+     2.75,
+     3.04
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse threshold",
+    "area": [
+     -14.58,
+     -11.96,
+     17.23,
+     17.75
+    ],
+    "z": [
+     "ground",
+     0.076
+    ],
+    "material": "tread",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse door head",
+    "area": [
+     -14.52,
+     -12,
+     17.57,
+     17.735
+    ],
+    "z": [
+     6.46,
+     6.59
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "greenhouse latch",
+    "area": [
+     -12.51,
+     -12.32,
+     17.418,
+     17.682
+    ],
+    "z": [
+     3.1,
+     3.32
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing extension",
+    "area": [
+     -10.68,
+     -9.78,
+     18.5,
+     22.9
+    ],
+    "z": [
+     "ground",
+     2.84
+    ],
+    "material": "white",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing board",
+    "area": [
+     -10.725,
+     -9.63,
+     18.49,
+     22.91
+    ],
+    "z": [
+     2.71,
+     2.86
+    ],
+    "material": "tread",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step nosing 1",
+    "area": [
+     -11.568,
+     -10.749,
+     18.49,
+     22.91
+    ],
+    "z": [
+     2.19,
+     2.288
+    ],
+    "material": "tread",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step nosing 2",
+    "area": [
+     -12.408,
+     -11.589,
+     18.49,
+     22.91
+    ],
+    "z": [
+     1.62,
+     1.718
+    ],
+    "material": "tread",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step nosing 3",
+    "area": [
+     -13.248,
+     -12.429,
+     18.49,
+     22.91
+    ],
+    "z": [
+     1.05,
+     1.148
+    ],
+    "material": "tread",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step nosing 4",
+    "area": [
+     -14.088,
+     -13.269,
+     18.49,
+     22.91
+    ],
+    "z": [
+     0.48,
+     0.5780000000000001
+    ],
+    "material": "tread",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "step handrail",
+    "area": [
+     -13.84,
+     -10.39,
+     22.364,
+     22.503
+    ],
+    "top": {
+     "planes": [
+      [
+       0.679,
+       0,
+       12.94
+      ]
+     ]
+    },
+    "thick": 0.138,
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step standard 2.84",
+    "area": [
+     -10.523,
+     -10.418,
+     22.388,
+     22.492
+    ],
+    "z": [
+     2.66,
+     5.84
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step standard 0.56",
+    "area": [
+     -13.783,
+     -13.678,
+     22.388,
+     22.492
+    ],
+    "z": [
+     0.38,
+     3.56
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck edge",
+    "line": [
+     [
+      -9.85,
+      22.723,
+      2.84
+     ],
+     [
+      9.78,
+      22.723,
+      2.84
+     ]
+    ],
+    "h": 2.44,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck end",
+    "line": [
+     [
+      9.78,
+      22.723,
+      2.84
+     ],
+     [
+      9.78,
+      14.37,
+      2.84
+     ]
+    ],
+    "h": 2.44,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck door pull",
+    "area": [
+     3.76,
+     3.86,
+     14.302,
+     14.63
+    ],
+    "z": [
+     5.27,
+     5.9
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch sconce 1",
+    "area": [
+     -0.215,
+     0.13499999999999998,
+     14.44,
+     14.875
+    ],
+    "z": [
+     7.21,
+     7.86
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sconce cap 1",
+    "area": [
+     -0.273,
+     0.193,
+     14.41,
+     14.96
+    ],
+    "z": [
+     7.83,
+     7.98
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch sconce 2",
+    "area": [
+     7.545,
+     7.895,
+     14.44,
+     14.875
+    ],
+    "z": [
+     7.21,
+     7.86
+    ],
+    "material": "rib",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sconce cap 2",
+    "area": [
+     7.487,
+     7.952999999999999,
+     14.41,
+     14.96
+    ],
+    "z": [
+     7.83,
+     7.98
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner 1",
+    "area": [
+     -10.417,
+     -10.159,
+     14.19,
+     14.67
+    ],
+    "z": [
+     "ground",
+     16.39
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner 2",
+    "area": [
+     -10.417,
+     -10.159,
+     -14.67,
+     -14.19
+    ],
+    "z": [
+     "ground",
+     16.39
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "verge 1",
+    "area": [
+     -11.21,
+     11.21,
+     15.294,
+     15.506
+    ],
+    "thick": 0.62,
+    "material": "trim",
+    "top": {
+     "planes": [
+      [
+       0.664,
+       0,
+       23.68
+      ],
+      [
+       -0.62,
+       0,
+       24.0
+      ]
+     ]
+    },
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "verge 2",
+    "area": [
+     -11.21,
+     11.21,
+     -15.506,
+     -15.294
+    ],
+    "thick": 0.62,
+    "material": "trim",
+    "top": {
+     "planes": [
+      [
+       0.664,
+       0,
+       23.68
+      ],
+      [
+       -0.62,
+       0,
+       24.0
+      ]
+     ]
+    },
+    "from": "guess"
    }
   ],
   "colors": {
@@ -509,7 +1541,12 @@
    "frame": "#d9dadd",
    "roof": "#8d5a4c",
    "deck": "#8d8072",
-   "greenhouse": "#a39c7e"
+   "greenhouse": "#988369",
+   "sheet": "#afa588",
+   "rib": "#aaa89a",
+   "door": "#995e36",
+   "tread": "#8c765b",
+   "white": "#dddcd1"
   },
   "openings": [
    {

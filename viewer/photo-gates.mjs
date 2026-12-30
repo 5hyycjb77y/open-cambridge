@@ -4,7 +4,7 @@ import stairs from "./photo-stairs.json" with { type: "json" };
 import details from "../walk/house-details/index.json" with { type: "json" };
 import { current } from "./homes/identity.mjs";
 import { sixthGate, sixthVersion } from "./homes/sixth.mjs";
-import { gateOpenings } from "./neighborhood-gates.mjs";
+import { gateOpenings, gates as districtGates } from "./neighborhood-gates.mjs";
 
 // 134 and 136 Gore each show a separate gate in photo-1.
 // The City's continuous run crosses the two short metal gates. Estimate
@@ -19,7 +19,16 @@ const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785]
 // short sides beyond it outline the platform lift in the restoration photos.
 const pleasantGate = [9744, -51955, 9852, -51835, 9898, -51875];
 const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
+// The same straight run serves 64 Otis and the paired porch at 66–68.
+// The new gap spans the two short flights above the shared walk.
+const otis = { row: 5777, id: 2891, path: [85202, -27481, 84307, -27338],
+  segment: 0, from: .6815, to: .823 };
 const cuts = [
+  otis,
+  // At 120–126 Webster the right return ends at the newel. The last
+  // foot of the mapped run would otherwise go through the bottom step.
+  { row: 5420, id: 14108, path: [50572, -30401, 50580, -30436],
+    segment: 0, from: .69, to: 1 },
   // Stop the end of the pickets beside the short walk at 14 Callender.
   { row: 4806, id: 4829, path: [1743, -46810, 1669, -46249, 1751, -46242],
     segment: 1, from: .9272, to: 1 },
@@ -104,6 +113,13 @@ export function photoGates(active, other) {
   const near = new Set();
   for (const row of rows)
     if (details.rows[row]?.file === row + ".bin?v=" + versions.get(row) && active(row)) near.add(row);
-  const gates = gateOpenings(near, cuts);
+  // Both openings must use distances along the original survey.
+  // Include the first only if the neighboring illustration is active.
+  let activeCuts = cuts;
+  if (near.has(otis.row) && other?.(otis.id, "FENCE", otis.path)) {
+    near.add(5764);
+    activeCuts = cuts.concat(districtGates.filter(g => g.row === 5764 && g.id === otis.id));
+  }
+  const gates = gateOpenings(near, activeCuts);
   return gates ? (...run) => gates(...run) ?? other?.(...run) : other;
 }

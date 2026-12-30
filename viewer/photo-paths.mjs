@@ -10,7 +10,89 @@ function edge(layer, id, offset, line, ringIndex = 0) {
   };
 }
 
+// These rear houses can only be seen from a narrow gap. Check the
+// starting surface and the sidewalk where the walk rejoins the street.
+function yard(lawn, sidewalk) {
+  return streets => lawn(streets) && sidewalk(streets);
+}
+
 export const photoPaths = [
+  // 9½ Madison. Approximate the narrow pad at the foot of the
+  // deck within the yard, beside the greenhouse.
+  [1949, {
+    view: [-4770.013, 1468.077, -4780.297, 1488.327, -4732.637, 1435.468],
+    onCourt: yard(edge("lawns", 1762, 18, [-49915, 15000, -46766, 15000]),
+      edge("walks", 923, 102, [-46283, 15598, -47911, 13598])),
+    axis: [-0.75828, 0.65193],
+    pavers: [],
+    patio: [[-4776.406, 1478.972], [-4777.376, 1479.806], [-4780.654, 1475.993],
+      [-4779.684, 1475.159]],
+  }],
+  // 106–108 Spring. Short sill apron in front of the recesses.
+  [5312, {
+    onCourt: edge("walks", 380, 158, [78528, -31429, 78138, -31358]),
+    axis: [-0.1804, -0.98359],
+    pavers: [],
+    patio: [[7828.219, -3138.349], [7828.095, -3139.028], [7838.851, -3141.001],
+      [7838.976, -3140.322]],
+  }],
+  // 120–126 Webster. A sliver of lawn remains between the surveyed
+  // walk and one end of the shared stone flight.
+  [5420, {
+    onCourt: edge("walks", 2332, 32, [50654, -30744, 50577, -30404]),
+    axis: [-0.97266, -0.23222],
+    pavers: [],
+    patio: [[5058.321, -3042.695], [5058.078, -3042.753], [5061.979, -3059.095],
+      [5062.223, -3059.037]],
+  }],
+  // 66–68 Otis. The two entries share a walk to the sidewalk. Fit
+  // the opposing stairs at the edge of drive 1648 and the rear flight
+  // facing drive 7211. The landing widths are approximate.
+  [5777, {
+    street: [8459.674, -2712.883, 8451.701, -2749.495, 11.73],
+    onCourt: edge("walks", 3681, 78, [85528, -27526, 84303, -27330]),
+    axis: [-0.14949, -0.98876],
+    pavers: [],
+    patio: [[8447.116, -2735.557], [8446.784, -2737.758], [8458.301, -2739.499],
+      [8458.634, -2737.298]],
+    stones: [[[8422.458, -2799.628], [8421.455, -2806.262], [8425.654, -2806.897],
+      [8426.657, -2800.263]],
+      [[8425.695, -2806.621], [8425.655, -2806.887], [8427.121, -2807.109],
+      [8427.162, -2806.843]],
+      [[8460.723, -2811.45], [8460.618, -2812.143], [8465.174, -2812.832],
+      [8465.278, -2812.139]]],
+  }],
+  // 104-A Inman. Estimate the small landing under the porch tree.
+  // The approach beyond it is hidden by foliage.
+  [6601, {
+    view: [2929.193, -2135.885, 2950.981, -2150.325, 2876.363, -2109.589],
+    onCourt: yard(edge("lawns", 3802, 0, [30000, -20000, 30000, -24376]),
+      edge("walks", 2242, 0, [29010, -20689, 28480, -21699])),
+    axis: [0.88598, -0.46372],
+    pavers: [],
+    patio: [[2933.134, -2143.688], [2935.792, -2145.079], [2938.512, -2139.882],
+      [2935.854, -2138.49]],
+  }],
+  // 5–7 Irving Terrace. The paved threshold between the two separate
+  // entries and the hedges appears in both 2024 and 2025.
+  [8192, {
+    street: [88.294, -785.138, 95.129, -763.214, 11.51],
+    onCourt: edge("walks", 669, 8, [532, -7650, 1708, -7854]),
+    axis: [0.16902, 0.98561],
+    pavers: [],
+    patio: [[101.209, -773.442], [101.886, -769.493], [87.53, -767.031],
+      [86.853, -770.98]],
+    // The 2021 returns rise from about 4 to 5 ft along the taller hedge.
+    shrubs: [[84.048, 768.518, 3.168, 4.32, "upright"],
+      [81.634, 768.073, 3.293, 4.46, "upright"],
+      [79.258, 767.727, 3.422, 4.74, "upright"],
+      [76.799, 767.264, 3.426, 5.14, "upright"],
+      [74.418, 766.866, 3.481, 5.35, "upright"],
+      [103.544, 772.069, 2.205, 1.75],
+      [108.841, 772.729, 2.097, 1.48],
+      [112.731, 773.284, 2.68, 2.81],
+      [115.108, 773.813, 2.973, 2.85]],
+  }],
   // 3–5 Tremont. The broad flight stops just short of the brick sidewalk.
   [5331, {
     street: [3333.491, -3176.023, 3308.475, -3153.732, 9.6],
