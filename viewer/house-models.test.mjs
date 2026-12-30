@@ -103,12 +103,14 @@ test("Extra wall finishes split the triangles of a building in order", () => {
   }
 });
 
-test("Rear house cards identify the dwelling and distinguish the parcel photos from its sources", () => {
+test("Shared lot cards identify the dwelling and distinguish the parcel photos from its sources", () => {
   for (const [row, id, address] of [[368, "578-22", "56½ Howard Street"],
-    [5153, "515-25", "529 Franklin Street"], [3924, "710-14", "147 Hamilton Street"]]) {
+    [5153, "515-25", "529 Franklin Street"], [3924, "710-14", "147 Hamilton Street"],
+    [4162, "693-4", "64 Prince Street"], [4439, "660-14", "14½ Cottage Street"]]) {
     for (const measured of [false, true]) {
       const note = modelNote([id, , , , row], measured);
       assert.ok(note.startsWith(address));
+      assert.equal(note.includes("rear house"), row !== 4162);
       assert.match(note, /parcel photos show a different building/);
       assert.doesNotMatch(note, /photo measurements/);
       assert.equal(note.includes("95 scan points"), row === 3924);

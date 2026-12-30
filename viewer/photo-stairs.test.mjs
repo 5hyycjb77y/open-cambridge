@@ -26,7 +26,7 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
-    [3658, "Putnam Ave", "trees"], [4413, "Kelly Rd", "trees"],
+    [3658, "Putnam Ave", "trees"], [4162, "Prince St", "walks"], [4413, "Kelly Rd", "trees"],
     [3839, "Brookline St", "trees"], [3858, "Hamilton St", "walks"],
     [5260, "Lee St", "walks"], [5346, "Tremont St", "walks"],
     [5371, "Windsor St", "walks"], [5939, "Inman St", "walks"],
@@ -65,7 +65,7 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3839, 3858, 4413, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619,
+    [3658, 3839, 3858, 4162, 4413, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619,
       5642, 5665, 5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247,
       6271, 6273, 6395, 6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854,
       6873, 6880, 6973, 6974, 8108, 18071]);
