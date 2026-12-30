@@ -18,7 +18,7 @@ const points = inventory.records.map(row => row.slice(0, 3));
 addExtraTrees(points, inventory, shapes, [...extra.trees, ...yardTrees(yards)]);
 const survey = treeShapes(inventory, shapes);
 const fitted = photoCrowns(inventory, yards, survey);
-const ids = [754, 755, 3898, 5364, 6255, 7360, 37878, 53164, 53169, 53347, 53350, 54842, 54846, 55585, 55590, 55911, 55912];
+const ids = [754, 755, 1209, 3898, 5364, 6255, 7360, 37878, 52661, 53164, 53169, 53347, 53350, 54842, 54846, 55585, 55590, 55911, 55912];
 
 function point(i, level, shape) {
   const [x, y, dbh] = points[i];
@@ -37,7 +37,10 @@ test("the photo fits keep the surveyed trees and skip changed records", () => {
     const source = survey(i);
     assert.equal(source.facade, undefined);
     const { facade, ...other } = fitted(i);
-    assert.deepEqual(source, other);
+    if (i === 1209) {
+      assert.equal(source.row[2], 14);
+      assert.deepEqual(other, { ...source, row: source.row.with(2, 19), variant: "putnam" });
+    } else assert.deepEqual(source, other);
     for (const [east, north, gap, height] of facade) {
       assert.ok(Math.abs(Math.hypot(east, north) - 1) < .000001);
       assert.ok(gap > source.row[0] / 240 && height > 0);
@@ -53,7 +56,7 @@ test("the photo fits keep the surveyed trees and skip changed records", () => {
 // Test both directions against the delivered faces and panes, including
 // their actual heights on the terrain. Index in five-foot cells.
 function houseFaces(terrain) {
-  const rows = [3858, 5260, 5371, 5939, 6234, 6491, 6799, 8108];
+  const rows = [3658, 3858, 5260, 5371, 5939, 6234, 6491, 6799, 8108];
   const houses = new Map(rows.map(n => [n, [index.rows[n].id, , "BLDG", , n]]));
   const seats = houseSeats(houses, () => true, terrain, () => ({ bottom: 0 }));
   const grid = new Map(), box = new Box3();
@@ -144,5 +147,30 @@ test("a core before the Lee sprays does not split the leaf cards or affect other
       }
     }
     assert.ok(touched > 0);
+  }
+});
+
+test("the Putnam crown clears the porch and restores the street tree on a switch", () => {
+  const [x, y] = index.rows[3658].origin;
+  // Axis along the bottom tread from the right newel to the left.
+  const [east, north] = [1033.222 - 1028.78, -7467.647 + 7464.092];
+  const width = Math.hypot(east, north);
+  for (const level of [0, 1, 2]) {
+    const original = draw([point(1209, level, survey)]);
+    const changed = draw([point(1209, level, fitted)]);
+    assert.deepEqual(draw([point(1209, level, survey)]), original);
+    assert.deepEqual(draw([point(1209, level, fitted)]), changed);
+    const { pos } = changed.leaves;
+    let count = 0;
+    for (let j = 0; j < pos.length; j += 3) {
+      const u = pos[j] - x, v = -pos[j + 2] - y;
+      const across = (east * u + north * v) / width;
+      const out = (east * v - north * u) / width;
+      if (across > 0 && across < 8 && out > 30.5 && out < 51) {
+        assert.ok(pos[j + 1] > 11, "low spray over the Putnam approach");
+        count++;
+      }
+    }
+    assert.ok(count > 0, "retain the upper canopy");
   }
 });

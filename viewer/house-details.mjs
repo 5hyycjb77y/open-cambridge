@@ -421,6 +421,9 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // Look across Putnam towards the blue porch, past the street tree.
+  ["3658.bin?v=c3e85611c03e", [[1047.964, -7453.414, 1020.469, -7474.347, 11.8],
+    streets => streets.trees?.[1209]?.join() === "10262,-74560,23.1"]],
   ["3839.bin?v=6ee674e3293e", [[1517.94, -6977.738, 1535.64, -6996.406, 11.4],
     streets => streets.trees?.[11983]?.join() === "15174,-69993,7.6"]],
   ["6107.bin?v=83ea4a5c3ec7", [[4470.944, -2474.711, 4495.582, -2494.016, 11],

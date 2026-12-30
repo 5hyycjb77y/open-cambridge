@@ -12,6 +12,13 @@ const yardHash = "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b31
 // Model row, City ID, packed version, then each tree's inventory index,
 // surveyed or estimated position, seed, original profile and wall limits.
 const faces = [
+  // 543 Putnam Ave
+  [3658, "731-12", "c3e85611c03e", [
+    [1209, 10262, -74560, 1635, "231,48,14,43,40,37,47,48,50,76,76,20,17,20,14,12,9", "43,40,37,47,48,50,76,76,0,38,38,0,0,0,0,0",
+      [[-0.374112, -0.927383, 8.63, 37.0]]],
+    [52661, 9734, -75198, -52662, "286,63,9,53,43,65,54,57,57,64,71,20,17,18,17,16,13", "",
+      [[0.708828, 0.705382, 15.21, 36.4]]],
+  ]],
   // 124 Hamilton St
   [3858, "713-22", "7dc4aa924a57", [
     [53164, 12785, -70325, -53165, "352,74,20,48,42,79,58,63,61,72,87,20,12,13,15,12,11", "",
@@ -83,7 +90,16 @@ export function photoCrowns(inventory, yards, source) {
           !!record[6]?.yard !== (seed < 0) || shape?.seed !== seed ||
           shape.row?.join() !== profile || (shape.near?.join() ?? "") !== near ||
           shape.lean || shape.facade) continue;
-      fitted.set(i, { ...shape, facade });
+      const tree = { ...shape, facade };
+      if (row === 3658 && i === 1209) {
+        // The 2021 scan leaves the eight feet across the Putnam
+        // entrance clear below 16 ft. The wide sprays otherwise hang
+        // at head height. Retain the survey profile on the original.
+        tree.row = shape.row.slice();
+        tree.row[2] = 19;
+        tree.variant = "putnam";
+      }
+      fitted.set(i, tree);
     }
   }
   return fitted.size ? i => fitted.get(i) ?? source(i) : source;
