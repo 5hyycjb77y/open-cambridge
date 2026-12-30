@@ -47,7 +47,7 @@ import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
-import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
+import { fitCivicCrowns, squareLindens } from "./civic/yard-crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -7166,7 +7166,8 @@ async function start() {
   const surveyed = treeShapes(inventory, shapeData);
   const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed :
     courtTree(inventory, yards, elmwoodTrees(inventory, surveyed));
-  treeShape = i => state.plain ? surveyed(i) : illustrated(i);
+  const withLindens = squareLindens(inventory, illustrated);
+  treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
   const measured = await elevation;
   if (measured) {
     try {

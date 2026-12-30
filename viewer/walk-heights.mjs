@@ -26,7 +26,7 @@ export function skylineHeight(b, state, bankPeaks, terrainEnabled, frontages) {
 // buildings such as the Carleton Street tower.
 export function distantHeight(b, state, bankPeaks, terrainEnabled) {
   const height = state.plain
-    ? (state.districts ? districtHeight(b) : illustrationHeight(b))
+    ? (state.districts ? districtHeight(b, undefined, true) : illustrationHeight(b))
     : skylineHeight(b, state, bankPeaks, terrainEnabled);
   return height || bankPeaks.get(b[4]) || 0;
 }
