@@ -267,6 +267,59 @@ class Kit(unittest.TestCase):
         p = solve.project(cam, [[-20, 4, 9]], size)[0][0]
         np.testing.assert_allclose(solve.back(got, p, 0, -20, size)[1:], [4, 9], atol=0.1)
 
+    def test_oblique_photo_reads_and_checks_the_same_window_plane(self):
+        import panes
+        # A plane at local x = -1, rotated into the building and then translated.
+        R = np.array([[0.6, -0.8, 0], [0, 0, -1], [0.8, 0.6, 0]])
+        cam = np.r_[cv2.Rodrigues(R)[0].ravel(), -60., -40., 6., 1200.]
+        size = [1600, 1200]
+        turn = [12., -18., 71.]
+        t = np.radians(turn[2])
+        rot = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+        xyz = np.array([[-1., 3, 13], [-1, 7, 13], [-1, 7, 8], [-1, 3, 8]])
+        xyz[:, :2] = xyz[:, :2] @ rot.T + turn[:2]
+        uv = solve.project(cam, xyz, size)[0]
+        if uv[0, 0] > uv[1, 0]:
+            uv = uv[[1, 0, 3, 2]]
+        win = dict(type="window", name="light", wall="front", at=-1, turn=turn, measure_turn=True,
+                   px=["photo-0", *uv[0], *uv[2]])
+        with tempfile.TemporaryDirectory() as folder:
+            d = Path(folder)
+            spec = dict(parts=[win], photos={"photo-0": dict(marks=[[0, 0, 0, 0, 0]] * 4)})
+            (d / "spec.json").write_text(json.dumps(spec))
+            (d / "facts.json").write_text(json.dumps(dict(photos=[dict(file="photo-0.png", size=size)])))
+            (d / "survey.json").write_text(json.dumps(dict(ground={"street": 0})))
+            with patch.object(solve, "camera", return_value=(cam.copy(), np.zeros(4), 0)):
+                solve.main(d)
+            sol = json.loads((d / "solved.json").read_text())
+            box = sol["boxes"]["light"]
+            self.assertEqual(box, [3., 7., 8., 13.])
+            np.testing.assert_allclose(panes.corners(win, box, sol["cameras"]["photo-0"]), uv, atol=1e-6)
+            np.testing.assert_array_equal(sol["cameras"]["photo-0"]["cam"], cam)
+        self.assertIs(solve.wall_camera(cam, dict(win, measure_turn=False)), cam)
+        with self.assertRaises(ValueError):
+            solve.wall_camera(cam, dict(win, type="door"))
+
+    def test_round_light_leaves_the_corners_of_the_wall_intact(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="light", wall=wall, at=4, style="round", box=[-2, 2, 9, 13],
+                     turn=[8, 13, 35], **{"from": "photo"})
+            b.window(p)
+            self.assertEqual([m for _, m, _, _ in b.out], ["trim", "frame", "glass"])
+            hole = b.holes[0][1]
+            self.assertAlmostEqual(hole.volume(), np.pi * 1.64**2 * .95, delta=.05)
+            def probe(u, z):
+                q = b.on(wall, 4, u - .05, u + .05, -.05, .05, z - .05, z + .05)
+                return q.rotate([0, 0, 35]).translate([8, 13, 0])
+            self.assertGreater((hole ^ probe(0, 11)).volume(), .0009)
+            self.assertTrue((hole ^ probe(1.45, 12.45)).is_empty())
+            for _, _, _, solid in b.out:
+                self.assertGreater(solid.volume(), 0)
+            with self.assertRaises(ValueError):
+                b.window(dict(p, box=[-0.4, 0.4, 10, 12]))
+
     def test_openings_find_the_real_wall(self):
         """A front that steps by a foot, with a drafted bay that the photo shows is an open porch."""
         body = dict(type="mass", name="A", area=[[0, -12], [30, -12], [30, 12], [-1.2, 12], [-1.2, 0], [0, 0]], top=20, material="wood")
