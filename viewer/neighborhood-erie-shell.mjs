@@ -50,7 +50,9 @@ export function courtShell(shape, base, origin, end, patches) {
       ring.push(a, ...interior.sort((p, q) => along(p) - along(q)));
     }
     const at = (p) => level(p, height(p.s, p.t));
-    const floor = (p) => level(p, bottom);
+    // A projecting rake can follow the pitch above it. Porches and
+    // courts still use their own level soffits.
+    const floor = (p) => level(p, typeof bottom === "function" ? bottom(p.s, p.t) : bottom);
     // A fan from an interior point keeps all intermediate edge vertices.
     const middle = column(
       path.reduce((n, p) => n + p.s, 0) / path.length,
