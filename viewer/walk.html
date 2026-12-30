@@ -1092,11 +1092,17 @@
       #riderPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
       /* With cars on too, their panel keeps the time for both. */
       #riderPanel.shared :is(.carTime,#riderRail) {display:none}
+      #riderMore {display:none}
       @media(max-width:790px) {
+        /* On a ride, fold to the status and controls so the rider and the road ahead stay in view. */
+        body[data-riding=rider] :is(#carPanel,#riderPanel .carHead,#riderPanel .carTime), body[data-riding=rider] #riderPanel:not(.open) #riderRows {display:none}
+        body[data-riding=rider] #riderDetail {border-top:0;padding-top:0;margin-bottom:0}
+        body[data-riding=rider] #riderDetail .carActions {margin-top:6px}
+        body[data-riding=rider] #riderMore {display:inline-block}
         #riderPanel {left:10px;right:10px;top:var(--under,112px);width:auto;max-height:42dvh;padding:8px 12px 10px}
         #riderPanel.shared small,#riderPanel:has(#riderDetail:not([hidden])) small {display:none}
         body:has(#turns:not([hidden])) #riderPanel {display:none}
-        body:has(#placeBar:not([hidden])) #riderPanel:not(.shared) {top:166px}
+        body:has(#placeBar:not([hidden])):not([data-riding]) #riderPanel:not(.shared) {top:166px}
         body:has(#liveWeather:not([hidden])) #riderPanel:not(.shared) {top:162px}
         body:has(#riderPanel:not([hidden]) #riderDetail:not([hidden])) #timeMachine {display:none}
         body:has(#timeMachine:not([hidden])) #riderPanel :is(.carTime,#riderRail,small) {display:none}
@@ -2045,7 +2051,7 @@
       <p id="riderNote" role="status"></p>
       <ul id="riderList" aria-label="Nearby simulated bikes" hidden></ul>
       <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl>
-        <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Outside view</button><button id="riderClear" type="button">Clear selection</button></div></div>
+        <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Rider's view</button><button id="riderMore" type="button" aria-expanded="false" aria-controls="riderRows">Details</button><button id="riderClear" type="button">Clear selection</button></div></div>
       <small>Simulated from City counts and Bluebikes trip records. Not live, and not real people. <a href="bikes/" id="riderMap">Bike map →</a></small>
     </section>
     <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>

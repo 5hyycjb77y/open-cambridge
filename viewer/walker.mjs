@@ -26,7 +26,7 @@ const shoes = [["Cream", 0xe6e3d9], ["Black", 0x1e2228], ["Leather", 0x7e5946], 
   ["Red", 0xb5433a], ["Green", 0x3f7f62], ["Tan leather", 0x9c6136]];
 
 export const dogOptions = [["none","No dog"],["lab","Black Lab"],["golden","Golden retriever"],
-  ["doodle","Goldendoodle"],["corgi","Corgi"]];
+  ["doodle","Goldendoodle"],["corgi","Corgi"],["pitbull","Pit bull · Badger"]];
 
 const outfit = [
   { key: "body", label: "Gender", options: [["woman", "Woman"], ["man", "Man"], ["nonbinary", "Nonbinary"]] },

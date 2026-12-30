@@ -5,7 +5,7 @@ import { districtPhotos } from "./summer-photos.mjs";
 import * as T from "three";
 import { shaded } from "./avenue-light.mjs";
 
-export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block"];
+export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block", "exposed aggregate"];
 
 const finish = `
   vec3 grid = cameraPosition - vViewPosition * mat3(viewMatrix);
@@ -15,6 +15,8 @@ const finish = `
   vec2 ft = vec2(dot(grid.xz, axis/max(length(axis),.001)), grid.y);
   ft.x += vUv.y;
   float kind = vUv.x;
+  bool paving = kind>11.5 && kind<12.5 && abs(N.y)>.95;
+  if(paving) ft = grid.xz;
   float px = max(.001,length(fwidth(ft))*.52);
   float fine = 1.-smoothstep(.025,.17,px);
   float course = 1.-smoothstep(.04,.165,px);
@@ -56,6 +58,25 @@ const finish = `
     float lap=fract(q);
     float rib=1.-smoothstep(.04,.14+px*.83,min(lap,1.-lap));
     color*=1.+course*(.105*(lap-.5)-rib*.39)+fine*(pore*.076+streak*.086);
+  } else if(kind>11.5) {
+    // Exposed aggregate at Prison Point. Break the rows of fine chips
+    // across the casting streaks, fading them before they start to alias.
+    vec2 chips=mat2(.83,.557,-.557,.83)*ft*13.2;
+    chips.x+=aveGrain(vec2(1.,floor(chips.y)));
+    vec2 cell=floor(chips);
+    float piece=aveGrain(cell)-.5;
+    float grain=1.-smoothstep(.017,.093,px);
+    vec2 center=.32+.36*vec2(aveGrain(cell+26.),aveGrain(cell-15.));
+    vec2 delta=(fract(chips)-center)*vec2(.91,1.14);
+    float speck=1.-smoothstep(.17,.41+1.78*px,length(delta)+pore*.105);
+    float casting=aveGrain(floor(ft*vec2(7.6,.073)))-.5;
+    if(paving){
+      color*=1.+.27*fine*pore+.043*relief*mottling+.28*grain*piece;
+    }else{
+      color*=1.+.104*relief*casting+.165*course*streak+.31*fine*pore;
+      color*=1.+grain*(.22*piece+speck*(1.56*piece-.08));
+      color+=grain*speck*max(0.,piece-.27)*vec3(.46,.52,.59);
+    }
   } else if(kind>10.5) {
     // Painted 8 x 16 concrete units on the classroom returns. Keep the
     // shallow joints under the same coat of paint. Fade the two

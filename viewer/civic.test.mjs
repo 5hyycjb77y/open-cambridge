@@ -2,6 +2,8 @@
 // terrain code, including the sloping north court at the new school.
 import assert from "node:assert/strict";
 import test from "node:test";
+import { Group } from "three";
+import { finishes } from "./district-wall.mjs";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
@@ -13,7 +15,14 @@ import { readCity } from "./context.js";
 import { buildingSite, createTerrain } from "./terrain.js";
 import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
-import { districtSeats, districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
+import {
+  districtLayer,
+  districtSeats,
+  districtSites,
+  districtStudy,
+  stationWork,
+  terraceLift,
+} from "./districts.mjs";
 import { createWalls, rejoin } from "./roam.mjs";
 import { climbers } from "./civic/service-yard.mjs";
 import { gates, gateOpenings } from "./neighborhood-gates.mjs";
@@ -38,12 +47,13 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
 const hospitalNeighbors = [];
 const courtNeighbor = [];
-let civicNav, carhouseShed, fieldShed, shopShell, lowellNeighbor;
+let plantNeighbor, civicNav, carhouseShed, fieldShed, shopShell, lowellNeighbor;
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
     const { B, P, streets, water } = await readCity();
     civicNav = createNavigator(streets.paths);
+    plantNeighbor = B.find((b) => b[4] === 5808);
     carhouseShed = B.find((b) => b[4] === 3177);
     fieldShed = B.find((b) => b[4] === 657);
     courtNeighbor.push(...B.filter((b) => b[4] === 6393));
@@ -80,7 +90,11 @@ async function fixture() {
           rise: (x, z = 0) => terrain.elevationAt(f.X + x * f.u + z * f.v, f.Y + x * f.v - z * f.u) - ground,
         }));
         const court = study.courtView
-          ? { nav: civicNav, surface: n === 5470 ? streets.footpaths : streets.parking, walls: createWalls(B) }
+          ? {
+              nav: civicNav,
+              surface: n === 5470 || n === 5866 ? streets.footpaths : streets.parking,
+              walls: createWalls(B),
+            }
           : null;
         return [n, { b, study, court, lot: P[b[5][0][0]][2], frames, display, model }];
       }),
@@ -165,6 +179,7 @@ test("terrain, mobile detail and distance retain valid shapes and bounded orname
   // Features above the surveyed roof or deck in the illustration.
   const tops = {
     3175: 26.3, // light beside the carhouse office
+    5866: 23.52, // open curved screen on Charlestown Avenue
     3438: 8.5, // plaza railings
     6069: 37.95, // flagpole at Marsh Post
     6089: 63.11, // tower parapet
@@ -4018,7 +4033,7 @@ test("Edmunds Street shows the two paint losses on the door end and one turning 
   assert.equal(front.box.filter((v) => v[6] === 0xb55737).length, 1);
 });
 
-test("civic court views open on mapped parking or the North Bank path with a clear return to the street", () => {
+test("civic court views open on mapped parking or a public path with a clear return to the street", () => {
   for (const [n, { court, study }] of rows) {
     if (!court) continue;
     const { nav, surface, walls } = court,
@@ -4031,7 +4046,7 @@ test("civic court views open on mapped parking or the North Bank path with a cle
         );
     const road = nav.sample(nav.nearest(x, y, { dx: east - x, dy: north - y }));
     assert.ok(!walls.inside(x, y));
-    if (n === 5470) assert.equal(road.name, "Education St");
+    if (n === 5470 || n === 5866) assert.equal(road.name, "Education St");
     if (n === 5186) assert.equal(road.name, "Coolidge Ave");
     let foot = [x, y];
     for (let i = 0; foot && i < (n === 5470 ? 821 : 300); i++) {
@@ -4053,7 +4068,7 @@ test("civic court views open on mapped parking or the North Bank path with a cle
   assert.equal(yard.apron.filter((a) => a[3] === "stripe").length, 7);
 });
 
-test("the carhouse, yard roofs, trailer and booth are closed and reject a different City solid", () => {
+test("the fitted service buildings are closed and reject a different source solid", () => {
   for (const [n, count, triangles, top, corner] of [
     [755, 10, 16, 13.089, 2],
     [875, 8, 12, 7.21, 0],
@@ -4062,6 +4077,7 @@ test("the carhouse, yard roofs, trailer and booth are closed and reject a differ
     [3175, 24, 44, 16.636, 8],
     [5186, 29, 54, 15.278, 1],
     [5470, 56, 108, 30.083, 9],
+    [5866, 54, 104, 13.953, 2],
   ]) {
     const { model, study, display } = rows.get(n);
     const size = dimensions(model),
@@ -4083,7 +4099,7 @@ test("the carhouse, yard roofs, trailer and booth are closed and reject a differ
     const changed = { ...model, vertices: model.vertices.slice() };
     changed.vertices[corner * 3 + 2] += 0.31;
     assert.equal(study.displayShape(changed, size), changed);
-    if (n === 875 || n === 3175) continue;
+    if (n === 875 || n === 3175 || n === 5866) continue;
     for (let k = 0; k < model.vertices.length; k++) {
       if (k % 3 !== 2 || model.vertices[k] < size.base + 1) assert.equal(v[k], model.vertices[k]);
     }
@@ -4266,4 +4282,157 @@ test("the Tower A yard fence stops at both North Bank path rails only for this d
     }
     assert.ok(distance < 0.01);
   }
+});
+
+test("the Prison Point channel preserves every turn of the footprint, the ground and the door recess", () => {
+  const { b, model, display, frames, study } = rows.get(5866);
+  assert.deepEqual(model, fallback(b));
+  assert.equal(dimensions(model).h, 14.7);
+  assert.equal(b[6], null);
+  const floor = [];
+  const f = frames.find((frame) => frame.front);
+  const w = display.vertices;
+  for (let i = 0; i < w.length; i += 6) {
+    const [x, y, ground, e, n, top] = w.slice(i, i + 6);
+    assert.deepEqual([x, y, ground], [e, n, 0]);
+    const z = (x - f.X) * f.v - (y - f.Y) * f.u;
+    const level = 11.7115 + 0.3028 * Math.max(-3.75 - z, 0) + 0.2461 * Math.max(z + 2, 0);
+    assert.ok(Math.abs(top - level) < 0.001);
+    if (Math.min(Math.abs(z + 2), Math.abs(z + 3.75)) > 0.0001) floor.push(Math.round(10 * x), Math.round(10 * y));
+  }
+  assert.deepEqual(floor, b[3][0][0]);
+  const changed = { ...model, vertices: model.vertices.with(3 * 5 * 4, 0.2) };
+  assert.equal(study.displayShape(changed, dimensions(model)), changed);
+  assert.equal(districtStudy(b.with(3, [[floor.with(11, floor[11] + 1)]])), undefined);
+  const front = trace(5866).find((d) => d.f.front);
+  assert.deepEqual(front.glass, []);
+  assert.ok(front.box.some(([x, y, d, w]) => w === 3.17 && Math.abs(x - 12.41) < 0.01 && d < -8.3 && y > 1.7));
+  assert.equal(front.box.filter((v) => v[6] === 0x5e3832).length, 1);
+  for (const [path] of front.form)
+    for (const [x, , z] of path)
+      assert.ok(!insidePolygon(plantNeighbor[3], 10 * (f.X + x * f.u + z * f.v), 10 * (f.Y + x * f.v - z * f.u)));
+});
+
+test("only the matching Prison Point screens use the sloping crowns and their own wall finish", () => {
+  const { b, study, display, model, frames } = rows.get(5866);
+  const sites = new Map([[5866, study]]);
+  const { walls, fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const replaced = [...walls, ...fences].filter(([i, kind, , path]) => stationWork(sites, i, kind, path));
+  assert.deepEqual(
+    replaced.map((v) => v[0]),
+    [1879, 6958, 7139],
+  );
+  for (const [i, kind, , path] of replaced) {
+    assert.ok(!stationWork(new Map(), i, kind, path));
+    assert.ok(!stationWork(new Map([[5866, studies[5470]]]), i, kind, path));
+    assert.ok(!stationWork(sites, i, kind === "WALL" ? "RETWALL" : "WALL", path));
+    assert.ok(!stationWork(sites, i, kind, path.with(1, path[1] + 1)));
+    assert.ok(!stationWork(sites, i, kind, path.slice(0, -2)));
+  }
+  const f = { ...frames.find((d) => d.front), dist: 30, screenWalls: [] };
+  const form = [];
+  draw(f, { form: (path) => form.push(...path), box() {} }, study);
+  assert.ok(form.every(([x, y]) => x > -3.2 && x < 23.2 && y < 15));
+  assert.equal(f.walkLevel, undefined);
+  const group = new Group(),
+    roof = [];
+  const { faces } = wallPlanes(display, dimensions(model), null, null, null, (t) => roof.push(t));
+  const layer = districtLayer({
+    sites,
+    group,
+    field: {},
+    mobile: true,
+    x: f.X,
+    y: f.Y,
+    near: [b],
+    streets: { perimeters: { walls } },
+  });
+  assert.ok(layer.draw(b, faces, roof));
+  layer.finish();
+  const mesh = group.getObjectByName("District screens");
+  assert.ok(mesh.geometry.index, "no second terrain skirt");
+  assert.ok(mesh.castShadow && mesh.receiveShadow);
+  const paving = group.getObjectByName("District court paving");
+  assert.ok(paving.geometry.index && paving.receiveShadow && !paving.castShadow);
+  assert.equal(paving.material, mesh.material);
+  const pavement = paving.geometry.attributes;
+  assert.equal(pavement.uv.count, pavement.position.count);
+  assert.equal(paving.userData.rows.length, pavement.position.count / 3);
+  assert.ok(paving.userData.rows.every((n) => n === 5866));
+  for (let j = 0; j < pavement.position.count; j++) {
+    assert.equal(Math.abs(pavement.normal.getY(j)), 1);
+    assert.equal(pavement.uv.getX(j), finishes.indexOf("exposed aggregate"));
+  }
+  const { position, uv } = mesh.geometry.attributes;
+  assert.equal(uv.count, position.count);
+  assert.equal(mesh.userData.rows.length, position.count / 3);
+  assert.ok(mesh.userData.rows.every((n) => n === 5866));
+  let high = -Infinity,
+    low = Infinity,
+    end = -Infinity;
+  for (let j = 0; j < position.count; j++) {
+    assert.equal(uv.getX(j), finishes.indexOf("exposed aggregate"));
+    const x = (position.getX(j) - f.X) * f.u + (-position.getZ(j) - f.Y) * f.v;
+    const h = position.getY(j);
+    if (x < -5 && h > 18) {
+      high = Math.max(high, h);
+      low = Math.min(low, h);
+    }
+    if (x > 25) end = Math.max(end, h);
+  }
+  assert.ok(high > 23.4 && high < 23.55 && low > 21 && low < 21.3);
+  assert.ok(end > 14.44 && end < 14.7);
+  layer.dispose();
+});
+
+test("the four steps reach the measured court clear of the planter and opposite building", () => {
+  const { f, form } = trace(5866).find((d) => d.f.front);
+  const ground = f.rise(50.547, -64.345) + 0.39;
+  assert.ok(Math.abs(ground + 0.33) < 0.13);
+  const edges = form.filter(([, , tint]) => tint === 0x837668).map(([p]) => p);
+  assert.equal(edges.length, 4);
+  let prior = f.walkLevel(12.4, -9.5);
+  assert.equal(prior, 1.706);
+  for (const [[x, , z], , [, y]] of edges) {
+    assert.ok(Math.abs(y - prior) < 1e-6);
+    assert.equal(f.walkLevel(x - 0.1, z - 0.5), prior);
+    const next = f.walkLevel(x + 0.1, z - 0.5) ?? ground;
+    assert.ok(prior - next > 0.44 && prior - next < 0.55);
+    prior = next;
+  }
+  assert.equal(prior, ground);
+  assert.equal(f.walkLevel(14, -74), null);
+  assert.equal(f.walkLevel(-2, -34), null);
+  const plants = courts.get(5866);
+  assert.equal(plants.shrubs.length, 14);
+  assert.deepEqual(plants.trees, []);
+  for (const [x, y] of plants.shrubs) {
+    assert.equal(f.walkLevel((x - f.X) * f.u + (y - f.Y) * f.v, (x - f.X) * f.v - (y - f.Y) * f.u), 3.21);
+  }
+});
+
+test("the 78 Prison Point panels and their light joints partition one flat court", () => {
+  const paved = (dist) =>
+    trace(5866, dist)
+      .find((d) => d.f.front)
+      .form.filter(([vertices, , , plane]) => plane === "plan" && vertices.every(([, y]) => y === 1.706))
+      .map(([vertices]) => vertices);
+  const close = paved(30),
+    far = paved(400);
+  assert.equal(far.length, 1);
+  assert.equal(close.filter((v) => v.length === 4).length, 78);
+  const area = (vertices) =>
+    Math.abs(
+      vertices.reduce((sum, [x, , z], i) => {
+        const [a, , b] = vertices[(i + 1) % vertices.length];
+        return sum + x * b - z * a;
+      }, 0),
+    ) / 2;
+  const ring = [far[0].flatMap(([a, , b]) => [a, b])];
+  assert.ok(close.every((v) => area(v) > 1e-6 && v.every(([x, , z]) => insideRingOrCorner(x, z))));
+  function insideRingOrCorner(x, z) {
+    const outline = far[0];
+    return outline.some(([a, , b]) => a === x && b === z) || insidePolygon(ring, x, z);
+  }
+  assert.ok(Math.abs(close.reduce((sum, p) => sum + area(p), 0) - area(far[0])) < 1e-7);
 });

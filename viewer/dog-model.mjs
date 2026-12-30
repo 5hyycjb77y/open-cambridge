@@ -4,7 +4,9 @@ import * as T from "three";
 
 const { PI, sin, cos, min, max } = Math;
 const ink = 0x16161a, leather = 0xa8432d, cream = 0xffedcb, brass = 0xe3ae48;
+const teal = 0x176564, milk = 0xfff9ee;
 const coats = {
+  pitbull: [0x29282a,0x1b1a1d,0x3a3736],
   lab: [0x393332,0x262322,0x51453b],
   golden: [0xda9b55,0xb97639,0xf8d398],
   doodle: [0xc98d5d,0x95522f,0xf6cc97],
@@ -14,10 +16,11 @@ const coats = {
 export function dogModel(breed, detail) {
   const [coat,dark,light] = coats[breed];
   const short = breed === "corgi", curly = breed === "doodle", feathered = breed === "golden";
-  const back = short ? 1.26 : 1.81, hip = back-.33, eye = back+.39;
+  const badger = breed === "pitbull";
+  const back = short ? 1.26 : badger ? 1.74 : 1.81, hip = back-.33, eye = back+.39;
   const p=[], c=[], ix=[], bones=[];
   const color = new T.Color();
-  const sides = detail ? 14 : 7;
+  const sides = detail ? 14 : badger ? 6 : 7;
   function part(name,draw) {
     const from=p.length/3;
     draw();
@@ -34,7 +37,7 @@ export function dogModel(breed, detail) {
         const u=j*2*PI/n, a=cos(u), b=sin(u);
         const variation=(curly && tint===coat && detail) ? 1+.045*sin(78*j+31*offset) : 1;
         p.push(x+w*a*variation, h+(vertical ? 0 : b*d*variation), -f+(vertical ? b*d*variation : 0));
-        color.setHex(dye).multiplyScalar(shade*(vertical ? .96 : .844+.156*b)*(.962+.038*cos(offset+31*j)));
+        color.setHex(typeof dye==="function" ? dye(a,b) : dye).multiplyScalar(shade*(vertical ? .96 : .844+.156*b)*(.962+.038*cos(offset+31*j)));
         c.push(color.r,color.g,color.b);
         if (offset!==first) {
           const k=offset+j, q=offset+(j+1)%n;
@@ -54,7 +57,30 @@ export function dogModel(breed, detail) {
     loft(rows,dye,false,n);
   }
 
+  // Badger's white bib continues past the collar and between his front
+  // legs. Dye the surface itself so it follows the moving shoulder line.
+  function bibColor(width) {
+    return (a,b) => b<0 && Math.abs(a-.04)<width ? milk : coat;
+  }
   part("body",()=>{
+    if (badger) {
+      loft([[-1.17,back-.29,.115,.17],[-1.04,back-.29,.319,.314],[-.81,back-.30,.409,.371],
+        [-.49,back-.29,.342,.342],[-.18,back-.301,.326,.361,0,bibColor(.31)],
+        [.2,back-.353,.403,.461,0,bibColor(.48)],[.52,back-.393,.464,.52,0,bibColor(.59)],
+        [.78,back-.357,.441,.48,0,bibColor(.66)],[.93,back-.352,.32,.405,0,bibColor(.79)],
+        [1.049,back-.358,.176,.224,0,milk]],coat,false,detail ? 24 : 8);
+      loft([[.8,back-.725,.18,.211,0,bibColor(.82)],[.798,back-.47,.367,.321,0,bibColor(.71)],
+        [.806,back-.234,.39,.33,0,bibColor(.59)],[.838,back-.031,.329,.305,0,bibColor(.53)],
+        [.899,back+.208,.269,.245,0,bibColor(.46)]],coat,true,detail ? 24 : 8);
+      loft([[.84,back+.008,.342,.313],[.86,back+.119,.333,.295]],teal,true);
+      if (detail) {
+        oval(0,back+.105,.563,.056,.041,.025,0xa8a8a4);
+        oval(.066,back+.018,1.158,.039,.061,.022,0xc2c1b6);
+        oval(.066,back-.065,1.154,.063,.087,.019,0x22324a);
+        oval(-.053,back+.052,1.152,.064,.049,.021,0x8e999e);
+      }
+      return;
+    }
     loft([[-1.17,back-.31,.104,.18],[-1.06,back-.301,.291,.32],[-.81,back-.32,.419,.405],
       [-.48,back-.315,.39,.391],[-.18,back-.314,.345,.36],[.26,back-.4,.394,.488],
       [.57,back-.42,.424,.532],[.81,back-.357,.368,.45],[1,back-.31,.167,.271]],coat);
@@ -75,6 +101,35 @@ export function dogModel(breed, detail) {
     }
   });
   part("head",()=>{
+    if (badger) {
+      // Wide temples, a distinct stop and a short, square lower jaw.
+      loft([[.694,eye-.02,.171,.19],[.815,eye+.014,.325,.296],[1,eye+.004,.38,.32],
+        [1.184,eye-.017,.367,.305],[1.334,eye-.032,.292,.206]],coat);
+      loft([[1.119,eye-.127,.271,.195],[1.379,eye-.114,.255,.177],
+        [1.537,eye-.122,.221,.15],[1.616,eye-.128,.15,.117]],coat);
+      oval(0,eye-.243,1.442,.229,.052,.19,0x110f12);
+      oval(0,eye-.278,1.417,.191,.069,.174,dark);
+      oval(0,eye-.081,1.609,.143,.095,.076,0x141416);
+      if (detail) oval(0,eye-.313,1.494,.085,.036,.076,0xe5ddd2);
+      for (const s of [-1,1]) {
+        // The small rose ears bend out from the crown, then fold forward.
+        const h=eye+(s>0 ? .022 : 0);
+        loft([[.918,h+.08,.082,.09,.292*s],[.94,h+.234,.124,.091,.347*s],
+          [.976,h+.31,.096,.056,.371*s]],dark,true,detail?9:6);
+        loft([[1.003,h+.087,.022,.031,.554*s],[1.005,h+.181,.07,.059,.492*s],
+          [1.015,h+.265,.112,.066,.421*s],[.982,h+.315,.078,.048,.36*s]],coat,true,detail?10:5);
+        oval(s*.223,eye+.042,1.286,.062,.059,.049,0x38241b,detail?9:5);
+        if (detail) {
+          oval(s*.125,eye-.166,1.487,.101,.112,.114,coat);
+          oval(s*.217,eye+.038,1.316,.044,.044,.034,0x110d0c);
+          oval(s*.218+.009,eye+.058,1.344,.013,.014,.012,0xfff8df,6);
+          oval(s*.206,eye+.112,1.253,.105,.054,.065,coat);
+          oval(s*.073,eye-.078,1.668,.039,.029,.02,0x070709,7);
+          oval(s*.369,h+.194,1.019,.057,.067,.015,0x433530,6);
+        }
+      }
+      return;
+    }
     loft([[.717,eye-.022,.142,.226],[.822,eye+.025,.274,.31],[1.003,eye,.329,.352],
       [1.217,eye-.041,.31,.318],[1.331,eye-.063,.232,.189]],coat);
     const nose=short ? 1.652 : 1.817;
@@ -113,7 +168,9 @@ export function dogModel(breed, detail) {
   });
   part("tail",()=>{
     const fluff=feathered || curly;
-    if(short) oval(0,back-.205,-1.181,.129,.125,.167,light);
+    if(badger) loft([[-2.243,back-.025,.014,.015],[-2.07,back-.111,.041,.044],
+      [-1.743,back-.161,.06,.059],[-1.421,back-.159,.078,.072],[-.976,back-.192,.105,.104]],coat);
+    else if(short) oval(0,back-.205,-1.181,.129,.125,.167,light);
     else loft([[-2.384,back+.174,.026,.032,0,fluff ? light : dark],
       [-2.185,back+.12,.074,fluff ? .143 : .081],[-1.851,back-.063,.091,fluff ? .19 : .105],
       [-1.432,back-.149,.116,fluff ? .191 : .111],[-.934,back-.203,.13,.14]],coat);
@@ -123,21 +180,36 @@ export function dogModel(breed, detail) {
   // Rest geometry extends straight down, with opposing knee bends in pose.
   const legs=[];
   for(const s of [-1,1]) for(const front of [false,true]) {
-    const x=.247*s, z=front ? .642 : -.792;
-    const ankle=.102, length=(hip-ankle)*.602;
+    const x=(badger && front ? .291 : .247)*s, z=front ? .642 : -.792;
+    const ankle=.102, length=(hip-ankle)*(badger ? .567 : .602);
     legs.push({x,z,front,s,length});
     part("upper",()=>{
+      if (badger) {
+        loft([[z,hip-length-.056,.088,.094,x],[z,hip-length+.117,.128,.148,x],
+          [z,hip-.161,.186,front ? .214 : .268,x],[z,hip+.1,.173,.187,x]],coat,true,detail?11:6);
+        return;
+      }
       loft([[z,hip-length-.056,.088,.094,x],[z,hip-length+.117,.122,.144,x],
         [z,hip-.17,.168,front ? .184 : .263,x],[z,hip+.116,.132,.165,x]],coat,true,detail?10:6);
     });
+    // His right foreleg has a white sock, the other only white toes.
+    const sock=badger && front && s>0;
     part("lower",()=>{
+      if (sock) {
+        loft([[z,hip-2*length,.075,.089,x],[z,hip-1.74*length,.068,.088,x],
+          [z,.328,.073,.09,x],[z,.356,.074,.091,x,coat],[z,hip-length+.052,.093,.1,x,coat]],milk,true,detail?9:5);
+        return;
+      }
       const dye = short ? light : coat;
       loft([[z,hip-2*length,.066,.081,x],[z,hip-1.74*length,.063,.083,x],
         [z,hip-1.23*length,.077,.103,x],[z,hip-length+.052,.092,.098,x]],dye,true,detail?8:5);
     });
     part("paw",()=>{
-      oval(x,ankle-.015,z+.043,.1,.087,.17,short ? light : coat,detail?7:5);
-      if (detail) for (let i=-1;i<=1;i++) oval(x+i*.046,.053,z+.155,.037,.05,.073,short ? light : coat,5);
+      oval(x,ankle-.015,z+.043,.1,.087,.17,short ? light : sock ? milk : coat,detail?7:5);
+      if (detail) for (let i=-1;i<=1;i++) {
+        oval(x+i*.046,.053,z+.155,.037,.05,.073,short ? light : badger && front ? milk : coat,5);
+        if (badger && front) oval(x+i*.046,.032,z+.221,.014,.019,.024,dark,5);
+      }
     });
   }
   const geometry=new T.BufferGeometry();
@@ -149,7 +221,7 @@ export function dogModel(breed, detail) {
   geometry.boundingSphere=new T.Sphere(new T.Vector3(0,back*.61,0),3.25);
   const normals=geometry.attributes.normal.array.slice(), dest=geometry.attributes.position.array, dn=geometry.attributes.normal.array;
   function pose(distance, effort, time) {
-    const stride=short ? 1.28 : 3.22;
+    const stride=short ? 1.28 : badger ? 2.68 : 3.22;
     const cycle=distance/stride, rise=.021*effort*(1-cos(4*PI*cycle));
     let part=0;
     function turn(h,f,angle,dx=0,dh=0,df=0,yaw=0) {

@@ -248,4 +248,8 @@ export const sources = {
     "Signal Tower A · Historic Boston",
     "https://historicboston.org/mbta-drawbridge-repair-endangers-historic-signal-tower/",
   ],
+  5866: [
+    "City photograph · Charlestown Avenue",
+    "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/55/52.jpg",
+  ],
 };

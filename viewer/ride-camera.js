@@ -11,6 +11,14 @@ export function rideHeading(yaw, heading, dt) {
   return Math.abs(turn) < 0.001 ? yaw : yaw + turn * (1 - Math.exp(-5 * dt));
 }
 
+// Begin each simulated bike ride behind the rider, independent of the
+// visitor's walking camera. Changing views recenters the camera.
+export function setRiderView(cam, ride, seat = false) {
+  ride.seat = seat;
+  ride.orbit = ride.elevation = 0;
+  cam.clearViewOffset();
+}
+
 // Keep the lead car in the open part of the screen, above the phone sheet or
 // beside the desktop board. Pitch down for an X-ray and keep the eye above ground.
 export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, panel, width, height) {

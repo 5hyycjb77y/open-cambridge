@@ -1,6 +1,6 @@
 # Walking with dogs
 
-Open Walk on foot and choose **Character → Walk with a dog**. Pick a Black Lab, Golden retriever, Goldendoodle or Corgi. **No dog** is the default. **Undo changes** restores the prior selection, and **Surprise me** keeps the dog. This choice lives alongside the wardrobe in browser storage. Links made before the companion field still work. In Meet up, other players see your outfit. Your dog stays local so older browsers can still read the outfit.
+Open Walk on foot and choose **Character → Walk with a dog**. Pick a Black Lab, Golden retriever, Goldendoodle, Corgi or **Pit bull · Badger**. Badger has a black coat, white chest and belly, one tall white sock, white toes on the other front paw and a teal collar. He is a personal companion only. **No dog** is the default. **Undo changes** restores the prior selection, and **Surprise me** keeps the dog. This choice lives alongside the wardrobe in browser storage. Links made before the companion field still work. In Meet up, other players see your outfit. Your dog stays local so older browsers can still read the outfit.
 
 In third person the lead runs from the animated left palm to the collar. First person moves the dog ahead. Look down slightly to see the whole dog. Riding, driving, flying and analytical views hide it. Returning to a walk brings it back. Passing dogs belong to the Simulated street life layer. They stay with the same walkers when the view changes.
 
@@ -12,7 +12,7 @@ For a first estimate of time on foot, assume two fifteen-minute outings per lice
 
 Licenses are an imperfect proxy. Some dogs lack current licenses, a single handler may walk several dogs, and visitors, transit trips, weather and time of day change the mix on the sidewalk. The estimate is sensitive to the assumed durations. Assuming 20 or 30 walking minutes per resident instead gives about 5.35% or 3.57%.
 
-The [active breed counts](https://data.cambridgema.gov/resource/sckh-3xyx.json?$select=dog_breed,count%28%2A%29&$where=is_active%3Dtrue&$group=dog_breed&$order=count%28%2A%29%20desc&$limit=30) include Labrador Retriever 212, Golden Retriever 192, Goldendoodle 162 and Pembroke Welsh Corgi 62. These counts weight the four available silhouettes within that subset. Black is an illustrative Lab coat choice. All models are original and no individual registration details, locations or images ship with the project.
+The [active breed counts](https://data.cambridgema.gov/resource/sckh-3xyx.json?$select=dog_breed,count%28%2A%29&$where=is_active%3Dtrue&$group=dog_breed&$order=count%28%2A%29%20desc&$limit=30) include Labrador Retriever 212, Golden Retriever 192, Goldendoodle 162 and Pembroke Welsh Corgi 62. These counts weight the four street dog silhouettes within that subset. Black is an illustrative Lab coat choice. All models are original and no individual registration details, locations or images ship with the project.
 
 ## Rendering and review
 
