@@ -81,6 +81,15 @@ test("the photo links face the intended building from the mapped street", () => 
   assert.equal(houseStreetView(byRow.get(5565), { ...streets, perimeters: {} }), undefined);
 });
 
+test("only 510 Putnam has separate street heights for the porch and overhanging leaves", () => {
+  const views = B.map(b => [b[4], houseStreetView(b, streets)]).filter(([, view]) => view?.length > 5);
+  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[3767, 17.2, 10]]);
+  const house = B.find(b => b[4] === 3767);
+  const walks = streets.walks.slice();
+  walks[51] = [walks[51][0].with(22, 0)];
+  assert.equal(houseStreetView(house, { ...streets, walks }), undefined);
+});
+
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),

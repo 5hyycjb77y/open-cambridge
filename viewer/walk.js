@@ -5518,7 +5518,7 @@ async function jump(i, initial = false, targetRow, address) {
     pos = street;
     x = view[2];
     y = view[3];
-    aimHeight = view[4];
+    aimHeight = house && walker.view === "first" && Number.isFinite(view[5]) ? view[5] : view[4];
   } else if (court && !walls.inside(court[0], court[1])) {
     // Some doors face a parking court well back from the road.
     // At Pemberton the nearest point would lead back through a house.
