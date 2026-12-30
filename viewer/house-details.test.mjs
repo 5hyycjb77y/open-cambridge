@@ -22,7 +22,7 @@ import { toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { generateTrees } from "./green.js";
 import { clip } from "./homes/neighbors.mjs";
 import extra from "../tree-models/extra-trees.json" with { type: "json" };
-import { createTerrain, drapeGeometry } from "./terrain.js";
+import { buildingSite, createTerrain, drapeGeometry } from "./terrain.js";
 import { wallTone } from "./building-geometry.mjs";
 import { houseAddress, modelNote } from "./house-models.mjs";
 
@@ -188,6 +188,71 @@ test("the steep slate at 10-2 Ellery ends at the original flat roof", () => {
   assert.equal(levels.filter(z => z > slope.slate[2] && z < slope.slate[3]).length, 12);
   for (const changed of [{ id: "other" }, { file: "5644.bin?v=replaced" }])
     assert.ok(readDetail(data, { ...entry, ...changed }).groups.every(g => !g.slate));
+});
+
+test("45-A Fayerweather keeps its six skylights and leaves the obscured entrance unassigned", async () => {
+  const { B, P, streets } = await localCity();
+  const b = B.find(b => b[4] === 1653), main = B.find(b => b[4] === 9423), parcel = P[b[5][0][0]];
+  assert.equal(main[5][0][0], b[5][0][0]);
+  assert.equal(houseAddress(b, parcel), "45-A Fayerweather St");
+  assert.equal(houseAddress(main, parcel), undefined);
+  assert.equal(houseAddress(b.with(0, main[0]), parcel), undefined);
+  assert.equal(houseAddress(b.with(2, "OUTBLDG"), parcel), undefined);
+  assert.equal(houseAddress(b, parcel.with(2, "other")), undefined);
+  assert.match(modelNote(b, true), /five skylights.*one toward the street.*passage.*glazing is estimated/);
+  assert.doesNotMatch(modelNote(main, true), /guest house/);
+  const { spec, gate } = JSON.parse(readFileSync(new URL("building-models/specs/1653.json", root)));
+  assert.deepEqual(gate.why, ["no camera"]);
+  assert.equal(spec.parts.some(p => p.type === "door"), false);
+  const detail = readDetail(bytes(1653), index.rows[1653]);
+  assert.equal(detail.panes.length, 3);
+  const glass = detail.groups.find(g => g.paint === spec.colors.sky);
+  assert.equal(glass.faces.length, 6 * 12);
+  // The garden pitch falls west. Its windows form a pair and a bank
+  // of three, with a wider space between the two groups.
+  const lights = spec.parts.filter(p => p.material === "sky");
+  const garden = lights.filter(p => p.area[0] > 0);
+  assert.equal(garden.length, 5);
+  assert.ok(garden.every(p => p.top.planes[0][0] < 0));
+  assert.equal(lights.filter(p => p.area[1] < 0 && p.top.planes[0][0] > 0).length, 1);
+  assert.ok(garden[2].area[2] - garden[1].area[3] > 2);
+  const [x, y, tx, ty] = houseStreetView(b, streets);
+  const nav = createNavigator(streets.paths), road = nav.nearest(x, y);
+  assert.equal(nav.sample(road).name, "Lincoln Ln");
+  assert.ok(road.dist < .1 && b[3].some(poly => insidePolygon(poly, tx * 10, ty * 10)));
+  assert.equal(createWalls(B.filter(other => other !== b)).reach(x, y, tx - x, ty - y), 1);
+  const walks = streets.walks.with(798, [streets.walks[798][0].with(1, 0)]);
+  assert.equal(houseStreetView(b, { ...streets, walks }), undefined);
+  assert.equal(houseStreetView(main, streets), undefined);
+});
+
+test("The guest house has vertical fir on three faces and horizontal courses above the street brick", () => {
+  const entry = index.rows[1653], data = bytes(1653), detail = readDetail(data, entry);
+  for (const changed of [{ id: "other" }, { file: "1653.bin?v=other" }])
+    assert.ok(readDetail(data, { ...entry, ...changed }).groups.every(g => !g.fir));
+  let wall;
+  const surfaces = Object.fromEntries(["wall", "roof", "brick", "paint"].map(kind => [kind, {
+    batch: { mat: { uuid: kind }, extend(list) { if (kind === "wall") wall = list } },
+    tint: [1, 1, 1],
+  }]));
+  drawDetail(detail, 1653, { surfaces, linear: () => [1, 1, 1], pane() {} });
+  // Check the course direction on tall vertical edges of the actual
+  // drawn triangles. Each height change crosses boards on the east only.
+  const sides = new Set();
+  for (let i = 0; i < wall.xyz.length; i += 9) {
+    const [a, b, c] = [0, 3, 6].map(j => new Vector3().fromArray(wall.xyz, i + j));
+    const n = new Triangle(a, b, c).getNormal(new Vector3());
+    for (const [j, k] of [[0, 1], [1, 2], [2, 0]]) {
+      const p = [a, b, c][j], q = [a, b, c][k];
+      if (Math.hypot(p.x - q.x, p.z - q.z) > .01 || Math.abs(p.y - q.y) < 5) continue;
+      const side = n.x > .9 ? "east" : n.x < -.9 ? "west" : n.z > 0 ? "south" : "north";
+      const offset = i / 3 * 2 + 1;
+      const span = Math.abs(wall.uv[offset + j * 2] - wall.uv[offset + k * 2]);
+      assert.ok(side === "east" ? span > .5 : span < .001, side);
+      sides.add(side);
+    }
+  }
+  assert.deepEqual(sides, new Set(["north", "south", "east", "west"]));
 });
 
 test("The court houses keep their own doors, current lot, and two ends of every stair", async () => {
@@ -1565,7 +1630,7 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   assert.equal(inv.records[plant][6], original[6]);
   assert.deepEqual(points[plant], [-36099, 47674, 3.6]);
   assert.equal(treeIndex(points, inv).get(points[plant])[1], plant);
-  const source = treeShapes(inv, shapes), ids = [4618, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 46725, 48119, 48125, 48126, 48524,
+  const source = treeShapes(inv, shapes), ids = [4618, 39814, 39816, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 46725, 48119, 48125, 48126, 48524,
     50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
     54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015];
   const before = structuredClone(ids.map(source)), fitted = courtTree(inv, yards, source);
@@ -1581,11 +1646,13 @@ test("The fitted street and yard trees clear the packed houses at all three dist
       continue;
     }
     assert.equal(fitted(i).row[1], source(i).row[1]);
-    if ([46114, 50947, 51084, 51086, 51117, 51508, 51511, 51513, 51643, 52081, 52082, 52083, 53178, 53229,
+    if ([39814, 39816, 46114, 50947, 51084, 51086, 51117, 51508, 51511, 51513, 51643, 52081, 52082, 52083, 53178, 53229,
         54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015].includes(i)) {
       const [[east, north, gap, height]] = fitted(i).facade;
       assert.ok(Math.abs(Math.hypot(east, north) - 1) < .00001);
       if (i === 46114) assert.deepEqual([gap, height], [9.76, 14]);
+      else if (i === 39814) assert.deepEqual([gap, height], [13.62, 12.1]);
+      else if (i === 39816) assert.deepEqual([gap, height], [16.8, 12]);
       else if (i === 51513) assert.deepEqual([gap, height], [7.14, 36.8]);
       else if (i === 54847) assert.deepEqual([gap, height], [8.06, 7]);
       else if (i === 53229) assert.deepEqual([gap, height], [3.3, 22]);
@@ -1635,6 +1702,10 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   assert.equal(paths.length, 6);
   // Search only the house faces in the same 5 ft grid cells as a leaf
   // or branch. Test both directions, including tips that pierce an eave.
+  // The guest house uses the ordinary site elevation without a stair adjustment.
+  const guest = B.find(b => b[4] === 1653);
+  byRow.set(1653, guest);
+  seats.set(guest, buildingSite(guest, terrain, streets));
   const grid = new Map(), box = new Box3(), ray = new Ray(), hit = new Vector3();
   function cells(tri, visit) {
     box.setFromPoints([tri.a, tri.b, tri.c]);
@@ -1694,7 +1765,7 @@ test("Only the fitted crowns change, clearing 15 and its approach even at a dist
   for (let j = 0; j < points.length; j++)
     if (shape(j)?.row !== fitted(j)?.row || shape(j)?.near !== fitted(j)?.near || shape(j)?.facade !== fitted(j)?.facade)
       changed.push(j);
-  assert.deepEqual(changed, [4618, i, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 48119, 48125, 48126, 48524,
+  assert.deepEqual(changed, [4618, 39814, 39816, i, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 48119, 48125, 48126, 48524,
     50947, 51073, 51084, 51086, 51117, 51508, 51511, 51513, 51628, 51631, 51643, 51689, 52081, 52082, 52083, 53178, 53229, 53641, 53642, 53649, 53651,
     54182, 54847, 55399, 55400, 55404, 55407, 58012, 58013, 58015]);
 

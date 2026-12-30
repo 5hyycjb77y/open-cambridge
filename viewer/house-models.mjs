@@ -29,6 +29,12 @@ function decaturFront(b) {
 // Points 24412 and 25682 share one footprint. They do not tell us
 // which door is which. Points 8149 and 32729 identify the rear houses.
 const courtHouses = new Map([
+  [1653, {
+    id: "238-31", spec: "798b87153fe2", lot: "236-120", loc: "F_753953_2963501", address: "45-A Fayerweather St",
+    note: "The guest house beside 45 has five skylights toward the garden and one toward the street. " +
+      "The City address point falls in the passage and does not locate a door.",
+    estimates: "The garden glazing is estimated. The parcel photo shows only part of this roof.",
+  }],
   [655, {
     id: "368-68", spec: "e01d086ba563", lot: "114-92", loc: "F_763527_2960410", address: "2 and 3 Farrell Way",
     note: "The two doors share one red stair. The City points do not assign a number to each door. " +
