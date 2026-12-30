@@ -21,6 +21,22 @@ test("a searched address keeps its building in the link before its card opens", 
   assert.equal(linkedBuilding(modes, byRow, P.findIndex((p) => p[2] === loc)).building, matched);
 });
 
+test("search distinguishes the two houses on each shared permit lot", () => {
+  for (const [name, loc, first, second] of [
+    ["Thingvalla Ave", "F_750059_2962228", [8, 18018], [10, 18019]],
+    ["Hubbard Ave", "F_757225_2966862", [13, 18122], [11, 18123]],
+  ]) {
+    for (const [number, row] of [first, second]) {
+      const [hit] = search(number + " " + name);
+      const b = searchedBuilding(B, hit);
+      assert.equal(b, byRow.get(row));
+      assert.equal(P[hit.lot][2], loc);
+      assert.equal(lotLink(hit.lot, loc, street, b, b), "#" + loc + "~row-" + row);
+      assert.equal(searchedBuilding([b], { ...hit, lot: hit.lot + 1 }), undefined);
+    }
+  }
+});
+
 test("an open card comes before the searched building, and only on the same lot", () => {
   const [hit] = search("16 Everett St");
   const matched = searchedBuilding(B, hit);
