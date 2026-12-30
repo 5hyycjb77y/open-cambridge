@@ -51,6 +51,12 @@ const bellis = [
   [18096, "19db9d66f95c", [[-5697.451, 4175.942, .22954]], pathHeight],
   [18095, "e75f4c10195e", [[-5697.451, 4175.942, .68886]], pathHeight],
 ];
+// Separate door stones under the projecting rooms on Cogswell Ave.
+const cogswell = [
+  [18066, "affa706a7e9c", [[-3562.018, 4710.888, .053]], pathHeight],
+  [18067, "d5d2c3a699ee", [[-3628.087, 4761.695, .017]], pathHeight],
+  [18068, "bf9eacb425d5", [[-3613.012, 4776.256, -.015]], pathHeight],
+];
 const stairGrades = [
   // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
   // street stair and garage panels meet the flatter paving in walk_details.py.
@@ -64,6 +70,7 @@ const stairGrades = [
   // Anchor 59 Montgomery at the seven photographed risers. The garden
   // stair meets the higher Illustrated lawn separately in walk_details.py.
   [18049, "f3145c0a3e05", [[-5651.232, 6256.817, -.095]], pathHeight],
+  ...cogswell,
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -109,6 +116,14 @@ function bellisApproach(eyeX, eyeY, targetX, targetY, ...pavers) {
     axis: [1, 0], pavers };
 }
 
+// The rear row faces the bend in parking court 926. Return through its
+// neck before crossing the sidewalk. A straight return would hit 21.
+function onCogswellCourt(streets) {
+  return streets.parking?.[926]?.[0]?.join() ===
+    "-35040,47484,-35119,47382,-35664,47781,-35706,47770,-35719,47727,-35707,47704,-35623,47644,-35825,47370,-35942,47454,-36005,47438,-36168,47559,-35897,47896,-35898,47924,-35923,47943,-35947,47913,-36120,48053,-35986,48215";
+}
+const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
+
 const approaches = new Map([
   // The street gable at 55 hides 59. Keep the view inside the shared
   // drive. The short pavement at the foot of the side stair continues
@@ -123,6 +138,33 @@ const approaches = new Map([
       [[-5652.475,6256.30], [-5649.284,6256.38], [-5649.338,6258.52],
         [-5651.465,6258.46], [-5652.495,6260.00]],
     ],
+  }],
+  // Red walks in the two court and street photos and the 2026 flight.
+  // Estimate the short portions under the overhangs and shrubs.
+  [18066, {
+    onCourt: streets => streets.walks?.[1544]?.[0]?.join() ===
+      "-36653,45454,-35476,46928,-34803,47787,-34682,47940,-34600,47940,-36593,45410,-36608,45410,-36602,45418,-36627,45436,-36646,45410,-36687,45410",
+    view: [-3541.326, 4698.418, -3567.363, 4704.587, -3526.858, 4688.78],
+    axis: [-.79550, .60595],
+    pavers: [[[-3560.86,4712.744], [-3563.439,4709.359], [-3557.727,4705.008],
+      [-3545.312,4695.72], [-3543.029,4698.634], [-3553.884,4707.43]]],
+    shrubs: [[-3562.05,-4700.653,6.87,3.64], [-3565.754,-4696.434,5.97,4.38], [-3555.195,-4700.379,3.16,3.99]],
+  }],
+  [18067, {
+    onCourt: onCogswellCourt,
+    view: [-3605.028, 4748.479, -3633.941, 4755.66, ...cogswellExit],
+    axis: [-.77773, .62860],
+    pavers: [[[-3627.128,4763.358], [-3629.511,4760.409], [-3620.829,4753.799],
+      [-3618.517,4753.773], [-3616.8,4755.9], [-3614.784,4758.395], [-3617.983,4758.366], [-3620.409,4758.084]]],
+    shrubs: [[-3627.426,-4753.463,5.87,6.21], [-3629.593,-4749.192,6.08,6.45], [-3632.877,-4745.574,5.28,5.94]],
+  }],
+  [18068, {
+    onCourt: onCogswellCourt,
+    view: [-3589.77, 4754.056, -3618.724, 4770.221, ...cogswellExit],
+    axis: [-.78242, .62275],
+    pavers: [[[-3611.885,4778.148], [-3614.621,4774.711], [-3609.629,4770.861],
+      [-3606.603,4768.581], [-3603.903,4771.937], [-3606.644,4773.991]]],
+    shrubs: [[-3614.379,-4763.589,5.3,6.67], [-3617.76,-4761.299,5.3,6.66]],
   }],
   // 13 Jay faces the back of 15. The 2023 photo looks along drive 676.
   // Carry its west edge to the court in the 2021, 2023 and 2026 flights.
@@ -209,6 +251,28 @@ export function houseStreetView(b, streets) {
     return [3078, -2958, 3026, -2962, 20];
 }
 
+// At 17 Cogswell the estimated trunk falls on the photographed brick
+// walk. The 30 low vegetation returns in the bed beside it have a median
+// position of (-3609.90, 4767.45) and top out at 6.69 ft above the datum.
+// Seat the supplemental plant there before indexing trunks and branches.
+// Keep the source canopy and all surveyed street trees intact.
+export function fitCogswellBed(inventory, shapes, yards, streets, buildings) {
+  const i = 46725, point = streets.trees?.[i], record = inventory?.records?.[i];
+  const source = record?.[6];
+  if (!source?.yard || !inventory.sha256 || shapes?.sha256 !== inventory.sha256 ||
+      yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123" ||
+      point?.[0] !== -36082 || point[1] !== 47708 || point[2] !== 3.6 ||
+      point.length !== 3 || !point.every((v, k) => v === record[k]) || record[5] !== -1 - i ||
+      shapes.rows?.[i] !== source.row || shapes.near?.[i] ||
+      source.row?.join() !== "36,16,4,4,15,10,9,10,13,12,9,20,18,17,16,15,13") return;
+  const house = buildings.find(b => b[4] === 18068);
+  if (!house || !approachFor(house)?.onCourt(streets)) return;
+  const x = -36099, y = 47674;
+  streets.trees[i] = [x, y, point[2]];
+  inventory.records[i] = [x, y, ...record.slice(2)];
+  shapes.rows[i] = [36,7,1,4,4,4,4,5,5,4,4,20,19,18,17,14,10];
+}
+
 // Pemberton Street faces garages. On Sherman the nearer house hides
 // the row. Each view gives the eye, target and a street point reachable
 // from that court without cutting through another house.
@@ -228,6 +292,7 @@ export function measuredApproach(b, homes) {
   // A round shrub obscures most of the north basement sash at 59.
   if (row === 18049) homes.shrubs.push(
     [-5651.474,-6262.95,4.02,3.78], [-5651.382,-6260.231,1.24,1.06]);
+  if (study.shrubs) homes.shrubs.push(...study.shrubs);
   // The small tree in the driveway photo hides the south bay. The
   // lower clusters follow the 2021 vegetation returns beside the drive.
   if (row === 4675) homes.shrubs.push(
@@ -255,6 +320,9 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // The open lattice, sill and treads at 33 Jay start below the survey
     // origin. Only posts and risers at the low court need foundation fill.
     if (row === 4844) seat.skirtLimit = -1.04;
+    // The recessed bottom panels otherwise cast two gray foundation
+    // strips down the door. Only the stone and wall reach the ground.
+    if (cogswell.some(([n]) => n === row)) seat.skirtLimit = .14;
     (seats ??= new Map()).set(b, seat);
   }
   return seats;
@@ -326,6 +394,14 @@ function bellisTrees(fit) {
     [8,11,16,8,6,4,5,9], [.4,3.77,7.2]);
 }
 
+// At 19 Cogswell, 325 vegetation returns within 17 ft and 13–35 ft
+// above the datum sit a median 7.63 ft south of the estimated root.
+// Limit each reach to the 95th percentile above 8.5 ft after the lean.
+function cogswellTree(fit) {
+  fit(46720, -36126, 47450, "158,43,9,33,25,26,39,44,26,21,44,20,13,10,11,10,9",
+    [28,25,26,24,27,26,19,25], [-.17,-7.63,20]);
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -334,7 +410,8 @@ function bellisTrees(fit) {
 export function courtTree(inventory, yards, surveyed) {
   if (!current || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123") return surveyed;
   const lofts = fitCourt(inventory, surveyed, porter, "porter", porterTrees);
-  const shape = fitCourt(inventory, lofts, bellis, "bellis", bellisTrees);
+  const court = fitCourt(inventory, lofts, bellis, "bellis", bellisTrees);
+  const shape = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);

@@ -165,6 +165,9 @@ async function timeCentral(browser) {
     if (process.argv.includes("--courts")) {
       await delayedCourt(browser, "#F_761544_2958048~row-4675", "0_-3", "629-13");
       await delayedCourt(browser, "#F_755335_2969237~row-18049", "-3_2", "49-17");
+      // The two houses behind the street row share a tile and an L-shaped drive.
+      await delayedCourt(browser, "#F_757412_2967765~row-18067", "-2_1", "77-7");
+      await delayedCourt(browser, "#F_757412_2967765~row-18068", "-2_1", "77-86");
       return;
     }
     for (const sample of samples) await fixedView(browser, ...sample);

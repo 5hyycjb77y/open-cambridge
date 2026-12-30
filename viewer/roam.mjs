@@ -45,9 +45,29 @@ export function alongPath(path, d, [dx, dy]) {
   return Math.abs(dot) < 0.15 ? 0 : Math.sign(dot);
 }
 
+// Some rear doors face the short leg of an L-shaped drive. Keep its
+// corner only on the initial foot position. Free movement replaces it.
+export function courtFoot(view) {
+  const foot = view.slice(0, 2);
+  if (view[6]) foot.via = view[6];
+  return foot;
+}
+
 // Spend the step getting back to the street before advancing along it.
-// Sweep the entire return, even when a single button press spans a building.
+// Sweep both legs, even when a single button press spans a building.
 export function rejoin(walls, foot, rail, feet) {
+  const via = foot.via;
+  if (!via) return walkTo(walls, foot, rail, feet);
+  const first = walkTo(walls, foot, via, feet);
+  if (first.foot) {
+    first.foot.via = via;
+    return first;
+  }
+  const corner = [via.x, via.y];
+  return first.feet ? walkTo(walls, corner, rail, first.feet) : { foot: corner, feet: 0 };
+}
+
+function walkTo(walls, foot, rail, feet) {
   const dx = rail.x - foot[0], dy = rail.y - foot[1],
     dist = Math.hypot(dx, dy), budget = Math.abs(feet),
     t = dist ? Math.min(1, budget / dist) : 0,

@@ -113,7 +113,7 @@ import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
 import { faster, followTurn, turnLabel, walkRate } from "./walking.mjs";
-import { alongPath, bearing, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
+import { alongPath, bearing, courtFoot, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
 import {
   BIKE_EYE_HEIGHT,
   WALK_EYE_HEIGHT,
@@ -140,7 +140,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houseLook, modelNote } from "./house-models.mjs";
-import { courtPaving, courtTree, houseCourt, houseSeats, houseStreetView } from "./house-details.mjs";
+import { courtPaving, courtTree, fitCogswellBed, houseCourt, houseSeats, houseStreetView } from "./house-details.mjs";
 import { photoGates } from "./photo-gates.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, hasCloseDetail, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
@@ -5489,7 +5489,7 @@ async function jump(i, initial = false, targetRow, address) {
     y = court[3];
     const [sx, sy] = driveway ? court.slice(4) : court;
     pos = nav.nearest(sx, sy, { dx: x - court[0], dy: y - court[1] });
-    foot = court.slice(0, 2);
+    foot = courtFoot(court);
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.
     approach(x, y, address ? splitAddress(address).street : p[0]);
@@ -7237,7 +7237,10 @@ async function start() {
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
-  if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
+  if (new URLSearchParams(location.search).get("homes") !== "0") {
+    clearYardDoors(inventory, shapeData, yards, streets.trees);
+    fitCogswellBed(inventory, shapeData, yards, streets, B);
+  }
   fitCivicCrowns(inventory, shapeData, yards, streets.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
