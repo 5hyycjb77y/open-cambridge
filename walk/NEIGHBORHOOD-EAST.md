@@ -8,6 +8,34 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## [XS House at 19 Clifton Street](../walk.html?light=day#F_754506_2968924~row-2979) · 2979 / 52-57
+
+Checked December 30, 2026. Stand in the opening between the two street houses and look east. The City places address point 4033 at this house, behind the blue gable on the same parcel (193-220). Point 12743 belongs to [17 Clifton](../walk.html?light=day#F_754506_2968924~row-13025). A direct Illustrated link starts in the yard. Address searches still start at the street.
+
+[UNI’s drawings and photographs](https://www.archdaily.com/35482/xs-house-uni) show three 16 by 22 ft floors clad in marine plywood. Each turns about the center of the one below. Look down from Rooftops to see the [eight triangular skylights](https://www.dwell.com/article/xs-house-uni-architecture-real-estate-ffdee521) at the two changes of angle. The raised rectangular light on the top roof is separate. Compare the [2020 entrance and garden views](https://www.bostonmagazine.com/property/2020/11/17/contemporary-north-cambridge-condo/) with the [City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035). The two glazed doors face opposite ways. The ground floor has no row of ordinary windows. The veneer pattern, sill and flashing depths, hatch slope, fittings and plank lengths are estimates. The short flights divide the rise to Walk’s paving into four equal steps each.
+
+### Checking the turn and height
+
+The [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) labels none of the 949 returns in a 28 ft square here as buildings. The normal building fit stopped. This study keeps the City triangles and places their corners separately for Illustrated. The City model, footprint and collision walls remain unchanged. Turning off district illustrations restores the automatic façades.
+
+In the survey frame, reserve points where the rounded value of `124.755 x + 237.491 y` is divisible by three. Of 312 points near the long walls, the other 203 give a width of 15.96 ft and a turn of 14.84° per floor. The illustration uses 16 ft and 15°. Of 109 reserved points, 107 lie within a foot of a drawn wall, compared with 102 for the City walls. Median horizontal misses from bottom to top fall from 0.42, 0.58 and 0.36 ft to 0.22, 0.10 and 0.10 ft.
+
+The roof evidence is less consistent. These counts use the exposed part of each floor, inset 0.29 ft, and give the number within one vertical foot of its top. The same points are used on both sides of each comparison.
+
+| Surface | Height above model base (ft) | First returns, City → Illustrated | Reserved first returns, City → Illustrated | All returns, Illustrated | Reserved, all returns |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lower ledge | 10.73 | 14 → 14 of 20 | 7 → 7 of 8 | 16 of 25 | 8 of 9 |
+| Upper ledge | 19.81 | 0 → 13 of 21 | 0 → 6 of 9 | 16 of 29 | 6 of 12 |
+| Roof | 29.86 | 94 → 110 of 196 | 27 → 32 of 63 | 112 of 264 | 32 of 84 |
+
+Many points under the roof outline fall far below it. The median error on the reserved roof points is 0.45 ft for first returns and 15.73 ft across all returns. Restricting the comparison to points within 1.7 ft of the City heights gives 8 of 8, 6 of 6 and 32 of 33 reserved points within one foot of the drawing. That narrower comparison helps locate the surfaces but cannot validate the whole roof.
+
+### Checking the entrance
+
+The [2021 assessor mirror](https://housing.crschmidt.net/cambma-images-2021/16163.jpg) shows the west door and high window. The camera fit uses ten visible corners and eight vertical edges of the three boxes. It omits corners concealed by the projecting floors. The median corner error is 1.18 pixels in the 1024 by 768 image. Projecting the two drawn frames back into that view puts all eight frame corners within 2.4 pixels of the marks. The remaining four openings rely on the other photographs. This is a check of the visible faces only.
+
+The nearest rendered trim stays 6.29 ft from row 13025 and 13.50 ft from row 13002. Both neighbors retain their original shapes and trim. Two estimated tree crowns give way only toward the projecting corners. Their trunks stay in place. No photographs are distributed with the drawing.
+
 ## Rear houses at Allston and Elm
 
 Checked December 30, 2026. On each parcel the assessor photograph centers the house nearer the street. Use the [City address points](../data/addresses.csv), [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) and [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) to distinguish the gables. Compare the illustrated entrance with Geometry at the same link.
