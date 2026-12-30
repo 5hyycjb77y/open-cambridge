@@ -118,6 +118,18 @@ test("Rear house cards identify the dwelling and distinguish the parcel photos f
   }
 });
 
+test("37-A Hubbard explains the later roof and keeps both comparisons with the older scan", () => {
+  const house = ["107-20", , "BLDG", , 2542];
+  for (const measured of [true, false]) {
+    const note = modelNote(house, measured);
+    assert.match(note, /^37-A Hubbard Avenue is behind 37\. Check the roof\./);
+    assert.match(note, /2022 photos.*2023 and 2026 aerials.*2021 scan/);
+    assert.match(note, /2\.08 feet across 557.*1\.97 feet for the 190/);
+    assert.equal(note.includes("estimates the openings"), !measured);
+    assert.equal(modelNote(["107-30", , "BLDG", , 2542], measured), "");
+  }
+});
+
 test("An uncertain roof stays flagged even when a shape is available", () => {
   for (const [row, [id]] of Object.entries(index.rows)) {
     const b = [id, , , , +row], note = modelNote(b);

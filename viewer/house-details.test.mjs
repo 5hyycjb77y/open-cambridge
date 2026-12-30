@@ -19,7 +19,7 @@ import { toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { generateTrees } from "./green.js";
 import { clip } from "./homes/neighbors.mjs";
 import extra from "../tree-models/extra-trees.json" with { type: "json" };
-import { createTerrain } from "./terrain.js";
+import { createTerrain, drapeGeometry } from "./terrain.js";
 import { wallTone } from "./building-geometry.mjs";
 import { modelNote } from "./house-models.mjs";
 
@@ -99,8 +99,8 @@ test("Every measured house is complete and sits on its packed shape", () => {
 test("The stair mouths meet Walk's grade at both ends of the bottom tread", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
   terrain.enabled = true;
-  const targets = [368, 3924, 4413, 5062, 5153, 18042, 18078, ...bellis, 18101, 18107, 18112, 18185, 18199, 18226];
-  const heights = new Map([[368, .31], [3924, .31], [4413, .39], [5062, .31], [5153, .31], [18199, .31], [18101, .31]]);
+  const targets = [368, 2542, 3924, 4413, 5062, 5153, 18042, 18078, ...bellis, 18101, 18107, 18112, 18185, 18199, 18226];
+  const heights = new Map([[368, .31], [2542, pathHeight], [3924, .31], [4413, .39], [5062, .31], [5153, .31], [18199, .31], [18101, .31]]);
   const byRow = new Map(targets.map(r => [r, [index.rows[r].id, , "BLDG", , r]]));
   const ordinary = Object.freeze({ base: 30, bottom: 28 });
   const seats = houseSeats(byRow, () => true, terrain, () => ordinary);
@@ -130,7 +130,7 @@ test("The stair mouths meet Walk's grade at both ends of the bottom tread", () =
       }
     }
   }
-  assert.equal(flights, 25);
+  assert.equal(flights, 26);
 });
 
 test("The Hamilton walk breaks into four stones and the Howard planting stops at the drive", async () => {
@@ -599,6 +599,56 @@ test("18 Cogswell keeps its own half of the entrance and the bay on the opposite
   assert.equal(approach(streets, ["other", ...b.slice(1)]).types, undefined);
 });
 
+test("37-A Hubbard keeps twelve stones on grass above the older drive and a paved patio behind", async () => {
+  const { B, P, streets } = await localCity();
+  const b = B.find(b => b[4] === 2542), d = readDetail(bytes(2542), index.rows[2542]);
+  const grass = { w: 8, h: 8, mat: new MeshBasicMaterial() };
+  const walk = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+  function approach(data, house) {
+    const ground = new Group(), shrubs = [];
+    const paving = paths(data, P, ground, walk, d.X, d.Y, 130, grass);
+    let plan;
+    measuredApproach(house, { shrubs, paving: { add(...args) {
+      plan = args[3];
+      return paving.add(...args);
+    } } });
+    const path = paving.finish();
+    return { shrubs, ground, path, plan, lawn: paving.lawn };
+  }
+  const { shrubs, ground, path, plan, lawn } = approach(streets, b);
+  assert.equal(ground.children.length, 2);
+  assert.equal(shrubs.length, 8);
+  assert.equal(lawn.material, grass.mat);
+  assert.equal(path.material, walk.mat);
+  assert.equal(plan.stones.length, 12);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  function height(mesh) {
+    const { index, attributes } = drapeGeometry(mesh.geometry, terrain, [d.X, d.Y]);
+    const vertex = i => new Vector3().fromBufferAttribute(attributes.position, index.getX(i));
+    return (x, y) => {
+      const ray = new Ray(new Vector3(x, 100, -y), new Vector3(0, -1, 0)), hit = new Vector3();
+      for (let i = 0; i < index.count; i += 3)
+        if (ray.intersectTriangle(vertex(i), vertex(i+1), vertex(i+2), false, hit))
+          return hit.y - terrain.elevationAt(x, y);
+    };
+  }
+  const turf = height(lawn), paving = height(path);
+  const [[e, n], , [east, north]] = plan.patio;
+  assert.ok(Math.abs(paving((e + east) / 2, (n + north) / 2) - pathHeight) < .001);
+  for (const stone of plan.stones) {
+    const x = (stone[0][0] + stone[2][0])/2, y = (stone[0][1] + stone[2][1])/2;
+    const grassHeight = turf(x, y);
+    assert.ok(grassHeight > .33 && grassHeight < .35);
+    assert.ok(Math.abs(paving(x, y) - pathHeight) < .001);
+  }
+  for (const [data, building] of [[{ ...streets, drives: [] }, b], [streets, B.find(v => v[4] === 11963)]]) {
+    const other = approach(data, building);
+    assert.deepEqual(other.shrubs, []);
+    assert.equal(other.ground.children.length, 0);
+  }
+});
+
 test("20 Decatur lands on concrete in front and the gravel path behind the deck", async () => {
   const { B, P, streets } = await localCity();
   const b = B.find(b => b[4] === 216), d = readDetail(bytes(216), index.rows[216]);
@@ -785,9 +835,9 @@ test("The court views face their own footprints and can return to the street", a
   const nav = createNavigator(streets.paths), walls = createWalls(B);
   const links = B.filter(b => houseCourt(b, streets));
   assert.deepEqual(links.map(b => b[4]).sort(), [
-    216, 368, 936, 3918, 3924, 4675, 4815, 4839, 5153, 18049, ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
+    216, 368, 936, 2542, 3918, 3924, 4675, 4815, 4839, 5153, 18049, ...cogswell, 18078, 18079, 18080, 18081, ...bellis,
   ].sort());
-  const drivesByRow = new Map([[368, 855], [936, 7253], [3924, 242], [4675, 676], [4839, 796], [18049, 8311]]);
+  const drivesByRow = new Map([[368, 855], [936, 7253], [2542, 6901], [3924, 242], [4675, 676], [4839, 796], [18049, 8311]]);
   for (const b of links) {
     const rear = bellis.includes(b[4]), drive = drivesByRow.get(b[4]);
     const cog = cogswell.includes(b[4]);
@@ -863,7 +913,7 @@ test("The court views face their own footprints and can return to the street", a
     const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
     assert.equal(road.name, cog ? "Cogswell Ave" : b[4] === 216 ? "Decatur St" :
       b[4] === 368 ? "Howard St" : b[4] === 3924 ? "Hamilton St" : b[4] === 5153 ? "Franklin St" :
-      b[4] === 3918 ? "Glenn Ter" : b[4] === 18049 ? "Montgomery St" :
+      b[4] === 2542 ? "Hubbard Ave" : b[4] === 3918 ? "Glenn Ter" : b[4] === 18049 ? "Montgomery St" :
       b[4] === 936 ? "Jefferson St" : drive !== undefined || b[4] === 4815 ? "Jay St" : rear ? "Bellis Ct" : "Pemberton St");
     if (via) {
       assert.ok(walls.reach(x, y, road.x - x, road.y - y) < 1);
@@ -1071,7 +1121,7 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   assert.equal(inv.records[plant][6], original[6]);
   assert.deepEqual(points[plant], [-36099, 47674, 3.6]);
   assert.equal(treeIndex(points, inv).get(points[plant])[1], plant);
-  const source = treeShapes(inv, shapes), ids = [4618, 42496, 42499, 43146, 43182, 43183, 46720, 46725, 48119, 48125, 48126, 48524,
+  const source = treeShapes(inv, shapes), ids = [4618, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 46725, 48119, 48125, 48126, 48524,
     51073, 51084, 51086, 51628, 51631, 51643, 51689, 53178, 53641, 53642, 53649, 53651];
   const before = structuredClone(ids.map(source)), fitted = courtTree(inv, yards, source);
   assert.deepEqual(ids.map(source), before);
@@ -1086,9 +1136,11 @@ test("The fitted street and yard trees clear the packed houses at all three dist
       continue;
     }
     assert.equal(fitted(i).row[1], source(i).row[1]);
-    if ([51084, 51086, 51643, 53178].includes(i)) {
+    if ([46114, 51084, 51086, 51643, 53178].includes(i)) {
       const [[east, north, gap, height]] = fitted(i).facade;
-      assert.ok(Math.abs(Math.hypot(east, north) - 1) < .00001 && gap > 8 && height >= 16);
+      assert.ok(Math.abs(Math.hypot(east, north) - 1) < .00001 && gap > 8);
+      if (i === 46114) assert.deepEqual([gap, height], [9.76, 14]);
+      else assert.ok(height >= 16);
       assert.equal(fitted(i).near, undefined);
       const stale = { ...source(i), row: source(i).row.with(0, 1) };
       assert.equal(courtTree(inv, yards, j => j === i ? stale : source(j))(i), stale);
@@ -1100,7 +1152,7 @@ test("The fitted street and yard trees clear the packed houses at all three dist
   }
 
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
-  const byRow = new Map([216, 368, 3924, 4413, 4815, 5062, 5153, ...bellis, ...cogswell, 18080, 18081, 18099, 18100, 18101, 18102]
+  const byRow = new Map([216, 368, 2542, 3924, 4413, 4815, 5062, 5153, ...bellis, ...cogswell, 18080, 18081, 18099, 18100, 18101, 18102]
     .map(row => [row, [index.rows[row].id, , "BLDG", , row]]));
   const seats = houseSeats(byRow, () => true, terrain, () => ({ bottom: 0 }));
   // The branches can block a walker well before reaching the wall.
@@ -1187,7 +1239,7 @@ test("Only the fitted crowns change, clearing 15 and its approach even at a dist
   for (let j = 0; j < points.length; j++)
     if (shape(j)?.row !== fitted(j)?.row || shape(j)?.near !== fitted(j)?.near || shape(j)?.facade !== fitted(j)?.facade)
       changed.push(j);
-  assert.deepEqual(changed, [4618, i, 42496, 42499, 43146, 43182, 43183, 46720, 48119, 48125, 48126, 48524,
+  assert.deepEqual(changed, [4618, i, 42496, 42499, 43146, 43182, 43183, 46114, 46720, 48119, 48125, 48126, 48524,
     51073, 51084, 51086, 51628, 51631, 51643, 51689, 53178, 53641, 53642, 53649, 53651]);
 
   // Build both ways with independent caches. A switch to Geometry and

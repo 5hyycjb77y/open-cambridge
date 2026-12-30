@@ -30,6 +30,15 @@ const rearHouses = new Map([
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
+  // The original laser surface is still useful for the ridge and gable ends.
+  // It predates the broad dormers and the solar panels on the later house.
+  if (b[4] === 2542 && b[0] === "107-20" && index.snapshot === "cambridge-2026-12-23" &&
+      details.rows[2542]?.spec === "14bd431d49a6" && !look.passed && look.roofError === 2.08) {
+    return "37-A Hubbard Avenue is behind 37. Check the roof. The dormers in the 2022 photos and the panels in the 2023 and 2026 aerials postdate the 2021 scan. " +
+      "The median difference is 2.08 feet across 557 roof points and 1.97 feet for the 190 set aside for review. " +
+      (measured ? "The windows and doors are illustrative." : "Walk estimates the openings.") +
+      " Choose Geometry for the City reference.";
+  }
   const rear = rearHouses.get(b[4]), detail = details.rows[b[4]];
   if (rear && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
       detail?.id === b[0] && detail.spec === rear[0]) {
