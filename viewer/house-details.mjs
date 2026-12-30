@@ -10,6 +10,7 @@ import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
 import { hubbardCourt } from "./homes/hubbard.mjs";
+import { sixthCourt, sixthVersion } from "./homes/sixth.mjs";
 import { pathHeight } from "./homes/grade.mjs";
 import { FACADE_SIZE } from "./facades.js";
 
@@ -94,7 +95,15 @@ const hubbard = [2542, "4328a8d91433", [[-4057.256, 3943.96, 2.435], [-4075.488,
 // flights join the same building at three different levels.
 const perry = [4355, "48048aa10c97", [[1432.845, -5818.277, 1.018], [1428.656, -5814.933, 1.018],
   [1425.63, -5818.659, 1.018]], pathHeight, true];
+// Rear house at 252 Pearl. The entry flight ends on the drive.
+const pearl = [3811, "9f8717c4eaee", [[853.237, -7080.837, -.371], [855.768, -7077.554, -.371]], .33, true];
+// 61 A/B Sixth. The two lower flights turn in opposite directions
+// from a shared landing. Sample both sides of each bottom tread.
+const sixth = [5571, sixthVersion, [[7160.702, -2916.699, .064], [7160.068, -2920.098, .064],
+  [7145.008, -2913.639, -.181], [7144.35, -2917.165, -.181]], .31, true];
 const stairGrades = [
+  pearl,
+  sixth,
   hubbard,
   decatur,
   howard,
@@ -228,6 +237,7 @@ const approaches = new Map([
       [1584.561,5645.1,2.8,3.07], [1586.02,5646.714,1.995,2.4]],
   }],
   [2542, hubbardCourt],
+  [5571, sixthCourt],
   // The end of drive 855 faces the flight under the short arm of
   // the porch. The dense planting stops short of the railing.
   [368, {
@@ -669,6 +679,10 @@ export function houseCourt(b, streets) {
   // This house has a packed shape but no measured stair or paving.
   if (current && b[4] === 4839 && b[0] === "578-35" && b[2] === "BLDG" && onJayDrive(streets))
     return [526, -4548, 480, -4553, 566, -4542];
+  // The street house hides the Pearl entrance below the overhang.
+  if (current && b[2] === "BLDG" && b[4] === pearl[0] && entryFor(b)?.file === "3811.bin?v=" + pearl[1] &&
+      streets.drives?.[206]?.[0]?.join() === "8610,-70673,8607,-70693,8619,-70724,8815,-70881,8779,-70935,8575,-70778,8384,-71025,8313,-70970,8430,-70813,8419,-70804,8450,-70762,8436,-70751,8440,-70745,8301,-70641,8292,-70654,8196,-70578,8177,-70554,8179,-70497,8132,-70462,8209,-70365")
+    return [852.427, -7068.188, 858.253, -7082.174, 802.355, -7035.953];
   const study = approachFor(b);
   if (study?.onCourt?.(streets)) return study.view;
 }
@@ -911,6 +925,28 @@ function perryTree(fit) {
   if (tree) tree.facade = [[.947073, -.321019, 3.3, 22]];
 }
 
+// The Pearl yard points sit 18.33, 9.35 and 18.90 ft from three
+// different roof corners. Let the upper sprays clear the edge.
+function pearlTrees(fit) {
+  const garden = fit(52081, 8574, -71386, "311,69,8,63,63,41,29,37,63,30,17,20,17,17,14,12,7");
+  if (garden) garden.facade = [[.088419, .996083, 18.2, 27]];
+  const side = fit(52082, 8300, -71096, "253,61,8,44,53,47,54,53,45,52,49,20,12,16,16,17,14");
+  if (side) side.facade = [[.736906, .675995, 9.2, 27]];
+  const drive = fit(52083, 8952, -70832, "136,37,10,33,14,20,32,41,38,33,26,20,18,17,16,15,13");
+  if (drive) drive.facade = [[-.829699, -.558211, 18.75, 27]];
+}
+
+// Each balcony projects beyond the wall. Release these two limits
+// above the railings, and the third above the gutter in the narrow gap.
+function sixthTrees(fit) {
+  const east = fit(58012, 71726, -29303, "82,27,9,21,21,24,16,25,19,17,28,18,20,17,0,12,8");
+  if (east) east.facade = [[-.09589, .995392, 9.37, 16]];
+  const west = fit(58013, 71383, -29267, "109,28,7,42,16,27,44,36,28,22,43,14,15,16,20,18,16");
+  if (west) west.facade = [[.319281, .94766, 10.7, 16]];
+  const eave = fit(58015, 71847, -28893, "229,50,12,39,32,79,45,51,57,52,52,20,18,11,12,11,7");
+  if (eave) eave.facade = [[-.500243, -.865885, 10.9, 19]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -931,7 +967,9 @@ export function courtTree(inventory, yards, surveyed) {
   const rear = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
   const withPrince = fitCourt(inventory, rear, [prince], "prince", princeTree);
   const withHubbard = fitCourt(inventory, withPrince, [hubbard], "hubbard", hubbardTree);
-  const shape = fitCourt(inventory, withHubbard, [perry], "perry", perryTree);
+  const withPerry = fitCourt(inventory, withHubbard, [perry], "perry", perryTree);
+  const withPearl = fitCourt(inventory, withPerry, [pearl], "pearl", pearlTrees);
+  const shape = fitCourt(inventory, withPearl, [sixth], "sixth", sixthTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);

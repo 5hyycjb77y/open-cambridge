@@ -54,6 +54,20 @@ export function modelNote(b, measured = false) {
       " Choose Geometry for the City reference.";
   }
   const shared = sharedLots.get(b[4]), detail = details.rows[b[4]];
+  if (index.snapshot === "cambridge-2026-12-23" && !look.passed && detail?.id === b[0]) {
+    if (b[4] === 3811 && detail.spec === "c0ab32f2dc7d") {
+      return "This is the rear house at 252 Pearl Street. The drive leads to the entry under the upper floor. " +
+        "The illustration uses 2016 and 2025 photos and the 2021 laser scan. " +
+        (measured ? "The sheltered door and unseen windows are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+    if (b[4] === 5571 && detail.spec === "69732f7ed936") {
+      return "61-A and 61-B Sixth Street share this building behind the street house. " +
+        "City views and the 2021 laser scan show two balconies and a common lower landing. " +
+        (measured ? "The balcony doors and rail spacing are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+  }
   if (b[4] === 4355 && index.snapshot === "cambridge-2026-12-23" && !look.passed &&
       detail?.id === b[0] && detail.spec === "5dd990662826") {
     const openings = measured ? "The recessed court doors and hidden windows are estimates." : "Walk estimates the openings.";
