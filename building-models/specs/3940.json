@@ -14,7 +14,7 @@
   "x_axis_deg": 142.02644949457695,
   "z0_navd88_ft": 10.203391666666711
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -50,11 +50,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "commit": "45c80732bb1120cb171f392bc25b0213f0c605f6",
    "local_edits": false,
-   "fingerprint": "102a508dbe89"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -67,6 +67,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -95,9 +107,9 @@
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 18,
-   "photo": 77,
-   "guess": 29
+   "laser": 20,
+   "photo": 92,
+   "guess": 107
   }
  },
  "gate": {
@@ -107,20 +119,28 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    1.2636192134485207,
-    -0.8356935768703363,
-    0.9662433160612022,
-    -63.233871678157406,
-    -21.989453075929344,
-    7.135370815689149,
-    1200.0921579085266
+    1.2640679611891994,
+    -0.8360817832773316,
+    0.9659383655648414,
+    -63.196753933115005,
+    -21.97410939256239,
+    7.163861245659242,
+    1198.468909945271
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 11.552460939103883,
-   "renamed": {}
+   "median_px": 11.422271515701294,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.852,
+    "outline_after": 0.852,
+    "wire_before": 0.703,
+    "wire_after": 0.703
+   }
   }
  },
  "spec": {
@@ -129,14 +149,18 @@
    "The 2016 photo matches the footprint: wide front gable, two-level porch on each side set just behind the front wall, and a front bay. The chimney tip, measured by laser, lands on the chimney in the photo.",
    "Roof planes, the left dormer, the chimney and both porch roofs come from the laser.",
    "The assessor record lists one 619 sq ft unit in this house, not the whole building.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The driveway landing is lower than the one by the tree. The stair points fall from 2.26 ft to about 0.6 ft. The driveway and tree-side rise counts remain estimates.",
+   "The shingle courses and lattice show in the 2016 street photo. The 2023 and 2024 City views show blue shingles, white porch uprights and white trim on the bay. The 2024 view shows a dark and light check at the foot of the driveway stair. The repeat and joint widths are approximate.",
+   "The 2023 yard view identifies a door at each level and a stair with a short upper run. The scan rises from 0.7 ft on the yard to 9.5 ft at the turn and 12.1 ft at the door."
   ],
   "unresolved": [
-   "No photo shows the left wall, the left dormer face, the back or the rear wing. Windows there are guesses or left out.",
+   "There is no clear frontal view of the dormer or the side windows. Their presence and dimensions remain estimates. The rear openings follow the 2023 City view with estimated dimensions.",
    "Trees hide most of the right porch side. It is drawn open for the full length of the main house, but part of it may be enclosed.",
-   "House doors and windows behind both porches are in shade. Those drawn there are guesses.",
+   "The two side entrances off the porches are in deep shade. I estimated their location from the direction of each approach and the casing visible on the right.",
    "How far the bay stands out from the front wall is an estimate, since the City footprint does not outline it.",
-   "The back steps on the City map are left out because no photo shows them."
+   "The return stair follows the mapped flights and scan. The count, stringers, construction below each landing and pane pattern of both yard doors are estimates.",
+   "The upper walks are open to the air in both City views. Their doors are hidden, so the drawing assumes they align with the entrances below. The turn in the yard stairs is an intermediate landing without a door."
   ],
   "corners": {
    "A.fl": [
@@ -628,17 +652,17 @@
     "name": "lattice under bay",
     "line": [
      [
-      -28.45,
-      11.45
+      -28.48,
+      11.38
      ],
      [
-      -28.45,
-      5.33
+      -28.48,
+      5.42
      ]
     ],
     "z": [
-     0.6,
-     3.7
+     0.54,
+     3.76
     ],
     "from": "photo"
    },
@@ -954,8 +978,8 @@
      20.4
     ],
     "z": [
-     3.3,
-     4.0
+     2.4,
+     3.1
     ],
     "material": "deck",
     "from": "photo"
@@ -1063,7 +1087,7 @@
     ],
     "d": 0.55,
     "z": [
-     4.0,
+     3.05,
      12.2
     ],
     "square": true,
@@ -1124,7 +1148,7 @@
     "d": 0.55,
     "z": [
      -1,
-     3.4
+     2.49
     ],
     "square": true,
     "material": "panel",
@@ -1137,12 +1161,12 @@
      [
       -26.099999999999998,
       20.2,
-      4.0
+      3.1
      ],
      [
       -2.5,
       20.2,
-      4.0
+      3.1
      ]
     ],
     "from": "guess"
@@ -1152,13 +1176,13 @@
     "name": "steps 1",
     "wall": "front",
     "at": -26.4,
-    "z": 4.0,
+    "z": 3.1,
     "span": [
      14.3,
      17.4
     ],
-    "count": 6,
-    "run": 0.8,
+    "count": 5,
+    "run": 0.79,
     "material": "trim",
     "from": "photo"
    },
@@ -1169,12 +1193,12 @@
      [
       -26.049999999999997,
       14.4,
-      3.75
+      3.07
      ],
      [
-      -30.099999999999998,
+      -29.42,
       14.4,
-      0.45
+      0.84
      ]
     ],
     "from": "photo"
@@ -1186,12 +1210,12 @@
      [
       -26.049999999999997,
       17.299999999999997,
-      3.75
+      3.07
      ],
      [
-      -30.099999999999998,
+      -29.42,
       17.299999999999997,
-      0.45
+      0.84
      ]
     ],
     "from": "photo"
@@ -1260,16 +1284,1374 @@
     ],
     "material": "trim",
     "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay stile 1",
+    "area": [
+     -28.553,
+     -28.327,
+     5.297,
+     5.523
+    ],
+    "z": [
+     0.45,
+     3.73
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay stile 2",
+    "area": [
+     -28.553,
+     -28.327,
+     11.277,
+     11.503
+    ],
+    "z": [
+     0.45,
+     3.73
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay sill band",
+    "area": [
+     -28.84,
+     -28.38,
+     5.15,
+     11.64
+    ],
+    "z": [
+     3.51,
+     3.82
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony band",
+    "area": [
+     -26.47,
+     -26.16,
+     14,
+     20.52
+    ],
+    "z": [
+     12.48,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony stile 1",
+    "area": [
+     -26.5,
+     -26.22,
+     13.99,
+     14.27
+    ],
+    "z": [
+     12.68,
+     16.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony stile 2",
+    "area": [
+     -26.5,
+     -26.22,
+     20.25,
+     20.53
+    ],
+    "z": [
+     12.68,
+     16.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left step post 1",
+    "area": [
+     -29.55,
+     -29.28,
+     14.265,
+     14.535
+    ],
+    "z": [
+     0.53,
+     3.94
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left landing post 1",
+    "area": [
+     -26.185,
+     -25.915,
+     14.265,
+     14.535
+    ],
+    "z": [
+     2.87,
+     6.12
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left step post 2",
+    "area": [
+     -29.55,
+     -29.28,
+     17.155,
+     17.425
+    ],
+    "z": [
+     0.53,
+     3.94
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left landing post 2",
+    "area": [
+     -26.185,
+     -25.915,
+     17.155,
+     17.425
+    ],
+    "z": [
+     2.87,
+     6.12
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony band",
+    "area": [
+     -26.57,
+     -26.26,
+     -18.92,
+     -13.36
+    ],
+    "z": [
+     11.98,
+     12.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony stile 1",
+    "area": [
+     -26.6,
+     -26.32,
+     -18.93,
+     -18.65
+    ],
+    "z": [
+     12.18,
+     15.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony stile 2",
+    "area": [
+     -26.6,
+     -26.32,
+     -13.63,
+     -13.35
+    ],
+    "z": [
+     12.18,
+     15.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right step post 1",
+    "area": [
+     -30.315,
+     -30.045,
+     -17.225,
+     -16.955
+    ],
+    "z": [
+     0.63,
+     3.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right landing post 1",
+    "area": [
+     -26.295,
+     -26.025,
+     -17.225,
+     -16.955
+    ],
+    "z": [
+     3.68,
+     6.91
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right step post 2",
+    "area": [
+     -30.315,
+     -30.045,
+     -14.235,
+     -13.965
+    ],
+    "z": [
+     0.63,
+     3.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right landing post 2",
+    "area": [
+     -26.295,
+     -26.025,
+     -14.235,
+     -13.965
+    ],
+    "z": [
+     3.68,
+     6.91
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "porch threshold",
+    "wall": "right",
+    "at": -13.4,
+    "box": [
+     -21.71,
+     -18.89,
+     4.04,
+     10.76
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right porch window",
+    "wall": "right",
+    "at": -13.4,
+    "box": [
+     -24.77,
+     -22.89,
+     5.34,
+     10.72
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "drive threshold",
+    "wall": "left",
+    "at": 14,
+    "box": [
+     -21.91,
+     -19.09,
+     3.12,
+     10.04
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "drive gallery",
+    "wall": "left",
+    "at": 14,
+    "box": [
+     -21.88,
+     -19.12,
+     12.84,
+     19.21
+    ],
+    "glass_from": 0.5,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "side gallery",
+    "wall": "right",
+    "at": -13.4,
+    "box": [
+     -21.68,
+     -18.92,
+     12.34,
+     18.74
+    ],
+    "glass_from": 0.5,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "upper deck",
+    "area": [
+     23.69,
+     28.11,
+     -17.72,
+     -11.22
+    ],
+    "z": [
+     11.65,
+     12.13
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "turning deck",
+    "area": [
+     30.34,
+     34.48,
+     -14.58,
+     -10.62
+    ],
+    "z": [
+     9.02,
+     9.55
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear support 1",
+    "area": [
+     27.69,
+     28.05,
+     -17.66,
+     -17.3
+    ],
+    "z": [
+     0.12,
+     15.33
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear support 2",
+    "area": [
+     34.05,
+     34.41,
+     -14.55,
+     -14.19
+    ],
+    "z": [
+     0.12,
+     12.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear support 3",
+    "area": [
+     34.05,
+     34.41,
+     -11.04,
+     -10.68
+    ],
+    "z": [
+     0.12,
+     12.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear support 4",
+    "area": [
+     30.86,
+     31.22,
+     -11.06,
+     -10.7
+    ],
+    "z": [
+     0.12,
+     12.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "upper deck door",
+    "wall": "back",
+    "at": 23.8,
+    "box": [
+     -15.87,
+     -13.05,
+     12.16,
+     18.67
+    ],
+    "glass_from": 0.46,
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "upper rail",
+    "line": [
+     [
+      23.75,
+      -17.5,
+      12.13
+     ],
+     [
+      27.88,
+      -17.5,
+      12.13
+     ]
+    ],
+    "h": 3.01,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "upper return",
+    "line": [
+     [
+      27.88,
+      -17.5,
+      12.13
+     ],
+     [
+      27.88,
+      -14.48,
+      12.13
+     ]
+    ],
+    "h": 3.01,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn tread 1",
+    "area": [
+     28.057,
+     28.926,
+     -14.55,
+     -11.52
+    ],
+    "z": [
+     11.312,
+     11.485
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn riser 1",
+    "area": [
+     28.782,
+     28.876,
+     -14.49,
+     -11.58
+    ],
+    "z": [
+     10.78,
+     11.375
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn tread 2",
+    "area": [
+     28.88,
+     29.749,
+     -14.55,
+     -11.52
+    ],
+    "z": [
+     10.667,
+     10.84
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn riser 2",
+    "area": [
+     29.605,
+     29.7,
+     -14.49,
+     -11.58
+    ],
+    "z": [
+     10.135,
+     10.73
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn tread 3",
+    "area": [
+     29.704,
+     30.572,
+     -14.55,
+     -11.52
+    ],
+    "z": [
+     10.022,
+     10.195
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn riser 3",
+    "area": [
+     30.428,
+     30.523,
+     -14.49,
+     -11.58
+    ],
+    "z": [
+     9.49,
+     10.085
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "short turn stringer 1",
+    "area": [
+     28.032,
+     30.453,
+     -14.576,
+     -14.37
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.7834008097165996,
+       0,
+       33.955728744939286
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "short turn rail 1",
+    "line": [
+     [
+      27.991,
+      -14.473,
+      12.13
+     ],
+     [
+      30.329,
+      -14.473,
+      10.195
+     ]
+    ],
+    "h": 3.08,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn post 1-1",
+    "area": [
+     27.871,
+     28.111,
+     -14.593,
+     -14.353
+    ],
+    "z": [
+     11.75,
+     15.3
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short turn post 1-2",
+    "area": [
+     30.209,
+     30.449,
+     -14.593,
+     -14.353
+    ],
+    "z": [
+     9.815,
+     13.365
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "short turn stringer 2",
+    "area": [
+     28.032,
+     30.453,
+     -11.7,
+     -11.494
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.7834008097165996,
+       0,
+       33.955728744939286
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail",
+    "line": [
+     [
+      30.51,
+      -14.36,
+      9.55
+     ],
+     [
+      34.23,
+      -14.36,
+      9.55
+     ]
+    ],
+    "h": 3.05,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "landing return",
+    "line": [
+     [
+      34.23,
+      -14.36,
+      9.55
+     ],
+     [
+      34.23,
+      -10.78,
+      9.55
+     ]
+    ],
+    "h": 3.05,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 1",
+    "area": [
+     31.0,
+     34.42,
+     -10.671,
+     -9.853
+    ],
+    "z": [
+     8.75,
+     8.923
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 1",
+    "area": [
+     31.06,
+     34.36,
+     -9.989,
+     -9.9
+    ],
+    "z": [
+     8.236,
+     8.813
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 2",
+    "area": [
+     31.0,
+     34.42,
+     -9.896,
+     -9.078
+    ],
+    "z": [
+     8.123,
+     8.296
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 2",
+    "area": [
+     31.06,
+     34.36,
+     -9.213,
+     -9.124
+    ],
+    "z": [
+     7.609,
+     8.186
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 3",
+    "area": [
+     31.0,
+     34.42,
+     -9.12,
+     -8.302
+    ],
+    "z": [
+     7.496,
+     7.669
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 3",
+    "area": [
+     31.06,
+     34.36,
+     -8.438,
+     -8.349
+    ],
+    "z": [
+     6.981,
+     7.559
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 4",
+    "area": [
+     31.0,
+     34.42,
+     -8.345,
+     -7.527
+    ],
+    "z": [
+     6.868,
+     7.041
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 4",
+    "area": [
+     31.06,
+     34.36,
+     -7.663,
+     -7.573
+    ],
+    "z": [
+     6.354,
+     6.931
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 5",
+    "area": [
+     31.0,
+     34.42,
+     -7.569,
+     -6.751
+    ],
+    "z": [
+     6.241,
+     6.414
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 5",
+    "area": [
+     31.06,
+     34.36,
+     -6.887,
+     -6.798
+    ],
+    "z": [
+     5.727,
+     6.304
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 6",
+    "area": [
+     31.0,
+     34.42,
+     -6.794,
+     -5.976
+    ],
+    "z": [
+     5.614,
+     5.787
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 6",
+    "area": [
+     31.06,
+     34.36,
+     -6.112,
+     -6.023
+    ],
+    "z": [
+     5.1,
+     5.677
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 7",
+    "area": [
+     31.0,
+     34.42,
+     -6.019,
+     -5.201
+    ],
+    "z": [
+     4.987,
+     5.16
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 7",
+    "area": [
+     31.06,
+     34.36,
+     -5.336,
+     -5.247
+    ],
+    "z": [
+     4.473,
+     5.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 8",
+    "area": [
+     31.0,
+     34.42,
+     -5.243,
+     -4.425
+    ],
+    "z": [
+     4.36,
+     4.533
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 8",
+    "area": [
+     31.06,
+     34.36,
+     -4.561,
+     -4.472
+    ],
+    "z": [
+     3.846,
+     4.423
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 9",
+    "area": [
+     31.0,
+     34.42,
+     -4.468,
+     -3.65
+    ],
+    "z": [
+     3.733,
+     3.906
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 9",
+    "area": [
+     31.06,
+     34.36,
+     -3.786,
+     -3.696
+    ],
+    "z": [
+     3.219,
+     3.796
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 10",
+    "area": [
+     31.0,
+     34.42,
+     -3.693,
+     -2.875
+    ],
+    "z": [
+     3.106,
+     3.279
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 10",
+    "area": [
+     31.06,
+     34.36,
+     -3.01,
+     -2.921
+    ],
+    "z": [
+     2.591,
+     3.169
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 11",
+    "area": [
+     31.0,
+     34.42,
+     -2.917,
+     -2.099
+    ],
+    "z": [
+     2.478,
+     2.651
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 11",
+    "area": [
+     31.06,
+     34.36,
+     -2.235,
+     -2.146
+    ],
+    "z": [
+     1.964,
+     2.541
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 12",
+    "area": [
+     31.0,
+     34.42,
+     -2.142,
+     -1.324
+    ],
+    "z": [
+     1.851,
+     2.024
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 12",
+    "area": [
+     31.06,
+     34.36,
+     -1.459,
+     -1.37
+    ],
+    "z": [
+     1.337,
+     1.914
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard tread 13",
+    "area": [
+     31.0,
+     34.42,
+     -1.366,
+     -0.548
+    ],
+    "z": [
+     1.224,
+     1.397
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard riser 13",
+    "area": [
+     31.06,
+     34.36,
+     -0.684,
+     -0.595
+    ],
+    "z": [
+     0.71,
+     1.287
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "yard stringer 1",
+    "area": [
+     30.974,
+     31.18,
+     -10.694,
+     -0.661
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8088151927437643,
+       0.7642063492063469
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "yard rail 1",
+    "line": [
+     [
+      31.077,
+      -10.733,
+      9.55
+     ],
+     [
+      31.077,
+      -0.777,
+      1.397
+     ]
+    ],
+    "h": 3.08,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard post 1-1",
+    "area": [
+     30.957,
+     31.197,
+     -10.853,
+     -10.613
+    ],
+    "z": [
+     9.17,
+     12.72
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard post 1-2",
+    "area": [
+     30.957,
+     31.197,
+     -0.897,
+     -0.657
+    ],
+    "z": [
+     1.017,
+     4.567
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "yard stringer 2",
+    "area": [
+     34.24,
+     34.446,
+     -10.694,
+     -0.661
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8088151927437643,
+       0.7642063492063469
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "yard rail 2",
+    "line": [
+     [
+      34.343,
+      -10.733,
+      9.55
+     ],
+     [
+      34.343,
+      -0.777,
+      1.397
+     ]
+    ],
+    "h": 3.08,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard post 2-1",
+    "area": [
+     34.223,
+     34.463,
+     -10.853,
+     -10.613
+    ],
+    "z": [
+     9.17,
+     12.72
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "yard post 2-2",
+    "area": [
+     34.223,
+     34.463,
+     -0.897,
+     -0.657
+    ],
+    "z": [
+     1.017,
+     4.567
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "lower yard door",
+    "wall": "back",
+    "at": 30.5,
+    "box": [
+     1.75,
+     4.61,
+     0.77,
+     7.27
+    ],
+    "glass_from": 0.69,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back high 1",
+    "wall": "back",
+    "at": 30.5,
+    "box": [
+     -7.69,
+     -5.27,
+     14.14,
+     17.86
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back high 2",
+    "wall": "back",
+    "at": 30.5,
+    "box": [
+     7.47,
+     9.89,
+     14.14,
+     17.86
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "stair sash",
+    "wall": "back",
+    "at": 30.5,
+    "box": [
+     -7.68,
+     -5.28,
+     7.32,
+     10.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "yard pair",
+    "wall": "back",
+    "at": 30.5,
+    "box": [
+     6.55,
+     9.91,
+     6.47,
+     8.51
+    ],
+    "panes": 2,
+    "style": "casement",
+    "post": 0.15,
+    "from": "guess"
    }
   ],
   "colors": {
-   "shingle": "#a49a8c",
-   "trim": "#cfc6b4",
-   "frame": "#e4e6e8",
-   "door": "#4a4038",
-   "panel": "#6d7079",
-   "deck": "#8b867c",
-   "roof": "#77736d"
+   "shingle": "#485f77",
+   "trim": "#e7e6df",
+   "frame": "#e5e5df",
+   "door": "#394656",
+   "panel": "#4c6380",
+   "deck": "#82776b",
+   "roof": "#77736d",
+   "lattice": "#928f85",
+   "panel on *porch posts *": "#dedfdb",
+   "panel on *porch upper posts *": "#e7e6df"
   },
   "openings": [
    {
@@ -1361,6 +2743,9 @@
     "color": "#7d5f52"
    }
   ],
-  "fill": true
+  "fill": true,
+  "blank": [
+   "back rear wing"
+  ]
  }
 }

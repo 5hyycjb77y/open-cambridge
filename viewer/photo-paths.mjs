@@ -10,7 +10,87 @@ function edge(layer, id, offset, line, ringIndex = 0) {
   };
 }
 
+// 219–221 Pearl. The 2024 City view shows diagonal checks only on
+// the small landing by the drive. Estimate the repeat from the width
+// of the stair. Half diamonds close the edges without a second slab.
+function checks([o, u, , v]) {
+  const grid = (i, j) => o.map((x, d) => x + ((u[d] - x) * i + (v[d] - x) * j) / 10);
+  const light = [], dark = [];
+  for (let i = 0; i <= 10; i++) {
+    for (let j = i % 2; j <= 10; j += 2) {
+      const ring = [];
+      if (i > 0) ring.push(grid(i - 1, j));
+      if (j > 0) ring.push(grid(i, j - 1));
+      if (i < 10) ring.push(grid(i + 1, j));
+      if (j < 10) ring.push(grid(i, j + 1));
+      if (ring.length === 2) {
+        ring.push(grid(i, j));
+        if (i === 10 && j === 0) ring.reverse();
+      }
+      (i % 2 ? dark : light).push(ring);
+    }
+  }
+  return [[0xd5cec2, light], [0x66666b, dark]];
+}
+const pearlPad = [[965.733, -6782.976], [962.816, -6780.7], [960.539, -6783.617],
+      [963.456, -6785.893]];
+
 export const photoPaths = [
+  // 219–221 Pearl. The two flights have separate walks.
+  [3940, {
+    street: [987.339, -6792.204, 964.363, -6766.659, 13],
+    onCourt: edge("walks", 2787, 2, [9525, -68044, 10195, -67202]),
+    axis: [-0.78829, 0.6153],
+    pavers: [],
+    patio: [[968.239, -6784.933], [965.733, -6782.976], [963.456, -6785.893],
+      [965.947, -6787.837]],
+    stones: [pearlPad,
+      [[987.811, -6760.199], [982.94, -6756.397], [980.614, -6759.377],
+      [985.446, -6763.148]]],
+    inlay: { pad: pearlPad, tiles: checks(pearlPad) },
+    // The taller planting beside the bay reaches 7.9 ft in the 2021 scan.
+    shrubs: [[974.468, 6768.584, 3.98, 7.05],
+      [977.884, 6765.897, 4.93, 4.67],
+      [978.326, 6762.893, 3.38, 4.56]],
+  }],
+  // 10–16 Seckel. Short pads beneath the side stairs. The brick
+  // step in the yard faces the drive instead of the street.
+  [5406, {
+    street: [4953.451, -3026.273, 4958.658, -3047.372, 10],
+    onCourt: edge("walks", 2330, 6, [50323, -30213, 49499, -30427]),
+    axis: [0.23867, -0.9711],
+    pavers: [],
+    patio: [[4969.377, -3036.685], [4970.022, -3039.307], [4972.566, -3038.681],
+      [4971.921, -3036.059]],
+    stones: [[[4943.978, -3042.948], [4944.618, -3045.55], [4947.074, -3044.946],
+      [4946.435, -3042.344]],
+      [[4950.586, -3097.487], [4950.932, -3098.895], [4955.399, -3097.797],
+      [4955.053, -3096.389]]],
+  }],
+  // 370–372 Windsor. The foot of the stair meets a narrow gap in the fence.
+  [5699, {
+    street: [4812.52, -2810.988, 4846.603, -2820.323, 10],
+    onCourt: edge("walks", 451, 116, [48501, -27628, 48231, -28601]),
+    axis: [0.96454, -0.26392],
+    pavers: [],
+    patio: [[4834.235, -2819.448], [4835.103, -2819.686], [4836.381, -2815.017],
+      [4835.532, -2814.785]],
+    // Planting flanks the porch in the photo, higher on the right in the scan.
+    shrubs: [[4835.604, 2830.097, 3.72, 4.55],
+      [4834.577, 2832.864, 3.55, 5.72],
+      [4840.689, 2807.57, 2.41, 2.63]],
+  }],
+  // 89–91 Thorndike. The 2023 City view shows the turn of a brick
+  // path in the garden. Estimate its width and stop at the wing.
+  [5705, {
+    street: [8079.731, -2904.407, 8079.236, -2872.577, 9.4],
+    onCourt: edge("walks", 3673, 0, [79837, -28648, 81016, -28835]),
+    axis: [0.17296, 0.98493],
+    pavers: [[[8107.703, -2845.127], [8110.136, -2831.269], [8105.596, -2830.471],
+      [8105.767, -2829.496], [8103.827, -2829.156], [8103.078, -2833.42],
+      [8105.018, -2833.761], [8105.196, -2832.747], [8107.491, -2833.15],
+      [8105.457, -2844.732]]],
+  }],
   // 3–5 Tremont. The broad flight stops just short of the brick sidewalk.
   [5331, {
     street: [3333.491, -3176.023, 3308.475, -3153.732, 9.6],

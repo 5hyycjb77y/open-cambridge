@@ -230,8 +230,17 @@ export function paths(streets, lots, ground, walk, x, y, range, grass) {
           const tint = study.stoneTint;
           if (tint != null) paving.kind = -1;
           const stoneColor = tint == null ? concrete : new Color(tint);
-          for (const stone of study.stones ?? [])
-            paving.plane([stone.flat().map(v => v*10)], pathHeight, stoneColor, study.axis);
+          for (const stone of study.stones ?? []) {
+            if (stone === study.inlay?.pad) {
+              // Draw the checks instead of laying a second surface over the stone.
+              paving.kind = -1;
+              for (const [tone, tiles] of study.inlay.tiles) {
+                const color = new Color(tone);
+                for (const tile of tiles) paving.plane([tile.flat().map(v => v*10)], pathHeight, color, study.axis);
+              }
+              paving.kind = 1;
+            } else paving.plane([stone.flat().map(v => v*10)], pathHeight, stoneColor, study.axis);
+          }
         }
         if (study.gravel) {
           const { frame, stations, tint } = study.gravel;
