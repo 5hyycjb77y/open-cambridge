@@ -2702,8 +2702,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const houseDetail = keepFallback ? { ...walkDetail, keepFallback } : walkDetail;
   yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, houseDetail, appearances, distantSites, homes, solids);
   if (terrain.enabled && !state.plain) {
-    seats = houseSeats(byRow, b => appearances.has(b) && hasHouse(b, h), terrain,
-      b => buildingSite(b, terrain, streets), seats);
+    seats = houseSeats(byRow, (b, closeOnly) =>
+      appearances.has(b) && hasHouse(b, h) && (!closeOnly || hasOpenings(b, h)),
+      terrain, b => buildingSite(b, terrain, streets), seats);
   }
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
