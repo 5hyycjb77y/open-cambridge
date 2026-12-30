@@ -81,6 +81,8 @@ A window or door with `px` and `"snap": false` keeps the box as marked. Otherwis
 
 Mark `px` around the opening, or around the outside of the trim for `casing`. It works only on a wall the camera faces, and `at` must be right.
 
+Where a post or branch competes with a measured jamb, an individual straight `window` or `door` with `px` can set `"snap_limit_px": 5`. Choose a positive distance in pixels of that prepared photo. The edge search keeps each projected corner within that distance of its starting wall box across both passes. It can still move to a closer edge. Check the result against the image. Camera fitting, opening scores and the other checks are unchanged. If the same opening has `"snap": false`, the edge search skips it and the limit has no effect.
+
 For a single round or oval light use `"style": "round"`. Mark the enclosing box around the outside of the casing on the wall. Each dimension must exceed 1.04 ft to leave room for the casing and frame.
 
 For an eight-sided light with a flat top and sill, use `"style": "octagonal"`. Measure between opposite flats at the outside of the casing. Both dimensions must exceed 1.04 ft. The casing and frame take up .16 and .10 ft on each side.

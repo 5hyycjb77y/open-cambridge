@@ -54,6 +54,7 @@ WINDSOR_GARDEN = (6826, "392-10", "b9378f14ca4d")
 TREMONT_GREEN = (6924, "381-13", "45f85c698c6a")
 PEARL_GABLE = (3940, "704-32", "68c41bd3c662")
 SECKEL_CANOPY = (5406, "503-2", "334788d8b3e2")
+PLEASANT_OVAL = (4354, "682-4", "8550114c4d09")
 WINDSOR_OVALS = (5699, "459-14", "2c3968a029da")
 THORNDIKE_FANS = (5705, "465-28", "95efc0a19dd5")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
@@ -340,6 +341,16 @@ def fit_flight(vertices, landing, measured, lawn):
 # For each flight: steps, rails, feet, axis and stations along the rail,
 # then number of rises, landing, surveyed foot and displayed foot.
 GARDEN_FLIGHTS = {
+    PLEASANT_OVAL: [
+        # 88 Pleasant. The plainer stair turns down to the side lawn,
+        # below the grade set by the pictured front door.
+        ("yard flight", (), (), 1, -9.84, -12.33, 4, 2.69, .48, -.056),
+    ],
+    (4642, "623-26", "61eef7f9609d"): [
+        # 113 River. The drive meets the treads behind the wing as
+        # well as the side entrance beneath the projecting hood.
+        ("steps 1", ("rear slope",), ("rear foot",), 0, 22.373, 24.79, 4, 2.6, .48, -.081),
+    ],
     (5312, "507-6", "fdebd9964852"): [
         # Spring. The street is at 22.921 and the driveway falls to 20.367.
         ("porch steps", ("step handrail",), ("garden toe",), 1, -12.36, -15.559, 6, 1.59, -1.482, -2.554),
@@ -616,18 +627,30 @@ def iron_pier(key, name, v):
                 yield build.Manifold.extrude(loop, .08).rotate([90, 0, 90]).translate([face - .04, 0, 0])
 
 
-def paired_lights(key, name):
+def profiled_light(key, name):
+    if key == PLEASANT_OVAL:
+        return name == "front A door 1"
     return key in (WINDSOR_OVALS, THORNDIKE_FANS) and name in ("front A door 1", "front A door 2")
+
+
+def oval_outline(key, mid, head, pad=0):
+    if key == PLEASANT_OVAL:
+        # 88 Pleasant. Photo-0 around (873,720), allowing for
+        # the recess from the casing to the leaf.
+        mid, z, w, h = mid - .12, head - 2.30, .56, 1.49
+    else:
+        # Windsor. Photo-0, centers around (805,645) and (985,648).
+        z, w, h = head - 2.34, .54, 1.56
+    return build.outline([(mid + (w + pad) * np.cos(t), z + (h + pad) * np.sin(t))
+                          for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)])
 
 
 def glazed_leaf(key, a, b, bottom, top):
     """Door section in y and z. Each light sits inside its existing backing pane."""
     leaf = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
     mid = (a + b) / 2
-    if key == WINDSOR_OVALS:
-        # Photo-0, centers around (805,645) and (985,648).
-        return leaf - build.outline([(mid + .54 * np.cos(t), top - 2.34 + 1.56 * np.sin(t))
-                                     for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)])
+    if key in (WINDSOR_OVALS, PLEASANT_OVAL):
+        return leaf - oval_outline(key, mid, top)
     # 89 and 91 Thorndike have three narrow spokes over a level rail.
     # Four cuts keep the solid hub at the base of each fan.
     for i in range(4):
@@ -644,7 +667,7 @@ def rounded_lights(key, name, vertices, faces):
     william = key == WILLIAM_ENTRY and name == "front door"
     storm = ((key == PLEASANT_PLACE and name == "front entry surround door 1") or
              (key == PLEASANT_GARDEN and name == "entry door"))
-    if paired_lights(key, name):
+    if profiled_light(key, name):
         x, a, bottom = vertices.min(axis=0)
         back, b, top = vertices.max(axis=0)
         solid = build.Manifold.extrude(glazed_leaf(key, a, b, bottom, top), back - x)
@@ -1104,7 +1127,7 @@ def entrance_joinery(row, building_id, digest, name, v):
     red = key in (PLEASANT_WING, PLEASANT_WING_REPAIR) and name == "front door"
     gilmore = key == GILMORE_FRONT and name == "front door"
     garden = key == PLEASANT_GARDEN and name == "entry door"
-    if not (hamilton or tremont or brookline or norfolk or paired or red or gilmore or garden or paired_lights(key, name)):
+    if not (hamilton or tremont or brookline or norfolk or paired or red or gilmore or garden or profiled_light(key, name)):
         return
     face, left, foot = v.min(axis=0)
     _, right, head = v.max(axis=0)
@@ -1115,7 +1138,7 @@ def entrance_joinery(row, building_id, digest, name, v):
         mesh = solid.to_mesh()
         return color, mesh.vert_properties, mesh.tri_verts
 
-    if paired_lights(key, name):
+    if profiled_light(key, name):
         if key == THORNDIKE_FANS:
             # The kick plates stop below a pair of tall recessed fields.
             for y in (mid - .212 * width, mid + .212 * width):
@@ -1124,14 +1147,21 @@ def entrance_joinery(row, building_id, digest, name, v):
                     yield plate("#829ea3", .056, y, z, .31 * width, h - .108)
             yield plate("#997745", .041, mid, foot + .41, width - .18, .697)
         else:
-            # The pale Windsor doors have a narrow raised oval moulding.
-            def rim(pad):
-                return build.outline([(mid + (.54 + pad) * np.cos(t), head - 2.34 + (1.56 + pad) * np.sin(t))
-                                      for t in np.linspace(0, 2 * np.pi, 28, endpoint=False)])
-
-            band = build.Manifold.extrude(rim(.104) - rim(.012), .074)
+            outer = oval_outline(key, mid, head, .104)
+            inside = oval_outline(key, mid, head, .012)
+            band = build.Manifold.extrude(outer - inside, .074)
             mesh = band.rotate([90, 0, 90]).translate([face - .068, 0, 0]).to_mesh()
-            yield "#efeee6", mesh.vert_properties, mesh.tri_verts
+            color = "#402923" if key == PLEASANT_OVAL else "#efeee6"
+            yield color, mesh.vert_properties, mesh.tri_verts
+            if key == PLEASANT_OVAL:
+                for y in (mid - .22 * width, mid + .22 * width):
+                    yield plate("#512019", .027, y, foot + 1.56, .96, 1.66)
+                    yield plate("#783127", .052, y, foot + 1.56, .79, 1.47)
+                # The lock is to the right when seen from the street.
+                yield plate("#432820", .082, left + .17, foot + 3.31, .163, .62)
+                for z in (foot + 3.12, foot + 3.56):
+                    yield plate("#b28646", .18, left + .17, z, .128, .138)
+                return
         edge = left + .15 if name.endswith("2") else right - .15
         yield plate("#403733", .082, edge, foot + 3.07, .117, .49)
         yield plate("#b39461", .19, edge, foot + 3, .147, .143)
