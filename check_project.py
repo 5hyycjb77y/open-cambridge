@@ -33,6 +33,7 @@ def main():
     run(python, "evidence/check.py")
     run(python, "permits.py", "--check")
     run(python, "building-models/test_records.py")
+    run(python, "building-models/test_close_review.py")
     run(python, "layers/check.py")
     run(python, "docs/audit/bridge_profiles.py")
     run(python, "docs/audit/bridge_flights.py")

@@ -226,6 +226,12 @@ function distanceTo(b, x, y) {
   );
 }
 
+// Mirror the close-detail choice for the gate pass, which runs before
+// the building meshes. A recovering tile keeps its previous fallback.
+export function hasCloseDetail(b, x, y, range, previous) {
+  return distanceTo(b, x, y) < range && hasHouse(b, previous) && hasOpenings(b);
+}
+
 const palette = new Map();
 function paint(hex) {
   if (!palette.has(hex)) palette.set(hex, new T.Color(hex));
