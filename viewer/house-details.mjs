@@ -11,6 +11,7 @@ import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
 import { hubbardCourt } from "./homes/hubbard.mjs";
 import { sixthCourt, sixthVersion } from "./homes/sixth.mjs";
+import { amoryDrive, amoryYard, galleryCourt, latticeCourt } from "./homes/amory.mjs";
 import { pathHeight } from "./homes/grade.mjs";
 import { FACADE_SIZE } from "./facades.js";
 
@@ -116,6 +117,8 @@ const stairGrades = [
   [6860, "60f7bbebbdb5", [[8454.478, -1971.028, 1.567]], pathHeight],
   pearl,
   sixth,
+  [...amoryYard, pathHeight, true],
+  [...amoryDrive, .33, true],
   hubbard,
   decatur,
   howard,
@@ -281,6 +284,8 @@ const approaches = new Map([
   }],
   [2542, hubbardCourt],
   [5571, sixthCourt],
+  [782, latticeCourt],
+  [825, galleryCourt],
   // The end of drive 855 faces the flight under the short arm of
   // the porch. The dense planting stops short of the railing.
   [368, {
@@ -782,6 +787,9 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     // The open lattice, sill and treads at 33 Jay start below the survey
     // origin. Only posts and risers at the low court need foundation fill.
     if (row === 4844) seat.skirtLimit = -1.04;
+    // The diagonal lattice at 118 Amory is open down to the foot
+    // rail. Only the supports and foundation reach below the pavers.
+    if (row === 782) seat.skirtLimit = -.78;
     // The white basement frames at Seventh descend below the survey
     // origin. Extend only the footing and the two recessed stairs.
     if (row === 6736) seat.skirtLimit = -.71;
@@ -1011,6 +1019,26 @@ function sixthTrees(fit) {
   if (eave) eave.facade = [[-.500243, -.865885, 10.9, 19]];
 }
 
+// The yard estimates at 118 stand 3.36 ft from the stair rake,
+// 3.50 ft from the other rake and 3.67 ft from the gutter corner.
+// The broad rear crown also reaches the peak of the garden rake.
+// Only the smaller court crown clears the roof at the gutter.
+function amoryTrees(fit) {
+  const stair = fit(55399, 32309, -22204, "71,30,8,15,8,9,19,16,9,7,19,20,18,17,16,15,13");
+  if (stair) stair.facade = [[.478321, .878185, 3.29, 32]];
+  const rear = fit(55400, 32590, -21921, "98,30,8,19,24,25,30,15,8,33,27,20,18,17,16,15,13");
+  if (rear) rear.facade = [[-.478321, -.878185, 3.43, 32.6]];
+  const court = fit(55404, 32348, -21795, "49,18,5,16,16,15,10,16,16,12,13,20,18,17,16,15,13");
+  if (court) court.facade = [[.088885, -.996042, 3.58, 25]];
+}
+
+// At 123–125 the rear eave reaches 1.25 ft past the clapboards.
+// Keep the high crown visible over it in the City obliques.
+function galleryTree(fit) {
+  const tree = fit(55407, 30709, -20488, "137,38,11,27,39,40,21,25,47,44,23,20,11,12,13,12,9");
+  if (tree) tree.facade = [[.884492, -.466556, 7.27, 21]];
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -1034,7 +1062,9 @@ export function courtTree(inventory, yards, surveyed) {
   const withHubbard = fitCourt(inventory, withPrince, [hubbard], "hubbard", hubbardTree);
   const withPerry = fitCourt(inventory, withHubbard, [perry], "perry", perryTree);
   const withPearl = fitCourt(inventory, withPerry, [pearl], "pearl", pearlTrees);
-  const shape = fitCourt(inventory, withPearl, [sixth], "sixth", sixthTrees);
+  const withSixth = fitCourt(inventory, withPearl, [sixth], "sixth", sixthTrees);
+  const withYard = fitCourt(inventory, withSixth, [amoryYard], "amory-yard", amoryTrees);
+  const shape = fitCourt(inventory, withYard, [amoryDrive], "amory-drive", galleryTree);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
