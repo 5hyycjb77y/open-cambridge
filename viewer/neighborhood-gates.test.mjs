@@ -16,7 +16,20 @@ import { moulton } from "./shopfronts/moulton.mjs";
 import { kiosk } from "./shopfronts/kiosk.mjs";
 import { mansard } from "./neighborhood-east-mansard.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
-const studies = { ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+import { hamilton } from "./neighborhood-east-hamilton.mjs";
+const studies = { ...hamilton, ...mason, ...mansard, ...civic, ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("Only the four garden partitions meeting the Hamilton lean-tos replace their iron spans", () => {
+  const runs = gates.filter(g => g.row === 4579);
+  const split = gateOpenings(new Set([4579]), gates);
+  assert.deepEqual(runs.map(g => g.id), [3330, 5755, 5756, 14808]);
+  for (const { id, path } of runs) {
+    assert.deepEqual(split(id, "FENCE", path), id === 3330 ? [path.slice(0, 6)] : []);
+    assert.equal(split(id, "FENCE", path.with(-1, 0)), undefined);
+    assert.equal(split(id, "HEDGE", path), undefined);
+    assert.equal(gateOpenings(new Set([4554, 4591]), gates)?.(id, "FENCE", path), undefined);
+  }
+});
 
 test("The path at 4 Mason crosses the bend without widening either opening at 12", () => {
   const [{ id, path }] = gates.filter(g => g.row === 1169);

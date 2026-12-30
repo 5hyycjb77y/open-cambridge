@@ -6,6 +6,7 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { hamilton } from "./neighborhood-east-hamilton.mjs";
 import { brickworks } from "./neighborhood-east-brickworks.mjs";
 import { rindge } from "./neighborhood-east-rindge.mjs";
 import { place } from "./neighborhood-east-place.mjs";
@@ -88,6 +89,14 @@ const fits = new Map([
     "78,23,12,26,19,23,29,25,20,23,26,19,20,17,17,16,14", undefined, [16, 9, 19, 29, 25, 20, 23, 26]]],
   [53673, [4405, "15681,-57061,7.5", -53674, "",
     "75,32,8,17,16,16,12,17,17,14,11,0,13,20,19,18,0", undefined, [9, 16, 16, 12, 17, 17, 4, 3]]],
+  // Mildred Hamilton Place. One compact crown in the return between
+  // the doors at 4 and 6. Two larger ones overhang the end at 18.
+  [51012, [4579, "2682,-53182,3.8", -51013, "",
+    "38,17,4,10,9,12,12,9,9,12,11,20,18,17,16,15,13", undefined, [2, 2, 2, 5, 7, 5, 7, 2]]],
+  [51014, [4579, "2126,-52453,14.7", -51015, "",
+    "147,37,6,38,42,38,36,41,35,40,37,20,13,15,15,13,8", undefined, [26, 30, 38, 36, 41, 35, 40, 31]]],
+  [51015, [4579, "2776,-51881,24.3", -51016, "",
+    "243,57,18,43,62,53,41,51,53,65,25,19,19,20,18,15,13", undefined, [43, 62, 53, 41, 29, 31, 43, 25]]],
   // 4 Mason. Keep the low sprays out of the gable and away from
   // the taller brick wall across the rear yard.
   [47394, [1169, "-32055,-7428,17.5", -47395, "",
@@ -114,7 +123,7 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
   const b = buildings?.get(row);
   const study = mason[row] ?? brickworks[row] ?? rindge[row] ?? place[row] ?? pilgrim[row] ?? auburn[row] ?? fairmont[row] ?? franklin[row] ?? mansard[row] ??
-    carriage[row] ?? elm[row] ?? antrim[row];
+    carriage[row] ?? elm[row] ?? antrim[row] ?? hamilton[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study ||
       point.join() !== position || shape?.seed !== seed || shape.scientific !== species ||
       shape.row?.join() !== size || shape.near?.join() !== near) return shape;
