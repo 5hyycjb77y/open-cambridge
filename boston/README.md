@@ -29,10 +29,10 @@ Newell Boathouse, the river bridges and the Museum of Science have their own mod
 
 WHOOP's headquarters, the Citgo sign, BU's Center for Computing & Data Sciences, the Prudential Tower, the old John Hancock building and its beacon, the State House, the Custom House roof, Harvard Stadium, Baker Library, the BU West Campus towers, One Western Avenue, DoubleTree Suites and the former Genzyme plant, the Zakim Bridge and the Hatch Shell. Their details are simplified. Signs are redrawn from scratch and show where things are; they suggest no sponsorship.
 
-Finished after the scan, so placed from published descriptions:
+Several buildings changed after the laser scan.
 
-- **WHOOP**, One Kenmore Square: eight floors on the measured lot. The lettering's size and place are estimates.
-- **Citgo sign**: 60 feet square, moved in 2026 about 120 feet east and 30 feet higher. The new spot is worked out from those distances and the old sign's place in the scan.
+- **One Kenmore Square** has eight floors and a curved WHOOP wordmark above the corner of Commonwealth Avenue and Deerfield Street. Its stepped outline comes from the city model.
+- **The CITGO sign** has two 60-foot-square faces. Its position above 660 Beacon Street follows the former sign in Boston’s 2011 model and the [reported 2026 move](river-exteriors.md#kenmore-square) of about 120 feet east and 30 feet up.
 - **BU's Center for Computing & Data Sciences**: The stepped envelope follows the City's 2019 project model. Its west and south screens follow photographs of the completed building.
 - **Winthrop Center**, **South Station Tower** and **Raffles Boston**: plain glass blocks at their published heights.
 

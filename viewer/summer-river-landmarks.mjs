@@ -2,28 +2,6 @@
 // All locations, envelopes and axes come from those drawings. The details
 // below are visual approximations at river distance, not survey features.
 
-// The two sign faces are nearly edge-on from parts of the river. Close the
-// cabinet and catch the light along both rims and the supports below it.
-export function kenmoreFrame(k, x, y, nx, ny, base, roof) {
-  const p = (a, d, h) => [x - ny*a + nx*d, h, -y - nx*a - ny*d];
-  const steel = 0x656971;
-  for (const side of [-1,1]) {
-    const a = 30 * side;
-    const wall = [p(a,-2,base+2), p(a,2,base+2), p(a,2,base+62), p(a,-2,base+62)];
-    k.face(side===1 ? wall.reverse() : wall, steel);
-    for (const edge of [-2,2]) {
-      k.bar(p(a,edge,base+2),p(a,edge,base+62),1.1,0x9ba1a4);
-      k.bar(p(-30,edge,base+32+a),p(30,edge,base+32+a),1.1,steel);
-    }
-    const rail = side===1 ? roof : base+1;
-    k.bar(p(-29,0,rail),p(29,0,rail),1.8,steel);
-  }
-  k.face([p(-30,-2,base+62),p(-30,2,base+62),p(30,2,base+62),p(30,-2,base+62)],0xb4b7b9);
-  k.face([p(-30,-2,base+2),p(30,-2,base+2),p(30,2,base+2),p(-30,2,base+2)],0x525960);
-  for (let a=-28.5; a<28; a+=9.5)
-    k.bar(p(a+9.5,0,roof),p(a,0,base),.8,steel);
-}
-
 // Retain the authored horseshoe. At this range each pair of contrasting
 // planes represents several rows of seats. Shade the vaulted openings
 // directly on the outer wall to avoid a second mesh of interior structure.

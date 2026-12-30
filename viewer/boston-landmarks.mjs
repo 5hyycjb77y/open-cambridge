@@ -8,15 +8,16 @@ import { addBostonWest, westReplaced } from "./boston-west.mjs";
 import { computingCenter } from "./boston-cds.mjs";
 import { baker, stateHouse } from "./boston-classical.mjs";
 import { graphics } from "./summer-preview.mjs";
-import { kenmoreFrame, stadiumBay, stadiumField } from "./summer-river-landmarks.mjs";
+import { kenmore } from "./boston-kenmore.mjs";
+import { stadiumBay, stadiumField } from "./summer-river-landmarks.mjs";
 
 const BLUE = 0x6f93a8, STEEL = 0xa7abac, WHITE = 0xe9e6de, LIME = 0xc7bda9;
 
 // A point inside each measured roof that a drawing below replaces.
 export const REPLACED = [
   ...westReplaced,
-  [4100, -10450], [4150, -10440], [4180, -10440], [4210, -10440], // WHOOP's corner of Kenmore Square
-  [4354, -10410], [4385, -10400], [4420, -10390], // the building under the moved Citgo sign
+  [4100, -10450], [4150, -10440], [4180, -10440], // WHOOP's corner of Kenmore Square
+  [4354, -10410], [4385, -10400], [4420, -10390], // old and new portions of 660 Beacon
   [8028, -11180], // Prudential Tower
   [10520, -10200], // the old John Hancock building
   [2440, -10170], // BU's stacked tower, half built when the scan was flown
@@ -86,7 +87,7 @@ export function kit(b) {
 }
 
 // A flat sign from a canvas drawing. It keeps its own light after dark.
-function sign(name, width, height, paint, { ppf = 8, glow = 1 } = {}) {
+function sign(name, width, height, paint, { ppf = 8, glow = 1, segments = 1 } = {}) {
   let map = null;
   if (typeof document !== "undefined") {
     const canvas = document.createElement("canvas");
@@ -100,45 +101,19 @@ function sign(name, width, height, paint, { ppf = 8, glow = 1 } = {}) {
     map.anisotropy = 8;
   }
   const mat = hazy(new T.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.3, color: new T.Color(glow, glow, glow) }), "sign");
-  const mesh = new T.Mesh(new T.PlaneGeometry(width, height), mat);
+  const mesh = new T.Mesh(new T.PlaneGeometry(width, height, segments), mat);
   mesh.name = name;
   return mesh;
 }
 // Put a sign at x, y with its middle at height h, facing the compass direction (dx, dy).
 function hang(group, mesh, x, y, h, dx, dy) {
   mesh.position.set(x, h, -y);
-  mesh.rotation.y = Math.atan2(dx, -dy);
+  // A cloned sign can inherit a half-turn around the other two axes.
+  mesh.rotation.set(0, Math.atan2(dx, -dy), 0);
   group.add(mesh);
   return mesh;
 }
 
-function citgo(ctx) {
-  ctx.fillStyle = "#fbfaf6";
-  ctx.fillRect(0, 0, 60, 60);
-  // The folded triangle: one bright face and one dark.
-  ctx.fillStyle = "#e4232b";
-  ctx.beginPath();
-  ctx.moveTo(30, 4);
-  ctx.lineTo(52, 41);
-  ctx.lineTo(8, 41);
-  ctx.fill();
-  ctx.fillStyle = "#f36f2c";
-  ctx.beginPath();
-  ctx.moveTo(30, 4);
-  ctx.lineTo(30, 28);
-  ctx.lineTo(8, 41);
-  ctx.fill();
-  ctx.fillStyle = "#a81822";
-  ctx.beginPath();
-  ctx.moveTo(30, 28);
-  ctx.lineTo(52, 41);
-  ctx.lineTo(8, 41);
-  ctx.fill();
-  ctx.fillStyle = "#1c3f94";
-  ctx.font = "900 15px Arial, Helvetica, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("CITGO", 30, 56, 53);
-}
 const letters = (text, color, size, width, weight = 700) => (ctx) => {
   ctx.fillStyle = color;
   ctx.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
@@ -203,31 +178,7 @@ export function* landmarks({ walls, groundAt, detailed = graphics === "full" }) 
     tops.push([ring, c]);
   };
 
-  // Kenmore Square. WHOOP fills the new eight-floor corner of Commonwealth Avenue and Deerfield Street.
-  {
-    const g = groundAt(4150, -10440), corner = [4062, -10419, 4082, -10474, 4090, -10492, 4110, -10505, 4172, -10507, 4225, -10501, 4261, -10497, 4218, -10382, 4157, -10390, 4096, -10404];
-    block(corner, g - 6, g + 16, 0x33383b, { glass: true, bay: 16, floor: 22 });
-    block(corner, g + 16, g + 108, 0xb9a992, { bay: 11, floor: 13, roof: 0x77787a });
-    block(k.rect(4160, -10440, 90, 46, -0.05), g + 108, g + 122, 0x5d6265, { windows: false });
-    const name = () => sign("WHOOP", 62, 14, letters("WHOOP", "#ffffff", 13, 62, 900));
-    hang(group, name(), 4141, -10508.6, g + 101, 0, -1);
-    hang(group, name(), 4069, -10443, g + 101, -0.94, -0.34);
-    // The river side, where Cambridge can read it.
-    hang(group, sign("WHOOP", 54, 13, letters("WHOOP", "#ffffff", 12, 54, 900)), 4188, -10385.2, g + 100, -0.13, 0.99);
-    const next = [4337, -10361, 4375, -10465, 4439, -10441, 4401, -10338];
-    block(next, g - 6, g + 90, 0xa88d76, { bay: 10, roof: 0x77787a });
-    // The Citgo sign: 60 ft square on both faces. In 2026 it moved 120 ft east and 30 ft up.
-    const x = 4390, y = -10402, base = 150, nx = 0.951, ny = 0.309;
-    const board = sign("Citgo sign", 60, 60, citgo, { ppf: 10 });
-    for (const s of [1, -1]) hang(group, s===1 ? board : board.clone(), x + 2.2 * s * nx, y + 2.2 * s * ny, base + 32, s * nx, s * ny);
-    for (let i = -3; i <= 3; i++) {
-      const px = x - ny * i * 9.5, py = y + nx * i * 9.5;
-      k.bar([px, g + 88, -py], [px, base + 62, -py], 1.3, STEEL);
-      if (i < 3) k.bar([px, g + 90, -py], [px - ny * 9.5, base, -(py + nx * 9.5)], 0.8, STEEL);
-    }
-    if (detailed) kenmoreFrame(k, x, y, nx, ny, base, g + 90);
-    tops.push([k.rect(x, y, 10, 62, 0.314), base + 64]);
-  }
+  kenmore({ k, block, tops, group, sign, hang, detailed });
   yield;
 
   computingCenter({ k, block, tops, detailed });
