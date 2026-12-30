@@ -88,9 +88,9 @@ test("the photo links face the intended building from the mapped street", () => 
   assert.equal(houseStreetView(byRow.get(5565), { ...streets, perimeters: {} }), undefined);
 });
 
-test("only 510 Putnam has separate street heights for the porch and overhanging leaves", () => {
+test("the direct views on Putnam and Lincoln keep the low facades in frame in both camera modes", () => {
   const views = B.map(b => [b[4], houseStreetView(b, streets)]).filter(([, view]) => view?.length > 5);
-  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[3767, 17.2, 10]]);
+  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[1653, 14.35, 7.65], [3767, 17.2, 10]]);
   const house = B.find(b => b[4] === 3767);
   const walks = streets.walks.slice();
   walks[51] = [walks[51][0].with(22, 0)];
@@ -100,7 +100,7 @@ test("only 510 Putnam has separate street heights for the porch and overhanging 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3767, 3839, 3858, 3940, 4041, 4043, 4059, 4087, 4105, 4107, 4130, 4149, 4150,
+    [1653, 3658, 3767, 3839, 3858, 3940, 4041, 4043, 4059, 4087, 4105, 4107, 4130, 4149, 4150,
       4161, 4162, 4166, 4188, 4212, 4259, 4322, 4349, 4413, 4435, 4499,
       4544, 4560, 4578, 4593, 4594, 4617, 4636, 4657, 4659, 4661, 4679,
       4730, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4964, 4981, 5191,
