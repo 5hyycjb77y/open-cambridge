@@ -2,6 +2,21 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Charlestown Avenue, inside the raised bed at wall 1879. The
+  // 2021 high returns cluster toward the middle. Include the rise
+  // from terrain to soil when drawing the lower cover on either side.
+  [5866, {
+    trees: [],
+    shrubs: [
+      [11528.89, -2717.72, 7.52, 10.36], [11529.10, -2714.78, 4.52, 7.24],
+      [11527.44, -2720.27, 4.76, 7.65], [11538.20, -2705.66, 3.57, 5.47],
+      [11534.88, -2707.32, 3.44, 5.86], [11535.95, -2709.73, 3.76, 5.15],
+      [11532.39, -2711.89, 3.64, 4.80], [11524.08, -2722.52, 3.97, 5.43],
+      [11522.99, -2725.78, 2.91, 5.27], [11520.42, -2726.50, 4.15, 5.21],
+      [11518.17, -2731.68, 3.45, 5.46], [11515.05, -2731.47, 3.45, 4.97],
+      [11514.82, -2735.23, 2.88, 4.81], [11511.72, -2738.07, 3.41, 4.62],
+    ],
+  }],
   // Stanton entrance bed on retaining wall 4283. Include the rise to the illustrated curb.
   [7688, {
     trees: [],

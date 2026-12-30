@@ -36,6 +36,11 @@ SECTIONS = {
     5470: ([12504.502, -2993.7256, .5984, -.8012],
            {"trackside": (0, 2, 68, 15), "deck roof": (2, -23, 66, -2),
             "rear slope roof": (1, -34.5, 67.3, -26.3), "central brace": (31, 1.5, 38.5, 13.5)}),
+    5866: (json.loads((ROOT / "viewer/civic/prison-point-roof.json").read_text())["wall"],
+           {"front rim": (.2, -10.94, 8.4, -10.07), "rear lip": (1, -1.4, 21, -.84),
+            "drainage valley": (1, -3.75, 21, -2), "court": (8.2, -26, 23, -12.4),
+            "bed": (.5, -26, 6.8, -15), "lawn": (-18, -26, -1, -12.4),
+            "court head": (43.5, -71, 45.95, -61.8), "court foot": (51.4, -71, 55, -61.8)}),
     7688: (json.loads((ROOT / "viewer/civic/auburn-roof.json").read_text())["wall"],
            {"canopy roof": (-136, -80, -20, -68), "ward roof": (-122, -103, -25, -86),
             "upper roof": (-85, -119, 5, -110), "penthouse roof": (-95, -180, -17, -129),
@@ -281,6 +286,9 @@ def compare():
             for r, *holes in b[3]])
         nearby = footprint.buffer(30)
         bounds = nearby.bounds
+        if i == 5866:
+            # Include the path down from the far side of the entrance court.
+            bounds = footprint.buffer(74).bounds
         if i == 7683:
             # Walk to the north edge of the passage between parking
             # areas. As at the pool, keep the usual ground sample.
@@ -354,6 +362,9 @@ def compare():
             if i == 875:
                 from jefferson import check
                 check(s, t, z, cls, echo, footprint)
+            if i == 5866:
+                from prison_point import check
+                check(s, t, z, cls, echo, footprint, base)
             if i == 7688:
                 from auburn import check
                 check(s, t, z, roof, cls)

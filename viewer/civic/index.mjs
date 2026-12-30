@@ -76,6 +76,7 @@ import { waldenYard } from "./walden-yard.mjs";
 import { carhouse } from "./carhouse.mjs";
 import { oakYard } from "./oak-yard.mjs";
 import { towerA } from "./tower-a.mjs";
+import { prisonPoint } from "./prison-point.mjs";
 
 const schedule = {
   755: norfolkTrailer,
@@ -92,6 +93,7 @@ const schedule = {
   5470: towerA,
   5478: spring,
   5636: annex,
+  5866: prisonPoint,
   5885: oconnell,
   6069: marshPost,
   6089: baptist,
@@ -188,4 +190,5 @@ export { fifthRail } from "./shady/fifth-walk.mjs";
 export { fourthRails } from "./shady/fourth-walk.mjs";
 export { admissionRails } from "./shady/admissions-walk.mjs";
 export { sixthWall } from "./shady/sixth-court.mjs";
+export { prisonWall } from "./prison-point.mjs";
 export { courtWalls } from "./windsor-court.mjs";

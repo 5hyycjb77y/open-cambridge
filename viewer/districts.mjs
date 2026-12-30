@@ -213,6 +213,8 @@ export function stationWork(sites, id, kind, path) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind?.endsWith("WALL") && sites?.get(5866) === civic.studies[5866] && civic.prisonWall(id, kind, path))
+    return true;
   if (kind === "WALL" && civic.courtWalls.has(id) && sites?.get(17483) === civic.studies[17483]) {
     const wall = civic.courtWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
@@ -349,7 +351,7 @@ export function districtLayer({
   const gravel = ground && gravelLayer();
   const photographs = summerPreview && textured;
   const material = districtWall(field, mobile, photographs);
-  let painted = false;
+  let painted = false, screens;
   return {
     affected,
     terraces,
@@ -415,6 +417,13 @@ export function districtLayer({
           this.poolTime = pool.userData.clock;
         }
         pen.form = details.writer(f);
+        if (study.screenFinish && f.front) {
+          // Screen paths include their own continuous footing. The
+          // terrain pass must not add another skirt to the same faces.
+          screens ??= ornaments(group, true, material);
+          pen.screen = screens.writer(f, art.uv[0]);
+          f.screenWalls = streets?.perimeters?.walls;
+        }
         if (summerPreview && textured && study.photoDetails && ground && sky) study.photoDetails(f, group);
         pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false, finish) => {
@@ -493,6 +502,7 @@ export function districtLayer({
       this.lettering = yield* pens.finishSteps();
       yield;
       details.finish();
+      screens?.finish();
       yield;
       loose.finish();
       if (!painted) material.dispose();

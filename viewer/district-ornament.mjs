@@ -5,12 +5,15 @@ import earcut from "earcut";
 
 // Loose objects stand clear of the walls on sloping ground. An index tells
 // the terrain pass to leave out the foundation it adds below stonework.
-export function ornaments(group, loose = false) {
+// A freestanding screen can carry the same wall finish as the building.
+// Allocate its UVs only for that batch. Ordinary ornaments stay untextured.
+export function ornaments(group, loose = false, wallMaterial) {
+  const uv = wallMaterial && [];
   const positions = [],
     colors = [],
     owners = [];
   const tint = new T.Color();
-  function writer({ X, Y, u, v, row, base = 0 }) {
+  function writer({ X, Y, u, v, row, base = 0 }, finish) {
     return (path, z, hex, projection = "wall") => {
       // Offsets fold fabric, metal sills and dome facets into depth.
       // Roof caps instead have nonzero area in the horizontal projection.
@@ -26,6 +29,7 @@ export function ornaments(group, loose = false) {
         const depth = z + offset;
         positions.push(X + u * x + v * depth, y + base, -Y - v * x + u * depth);
         colors.push(tint.r, tint.g, tint.b);
+        if (uv) uv.push(...finish);
         if (i % 3 === 0) owners.push(row);
       }
     };
@@ -35,10 +39,11 @@ export function ornaments(group, loose = false) {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+    if (uv) g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
     g.computeVertexNormals();
     if (loose) g.setIndex(owners.flatMap((_, i) => [3 * i, 3 * i + 1, 3 * i + 2]));
-    const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
-    m.name = loose ? "District yard objects" : "District stonework and tracery";
+    const m = new T.Mesh(g, wallMaterial ?? new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
+    m.name = wallMaterial ? "District screens" : loose ? "District yard objects" : "District stonework and tracery";
     m.userData.rows = new Uint32Array(owners);
     m.castShadow = m.receiveShadow = true;
     group.add(m);
