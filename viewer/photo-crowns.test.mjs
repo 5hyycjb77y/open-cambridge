@@ -20,18 +20,18 @@ const raw = treeShapes(inventory, shapes);
 const survey = courtTree(inventory, yards, raw);
 const fitted = photoCrowns(inventory, yards, survey);
 const ids = [
-  68, 69, 754, 755, 797, 804, 805, 987, 1209, 1473, 3354,
-  3381, 3382, 3874, 3898, 4042, 4084, 4092, 4127, 4136, 4137, 4194,
-  4196, 4624, 4625, 4640, 4657, 5364, 5436, 6255, 7360, 7413, 8414,
-  8933, 11146, 11416, 12037, 12189, 14096, 15805, 16439, 18769, 19467, 37878,
-  44834, 44835, 50963, 51017, 51033, 51217, 51222, 51224, 51537, 51541, 51545,
-  51547, 51550, 51574, 51597, 51632, 51667, 52190, 52193, 52203, 52206, 52210,
-  52354, 52355, 52358, 52360, 52661, 52708, 52719, 52720, 52727, 52746, 52747,
-  52761, 52778, 52781, 52782, 52802, 52814, 52815, 52820, 52821, 52822, 52887,
-  53164, 53169, 53269, 53270, 53274, 53347, 53350, 53622, 53625, 53647, 53650,
-  53651, 53729, 54020, 54842, 54846, 55182, 55183, 55401, 55585, 55590, 55718,
-  55719, 55911, 55912, 55915, 55916, 55917, 56667, 56672, 56674, 56685, 56693,
-  57818, 58388, 58400,
+  68, 69, 754, 755, 797, 804, 805, 987, 1209, 1473, 3354, 3381,
+  3382, 3874, 3898, 4042, 4084, 4089, 4092, 4127, 4136, 4137, 4194, 4196,
+  4624, 4625, 4640, 4657, 4674, 5364, 5436, 6208, 6255, 7360, 7413, 8414,
+  8933, 11146, 11416, 12037, 12189, 14096, 15805, 16439, 18769, 19467, 37878, 44834,
+  44835, 50963, 51017, 51033, 51217, 51222, 51224, 51530, 51531, 51537, 51541, 51545,
+  51547, 51550, 51574, 51575, 51576, 51597, 51632, 51667, 52190, 52193, 52203, 52206,
+  52210, 52354, 52355, 52358, 52360, 52661, 52708, 52719, 52720, 52726, 52727, 52746,
+  52747, 52761, 52778, 52781, 52782, 52788, 52791, 52802, 52814, 52815, 52820, 52821,
+  52822, 52839, 52887, 53164, 53169, 53269, 53270, 53274, 53309, 53310, 53347, 53350,
+  53622, 53625, 53647, 53650, 53651, 53714, 53715, 53729, 54020, 54842, 54846, 55182,
+  55183, 55401, 55585, 55590, 55718, 55719, 55911, 55912, 55915, 55916, 55917, 56667,
+  56672, 56674, 56685, 56693, 57818, 58388, 58400,
 ];
 
 function point(i, level, shape) {
@@ -58,7 +58,7 @@ test("the photo fits keep the surveyed trees and skip changed records", () => {
   for (let i = 0; i < points.length; i++) {
     const before = survey(i), after = fitted(i);
     if (before?.facade) assert.deepEqual(after, before, "court tree " + i);
-    else if (after?.facade) added.push(i);
+    else if (after?.facade || after?.variant === "magazine") added.push(i);
   }
   assert.deepEqual(added, ids);
   for (const i of ids) {
@@ -68,8 +68,12 @@ test("the photo fits keep the surveyed trees and skip changed records", () => {
     if (i === 1209) {
       assert.equal(source.row[2], 14);
       assert.deepEqual(other, { ...source, row: source.row.with(2, 19), variant: "putnam" });
+    } else if (i === 4674) {
+      assert.equal(source.row[2], 6);
+      assert.deepEqual(other, { ...source, row: source.row.with(2, 14), variant: "magazine" });
+      assert.equal(facade, undefined);
     } else assert.deepEqual(source, other);
-    for (const [east, north, gap, height] of facade) {
+    for (const [east, north, gap, height] of facade ?? []) {
       assert.ok(Math.abs(Math.hypot(east, north) - 1) < .000001);
       assert.ok(gap > source.row[0] / 240 && height > 0);
     }
@@ -109,12 +113,12 @@ test("shared yard trees follow each house independently", () => {
 // their actual heights on the terrain. Index in five-foot cells.
 function houseFaces(terrain) {
   const rows = [
-    216, 1949, 3658, 3858, 3940, 4041, 4043, 4059, 4087, 4107, 4161,
-    4166, 4188, 4212, 4259, 4322, 4349, 4435, 4499, 4544, 4560, 4578,
-    4593, 4617, 4636, 4657, 4659, 4661, 4679, 4730, 4737, 4806, 4820,
-    4846, 4848, 4863, 4874, 4964, 4981, 5260, 5312, 5331, 5371, 5420,
-    5458, 5561, 5699, 5743, 5939, 6137, 6234, 6491, 6499, 6601, 6654,
-    6799, 6826, 6924, 8108, 8192,
+    216, 1949, 3658, 3858, 3940, 4039, 4041, 4043, 4059, 4060, 4087, 4107,
+    4161, 4166, 4188, 4212, 4259, 4322, 4349, 4354, 4435, 4499, 4544, 4560,
+    4578, 4593, 4617, 4636, 4642, 4657, 4659, 4661, 4679, 4682, 4730, 4737,
+    4806, 4820, 4846, 4848, 4863, 4874, 4958, 4964, 4981, 5260, 5312, 5331,
+    5371, 5420, 5458, 5561, 5699, 5743, 5939, 6137, 6234, 6491, 6499, 6601,
+    6654, 6799, 6826, 6924, 8108, 8192,
   ];
   const houses = new Map(rows.map(n => [n, [index.rows[n].id, , "BLDG", , n]]));
   const seats = houseSeats(houses, () => true, terrain, () => ({ bottom: 0 }));
@@ -231,5 +235,36 @@ test("the Putnam crown clears the porch and restores the street tree on a switch
       }
     }
     assert.ok(count > 0, "retain the upper canopy");
+  }
+});
+
+test("the Magazine sweetgum clears the sidewalk entrance without changing the street tree on return", () => {
+  const entry = index.rows[4039], saved = entry.file;
+  try {
+    entry.file = "replaced";
+    assert.deepEqual(photoCrowns(inventory, yards, survey)(4674), survey(4674));
+  } finally {
+    entry.file = saved;
+  }
+  const [x, y] = entry.origin;
+  // The illustrated entrance walk runs between -9.25 and -5.56 across the
+  // local house axis. Extend it over the public sidewalk to the curb.
+  for (const level of [0, 1, 2]) {
+    const before = draw([point(4674, level, survey)]);
+    const after = draw([point(4674, level, fitted)]);
+    assert.deepEqual(draw([point(4674, level, survey)]), before);
+    assert.deepEqual(draw([point(4674, level, fitted)]), after);
+    let sprays = 0;
+    const { pos } = after.leaves;
+    for (let j = 0; j < pos.length; j += 3) {
+      const u = pos[j] - x, v = -pos[j + 2] - y;
+      const along = -.626425 * u - .779481 * v;
+      const out = .779481 * u - .626425 * v;
+      if (along > -10.5 && along < -4.4 && out > 33 && out < 54) {
+        assert.ok(pos[j + 1] > 10, "low spray at the sidewalk");
+        sprays++;
+      }
+    }
+    assert.ok(sprays > 0);
   }
 });

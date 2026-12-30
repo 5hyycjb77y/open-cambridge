@@ -633,6 +633,9 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // Look along River Street past the parked truck and toward the porch.
+  ["4642.bin?v=4edf55c50015", [[976.987, -5097.112, 996.3, -5050.09, 17],
+    streets => streets.trees?.[4089]?.join() === "10177,-50584,11.7"]],
   // The view from the parcel centre puts the walker behind the
   // street pole. Frame all three doors from the Windsor Street line.
   ["5555.bin?v=9a624fbb3fcb", [[4774.163, -2949.628, 4741.387, -2939.503, 11.1],
@@ -1348,6 +1351,9 @@ function readDeltas(bytes, offset, target, stride) {
 // Absolute vertical component of the face normal on each slate skirt.
 // Exclude the cornice and dormers, particularly the arched ones on Inman.
 const mansards = new Map([
+  // Pleasant and Magazine. Only the steep skirts take slate courses.
+  ["4354.bin?v=d5ac115fff57", ["682-4", "#57515b", .10, .16]],
+  ["4682.bin?v=82cdb6d364e1", ["627-10", "#565761", .10, .22]],
   // The four lower slopes at 10-2 Ellery rise 7.15 to 8.27 per foot.
   // The cap keeps its sampled charcoal color.
   ["5644.bin?v=2d460972469f", ["453-11", "#434b5a", .11, .17]],

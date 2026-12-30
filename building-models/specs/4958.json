@@ -14,7 +14,7 @@
   "x_axis_deg": -127.48638765177843,
   "z0_navd88_ft": 9.055099999999971
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -44,11 +44,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "bdf094f52171a7a160aa3365bbff2b2b451974da",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "7080689f0c3c"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -67,6 +67,24 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -96,62 +114,98 @@
   },
   "parts_by_source": {
    "laser": 25,
-   "photo": 202,
-   "guess": 55
+   "photo": 269,
+   "guess": 80
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "outline does not match the photo"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    -0.7149251644389517,
-    2.1503878388643436,
-    -3.0482297853047737,
-    -61.3167172233838,
-    42.448468977643365,
-    5.217618719284783,
-    1123.7313451761634
+    0.4903231692025685,
+    -1.4083993003556452,
+    1.982630788211763,
+    -63.76778496672775,
+    43.85109527792399,
+    4.6708878878757645,
+    1188.1196914742318,
+    -0.0030311352886433045
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 3.9624678953234946,
-   "renamed": {}
+   "median_px": 3.891896829546065,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.543,
+    "outline_after": 0.592,
+    "wire_before": 0.602,
+    "wire_after": 0.594,
+    "matched_edges": 2056,
+    "edge_median_px": 4.0,
+    "mark_median_before": 3.96,
+    "mark_median_after": 3.89
+   }
+  },
+  "photo-1": {
+   "cam": [
+    1.2012321649026105,
+    -0.78136939274347,
+    1.0323465104430751,
+    -80.62706103585235,
+    -25.393081186572473,
+    5.499075569576296,
+    935.0367233854876
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.253784375594574,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.671,
+    "outline_after": 0.69,
+    "wire_before": 0.55,
+    "wire_after": 0.553
+   }
   }
  },
  "spec": {
   "title": "454 Green St",
   "notes": [
-   "Match: the number 454 is on the wall by the door. The shape also agrees: a three-story house with a corner bay on the left and a turret roof, which the laser shows as an eight-sided cone at that corner, 49 ft high. The camera was solved without the turret or the front right corner. It puts the turret eave at 36.4 ft (laser 36.6) and the front right corner within about 8 px of 1300 (the corner was then added to the final fit).",
-   "A second photo, stamped 08/01/2019, shows the street front and the right side. It was solved separately and agrees with the first to about half a foot. The right side windows, the porch and the right face of the bay come from it.",
+   "454 Green St. The gold 454 is visible between the entrance and the first window in the undated street photograph. The eight-sided corner bay and the shallow flared roof below its 49 ft turret match the scan. The right shoulder of the bay and the roof over the entry are visible from the opposite direction in 2019.",
+   "Two independent camera fits. Eight openings use the undated image. Three more, including the two on the angled bay, use the 1 August 2019 view. Both photographs show the dark door with its yellow and white inset panels, open spindle frieze, white gable edging and yellow bay panels.",
    "The City map draws the corner bay as three sides. Both photos show a regular eight-sided bay, and the model follows them. The turret was missing from the draft and is fitted to the laser.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/8953.jpg (SHA-256 626cbe0384c20a702a080236a13450db97417d55243eaba46960c0eb5a924a60, date unknown), corners missed by a median 4.0 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The rear wing is behind trees in the City views. The upper story on the right and the back openings are mostly estimates. The door glass, panels, number and spindle spacing use the photographs as a guide. The door sill is hidden by a vehicle. The two short ends of the base trim at the casing are inferred.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "Additional visual references checked 30 December 2026 at this footprint in the City of Cambridge GIS 2023 and 2024 comparison, Bluesky Geospatial and Esri ArcGIS Reality. The scenes help identify visible faces and materials. Dimensions in US survey feet use the scan and the photographs listed under sources. The oblique views are approximate. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "The photo check flags the outline, and the camera marks fit less tightly than on other rows, about 4 px of 1600. Tree branches cross almost every roof and wall edge in the photo, so few model edges have a clear edge to match. The drawn lines were checked by eye on both photos.",
-   "Trees hide much of the second and third floors in both photos. The size of some windows there was completed from the same column on another floor. The third floor windows on the right side are guesses, except one.",
-   "No photo shows the back. Its windows are guesses, and so is any window on the inner corner of the rear wing.",
-   "The porch steps are hidden by bushes and are guesses. The porch floor height was read from the door sill.",
-   "The turret eave may be about half a foot off center from the bay. The laser puts the peak slightly nearer the left side than the photo puts the bay."
+   "Tree branches cross both views. The projected roof edge is a weaker match in the undated photo. The last few inches of the low corner sash are partly hidden by bushes.",
+   "A hedge obscures the porch base. The scan descends from about 4.3 ft at the back of the porch to 2.13 ft between the columns and .89 ft at the garden path. The treads and recessed cheeks estimate the connection and the handrail is not resolved.",
+   "The tree canopy hides the rear wing, many third-floor windows, and parts of the turret. The back lights are estimates. The surveyed turret peak is slightly off the center of the bay as seen from Green Street."
   ],
   "colors": {
-   "wood": "#87484d",
-   "trim": "#e8e8e6",
-   "frame": "#f1f1ef",
-   "deck": "#e8c02f",
+   "wood": "#87454c",
+   "trim": "#f0ece6",
+   "frame": "#ebe7df",
+   "deck": "#dfba3a",
    "slate": "#8d8c90",
    "roof": "#8f8d88",
-   "stone": "#a7a39c",
-   "door": "#46282a",
+   "stone": "#8b7f7e",
+   "door": "#452432",
    "glass": "#4d5b66",
-   "brick": "#8d5a48"
+   "brick": "#8d5a48",
+   "gold": "#e0b447",
+   "ink": "#583536"
   },
   "blank": [],
   "photos": {
@@ -311,6 +365,136 @@
       853,
       -28.4,
       -15.0
+     ]
+    ]
+   },
+   "photo-1": {
+    "marks": [
+     [
+      689,
+      78,
+      -29.1,
+      -15.9,
+      36.4
+     ],
+     [
+      678,
+      108,
+      -28.22,
+      -14.92,
+      34.3
+     ],
+     [
+      676,
+      248,
+      -28.23,
+      -14.91,
+      26.1
+     ],
+     [
+      676,
+      412,
+      -28.3,
+      -14.91,
+      15.85
+     ],
+     [
+      526,
+      457,
+      -32.7,
+      -7.7,
+      12.6
+     ],
+     [
+      683,
+      462,
+      -32.7,
+      -16.0,
+      12.6
+     ],
+     [
+      540,
+      492,
+      -31.95,
+      -8.66,
+      10.5
+     ],
+     [
+      669,
+      493,
+      -31.95,
+      -15.1,
+      10.5
+     ],
+     [
+      341,
+      453,
+      -32.03,
+      4.707,
+      13.18
+     ],
+     [
+      438,
+      461,
+      -27.85,
+      0.415,
+      13.18
+     ],
+     [
+      346,
+      410,
+      -32.03,
+      4.707,
+      15.74
+     ],
+     [
+      440,
+      420,
+      -27.85,
+      0.415,
+      15.74
+     ]
+    ],
+    "edges": [
+     [
+      677,
+      117,
+      676,
+      446,
+      -28.2,
+      -15.0
+     ],
+     [
+      347,
+      329,
+      334,
+      560,
+      -32.03,
+      4.707
+     ],
+     [
+      440,
+      348,
+      431,
+      578,
+      -27.85,
+      0.415
+     ],
+     [
+      540,
+      502,
+      534,
+      569,
+      -31.95,
+      -8.7
+     ],
+     [
+      671,
+      499,
+      670,
+      546,
+      -31.95,
+      -15.1
      ]
     ]
    }
@@ -511,12 +695,12 @@
       [
        -1.74,
        -0.0,
-       8.61
+       8.6096
       ],
       [
        -1.2304,
        -1.2304,
-       31.094
+       31.093456
       ],
       [
        -0.0,
@@ -526,17 +710,17 @@
       [
        1.2304,
        -1.2304,
-       90.053
+       90.054224
       ],
       [
        1.74,
        -0.0,
-       91.99
+       91.9904
       ],
       [
        1.2304,
        1.2304,
-       69.506
+       69.506544
       ],
       [
        0.0,
@@ -546,7 +730,7 @@
       [
        -1.2304,
        1.2304,
-       10.547
+       10.545776
       ]
      ]
     },
@@ -3017,17 +3201,20 @@
     "from": "photo",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.55,
-     1.55,
-     5.9,
-     11.5
-    ],
     "turn": [
      -29.582,
      13.672,
      -45.0
-    ]
+    ],
+    "px": [
+     "photo-0",
+     644,
+     859,
+     742,
+     1036
+    ],
+    "snap_limit_px": 5,
+    "measure_turn": true
    },
    {
     "type": "window",
@@ -3035,17 +3222,20 @@
     "from": "photo",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.35,
-     1.35,
-     5.9,
-     11.5
-    ],
     "turn": [
      -29.582,
      2.428,
      -315.0
-    ]
+    ],
+    "px": [
+     "photo-1",
+     358,
+     475,
+     413,
+     579
+    ],
+    "snap_limit_px": 4,
+    "measure_turn": true
    },
    {
     "type": "window",
@@ -3053,17 +3243,20 @@
     "from": "photo",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     16.2,
-     21.5
-    ],
     "turn": [
      -29.582,
      13.672,
      -45.0
-    ]
+    ],
+    "px": [
+     "photo-0",
+     641,
+     598,
+     733,
+     750
+    ],
+    "snap_limit_px": 5,
+    "measure_turn": true
    },
    {
     "type": "window",
@@ -3071,17 +3264,20 @@
     "from": "photo",
     "wall": "front",
     "at": 0,
-    "box": [
-     -1.35,
-     1.35,
-     16.2,
-     21.5
-    ],
     "turn": [
      -29.582,
      2.428,
      -315.0
-    ]
+    ],
+    "px": [
+     "photo-1",
+     368,
+     321,
+     422,
+     413
+    ],
+    "snap_limit_px": 4,
+    "measure_turn": true
    },
    {
     "type": "window",
@@ -3327,11 +3523,12 @@
     "at": -28.1,
     "px": [
      "photo-0",
-     936,
-     898,
-     977,
-     1017
-    ]
+     926,
+     885,
+     986,
+     1028
+    ],
+    "snap_limit_px": 4
    },
    {
     "type": "window",
@@ -3339,12 +3536,14 @@
     "from": "photo",
     "wall": "front",
     "at": -28.1,
-    "box": [
-     -9.05,
-     -6.3,
-     16.0,
-     21.6
-    ]
+    "px": [
+     "photo-1",
+     521,
+     330,
+     580,
+     417
+    ],
+    "snap_limit_px": 4
    },
    {
     "type": "window",
@@ -3839,9 +4038,9 @@
     "name": "front water table",
     "from": "photo",
     "area": [
-     -28.25,
+     -28.222,
      -28.0,
-     -14.9,
+     -9.64,
      1.2
     ],
     "z": [
@@ -3962,64 +4161,16 @@
     "name": "porch floor",
     "from": "photo",
     "area": [
-     -32.3,
+     -30.34,
      -28.0,
      -15.5,
      -8.3
     ],
     "z": [
      "ground",
-     4.3
+     4.315
     ],
     "material": "stone"
-   },
-   {
-    "type": "block",
-    "name": "porch spindles front",
-    "from": "photo",
-    "area": [
-     -32.05,
-     -31.85,
-     -15.2,
-     -8.6
-    ],
-    "z": [
-     10.5,
-     11.75
-    ],
-    "material": "deck"
-   },
-   {
-    "type": "block",
-    "name": "porch spindles right",
-    "from": "photo",
-    "area": [
-     -32,
-     -28.1,
-     -15.3,
-     -15.1
-    ],
-    "z": [
-     10.5,
-     11.75
-    ],
-    "material": "deck"
-   },
-   {
-    "type": "block",
-    "name": "porch spindles left",
-    "from": "photo",
-    "area": [
-     -32,
-     -28.1,
-     -8.75,
-     -8.55
-    ],
-    "z": [
-     10.5,
-     11.75
-    ],
-    "material": "deck"
    },
    {
     "type": "column",
@@ -4028,18 +4179,18 @@
     "at": [
      [
       -31.95,
-      -8.7
+      -8.53
      ],
      [
       -31.95,
-      -15.1
+      -15.18
      ]
     ],
     "z": [
-     4.2,
-     11.8
+     4.17,
+     11.84
     ],
-    "d": 0.5,
+    "d": 0.387,
     "material": "trim"
    },
    {
@@ -4081,12 +4232,12 @@
     "wall": "front",
     "at": -28.1,
     "box": [
-     -13.6,
-     -10.5,
-     4.4,
-     10.7
+     -13.37,
+     -9.98,
+     4.35,
+     10.83
     ],
-    "glass_from": 0.55
+    "glass_from": 0.448
    },
    {
     "type": "block",
@@ -4106,67 +4257,1599 @@
    },
    {
     "type": "block",
-    "name": "porch step 2",
-    "from": "guess",
+    "name": "lemon panel 1",
     "area": [
-     -35.6,
-     -32.2,
-     -13.8,
-     -10.2
+     -27.995,
+     -27.87,
+     -12.831,
+     -10.518
+    ],
+    "z": [
+     4.77,
+     5.31
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 1 bead left",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -12.77
+    ],
+    "z": [
+     4.715,
+     5.345
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 1 bead right",
+    "area": [
+     -28.075,
+     -27.978,
+     -10.581,
+     -10.492
+    ],
+    "z": [
+     4.715,
+     5.345
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 1 bead low",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     4.715,
+     4.804
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 1 bead high",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     5.256,
+     5.345
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 2",
+    "area": [
+     -27.995,
+     -27.87,
+     -12.831,
+     -10.518
+    ],
+    "z": [
+     5.61,
+     6.15
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 2 bead left",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -12.77
+    ],
+    "z": [
+     5.555,
+     6.185
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 2 bead right",
+    "area": [
+     -28.075,
+     -27.978,
+     -10.581,
+     -10.492
+    ],
+    "z": [
+     5.555,
+     6.185
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 2 bead low",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     5.555,
+     5.644
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 2 bead high",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     6.096,
+     6.185
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 3",
+    "area": [
+     -27.995,
+     -27.87,
+     -12.831,
+     -10.518
+    ],
+    "z": [
+     6.45,
+     6.99
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 3 bead left",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -12.77
+    ],
+    "z": [
+     6.395,
+     7.025
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 3 bead right",
+    "area": [
+     -28.075,
+     -27.978,
+     -10.581,
+     -10.492
+    ],
+    "z": [
+     6.395,
+     7.025
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 3 bead low",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     6.395,
+     6.484
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 3 bead high",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     6.936,
+     7.025
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 4",
+    "area": [
+     -27.995,
+     -27.87,
+     -12.831,
+     -10.518
+    ],
+    "z": [
+     9.86,
+     10.4
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 4 bead left",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -12.77
+    ],
+    "z": [
+     9.805,
+     10.435
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 4 bead right",
+    "area": [
+     -28.075,
+     -27.978,
+     -10.581,
+     -10.492
+    ],
+    "z": [
+     9.805,
+     10.435
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 4 bead low",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     9.805,
+     9.894
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lemon panel 4 bead high",
+    "area": [
+     -28.075,
+     -27.978,
+     -12.859,
+     -10.492
+    ],
+    "z": [
+     10.346,
+     10.435
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper light left",
+    "area": [
+     -28.035,
+     -27.856,
+     -12.955,
+     -12.828
+    ],
+    "z": [
+     7.17,
+     9.73
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper light right",
+    "area": [
+     -28.035,
+     -27.856,
+     -10.516,
+     -10.389
+    ],
+    "z": [
+     7.17,
+     9.73
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper light low",
+    "area": [
+     -28.035,
+     -27.856,
+     -12.955,
+     -10.389
+    ],
+    "z": [
+     7.17,
+     7.297
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper light high",
+    "area": [
+     -28.035,
+     -27.856,
+     -12.955,
+     -10.389
+    ],
+    "z": [
+     9.603,
+     9.73
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "knob plate",
+    "area": [
+     -27.974,
+     -27.868,
+     -10.337,
+     -10.16
+    ],
+    "z": [
+     6.67,
+     7.59
+    ],
+    "material": "ink",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "knob",
+    "area": [
+     -28.1,
+     -27.933,
+     -10.327,
+     -10.17
+    ],
+    "z": [
+     7.01,
+     7.19
+    ],
+    "material": "gold",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east mould 0",
+    "area": [
+     -32.24,
+     -31.66,
+     -8.82,
+     -8.24
+    ],
+    "z": [
+     4.26,
+     5.45
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east mould 1",
+    "area": [
+     -32.298,
+     -31.602,
+     -8.878,
+     -8.182
+    ],
+    "z": [
+     5.42,
+     5.64
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east mould 2",
+    "area": [
+     -32.19,
+     -31.71,
+     -8.77,
+     -8.29
+    ],
+    "z": [
+     5.69,
+     5.86
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east mould 3",
+    "area": [
+     -32.197,
+     -31.703,
+     -8.777,
+     -8.283
+    ],
+    "z": [
+     9.65,
+     9.78
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east mould 4",
+    "area": [
+     -32.25,
+     -31.65,
+     -8.83,
+     -8.23
+    ],
+    "z": [
+     10.02,
+     10.3
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east mould 5",
+    "area": [
+     -32.275,
+     -31.625,
+     -8.855,
+     -8.205
+    ],
+    "z": [
+     10.28,
+     11.725
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east apron",
+    "area": [
+     -32.04,
+     -28.34,
+     -8.608,
+     -8.452
+    ],
+    "z": [
+     10.56,
+     10.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 0",
+    "area": [
+     -31.473,
+     -31.347,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 1",
+    "area": [
+     -31.016,
+     -30.89,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 2",
+    "area": [
+     -30.56,
+     -30.434,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 3",
+    "area": [
+     -30.103,
+     -29.977,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 4",
+    "area": [
+     -29.646,
+     -29.52,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 5",
+    "area": [
+     -29.19,
+     -29.064,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east spindle 6",
+    "area": [
+     -28.733,
+     -28.607,
+     -8.593,
+     -8.467
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch east console 0",
+    "area": [
+     -32.043,
+     -31.862,
+     -9.121,
+     -8.68
+    ],
+    "z": [
+     9.852,
+     10.06
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east console 1",
+    "area": [
+     -32.043,
+     -31.862,
+     -9.305,
+     -8.68
+    ],
+    "z": [
+     10.033,
+     10.241
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east console 2",
+    "area": [
+     -32.043,
+     -31.862,
+     -9.489,
+     -8.68
+    ],
+    "z": [
+     10.214,
+     10.422
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch east console 3",
+    "area": [
+     -32.043,
+     -31.862,
+     -9.673,
+     -8.68
+    ],
+    "z": [
+     10.395,
+     10.603
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west mould 0",
+    "area": [
+     -32.24,
+     -31.66,
+     -15.47,
+     -14.89
+    ],
+    "z": [
+     4.26,
+     5.45
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west mould 1",
+    "area": [
+     -32.298,
+     -31.602,
+     -15.528,
+     -14.832
+    ],
+    "z": [
+     5.42,
+     5.64
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west mould 2",
+    "area": [
+     -32.19,
+     -31.71,
+     -15.42,
+     -14.94
+    ],
+    "z": [
+     5.69,
+     5.86
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west mould 3",
+    "area": [
+     -32.197,
+     -31.703,
+     -15.427,
+     -14.933
+    ],
+    "z": [
+     9.65,
+     9.78
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west mould 4",
+    "area": [
+     -32.25,
+     -31.65,
+     -15.48,
+     -14.88
+    ],
+    "z": [
+     10.02,
+     10.3
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west mould 5",
+    "area": [
+     -32.275,
+     -31.625,
+     -15.505,
+     -14.855
+    ],
+    "z": [
+     10.28,
+     11.725
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west apron",
+    "area": [
+     -32.04,
+     -28.34,
+     -15.258,
+     -15.102
+    ],
+    "z": [
+     10.56,
+     10.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 0",
+    "area": [
+     -31.473,
+     -31.347,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 1",
+    "area": [
+     -31.016,
+     -30.89,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 2",
+    "area": [
+     -30.56,
+     -30.434,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 3",
+    "area": [
+     -30.103,
+     -29.977,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 4",
+    "area": [
+     -29.646,
+     -29.52,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 5",
+    "area": [
+     -29.19,
+     -29.064,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west spindle 6",
+    "area": [
+     -28.733,
+     -28.607,
+     -15.243,
+     -15.117
+    ],
+    "z": [
+     10.657,
+     11.81
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch west console 0",
+    "area": [
+     -32.043,
+     -31.862,
+     -15.03,
+     -14.589
+    ],
+    "z": [
+     9.852,
+     10.06
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west console 1",
+    "area": [
+     -32.043,
+     -31.862,
+     -15.03,
+     -14.405
+    ],
+    "z": [
+     10.033,
+     10.241
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west console 2",
+    "area": [
+     -32.043,
+     -31.862,
+     -15.03,
+     -14.221
+    ],
+    "z": [
+     10.214,
+     10.422
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch west console 3",
+    "area": [
+     -32.043,
+     -31.862,
+     -15.03,
+     -14.037
+    ],
+    "z": [
+     10.395,
+     10.603
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch spindle foot",
+    "area": [
+     -32.087,
+     -31.816,
+     -15.36,
+     -8.39
+    ],
+    "z": [
+     10.48,
+     10.662
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 1",
+    "area": [
+     -32.03,
+     -31.869,
+     -14.828,
+     -14.666
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 2",
+    "area": [
+     -32.03,
+     -31.869,
+     -14.386,
+     -14.225
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 3",
+    "area": [
+     -32.03,
+     -31.869,
+     -13.945,
+     -13.784
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 4",
+    "area": [
+     -32.03,
+     -31.869,
+     -13.504,
+     -13.343
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 5",
+    "area": [
+     -32.03,
+     -31.869,
+     -13.062,
+     -12.901
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 6",
+    "area": [
+     -32.03,
+     -31.869,
+     -12.621,
+     -12.46
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 7",
+    "area": [
+     -32.03,
+     -31.869,
+     -12.18,
+     -12.019
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 8",
+    "area": [
+     -32.03,
+     -31.869,
+     -11.738,
+     -11.577
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 9",
+    "area": [
+     -32.03,
+     -31.869,
+     -11.297,
+     -11.136
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 10",
+    "area": [
+     -32.03,
+     -31.869,
+     -10.856,
+     -10.695
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 11",
+    "area": [
+     -32.03,
+     -31.869,
+     -10.414,
+     -10.253
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 12",
+    "area": [
+     -32.03,
+     -31.869,
+     -9.973,
+     -9.812
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 13",
+    "area": [
+     -32.03,
+     -31.869,
+     -9.532,
+     -9.371
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch rod 14",
+    "area": [
+     -32.03,
+     -31.869,
+     -9.09,
+     -8.93
+    ],
+    "z": [
+     10.6,
+     11.82
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "gable rake east",
+    "area": [
+     -32.82,
+     -32.54,
+     -11.855,
+     -7.667
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.7,
+       7.0355
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "gable rake west",
+    "area": [
+     -32.82,
+     -32.54,
+     -16.066,
+     -11.834
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7,
+       23.6325
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pediment shelf",
+    "area": [
+     -32.84,
+     -32.61,
+     -16.03,
+     -7.64
+    ],
+    "z": [
+     12.392,
+     12.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 1 bar 0",
+    "area": [
+     -28.185,
+     -28.065,
+     -7.101,
+     -7.028
+    ],
+    "z": [
+     8.87,
+     9.24
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 1 bar 1",
+    "area": [
+     -28.192,
+     -28.065,
+     -7.349,
+     -7.032
+    ],
+    "z": [
+     8.847,
+     8.921
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 1 bar 2",
+    "area": [
+     -28.199,
+     -28.065,
+     -7.307,
+     -7.231
+    ],
+    "z": [
+     8.68,
+     9.229
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 2 bar 0",
+    "area": [
+     -28.185,
+     -28.065,
+     -7.789,
+     -7.511
+    ],
+    "z": [
+     9.16,
+     9.23
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 2 bar 1",
+    "area": [
+     -28.192,
+     -28.065,
+     -7.575,
+     -7.51
+    ],
+    "z": [
+     8.916,
+     9.216
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 2 bar 2",
+    "area": [
+     -28.199,
+     -28.065,
+     -7.78,
+     -7.51
+    ],
+    "z": [
+     8.904,
+     8.986
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 2 bar 3",
+    "area": [
+     -28.206,
+     -28.065,
+     -7.79,
+     -7.718
+    ],
+    "z": [
+     8.68,
+     8.942
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 2 bar 4",
+    "area": [
+     -28.213,
+     -28.065,
+     -7.789,
+     -7.522
+    ],
+    "z": [
+     8.68,
+     8.751
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 3 bar 0",
+    "area": [
+     -28.185,
+     -28.065,
+     -8.031,
+     -7.958
+    ],
+    "z": [
+     8.87,
+     9.24
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 3 bar 1",
+    "area": [
+     -28.192,
+     -28.065,
+     -8.279,
+     -7.962
+    ],
+    "z": [
+     8.847,
+     8.921
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "number 3 bar 2",
+    "area": [
+     -28.199,
+     -28.065,
+     -8.237,
+     -8.161
+    ],
+    "z": [
+     8.68,
+     9.229
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch cheek north",
+    "area": [
+     -32.35,
+     -30.27,
+     -9.62,
+     -8.22
     ],
     "z": [
      "ground",
-     1.6999999999999997
+     4.287
     ],
-    "material": "stone"
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch cheek south",
+    "area": [
+     -32.35,
+     -30.27,
+     -15.55,
+     -13.92
+    ],
+    "z": [
+     "ground",
+     4.287
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch step 1",
+    "area": [
+     -31.195,
+     -30.29,
+     -13.94,
+     -9.6
+    ],
+    "z": [
+     "ground",
+     3.71
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch step 2",
+    "area": [
+     -32.05,
+     -30.29,
+     -13.94,
+     -9.6
+    ],
+    "z": [
+     "ground",
+     3.105
+    ],
+    "material": "stone",
+    "from": "guess"
    },
    {
     "type": "block",
     "name": "porch step 3",
-    "from": "guess",
     "area": [
-     -34.75,
-     -32.2,
-     -13.8,
-     -10.2
+     -32.905,
+     -30.29,
+     -13.94,
+     -9.6
     ],
     "z": [
      "ground",
-     2.3499999999999996
+     2.5
     ],
-    "material": "stone"
+    "material": "stone",
+    "from": "guess"
    },
    {
     "type": "block",
     "name": "porch step 4",
-    "from": "guess",
     "area": [
-     -33.900000000000006,
-     -32.2,
-     -13.8,
-     -10.2
+     -33.76,
+     -30.29,
+     -13.94,
+     -9.6
     ],
     "z": [
      "ground",
-     3.0
+     1.895
     ],
-    "material": "stone"
+    "material": "stone",
+    "from": "guess"
    },
    {
     "type": "block",
     "name": "porch step 5",
-    "from": "guess",
     "area": [
-     -33.050000000000004,
-     -32.2,
-     -13.8,
-     -10.2
+     -34.615,
+     -30.29,
+     -13.94,
+     -9.6
     ],
     "z": [
      "ground",
-     3.65
+     1.29
     ],
-    "material": "stone"
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "short water table",
+    "area": [
+     -28.222,
+     -28.0,
+     -14.9,
+     -13.71
+    ],
+    "z": [
+     4.9,
+     5.3
+    ],
+    "material": "trim",
+    "from": "photo"
    }
   ],
   "fill": false,

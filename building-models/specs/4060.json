@@ -14,7 +14,7 @@
   "x_axis_deg": -128.40212126070438,
   "z0_navd88_ft": 11.794595833333423
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -70,11 +70,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "c338f8677f1105525eed8891ada6e06680cff7b8",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "7080689f0c3c"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -93,6 +93,18 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -101,9 +113,9 @@
    "returns": 864,
    "covered": 1.0,
    "median_ft": 0.07,
-   "bias_ft": 0.03,
-   "within_1ft": 0.956,
-   "over_3ft": 0.027,
+   "bias_ft": 0.04,
+   "within_1ft": 0.957,
+   "over_3ft": 0.025,
    "inset_ft": 2.5
   },
   "walk_today": {
@@ -116,39 +128,45 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 1041,
+   "model_sqft": 985,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 10,
-   "guess": 61,
-   "photo": 31
+   "laser": 11,
+   "photo": 48,
+   "guess": 112
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "0 openings off the wall, 2 an odd size"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.249152935375158,
-    -0.8590537975315073,
-    1.002993997872612,
-    -47.9530160168007,
-    -12.25553722473843,
-    8.986056179711882,
-    942.8885396717069
+    1.2465525993946904,
+    -0.8539249840212492,
+    1.0021699086578049,
+    -47.885824912182585,
+    -12.33328986606124,
+    8.846786174182839,
+    945.0442442501745
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 3.5125791341899677,
-   "renamed": {}
+   "median_px": 3.430205503775343,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.653,
+    "outline_after": 0.656,
+    "wire_before": 0.575,
+    "wire_after": 0.637
+   }
   }
  },
  "spec": {
@@ -156,22 +174,31 @@
   "notes": [
    "Match: the gable front, off-center ridge, 23 ft width and two and a half stories in the photo agree with the laser roof (eaves 21.8 and 21.9 ft, ridge 30.1 ft) and the lot's only sizable footprint. The front entry box and the wide front deck in the photo are both in the City footprint and deck outlines.",
    "Read from the photo: the six front windows, the entry with sidelights and door, front deck rail and steps, colors. The front wall was moved in to 1 ft behind the roof edge, as the photo shows.",
-   "The entry sidelights are under 1 ft wide, so the size check flags them. They really are that narrow in the photo.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6055.jpg (SHA-256 b4a356af9f1566a46ba8b756cff4f42e08de1b8eda7cc1cbba657baa1bcbfaac, date unknown), corners missed by a median 3.5 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The left light is a genuinely narrow four-light sidelight. The lower jamb and crossing rails of its companion are visible, but the right head and most of the glass are behind leaves. Its old pixel rectangle [1004,692,1041,938] is retained as an estimate in feet, separate from the eight measured boxes.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6055.jpg (SHA-256 b4a356af9f1566a46ba8b756cff4f42e08de1b8eda7cc1cbba657baa1bcbfaac, date unknown), corner error in the revised fit was 3.4 px at 1600 wide (median).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "Behind the shed the laser heights descend from 2.5 ft to 0.2 ft in two directions. The four exposed treads turn the corner together. Their nosings and the cut across the corner are estimates.",
+   "The second vent above the eave has four returns at 27.1 to 27.4 ft. Five points over the taller stack top out at 33.8 ft. That cluster is classified as vegetation. The stack and vent outlines are estimated from the roof view and these heights.",
+   "Additional visual references checked 30 December 2026 at this footprint in the City of Cambridge GIS 2023 and 2024 comparison, Bluesky Geospatial and Esri ArcGIS Reality. The scenes help identify visible faces and materials. Dimensions in US survey feet use the scan and the photographs listed under sources. The oblique views are approximate. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "The left, right and back walls are not visible (trees and neighbors). Every window on them is a guess.",
-   "A tree hides the right part of the front: the right eave end, the right sidelight's top and any small opening beside the entry could not be read.",
-   "The hood over the entry is mostly behind leaves. It is drawn as a flat slab at 12.6 ft; the photo hints at a low sloped roof.",
-   "A hedge hides the left end of the front deck and the bottom of the first-floor windows. The back steps are from City outlines with guessed heights. The photo has no printed date."
+   "The front hedge covers part of the iron rail and two sills. The hood, tread thickness and concealed door panels are estimates.",
+   "Both the 2023 and 2024 Cambridge City views show an open rear porch, a light at the top of the back gable, a sash below it, a light next to the steps and an orange bulkhead. Positions, divisions and remaining windows are estimated. The doorway under the canopy is inferred.",
+   "Two banks of dark roof panels and two roof lights are visible in 2024. Mounting heights, splits and curb details are illustrative. They do not date the original photo or the 2021 survey."
   ],
   "colors": {
-   "wood": "#a6acb6",
-   "trim": "#e2e4ea",
-   "frame": "#dcdee6",
-   "door": "#4a4c50",
-   "roof": "#8a8a90"
+   "wood": "#9da9b5",
+   "trim": "#eae9e5",
+   "frame": "#e1e0df",
+   "door": "#493e38",
+   "roof": "#827e79",
+   "deck": "#948779",
+   "brick": "#9a5842",
+   "iron": "#292d30",
+   "hatch": "#b95e40",
+   "panel": "#302f40",
+   "rack": "#535467",
+   "light": "#536c82"
   },
   "photos": {
    "photo-0": {
@@ -301,42 +328,27 @@
     "type": "mass",
     "name": "C",
     "area": [
-     [
-      6.5,
-      10.9
-     ],
-     [
-      20.2,
-      10.9
-     ],
-     [
-      20.2,
-      3.5
-     ],
-     [
-      6.5,
-      3.5
-     ]
+     8.5,
+     20.99,
+     5.68,
+     11.83
     ],
     "top": {
      "planes": [
       [
-       0.0,
-       0.195,
-       18.17
-      ],
-      [
-       0.0,
-       -0.195,
-       14.8
+       -0.0301,
+       -0.124,
+       14.4744
       ]
      ]
     },
-    "material": "wood",
+    "material": "trim",
     "roof": "roof",
-    "overhang": 0.8,
-    "note": "gable roof, mean miss 0.57 ft",
-    "from": "laser"
+    "overhang": 0.65,
+    "note": "83 class 6 points over the open porch, rms difference 0.14 ft",
+    "from": "laser",
+    "base": 11.4,
+    "thick": 0.37
    },
    {
     "type": "mass",
@@ -380,21 +392,6 @@
     "from": "laser"
    },
    {
-    "type": "steps",
-    "name": "steps 2",
-    "wall": "back",
-    "at": 24.9,
-    "z": 2.6,
-    "span": [
-     -11.2,
-     -5.8
-    ],
-    "count": 6,
-    "run": 0.96,
-    "back": 1.3000000000000007,
-    "from": "guess"
-   },
-   {
     "type": "mass",
     "name": "entry",
     "area": [
@@ -403,10 +400,10 @@
      -10.5,
      -3.3
     ],
-    "top": 12.6,
+    "top": 12.24,
     "material": "trim",
     "roof": "roof",
-    "overhang": 0.6,
+    "overhang": 0.67,
     "from": "photo"
    },
    {
@@ -438,7 +435,8 @@
     "count": 5,
     "run": 0.9,
     "back": 0.5,
-    "from": "photo"
+    "from": "photo",
+    "to": 0.31
    },
    {
     "type": "rail",
@@ -455,7 +453,8 @@
       2.7
      ]
     ],
-    "from": "photo"
+    "from": "photo",
+    "material": "iron"
    },
    {
     "type": "column",
@@ -470,13 +469,13 @@
       -3.3
      ]
     ],
-    "d": 0.4,
+    "d": 0.149,
     "square": true,
     "z": [
-     2.6,
-     5.7
+     2.62,
+     5.68
     ],
-    "material": "trim",
+    "material": "iron",
     "from": "photo"
    },
    {
@@ -597,7 +596,7 @@
     "name": "front entry window 2",
     "wall": "front",
     "at": -23.9,
-    "from": "photo",
+    "from": "guess",
     "style": "casement",
     "trim": "none",
     "grid": [
@@ -605,12 +604,11 @@
      4
     ],
     "both": true,
-    "px": [
-     "photo-0",
-     1004,
-     692,
-     1041,
-     938
+    "box": [
+     -9.7,
+     -8.92,
+     4.06,
+     9.88
     ]
    },
    {
@@ -625,7 +623,9 @@
      692,
      994,
      976
-    ]
+    ],
+    "trim": "none",
+    "glass_from": 0.32
    },
    {
     "type": "fill",
@@ -705,13 +705,12 @@
     "wall": "right",
     "at": -11.3,
     "centers": [
-     10.8,
-     18.2
+     11.36
     ],
-    "width": 3.2,
+    "width": 2.8,
     "z": [
-     4.2,
-     10.2
+     3.86,
+     9.32
     ],
     "grid": [
      3,
@@ -719,74 +718,1476 @@
     ]
    },
    {
-    "type": "fill",
-    "name": "back C 5",
+    "type": "block",
+    "name": "stone sill",
+    "area": [
+     -24.22,
+     -23.56,
+     -9.95,
+     -4.56
+    ],
+    "z": [
+     2.66,
+     2.95
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "inset surround left",
+    "area": [
+     -24.06,
+     -23.86,
+     -10.0,
+     -9.784
+    ],
+    "z": [
+     2.75,
+     10.17
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "inset surround right",
+    "area": [
+     -24.06,
+     -23.86,
+     -4.796,
+     -4.58
+    ],
+    "z": [
+     2.75,
+     10.17
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "inset surround low",
+    "area": [
+     -24.06,
+     -23.86,
+     -10.0,
+     -4.58
+    ],
+    "z": [
+     2.75,
+     2.966
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "inset surround high",
+    "area": [
+     -24.06,
+     -23.86,
+     -10.0,
+     -4.58
+    ],
+    "z": [
+     9.954,
+     10.17
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wide head",
+    "area": [
+     -24.06,
+     -23.78,
+     -10.51,
+     -3.32
+    ],
+    "z": [
+     10.15,
+     10.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornerboard 1",
+    "area": [
+     -23.96,
+     -23.7,
+     -10.31,
+     -10.05
+    ],
+    "z": [
+     2.69,
+     10.23
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornerboard 2",
+    "area": [
+     -23.96,
+     -23.7,
+     -3.81,
+     -3.55
+    ],
+    "z": [
+     2.69,
+     10.23
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap",
+    "area": [
+     -24.42,
+     -22.37,
+     -10.91,
+     -2.9
+    ],
+    "z": [
+     11.47,
+     11.68
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry drip",
+    "area": [
+     -24.52,
+     -22.34,
+     -11,
+     -2.82
+    ],
+    "z": [
+     11.65,
+     11.83
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front riser 1",
+    "area": [
+     -26.834,
+     -26.76,
+     -10.01,
+     -3.39
+    ],
+    "z": [
+     2.191,
+     2.613
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front riser 2",
+    "area": [
+     -27.734,
+     -27.66,
+     -10.01,
+     -3.39
+    ],
+    "z": [
+     1.713,
+     2.135
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front riser 3",
+    "area": [
+     -28.634,
+     -28.56,
+     -10.01,
+     -3.39
+    ],
+    "z": [
+     1.235,
+     1.657
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front riser 4",
+    "area": [
+     -29.534,
+     -29.46,
+     -10.01,
+     -3.39
+    ],
+    "z": [
+     0.757,
+     1.179
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "top iron 0",
+    "area": [
+     -26.749,
+     -26.611,
+     -9.939,
+     -9.801
+    ],
+    "z": [
+     2.52,
+     5.689
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "foot iron 0",
+    "area": [
+     -30.1,
+     -29.96,
+     -9.94,
+     -9.8
+    ],
+    "z": [
+     0.72,
+     3.951
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "iron handrail 0",
+    "area": [
+     -30.09,
+     -26.62,
+     -9.96,
+     -9.78
+    ],
+    "top": {
+     "planes": [
+      [
+       0.523,
+       0,
+       19.654
+      ]
+     ]
+    },
+    "thick": 0.16,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "top iron 1",
+    "area": [
+     -26.749,
+     -26.611,
+     -3.579,
+     -3.441
+    ],
+    "z": [
+     2.52,
+     5.689
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "foot iron 1",
+    "area": [
+     -30.1,
+     -29.96,
+     -3.58,
+     -3.44
+    ],
+    "z": [
+     0.72,
+     3.951
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "iron handrail 1",
+    "area": [
+     -30.09,
+     -26.62,
+     -3.6,
+     -3.42
+    ],
+    "top": {
+     "planes": [
+      [
+       0.523,
+       0,
+       19.654
+      ]
+     ]
+    },
+    "thick": 0.16,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     [
+      8.5,
+      5.75
+     ],
+     [
+      20.09,
+      5.75
+     ],
+     [
+      20.09,
+      5.08
+     ],
+     [
+      24.19,
+      5.08
+     ],
+     [
+      24.19,
+      11.26
+     ],
+     [
+      21.19,
+      11.26
+     ],
+     [
+      21.19,
+      11.65
+     ],
+     [
+      8.5,
+      11.65
+     ]
+    ],
+    "z": [
+     "ground",
+     2.64
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "shed posts",
+    "at": [
+     [
+      9.32,
+      11.42
+     ],
+     [
+      15.23,
+      11.42
+     ],
+     [
+      20.69,
+      11.42
+     ],
+     [
+      20.69,
+      6.21
+     ]
+    ],
+    "z": [
+     2.54,
+     11.52
+    ],
+    "d": 0.32,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "long return",
+    "line": [
+     [
+      9.21,
+      11.42,
+      2.64
+     ],
+     [
+      17.43,
+      11.42,
+      2.64
+     ]
+    ],
+    "h": 2.9,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "end post",
+    "area": [
+     17.285,
+     17.575,
+     11.275,
+     11.565
+    ],
+    "z": [
+     2.59,
+     5.76
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wrap tread 1",
+    "area": [
+     [
+      17.461,
+      11.115
+     ],
+     [
+      24.08,
+      11.115
+     ],
+     [
+      24.08,
+      5.154
+     ],
+     [
+      24.985,
+      5.154
+     ],
+     [
+      24.985,
+      11.646
+     ],
+     [
+      24.629,
+      11.946
+     ],
+     [
+      17.461,
+      11.946
+     ]
+    ],
+    "z": [
+     "ground",
+     2.15
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wrap tread 2",
+    "area": [
+     [
+      17.472,
+      11.115
+     ],
+     [
+      24.08,
+      11.115
+     ],
+     [
+      24.08,
+      5.165
+     ],
+     [
+      25.78,
+      5.165
+     ],
+     [
+      25.78,
+      12.042
+     ],
+     [
+      25.068,
+      12.642
+     ],
+     [
+      17.472,
+      12.642
+     ]
+    ],
+    "z": [
+     "ground",
+     1.66
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wrap tread 3",
+    "area": [
+     [
+      17.483,
+      11.115
+     ],
+     [
+      24.08,
+      11.115
+     ],
+     [
+      24.08,
+      5.176
+     ],
+     [
+      26.575,
+      5.176
+     ],
+     [
+      26.575,
+      12.438
+     ],
+     [
+      25.507,
+      13.338
+     ],
+     [
+      17.483,
+      13.338
+     ]
+    ],
+    "z": [
+     "ground",
+     1.17
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wrap tread 4",
+    "area": [
+     [
+      17.494,
+      11.115
+     ],
+     [
+      24.08,
+      11.115
+     ],
+     [
+      24.08,
+      5.187
+     ],
+     [
+      27.37,
+      5.187
+     ],
+     [
+      27.37,
+      12.834
+     ],
+     [
+      25.946,
+      14.034
+     ],
+     [
+      17.494,
+      14.034
+     ]
+    ],
+    "z": [
+     "ground",
+     0.68
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bulkhead",
+    "area": [
+     24.04,
+     29.24,
+     -10.64,
+     -6.3
+    ],
+    "z": [
+     "ground",
+     3.15
+    ],
+    "material": "hatch",
+    "top": {
+     "planes": [
+      [
+       -0.398,
+       0,
+       12.24
+      ]
+     ]
+    },
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "hatch seam",
+    "area": [
+     24.0,
+     29.22,
+     -8.53,
+     -8.45
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.398,
+       0,
+       12.29
+      ]
+     ]
+    },
+    "material": "iron",
+    "thick": 0.105,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "high rear light",
     "wall": "back",
-    "at": 20.2,
-    "centers": [
-     7.5
+    "at": 24.1,
+    "box": [
+     -5.925,
+     -0.635,
+     20.28,
+     23.03
     ],
-    "width": 3.1,
-    "z": [
-     4.2,
-     10.2
+    "panes": [
+     0.22,
+     0.56,
+     0.22
     ],
-    "grid": [
-     3,
-     3
-    ]
+    "style": "casement",
+    "from": "guess"
    },
    {
-    "type": "fill",
-    "name": "left C 6",
+    "type": "window",
+    "name": "rear center",
+    "wall": "back",
+    "at": 24.1,
+    "box": [
+     -4.97,
+     -2.11,
+     12.25,
+     17.04
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "beside the steps",
+    "wall": "back",
+    "at": 24.1,
+    "box": [
+     0.635,
+     3.305,
+     4.12,
+     9.48
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "over porch",
     "wall": "left",
-    "at": 10.9,
-    "centers": [
-     14.5
+    "at": 5.9,
+    "box": [
+     14.22,
+     16.8,
+     14.29,
+     18.29
     ],
-    "width": 3.1,
-    "z": [
-     4.2,
-     10.2
-    ],
-    "grid": [
-     3,
-     3
-    ]
+    "from": "guess"
    },
    {
-    "type": "fill",
-    "name": "back D 7",
+    "type": "window",
+    "name": "porch return",
     "wall": "back",
-    "at": 24.1,
-    "centers": [
-     -7.0,
-     0.4
+    "at": 8.9,
+    "box": [
+     7.11,
+     10.15,
+     14.61,
+     19.26
     ],
-    "width": 3.2,
-    "z": [
-     4.2,
-     10.2
-    ],
-    "grid": [
-     3,
-     3
-    ]
+    "from": "guess"
    },
    {
-    "type": "fill",
-    "name": "back D 8",
-    "wall": "back",
-    "at": 24.1,
-    "centers": [
-     -7.0,
-     0.4
+    "type": "door",
+    "name": "under the shed",
+    "wall": "left",
+    "at": 5.9,
+    "box": [
+     16.07,
+     19.07,
+     2.69,
+     9.44
     ],
-    "width": 3.4,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "passage light",
+    "wall": "right",
+    "at": -11.3,
+    "box": [
+     16.09,
+     18.69,
+     5.52,
+     8.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper passage",
+    "wall": "right",
+    "at": -11.3,
+    "box": [
+     9.97,
+     12.75,
+     13.36,
+     18.34
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "red flue",
+    "area": [
+     -7.424,
+     -6.31,
+     3.39,
+     5.15
+    ],
     "z": [
-     14.3,
-     19.8
-    ]
+     25.0,
+     33.72
+    ],
+    "material": "brick",
+    "cap": {
+     "out": 0.108,
+     "h": 0.24
+    },
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "vent",
+    "at": [
+     [
+      -6.42,
+      10.52
+     ]
+    ],
+    "d": 1.41,
+    "z": [
+     22.61,
+     27.05
+    ],
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "vent hat",
+    "at": [
+     [
+      -6.42,
+      10.52
+     ]
+    ],
+    "d": 2.29,
+    "z": [
+     26.96,
+     27.35
+    ],
+    "material": "rack",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 1 panel 1 edge",
+    "area": [
+     -21.924,
+     -18.709,
+     3.06,
+     7.47
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 1 panel 1",
+    "area": [
+     -21.86,
+     -18.773,
+     3.133,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 1 panel 2 edge",
+    "area": [
+     -18.636,
+     -15.421,
+     3.06,
+     7.47
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 1 panel 2",
+    "area": [
+     -18.572,
+     -15.485,
+     3.133,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 1 panel 4 edge",
+    "area": [
+     -12.062,
+     -8.846,
+     3.06,
+     7.47
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 1 panel 4",
+    "area": [
+     -11.998,
+     -8.91,
+     3.133,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 1 edge",
+    "area": [
+     -21.924,
+     -18.709,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 1",
+    "area": [
+     -21.86,
+     -18.773,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 2 edge",
+    "area": [
+     -18.636,
+     -15.421,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 2",
+    "area": [
+     -18.572,
+     -15.485,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 3 edge",
+    "area": [
+     -15.349,
+     -12.133,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 3",
+    "area": [
+     -15.285,
+     -12.197,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 4 edge",
+    "area": [
+     -12.062,
+     -8.846,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 1 run 2 panel 4",
+    "area": [
+     -11.998,
+     -8.91,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 1 panel 1 edge",
+    "area": [
+     -4.794,
+     -1.476,
+     3.06,
+     7.47
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 1 panel 1",
+    "area": [
+     -4.73,
+     -1.54,
+     3.133,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 1 panel 2 edge",
+    "area": [
+     -1.404,
+     1.914,
+     3.06,
+     7.47
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 1 panel 2",
+    "area": [
+     -1.34,
+     1.85,
+     3.133,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 1 edge",
+    "area": [
+     -4.794,
+     -1.476,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 1",
+    "area": [
+     -4.73,
+     -1.54,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 2 edge",
+    "area": [
+     -1.404,
+     1.914,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 2",
+    "area": [
+     -1.34,
+     1.85,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 3 edge",
+    "area": [
+     1.986,
+     5.304,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 3",
+    "area": [
+     2.05,
+     5.24,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 4 edge",
+    "area": [
+     5.376,
+     8.694,
+     7.54,
+     11.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.561
+      ]
+     ]
+    },
+    "material": "rack",
+    "thick": 0.154,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "array 2 run 2 panel 4",
+    "area": [
+     5.44,
+     8.63,
+     7.613,
+     11.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.604
+      ]
+     ]
+    },
+    "material": "panel",
+    "thick": 0.075,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "roof light curb 0",
+    "area": [
+     -15.3,
+     -12.08,
+     3.2,
+     7.31
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.71
+      ]
+     ]
+    },
+    "material": "trim",
+    "thick": 0.307,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "roof light glazing 0",
+    "area": [
+     -15.05,
+     -12.33,
+     3.45,
+     7.06
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.769
+      ]
+     ]
+    },
+    "material": "light",
+    "thick": 0.118,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "roof light curb 1",
+    "area": [
+     2.51,
+     6.38,
+     3.28,
+     6.73
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.71
+      ]
+     ]
+    },
+    "material": "trim",
+    "thick": 0.307,
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "roof light glazing 1",
+    "area": [
+     2.76,
+     6.13,
+     3.53,
+     6.48
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.656,
+       30.769
+      ]
+     ]
+    },
+    "material": "light",
+    "thick": 0.118,
+    "from": "guess"
    }
   ],
   "fill": false,

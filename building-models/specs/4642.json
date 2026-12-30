@@ -14,7 +14,7 @@
   "x_axis_deg": 113.46748402205726,
   "z0_navd88_ft": 16.896291666666592
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -37,11 +37,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "c338f8677f1105525eed8891ada6e06680cff7b8",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "7080689f0c3c"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -60,6 +60,24 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -67,10 +85,10 @@
   "model": {
    "returns": 863,
    "covered": 1.0,
-   "median_ft": 0.13,
-   "bias_ft": 0.07,
-   "within_1ft": 0.928,
-   "over_3ft": 0.037,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.983,
+   "over_3ft": 0.013,
    "inset_ft": 2.5
   },
   "walk_today": {
@@ -88,34 +106,40 @@
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 18,
-   "guess": 46,
-   "photo": 73
+   "laser": 19,
+   "guess": 97,
+   "photo": 126
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "outline does not match the photo"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    1.2943829785671617,
-    -0.3615835255209979,
-    0.4392376525317029,
-    -25.532415798759327,
-    -39.368118291057286,
-    5.558801307171044,
-    1385.1603457526276
+    1.294428362331166,
+    -0.361608222631183,
+    0.43922541026568146,
+    -25.53401660411411,
+    -39.37104240380803,
+    5.559717734544585,
+    1385.2591483470212
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 3.7797482191389964,
-   "renamed": {}
+   "median_px": 3.7660687663814465,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.588,
+    "outline_after": 0.588,
+    "wire_before": 0.542,
+    "wire_after": 0.542
+   }
   }
  },
  "spec": {
@@ -123,22 +147,33 @@
   "notes": [
    "The number 113 on the corner board matches the record address. The full-width columned front porch, the gabled side with its flat cornice, and the narrower rear wing in the photo match the footprint and the laser heights.",
    "The street front is at the left of the photo and the right side faces the camera. Roofs, porch roof and wall lines are from the 2021 laser scan. The right side, the side door, the porch columns and the front windows are read from the photo.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9780.jpg (SHA-256 a9b23f2941233a645a0238f55178889a16faedea231eb8c43d6cea1cc0dca1df, date unknown), corners missed by a median 3.8 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9780.jpg (SHA-256 a9b23f2941233a645a0238f55178889a16faedea231eb8c43d6cea1cc0dca1df, date unknown), corner error in the revised fit was 3.8 px at 1600 wide (median).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The Cambridge Historical Commission report on the Ricker House, June 1987, pp. 2 and 7 shows four columns, four upper windows facing River Street, two dormers and the opposite gable. The newer street photo confirms the columns and tall openings. I have not restored the historical glazing pattern where it is not clear today. https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/landmark_reports/lm_river_st_113.pdf#page=7",
+   "The four roof lights and the seam on the back wing are visible in the 2024 Cambridge view. Light dimensions are estimated. The valley planes run into the main roof past the ends of the earlier short block. The two more distant white openings toward the back on the drive now have their own measurements.",
+   "A near-level band of 23 ft returns extends out over the portico to x = \u221218.42, beyond the steep slope. I have shown the long projecting cornice there. Its lower moldings are estimated.",
+   "Additional visual references checked 30 December 2026 at this footprint in the City of Cambridge GIS 2023 and 2024 comparison, Bluesky Geospatial and Esri ArcGIS Reality. The scenes help identify visible faces and materials. Dimensions in US survey feet use the scan and the photographs listed under sources. The oblique views are approximate. https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035"
   ],
   "unresolved": [
-   "No photo shows the left side or the rear. Windows there are guesses, and so are the rear steps.",
-   "Leaves hide the front dormers and most of the upper front wall, so the dormer faces are plain and the upper front windows are read only from bits of trim. The third upper front window is a guess.",
-   "The photo is steep along the front, so the positions of the far porch columns and the far front window are good to about 2 ft.",
-   "The photo check says the outline does not match. Leaves cover almost the whole roof edge in the photo, so there is little outline to match. The porch roof corner, both wall corners, the wing eave and all five side windows line up.",
-   "The top of the pediment window and the outer posts of the side stair are hidden by leaves."
+   "The roof outline has only marginal support in the street photo because the canopy covers most of it. Check the porch corners, pilasters and seven measured side lights. The heights come from the laser.",
+   "The far columns, hidden bays, attic light and dormer casings are estimated using the older image and the measured roof. The back and far side windows, rear step count, corner profiles, low door panels and roof curb details are approximate.",
+   "The head of the door, projecting canopy, brackets, lantern and posts are visible. A bush hides the lower door and part of its rails. The door is shown as a solid dark six-panel leaf.",
+   "The back opening is inferred from a mapped stair against the wing. Laser returns step down from 2.56 feet at the landing through 1.94, 1.44 and 0.95 to the 0.48 foot drive. The outer rails, trim and shape of this door are estimates."
   ],
   "colors": {
-   "wood": "#7690ac",
-   "trim": "#e8e8e2",
-   "frame": "#2b2d33",
-   "door": "#2e3136",
-   "deck": "#8d8478"
+   "wood": "#6583a2",
+   "trim": "#ebe8dc",
+   "frame": "#292a2b",
+   "door": "#252629",
+   "deck": "#937455",
+   "roof": "#5a5754",
+   "iron": "#3a3833",
+   "lamp": "#c4b584",
+   "brass": "#a1834f",
+   "stone": "#675c51",
+   "panel": "#232621",
+   "skylight": "#434b58",
+   "zinc": "#c2c1bb"
   },
   "paint": [
    {
@@ -266,21 +301,21 @@
     "top": {
      "planes": [
       [
-       0.798,
-       0.0,
-       36.98
+       0.786,
+       -0.015,
+       36.623
       ],
       [
-       -0.798,
-       0.0,
-       27.57
+       -0.8,
+       -0.021,
+       27.365
       ]
      ]
     },
     "material": "wood",
     "roof": "roof",
     "overhang": 1.25,
-    "note": "gable roof, mean miss 0.94 ft",
+    "note": "Revised gable planes from 182 and 120 measured points.",
     "from": "laser"
    },
    {
@@ -351,16 +386,17 @@
      -13.0,
      -8.5
     ],
-    "count": 3,
-    "run": 1.15,
-    "back": 1.3000000000000007,
-    "from": "guess"
+    "count": 4,
+    "run": 0.865,
+    "back": 0.05,
+    "from": "guess",
+    "to": 0.48
    },
    {
     "type": "mass",
     "name": "wing",
     "area": [
-     5.6,
+     6.49,
      21.4,
      -13.6,
      13.6
@@ -368,14 +404,14 @@
     "top": {
      "planes": [
       [
-       0,
-       0.777,
-       32.17
+       -0.001,
+       0.8,
+       32.261
       ],
       [
-       0,
-       -0.4,
-       32.75
+       0.008,
+       -0.326,
+       32.09
       ]
      ]
     },
@@ -393,23 +429,23 @@
     "type": "mass",
     "name": "ridge link",
     "area": [
-     -5.5,
-     6.2,
-     -5,
-     5
+     -5.51,
+     6.78,
+     -14.6,
+     13.1
     ],
-    "base": 27,
+    "base": 20.1,
     "top": {
      "planes": [
       [
-       0,
-       0.777,
-       32.17
+       -0.001,
+       0.8,
+       32.261
       ],
       [
-       0,
-       -0.755,
-       32.0
+       0.03,
+       -0.793,
+       31.916
       ]
      ]
     },
@@ -558,10 +594,10 @@
     "wall": "front",
     "at": -16.4,
     "box": [
-     -12.6,
-     -8.5,
-     14.9,
-     20.8
+     -12.705,
+     -9.215,
+     15.26,
+     20.61
     ],
     "from": "photo"
    },
@@ -571,10 +607,10 @@
     "wall": "front",
     "at": -16.4,
     "box": [
-     -3.9,
-     0.1,
-     14.9,
-     20.8
+     -4.565,
+     -1.075,
+     15.26,
+     20.61
     ],
     "from": "photo"
    },
@@ -584,10 +620,10 @@
     "wall": "front",
     "at": -16.4,
     "box": [
-     8.5,
-     12.6,
-     14.9,
-     20.8
+     1.455,
+     4.945,
+     15.26,
+     20.61
     ],
     "from": "guess",
     "grid": [
@@ -602,10 +638,10 @@
     "wall": "front",
     "at": -16.4,
     "box": [
-     -12.0,
-     -8.1,
-     3.0,
-     11.0
+     -12.8,
+     -9.12,
+     3.01,
+     10.61
     ],
     "from": "photo"
    },
@@ -615,10 +651,10 @@
     "wall": "front",
     "at": -16.4,
     "box": [
-     -3.6,
-     0.2,
-     3.0,
-     11.0
+     -4.66,
+     -0.98,
+     3.01,
+     10.61
     ],
     "from": "photo"
    },
@@ -628,12 +664,12 @@
     "wall": "front",
     "at": -16.4,
     "box": [
-     8.6,
-     12.4,
-     3.0,
-     11.0
+     1.36,
+     5.04,
+     3.01,
+     10.61
     ],
-    "from": "photo"
+    "from": "guess"
    },
    {
     "type": "window",
@@ -659,20 +695,32 @@
      14.2,
      19.3
     ],
-    "from": "photo"
+    "from": "photo",
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
    },
    {
     "type": "window",
     "name": "wing upper window 2",
     "wall": "right",
     "at": -13.6,
-    "box": [
-     13.0,
-     17.0,
-     14.2,
-     19.3
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1450,
+     476,
+     1538,
+     640
     ],
-    "from": "photo"
+    "snap_limit_px": 6,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -685,20 +733,32 @@
      5.1,
      11.0
     ],
-    "from": "photo"
+    "from": "photo",
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
    },
    {
     "type": "window",
     "name": "wing lower window 2",
     "wall": "right",
     "at": -13.6,
-    "box": [
-     13.3,
-     17.2,
-     5.1,
-     11.0
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1491,
+     746,
+     1584,
+     947
     ],
-    "from": "photo"
+    "snap_limit_px": 6,
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
    },
    {
     "type": "window",
@@ -1063,7 +1123,6 @@
     "wall": "back",
     "at": 21.4,
     "centers": [
-     -8.7,
      0.2,
      9.0
     ],
@@ -1138,6 +1197,1608 @@
      4
     ],
     "both": true
+   },
+   {
+    "type": "window",
+    "name": "lower front window 4",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     9.13,
+     12.81,
+     3.01,
+     10.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper front window 4",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     9.225,
+     12.715,
+     15.26,
+     20.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "dormer light 1",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     -9.625,
+     -6.775,
+     24.79,
+     29.15
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "dormer light 2",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     6.175,
+     9.025,
+     24.79,
+     29.15
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "opposing attic light",
+    "wall": "left",
+    "at": 16.1,
+    "box": [
+     -7.43,
+     -4.35,
+     24.31,
+     28.94
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "frieze 0",
+    "area": [
+     -17.44,
+     6.55,
+     -17.26,
+     -15.84
+    ],
+    "z": [
+     21.26,
+     21.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pediment base fillet 0",
+    "area": [
+     -17.74,
+     6.76,
+     -17.58,
+     -15.52
+    ],
+    "z": [
+     22.48,
+     22.68
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster foot 00",
+    "area": [
+     -16.559,
+     -14.861,
+     -16.427,
+     -15.921
+    ],
+    "z": [
+     1.82,
+     2.72
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster neck 00",
+    "area": [
+     -16.56,
+     -14.86,
+     -16.384,
+     -15.964
+    ],
+    "z": [
+     20.6,
+     21.47
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster cap 00",
+    "area": [
+     -16.679,
+     -14.741,
+     -16.464,
+     -15.884
+    ],
+    "z": [
+     21.07,
+     21.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster foot 01",
+    "area": [
+     4.676,
+     5.764,
+     -16.427,
+     -15.921
+    ],
+    "z": [
+     1.82,
+     2.74
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster neck 01",
+    "area": [
+     4.675,
+     5.765,
+     -16.384,
+     -15.964
+    ],
+    "z": [
+     20.6,
+     21.47
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster cap 01",
+    "area": [
+     4.556,
+     5.884,
+     -16.464,
+     -15.884
+    ],
+    "z": [
+     21.07,
+     21.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze 1",
+    "area": [
+     -17.44,
+     6.55,
+     15.84,
+     17.26
+    ],
+    "z": [
+     21.26,
+     21.63
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pediment base fillet 1",
+    "area": [
+     -17.74,
+     6.76,
+     15.52,
+     17.58
+    ],
+    "z": [
+     22.48,
+     22.68
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster foot 10",
+    "area": [
+     -16.559,
+     -14.861,
+     15.921,
+     16.427
+    ],
+    "z": [
+     1.82,
+     2.72
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster neck 10",
+    "area": [
+     -16.56,
+     -14.86,
+     15.964,
+     16.384
+    ],
+    "z": [
+     20.6,
+     21.47
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster cap 10",
+    "area": [
+     -16.679,
+     -14.741,
+     15.884,
+     16.464
+    ],
+    "z": [
+     21.07,
+     21.36
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "far pilaster 0",
+    "area": [
+     -16.53,
+     -14.89,
+     15.91,
+     16.235
+    ],
+    "z": [
+     2.48,
+     20.86
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster foot 11",
+    "area": [
+     4.676,
+     5.764,
+     15.921,
+     16.427
+    ],
+    "z": [
+     1.82,
+     2.74
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster neck 11",
+    "area": [
+     4.675,
+     5.765,
+     15.964,
+     16.384
+    ],
+    "z": [
+     20.6,
+     21.47
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster cap 11",
+    "area": [
+     4.556,
+     5.884,
+     15.884,
+     16.464
+    ],
+    "z": [
+     21.07,
+     21.36
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "far pilaster 1",
+    "area": [
+     4.705,
+     5.735,
+     15.91,
+     16.235
+    ],
+    "z": [
+     2.48,
+     20.86
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "portico floorboards",
+    "area": [
+     -21.25,
+     -16.32,
+     -15.86,
+     15.86
+    ],
+    "z": [
+     1.945,
+     2.17
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "portico fascia",
+    "area": [
+     -21.5,
+     -20.93,
+     -15.92,
+     15.92
+    ],
+    "z": [
+     10.91,
+     12.27
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "portico rim",
+    "area": [
+     -21.76,
+     -21.14,
+     -16.32,
+     16.32
+    ],
+    "z": [
+     12.41,
+     12.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "drip edge",
+    "area": [
+     -21.798,
+     -21.33,
+     -16.35,
+     16.35
+    ],
+    "z": [
+     12.73,
+     12.916
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric foot 1",
+    "at": [
+     [
+      -20.5,
+      -15.0
+     ]
+    ],
+    "d": 1.51,
+    "z": [
+     2.15,
+     2.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric neck 1",
+    "at": [
+     [
+      -20.5,
+      -15.0
+     ]
+    ],
+    "d": 1.424,
+    "z": [
+     10.16,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric foot 2",
+    "at": [
+     [
+      -20.5,
+      -5.0
+     ]
+    ],
+    "d": 1.51,
+    "z": [
+     2.15,
+     2.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric neck 2",
+    "at": [
+     [
+      -20.5,
+      -5.0
+     ]
+    ],
+    "d": 1.424,
+    "z": [
+     10.16,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric foot 3",
+    "at": [
+     [
+      -20.5,
+      5.0
+     ]
+    ],
+    "d": 1.51,
+    "z": [
+     2.15,
+     2.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric neck 3",
+    "at": [
+     [
+      -20.5,
+      5.0
+     ]
+    ],
+    "d": 1.424,
+    "z": [
+     10.16,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric foot 4",
+    "at": [
+     [
+      -20.5,
+      15.0
+     ]
+    ],
+    "d": 1.51,
+    "z": [
+     2.15,
+     2.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "Doric neck 4",
+    "at": [
+     [
+      -20.5,
+      15.0
+     ]
+    ],
+    "d": 1.424,
+    "z": [
+     10.16,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base board",
+    "area": [
+     -14.98,
+     4.74,
+     -16.33,
+     -16.01
+    ],
+    "z": [
+     1.88,
+     2.737
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing cornice",
+    "area": [
+     5.36,
+     21.44,
+     -14.32,
+     -13.56
+    ],
+    "z": [
+     19.98,
+     20.56
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "wing drain",
+    "at": [
+     [
+      21.14,
+      -13.8
+     ]
+    ],
+    "d": 0.24,
+    "z": [
+     0.18,
+     20.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "near spout",
+    "area": [
+     -16.944,
+     -16.627,
+     -16.09,
+     -15.73
+    ],
+    "z": [
+     1.8,
+     13.47
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood drip",
+    "area": [
+     -1.68,
+     5.17,
+     -19.871,
+     -16.08
+    ],
+    "z": [
+     12.06,
+     12.22
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood molding",
+    "area": [
+     -1.66,
+     5.16,
+     -19.78,
+     -16.08
+    ],
+    "z": [
+     11.78,
+     12.107
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lantern frame",
+    "area": [
+     1.36,
+     2.21,
+     -18.55,
+     -17.72
+    ],
+    "z": [
+     10.85,
+     11.142
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lantern light",
+    "area": [
+     1.415,
+     2.144,
+     -18.479,
+     -17.759
+    ],
+    "z": [
+     10.717,
+     10.875
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lantern rim",
+    "area": [
+     1.38,
+     2.19,
+     -18.51,
+     -17.74
+    ],
+    "z": [
+     10.69,
+     10.752
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entrance header",
+    "area": [
+     -1.26,
+     4.73,
+     -16.42,
+     -15.9
+    ],
+    "z": [
+     10.4,
+     11.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood corbel 0",
+    "area": [
+     -1.026,
+     -0.394,
+     -18.91,
+     -16.11
+    ],
+    "z": [
+     10.47,
+     11.24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood base 0",
+    "area": [
+     -1.09,
+     -0.33,
+     -16.94,
+     -16.117
+    ],
+    "z": [
+     8.51,
+     8.92
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "bracket knob 0-0",
+    "at": [
+     [
+      -0.71,
+      -18.71
+     ]
+    ],
+    "d": 0.41,
+    "z": [
+     10.242,
+     10.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "bracket knob 0-1",
+    "at": [
+     [
+      -0.71,
+      -16.99
+     ]
+    ],
+    "d": 0.41,
+    "z": [
+     10.242,
+     10.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post 0-0",
+    "area": [
+     -0.637,
+     -0.351,
+     -16.463,
+     -16.177
+    ],
+    "z": [
+     2.69,
+     6.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap 0-0",
+    "area": [
+     -0.684,
+     -0.304,
+     -16.51,
+     -16.13
+    ],
+    "z": [
+     6.05,
+     6.196
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post 0-1",
+    "area": [
+     -0.637,
+     -0.351,
+     -19.013,
+     -18.727
+    ],
+    "z": [
+     2.62,
+     6.155
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap 0-1",
+    "area": [
+     -0.684,
+     -0.304,
+     -19.06,
+     -18.68
+    ],
+    "z": [
+     6.105,
+     6.251
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post 0-2",
+    "area": [
+     -0.705,
+     -0.283,
+     -22.701,
+     -22.279
+    ],
+    "z": [
+     0.21,
+     3.42
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap 0-2",
+    "area": [
+     -0.751,
+     -0.237,
+     -22.747,
+     -22.233
+    ],
+    "z": [
+     3.37,
+     3.516
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood corbel 1",
+    "area": [
+     3.904,
+     4.536,
+     -18.91,
+     -16.11
+    ],
+    "z": [
+     10.47,
+     11.24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood base 1",
+    "area": [
+     3.84,
+     4.6,
+     -16.94,
+     -16.117
+    ],
+    "z": [
+     8.51,
+     8.92
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "bracket knob 1-0",
+    "at": [
+     [
+      4.22,
+      -18.71
+     ]
+    ],
+    "d": 0.41,
+    "z": [
+     10.242,
+     10.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "bracket knob 1-1",
+    "at": [
+     [
+      4.22,
+      -16.99
+     ]
+    ],
+    "d": 0.41,
+    "z": [
+     10.242,
+     10.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post 1-0",
+    "area": [
+     3.942,
+     4.228,
+     -16.463,
+     -16.177
+    ],
+    "z": [
+     2.69,
+     6.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap 1-0",
+    "area": [
+     3.895,
+     4.275,
+     -16.51,
+     -16.13
+    ],
+    "z": [
+     6.05,
+     6.196
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post 1-1",
+    "area": [
+     3.942,
+     4.228,
+     -19.013,
+     -18.727
+    ],
+    "z": [
+     2.62,
+     6.155
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap 1-1",
+    "area": [
+     3.895,
+     4.275,
+     -19.06,
+     -18.68
+    ],
+    "z": [
+     6.105,
+     6.251
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry rail post 1-2",
+    "area": [
+     3.874,
+     4.296,
+     -22.701,
+     -22.279
+    ],
+    "z": [
+     0.21,
+     3.42
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cap 1-2",
+    "area": [
+     3.828,
+     4.342,
+     -22.747,
+     -22.233
+    ],
+    "z": [
+     3.37,
+     3.516
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel back",
+    "area": [
+     0.271,
+     3.331,
+     -15.917,
+     -15.831
+    ],
+    "z": [
+     3.035,
+     10.168
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door field 1.06 4.16",
+    "area": [
+     0.592,
+     1.538,
+     -15.963,
+     -15.889
+    ],
+    "z": [
+     3.543,
+     4.775
+    ],
+    "material": "panel",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door field 1.06 6.52",
+    "area": [
+     0.592,
+     1.538,
+     -15.963,
+     -15.889
+    ],
+    "z": [
+     5.155,
+     7.881
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door field 1.06 9.01",
+    "area": [
+     0.592,
+     1.538,
+     -15.963,
+     -15.889
+    ],
+    "z": [
+     8.359,
+     9.669
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door field 2.53 4.16",
+    "area": [
+     2.057,
+     3.003,
+     -15.963,
+     -15.889
+    ],
+    "z": [
+     3.543,
+     4.775
+    ],
+    "material": "panel",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door field 2.53 6.52",
+    "area": [
+     2.057,
+     3.003,
+     -15.963,
+     -15.889
+    ],
+    "z": [
+     5.155,
+     7.881
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door field 2.53 9.01",
+    "area": [
+     2.057,
+     3.003,
+     -15.963,
+     -15.889
+    ],
+    "z": [
+     8.359,
+     9.669
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "latch",
+    "area": [
+     2.977,
+     3.12,
+     -16.09,
+     -15.834
+    ],
+    "z": [
+     5.93,
+     6.38
+    ],
+    "material": "brass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wing joint",
+    "area": [
+     5.54,
+     6.54,
+     -13.6,
+     13.6
+    ],
+    "z": [
+     2.74,
+     19.9
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "wing joint base",
+    "area": [
+     5.54,
+     6.54,
+     -13.6,
+     13.6
+    ],
+    "z": [
+     "ground",
+     2.796
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "loft roof curb",
+    "area": [
+     -2.35,
+     0.63,
+     -13.67,
+     -9.93
+    ],
+    "thick": 0.361,
+    "top": {
+     "planes": [
+      [
+       -0.8,
+       -0.021,
+       27.655
+      ]
+     ]
+    },
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "loft roof light",
+    "area": [
+     -2.158,
+     0.438,
+     -13.478,
+     -10.122
+    ],
+    "thick": 0.093,
+    "top": {
+     "planes": [
+      [
+       -0.8,
+       -0.021,
+       27.707
+      ]
+     ]
+    },
+    "material": "skylight",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "west roof curb",
+    "area": [
+     7.465,
+     9.375,
+     -10.055,
+     -6.345
+    ],
+    "thick": 0.361,
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.8,
+       32.551
+      ]
+     ]
+    },
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "west roof light",
+    "area": [
+     7.657,
+     9.183,
+     -9.863,
+     -6.537
+    ],
+    "thick": 0.093,
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.8,
+       32.603
+      ]
+     ]
+    },
+    "material": "skylight",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "east roof curb",
+    "area": [
+     14.55,
+     16.69,
+     -10.055,
+     -6.345
+    ],
+    "thick": 0.361,
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.8,
+       32.551
+      ]
+     ]
+    },
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "east roof light",
+    "area": [
+     14.742,
+     16.498,
+     -9.863,
+     -6.537
+    ],
+    "thick": 0.093,
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.8,
+       32.603
+      ]
+     ]
+    },
+    "material": "skylight",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "far roof curb",
+    "area": [
+     13.34,
+     15.46,
+     3.63,
+     6.17
+    ],
+    "thick": 0.361,
+    "top": {
+     "planes": [
+      [
+       0.008,
+       -0.326,
+       32.38
+      ]
+     ]
+    },
+    "material": "zinc",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "far roof light",
+    "area": [
+     13.532,
+     15.268,
+     3.822,
+     5.978
+    ],
+    "thick": 0.093,
+    "top": {
+     "planes": [
+      [
+       0.008,
+       -0.326,
+       32.432
+      ]
+     ]
+    },
+    "material": "skylight",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "long cornice cap",
+    "area": [
+     -18.48,
+     -17.03,
+     -17.35,
+     17.35
+    ],
+    "z": [
+     22.74,
+     22.99
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice below the drip",
+    "area": [
+     -18.32,
+     -16.27,
+     -17.26,
+     17.26
+    ],
+    "z": [
+     22.31,
+     22.81
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "return over the portico",
+    "area": [
+     -17.887,
+     -16.32,
+     -16.98,
+     16.98
+    ],
+    "z": [
+     22.08,
+     22.45
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back platform",
+    "area": [
+     21.12,
+     22.42,
+     -13.0,
+     -8.5
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "rear wing leaf",
+    "wall": "back",
+    "at": 21.4,
+    "box": [
+     -12.315,
+     -9.185,
+     2.703,
+     9.573
+    ],
+    "glass_from": 0.59,
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear slope 1",
+    "line": [
+     [
+      22.373,
+      -12.844,
+      2.6
+     ],
+     [
+      24.79,
+      -12.844,
+      1.01
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear foot 1",
+    "area": [
+     24.676,
+     24.884,
+     -12.948,
+     -12.74
+    ],
+    "z": [
+     0.76,
+     4.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear support 1",
+    "area": [
+     22.257,
+     22.465,
+     -12.948,
+     -12.74
+    ],
+    "z": [
+     2.526,
+     5.783
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear guard 1",
+    "line": [
+     [
+      21.32,
+      -12.844,
+      2.6
+     ],
+     [
+      22.37,
+      -12.844,
+      2.6
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear slope 2",
+    "line": [
+     [
+      22.373,
+      -8.673,
+      2.6
+     ],
+     [
+      24.79,
+      -8.673,
+      1.01
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear foot 2",
+    "area": [
+     24.676,
+     24.884,
+     -8.777,
+     -8.569
+    ],
+    "z": [
+     0.76,
+     4.22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear support 2",
+    "area": [
+     22.257,
+     22.465,
+     -8.777,
+     -8.569
+    ],
+    "z": [
+     2.526,
+     5.783
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear guard 2",
+    "line": [
+     [
+      21.32,
+      -8.673,
+      2.6
+     ],
+     [
+      22.37,
+      -8.673,
+      2.6
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "guess"
    }
   ],
   "fill": false,
