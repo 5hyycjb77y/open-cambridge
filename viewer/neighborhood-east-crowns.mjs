@@ -6,6 +6,8 @@
 import { districtStudy } from "./districts.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
+import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
+import { prince } from "./neighborhood-east-prince.mjs";
 import { prospect } from "./neighborhood-east-prospect.mjs";
 import { tremont } from "./neighborhood-east-tremont.mjs";
 import { courtside } from "./neighborhood-east-courtside.mjs";
@@ -144,7 +146,35 @@ const fits = new Map([
     "257,66,15,50,43,48,42,51,45,43,44,19,7,20,20,18,14", undefined, [28, 13, 27, 42, 51, 45, 43, 44]]],
 ]);
 
+// One-sided clearances for the court trees. Each limit is a horizontal
+// unit normal toward a wall, the gap in feet and the height where the
+// branches can start to reach over it. Keep the open side of the tree.
+const clearances = new Map([
+  // Room for the back return at 212–214 Erie, then the bay cornice.
+  [52126, [4078, "8553,-64106,41.7", "417,77,12,86,60,74,110,85,59,99,99,20,19,17,15,14,12",
+    [[.79333963, -.60877929, 20.32, 39]]]],
+  [52733, [4078, "9496,-63996,12", "120,35,9,14,34,35,33,34,29,18,10,20,18,17,16,15,13",
+    [[-.60877929, -.79333963, 9.8, 12.1], [-.60877929, -.79333963, 12.15, 39]]]],
+  // Low screen between the sliders, then the roof behind it.
+  [51534, [4089, "4277,-64425,23.8", "238,61,8,50,34,58,45,39,45,50,46,20,19,16,17,14,13",
+    [[.62499134, .78063168, 13.28, 7.3], [.62499134, .78063168, 18.54, 26]]]],
+  // The low branches turn the corner beside the first stair.
+  [51536, [4089, "4639,-64081,25.6", "256,63,11,50,41,45,73,36,42,54,46,20,9,7,7,9,9",
+    [[-.86465042, -.50237401, 2.24, 9], [-.62499134, -.78063168, 2.01, 21]]]],
+]);
+
+function besideWall([row, position, size, facade], i, point, shape, buildings, terrainEnabled) {
+  if (point.join() !== position || shape?.seed !== -i - 1 || shape.scientific !== "" ||
+      shape.near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
+  const b = buildings?.get(row);
+  const study = prince[row] ?? bayHouse[row];
+  if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
+  return { ...shape, facade, variant: prince[row] ? "prince-court" : "erie-bay" };
+}
+
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
+  const clearance = clearances.get(i);
+  if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);
   if (!fit) return shape;
   const [row, position, seed, species, size, near, reach, lean, crownBase] = fit;
