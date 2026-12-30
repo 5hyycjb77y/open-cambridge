@@ -632,11 +632,11 @@ const frontageViews = new Map([
   // the street tree to avoid facing the neighbouring door at 4219.
   ["4130.bin?v=80f6d63a2be9", [[379.287, -6252.183, 359.649, -6272.998, 15],
     streets => streets.trees?.[19467]?.join() === "4059,-62470,3"]],
-  ["4188.bin?v=1f4a6ada7326", [[1062.742, -6101.474, 1054.234, -6137.544, 16],
+  ["4188.bin?v=b127edc63d2c", [[1062.742, -6101.474, 1054.234, -6137.544, 16],
     streets => streets.trees?.[797]?.join() === "10775,-61331,23"]],
   ["3839.bin?v=6ee674e3293e", [[1517.94, -6977.738, 1535.64, -6996.406, 11.4],
     streets => streets.trees?.[11983]?.join() === "15174,-69993,7.6"]],
-  ["6107.bin?v=83ea4a5c3ec7", [[4470.944, -2474.711, 4495.582, -2494.016, 11],
+  ["6107.bin?v=73a73b321911", [[4470.944, -2474.711, 4495.582, -2494.016, 11],
     streets => streets.trees?.[30]?.join() === "44507,-24777,9.7"]],
   // 292 Prospect. The lot view points at 6753. Face the three-sided
   // bay above the straight run of the picket fence.
@@ -1140,7 +1140,7 @@ const photoFinishes = new Map([
   // 502 Green, from the foundation up to the left return.
   ["5029.bin?v=c45f5b435886", ["558-11", { "#70403a": "brick", "#8a908b": "cedar", "#8b7d74": "boards" }]],
   // The lower bays at 231 Norfolk, gable at 364 Harvard and side of 381 Harvard.
-  ["5561.bin?v=bb7b49e4b293", ["441-33", { "#7f8766": "boards" }]],
+  ["5561.bin?v=b148313ba6aa", ["441-33", { "#7f8766": "boards" }]],
   ["6140.bin?v=9549231d46f5", ["444-3", { "#adb091": "scallop" }]],
   ["6527.bin?v=30591b9f867a", ["366-25", { "#c49f75": "cedar" }]],
 ]);

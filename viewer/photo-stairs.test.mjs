@@ -939,8 +939,50 @@ test("149 Hamilton keeps its timber bay on the brick building", () => {
   assert.equal(entry.id, "710-13");
   assert.equal(entry.siding, "#718578");
   assert.deepEqual(entry.groups.filter(([k]) => k === "wall" || k === "brick"), [
-    ["brick", "#7a4a3f", 188], ["wall", "#718578", 198],
+    ["brick", "#7a4a3f", 188], ["wall", "#718578", 174],
   ]);
+});
+
+// Translate each inset pane to the wall line on the local survey plan.
+// The close-up kit recesses this glass by 0.24 ft along the face normal.
+function windowFaces(row) {
+  const [X, Y] = index.rows[row].origin;
+  const spec = new URL(`building-models/specs/${row}.json`, root);
+  const angle = JSON.parse(readFileSync(spec)).frame.x_axis_deg * Math.PI / 180;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  return packed(row).panes.map(({ X: east, Y: north, u, v, low }) => {
+    const a = east - X + .24 * u, b = north - Y + .24 * v;
+    return { x: a * c + b * s, y: b * c - a * s, nx: u * c + v * s, ny: v * c - u * s, low };
+  });
+}
+
+test("the slanted windows stop at the upper room on Columbia and face out on Trowbridge", () => {
+  const porch = windowFaces(6107).filter(p => Math.hypot(p.x + 21.1, p.y + 1.78) < .02);
+  assert.equal(porch.length, 1);
+  assert.ok(5 < porch[0].low && porch[0].low < 6);
+  const bay = windowFaces(6096).filter(p => Math.hypot(p.x + .825, p.y + 25.84) < .02);
+  assert.deepEqual(bay.map(p => Math.round(p.low)).sort((a, b) => a - b), [6, 17, 28]);
+  // The front edge runs from (-2.45, -24.93) to (0.8, -26.75).
+  for (const { nx, ny } of bay) {
+    assert.ok(nx < 0 && ny < 0);
+    assert.ok(Math.abs(3.25 * nx - 1.82 * ny) < .001);
+  }
+});
+
+test("repeated windows follow the steps in the wall at four measured houses", () => {
+  const bay = windowFaces(3925).filter(p => p.x < -23 && p.y > -1);
+  assert.equal(bay.length, 6);
+  assert.ok(bay.every(p => p.x < -24));
+  const side = windowFaces(4188).filter(p => Math.abs(p.y - 14.8) < .02);
+  assert.equal(side.length, 12);
+  assert.ok(side.every(p => p.x < 6.1));
+  const left = windowFaces(5561).filter(p => p.ny > .99 && p.y > 21 && p.x < 27.2);
+  assert.equal(left.length, 18);
+  assert.equal(left.filter(p => p.x > 15.3).length, 3);
+  for (const p of left) assert.ok(Math.abs(p.y - (p.x > 15.3 ? 23.4 : 22)) < .02);
+  const rear = windowFaces(6482);
+  assert.equal(rear.filter(p => p.x > 7 && Math.abs(p.y + 25.9) < .02).length, 3);
+  assert.ok(!rear.some(p => p.x < 16.1 && Math.abs(p.y + 8.4) < .02));
 });
 
 test("the low brick band and recessed steps on Seventh clear the basement glass", () => {

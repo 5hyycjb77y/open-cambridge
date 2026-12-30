@@ -14,7 +14,7 @@
   "x_axis_deg": -128.82858657214996,
   "z0_navd88_ft": 12.434358333333215
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -37,11 +37,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "7045105a9dd181fc8a386de743c0798af964d9a6",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -60,6 +60,12 @@
     "model": "claude-opus-5-6",
     "thinking": "medium",
     "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
    }
   ]
  },
@@ -90,7 +96,7 @@
   "parts_by_source": {
    "laser": 12,
    "photo": 163,
-   "guess": 102
+   "guess": 93
   }
  },
  "gate": {
@@ -100,20 +106,28 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    1.2230604615726448,
-    -0.6603591607703659,
-    0.9702691940250092,
-    -60.20779998207528,
-    -20.50017945721759,
-    9.971604321525236,
-    1078.8954085749467
+    1.2230095745864562,
+    -0.660346776554883,
+    0.9702880565697333,
+    -60.20512033600459,
+    -20.498016406471947,
+    9.970819626036496,
+    1078.8571291163375
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 2.9285722435074333,
-   "renamed": {}
+   "median_px": 2.927150056820847,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.834,
+    "outline_after": 0.849,
+    "wire_before": 0.62,
+    "wire_after": 0.617
+   }
   }
  },
  "spec": {
@@ -122,7 +136,8 @@
    "Match: the seven roof corners read from the photo, including the front bay and the wing that steps out on the right, all land within 5 pixels of the City outline and laser heights.",
    "The deep bracketed cornice puts the walls about 1.4 ft inside the City outline.",
    "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6140.jpg (SHA-256 0ddb6eb16a0c80d5eb26e4752286e86fe611c3089af8b9d1512000d80c13bf81, date unknown), corners missed by a median 2.9 px of 1600.",
-   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site.",
+   "The flat part of the left wall ends at x = 6.1 ft. The fifth guessed sash on each floor lay inside the projecting wall and is left out."
   ],
   "unresolved": [
    "The left side past the bay and the back are not visible. Windows there are guesses, including the windows on the far left slant of the front bay, which show only as edges.",
@@ -3922,8 +3937,7 @@
      -27.9,
      -18.5,
      -9.1,
-     0.3,
-     9.7
+     0.3
     ],
     "width": 2.9,
     "z": [
@@ -3940,8 +3954,7 @@
      -27.9,
      -18.5,
      -9.1,
-     0.3,
-     9.7
+     0.3
     ],
     "width": 3.0,
     "z": [
@@ -3958,8 +3971,7 @@
      -27.9,
      -18.5,
      -9.1,
-     0.3,
-     9.7
+     0.3
     ],
     "width": 2.9,
     "z": [
