@@ -212,6 +212,39 @@ def side_grade(row, name, vertices):
     return v
 
 
+def perry_grade(site, name, vertices):
+    """Fit the two deck flights and the turning steps to Illustrated terrain."""
+    if site != (4355, "676-25", "5dd990662826"):
+        return vertices
+    # With the two front stones on the drive, the yard at the bottom
+    # tread is .16 ft above the survey origin on the middle flight and
+    # .10 ft below on the end flight. Leave the two decks at scan height.
+    if name.startswith("mid deck "):
+        top, foot, delta, lower, upper = 1.901, -.14, .30, -11.098, -8.881
+    elif name.startswith("end deck "):
+        top, foot, delta, lower, upper = 1.908, -.486, .382, 12.002, 14.919
+    elif name in ("curve 0", "nose 0", "curve 1", "nose 1"):
+        # The paved court rises less steeply than the flight. Shift
+        # each riser with its stone cap, preserving both high landings.
+        v = np.array(vertices, float)
+        v[:, 2] -= .105 if name.endswith("0") else .21
+        return v
+    else:
+        return vertices
+    part = name.split(" ", 2)[2]
+    if part == "stairs":
+        fraction = np.clip((top - vertices[:, 2]) / (top - foot), 0, 1)
+    elif part.startswith("handrail "):
+        fraction = .75 * np.clip((upper - vertices[:, 0]) / (upper - lower), 0, 1)
+    elif part.startswith(("newel ", "button ")):
+        fraction = .75
+    else:
+        return vertices
+    v = np.array(vertices, float)
+    v[:, 2] += delta * fraction
+    return v
+
+
 def norfolk_grade(name, vertices):
     """Seat the lower flight at 300 Norfolk without sinking the street door."""
     # The scan rises .49 ft along the brick sidewalk from the door to
@@ -973,6 +1006,8 @@ def pack(row, compact=False, fit_grid=False):
             v, f = fit_rail(checked[name], v, np.asarray(f), local)
         if side_steps:
             v = side_grade(row, name, v)
+        elif row == 4355:
+            v = perry_grade(site, name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)
