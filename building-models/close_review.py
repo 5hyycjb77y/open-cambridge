@@ -5,6 +5,9 @@
 
 Use only trusted local work folders. One row at a time. No edits to Walk,
 saved records or coverage. Each JSON line is a review request or a hold.
+When present, preview.overlaps indexes panes from zero in the delivered order.
+Coincident glass is a hold. Check offset pairs against the photo and the wall
+before deciding whether a second layer belongs there.
 """
 
 import argparse
@@ -17,6 +20,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import sys
 import time
 
@@ -85,6 +89,36 @@ def findings(gate, build, observed):
     return reasons
 
 
+def pane_overlaps(data, count):
+    """Inspect the actual Walk glass. Both layouts end in the same local rectangles."""
+    if count < 2:
+        return []
+    pane = struct.Struct("<7f")
+    panes = list(pane.iter_unpack(memoryview(data)[-count * pane.size:]))
+    conflicts = []
+    for i, (x, y, z, u, v, w, h) in enumerate(panes):
+        for j in range(i + 1, count):
+            a, b, c, du, dv, width, height = panes[j]
+            # The normals are unit vectors. Check parallel panes on the
+            # same side, not angled bay returns or opposite faces.
+            if u * du + v * dv <= 0 or abs(u * dv - v * du) > .0001:
+                continue
+            dx, dy = a - x, b - y
+            depth = abs(dx * u + dy * v)
+            if depth > .26:
+                continue
+            across = abs(dx * v - dy * u)
+            span = min(w, width, (w + width) / 2 - across)
+            rise = min(z + h, c + height) - max(z, c)
+            # Ignore touching edges and thin laps under the sash. An
+            # offset layer may be a screen or storm window. Report it
+            # for the photo review without treating it as coincident.
+            if span > .1 and rise > .1:
+                conflicts.append(dict(panes=[i, j], width_ft=round(span, 3), height_ft=round(rise, 3),
+                                      depth_ft=round(depth, 4), coplanar=depth < .001))
+    return conflicts
+
+
 def rebuild(row, path, d, record, facts, fit_grid=False):
     from shorthand import expand
     import walk_details
@@ -126,6 +160,11 @@ def rebuild(row, path, d, record, facts, fit_grid=False):
         else:
             sizes = dict(bytes=len(data), gzip=len(gzip.compress(data, compresslevel=6, mtime=0)),
                          triangles=sum(g[2] for g in entry["groups"]), panes=entry["panes"], file=entry["file"])
+            overlaps = pane_overlaps(data, entry["panes"])
+            if overlaps:
+                sizes["overlaps"] = overlaps
+                if any(pair["coplanar"] for pair in overlaps):
+                    reasons.append("overlapping panes on the same face")
     return dict(row=row, building_id=record["building_id"], lot=record["lot"],
                 status="hold" if reasons else "inspect", reasons=reasons, gate=gate,
                 camera_px=fit, measured=dict(observed), parts=read(d / "check.json")["parts_by_source"],
