@@ -1823,8 +1823,8 @@ function flyOff(illustrate = true) {
   $("droneView").textContent = "Drone's camera";
   updateBikeUI();
   canvas.focus({ preventScroll: true });
-  notice(touchSticks() ? "Left stick: up, down and turn. Right stick: fly. Drag the view to look around."
-    : "W/S up and down · A/D turn · Arrow keys fly · Shift for sport mode · V for the drone's camera", 8000);
+  // The keyboard legend stays on the flight panel. Touch replaces it with sticks.
+  if (touchSticks()) notice("Left stick to climb, descend and turn. Right stick to fly. Drag to look around.", 8000);
   dirty = true;
 }
 function droneView() {
