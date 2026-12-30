@@ -45,7 +45,10 @@ export function treeShapes(inventory, data) {
 // Moving one block reuses most trees, so remember recent skeletons.
 const grown = new Map();
 function skeleton(item) {
-  const key = item.seed + ":" + item.habit + ":" + item.size.height + ":" + item.size.dbh;
+  // A fitted crown can share a trunk, height and growth seed with its
+  // ordinary counterpart when switching the district drawings on and off.
+  const key = item.seed + ":" + item.habit + ":" + item.size.height + ":" + item.size.dbh +
+    (item.variant ? ":" + item.variant : "");
   let g = grown.get(key);
   if (g) grown.delete(key);
   else g = growTree(item.size, item.habit, item.seed);
@@ -55,7 +58,8 @@ function skeleton(item) {
 }
 
 export function toItem(x, z, shape) {
-  return { x, z, seed: shape.seed, scientific: shape.scientific, habit: habitFor(shape.scientific), size: shapeSize(shape.row, shape.seed, shape.near) };
+  return { x, z, seed: shape.seed, scientific: shape.scientific, habit: habitFor(shape.scientific),
+    variant: shape.variant, size: shapeSize(shape.row, shape.seed, shape.near) };
 }
 
 /** level 0 is close up, 1 is across the street and 2 is a distant crown. */

@@ -48,6 +48,7 @@ import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
 import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
+import { windsorElm } from "./neighborhood-east-windsor.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -2198,8 +2199,11 @@ function sceneStatus() {
 }
 function describeTree(p, level) {
   const record = treeRecords.get(p);
+  let shape = record && treeShape(record[1]);
+  if (record?.[1] === 8683 && !state.plain && state.districts && byRow.has(5754))
+    shape = windsorElm(shape, p, districtStudy(byRow.get(5754), terrain.enabled));
   return [p[0] / 10, -p[1] / 10, p[2] || 11, level === 2,
-    record?.[0], record?.[1], record && treeShape(record[1]), level];
+    record?.[0], record?.[1], shape, level];
 }
 function blockTrees(x, y) {
   const ordered = [];

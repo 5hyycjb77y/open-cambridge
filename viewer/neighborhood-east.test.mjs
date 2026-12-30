@@ -52,6 +52,42 @@ function trace(row, dist = 35, mobile = false) {
   return actions;
 }
 
+test("376 and 378 Windsor share one surveyed front, with a separate flight behind", () => {
+  const { b, frames, study } = sites.get(5754);
+  assert.equal(districtStudy(b), study);
+  assert.equal(districtStudy(b, false), undefined);
+  assert.equal(districtStudy(b.with(5, [[4332, 100]])), undefined);
+  assert.equal(districtStudy(b.with(6, b[6].with(4, 36.1))), undefined);
+  assert.equal(study.floors, 2);
+  const front = frames[0];
+  assert.ok(front.front && Math.abs(front.w - 15.65) < 0.01);
+  const bays = frames.filter(f => f.w > 3.9 && f.w < 4.8);
+  assert.equal(bays.length, 6);
+  const near = trace(5754);
+  assert.deepEqual(trace(5754, 318, true).glass.map(g => g.args), near.glass.map(g => g.args));
+  for (const f of bays) {
+    const openings = near.glass.filter(g => g.f.X === f.X && g.f.Y === f.Y);
+    assert.equal(openings.length, 3);
+    for (const { args: [x, y, , w, h] } of openings) {
+      assert.ok(x - w / 2 > 0.4 && x + w / 2 < f.w - 0.4 && y > 0 && y + h < f.h);
+    }
+  }
+  const doors = near.glass.filter(g => g.f.front && g.args[1] < 12);
+  assert.equal(doors.length, 4); // Two lights on the leaves, two narrower sidelights.
+  assert.ok(doors[0].args[0] < doors[1].args[0] && doors[3].args[0] < doors[2].args[0]);
+  for (const [face, width, count, foot] of [[true, 6.76, 8, 9.61], [false, 4.5, 9, 13.16]]) {
+    const treads = near.box.filter(({ f, args: [, , , w, h] }) =>
+      !!f.front === face && Math.abs(w - width) < 0.001 && h === 0.12);
+    assert.equal(treads.length, count);
+    const [, , d, , , depth] = treads[0].args;
+    assert.ok(Math.abs(d + depth / 2 - foot) < 0.08);
+    for (let i = 1; i < count; i++) {
+      const [, y, z] = treads[i].args, [, prev, last] = treads[i - 1].args;
+      assert.ok(z < last && y > prev && y - prev < 0.7);
+    }
+  }
+});
+
 test("Skyline substitutions stay on separate, unmatched October footprints", () => {
   for (const [row, height] of [
     [17209, 207],
