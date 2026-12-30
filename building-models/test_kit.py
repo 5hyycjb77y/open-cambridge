@@ -320,6 +320,30 @@ class Kit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 b.window(dict(p, box=[-0.4, 0.4, 10, 12]))
 
+    def test_arched_window_keeps_a_square_sill_and_a_curved_head(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="loft", wall=wall, at=4, style="arched",
+                     box=[-1.3, 1.3, 21, 28.3], **{"from": "photo"})
+            b.window(p)
+            self.assertEqual([m for _, m, _, _ in b.out], ["trim", "frame", "glass"])
+            hole, frame = b.holes[0][1], b.out[1][3]
+            self.assertAlmostEqual(hole.volume(), (1.88 * 5.64 + np.pi * .94**2 / 2) * .95, delta=.01)
+
+            def probe(u, z):
+                return b.on(wall, 4, u - .025, u + .025, -.22, -.13, z - .025, z + .025)
+
+            self.assertFalse((hole ^ probe(.85, 21.44)).is_empty())
+            self.assertFalse((hole ^ probe(0, 27.87)).is_empty())
+            self.assertTrue((hole ^ probe(.8, 27.8)).is_empty())
+            for z in (24.18, 27):
+                self.assertFalse((frame ^ probe(0, z)).is_empty())
+                self.assertTrue((frame ^ probe(0, z + .35)).is_empty())
+            for box in ([-.5, .5, 15, 20], [-2, 2, 12, 15]):
+                with self.assertRaises(ValueError):
+                    b.window(dict(p, box=box))
+
     def test_openings_find_the_real_wall(self):
         """A front that steps by a foot, with a drafted bay that the photo shows is an open porch."""
         body = dict(type="mass", name="A", area=[[0, -12], [30, -12], [30, 12], [-1.2, 12], [-1.2, 0], [0, 0]], top=20, material="wood")
