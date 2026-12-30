@@ -137,7 +137,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
-import { houseSeats } from "./house-details.mjs";
+import { courtPaving, courtTree, houseSeats } from "./house-details.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
@@ -2715,7 +2715,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   const warmGround = !force && innerWidth < 700 ? renderer : null;
   if (draping) yield* draping.finish();
-  if (summerPreview && detail && illustratedStreet && summerBudget.tier > 0) yield* summerTurfSteps(g, terrain, x, y, pocket.matches);
+  if (summerPreview && detail && illustratedStreet && summerBudget.tier > 0)
+    yield* summerTurfSteps(g, terrain, x, y, pocket.matches, courtPaving(h));
   if (summerPreview && detail && illustratedStreet && !pocket.matches && summerBudget.tier > 0) summerBank(g,terrain,x,y,bank ? (stage.river ?? river) : null, water);
   if (summerPreview && finish) yield* summerPlantingSteps(g, local.trees, x, y, innerWidth < 700);
   const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
@@ -7147,7 +7148,8 @@ async function start() {
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   const surveyed = treeShapes(inventory, shapeData);
-  const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed : elmwoodTrees(inventory, surveyed);
+  const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed :
+    courtTree(inventory, yards, elmwoodTrees(inventory, surveyed));
   treeShape = i => state.plain ? surveyed(i) : illustrated(i);
   const measured = await elevation;
   if (measured) {

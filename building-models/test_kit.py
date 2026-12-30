@@ -329,6 +329,26 @@ class Kit(unittest.TestCase):
                 self.assertGreater(glass, recess + 0.01)
                 self.assertLess(glass, front - 0.01)
 
+    def test_walk_packs_the_exposed_face_of_recessed_court_glass(self):
+        import walk_details
+        spec = dict(parts=[
+            dict(name="end", type="door", wall="right"),
+            dict(name="pair", type="windows", wall="front", centers=[5, 9]),
+            dict(name="bay", type="window", wall="left", turn=[0, 0, -90]),
+            dict(name="light", type="block", material="glass"),
+        ])
+        normals = walk_details.opening_normals(spec, dict(x_axis_deg=90))
+        self.assertEqual(set(normals), {"end glass", "pair 1 glass", "pair 2 glass", "bay glass"})
+        for name, expected in [("end glass", [1, 0]), ("pair 2 glass", [0, -1]), ("bay glass", [0, 1])]:
+            np.testing.assert_allclose(normals[name], expected, atol=1e-12)
+        # The outside lies at x=-3, nearer the origin than the back of the pane.
+        face = np.array([[-3, 1, 4], [-3, 1, 8], [-3, 6, 8], [-3, 6, 4]], float)
+        v = np.vstack((face, face - [.2, 0, 0]))
+        f = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]])
+        for faces in (f, f[::-1]):
+            pane = walk_details.pane(v, faces, np.zeros(2), normals["end glass"])
+            np.testing.assert_allclose(pane, [-3, 3.5, 4, 1, 0, 5, 4])
+
     def test_walk_packs_a_model_with_or_without_glass(self):
         import walk_details
         square = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9]], float)

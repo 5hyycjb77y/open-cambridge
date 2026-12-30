@@ -21,9 +21,9 @@ function square(name, height, west=-10, east=10) {
   return mesh;
 }
 
-function grow(g, x=0, y=0, compact=false, terrain=flat) {
+function grow(g, x=0, y=0, compact=false, terrain=flat, paving) {
   const start = g.children.length;
-  finishNow(summerTurfSteps(g, terrain, x, y, compact));
+  finishNow(summerTurfSteps(g, terrain, x, y, compact, paving));
   if (g.children.length === start) return;
   assert.equal(g.children.length, start+1);
   const mesh = g.children[start], geo = mesh.geometry;
@@ -73,6 +73,22 @@ test("illustrated paths cut only their occupied strips from a measured lawn", ()
     }
     assert.equal(sides.size,4);
     dispose(g);
+  }
+});
+
+test("packed house paving masks exactly the same roots as a separate walk", () => {
+  for (const compact of [false,true]) {
+    const path = square("Illustrated house walks", .39, -4, 3);
+    const a = new T.Group().add(square(lawn,.31), path);
+    const b = new T.Group().add(square(lawn,.31));
+    const paving = path.geometry.toNonIndexed();
+    const packed = grow(b,0,0,compact,flat,paving.attributes.position.array);
+    const separate = grow(a,0,0,compact);
+    assert.deepEqual([...packed.roots()], [...separate.roots()]);
+    assert.ok([...packed.roots()].every(([x]) => x < -4 || x > 3));
+    paving.dispose();
+    dispose(a);
+    dispose(b);
   }
 });
 
