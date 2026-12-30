@@ -70,3 +70,22 @@ test("daylight hue changes without changing brightness, shadow strength or dista
     assert.ok(original.fog.color.equals(next.fog.color));
   }
 });
+
+test("the horizon haze blends over the clear-sky lookup in every dome, and each still compiles without it", () => {
+  for (const atmosphere of [createAtmosphere(), undefined]) {
+    const { lighting, dome, fog } = setup(atmosphere);
+    const clock = createTimedSky(lighting);
+    const live = { name: "day", offset: [1, 2, 3], cloudBias: .01, nightFactor: 0 };
+    for (const [name, river] of [["morning"], ["golden"], ["golden", true], ["live"], ["time"]]) {
+      lighting.corridor(!!river);
+      lighting.set(name, false, !atmosphere, name === "time" ? clock(Date.UTC(2026, 5, 10, 16), 0, 0) : live);
+      const { fragmentShader: code, uniforms, defines } = dome.material;
+      const lookup = code.lastIndexOf("clearSky("), air = name === "live" ? "horizon" : "airColor";
+      const blend = code.search(new RegExp("(sky|col) *= *mix\\(" + air + ","));
+      assert.ok(lookup > 0 && blend > code.indexOf("#ifdef USE_CAMBRIDGE_SKY"), name);
+      assert.equal(uniforms[air].value, fog.color);
+      assert.equal(!!uniforms.atmosphereMap, !!atmosphere);
+      assert.equal(!!defines?.USE_CAMBRIDGE_SKY, !!atmosphere);
+    }
+  }
+});

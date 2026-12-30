@@ -145,7 +145,7 @@ function skyMaterial(texture) {
       uniform float dusk, mist;
       uniform bool lite, autumn;
       ${streetSkyGLSL}
-      uniform vec3 towardSun, high, low, halo;
+      uniform vec3 towardSun, high, low, halo, airColor;
       // Autumn cloud banks adapted from Boston Drive atmosphere.js (MIT,
       // BOSTON-DRIVE-LICENSE). Keep the shared street noise and sun vector.
       float cloudBank(vec2 uv) {
@@ -192,6 +192,7 @@ function skyMaterial(texture) {
         #ifdef USE_CAMBRIDGE_SKY
           sky = clearSky(sky, dir, towardSun, .32 * (1. - wisps));
         #endif
+        sky = mix(airColor, sky, smoothstep(0., .105, h));
         if (!autumn) sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
         sky += (1.-dusk)*vec3(1., .9, .63) * smoothstep(.99990, .99997, proximity);
         gl_FragColor = vec4(sky, 1.);
@@ -215,6 +216,8 @@ export function createLighting(sun, fill, dome, fog, background, summerDome, atm
   };
   const tinted = skyMaterial(daylight.map);
   const u = tinted.uniforms;
+  u.airColor = { value: fog.color };
+  if (summerDome) summerDome.uniforms.airColor = u.airColor;
   const towardMoon = new T.Vector3();
   const veil = { value: 0 };
   const liveDome = new T.ShaderMaterial({
@@ -234,7 +237,7 @@ export function createLighting(sun, fill, dome, fog, background, summerDome, atm
   function chooseSky() {
     if (summerDome && look === afternoon && dome.visible) { dome.material = summerDome; return; }
     if (corridor && dome.visible && (selected === daylight || selected === tinted)) {
-      skyLayer ??= riverDaylight(u.towardSun.value);
+      skyLayer ??= riverDaylight(u.towardSun.value, fog.color);
       if (skyLayer.set(lightKey, u.lite.value)) {
         dome.material = skyLayer.material;
         return;

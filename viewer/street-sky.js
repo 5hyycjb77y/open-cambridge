@@ -81,7 +81,10 @@ void main(){
   #ifdef USE_CAMBRIDGE_SKY
     sky = clearSky(sky, dir, towardSun, .78);
   #endif
-  vec2 uv = dir.xz / (h + .18) - cloudShift;
+  // Project onto the same 800 m deck as the wind. A rounded denominator
+  // limits aliasing at the horizon without stretching the whole sky.
+  float altitude = clamp(cameraPosition.y / 2625., 0., .85);
+  vec2 uv = dir.xz * (1. - altitude) / sqrt(h*h + .016) + cameraPosition.xz / 2625. - cloudShift;
   float n = 0.;
   if (cloudBias > -.5) n = lite ? oc_noise(uv*1.1) : oc_cloudDensity(uv);
   float density = smoothstep(.40,.64,n + cloudBias);
@@ -123,7 +126,7 @@ void main(){
     vec3 pearl = mix(vec3(1.,.96,.81),vec3(.69,.78,.94),smoothstep(.004,.02,d));
     sky = mix(sky,pearl,disc*clearSky);
   }
-  sky = mix(sky,horizon,veil*(1. - smoothstep(0.,.48,h)));
+  sky = mix(horizon,sky,smoothstep(0.,.09,h) * (1. - veil*(1. - smoothstep(0.,.48,h))));
   gl_FragColor = vec4(sky,1.);
   #include <colorspace_fragment>
   // Break up wide gradient bands without a separate noise texture.
