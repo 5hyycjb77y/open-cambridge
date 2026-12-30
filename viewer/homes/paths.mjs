@@ -213,9 +213,9 @@ export function paths(streets, lots, ground, walk, x, y, range) {
       if (study?.pavers) {
         if (!study.onCourt(streets)) return false;
         paving.types ??= new Array(paving.pos.length/3).fill(0);
-        paving.kind = 2;
-        const brick = new Color(0xc58e74);
-        for (const pad of study.pavers) paving.plane([pad.flat().map(v => v*10)], pathHeight, brick, study.axis);
+        paving.kind = study.asphalt ? 3 : 2;
+        const finish = new Color(study.asphalt ? 0x66625f : 0xc58e74);
+        for (const pad of study.pavers) paving.plane([pad.flat().map(v => v*10)], pathHeight, finish, study.axis);
         if (study.patio) {
           paving.kind = 1;
           paving.plane([study.patio.flat().map(v => v*10)], pathHeight, concrete, study.axis);
