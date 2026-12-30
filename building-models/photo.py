@@ -2,7 +2,7 @@
 """Inspect a photo closely and convert between photo pixels and building feet.
 
     python building-models/photo.py DIR zoom U0 V0 U1 V1 [...]      write zoom-N.png (up to 6 regions)
-    python building-models/photo.py DIR zoom "front door" "porch*"  close-ups of built parts with model edges
+    python building-models/photo.py DIR zoom "front door" "porch*"  close-ups of built parts with model edges (up to 6)
     python building-models/photo.py DIR feet x=-27.5 U,V [...]      photo pixels to feet on x=, y= or z= plane
     python building-models/photo.py DIR wall NAME U0,V0,U1,V1 [...] opening pixels projected onto a part's wall (any angle)
     python building-models/photo.py DIR pixel X,Y,Z [...]           building feet to photo pixels
@@ -10,7 +10,8 @@
 
 DIR is a work folder such as building-models/work/9544. Pixel coordinates are in photo-0.png
 pixels (matching solved.json and spec.json). Dark crops are brightened for legibility; do not
-sample colors from zoom sheets. Pass --photo photo-1 to inspect another photo.
+sample colors from zoom sheets. It opens the photo named in reading.json, or photo-0. Add --photo photo-1
+anywhere to inspect another. Each zoom writes a new zoom-N.png and prints its path: open that one.
 """
 
 import fnmatch
@@ -122,32 +123,53 @@ def camera(d, name):
     return cams[name]
 
 
+def pick(parts, names):
+    """What to show for each name: up to three parts one by one, or more of them together in one close-up.
+    A window or door is built as several parts, such as "front A window 2 frame", so its own name finds them all."""
+    out, unknown = [], []
+    for a in names:
+        exact = [p for p in parts if fnmatch.fnmatchcase(p[0], a)]
+        some = exact or [p for p in parts if fnmatch.fnmatchcase(p[0], a + " *")]
+        if not some:
+            unknown.append(a)
+        elif len(some) > 3 or not exact or len(names) > 1:
+            out.append((a, np.vstack([p[3] for p in some])))
+        else:
+            out += [(p[0], p[3]) for p in some]
+    return out, unknown
+
+
 def zoom(d, name, args):
     from look import edges
     from render import raster
     from solve import project
 
     d, im, k = load(d, name)
-    if all(re.fullmatch(r"-?\d+(\.\d+)?", a) for a in args):
+    numbers = " ".join(args).split()  # also when the shell passes them as one word
+    if all(re.fullmatch(r"-?\d+(\.\d+)?", a) for a in numbers):
+        args = numbers
         v = [float(a) for a in args]
         if len(v) % 4 or not 1 <= len(v) // 4 <= 6:
             sys.exit("Give four numbers for each region, up to six regions.")
         return sheet([close_up(im, k, v[i : i + 4]) for i in range(0, len(v), 4)], fresh(d), 1 if len(v) == 4 else 2)
     cam = camera(d, name)
     K = pickle.loads((d / "parts.pkl").read_bytes())
-    picked = [p for p in K["parts"] if any(fnmatch.fnmatch(p[0], a) for a in args)]
+    picked, unknown = pick(K["parts"], args)
+    if unknown:
+        print("No part has this name:", ", ".join(unknown), "(part.py DIR list shows them)")
     if not picked:
-        sys.exit("No part has that name. Run part.py DIR list to inspect part names.")
-    if len(picked) > 3 and len(args) == 1:
-        picked = [(args[0], None, None, np.vstack([p[3] for p in picked]), None)]
+        sys.exit("Nothing to show.")
+    if picked[6:]:
+        print("Not shown, only six fit:", ", ".join(n for n, _ in picked[6:]))
     drawn = raster(K["parts"], K["colors"], cam, None, tuple(cam["size"]))
     ph = cv2.resize(im, tuple(cam["size"]), interpolation=cv2.INTER_AREA)
     red = edges(ph, drawn)
     cells = []
-    for n, *_, V, _F in picked[:3]:
+    for n, V in picked[:6]:
         uv, z = project(cam["cam"], V, cam["size"])
         uv = uv[z > 1]
         if not len(uv):
+            print(f"{n} is behind the camera")
             continue
         (u0, v0), (u1, v1) = uv.min(0), uv.max(0)
         pad = max(30, 0.25 * max(u1 - u0, v1 - v0))
@@ -348,15 +370,28 @@ def marks(d, name):
     print("A mark far from all the others lands far off even when it is right. Look at it before you move or drop it.")
 
 
+def main_photo(d):
+    """The photo the reading was made from. Marks, boxes and most questions are about that one."""
+    f = Path(d) / "reading.json"
+    try:
+        return json.loads(f.read_text()).get("photo", "photo-0")
+    except (OSError, ValueError, AttributeError):
+        return "photo-0"
+
+
 def main(a):
-    name = "photo-0"
+    name = None
     if "--photo" in a:
         i = a.index("--photo")
+        if i + 1 == len(a):
+            sys.exit("Name the photo after --photo, as in --photo photo-1")
         name = a[i + 1]
         a = a[:i] + a[i + 2 :]
     if len(a) < 2:
         sys.exit(__doc__)
     folder, what, *rest = a
+    if name is None and (name := main_photo(folder)) != "photo-0":
+        print(f"Using {name}, the photo in reading.json")
     if what == "marks" and not rest:
         marks(folder, name)
     elif what in ("zoom", "feet", "wall", "pixel") and rest:

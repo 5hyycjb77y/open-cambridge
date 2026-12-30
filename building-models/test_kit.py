@@ -383,6 +383,29 @@ class Kit(unittest.TestCase):
         with self.assertRaises(ValueError):
             solve.wall_camera(cam, dict(win, type="door"))
 
+    def test_photo_names_and_tiny_panes(self):
+        import panes
+        import photo
+
+        v = np.zeros((3, 3))
+        parts = [(n, "wood", "photo", v, None) for n in ("front A window 2 frame", "front A window 2 glass", "chimney", "rail 1", "rail 2", "rail 3", "rail 4")]
+        out, unknown = photo.pick(parts, ["front A window 2", "chimney", "nope"])
+        self.assertEqual([n for n, _ in out], ["front A window 2", "chimney"])
+        self.assertEqual(len(out[0][1]), 6)
+        self.assertEqual(unknown, ["nope"])
+        self.assertEqual([n for n, _ in photo.pick(parts, ["rail*"])[0]], ["rail*"])
+        self.assertEqual([n for n, _ in photo.pick(parts, ["front*"])[0]], ["front A window 2 frame", "front A window 2 glass"])
+        for w in (3, 10, 30):
+            self.assertGreater(len(panes.ring(np.zeros((6, w, 3), np.uint8), 0.4, 0.5)), 0)
+
+    def test_doors_on_angled_walls_face_the_right_way(self):
+        import backs
+
+        for wall, turn, faces in (("front", 0, "front"), ("front", 180, "back"), ("left", 0, "left"), ("right", 90, "back")):
+            door = dict(type="door", name="d", wall=wall, at=2, turn=[10, 5, turn], box=[0, 3, 0, 7])
+            self.assertEqual([h[:2] for h in backs.openings([door], {})], [("door", faces)])
+        self.assertEqual(next(backs.openings([dict(door, wall="front", turn=[10, 5, 0])], {}))[3].coords[0], (12, 6.5))
+
     def test_round_light_leaves_the_corners_of_the_wall_intact(self):
         for wall in build.SIDE:
             b = build.Building.__new__(build.Building)

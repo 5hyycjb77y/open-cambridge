@@ -10,7 +10,7 @@ WORK = KIT / "work"  # ignored by Git
 PHOTOS = WORK / "photos"
 SITE = "https://housing.crschmidt.net"
 COLLECTIONS = {"photo_2019": "prop-images", "photo_2021": "cambma-images-2021"}
-CITY = "https://www.cambridgema.gov/propertydatabase"  # one building at a time, once a person approves. See city-photos.md
+CITY = "https://www.cambridgema.gov/propertydatabase"  # for the links find.py prints, and for one record a person is authorized to fetch. See city-photos.md
 MOST = 6  # a lot with many condo accounts repeats one picture
 
 sys.path.insert(0, str(KIT))
@@ -53,3 +53,24 @@ def photos_for(row, lots_by_row, by_lot):
                 seen.add(r["property_id"])
                 out.append(r)
     return out[:MOST]
+
+
+def flat_things(P, roof, least=8, low=1.2, high=9):
+    """Groups of laser points with a flat top that stand clear of the roof below, such as a chimney or a hatch. P is x, y, z.
+    Labels don't matter: the scan often files chimneys and vents as plants. Leaves have no flat top, so they drop out."""
+    import numpy as np
+
+    P = P[np.isfinite(roof) & (P[:, 2] > roof + low) & (P[:, 2] < roof + high)]
+    left = list(range(len(P)))
+    while left:
+        group, todo = [], [left.pop()]
+        while todo:
+            i = todo.pop()
+            group.append(i)
+            close = {j for j in left if np.hypot(*(P[i, :2] - P[j, :2])) < 1.8}
+            left = [j for j in left if j not in close]
+            todo += close
+        q = P[group]
+        flat = abs(q[:, 2] - np.median(q[:, 2])) < 0.7
+        if flat.sum() >= least and flat.mean() > 0.75:
+            yield q[flat]

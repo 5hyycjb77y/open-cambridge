@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Query a building's lidar points without writing code.
 
-    python building-models/laser.py DIR box X0 X1 Y0 Y1 [Z0 Z1]    planes, levels and wall lines in a box
+    python building-models/laser.py DIR box X0 X1 Y0 Y1 [Z0 Z1]    planes, levels and wall lines in a box. Needs no built model
     python building-models/laser.py DIR box NAME                   same, over a part of the built model (+/- 3 ft z)
     python building-models/laser.py DIR draw [X0 X1 Y0 Y1 [Z0 Z1]] write laser.png (plan, front and right side)
     python building-models/laser.py DIR score [all]                score every upward surface against the lidar
@@ -36,7 +36,7 @@ def load(d):
 def parts_of(d):
     f = Path(d) / "parts.pkl"
     if not f.exists():
-        sys.exit("No built model yet. Run model.py finish first, or give the box in feet.")
+        sys.exit("No built model yet, so parts have no names. Give the box in feet, as in: box -16 -13 -10 10")
     return [p for p in pickle.loads(f.read_bytes())["parts"] if p[1] != "ground"]
 
 
@@ -332,10 +332,11 @@ def main(a):
     if len(a) < 2 or a[1] not in ("box", "draw", "score"):
         sys.exit(__doc__)
     folder, what, *rest = a
+    words = " ".join(rest).split()  # four numbers can arrive as one word when a shell doesn't split a variable
     if what == "score":
         return score(folder, rest == ["all"])
     try:
-        b = [float(v) for v in rest]
+        b = [float(v) for v in words]
     except ValueError:
         b = None
     if what == "draw":

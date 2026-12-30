@@ -20,7 +20,7 @@ Read these first, in `building-models/assessor-photos/`: `reading.md`, then `rev
 
 1. **Match.** Look at `DIR/read.png`, or at every `DIR/read-photo-*.png` if there are several, and choose the clearest. Compare the outline, stories, roof, neighbors and house number with the plan. If it's another building, mostly hidden or changed since spring 2021, write one to three sentences to the skipped file and go to the next row.
 2. **Read.** Write `DIR/reading.json`. Get the corner names right, add a mark at ground level if you can see one, and list every visible window. If another photo shows a wall the first one doesn't, add it under `more`.
-3. **Build.** `PY building-models/assessor-photos/tools/apply_row.py <row> --model <ID> --thinking <LEVEL>`. Act on every line that starts with `LOOK`.
+3. **Build.** `PY building-models/assessor-photos/tools/apply_row.py <row> --model <ID> --thinking <LEVEL>`. Act on every line that starts with `LOOK`. Build again after every change to the reading: `model.py save` refuses a model that is older than its reading.
 4. **Review.** Before you open them, write down what the photo shows: stories, windows on each wall, doors, steps, rails, porches, bays, dormers, chimneys, trim and color bands. Then look at `review.png`, `drape.png`, `compare.png` and `openings.png` in `DIR`, even if the gate passes. Compare them with your list.
 5. **Fix the cause and build again.** Two rounds are normal. After four, skip the row.
 6. **Go through "Before you call it done" in `review.md`, all six points.** A fresh reviewer checks exactly these. Fixing them now is much cheaper than another agent and another build. Say in your report that you did it, and what it turned up.

@@ -176,4 +176,32 @@ Four things earlier models ran into:
 - A `column` needs two numbers for `z`. `"ground"` works for blocks only.
 - Near a raised door, `steps` marked `guess` get their `count` from the door's height, whatever you wrote. To keep your own, use plain blocks and `"stoop": false`.
 
+## Lessons from later models
+
+**Openings**
+
+- Windows and doors are cut only into a `mass`. Behind the face of a `block` they are buried. So make a recessed panel with a door in it a `mass`, and lay thin cladding as strips around the openings.
+- A window's frame takes 0.16 ft on every side, even with `"trim": "none"`. The casing takes another 0.36 ft.
+- A door's glass always starts 0.5 ft in from its sides and top, and a door ignores `grid`. For a door that is nearly all glass, use a `window` down to the floor.
+- **Small lights.** The kit leaves out a marked opening under about 0.6 ft wide or 1 ft tall, and `apply_row.py` says so. For a transom or a row of tiny panes, mark one window around all of them with a `grid`, or use a thin `block` with `"material": "glass"`.
+- The post between joined windows is trim-colored when there is a casing. If it is dark in the photo, tint it: `"trim on *window* post": "#33302c"` in `colors`. For sliding windows, use `"style": "casement"`.
+- Next to a corner, or on a wall seen at a steep angle, the casing can run past the wall. Use `"trim": "none"` there and a thinner `post`.
+- A door that opens onto a deck gets automatic steps. Set `"stoop": false`, and draw any real steps yourself.
+- A picture window over 6 ft wide counts as an odd size at the gate. If the photo shows one, keep it and say so in `unresolved`.
+
+**Solids**
+
+- A `mass` with a `base` and a `roof` has a roof slab 0.5 ft thick. For a thin canopy or hood, set `thick`.
+- Two parts that share a face flicker in the viewer. Set a `block` 0.04 ft in or out from the wall it lies on.
+- A chimney or pipe has to start below the roof, but above the ceiling line of any wall next to it, or it shows through that wall. Check it in `views.png`.
+- Balusters are about 0.42 ft apart whatever you write. For a rail with wide gaps, use a few thin blocks.
+- For a valley between two ridges, make two masses that overlap. One list of `planes` can't do it, because the lowest plane wins.
+- Entries in `paint` apply in order, and the first one to reach a surface keeps it. Put an entry for one side before an entry for the whole mass.
+- If you replace a drafted mass with several of your own, list their unseen walls in `blank`, or each gets guessed windows.
+
+**Row houses**
+
+- Two houses with a chimney on the shared wall each get only the half on their own side, up to the outline.
+- Laser points and photos from the house next door help here. Its photo may show your corner better.
+
 Shared files in `specs/` are full examples, under their `spec` key.

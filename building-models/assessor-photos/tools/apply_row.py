@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from common import KIT, WORK
+from common import KIT, WORK, flat_things
 
 LISTS = ("notes", "unresolved")  # later steps need lists
 
@@ -60,6 +60,17 @@ def moved(d, solved, least=0.35):
             yield p["name"], [round(float(v), 1) for v in (mark[1] - mark[0], mark[3] - mark[2], now[1] - now[0], now[3] - now[2])]
 
 
+def tiny(d, solved):
+    """Openings that were dropped because they are too small, not because they missed the wall."""
+    from shorthand import expand
+
+    spec, facts = (json.loads((d / n).read_text()) for n in ("spec.json", "facts.json"))
+    kept = {p["name"] for p in expand(spec, facts, solved["boxes"])}
+    for name, (u0, u1, z0, z1) in solved["boxes"].items():
+        if name not in kept and "outline" not in name and (u1 - u0 <= 0.6 or z1 - z0 <= 1):
+            yield name, (round(u1 - u0, 1), round(z1 - z0, 1))
+
+
 def unmodeled(d, least=12):
     """Patches of laser roof with no model under them: decks, ells and porches, or a part torn down since."""
     import numpy as np
@@ -89,6 +100,29 @@ def unmodeled(d, least=12):
         if len(group) >= least:
             found.append(P[group])
     return sorted(found, key=len, reverse=True)[:4]
+
+
+def standing(d, least=8):
+    """Flat-topped things the laser saw on a roof that the model lacks, or has much too small, as (points, share covered)."""
+    import numpy as np
+    import shapely
+    from check import top
+    from shapely.geometry import Polygon
+
+    facts, P = json.loads((d / "facts.json").read_text()), np.load(d / "points.npy")
+    parts = [p for p in pickle.loads((d / "parts.pkl").read_bytes())["parts"] if p[1] != "ground"]
+    here = shapely.union_all([Polygon(r).buffer(0) for r in facts["footprint"]])
+    P = P[(P[:, 4] == 1) & ~np.isin(P[:, 3], (2, 7, 18)) & shapely.contains_xy(here, P[:, 0], P[:, 1])]
+    if not len(P):
+        return
+    big = [(V, F) for *_, V, F in parts if np.ptp(V[:, 0]) * np.ptp(V[:, 1]) > 60]
+    roof = np.max([top(V, F, P[:, :2]) for V, F in big] or [np.full(len(P), -np.inf)], axis=0)
+    for q in flat_things(P[:, :3], roof, least):
+        z, whole = np.median(q[:, 2]), shapely.MultiPoint(q[:, :2]).convex_hull
+        tall = [shapely.MultiPoint(V[:, :2]).convex_hull.buffer(0.2) for *_, V, _ in parts if abs(V[:, 2].max() - z) < 1.5]
+        have = shapely.union_all(tall or [Polygon()]).intersection(whole).area / max(whole.area, 0.01)
+        if have < 0.5:
+            yield q, have
 
 
 def main(row, *flags):
@@ -127,6 +161,14 @@ def main(row, *flags):
     for q in unmodeled(d):
         (x0, y0), (x1, y1) = q[:, :2].min(0), q[:, :2].max(0)
         print(f"LOOK: the laser has {len(q)} roof points at about {sorted(q[:, 2])[len(q) // 2]:.0f} ft with no model under them, x {x0:.0f} to {x1:.0f}, y {y0:.0f} to {y1:.0f}. Model that part, or say in unresolved why not")
+    found = sorted(standing(d), key=lambda t: -len(t[0]))
+    if found[4:]:
+        print(f"LOOK: the laser has {len(found)} things standing on the roof that the model lacks. The largest four:")
+    for q, have in found[:4]:
+        (x0, y0), (x1, y1) = q[:, :2].min(0), q[:, :2].max(0)
+        print(f"LOOK: the laser has {len(q)} points with a flat top at about {sorted(q[:, 2])[len(q) // 2]:.1f} ft, standing on the roof at x {x0:.1f} to {x1:.1f}, y {y0:.1f} to {y1:.1f}. The model covers {have:.0%} of it. Is it a chimney, a hatch or a vent?")
+    for name, (w, h) in tiny(d, solved):
+        print(f"LOOK: {name} is {w} by {h} ft, too small for openings, so it was left out. The camera isn't at fault. See 'Small lights' in parts.md")
     sizes = {p["file"][:-4]: p["size"] for p in facts["photos"]}
     if not solved["cameras"]:
         print("LOOK: no camera was solved. Add marks or edges")

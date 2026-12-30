@@ -15,9 +15,10 @@ Do two or three buildings yourself first. You need to know what a good one looks
 | 4. Pilot | One modeler | Five varied buildings are finished and you like them |
 | 5. Model | Modelers, about five rows each | Each row is saved or skipped, with a reason |
 | 6. Review | A reviewer who didn't model it | Each row is `accept`, `fix` or `reject` |
-| 7. Final look | A person | You have looked at every overlay |
-| 8. Clean up | You | The work folders of finished rows are cleared |
-| 9. Share | You | One pull request with only spec files |
+| 7. Compare attached houses | You | `neighbors.py` has no unexplained `LOOK` lines |
+| 8. Final look | A person | You have looked at every overlay |
+| 9. Clean up | You | The work folders of finished rows are cleared |
+| 10. Share | You | One pull request with only spec files |
 
 **Don't skip the pilot.** A misunderstanding in five buildings takes minutes to fix. In fifty it costs the whole batch.
 
@@ -55,7 +56,13 @@ Make contact sheets, 12 photos to a page:
 .venv/bin/python building-models/assessor-photos/tools/contact.py 8004 8067 8124
 ```
 
-After modeling, draw all the finished models on one sheet, `building-models/work/review.png`. Use about 12 rows at a time so that you can still see them:
+After modeling, check that attached houses agree about shared chimneys and wall colors. [What to do with the answer](review.md#compare-attached-houses).
+
+```bash
+.venv/bin/python building-models/assessor-photos/tools/neighbors.py 8004 8067 8124
+```
+
+Then draw all the finished models on one sheet, `building-models/work/review.png`. Use about 12 rows at a time so that you can still see them:
 
 ```bash
 .venv/bin/python building-models/batch.py review 8004 8067 8124
@@ -95,10 +102,11 @@ In Claude Code, [workflows/model-queue.js](workflows/model-queue.js) runs all of
 
 1. Run `scan.py`, then `prepare.py`, as above. The queue doesn't use the network.
 2. Run it with `do: "match"`. Give `groups` of about five rows, with rows on one lot together, and everything `scan.py` printed.
-3. Read the verdicts. Ask the person once about City photos for rows that need them.
+3. Read the verdicts. For rows with no usable photo, look for an [authorized local one](city-photos.md), or skip them. Approval of the batch doesn't allow fetching City pages.
 4. Run it with `do: "model"` and five varied rows. Show the person, and wait. Then run it with the rest.
-5. For each row that comes back `ready`, look at the overlay and save it. Nothing in the queue saves, so a rejected model can't slip through. Look into `needs lead` rows yourself.
-6. Clean up saved rows with `clean.py`.
+5. Run `neighbors.py` on all the rows. No agent in the queue sees two houses together, so this is your job. Fix what it finds.
+6. For each row that comes back `ready`, look at the overlay and save it. Nothing in the queue saves, so a rejected model can't slip through. Look into `needs lead` rows yourself.
+7. Clean up saved rows with `clean.py`.
 
 The comments at the top of the file list what to pass. Every agent can also return a `lesson`: something in the guide or a tool that cost it time. Read those at the end, and fix the guide.
 
@@ -115,7 +123,7 @@ If the queue stops, start it again with the same input and its run ID. Finished 
 
 Skip it, and write one to three sentences in `building-models/work/skipped/<row>.txt`, when:
 
-- the photo shows another building, or you can't tell, and the City's site has no [better one](city-photos.md)
+- the photo shows another building, or you can't tell, and there is no authorized [better one](city-photos.md)
 - fewer than four roof corners or wall edges can be seen
 - the laser scan has no roof there
 - the building changed between the photo and the 2021 laser scan

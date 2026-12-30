@@ -40,7 +40,7 @@ In one batch, all 26 first reviews sent the model back. The building, camera and
 1. **Parts you typed in feet.** This was the most common one: chimneys, posts, columns, hoods, rails, cornices, gutters and bays that were 0.5 to 1 ft off, or twice too thick. The gate doesn't check them. Look at each with `photo.py DIR zoom "NAME*"`, and correct both its edges and its thickness.
 2. **Windows and doors.** Act on each `LOOK: the kit changed ...` line. Does the box hold the whole frame, both sashes and any arch? Does a door box hold the whole leaf? Do windows that stack in the photo stack in the model?
 3. **The right wall.** Next to a corner, a bay or a recess, check in `views.png` that a window sits on the wall you see it on, with nothing drawn twice.
-4. **What the laser saw.** Act on each `LOOK: the laser has ...` line. Run `laser.py DIR score` for roofs that are off, and `laser.py DIR box` along the front steps and yard: the laser often has the real landing, slope and ground.
+4. **What the laser saw.** Act on each `LOOK: the laser has ...` line. One about points standing on the roof is often a chimney, hatch or vent that the photo hides. The scan labels many of these as plants. Run `laser.py DIR score` for roofs that are off, and `laser.py DIR box` along the front steps and yard: the laser often has the real landing, slope and ground.
 5. **Broken geometry.** In all four views, look for posts that come through a roof, windows cut off by an eave, stubs with nothing under them, upright fins between roofs, and floating doors or trim.
 6. **Your list from the photo.** Go through everything you can see, also color bands, panels, trim, brick bases and set-back floors. Model it, or name it in `unresolved`. Also say there which windows, steps and railings are guesses.
 
@@ -51,6 +51,16 @@ The person or assistant who made a model tends to see what they meant to make. S
 On one building this found windows a foot too tall and doors too narrow, after the gate and the maker's own review had both passed. One review by an AI agent took about two minutes and 150,000 tokens. Skip it only for a quick draft.
 
 The reviewer can be wrong too. Check each finding against the photo and laser before you change anything. Ask for a second review only if the camera or the main shape changed.
+
+## Compare attached houses
+
+Each house is modeled alone, so row houses and twins can disagree about what they share. Reviews of single buildings miss this. In one batch every model had passed, yet four chimneys on shared walls were drawn twice, in two colors, or as two small pipes. Once all the rows are built, run:
+
+```bash
+.venv/bin/python building-models/assessor-photos/tools/neighbors.py 8004 8067 8124
+```
+
+It finds the pairs that touch, and needs no network. For each `LOOK` line, compare the photos and laser of both rows. Then fix both readings and build both again. It doesn't compare roof heights, siding details or cornices, so look at the two `views.png` side by side as well.
 
 ## What the gate checks
 
@@ -87,21 +97,25 @@ Do these in order.
    **On a wall seen at a steep angle, the kit also limits each window to 2.4 to 3.1 ft wide**, and `"snap": false` doesn't stop that. For a wider or narrower one, list it under `parts` instead, with its own `at`: `{"type": "window", "name": "side window 1", "wall": "right", "at": -12.1, "px": ["photo-0", 837, 158, 915, 367], "snap": false, "from": "photo"}`.
 6. **Check both ends of each wall edge.** The gate can pass with a wall corner right at the bottom and a foot off at the top. If they disagree, the eave is probably deeper than you assumed. Compare the outline with where the laser roof ends.
 
+7. **If two photos show the roof edge at different heights**, trust the one that agrees with the laser.
+8. **If leaves hide the ends of a wall**, the outline score measures the leaves. Judge by the corners and windows you can see, and give the reason in `unresolved`.
+
 Don't change a mark only to clear a warning, and don't use positions from your own earlier result as new marks.
 
 ## Helpful commands
 
 With two photos, `review.png` shows the boxes on both, and the summary has a line for each camera. Check them separately.
 
-Add `--photo photo-1` to `photo.py` if you read the second photo.
+`photo.py` opens the photo named in `reading.json`. Add `--photo photo-1` for another one.
 
 | Question | Command, after `.venv/bin/python building-models/` |
 | --- | --- |
-| What is in this part of the photo? | `photo.py DIR zoom U0 V0 U1 V1` |
-| Does a part sit right on the photo? | `photo.py DIR zoom "front A door*"` |
+| What is in this part of the photo? | `photo.py DIR zoom U0 V0 U1 V1`, as in `photo.py building-models/work/8004 zoom 820 400 1100 760`. It prints the name of the picture to open |
+| Does a part sit right on the photo? | `photo.py DIR zoom "front A door*" "chimney"`, up to six at a time |
+| Do attached houses agree? | `assessor-photos/tools/neighbors.py ROW ROW` |
 | How big is this opening on that wing or bay? | `photo.py DIR wall "A" U0,V0,U1,V1` |
 | Which roof surfaces are off? | `laser.py DIR score` |
-| What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1`, as four separate numbers, after the first build |
+| What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1`, as numbers. It works before the first build |
 | Is a porch or bay roof missing? | `low_roofs.py DIR` |
 | Where are the corners, in feet? | `assessor-photos/tools/corners.py ROW` |
 | Where did the windows end up, as marks for a second photo? | `assessor-photos/tools/corners.py ROW --windows` |

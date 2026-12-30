@@ -36,15 +36,17 @@ def openings(parts, boxes):
             continue
         b = p.get("box") or boxes.get(p["name"])
         if b and "turn" in p:
-            a = np.radians(p["turn"][2] + 180)
-            n = np.cos(a), np.sin(a)
+            a = np.radians(p["turn"][2])
+            turn = lambda x, y: (x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a))  # noqa: E731
+            n = turn(*OUT[p["wall"]])
             wall = max(OUT, key=lambda w: OUT[w][0] * n[0] + OUT[w][1] * n[1])
-            u = (b[0] + b[1]) / 2
+            u, at = (b[0] + b[1]) / 2, p.get("at", 0)
+            spot = turn(*((at, u) if p["wall"] in ("front", "back") else (u, at)))
             yield (
                 "door" if p["type"] == "door" else "window",
                 wall,
                 p["name"],
-                Point(p["turn"][0] + n[1] * u, p["turn"][1] - n[0] * u),
+                Point(p["turn"][0] + spot[0], p["turn"][1] + spot[1]),
                 float(b[2]),
                 float(b[3]),
                 p.get("from", "guess"),

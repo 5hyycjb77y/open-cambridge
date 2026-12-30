@@ -188,6 +188,52 @@ class Guide(unittest.TestCase):
             self.assertEqual(len(found), 1)
             self.assertGreater(found[0][:, 0].min(), 10)
 
+    def test_small_openings_are_named_as_small(self):
+        from unittest import mock
+
+        import apply_row
+        import shorthand
+
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            for n in ("spec.json", "facts.json"):
+                (d / n).write_text("{}")
+            solved = {"boxes": {"transom": [0, 3, 8, 8.7], "lost": [0, 3, 4, 8], "kept": [5, 8, 4, 8]}}
+            with mock.patch.object(shorthand, "expand", lambda *_: [{"name": "kept"}]):
+                self.assertEqual(list(apply_row.tiny(d, solved)), [("transom", (3, 0.7))])
+
+    def test_flat_things_on_a_roof(self):
+        import numpy as np
+        from common import flat_things
+
+        chimney = np.array([[x, y, 24.0] for x in (1, 2, 3) for y in (1, 2, 3)])
+        leaves = np.array([[20 + i % 3, i // 3, 22.0 + i * 0.7] for i in range(9)])
+        P = np.r_[chimney, leaves]
+        self.assertEqual([len(q) for q in flat_things(P, np.full(len(P), 20.0))], [9])
+        self.assertEqual(list(flat_things(P, np.full(len(P), 23.5)))[:1], [])
+
+    def test_attached_houses_are_compared(self):
+        import neighbors
+        import numpy as np
+        from shapely.geometry import box
+
+        def house(row, x0, things, points=()):
+            r = neighbors.Row.__new__(neighbors.Row)
+            r.row, r.outline, r.things = row, box(x0, 0, x0 + 20, 30), things
+            r.points, r.roof = np.array(points, float).reshape(-1, 3), lambda xy: np.full(len(xy), 20.0)
+            return r
+
+        thing = lambda x0, x1, color: dict(name="chimney", color=color, shape=box(x0, 10, x1, 13), z=24.0)  # noqa: E731
+        seen = [[x, y, 24] for x in (18.5, 19.5, 20.5, 21.5) for y in (10, 11.5, 13)]
+        halves = house("1", 0, [thing(18, 20, "#808080")], seen), house("2", 20, [thing(20, 22, "#808080")])
+        self.assertEqual(neighbors.compare(*halves), [])
+        twice = house("1", 0, [thing(18, 20.9, "#808080")]), house("2", 20, [thing(19, 22, "#808080")])
+        self.assertIn("overlap", neighbors.compare(*twice)[0])
+        colors = house("1", 0, [thing(18, 20, "#808080")]), house("2", 20, [thing(20, 22, "#a03020")])
+        self.assertIn("differ in color", neighbors.compare(*colors)[0])
+        missing = house("1", 0, [], seen), house("2", 20, [])
+        self.assertIn("one thing across the wall", neighbors.compare(*missing)[0])
+
     def test_clean_keeps_what_it_says(self):
         import contextlib
         import io

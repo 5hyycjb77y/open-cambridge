@@ -56,7 +56,8 @@ def main():
         for p in found:
             years = " and ".join(k[-4:] for k in ("photo_2019", "photo_2021") if p[k] == "1")
             facts = ", ".join(v for v in (p["style"], p["stories"] and p["stories"] + " stories", p["wall"], p["year_built"] and "built " + p["year_built"]) if v)
-            print(f"   photo saved {years}, account {p['property_id']}: {facts or 'no description'}")
+            away = "" if lot in (p["lot"], p["unit_lot"]) else f"   << from lot {p['lot'] or p['unit_lot']}, not this building's main lot, so it may show a neighbor"
+            print(f"   photo saved {years}, account {p['property_id']}: {facts or 'no description'}{away}")
         if not found:
             print("   no saved photo")
         if a.target:
