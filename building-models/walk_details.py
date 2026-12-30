@@ -348,6 +348,91 @@ def entrance_joinery(row, building_id, digest, name, v):
         yield plate("#523820", .145, y, z, .09, .087 * height)
 
 
+def porch_profiles(row, building_id, digest):
+    """Continuous soffits for the block samples under two porches.
+    Keep the saved depth, piers, capitals, half walls and keystones.
+    """
+    key = row, building_id, digest
+    if key not in ((4212, "691-2", "c49eb1a040d4"), (4349, "682-5", "5c360610692c")):
+        return {}
+
+    def arc(mid, radius, base, rise, quarter=False):
+        angles = np.linspace(np.pi, np.pi/2 if quarter else 0, 17 if quarter else 33)
+        return [(mid + radius * np.cos(t), base + rise * np.sin(t)) for t in angles]
+
+    def panel(points, start, end, side=False):
+        solid = build.Manifold.extrude(build.outline(points), end - start)
+        if side:
+            return solid.rotate([90, 0, 0]).translate([0, end, 0]).to_mesh()
+        return solid.rotate([90, 0, 90]).translate([start, 0, 0]).to_mesh()
+
+    if row == 4349:
+        # 30 Chalk. At the return the arch flattens just before
+        # meeting the house. Heights fitted through the sample centers.
+        front = arc(-4.3, 5.3, 9, 1.9) + [(1, 11.5), (-9.6, 11.5)]
+        side = arc(-20.68, 5.12, 9, 1.9, True) + [(-19.8, 10.9), (-19.8, 11.5), (-25.8, 11.5)]
+        return {"front arch": panel(front, -27.9, -27.4),
+                "right arch": panel(side, -11.8, -11.3, True)}
+
+    # At Pearl both half-round casings have a six-inch reveal. The
+    # clapboard backing ends inside the casing, above its inner curve.
+    pieces = {}
+    for label, mid in (("left", 4.35), ("right", -1.5)):
+        wood = arc(mid, 1.95, 9.45, 1.95) + [(mid + 1.95, 12.55), (mid - 1.95, 12.55)]
+        trim = arc(mid, 1.95, 9.25, 1.95) + arc(mid, 2.45, 9.25, 2.45)[::-1]
+        pieces[label + " arch spandrel"] = panel(wood, -42.3, -41.85)
+        pieces[label + " arch trim"] = panel(trim, -42.48, -42)
+    return pieces
+
+
+def entrance_rails(row, building_id, digest):
+    """Photo-0 in each model. Estimate iron widths, spacing and hidden
+    anchors from the two tread runs in feet. Keep all feet on the steps.
+    """
+    key = row, building_id, digest
+    prince = key == (4130, "693-12", "b46a91163485")
+    fairmont = key == (4322, "683-3", "a7993b202fd6")
+    if not (prince or fairmont):
+        return
+
+    def bar(y, x0, z0, x1, z1, width, thick):
+        return build.hull([[x, y + dy, z + dz] for x, z in ((x0, z0), (x1, z1))
+                           for dy in (-width/2, width/2) for dz in (-thick/2, thick/2)]).to_mesh()
+
+    def post(x, y, floor, top):
+        return build.box(x - .049, x + .049, y - .049, y + .049, floor - .03, top).to_mesh()
+
+    if fairmont:
+        # 38 Fairmont. A thin rail to the left of the storm door. The
+        # evergreen on the other side hides the edge of the flight.
+        y = -4.84
+        yield bar(y, -27.33, 4.16, -21.45, 8.07, .112, .124)
+        yield post(-27.19, y, 1.476, 4.25)
+        yield post(-21.64, y, 5.20, 7.94)
+        return
+
+    # 46 Prince. Three runs, with a row of small rings just under the
+    # handrail and another against the lower bar, then a short flat return.
+    circle = build.CrossSection.circle
+    loop = build.Manifold.extrude(circle(.147, 8) - circle(.113, 8), .04).rotate([90, 0, 0])
+    for y in (-7.04, 0, 7.04):
+        yield bar(y, -35.24, 3.96, -30.95, 7.39, .13, .104)
+        yield bar(y, -35.15, 1.95, -30.95, 5.31, .072, .071)
+        yield post(-35.15, y, 1.294, 4.04)
+        yield post(-30.95, y, 4.70, 7.39)
+        for i in range(14):
+            x, z = -35.15 + .30 * i, 1.95 + .24 * i
+            if i:
+                yield build.box(x - .023, x + .023, y - .023, y + .023, z, z + 2.08).to_mesh()
+            for dz in (.31, 2.005):
+                yield loop.translate([x + .15, y + .02, z + dz]).to_mesh()
+        yield bar(y, -30.95, 7.39, -29.46, 7.39, .13, .104)
+        yield bar(y, -30.95, 5.31, -29.53, 5.31, .072, .071)
+        yield post(-29.53, y, 4.70, 7.39)
+        for x in (-30.59, -30.23, -29.87):
+            yield build.box(x - .023, x + .023, y - .023, y + .023, 5.31, 7.39).to_mesh()
+
+
 def tremont_glazing():
     """Photo-0 at 8 Tremont shows twelve lobes in each high window.
     Trace them as one piece over the existing glass strips. Centers and
@@ -565,13 +650,23 @@ def pack(row, compact=False, fit_grid=False):
     amory = row == 6273 and saved["building_id"] == "394-25" and digest == "99970dfe1b74"
     winter = row == 6973 and saved["building_id"] == "393-6" and digest == "542f99077425"
     groups, panes = {}, []
+    for m in entrance_rails(row, saved["building_id"], digest):
+        groups.setdefault(("paint", "#38383b"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     if row == 5346 and saved["building_id"] == "441-40" and digest == "213e03cb6b7f":
         for m in tremont_glazing():
             groups.setdefault(("paint", "#c3c2bc"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     if row == 5371 and saved["building_id"] == "503-11" and digest == "4a442be67fc3":
         for m in windsor_course():
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
+    profiles = porch_profiles(row, saved["building_id"], digest)
     for name, material, _, v, f in built["parts"]:
+        if profiles:
+            prefix, _, piece = name.rpartition(" ")
+            if prefix in profiles and piece.isdecimal():
+                if piece != "1":
+                    continue
+                panel = profiles[prefix]
+                v, f = panel.vert_properties, panel.tri_verts
         if material == "ground":
             continue
         if material == "door":
