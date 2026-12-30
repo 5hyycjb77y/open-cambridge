@@ -5,6 +5,7 @@
 // in half feet, counterclockwise from east. Keep the eight shade heights.
 import { districtStudy } from "./districts.mjs";
 import { amoryCourt } from "./neighborhood-east-amory-court.mjs";
+import { broadwayCourt } from "./neighborhood-east-broadway-court.mjs";
 import { decatur } from "./neighborhood-east-decatur.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { clifton } from "./neighborhood-east-clifton.mjs";
@@ -277,6 +278,14 @@ const clearances = new Map([
     [[-0.8989407, 0.43807034, 6.36, 27.15]]]],
   [55405, [6609, "30156,-21206,24.8", "248,52,7,68,49,46,57,73,17,70,66,20,17,16,15,13,11",
     [[0.75592592, -0.65465717, 30.21, 21.45]]]],
+  // Broadway. The nearest crown reaches the foot of the garden
+  // steps. The low leaf cards of the other two cross the deck and eave.
+  [53830, [5987, "17243,-26515,35.3", "353,83,8,65,60,59,57,38,79,50,43,18,17,20,15,15,14",
+    [[0.46849731, 0.88346492, 8.85, 14.85]]]],
+  [53831, [5987, "16919,-26423,27.6", "276,83,10,31,50,42,40,24,37,44,38,13,20,16,15,15,13",
+    [[0.46849731, 0.88346492, 19.14, 18.5]]]],
+  [53834, [5987, "17100,-25947,34.9", "349,80,15,47,41,54,77,72,18,55,87,20,19,14,20,17,14",
+    [[0.88346492, -0.46849731, 2.49, 35.01]]]],
   // The rear face of the suspended bay overlooks the large yard tree.
   [54029, [4186, "19644,-61089,45", "450,98,13,80,75,59,68,83,67,69,71,20,16,14,15,13,9",
     [[-0.61898292, -0.78540445, 28.34, 35.45]]]],
@@ -286,7 +295,7 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? decatur[row];
+  const study = clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? broadwayCourt[row] ?? decatur[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
   const variant = clifton[row] ? "clifton" : allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
     riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
@@ -296,6 +305,7 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
     sodenCourt[row] ? "soden-court" :
     websterCorner[row] ? "webster-corner" :
     amoryCourt[row] ? "amory-court" :
+    broadwayCourt[row] ? "broadway-court" :
     decatur[row] ? "decatur" :
     prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
