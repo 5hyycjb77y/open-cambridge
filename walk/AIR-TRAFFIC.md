@@ -4,6 +4,12 @@ Look up in Walk or launch **Drone** and press **Spot flight** for a 14-second tr
 
 **Display → Simulated flights** turns the aircraft layer on or off. Geometry and underground views leave it out. The scene uses the selected light's approximate local hour, or the Cambridge clock for time and weather views. Each fixed light starts shortly before a movement in that half-hour. The sample camera can show all eight aircraft regardless of the selected time.
 
+## Flying over water
+
+Try [the Charles from Harvard Bridge](../walk.html?light=day#point=5746,-8468). Choose **Drone** and let it rise above the railing. Hold **↑** until the drone is about 120 ft from launch, then use **S** to descend. Look down as you approach the surface to see the drone and its rotors in the ripples. **V** switches between the outside view and the onboard camera. The mirror uses the same aircraft in both views.
+
+Touching water ends the flight and returns you on foot to the original launch point, facing the launch direction. Landing on a roof or bridge deck is still possible. The water below a raised span can catch a drone flying under it. The simulation uses Walk’s mapped water outlines and the illustrated water level, with no allowance for tides or individual wave heights.
+
 ## Where the numbers come from
 
 - The US Department of Transportation Bureau of Transportation Statistics [July 2025 Reporting Carrier On-Time Performance archive](https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_7.zip), checked December 28, 2026, contains actual local wheels-off and wheels-on fields. After excluding cancelled and diverted flights, the July flight dates yield 12,379 BOS arrivals and 12,323 BOS departures with timing information. The [24 hourly pairs](air-traffic.json) represent totals across all 31 flight dates, grouped by local runway hour. Flights crossing midnight can land the next calendar day. This US federal dataset covers reporting carriers' domestic operations only. No passenger, carrier, tail or actual flight identifiers ship with the simulation.

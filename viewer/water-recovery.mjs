@@ -101,7 +101,12 @@ export function waterRecovery({ water, surfaces, blocked, supported = () => fals
     }
     return null;
   }
-  return { entry, ashore, open };
+  // Aircraft can reach water under a raised span. A road polygon on
+  // the deck should still protect a walker or a landing on top of it.
+  function flightWater(x, y, docks, raised) {
+    return raised && wet(x, y) && crossingAt(x, y) || open(x, y, docks);
+  }
+  return { entry, ashore, open, flightWater };
 }
 
 // Wheel events can arrive in a burst before a frame. Snapshot the start

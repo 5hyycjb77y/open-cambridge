@@ -62,6 +62,16 @@ test("bridge sidewalks, traffic lanes and the Riverside approach are dry but the
   assert.ok(shore.open(...toWorld(gangway.x, 46), true));
 });
 
+test("a drone can touch open water below high spans while lower decks and docks stay dry", () => {
+  for (const [x, y] of [harvard(900, 0), bu(300, 0), ...riverCrossings.map(([span]) => span.place((span.from + span.to) / 2, 0))]) {
+    assert.equal(shore.flightWater(x, y, true, false), false);
+    assert.equal(shore.flightWater(x, y, true, true), true);
+  }
+  assert.equal(shore.flightWater(...toWorld(gangway.x, 26), true, false), false);
+  for (const [x, y] of [[-10220, 2200], [3000, -9300]]) assert.equal(shore.flightWater(x, y, true, false), true);
+  assert.equal(shore.flightWater(2400, -4600, true, true), false);
+});
+
 test("the full Memorial bike path and public street network remain traversable", () => {
   for (const [x, y] of bikePath) assert.ok(!shore.open(x, y, true));
   for (const [name, path] of streets.paths) {

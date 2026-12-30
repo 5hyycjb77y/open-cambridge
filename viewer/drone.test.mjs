@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, heightAt } from "./drone-model.mjs";
 import { Vector3 } from "three";
 
@@ -84,6 +84,63 @@ test("it can pass under a bridge but not up through the deck", () => {
   assert.ok(under.z < 26 && under.z > 20, `${under.z}`);
   const level = { ...low, z: 28, rise: null };
   assert.ok(fly(level, { ahead: 1 }, 4, river).y < 40, "the edge of the deck is solid");
+});
+
+test("a splash returns to the launch point and heading, even when descending by inertia", () => {
+  const pond = () => ({ land: 5, water: 5, waterline: 0.5 });
+  const craft = { ...launch(72, 93, 11, 1.25), x: 8, y: 9, z: 1.1, vz: -12, rise: null, yaw: -2 };
+  const ride = { craft, yaw: -2, orbit: .25, pose: { at: [8, 9] } };
+  assert.deepEqual(droneExit(ride), [[8, 9], -1.75]);
+  for (const dt of [1 / 30, .1]) {
+    const hit = flyDrone(craft, idle, dt, pond);
+    assert.ok(hit.splash);
+    assert.equal(hit.z, .5 + GEAR);
+    assert.deepEqual(droneExit({ ...ride, craft: hit }), [[72, 93], 1.25]);
+  }
+  // Even a fast crossing of a narrow channel is tested before the far bank.
+  const brook = x => x > 9 && x < 11 ? pond() : { land: 0 };
+  const crossing = { ...craft, z: .8, vx: 60, vz: 0 };
+  const hit = flyDrone(crossing, { ...idle, sport: true, side: 1 }, .1, brook);
+  assert.ok(hit.splash && hit.x > 9 && hit.x < 11);
+});
+
+test("the waterline sits below bridge decks and roofs, with no contact while hovering", () => {
+  const bridge = () => ({ land: 25, water: 5, waterline: .5 });
+  const start = { ...launch(0, 0, 10, 0), rise: null };
+  const sink = { ...idle, climb: -1 };
+  for (const dt of [1 / 120, .05, .095]) {
+    const above = fly({ ...start, z: 34 }, sink, 3, bridge, dt);
+    assert.equal(above.z, 25 + GEAR);
+    assert.ok(above.landed && !above.splash);
+    const roof = fly({ ...start, z: 60 }, sink, 3, () => ({ ...bridge(), top: 39 }), dt);
+    assert.ok(roof.landed && !roof.splash);
+    assert.equal(roof.z, 39 + GEAR);
+    const under = fly({ ...start, z: .5 + GEAR + .04 }, idle, 1, bridge, dt);
+    assert.ok(!under.splash);
+    const down = flyDrone({ ...under, vz: -8 }, sink, dt, bridge);
+    assert.ok(down.splash);
+  }
+});
+
+test("the water mirror sees the posed aircraft from either camera and restores visibility", () => {
+  const model = droneModel(), d = { ...launch(2, 3, 10, 1), z: 14, pitch: .4, roll: .3, spin: 3 };
+  const [craft, shade] = model.group.children;
+  for (const seat of [true, false]) {
+    model.pose(d, { floor: 10, normal: new Vector3(0, 1, 0), seat, night: 0, overWater: true });
+    assert.equal(craft.visible, !seat);
+    assert.equal(shade.visible, false);
+    model.reflect(() => {
+      assert.ok(craft.visible && !shade.visible);
+      assert.deepEqual(craft.position.toArray(), [2, 14, -3]);
+      assert.equal(craft.rotation.x, -.4);
+      assert.equal(craft.children[1].rotation.y, 3);
+    });
+    assert.equal(craft.visible, !seat);
+  }
+  model.pose(d, { floor: 10, normal: new Vector3(0, 1, 0), seat: true, night: 0 });
+  assert.throws(() => model.reflect(() => { throw Error("interrupted"); }), /interrupted/);
+  assert.ok(!craft.visible && shade.visible);
+  model.dispose();
 });
 
 test("the view stays level, and comes closer in front of a wall", () => {

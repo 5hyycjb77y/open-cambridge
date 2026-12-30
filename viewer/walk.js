@@ -161,7 +161,7 @@ import { createTrips } from "./trips.js";
 import { frameBoat, frameResponse, frameRide, rideHeading, seatRide, setRiderView } from "./ride-camera.js";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
-import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
@@ -1709,7 +1709,10 @@ const survey = (x, y) => {
     const ground = boston.groundAt(x, y);
     return neighbors.survey(x, y, { land: ground, water: ground, top: boston.topAt(x, y) });
   }
-  return neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
+  const spot = neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
+  if (recovery.flightWater(x, y, !state.plain && state.districts, spot.land - spot.water > 7))
+    spot.waterline = spot.water - (ground.userData.waterOffset ?? .13);
+  return spot;
 };
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
 // path against the stonework as it is drawn.
@@ -1779,17 +1782,21 @@ function advanceDrone(dt) {
     if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
   }
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
-  if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
+  if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0, splash: false });
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
   const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
   if (road.dist > 1500 && road.dist > (ride.road ?? 0)) {
-    Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0 });
+    Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0, splash: false });
     if (!ride.edge) notice("That's the edge of the map.");
     ride.edge = true;
   } else {
     ride.edge = false;
     ride.road = road.dist;
+  }
+  if (next.splash) {
+    ride.craft = next;
+    return landDrone("Drone fell in the water. Back at the launch point.", true);
   }
   if (!ride.highNotice && next.z > CEILING + survey(next.x, next.y).land) {
     ride.highNotice = true;
@@ -1828,7 +1835,7 @@ function poseDrone() {
   if (floor === spot.land && terrain.enabled) terrain.normalAt(d.x, d.y, poseNormal);
   else poseNormal.set(0, 1, 0);
   const night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? embedNight?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
-  drone.pose(d, { floor, normal: poseNormal, seat: ride.seat, night });
+  drone.pose(d, { floor, normal: poseNormal, seat: ride.seat, night, overWater: floor === spot.waterline });
   const { eye, target } = droneCamera(d, ride, (x, y, z) => {
     const c = column(survey(x, y), z);
     return c.solid || z < c.floor + 0.8 || z > c.ceiling - 0.8;
@@ -1843,7 +1850,7 @@ function poseDrone() {
 }
 function landDrone(message, dropOff) {
   endFlyby();
-  const { pose, yaw, orbit } = ride;
+  const exit = droneExit(ride);
   ride = null;
   drone.group.removeFromParent();
   below.group.removeFromParent();
@@ -1855,7 +1862,7 @@ function landDrone(message, dropOff) {
   $("droneBar").hidden = true;
   held.clear();
   lastUI = 0;
-  if (dropOff) stepOut(pose.at, yaw + orbit);
+  if (dropOff) stepOut(...exit);
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
@@ -2475,7 +2482,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
-  const drawnWater = summerPreview && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
+  g.userData.waterOffset = bank || deck ? 4.5 : .13;
+  const drawnWater = (summerPreview || ride?.drone) && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
   const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
   if (finish) {
     drawTactile(g, x, y);
@@ -4108,8 +4116,17 @@ function draw() {
       embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
     const status = ready && !fieldLight.settling ? "ready" : "ambient";
     if(canvas.dataset.summerLight !== status) canvas.dataset.summerLight = status;
-    summerWater(renderer, city, cam, illustrated && !wet, ground, skybox,
-      pocket.matches ? Math.min(1,summerBudget.tier) : summerBudget.tier, streetTime);
+  }
+  // Reuse the cropped water mirror, including in rain and Light mode
+  // during low flight. A high or distant drone needs no additional pass.
+  if (summerPreview || drone) {
+    const flying = ride?.drone && !ride.preview;
+    const low = flying && ride.craft.z - y0 < 80;
+    const tier = summerBudget ? (pocket.matches ? Math.min(1, summerBudget.tier) : summerBudget.tier) : 0;
+    const reflect = () => summerWater(renderer, city, cam, summerStreet(roof) && (low || (summerPreview && !wet)),
+      ground, skybox, low ? Math.max(1, tier) : tier, streetTime);
+    if (flying) drone.reflect(reflect);
+    else reflect();
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life?.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
@@ -4218,6 +4235,9 @@ function dryDeck(x, y) {
   if (nav.nearest(x, y, { maxDist: 4 })) return true;
   if (!solids || state.plain || !state.districts || !river?.visible) return false;
   const h = terrain.waterAt?.(x, y) ?? 0;
+  // Survey the drawn dock boards only on a low approach. Building a
+  // fresh patch of triangles every 45 feet is wasted work at altitude.
+  if (ride?.drone && ride.craft.z > h + 20) return false;
   if (deckPatch?.root !== solids || !deckPatch.surface.contains(x, y))
     deckPatch = { root: solids, surface: levelSurfaces([solids], x, y, h) };
   return (deckPatch.surface.under(x, y, h + 2) ?? -Infinity) > h - 4.35;
