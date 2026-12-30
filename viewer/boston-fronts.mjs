@@ -2,6 +2,7 @@
 // Keep the anchors spatial so a new scan can reorder or split its records.
 export const front = {
   brick: 1, stone: 2, ribbon: 3, fins: 4, blue: 5, dalton: 6, pru: 7, bronze: 8, crown: 9,
+  cdsSilver: 10, cdsDiagonal: 11, cdsCopper: 12,
 };
 
 export function finishBoston(x, y, h, seed, paint, glass) {

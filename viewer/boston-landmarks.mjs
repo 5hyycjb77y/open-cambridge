@@ -4,18 +4,23 @@ import * as T from "three";
 import earcut from "earcut";
 import { batch, hazy } from "./boston.mjs";
 import { front } from "./boston-fronts.mjs";
+import { addBostonWest, westReplaced } from "./boston-west.mjs";
+import { computingCenter } from "./boston-cds.mjs";
+import { baker, stateHouse } from "./boston-classical.mjs";
 import { graphics } from "./summer-preview.mjs";
 import { kenmoreFrame, stadiumBay, stadiumField } from "./summer-river-landmarks.mjs";
 
-const BLUE = 0x6f93a8, STEEL = 0xa7abac, WHITE = 0xe9e6de, LIME = 0xc7bda9, RUST = 0x8a4a38, GOLD = 0xe0aa32;
+const BLUE = 0x6f93a8, STEEL = 0xa7abac, WHITE = 0xe9e6de, LIME = 0xc7bda9;
 
 // A point inside each measured roof that a drawing below replaces.
 export const REPLACED = [
+  ...westReplaced,
   [4100, -10450], [4150, -10440], [4180, -10440], [4210, -10440], // WHOOP's corner of Kenmore Square
   [4354, -10410], [4385, -10400], [4420, -10390], // the building under the moved Citgo sign
   [8028, -11180], // Prudential Tower
   [10520, -10200], // the old John Hancock building
   [2440, -10170], // BU's stacked tower, half built when the scan was flown
+  [-2895, -4223], // Baker Library
   [12990, -7010], // State House
   [-3951, -4200], // Harvard Stadium
   [15166, -8268], // Winthrop Center, still rising when the scan was flown
@@ -32,7 +37,7 @@ export function kit(b) {
     quad(p.length === 3 ? [...p, p[2]] : p, n, hex, false);
   };
   // An upright block over any outline: [x, y, x, y ...] counterclockwise, from height a to height c.
-  const prism = (ring, a, c, hex, { glass = false, windows = true, roof = 0x8d8c88, bay = 8.5, floor = 12.5, style = 0 } = {}) => {
+  const prism = (ring, a, c, hex, { glass = false, windows = true, roof = 0x8d8c88, bay = 8.5, floor = 12.5, style = 0, sides } = {}) => {
     b.profile?.(style, Math.abs(Math.sin(ring[0] + ring[1])));
     const n = ring.length / 2;
     let area = 0;
@@ -41,6 +46,7 @@ export function kit(b) {
     for (let i = 0; i < n; i++) {
       const x = ring[2 * i], y = ring[2 * i + 1], u = ring[2 * ((i + 1) % n)], v = ring[2 * ((i + 1) % n) + 1], l = Math.hypot(u - x, v - y);
       if (l < 0.1) continue;
+      if (sides) b.profile?.(sides[i] ?? style, Math.abs(Math.sin(x+y)));
       const w = Math.max(1, Math.round(l / bay)), h = Math.max(1, Math.round((c - a) / floor));
       quad([[x, a, -y], [u, a, -v], [u, c, -v], [x, c, -y]], [(v - y) / l, 0, (u - x) / l], hex, glass, windows ? [[0, 0], [w, 0], [w, h], [0, h]] : null);
     }
@@ -224,18 +230,8 @@ export function* landmarks({ walls, groundAt, detailed = graphics === "full" }) 
   }
   yield;
 
-  // BU's Center for Computing & Data Sciences: 305 ft of stacked, shifted boxes in rust red.
-  {
-    const g = groundAt(2440, -10170), box = (x, y, w, d, a, c) => block(k.rect(x, y, w, d, -0.12), g + a, g + c, RUST, { bay: 6, roof: 0x9a958c, style: front.bronze });
-    block(k.rect(2436, -10172, 176, 104, -0.12), g - 6, g + 18, 0x4b5559, { glass: true, bay: 14, floor: 18 });
-    box(2424, -10168, 184, 112, 18, 76);
-    box(2452, -10178, 128, 92, 76, 118);
-    box(2434, -10166, 132, 104, 118, 160);
-    box(2456, -10176, 112, 84, 160, 202);
-    box(2438, -10168, 108, 92, 202, 244);
-    box(2450, -10174, 98, 78, 244, 286);
-    block(k.rect(2446, -10172, 60, 44, -0.12), g + 286, g + 305, 0x6d6f70, { windows: false });
-  }
+  computingCenter({ k, block, tops, detailed });
+  addBostonWest({ k, block, tops, detailed });
 
   // Back Bay's tall three. The new Hancock keeps its measured outline and only takes a clearer glass.
   {
@@ -262,19 +258,7 @@ export function* landmarks({ walls, groundAt, detailed = graphics === "full" }) 
   }
   yield;
 
-  // Beacon Hill: the State House and its gilded dome.
-  {
-    const g = 84, x = 13050, y = -7090, turn = -0.42, c = Math.cos(turn), s = Math.sin(turn), to = (a, d) => [x + a * c - d * s, y + a * s + d * c];
-    block(k.rect(...to(0, 210), 210, 330, turn), g - 14, g + 74, 0xc4b27f, { bay: 12 });
-    for (const e of [-1, 1]) block(k.rect(...to(165 * e, 20), 150, 92, turn), g - 14, g + 66, WHITE, { bay: 12 });
-    block(k.rect(...to(0, 0), 176, 78, turn), g - 14, g + 62, 0x9d5142, { bay: 12 });
-    for (let i = 0; i < 12; i++) k.turned(...to(-44 + i * 8, -44), [[1.8, g + 20], [1.6, g + 50]], WHITE, 6);
-    k.prism(k.rect(...to(0, -42), 98, 12, turn), g + 50, g + 58, WHITE, { windows: false });
-    k.turned(...to(0, 0), [[31, g + 62], [31, g + 82], [30, g + 84]], WHITE, 24);
-    k.turned(...to(0, 0), [[29, g + 82], [28.4, g + 92], [25, g + 103], [18, g + 112], [9, g + 117], [5, g + 118]], GOLD, 24);
-    k.turned(...to(0, 0), [[4.5, g + 117], [4.5, g + 130], [0, g + 141]], WHITE, 10);
-    tops.push([k.round(...to(0, 0), 31, 12), g + 141]);
-  }
+  stateHouse({ k, block, tops, detailed });
   // The Custom House's pointed crown stands on its measured tower.
   k.turned(15828, -6815, [[46, 448], [0.02, 512]], detailed ? 0x536964 : 0x8d938e, 4);
   if (detailed) clockHouse(k,15828,-6815);
@@ -305,9 +289,7 @@ export function* landmarks({ walls, groundAt, detailed = graphics === "full" }) 
       for (let i = -5; i <= 5; i++) k.face([f(i * 30 - 0.8, -80), f(i * 30 + 0.8, -80), f(i * 30 + 0.8, 80), f(i * 30 - 0.8, 80)].map((p) => [p[0], p[1] + 0.4, p[2]]), WHITE);
     }
   }
-  // Baker Library's white cupola, the middle of the Business School's river front.
-  k.prism(k.rect(-2745, -4705, 30, 30, 0.2), 60, 92, WHITE, { windows: false });
-  k.turned(-2745, -4705, [[13, 92], [13, 112], [12, 114], [9, 123], [3, 128], [1.2, 129], [0.4, 150]], 0xd9d4c6, 12);
+  baker({ k, block, tops, detailed });
   yield;
 
   // The Zakim Bridge: two split towers, 745 ft apart, with cables down to the I-93 deck.
