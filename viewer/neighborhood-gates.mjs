@@ -77,6 +77,12 @@ export const gates = [
     row: 777, id: 1132, kind: "RETWALL", path: [89355, -21648, 89719, -21806, 90010, -21938, 90192, -22054],
     segment: 2, from: 0.81, to: 1,
   },
+  // The two iron runs at 334 Broadway already leave a gap for
+  // the path. Only the short right return needs its own drawing.
+  {
+    row: 5452, id: 1652, path: [26160, -29834, 26217, -29864],
+    segment: 0, from: 0, to: 1,
+  },
   // The white front pickets at 49 Hancock follow one existing length.
   // Keep the three side lengths, the gate and the driveway fence.
   {

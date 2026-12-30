@@ -8,6 +8,41 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Broadway and Perry Street
+
+Checked December 29, 2026. The Cambridge Historical Commission lists September 5, 2019 as the acceptance date for the Broadway views. The catalog records do not give the dates of photography.
+
+### 5452 / 488-1 · [334 Broadway](../walk.html?light=day#F_763645_2959920~row-5452)
+
+The parcel label is 332 Broadway. [Address point](../data/addresses.csv) 6721 identifies the entrance tower at 334 on 108-32. The [overlap table](../data/building-parcel-overlaps.csv) places 0.36% of this footprint on 108-79. The [Historical Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/10517) identifies the mansard, side entrance and gabled dormer. In the [joint photograph](https://cdash.cambridgema.gov/s/cdash/item/10532), look for the house on the right. The two narrow arched windows belong behind the edge of the gable. The [drawing](../viewer/neighborhood-east-mansard.mjs) sets the wall back 2.19 ft beneath that lip and fits the two polygonal bays separately below their eaves.
+
+The [side view](https://cdash.cambridgema.gov/s/cdash/item/10530) and [rear view](https://cdash.cambridgema.gov/s/cdash/item/10528) show the courtyard entrance, additional paired windows and roof terrace. Compare the [City aerial for 2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=763495,2959858,763731,2960094&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) for the extent of the flat roof. The curbside walk lines up with the gap between fences 1651 and 1652. Only the short right section gets a new illustrated railing. The colors, small brackets, arch moldings, railing profile, stair count, rear glazing and terrace details are estimates.
+
+I used three perspectives to check the same eight front openings. The fitted camera allows for a cropped photograph. Control errors below measure the projected building corners in pixels. The final column compares the rectangular part of Walk’s glass to the visible sash outlines. These are checks on the fitting views. They exclude the curved infill above the attic lights.
+
+| Historical Commission view | Image in pixels | Controls | Median / largest error | Mean intersection over union |
+| --- | ---: | ---: | ---: | ---: |
+| [Both houses](https://cdash.cambridgema.gov/s/cdash/item/10532) | 1500 × 1161 | 18 | 7.4 / 18.0 | 0.802 |
+| [Left oblique](https://cdash.cambridgema.gov/s/cdash/item/10526) | 1500 × 1081 | 24 | 14.4 / 27.1 | 0.895 |
+| [Right oblique](https://cdash.cambridgema.gov/s/cdash/item/10525) | 1068 × 1500 | 19 | 9.7 / 20.5 | 0.763 |
+
+### 4405 / 660-24 · [11 Perry Street, rear dwelling](../walk.html?light=day#F_762554_2957232~row-4405)
+
+Point 1661 belongs to 660-29 at the street. The [April 2023 survey](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/11perrystbza223906documents1.pdf#page=22) shows a separate 964 sq ft barn at the back of 103-70, sharing the driveway. Its City footprint extends 1.29% onto 103-97. [A-101](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/11perrystbza223906documents1.pdf#page=8) gives wall lengths of 47 ft 11 in and 20 ft 5½ in. [A-201](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/11perrystbza223906documents1.pdf#page=15) shows the grouped upper windows and garage facing the court. The [January 2025 hearing](https://www.cambridgema.gov/~/media/files/inspectionalservicesdepartment/bza/2025transcripts/01925.pdf#page=78), pp. 78–83, confirms that the conversion was underway and records the vote on the window change. The [drawing](../viewer/neighborhood-east-perry.mjs) uses the lower elevation on [SK-05](https://www.cambridgema.gov/inspection/Calendar/-/media/036ECC89E04D4C1CA759C50E44A109F5.ashx#page=5). One upper opening moves to the lower right beside the utility unit.
+
+Compare the City aerials from [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer/export?bbox=762467,2957150,762703,2957386&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image), [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=762467,2957150,762703,2957386&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=762467,2957150,762703,2957386&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image). The last shows the two shed dormers and three interruptions in the solar array. The skyline follows the two long slopes measured in 2021, with a fall of about 0.62 ft along the ridge. The window layout follows the plans. The photos and scan cannot confirm every proposed feature. The 23 panel divisions, skylight frames, door panels, equipment details, colors and connection from the garage apron to drive 444 are estimates.
+
+### Checks on these two buildings
+
+The [2021 laser scan](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json) predates the Perry conversion. I reserved one in three 3 ft grid cells, then compared class 6 returns at least 1.25 ft inside the original roof outline against the uppermost roof triangle at each point. The figures compare absolute height differences only where both roofs cover the point. Large differences remain near edges and on lower returns. The Perry comparison cannot validate the newer dormers.
+
+| Building | Shared points | Median in feet, City → illustration | 95th percentile in feet | Outside the common roof area |
+| --- | ---: | ---: | ---: | ---: |
+| 334 Broadway | 715 | 0.41 → 0.41 | 5.46 → 5.46 | 0 |
+| 11 Perry, rear | 530 | 2.26 → 0.16 | 2.77 → 2.52 | 3 |
+
+The [local checks](../viewer/neighborhood-east.test.mjs) cover the two original meshes, inserted seams, wall backing for 101 panes, the roof pitches, the approach and the direct views. The [five illustrated yard crowns](../viewer/neighborhood-east-crowns.mjs) clear the roofs at all three detail levels. Street trees, inventory, collision shapes, City Geometry, 330–332 and 336 Broadway, and both neighboring Perry models stay in place.
+
 ## Fairmont and Franklin
 
 ### 4317 / 682-9 · [25-A Fairmont Street](../walk.html?light=day#F_761481_2957059~row-4317)
