@@ -3,7 +3,7 @@
 // memory. Match read_tiles in walk/memorial-buildings.py exactly, including
 // the nearest-even rounding of the survey coordinates.
 import { dataFile } from "./context.js";
-import { memorialRecords } from "./memorial-layer.mjs";
+import { memorialRecords } from "./memorial-bounds.mjs";
 
 function tenths(feet) {
   const v = feet * 100, k = Math.floor(v);

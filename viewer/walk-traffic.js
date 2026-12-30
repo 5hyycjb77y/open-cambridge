@@ -9,21 +9,12 @@ import { services, responseRates } from "./response-rates.mjs";
 import { responderGeometry, signalPart } from "./response-vehicles.mjs";
 import { drive, pavement, roadway, takeWheel } from "./take-wheel.mjs";
 import { initDamage, writeDamage } from "./car-damage.mjs";
+export { DAY_NAMES, readCars } from "./cars-link.mjs";
 
 const RANGE = { street: 950, phone: 620, above: 1500 }, MAX = 220, HOLD = 20;
 // Plain paints for the colors in the City's tow log. No badges, plates or logos.
 const PAINTS = { Gray: 0x7d848a, Black: 0x1e2226, White: 0xe6e7e3, Blue: 0x2c5078, Red: 0x8c2b2c, Green: 0x2f5243, Brown: 0x5f4a3b, Silver: 0xb4babd, Yellow: 0xd9b23c, Orange: 0xc4622d, Purple: 0x51406b, Maroon: 0x5e2230, Tan: 0xb5a27f };
 const STRETCH = { sedan: 1, suv: 1.02, wagon: 0.98, pickup: 1.2, van: 1.24, truck: 1 };
-export const DAY_NAMES = { weekday: "Weekday", saturday: "Saturday", sunday: "Sunday" };
-
-// ?cars=1 means now. ?cars=weekday-1050 is a weekday at 5:30 PM.
-export function readCars(value) {
-  // The optional third field keeps "Try another day" from rerolling the trip.
-  const [, day, minute, seed = "1"] = /^(weekday|saturday|sunday)-(\d{1,4})(?:-([1-9]\d{0,8}))?$/.exec(value ?? "") ?? [];
-  if (day && minute < 1440) return { on: true, day, minute: +minute, seed: +seed };
-  return { on: value === "1" };
-}
-
 function beside(s, d) {
   let i = 1;
   while (i < s.along.length - 1 && s.along[i] < d) i++;

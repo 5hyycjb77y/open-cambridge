@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { once } from "node:events";
 import { connect, createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
@@ -423,7 +423,8 @@ test("Meet up stays lazy and out of the Walk bundle, with complete LF static out
   assert.match(main, /import\(meetModule\)/);
   const bundle = read("walk/app.js").toString();
   assert.ok(bundle.includes("walk-multiplayer.js?v="));
-  for (const inside of ["open-cambridge-mp:", "open-cambridge-pb:", "Mass Ave Bike Sprint", "meetTag"]) assert.ok(!bundle.includes(inside), inside);
+  const packs = readdirSync(new URL("../walk/packs/", import.meta.url)).map((f) => read("walk/packs/" + f)).join("\n");
+  for (const inside of ["open-cambridge-mp:", "open-cambridge-pb:", "Mass Ave Bike Sprint", "meetTag"]) assert.ok(!(bundle + packs).includes(inside), inside);
   assert.doesNotMatch(bundle + html, /@@[A-Z0-9_]+@@|\r/);
   for (const path of ["viewer/walk-multiplayer.js", "viewer/multiplayer.css", "viewer/multiplayer-net.mjs",
     "viewer/multiplayer-scene.mjs", "viewer/race-courses.mjs", "multiplayer/worker.mjs", "multiplayer/dev-relay.mjs"])

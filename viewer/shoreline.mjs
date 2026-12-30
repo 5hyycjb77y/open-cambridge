@@ -3,7 +3,7 @@
 // Keep the original tessellation. Only dry pavement needs the local 25 ft
 // drape and its moving 925 ft window.
 import * as T from "three";
-import { isCharles } from "./memorial-water.mjs";
+import { isCharles } from "./charles.mjs";
 
 const survey = new WeakMap();
 export function basins(water) {
