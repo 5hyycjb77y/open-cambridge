@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
+import { courts } from "./neighborhood-gardens.mjs";
+import { glassBlock } from "./glass-blocks.mjs";
 import { auburnTree } from "./neighborhood-east-crowns.mjs";
 import { addTree, treeShapes, toItem } from "./tree-mesh.mjs";
 import { addExtraTrees, yardTrees } from "./tree-records.mjs";
@@ -69,6 +71,7 @@ test("Illustrated courtyard houses use independent copies of the surveyed shells
     [778, "374-49", 22.955],
     [4317, "682-9", 14.43], [4878, "594-2", 28.04],
     [4405, "660-24", 47.92], [5452, "488-1", 9.1], [5753, "456-14", 28.135],
+    [2811, "59-49", 15.007],
     [2823, "59-32", 28.085],
     [5654, "473-8", 22.666], [5904, "434-22", 22.891],
   ]) {
@@ -116,6 +119,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [4317, fair.study.courtView], [4878, franklin.study.streetView],
     [4405, sites.get(4405).study.courtView], [5452, sites.get(5452).study.streetView],
     [5753, sites.get(5753).study.courtView], [5903, sites.get(5903).study.courtView],
+    [2811, sites.get(2811).study.courtView],
     [2823, sites.get(2823).study.courtView],
     [5654, sites.get(5654).study.courtView], [5904, sites.get(5904).study.courtView],
   ]) {
@@ -169,6 +173,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [4405, [53670, 53673], 0], [5452, [54811, 54815, 54819], 0],
     [5753, [55894], 2], [5903, [54493], 1],
     [1169, [47394], 0],
+    [2811, [40755, 40756, 40760, 40761, 40763, 40764], 0],
     [2823, [40770, 40771], 0],
     [5654, [54484, 54488, 54489], 0],
   ]) {
@@ -181,7 +186,10 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     assert.equal(decks.length, count);
     const tops = roof.map(path => [Math.max(...path.map(p => p[2])), path]);
     const front = sites.get(row).frames[0];
-    const additions = row === 2823 ? [
+    const additions = row === 2811 ? [
+      // Numbered entrance under the metal canopy and the chimney at the low end.
+      [-0.12, 15.25, -4.53, 0, 9.71], [-67.82, -65.48, 16.88, 19.53, 21.68],
+    ] : row === 2823 ? [
       // Canopy above the north door and the chimney straddling the ridge.
       [13.48, 20.9, -4.35, 0, 9.6], [11.47, 13.83, 29.16, 30.86, 25.43],
     ] : row === 5654 ? [
@@ -203,12 +211,30 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       }
       return false;
     };
+    if (row === 2811) {
+      // Include the small court planting and the existing tree at 310.
+      const plantings = courts.get(row).trees;
+      const shared = auburnTree(40770, points[40770], shapeAt(40770), byRow, true);
+      const [x, y] = points[40770];
+      for (const [a, b, , shape] of [...plantings, [x / 10, y / 10, 0, shared]]) {
+        const lift = terrain.elevationAt(a, b) - floor;
+        for (const level of [0, 1, 2]) {
+          const limbs = mesh(), sprays = mesh();
+          addTree(limbs, sprays, toItem(a, -b, shape), level);
+          for (const { pos } of [limbs, sprays])
+            for (let k = 0; k < pos.length; k += 3)
+              assert.ok(!intersects(pos[k], -pos[k + 2], pos[k + 1] + lift), "Rindge planting " + shape.seed);
+        }
+      }
+    }
     for (const i of trees) {
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
-      if ([1169, 2823, 4317, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
+      if ([1169, 2811, 2823, 4317, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
       assert.equal(fitted.variant, limits ? "auburn-court" : "rear-courts");
-      if (row === 2823) {
+      if (row === 2811 && (i === 40761 || i === 40763)) {
+        assert.deepEqual(fitted.row, source.row.with(2, i === 40761 ? 22 : 21));
+      } else if (row === 2823) {
         assert.equal(source.row[2], 8);
         assert.deepEqual(fitted.row, source.row.with(2, i === 40770 ? 22 : 25.5));
       } else assert.equal(fitted.row, source.row);
@@ -236,7 +262,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         return false;
       }
       assert.ok(hits(source, 0), "confirm original conflict " + i);
-      const levels = [1169, 2823, 4405, 5452, 5753, 5903, 5654].includes(row) ? [0, 1, 2] : [0, 1];
+      const levels = [1169, 2811, 2823, 4405, 5452, 5753, 5903, 5654].includes(row) ? [0, 1, 2] : [0, 1];
       for (const level of levels) assert.ok(!hits(fitted, level), "tree " + i + " at level " + level);
       assert.ok(hits(source, 0), "districts off must restore " + i);
       assert.ok(!hits(auburnTree(i, point, source, byRow, true), 0), "second visit " + i);
@@ -472,6 +498,71 @@ test("299 Columbia keeps the two flights on their own grades and the new low roo
   }
 });
 
+test("The glass-block gable and garden doors at 312 keep the southeast joint with 314 intact", () => {
+  const { b, study, frames, shape, display } = sites.get(2811);
+  assert.equal(study.address, "312 Rindge Avenue");
+  assert.deepEqual(b[5], [[10100, 100]]);
+  assert.ok(exteriorSource(2811, study).label.includes("312 Rindge"));
+  assert.equal(display.index.length, shape.index.length - 3);
+  assert.deepEqual(display.index.slice(0, 27), Array.from(shape.index.slice(0, 27)));
+  assert.deepEqual(display.index.slice(39), Array.from(shape.index.slice(42)));
+  // Include all the vertices of triangles incident on either side of
+  // the 1.71 ft diagonal, and retain every low corner on the solid.
+  const fixed = new Set([0, 1, 2, 3]);
+  for (let i = 0; i < shape.index.length; i += 3) {
+    const face = Array.from(shape.index.slice(i, i + 3));
+    if (face.some(v => v <= 3)) for (const v of face) fixed.add(v);
+  }
+  for (let i = 0; i < shape.vertices.length; i += 3) {
+    if (fixed.has(i / 3) || shape.vertices[i + 2] < 14.65) {
+      assert.deepEqual(display.vertices.slice(i, i + 3), Array.from(shape.vertices.slice(i, i + 3)));
+    }
+  }
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const grade = (x, y) => terrain.elevationAt(x, y) - base;
+  const { box, glass, apron } = trace(2811, 28, false, grade);
+  assert.equal(frames.length, 14);
+  const blocks = glass.filter(({ args }) => args[5] === glassBlock);
+  assert.equal(blocks.length, 2);
+  for (const { f, args: [, , , w, h] } of blocks) {
+    assert.ok(f.front);
+    assert.deepEqual([Math.round(w * 1.5), Math.round(h * 1.5)], [4, 9]);
+  }
+  const posts = box.filter(({ args }) => args[3] === 0.245 && args[5] === 0.247);
+  assert.equal(posts.length, 4);
+  const paved = (f, u, d) => grade(f.X + u * f.u + d * f.v, f.Y + u * f.v - d * f.u) + 0.357;
+  for (const { f, args: [u, h, d, , height] } of posts) {
+    const surface = paved(f, u, d);
+    assert.ok(h < surface && surface - h < 0.19 && h + height > 8.3 && h + height < 8.5);
+  }
+  const sills = box.filter(({ args }) => args[4] === 0.357 && args[5] === 0.811);
+  assert.equal(sills.length, 3);
+  assert.equal(new Set(sills.map(({ f }) => f.w)).size, 3);
+  for (const { f, args: [u, h, , , height] } of sills) {
+    const step = h + height - paved(f, u, 0.767);
+    assert.ok(step > 0 && step < 0.25);
+    const path = apron.find(a => a.f === f && a.args[3] === "asphalt");
+    const end = path.args[0].slice(2).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    const walk = unpack(streets.walks[1357][0]);
+    for (const [x, d] of end) {
+      assert.ok(inside(f.X + x * f.u + (d + 0.12) * f.v, f.Y + x * f.v - (d + 0.12) * f.u, walk));
+      assert.ok(!inside(f.X + x * f.u + (d - 0.12) * f.v, f.Y + x * f.v - (d - 0.12) * f.u, walk));
+    }
+  }
+  assert.equal(glass.filter(({ args }) => args[3] === 8.605).length, 4);
+  // The upper stack projects beyond the wall. Follow the brickwork down
+  // the outside face to grade so its lower edge cannot end in midair.
+  const breast = box.find(({ args: [, , , w, h] }) => w === 2.364 && h > 9);
+  const stack = box.find(({ args: [, , , w, h] }) => w === 2.397 && h > 6);
+  assert.ok(breast && stack && breast.f === stack.f);
+  const [u, foot, depth, , rise, thick] = breast.args;
+  assert.equal(u, stack.args[0]);
+  assert.ok(foot < paved(breast.f, u, depth) - 0.357);
+  assert.ok(foot + rise >= stack.args[1] && depth + thick / 2 > 0.5);
+  for (const id of [12484, 12540, 12575, 16557, 12688]) assert.ok(!sites.has(id));
+});
+
 test("310 Rindge has three banks of four tall lights, an offset stack and a low covered threshold", () => {
   const { b, study, frames, roof, shape, display } = sites.get(2823);
   assert.equal(study.address, "310 Rindge Avenue");
@@ -635,6 +726,7 @@ test("The open porches and dormers have closed shells and walls behind each pane
     [778, [10, 15], []],
     [4317, [43, 19], ["25A"]], [4878, [47, 8], []], [4405, [37, 26], []],
     [5753, [45, 0], ["141"]], [5903, [18, 4], ["14"]],
+    [2811, [25, 0], ["2", "3", "312"]],
     [2823, [7, 0], ["310"]],
     [5654, [20, 1], ["7"]], [5904, [14, 8], ["299"]],
   ]) {
