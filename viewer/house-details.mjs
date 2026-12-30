@@ -57,7 +57,11 @@ const cogswell = [
   [18067, "d5d2c3a699ee", [[-3628.087, 4761.695, .017]], pathHeight],
   [18068, "bf9eacb425d5", [[-3613.012, 4776.256, -.015]], pathHeight],
 ];
+// 20 Decatur. The front flight lands on the short walk and the deck
+// stair on the gravel path at nearly the same level.
+const decatur = [216, "b7dfec3b150f", [[1726.878, -6203.433, .047], [1696.202, -6222.827, -.193]], pathHeight];
 const stairGrades = [
+  decatur,
   // 33 Jay. Keep the garden stair on the stone patio. The Illustrated
   // street stair and garage panels meet the flatter paving in walk_details.py.
   [4844, "7519dba0a0a3", [[495.427, -4519.298, -1.147]], pathHeight],
@@ -127,6 +131,31 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // 22 Decatur hides the rear house. Look down the mapped parking court
+  // and continue the concrete strip to the stair under the curved hood.
+  [216, {
+    onCourt: streets => streets.parking?.[143]?.[0]?.join() ===
+      "17350,-62395,17249,-62314,17282,-62273,17293,-62280,17361,-62191,17353,-62185,17384,-62146,17038,-61862,17116,-61766,17191,-61824,17219,-61793,17364,-61906,17706,-61479,17946,-61669",
+    view: [1752.741, -6183.583, 1724.166, -6210.751, 1788.566, -6135.873],
+    axis: [-.62693, -.77907],
+    pavers: [],
+    patio: [[1727.855,-6201.397], [1725.084,-6204.841], [1735.294,-6213.018],
+      [1736.61,-6211.382], [1729.374,-6205.559], [1730.81,-6203.775]],
+    // Across the back, the gravel curves around the bed below the rail.
+    // Read both garden views against the deck corners. Estimate the
+    // hidden edge by the table and taper the end towards the gate.
+    gravel: {
+      frame: { X: 1719.458, Y: -6216.012, u: .77908, v: -.62692 },
+      stations: [[-16.63,19.19,27.4], [-12.04,19.42,28.31], [-11.54,22.13,28.46],
+        [-7.12,23.07,28.52], [-1.34,20.28,25.71], [2.84,17.41,22.12],
+        [5.62,13.45,18.65], [10.74,12.72,16.08], [13.79,10.83,15.01], [15.77,9.96,14.21]],
+      tint: 0xd1bda4,
+    },
+    shrubs: [[1700.935,6228.035,3.07,6.62], [1698.889,6225.901,2.03,.81],
+      [1703.794,6229.848,1.84,.94], [1707.996,6230.059,2.33,4.94],
+      [1710.475,6230.283,1.62,1.26], [1708.436,6237.062,2.56,1.74],
+      [1703.52,6237.701,3.28,1.91], [1700.063,6236.781,3.21,2.24]],
+  }],
   // The red doors share a stair rail. Draw only the walk from 18 to the
   // existing opening between the two chain-link runs. Estimate the bend
   // behind the car in the photo. Keep the street approach.
@@ -430,6 +459,30 @@ function cogswellTree(fit) {
     [28,25,26,24,27,26,19,25], [-.17,-7.63,20]);
 }
 
+// The angled glazing at 20 Decatur sits under the first yard crown.
+// The two garden views show a clear stair and a low shrub at the rail.
+// At the foot of the stair the 2021 vegetation returns jump from
+// .46 ft to 9.38 ft above the model datum. Estimate the clear space
+// by shortening sprays towards the walls and stair.
+function decaturTrees(fit) {
+  fit(53641, 17284, -62437, "127,36,9,30,33,29,35,34,26,35,29,20,18,17,16,15,13",
+    [30,30,16,14,32,26,35,29]);
+  const garden = fit(53642, 16746, -62401, "237,52,7,49,72,36,39,49,47,57,49,20,15,11,11,10,9",
+    [49,72,36,39,49,47,57,49]);
+  if (garden) {
+    // Farther back over the table there are 19 returns below 2.11 ft
+    // and 22 above 39 ft. Lift and narrow the bottom band of this
+    // taller crown without shortening the upper branches.
+    garden.row = garden.row.slice();
+    garden.row[2] = 14;
+    garden.row[11] = 13;
+  }
+  fit(53649, 17208, -61805, "180,55,18,29,32,29,23,19,20,40,47,18,16,18,20,17,15",
+    [29,32,29,23,19,20,25,35]);
+  fit(53651, 16816, -61715, "336,62,15,72,72,105,65,47,108,94,79,20,20,20,18,14,11",
+    [72,72,105,65,47,108,88,62]);
+}
+
 // The supplemental crown beside 15 fills the entry and the gable.
 // Within 16 ft of the trunk, the 64 vegetation returns 8–14 ft above
 // the model datum in 2021 have a median offset of 4.2 ft east and .9 ft south.
@@ -439,7 +492,8 @@ export function courtTree(inventory, yards, surveyed) {
   if (!current || yards?.sha256 !== "2d68e102b99acd794d4cb5a285e85762b402e0dcb2945a878fc9001f4a3b3123") return surveyed;
   const lofts = fitCourt(inventory, surveyed, porter, "porter", porterTrees);
   const court = fitCourt(inventory, lofts, bellis, "bellis", bellisTrees);
-  const shape = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
+  const rowHouses = fitCourt(inventory, court, cogswell, "cogswell", cogswellTree);
+  const shape = fitCourt(inventory, rowHouses, [decatur], "decatur", decaturTrees);
   const i = 39981, record = inventory?.records?.[i];
   if (!courtCurrent() || !record?.[6]?.yard || record[0] !== -69991 || record[1] !== 29679 || record[5] !== -39982) return shape;
   const source = shape(i);
