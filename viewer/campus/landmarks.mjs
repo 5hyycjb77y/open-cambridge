@@ -6,27 +6,10 @@ import { isStataData, unpackStata } from "./stata-transfer.mjs";
 import { oneShotWorker } from "../one-shot-worker.mjs";
 import { stageReuse } from "../dispose.js";
 import { environment } from "./skyline.mjs";
+import { landmarks as names } from "./landmark-names.mjs";
 
-export const landmarks = [
-  {
-    site: widenerSite,
-    build: createWidener,
-    id: "318-24",
-    title: "Widener Library",
-    place: "Harvard Yard",
-    url: "campus/?site=harvard",
-    search: "harvardyard widenerlibrary harvarduniversity",
-  },
-  {
-    site: stataSite,
-    build: createStata,
-    id: "668-32",
-    title: "Stata Center",
-    place: "MIT",
-    url: "campus/?site=mit",
-    search: "mit statacenter 32vassarst mitstata building32 rayandmariastata",
-  },
-];
+const drawings = { "318-24": [widenerSite, createWidener], "668-32": [stataSite, createStata] };
+export const landmarks = names.map((l) => ({ ...l, site: drawings[l.id][0], build: drawings[l.id][1] }));
 export const landmarkFor = (b) =>
   landmarks.find((l) => l.site.row === b[4] && l.id === b[0] && b[2] === "BLDG");
 

@@ -7,8 +7,10 @@ import earcut from "earcut";
 import ground from "../walk/memorial-ground.json" with { type: "json" };
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import park from "../walk/memorial-park.json" with { type: "json" };
+import { isCharles } from "./charles.mjs";
 import { currentScale, downwind, grid, lookConditions, surfaceField } from "../river/conditions.mjs";
 
+export { isCharles };
 let slopes, mask, local, surface, survey;
 
 // Sum travelling wave trains into one periodic slope field. Integer
@@ -82,6 +84,11 @@ function waveSlopes() {
 export function setWaterSurvey(water, trees = []) {
   if (survey?.water === water) return;
   survey = { water, trees };
+  refreshShore();
+}
+// Walk draws inland ponds before it has the park's own riverbank lines. Trace
+// the shore again once they are in.
+export function refreshShore() {
   if (mask) {
     mask.dispose();
     mask = null;
@@ -90,7 +97,7 @@ export function setWaterSurvey(water, trees = []) {
     mask = shoreMask();
     local.uniforms.shore.value = mask;
     local.uniforms.shoreBox.value = mask.userData.box;
-    local.uniforms.cityWater.value = true;
+    local.uniforms.cityWater.value = !!survey;
   }
 }
 
@@ -122,7 +129,7 @@ function shoreMask() {
       }
     }
   }
-  for (const path of ground.bank) {
+  for (const path of ground.bank ?? []) {
     const p = [];
     for (let i = 0; i < path.length; i += 2) p.push([path[i] / 10, path[i + 1] / 10]);
     trace(p, false);
@@ -379,27 +386,6 @@ export function riverWater(view) {
     local = material;
   }
   return material;
-}
-
-// Match the main Water polygon by extent, independent of array order.
-// Nearby ponds retain their ordinary map finish.
-const tested = new WeakMap();
-export function isCharles(poly) {
-  if (tested.has(poly)) return tested.get(poly);
-  const ring = poly[0];
-  let west = Infinity,
-    east = -Infinity,
-    south = Infinity,
-    north = -Infinity;
-  for (let i = 0; i < ring.length; i += 2) {
-    west = Math.min(west, ring[i]);
-    east = Math.max(east, ring[i]);
-    north = Math.max(north, ring[i + 1]);
-    south = Math.min(south, ring[i + 1]);
-  }
-  const matches = west < -55000 && east > 90000 && north > -20000 && south < -90000;
-  tested.set(poly, matches);
-  return matches;
 }
 
 // The opposite shore can extend beyond both the ordinary mesh culling

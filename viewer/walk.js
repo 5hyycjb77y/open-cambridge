@@ -1,25 +1,17 @@
-import { serviceFinish } from "./pavement-311.mjs";
 import { animalClock, wildlife, wildlifeStops, enterHabitat } from "./wildlife.mjs";
-import { summerTurfSteps } from "./summer-turf.mjs";
-import { summerBank } from "./summer-bank.mjs";
 import { riverPortrait, riverZoom } from "./summer-river.mjs";
 import { onPhotoLoad, appendPhotos } from "./summer-photos.mjs";
 import { review } from "./summer-review.mjs";
 import { performanceBudget } from "./summer-performance.mjs";
-import { summerPlantingSteps } from "./summer-planting.mjs";
 import { riverTile, riverSightlines, retainRiverStudies } from "./summer-sightlines.mjs";
 import { summerPreview, graphics } from "./summer-preview.mjs";
 import { summerCanopy, summerTime } from "./summer-canopy.mjs";
-import { summerGround, summerWater, summerPonds } from "./summer-ground.mjs";
-import { publishSummerFacades } from "./summer-facades.mjs";
 import { summerLight, summerSky } from "./summer-light.mjs";
 import { covers } from "./walk-parcel.mjs";
 import { campusGate, beaver } from "./mit-beaver.mjs";
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
-import { setRiverConditions } from "./memorial-water.mjs";
 import { describe as describeRiver, gauge, live as liveRiver, lookConditions } from "../river/conditions.mjs";
 import { campusFade, parkFade, parkRange, parkWeight } from "./walk-groves.mjs";
-import { distantHeight, skylineHeight, skylineStyle } from "./walk-heights.mjs";
 import { streetCanopy } from "./walk-canopy.mjs";
 import { visibleTrim } from "./window-mask.mjs";
 import { groundJobs } from "./walk-ground.mjs";
@@ -28,7 +20,6 @@ import { seatEnvelopeGround } from "./envelope-ground.mjs";
 import { showChecks } from "./site-checks.mjs";
 import { scenarioPanel, wireProposal } from "./scenarios.mjs";
 import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
-import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
 import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
@@ -38,71 +29,43 @@ import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
 import { createFooting, levelSurfaces } from "./walker-footing.mjs";
 import { waterRecovery, wheelStep } from "./water-recovery.mjs";
-import { createKaiju, lumber, playBlast, playStep, spelling } from "./kaiju.mjs";
+import { spelling } from "./kaiju-word.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { nearBrook } from "./avenue-brook.mjs";
-import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
-import { addDecks } from "./neighborhoods/decks.mjs";
-import { houseOpenings, residentialFronts } from "./homes/index.mjs";
-import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
-import { photoCrowns } from "./photo-crowns.mjs";
-import { clearYardDoors } from "./outbuildings/crowns.mjs";
-import { fitCivicCrowns, squareLindens } from "./civic/yard-crowns.mjs";
-import { windsorElm } from "./neighborhood-east-windsor.mjs";
-import { auburnTree } from "./neighborhood-east-crowns.mjs";
-import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
-import { exteriorSource } from "./district-sources.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
-import { gateOpenings, gates } from "./neighborhood-gates.mjs";
-import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift } from "./districts.mjs";
 import { drawnOnFootprint } from "./shared-peak.mjs";
-import { studyFor, estimatedHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
-import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, ridingReach, aimAhead, farDensity, farReach } from "./walk-visibility.mjs";
-import { bridgeBackdrop } from "./avenue-bridge.mjs";
-import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { networkViewer, modes as gridModes } from "./city-layers.js";
 import { utilityViewer, transparentStreet } from "./river-cutaway.js";
 import { riverPatch, walkingHeight } from "./river-street.js";
 import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from "./river-route.mjs";
-import { placeView } from "./place-view.js";
-import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
 import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
-import { addLandmarks, prepareStata, landmarkFor, landmarks } from "./campus/landmarks.mjs";
+import { landmarks } from "./campus/landmark-names.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
 import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish } from "./oc-materials.js";
-import { streetMaterials } from "./surfaces.js";
-import { blendPaving, blockFinish, crossingView, neighborhoodMaterials } from "./walk-paving.mjs";
-import { rampGradeSteps } from "./ramp-grades.mjs";
-import { drawTactile } from "./tactile.mjs";
-import { drawApproachSigns } from "./approach-signs.mjs";
+import { crossingView } from "./crossing-views.mjs";
 import { afterRain, precipitation } from "./rain.js";
 import { createAtmosphere } from "./atmosphere.mjs";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
-import { useCampusModel, inTowerRange } from "./campus/walk-priority.mjs";
 import { westNear, westBuilding, replacedFence, towerBarrier, world as mitWorld } from "./campus/west-plan.mjs";
-import { westWalkSteps, groves } from "./campus/west-site.mjs";
 import { eastNear, eastBuilding } from "./campus/east-plan.mjs";
-import { eastWalkSteps } from "./campus/east-site.mjs";
 import { hacks, linkedHack } from "./dome-stories.mjs";
 import { galleryView, mountGallery } from "./dome-gallery.mjs";
 import { domeCamera, domeStop, domeViews, finishCrown, mountCruiser, showsCruiser } from "./dome-hack.mjs";
 import { createTimedSky } from "./timed-sky.mjs";
 import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
-import { streetscapeSteps } from "./intersection.js";
-import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
@@ -133,18 +96,8 @@ import { finishNow, resumeSoon, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { riverBank, nearBasin } from "./river-level.mjs";
-import { longyWall } from "./longy-wall.mjs";
-import { concordHiker, nearHiker } from "./concord-hiker.mjs";
-import { downeySquare } from "./downey-square.mjs";
-import { cambridgeCommon, nearCircle } from "./cambridge-common.mjs";
-import { jfkPark, nearPark } from "./jfk-park.mjs";
-import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houseLook, modelNote } from "./house-models.mjs";
-import { courtPaving, courtTree, fitCogswellBed, houseCourt, houseSeats, houseStreetView } from "./house-details.mjs";
-import { photoGates } from "./photo-gates.mjs";
-import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, hasCloseDetail, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit, yardTrees } from "./tree-records.mjs";
@@ -158,8 +111,7 @@ import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
-import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, localStreets } from "./memorial-layer.mjs";
-import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
+import { riverDistance, nearMemorial, memorialDistance, memorialRecords, courtBuildings } from "./memorial-bounds.mjs";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { crownSize } from "./distant-trees.mjs";
@@ -170,28 +122,20 @@ import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
-import { farCitySteps } from "./far-city.mjs";
-import { aerialRoof } from "./aerial-roof.mjs";
-import { roofLevels } from "./roof-levels.mjs";
-import { bostonSteps } from "./boston.mjs";
-import { neighborhood, neighborSteps } from "./neighbors.mjs";
+import { neighborhood } from "./towns.mjs";
 import { clear, haze } from "./river-haze.mjs";
-import { isCharles, setWaterSurvey } from "./memorial-water.mjs";
+import { isCharles } from "./charles.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
-import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
-import { walkBuses, stopStatus } from "./walk-buses.js";
-import { walkGrandJunction } from "./walk-gj.js";
 import { yachtTraffic } from "./basin-cruisers.mjs";
 import { riverCrews } from "./walk-crews.mjs";
 import { quadOuting } from "./quad-outing.mjs";
 import { dockApproach, landingHeight, landingStep } from "./riverside-landing.mjs";
 import { techDinghies } from "./tech-dinghies.mjs";
-import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { samples as responseSamples } from "./response-rates.mjs";
-import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
+import { DAY_NAMES, readCars } from "./cars-link.mjs";
 import { ridersPanel } from "./riders-panel.mjs";
 import { bikeCity, walkRiders } from "./walk-riders.js";
 import { lanes } from "../bikes/ride.mjs";
@@ -201,13 +145,35 @@ import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tr
 import { createTripMap, drawRoute } from "./commute-map.mjs";
 import { dailyLifeSteps, travelPath, localSeconds } from "./daily-life.mjs";
 import { createDailyPanel } from "./daily-panel.mjs";
-import { dailyBus } from "./daily-bus.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
 import { busCard } from "./bus.js";
-import { carFreeData, version, viewName } from "./car-free.js";
-import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
+import { carFreeData, nearSquare, version, viewName, visiblePlaza } from "./car-free.js";
 import { clearView, walkStorefronts } from "./walk-storefronts.js";
 import { labelMaterials } from "./label-materials.mjs";
+// These arrive in packs, after the first view asks for them (walk-packs.mjs).
+import * as packs from "./walk-packs.mjs";
+import {
+  addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
+  avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
+  cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, CONSISTS,
+  courtPaving, courtPlantings, courtTree, createKaiju, dailyBus, distantHeight, districtLayer,
+  districtSeats, districtSites, districtStudy, downeySquare, drawApproachSigns, drawnHere,
+  drawTactile, eastWalkSteps, elmwoodTrees, ensureTiles, estimatedHeight, exteriorSource,
+  farCitySteps, fitCivicCrowns, fitCogswellBed, furnishPlaza, gateOpenings, gates, groves,
+  hasCloseDetail, hasHouse, hasModel, hasOpenings, houseCourt, houseLook, houseOpenings,
+  houseSeats, housesSteps, houseStreetView, illustrateBankSteps, inTowerRange, isAvenueStudy,
+  isNamedAvenueStudy, jfkPark, landmarkFor, localStreets, longyWall, lumber, matchingRailings,
+  modelFor, modelNote, moored, mountPilot, nearCircle, nearHiker, nearPark, neighborhoodMaterials,
+  neighborSteps, oldPlaza, onAvenue, parkwayTraffic, pavePlaza, paveSquare, photoCrowns, photoGates,
+  photoLinks, placeView, playBlast, playStep, prepareStata, publishSummerFacades, railingRest,
+  rampGradeSteps, residentialFronts, riverParkSteps, riverPath, roofLevels, selectPilot,
+  serviceFinish, setFacadeSharpness, setRiverConditions, setWaterSurvey, shellInputs, sheltersAt,
+  skylineHeight, skylinePaint, skylineSteps, skylineStyle, squareLamps, squareLindens,
+  squareTrees, stationWork, stopStatus, streetMaterials, streetscapeSteps, studyFor, studyRoofs,
+  summerBank, summerGround, summerPlantingSteps, summerPonds, summerTurfSteps, summerWater,
+  terraceLift, twinGlobe, useCampusModel, useHouseShell, walkBuses, walkGrandJunction, walkPilot,
+  walkTraffic, walkTrains, westWalkSteps, windsorElm, yieldTraffic,
+} from "./walk-packs.mjs";
 import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
@@ -610,7 +576,7 @@ const invite = new URLSearchParams(location.search);
 let meetup, meetLoading;
 function loadMeetup() {
   const { Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, TorusGeometry, MeshBasicMaterial, MeshLambertMaterial, Vector3, DoubleSide } = T;
-  meetLoading ??= import(meetModule).then(m => {
+  meetLoading ??= Promise.all([import(meetModule), packs.extras.load()]).then(([m]) => {
     meetup = m.walkMultiplayer({ Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, TorusGeometry,
       MeshBasicMaterial,
       MeshLambertMaterial, Vector3, DoubleSide, streetFigure, droneModel, commuteCar, crewFleet, beaver },
@@ -800,7 +766,7 @@ async function showBuses(on, persist = true) {
   else url.searchParams.delete("buses");
   if (persist) history.replaceState(null, "", url);
   if (on) {
-    busesLoading ??= walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
+    busesLoading ??= packs.extras.load().then(() => walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field }));
     try {
       const loaded = await busesLoading;
       if (request !== busRequest || !$("buses").checked) return;
@@ -832,7 +798,7 @@ async function showGrandJunction(on) {
   else url.searchParams.delete("gj");
   history.replaceState(null, "", url);
   if (on) {
-    gjLoading ??= walkGrandJunction(city, water, () => terrain);
+    gjLoading ??= packs.extras.load().then(() => walkGrandJunction(city, water, () => terrain));
     try {
       gj = await gjLoading;
     } catch (err) {
@@ -867,7 +833,7 @@ async function showCars(on, asked) {
     return saveCars(null);
   }
   if (!cars) notice("Loading traffic…");
-  carsLoading ??= walkTraffic(city, terrain, pocket.matches, streets, parkedCars);
+  carsLoading ??= packs.extras.load().then(() => walkTraffic(city, terrain, pocket.matches, streets, parkedCars));
   try {
     const loaded = await carsLoading;
     if (request !== carsRequest) return;
@@ -1003,6 +969,8 @@ function toStreet(illustrate = true) {
   if (state.roof) changeView(false);
   setWalk(false);
 }
+let switching = null; // settles once a switch to Illustrated has happened, failed or been dropped
+const seat = packs.request(); // Drive, while it waits for that switch
 async function drive() {
   if (!$("carOffers").hidden) return offerCars(false);
   if (carScenario()) return notice("Switch to today’s streets to ride in a simulated car.");
@@ -1010,6 +978,12 @@ async function drive() {
   timeMachine.pause();
   toStreet();
   if (state.bike) clearBike(); // coast to a stop, and stay on the bike until a car is chosen
+  if (state.plain) {
+    // Cars only run in Illustrated, and its drawings may still be loading. Fetch both together.
+    packs.extras.load().catch(() => {}); // showCars reports this
+    if (!await seat.after(switching)) return;
+    if (state.plain || state.auto || state.roof || localView || ride || trips?.visible) return;
+  }
   if (!$("cars").checked) {
     $("cars").checked = true;
     await showCars(true);
@@ -1399,6 +1373,7 @@ function followNeighbor(resident, i, elapsed) {
   return startTrip({ route, mode, day: "weekday", minute: ((leg.start + elapsed) / 60) % 1440 });
 }
 function showDaily(hit) {
+  departure.cancel();
   if (ride) getOut();
   closeDetails();
   closeTurnMenu();
@@ -1442,9 +1417,12 @@ function previewTrip(route) {
   lastUI = 0;
   dirty = true;
 }
+const departure = packs.request(); // a trip that is still loading
+// Answers false if the visitor closed the form or chose another trip meanwhile.
 async function startTrip({ route, mode, day, minute }) {
   const path = tripPaths.get(route);
   if (!path) throw Error("Plan the trip first");
+  if (!await departure.after(Promise.all([packs.extras.load(), state.plain && !fitted ? readyDrawings() : null]))) return false;
   getOut();
   offerCars(false);
   toStreet();
@@ -1485,7 +1463,7 @@ function setTripCars(on) {
   const current = ride;
   current.cars = on;
   if (!on || cars) return;
-  carsLoading ??= walkTraffic(city, terrain, pocket.matches, streets, parkedCars);
+  carsLoading ??= packs.extras.load().then(() => walkTraffic(city, terrain, pocket.matches, streets, parkedCars));
   carsLoading.then((loaded) => { cars = loaded; }).catch((err) => {
     console.warn("Simulated traffic unavailable", err);
     carsLoading = null;
@@ -1677,6 +1655,7 @@ function loadBoston() {
   return bostonLoading ??= Promise.all([
     dataFile("walk/boston.json.gz?v=@@BOSTON@@"),
     townTexture("walk/boston-ground.webp?v=@@BOSTON_GROUND@@"),
+    packs.riverside.load(), // the far bank's shoreline
   ]).then(([data, map]) => runSlices(bostonSteps({ data, map, river: riverShape, compact: innerWidth < 700 }), () => true)).then((made) => {
     boston = made;
     dirty = true;
@@ -1735,7 +1714,9 @@ const streetRange = () => farReach(innerWidth < 700);
 const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
 function farCity(s) {
   const flying = !!ride?.drone || !!kaiju, show = flying || farStreets();
-  if (show && !beyond && (flying || !sceneBusy)) {
+  // A drone or a kaiju can leave from Geometry, before anything illustrated has loaded.
+  if (flying && !fitted && packs.drawings.want()) fitDrawings();
+  if (show && !beyond && fitted && (flying || !sceneBusy)) {
     beyond = new T.Group();
     beyond.name = "The rest of the city";
     runSlices(farCitySteps({
@@ -2029,7 +2010,7 @@ async function showTrains(on, persist = true) {
   else url.searchParams.delete("trains");
   if (persist) history.replaceState(null, "", url);
   if (on) {
-    trainsLoading ??= walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
+    trainsLoading ??= packs.extras.load().then(() => walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field }));
     try {
       const loaded = await trainsLoading;
       if (request !== trainRequest || !$("trains").checked) return;
@@ -2055,6 +2036,7 @@ async function showTrains(on, persist = true) {
 // A ride borrows a live layer. Leave the pedestrian position, camera settings
 // and any layers enabled by the visitor intact when they get off.
 function leaveRide() {
+  boarding.cancel();
   if (!ride) return;
   const { layer, borrowed, cutaway, pose } = ride;
   ride = null;
@@ -2076,7 +2058,13 @@ function leaveRide() {
   dirty = true;
 }
 
+const boarding = packs.request(); // a live vehicle that is still loading
 async function followRide(target) {
+  try {
+    if (!await boarding.after(packs.extras.load())) return;
+  } catch {
+    return trips.stopFollowing("The 3D vehicle layer could not load.");
+  }
   if (placeBusy || target.at?.length !== 2 || !target.at.every(Number.isFinite))
     return trips.stopFollowing("3D view unavailable here.");
   getOut();
@@ -2185,7 +2173,6 @@ function setup() {
   mats = materials();
   // Oblique views down a street are the common case here. Eight samples keep slabs and siding crisp.
   sharpness = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  setFacadeSharpness(sharpness);
   for (const { mat } of Object.values(mats)) if (mat.map) mat.map.anisotropy = sharpness;
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
@@ -2291,6 +2278,13 @@ function loadCenter() {
   if (!riding()) return blockCenter(s);
   return aimAhead([s.x, s.y], d ? [d.vx, d.vy] : kaiju ? [motion.drive * Math.sin(motion.heading), motion.drive * Math.cos(motion.heading)] : [bike.speed * Math.sin(state.yaw), bike.speed * Math.cos(state.yaw)], buildSeconds);
 }
+// Nothing sets state.plain to false before the drawings are in. Geometry opens
+// without them, so each switch to Illustrated waits here first.
+let fitted = false;
+async function readyDrawings() {
+  await packs.drawings.load();
+  fitDrawings();
+}
 async function loadBlock(force = false) {
   const center = loadCenter();
   if (!force && !needsBlock(center, anchor, pendingCenter, riding() ? ridingReach : undefined)) return;
@@ -2364,6 +2358,8 @@ function courtInView(x, y) {
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < walkDetail.skyline;
 }
 async function buildBlock(seq, x, y, force) {
+  // Water in view needs the surveyed shoreline even with the park switched off.
+  const waterfrontNear = !state.plain && (distanceToWater(x, y, parkRange) < parkRange || courtInView(x, y));
   const bank = !state.plain && state.memorial && (nearMemorial(x, y, parkRange) || nearBridge(x, y, parkRange) || distanceToWater(x, y, parkRange) < parkRange ||
     nearNewell(x, y, parkRange) || riverCrossings.some(([span]) => span.near(x, y, parkRange)));
   const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
@@ -2390,6 +2386,8 @@ async function buildBlock(seq, x, y, force) {
     ? riverSightlines(byRow, x, y, innerWidth < 700, stride) : null;
   const [missing, waterfront] = await Promise.all([
     ensureTiles(x, y, state.plain, sightlines?.size ? riverTile : null), studies ? walkWaterfront(modelFor) : null,
+    bank || studies || station || waterfrontNear ? packs.riverside.load() : null,
+    visiblePlaza(square, state.plain, x, y) ? packs.extras.load() : null,
   ]);
   if (seq !== stamp) return;
   // A cached full study can cover a missing tile. Keep valid compact
@@ -3212,6 +3210,8 @@ async function showSites(on) {
   history.replaceState(null, "", url);
   $("atlas").href = atlasLink(new URL($("atlas").href).hash);
   if (on && state.plain) {
+    if (!fitted) await readyDrawings();
+    if (turn !== siteTurn) return;
     state.plain = false;
     updateLink();
     showMode();
@@ -3290,6 +3290,7 @@ async function switchSite(model, today) {
     if (state.envelope) leaveLot();
   }
   if (state.plain) {
+    if (!fitted) await readyDrawings();
     state.plain = false;
     updateLink();
     showMode();
@@ -3311,6 +3312,7 @@ async function goSite(n, step) {
 async function chooseApproved(record) {
   if (!record) missed.clear();
   const turn = ++approving, next = record ? await loadApproved(record) : null;
+  if (next && !fitted) await readyDrawings();
   if (turn !== approving) return;
   if (next && state.envelope) leaveLot();
   approved = next;
@@ -3734,6 +3736,10 @@ function stepRiver(feet) {
 async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
   if(network?.mode)setNetwork("",false);
   if(placeBusy)return;
+  if(!fitted){
+    await readyDrawings();
+    if(placeBusy)return;
+  }
   getOut();
   setWalk(false);clearBike();clearTurn();
   showTrainCard(null);
@@ -3791,6 +3797,7 @@ async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
     if (pendingVisit) return;
     if(place.model&&!onStreet){
       try{
+        await packs.place.load();
         localView=await placeView(renderer,place,()=>{dirty=true});
         syncLighting();
         document.body.dataset.place=place.model;
@@ -4151,7 +4158,7 @@ function draw() {
     });
     life ??= streetsideLife(city, pocket.matches);
     life.update(cam, streetTime, { ...areas, daily, clock: dailyClock(), omit: ride?.resident?.id });
-    if (longView && !$("buses").checked && !carsShown() && !ride?.trip) {
+    if (longView && !$("buses").checked && !carsShown() && !ride?.trip && packs.riverside.want()) {
       traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
       traffic.update(cam, streetTime, areas);
     }
@@ -4395,8 +4402,15 @@ function controlWalker(dir, dt) {
 }
 // Typing "kaiju" on foot turns the visitor into a giant squid (kaiju.mjs), and typing it again,
 // or Escape, turns them back. Their character is not touched or saved.
-const typedKaiju = spelling();
+const typedKaiju = spelling(), summons = packs.request();
 function setKaiju(on) {
+  if (on && !packs.extras.ready) {
+    summons.after(packs.extras.load())
+      .then((wanted) => { if (wanted && onFoot() && !placeBusy && !document.body.dataset.racing) setKaiju(true); })
+      .catch(() => notice("Kaiju mode could not load. Try again."));
+    return;
+  }
+  summons.cancel();
   if (on) {
     roofs ??= roofMap(renderer);
     if (kaiju) kaiju.stay();
@@ -5612,7 +5626,8 @@ function mitEntrance(b) {
   return b[2] === "BLDG" && entry?.id === b[0] ? entry : null;
 }
 async function reportEvidence(panel, b, p) {
-  const { events, profiles, unavailable } = await recordsFor(b, p);
+  const [{ events, profiles, unavailable }] = await Promise.all([recordsFor(b, p),
+    packs.sources.load().catch((e) => console.warn("Photo sources unavailable", e))]);
   if (!panel.isConnected || chosen !== b) return;
   const append = (tag, text) => {
     const el = document.createElement(tag);
@@ -6212,7 +6227,10 @@ function controls(locate) {
   if ($("dailyPanel")) {
     dailyPanel = createDailyPanel($("dailyPanel"), {
       start: followNeighbor, load: loadDaily, now: dailyClock, change: steerTrip,
-      end: () => { if (ride?.resident) getOut(); },
+      end: () => {
+        departure.cancel();
+        if (ride?.resident) getOut();
+      },
       nearby: () => life?.group.visible ? life.residents : [],
     });
     $("dailyOpen").onclick = e => {
@@ -6235,10 +6253,14 @@ function controls(locate) {
         motion = createMotion();
       }),
       setRate: (n) => steerTrip((trip) => trip.setRate(n)),
-      end: () => { if (ride?.trip) getOut("Back on foot."); },
+      end: () => {
+        departure.cancel();
+        if (ride?.trip) getOut("Back on foot.");
+      },
       camera: tripView,
     });
     $("commuteOpen").onclick = (e) => {
+      departure.cancel();
       if (ride?.resident) getOut();
       dailyPanel?.close();
       e.preventDefault();
@@ -6558,6 +6580,10 @@ function controls(locate) {
     )
       return;
     if (e.key === "Escape") {
+      // Whatever else Escape closes here, it also calls off anything still loading.
+      summons.cancel();
+      departure.cancel();
+      seat.cancel();
       if (ride?.car || ride?.drone) return getOut(ride.boat ? "Back on Riverside's dock." : "Back on foot.");
       if (!$("carOffers").hidden) {
         offerCars(false);
@@ -6579,7 +6605,7 @@ function controls(locate) {
       setKaiju(false);
     }
     if (!e.repeat && onFoot() && !wardrobe && !placeBusy && !document.body.dataset.racing && typedKaiju(e.key, e.timeStamp))
-      setKaiju(!kaiju || kaiju.leaving);
+      setKaiju(!summons.waiting && (!kaiju || kaiju.leaving));
     if (e.key === "Shift" && !e.repeat) held.add("Shift");
     if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
@@ -6791,10 +6817,28 @@ function controls(locate) {
       history.replaceState(null, "", "#dome~roof~" + (view === "dome" ? "wide" : view) + (exhibit ? "~hack=" + exhibit.id : ""));
     };
   }
+  let styling = 0;
   async function style(value) {
-    if (value === state.plain) return;
+    const turn = ++styling;
+    let settled = () => {};
+    if (!value && !fitted) {
+      switching = new Promise((done) => { settled = done; });
+      notice("Loading the illustrated view…");
+      try {
+        await readyDrawings();
+      } catch (e) {
+        // Geometry still works, so stay there. The button can be pressed again.
+        console.warn("The illustrated view could not load", e);
+        if (turn === styling) notice("The illustrated view could not load. Try again.");
+        return settled();
+      }
+      if (turn !== styling) return settled();
+      $("notice").hidden = true;
+    }
+    if (value === state.plain) return settled();
     if (value) getOut();
     state.plain = value;
+    settled();
     updateLink();
     showMode();
     setWalk(false);
@@ -7212,14 +7256,42 @@ function error(e) {
   $("cover").hidden = false;
   $("loading").textContent = "The 3D view could not load. " + e.message;
 }
-let home;
+let home, yardData;
+// Fit the illustrated trees to the houses they stand beside, once. Geometry draws
+// no trees, so a page that opens there leaves this until someone switches.
+function fitDrawings() {
+  if (fitted || !packs.drawings.ready) return;
+  fitted = true;
+  const yards = yardData;
+  setWaterSurvey(water, streets.trees);
+  if (riverNow) setRiverConditions(riverNow);
+  const homes = new URLSearchParams(location.search).get("homes") !== "0";
+  if (homes) {
+    clearYardDoors(inventory, shapeData, yards, streets.trees);
+    fitCogswellBed(inventory, shapeData, yards, streets, B);
+  }
+  fitCivicCrowns(inventory, shapeData, yards, streets.trees);
+  treeRecords = treeIndex(streets.trees, inventory);
+  trunks = createTrunks([...streets.trees, ...parkTrees]);
+  const surveyed = treeShapes(inventory, shapeData);
+  const illustrated = homes ? photoCrowns(inventory, yards, courtTree(inventory, yards, elmwoodTrees(inventory, surveyed))) : surveyed;
+  const withLindens = squareLindens(inventory, illustrated);
+  treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
+  crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));
+  meshed = cityShapes(byId);
+}
 async function start() {
   // Start the opening block's mesh requests alongside city data, for any parcel link.
   // A parcel id is its point in state-plane feet, F_<x + 761000>_<y + 2963000> in
   // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
   // shares the in-flight tile promises and retries any failed requests.
-  const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
-  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000, location.hash.split("~").includes("geometry"));
+  const parts = location.hash.split("~"), plainStart = parts.includes("geometry");
+  const modelsReady = packs.models.load(), drawingsReady = plainStart ? null : packs.drawings.load();
+  drawingsReady?.catch(() => {}); // awaited below, once the city data is in
+  const opening = /^F_(\d{6})_(\d{7})$/.exec(parts[0].slice(1) || "F_766939_2960510");
+  modelsReady.then(() => {
+    if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000, plainStart);
+  }, () => {});
   const elevation = fetch("data/terrain.json", { signal: AbortSignal.timeout?.(8000) })
     .then(response => {
       if (!response.ok) throw Error("Missing elevation grid");
@@ -7231,6 +7303,8 @@ async function start() {
   $("networkShow").onclick=()=>setNetwork(network.mode?"":"utilities");
   utilities=utilityViewer({
     scene:city, redraw:()=>{dirty=true}, stopWalk:()=>setWalk(false),
+    load:()=>packs.underground.load().then(()=>packs.makeUnderground),
+    failed:()=>{setUnderground("");notice("The underground layer could not load. Try again.");},
     switchMode:mode=>{
       if(state.roof)changeView(false);
       if(mode)closeDetails();
@@ -7255,21 +7329,12 @@ async function start() {
   onCampus = campusGate(P);
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
-  setWaterSurvey(water, streets.trees);
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
-  if (new URLSearchParams(location.search).get("homes") !== "0") {
-    clearYardDoors(inventory, shapeData, yards, streets.trees);
-    fitCogswellBed(inventory, shapeData, yards, streets, B);
-  }
-  fitCivicCrowns(inventory, shapeData, yards, streets.trees);
+  yardData = yards;
+  await modelsReady;
+  setFacadeSharpness(sharpness);
   treeRecords = treeIndex(streets.trees, inventory);
-  trunks = createTrunks([...streets.trees, ...parkTrees]);
-  const surveyed = treeShapes(inventory, shapeData);
-  const illustrated = new URLSearchParams(location.search).get("homes") === "0" ? surveyed :
-    photoCrowns(inventory, yards, courtTree(inventory, yards, elmwoodTrees(inventory, surveyed)));
-  const withLindens = squareLindens(inventory, illustrated);
-  treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
-  crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));
+  treeShape = treeShapes(inventory, shapeData);
   const measured = await elevation;
   if (measured) {
     try {
@@ -7285,7 +7350,6 @@ async function start() {
   // footprint. The city meshes use their exact source row instead.
   byId = new Map();
   for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
-  meshed = cityShapes(byId);
   byRow = new Map(B.map((b) => [b[4], b]));
   // The same building must use the same study on both sides of the park
   // boundary. Only the row numbers ship with Walk, not the optional meshes.
@@ -7312,6 +7376,10 @@ async function start() {
   travelSurfaces = createSurfaces(streets);
   recovery = waterRecovery({ water, surfaces: travelSurfaces, blocked: walls.inside, supported: dryDeck });
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
+  if (drawingsReady) {
+    await drawingsReady;
+    fitDrawings();
+  }
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
     const view = skyView(new URLSearchParams(location.search));
@@ -7343,7 +7411,12 @@ async function start() {
     releasePlace(false);
     if(utilities.mode)setUnderground("",false);
     riverRoute=null;riverDesign=false;$("riverStop").value="";
-    state.plain = modes.includes("geometry");
+    const plain = modes.includes("geometry");
+    if (!plain && !fitted) {
+      await readyDrawings();
+      if (location.hash !== requestedHash) return;
+    }
+    state.plain = plain;
     state.roof = modes.includes("roof");
     if (loc.startsWith("wildlife=")) {
       const url = new URL(location.href);
