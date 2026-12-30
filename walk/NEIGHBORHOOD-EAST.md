@@ -8,6 +8,51 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Rollins Court, Soden Street and Webster Avenue
+
+Checked December 30, 2026. Each drawing follows one City building. The [address points](../data/addresses.csv) distinguish the doorways on each lot. The [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) help match the buildings to the photographs. Geometry retains the 2010 solids.
+
+### [7, 8 and 9 Rollins Court](../walk.html?light=day#F_763079_2957053~row-4316) · 4316 / 675-16
+
+Walk across the brick court on [94-217](https://gis.cambridgema.gov/blockmaps/Block_94.pdf). The doors to 8 and 9 sit side by side, about three feet behind the garage fronts. The door to 7 has a narrower recess of its own. Points 11467, 16790 and 16793 all lie in this building. The [2017 photographs of 9](https://www.redfin.com/MA/Cambridge/9-Rollins-Ct-02139/unit-9/home/116477838) show the red door, the transom above the garage and the alternating narrow and wide boards around the garden decks. The three gables differ in width. The projecting windows on the ends stand clear of the ground.
+
+Three mapped upper decks and a lower band in the scan guide the two levels on the garden side. A [2024 permit](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=267321) records a patio door replacement at 7. The 2023 and 2026 aerials show paving from each slider to the garden fence, with a patchwork of larger, contrasting stones at 7. Railings hide the sills in the City views. Sill heights, the lower openings, rail profiles, paving pattern, small roof fittings and the finishes at 7 and 8 are estimates. The drawing retains the earlier aerial color and the automatic fallback. The buildings at 4291 and 4293 are unchanged.
+
+### [28 and 30 Soden Street](../walk.html?light=day#F_761949_2958711~row-4917) · 4917 / 572-4
+
+Look between 26 and 32 on [124-16](https://gis.cambridgema.gov/blockmaps/Block_124.pdf). The [2019 porch photograph and floor plan](https://www.redfin.com/MA/Cambridge/30-Soden-St-02139/unit-2/home/190693071) put 28 on the left post and 30 on the right. They share one arched porch, one lamp and four risers. Point 6953 for 28 sits about 2.3 ft outside the outline. Point 14576 for 30 is inside. The angled bay, rear windows, brick paving and porch match the City views. The side facing 26 has a high, short window between taller ones. A [2022 permit](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=202498) covers eight replacement windows at 30 without a structural change.
+
+The pierced brackets, shadows under the projecting roof, planting and obscured openings are illustrative. The earlier aerial color, automatic windows when drawings are off and separate buildings 4904, 4913 and 4924 remain in place.
+
+### [147 Webster Avenue](../walk.html?light=day#F_766071_2960212~row-5693) · 5693 / 463-6
+
+The shallow corner building is the former store. Point 32862 identifies it on [78-79](https://gis.cambridgema.gov/blockmaps/Block_78.pdf). The [2013 zoning hearing, case 10435](https://www.cambridgema.gov/~/media/files/inspectionalservicesdepartment/bza/bza815131.pdf#page=21) describes the roughly 440 sq ft space. [Housing project 534](https://data.cambridgema.gov/resource/6nxj-uqfe.json?project_id=534) records the change from three homes to four in 2014 under the shared lot address, 155 Webster. The larger house farther up Webster has its own drawing and approach at row 5746.
+
+The tall windows, transom and two low lights follow the short entrance wall. The roof falls away from the diagonal cornice. The [2023 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer) shows the gate open and the [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) shows it closed. Illustrated shows it open, using about 4.8 ft of the first section of fence 14284. The swing, paving, door panels, sheltered side and fittings are estimates.
+
+### Checking the three exteriors
+
+These comparisons project the drawn panes back onto the fitting images. Each sighting counts once, including repeated sightings of the same window. Overlap is the intersection area divided by the union area. It measures agreement with those particular views.
+
+| Source | Observations | Mean overlap | Median / largest corner miss |
+| --- | ---: | ---: | ---: |
+| Rollins, four City views | 59 | 0.743 | 4.61 / 21.99 px |
+| Rollins, partly obscured garden doors | 6 | 0.488 | 22.28 / 53.49 px |
+| 9 Rollins, listing photo | 6 | 0.878 | 1.93 / 4.64 px |
+| Soden, eight City views | 42 | 0.760 | 7.26 / 88.08 px |
+| Soden, listing photo of both entrance panes | 2 | 0.968 | 1.33 / 3.25 px |
+| Webster, eight City views | 12 | 0.882 | 5.60 / 25.42 px |
+
+The [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) check reserves every third three-foot cell in a staggered grid and uses building returns at least 1.25 ft inside the footprint. The errors below are absolute vertical distances in feet from the highest roof triangle above or below each point covered by both versions.
+
+| Site | Reserved | Under City / Illustrated / both | Median, City → Illustrated | 95th percentile, City → Illustrated |
+| --- | ---: | ---: | ---: | ---: |
+| Rollins | 1,066 | 1,038 / 1,062 / 1,035 | 0.861 → 0.129 | 7.913 → 7.759 |
+| Soden | 292 | 291 / 292 / 291 | 0.992 → 0.068 | 1.287 → 0.199 |
+| Webster | 117 | 117 / 117 / 117 | 0.860 → 0.057 | 1.024 → 0.131 |
+
+The largest remaining differences are 29.94, 28.45 and 8.32 ft respectively. Many returns are far below the upper surface, especially around the Rollins projections. For example, one return at 6 ft lies under a 35.9 ft roof. These points remain in the comparison. The roof check does not measure the balcony or porch heights.
+
 ## [512 and 514 Putnam Avenue](../walk.html?light=day#F_761867_2955803~row-3778) · 3778 / 719-17
 
 [City points](../data/addresses.csv) 8653 and 12374 share one stair beside the angled bay. The photograph for [lot 97-40](https://gis.cambridgema.gov/blockmaps/Block_97.pdf) shows 510 Putnam, the other house. The [Historical Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/117338) describes the two-story frame building with a side-positioned entrance. The [City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show red siding in 2023 and pale yellow in 2024. The illustration follows the later view, including a window unit in the center bay. Both door leaves, rail profiles, shaded openings, rear screens and shrubs are estimates. The lintel carries one address range.
