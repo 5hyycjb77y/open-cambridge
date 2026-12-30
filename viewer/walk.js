@@ -170,6 +170,7 @@ import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
 import { aerialRoof } from "./aerial-roof.mjs";
+import { roofLevels } from "./roof-levels.mjs";
 import { bostonSteps } from "./boston.mjs";
 import { neighborhood, neighborSteps } from "./neighbors.mjs";
 import { clear, haze } from "./river-haze.mjs";
@@ -1741,8 +1742,9 @@ function farCity(s) {
       range: flying ? droneRange() : streetRange(),
       settings: () => skylineStyle(state, terrain.enabled),
       onChange: () => { if (beyond.parent) dirty = true; },
+      roofProfileFor: (b, height) => !state.plain && roofLevels(b, height),
       heightOf: b => distantHeight(b, state, bankPeaks, terrain.enabled),
-      roofOf: b => state.textures && !state.plain ? aerialRoof(b) : undefined,
+      roofColorOf: b => state.textures && !state.plain ? aerialRoof(b) : undefined,
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
     }), () => true).catch(console.error);
   }
@@ -2624,6 +2626,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const context = {
     all: nearby, near: loaded ? [...loaded] : group, x, y, group: h,
     mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline,
+    roofProfileFor: state.plain ? undefined : roofLevels,
     modelFor(row) {
       const b = byRow.get(row);
       if (state.districts && drawnOnFootprint(b, districtStudy(b, terrain.enabled))) return;
@@ -2632,7 +2635,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       if (model || !state.memorial || !bankPeaks.has(row)) return model;
       return waterfrontProfile(records, byRow.get(row));
     },
-    roofOf: state.textures && !state.plain ? aerialRoof : undefined,
+    roofColorOf: state.textures && !state.plain ? aerialRoof : undefined,
     displayColor(b, height) {
       const study = state.districts && districtStudy(b, terrain.enabled);
       // A color for one front must not cover the rest of the shell.

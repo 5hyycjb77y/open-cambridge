@@ -39,9 +39,9 @@ function shape(height) {
 test("far roofs and hips take the swatch and keep wall colors, positions and row mask", () => {
   for (const height of [26, 70]) {
     const b = shape(height);
-    const render = roofOf => finishNow(farCitySteps({
+    const render = roofColorOf => finishNow(farCitySteps({
       buildings: [b], from: [0, 0], heightOf: b => b[1], colorOf: () => 0xb28368,
-      roofOf, terrain: { elevationAt: () => 0 }, group: new Group(),
+      roofColorOf, terrain: { elevationAt: () => 0 }, group: new Group(),
     })).tiles[0].meshes[0].geometry.attributes;
     const base = render(), next = render(aerialRoof);
     for (const key of ["position", "normal", "uv", "row"]) assert.deepEqual(next[key].array, base[key].array);
@@ -58,8 +58,8 @@ test("far roofs and hips take the swatch and keep wall colors, positions and row
 
 test("the same swatch reaches upward survey faces on a skyline tile", () => {
   const b = shape(70), model = fallback(b, 70);
-  const render = roofOf => finishNow(skylineSteps({
-    group: new Group(), all: [b], near: [], x: 0, y: 0, modelFor: () => model, displayHeight: () => 70, roofOf,
+  const render = roofColorOf => finishNow(skylineSteps({
+    group: new Group(), all: [b], near: [], x: 0, y: 0, modelFor: () => model, displayHeight: () => 70, roofColorOf,
   })).geometry.attributes;
   const base = render(), next = render(aerialRoof);
   assert.deepEqual(next.position.array, base.position.array);
