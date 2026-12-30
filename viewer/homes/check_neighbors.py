@@ -6,6 +6,10 @@ Add --missing ROW... to list buildings which share a lot with those saved
 models, clear them by 1.5 feet (1 foot from their packed steps and trim) and
 have no entry yet. Without an entry Walk drops a drawing there. Give no rows
 to check every saved model.
+
+Attached houses can't clear a model by 1.5 feet. evidence/shared-walls.json
+lists the pairs someone has looked at in Walk, with how far the model reaches
+into the City outline. Add --shared ROW MODEL to print the entry for a pair.
 """
 
 import argparse
@@ -50,6 +54,47 @@ def details(row):
     vertices, faces = geometry(data, entry)
     points = vertices[:, :2] / index["scale"] + entry["origin"]
     return projection(points, faces)
+
+
+def depth(shape):
+    """Width in feet of the widest part of an overlap."""
+    low, high = 0.0, 16.0
+    if shape.area < 1e-6:
+        return 0.0
+    while high - low > 0.0005:
+        middle = (low + high) / 2
+        low, high = (low, middle) if shape.buffer(-middle).is_empty else (middle, high)
+    return 2 * high
+
+
+def shared(key, row, city, extras):
+    """How far a model and its trim reach into an attached house, or raise."""
+    record = json.loads((PARTS.parent / "specs" / f"{row}.json").read_bytes())
+    body = projection(*model(record, [])[0])
+    wall = city.boundary.intersection(body.buffer(0.6)).length
+    reach, trim = depth(city.intersection(body)), depth(city.intersection(details(row)))
+    if extras.get(str(row)) or record["row"] != row or wall < 10 or reach > 0.3 or trim > 1:
+        raise ValueError(f"{key} and {row} share {wall:.1f} feet, overlap {reach:.2f}, trim {trim:.2f}")
+    return round(reach, 2)
+
+
+def check_shared():
+    pairs = json.loads((HERE / "evidence/shared-walls.json").read_text())
+    extras = json.loads(PARTS.read_bytes())
+    drawn = json.loads((HERE.parents[1] / "walk/house-models/index.json").read_bytes())["rows"]
+    city = outlines(set(map(int, pairs)))
+    checked = 0
+    for key, (_, *walls) in pairs.items():
+        if key in drawn:
+            raise ValueError(f"{key} shows its own model and needs no shared wall")
+        for row, reach, fingerprint in walls:
+            data = (PARTS.parent / "specs" / f"{row}.json").read_bytes()
+            if sha256(data).hexdigest() != fingerprint:
+                raise ValueError(f"Review the new model at {row} beside {key}")
+            if abs(shared(key, row, city[int(key)], extras) - reach) > 0.011:
+                raise ValueError(f"Check the wall shared by {key} and {row}")
+            checked += 1
+    print(checked, "shared walls")
 
 
 def missing(chosen):
@@ -118,5 +163,14 @@ def check():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--missing", nargs="*", type=int, metavar="ROW")
-    rows = parser.parse_args().missing
-    check() if rows is None else missing(set(rows))
+    parser.add_argument("--shared", nargs=2, type=int, metavar=("ROW", "MODEL"))
+    args = parser.parse_args()
+    if args.shared:
+        key, row = args.shared
+        reach = shared(key, row, outlines({key})[key], json.loads(PARTS.read_bytes()))
+        print(json.dumps([row, reach, sha256((PARTS.parent / "specs" / f"{row}.json").read_bytes()).hexdigest()]))
+    elif args.missing is not None:
+        missing(set(args.missing))
+    else:
+        check()
+        check_shared()

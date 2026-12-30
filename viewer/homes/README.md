@@ -80,6 +80,12 @@ building gets a second drawing. Selection drops the exception for a new neighbor
 a changed spec or any extra mass or dormer in `walk-parts.json`. Recheck
 entry, stair and trim clearance in both views before restoring it.
 
+`evidence/shared-walls.json` does the same for attached houses, which can't
+clear a model. Each entry gives the model, how many feet it reaches into the
+City outline and its fingerprint. Add a pair only after looking at it in Walk.
+Print the entry with `check_neighbors.py --shared ROW MODEL`. The overlap must
+stay within 0.3 ft, and within 1 ft for the model's steps and trim.
+
 ### Additional house models
 
 For [#233](https://github.com/burhanazeem/open-cambridge/pull/233), the
