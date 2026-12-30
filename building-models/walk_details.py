@@ -24,7 +24,7 @@ with a larger brick or stucco section.
 import json, pickle, struct, sys
 from pathlib import Path
 import numpy as np
-import identity, made
+import build, identity, made
 from build import COLORS, SIDE
 from walk import MASONRY, ORIGIN, ROOT
 
@@ -165,6 +165,83 @@ def geometry(data, entry):
     return v, f.reshape(-1, 3)
 
 
+def otis_panels(name, v):
+    """167 Otis, photo-1 (December 2018). Three light squares on each
+    red shutter, including the pair on the return beside the entrance.
+    Estimate the relief and width. Leave the unseen rear shutters plain.
+    """
+    front = ("shutter left", "shutter right", "front A window 1 shutters", "front A window 2 shutters")
+    if name not in front and name != "right A window 1 shutters":
+        return
+    side = name not in front
+    normal, along_wall = (1, 0) if side else (0, 1)
+    face = v[:, normal].min()
+    edges = np.unique(v[:, along_wall])
+    low, high = v[:, 2].min(), v[:, 2].max()
+    for a, b in edges.reshape(-1, 2):
+        mid, half = (a + b) / 2, min(.34, (b - a) * .32)
+        along, depth = [mid - half, mid + half], [face - .055, face + .015]
+        for z in np.linspace(low, high, 5)[1:-1]:
+            panel = build.box(*(along + depth if side else depth + along), z - half, z + half)
+            mesh = panel.to_mesh()
+            yield mesh.vert_properties, mesh.tri_verts
+
+
+def amory_rake(vertices):
+    """84 Amory, photo-0. Follow the white board on the two roof slopes.
+    Estimate the scallop spacing where branches hide the left end.
+    """
+    front, back = vertices[:, 0].min(), vertices[:, 0].max()
+    face = vertices[vertices[:, 0] == front, 1:]
+    top = np.array([(y, face[face[:, 0] == y, 1].max()) for y in np.unique(face[:, 0])])
+    # The roof already has its own .5 ft fascia. Cut the rounded openings
+    # below it, leaving a narrow straight strip between each pair.
+    stations = []
+    for start, end in zip(top, top[1:]):
+        stations.append((*start, 1.46))
+        for i in range(15):
+            for t in np.linspace(0, np.pi, 9):
+                y, z = start + (end - start) * ((i + .5 - .42 * np.cos(t)) / 15)
+                stations.append((y, z, 1.46 - .47 * np.sin(t)))
+    stations.append((*top[-1], 1.46))
+
+    # Keep each side triangle local to a section. Long thin triangles
+    # joining different arcs can flip when Walk rounds to 1/200 foot.
+    points, faces = [], []
+
+    def quad(a, b, c, d):
+        faces.extend(((a, b, c), (a, c, d)))
+
+    quad(3, 2, 1, 0)
+    for y, z, depth in stations:
+        i = len(points)
+        points.extend(((front, y, z), (back, y, z), (back, y, z - depth), (front, y, z - depth)))
+        if i:
+            for j in range(4):
+                a, b = i + j, i + (j + 1) % 4
+                quad(a - 4, b - 4, b, a)
+    quad(i, i + 1, i + 2, i + 3)
+    return np.array(points), np.array(faces)
+
+
+def winter_hood(v):
+    """98 Winter, both photos. Two sloping braces under a folded metal
+    valance. Estimate their section and spacing on the laser-fitted hood.
+    """
+    front, left, bottom = v.min(axis=0)
+    back, right, _ = v.max(axis=0)
+    for y in (-7.99, -4.31):
+        brace = build.slab([(back, 5.85), (back, 6.08), (front + .85, 7.55), (front + .85, 7.32)],
+                           y - .07, y + .07).to_mesh()
+        # Local extrusion points in y. Reverse winding after swapping y and z.
+        yield brace.vert_properties[:, [0, 2, 1]], brace.tri_verts[:, ::-1]
+    for i, y in enumerate(np.linspace(left, right, 13)[:-1]):
+        width = (right - left) / 12
+        fold = .055 if i % 2 else .015
+        strip = build.box(front - fold, front + .09, y, y + width - .01, bottom - .39, bottom + .11).to_mesh()
+        yield strip.vert_properties, strip.tri_verts
+
+
 def pack(row, compact=False):
     saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
     digest = made.digest(json.dumps(saved["spec"], sort_keys=True).encode())
@@ -186,6 +263,9 @@ def pack(row, compact=False):
     normals = opening_normals(saved["spec"], saved["frame"])
     jay = row == 4844 and saved["building_id"] == "578-34" and digest == "08c534d7cf4e"
     montgomery = row == 18049 and saved["building_id"] == "49-17" and digest == "f4840014482f"
+    otis = row == 6247 and saved["building_id"] == "423-18" and digest == "e6238d149696"
+    amory = row == 6273 and saved["building_id"] == "394-25" and digest == "99970dfe1b74"
+    winter = row == 6973 and saved["building_id"] == "393-6" and digest == "542f99077425"
     groups, panes = {}, []
     for name, material, _, v, f in built["parts"]:
         if material == "ground":
@@ -194,6 +274,14 @@ def pack(row, compact=False):
             v = jay_grade(name, v)
         elif montgomery:
             v = montgomery_grade(name, v)
+        elif otis and material == "shutter":
+            for panel, faces in otis_panels(name, v):
+                groups.setdefault(("paint", "#e8e0ce"), []).append((turn(panel, saved["frame"]), faces))
+        elif winter and name == "awning":
+            for piece, faces in winter_hood(v):
+                groups.setdefault(("paint", color["metal"]), []).append((turn(piece, saved["frame"]), faces))
+        elif amory and name == "front rake":
+            v, f = amory_rake(v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if material == "glass" and (flat := pane(v, f, middle, normals.get(name))):
             panes.append(flat)
