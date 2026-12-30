@@ -32,7 +32,11 @@ import { civic, drawCivic } from "./neighborhood-east-civic.mjs";
 import { sixth, drawSixth } from "./neighborhood-east-sixth.mjs";
 import { inman, drawInman } from "./neighborhood-east-inman.mjs";
 import { windsor, drawWindsor } from "./neighborhood-east-windsor.mjs";
+import { fairmont, drawFairmont } from "./neighborhood-east-fairmont.mjs";
+import { franklin, drawFranklin } from "./neighborhood-east-franklin.mjs";
 export const studies = {
+  ...franklin,
+  ...fairmont,
   ...windsor,
   ...inman,
   ...sixth,
@@ -63,6 +67,8 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (franklin[f.row]) return drawFranklin(f, pen);
+  if (fairmont[f.row]) return drawFairmont(f, pen);
   if (windsor[f.row]) return drawWindsor(f, pen);
   if (inman[f.row]) return drawInman(f, pen, study);
   if (sixth[f.row]) return drawSixth(f, pen, study);
