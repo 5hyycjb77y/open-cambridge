@@ -341,6 +341,49 @@ class Kit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 b.window(dict(p, box=[-.45, .45, 18, 20]))
 
+    def test_diamond_keeps_the_four_corners_and_even_diagonal_trim(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="garden", wall=wall, at=4, style="diamond",
+                     box=[2, 6, 5, 8], **{"from": "photo"})
+            b.window(p)
+            hole = b.holes[0][1]
+            trim, frame, glass = [m for _, _, _, m in b.out]
+            # Two unequal diagonals, 6 sq ft outside the trim, inradius 1.2 ft.
+            cut = 6 * (1 - .16 / 1.2) ** 2
+            clear = 6 * (1 - .26 / 1.2) ** 2
+            self.assertAlmostEqual(hole.volume(), cut * .95, places=5)
+            self.assertAlmostEqual(trim.volume(), (6 - cut) * .16, places=5)
+            self.assertAlmostEqual(frame.volume(), (cut - clear) * .23, places=5)
+            self.assertAlmostEqual(glass.volume(), cut * .13, places=5)
+            for u, z in [(3, 5.8), (5, 5.8), (3, 7.2), (5, 7.2)]:
+                probe = b.on(wall, 4, u - .01, u + .01, -.2, -.1, z - .01, z + .01)
+                self.assertTrue((hole ^ probe).is_empty())
+            with self.assertRaises(ValueError):
+                b.window(dict(p, box=[2, 6, 5, 6]))
+
+    def test_quarter_arch_meets_both_jambs_with_a_concentric_frame(self):
+        for wall in build.SIDE:
+            b = build.Building.__new__(build.Building)
+            b.holes, b.out = [], []
+            p = dict(type="window", name="sun", wall=wall, at=4, style="quarter-arch",
+                     box=[2, 6, 11, 18], **{"from": "photo"})
+            b.window(p)
+            hole, frame = b.holes[0][1], b.out[1][3]
+            def probe(u, z):
+                return b.on(wall, 4, u - .01, u + .01, -.22, -.13, z - .01, z + .01)
+            # Radial thickness on the arc, and straight runs on all three sides.
+            d = (4 - .29) / np.sqrt(2)
+            for u, z in [(6 - d, 14 + d), (2.29, 14), (5.71, 17.5), (3, 11.29)]:
+                self.assertFalse((frame ^ probe(u, z)).is_empty())
+            self.assertTrue((hole ^ probe(2.5, 17.5)).is_empty())
+            self.assertFalse((hole ^ probe(5.5, 17.5)).is_empty())
+            self.assertTrue((frame ^ probe(5.5, 17.5)).is_empty())
+            for box in [[2, 3, 11, 18], [2, 6, 13, 18]]:
+                with self.assertRaises(ValueError):
+                    b.window(dict(p, box=box))
+
     def test_arched_window_keeps_a_square_sill_and_a_curved_head(self):
         for wall in build.SIDE:
             b = build.Building.__new__(build.Building)
@@ -587,6 +630,21 @@ class Kit(unittest.TestCase):
                 b = np.round(a * walk_details.SCALE)
                 normal = lambda t: np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
                 self.assertTrue(np.all((normal(a) * normal(b)).sum(1) > 0))
+
+    def test_howard_shortens_only_the_rear_risers_in_walk(self):
+        from walk_details import howard_grade
+
+        tread = np.array([[16, 4.098, 2.117], [16, 5.104, 1.607], [16, 6.110, 1.097]])
+        original = tread.copy()
+        draw = howard_grade("wing flight", tread)
+        np.testing.assert_allclose(np.diff([2.627, *draw[:, 2], .888]), -.43475)
+        np.testing.assert_array_equal(draw[:, :2], original[:, :2])
+        np.testing.assert_array_equal(tread, original)
+        rail = np.array([[18, 1.69, 5.078], [18, 2.673, 5.078], [18, 5.716, 3.536]])
+        np.testing.assert_allclose(howard_grade("rear handrail", rail)[:, 2], [5.078, 5.078, 3.837])
+        np.testing.assert_allclose(howard_grade("rear post 2", rail)[:, 2], rail[:, 2] + .301)
+        for part in ("rear post 1", "rear platform", "stair to drive", "garden flight"):
+            self.assertIs(howard_grade(part, tread), tread)
 
     def test_norfolk_lower_flight_meets_the_flat_sidewalk_in_walk(self):
         from walk_details import norfolk_grade
@@ -1070,8 +1128,11 @@ class Kit(unittest.TestCase):
         parts = [dict(type="window", name="gable", px=["front", 2, 2, 8, 9], turn=[0, 0, 80], measure_turn=True),
                  dict(type="window", name="light", px=["front", 1, 2, 5, 6], style="round"),
                  dict(type="window", name="loft", px=["front", 2, 3, 5, 10], style="arched"),
-                 dict(type="window", name="vent", px=["front", 8, 3, 11, 6], style="octagonal")]
-        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14], "vent": [6, 8, 9, 11]}
+                 dict(type="window", name="vent", px=["front", 8, 3, 11, 6], style="octagonal"),
+                 dict(type="window", name="garden", px=["front", 12, 4, 16, 8], style="diamond"),
+                 dict(type="window", name="sun", px=["front", 17, 2, 21, 9], style="quarter-arch")]
+        boxes = {"gable": [1, 3, 2, 5], "light": [2, 4, 6, 8], "loft": [3, 5, 8, 14],
+                 "vent": [6, 8, 9, 11], "garden": [9, 13, 3, 7], "sun": [14, 18, 8, 15]}
         fitted, pixels, stats = solve.snap_opening_boxes(parts, boxes, {}, {}, {})
         self.assertEqual(fitted, boxes)
         self.assertEqual(pixels, {})
@@ -1099,6 +1160,20 @@ class Kit(unittest.TestCase):
             (d / "solved.json").write_text(json.dumps(dict(cameras={"photo-0": dict(median_px=4)}, boxes=boxes, snapped_px=snapped)))
             gate.main(d)
             self.assertTrue(json.loads((d / "gate.json").read_text())["pass"])
+
+    def test_laurel_side_flight_meets_the_lawn_without_moving_the_front_steps(self):
+        from walk_details import laurel_grade
+
+        # The landing and the three treads of the estimated flight.
+        steps = np.arange(4)
+        edges = np.column_stack([np.full(4, 24.3), -5.2 - .97 * steps, 2.6 - steps * (2.6 - .199) / 4])
+        original = edges.copy()
+        drawn = laurel_grade("steps 1", edges)
+        np.testing.assert_array_equal(drawn[:, :2], original[:, :2])
+        np.testing.assert_allclose(drawn[:, 2], np.linspace(2.6, -.186, 5)[:-1])
+        np.testing.assert_array_equal(edges, original)
+        for name in ("entry step lower", "entry step upper", "entry door"):
+            self.assertIs(laurel_grade(name, edges), edges)
 
     def test_putnam_garden_flight_keeps_the_landing_and_run(self):
         from walk_details import putnam_grade
