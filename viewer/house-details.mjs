@@ -94,7 +94,11 @@ const hubbard = [2542, "4328a8d91433", [[-4057.256, 3943.96, 2.435], [-4075.488,
 // flights join the same building at three different levels.
 const perry = [4355, "48048aa10c97", [[1432.845, -5818.277, 1.018], [1428.656, -5814.933, 1.018],
   [1425.63, -5818.659, 1.018]], pathHeight, true];
+// The converted garage has a low sill on the shared Maple drive.
+// Split the crossfall between the two ends of the level threshold.
+const maple = [775, "0076f2f32ad5", [[2030.740, -2206.700, .59], [2033.785, -2208.500, .59]], .33, true];
 const stairGrades = [
+  maple,
   // 28–30 Winter. Set the porch on the brick passage. The short rear
   // stair meets the higher lawn at the side of the new deck.
   [6860, "60f7bbebbdb5", [[8454.478, -1971.028, 1.567]], pathHeight],
@@ -201,6 +205,20 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // A1 places the walls inside Walk's old garage outline. A2 shows
+  // the asphalt meeting the sill. Join both exposed edges of the
+  // drive under the eaves, stopping before the garden.
+  [775, {
+    onCourt: streets => streets.drives?.[1951]?.[0]?.join() ===
+      "20043,-21793,20120,-21763,20207,-21628,20411,-21747,20293,-21948,20461,-22047,20409,-22141,20239,-22041,20196,-22115,19885,-21913,19906,-21877,19686,-21746,19676,-21710,19229,-21430,19282,-21343",
+    view: [2020.426, -2195.180, 2027.182, -2208.944, 1914.502, -2134.131],
+    axis: [.860835, -.508884],
+    asphalt: true,
+    pavers: [
+      [[2019.565,-2211.442], [2023.864,-2203.979], [2040.879,-2214.029],
+        [2040.429,-2214.779], [2024.420,-2205.323], [2020.471,-2212.055]],
+    ],
+  }],
   // D1775, survey sheet on p.16. Fit the brick to the porch stair
   // and return around the window well. Estimate the far edge in the
   // passage, leaving 400-23 and the mapped retaining wall alone.
@@ -926,6 +944,14 @@ function hubbardTree(fit) {
   if (tree) tree.facade = [[-.21499, .97662, 9.76, 14]];
 }
 
+// The new Maple fascia is 7.84 ft from the yard point. The first
+// medium vegetation returns over the plan start at 12.6 ft. Leave
+// room above the hip for the higher sprays.
+function mapleTree(fit) {
+  const tree = fit(54182, 20263, -22419, "100,32,8,22,26,25,26,19,28,32,15,18,15,20,19,18,18");
+  if (tree) tree.facade = [[.508884, .860835, 7.73, 11]];
+}
+
 // Face the two successive corners of the stepped roof at 12 Perry.
 // The 86 medium and high vegetation returns within 11 ft of this yard
 // estimate in 2021 reach 3.04 ft toward that line, clear of the transoms.
@@ -949,7 +975,8 @@ export function courtTree(inventory, yards, surveyed) {
   const drive = fitCourt(inventory, garden, [jay], "jay", jayTrees);
   const road = fitCourt(inventory, drive, [kelly], "kelly", kellyTree);
   const landing = fitCourt(inventory, road, [franklin], "franklin", franklinTrees);
-  const wing = fitCourt(inventory, landing, [howard], "howard", howardTree);
+  const withMaple = fitCourt(inventory, landing, [maple], "maple", mapleTree);
+  const wing = fitCourt(inventory, withMaple, [howard], "howard", howardTree);
   const gable = fitCourt(inventory, wing, [hamilton], "hamilton", hamiltonTree);
   const rear = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
   const withPrince = fitCourt(inventory, rear, [prince], "prince", princeTree);
