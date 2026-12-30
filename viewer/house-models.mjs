@@ -29,6 +29,14 @@ function decaturFront(b) {
 export function houseAddress(b, parcel) {
   if (b[2] === "BLDG" && parcel?.[1] === "94-61" && parcel[2] === "F_762935_2956837" &&
       decaturFront(b) && houseLook(b)) return "7 Decatur St";
+  // The two Amory parcel labels belong to the houses at the street.
+  // Tie the rear labels to the City points and the reviewed drawings.
+  if (index.snapshot !== "cambridge-2026-12-23" || b[2] !== "BLDG" || !parcel) return;
+  const detail = details.rows[b[4]];
+  if (b[4] === 782 && b[0] === "394-15" && parcel[1] === "110-46" && parcel[2] === "F_764213_2960811" &&
+      detail?.id === b[0] && detail.spec === "1657db3b92c7" && houseLook(b)) return "118 Amory St";
+  if (b[4] === 825 && b[0] === "374-39" && parcel[1] === "110-93" && parcel[2] === "F_764107_2960916" &&
+      detail?.id === b[0] && detail.spec === "84bfc8f324be" && houseLook(b)) return "123–125 Amory St";
 }
 
 // These houses share a parcel with the building in the assessor
@@ -79,6 +87,18 @@ export function modelNote(b, measured = false) {
       return "61-A and 61-B Sixth Street share this building behind the street house. " +
         "City views and the 2021 laser scan show two balconies and a common lower landing. " +
         (measured ? "The balcony doors and rail spacing are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+    if (b[4] === 782 && detail.spec === "1657db3b92c7") {
+      return "118 Amory Street stands behind 116. The 2024 photo shows two entrances, one beneath the wood landing. " +
+        "The 2021 laser scan gives the slopes of the main roof and the smaller canopy. " +
+        (measured ? "The step count and partly hidden windows are estimates." : "Walk estimates the openings.") +
+        " Choose Geometry for the City reference.";
+    }
+    if (b[4] === 825 && detail.spec === "84bfc8f324be") {
+      return "The City places both 123 and 125 Amory Street here, behind 119. City views show a covered stair at one end and open balconies at the other. " +
+        "The roof edges overlap in the 2021 scan. " +
+        (measured ? "The sheltered doors are estimates." : "Walk estimates the openings.") +
         " Choose Geometry for the City reference.";
     }
   }
