@@ -26,9 +26,40 @@ function decaturFront(b) {
     details.rows[4166]?.id === b[0] && details.rows[4166].file === "4166.bin?v=33a516f98c72";
 }
 
+// Points 24412 and 25682 share one footprint. They do not tell us
+// which door is which. Points 8149 and 32729 identify the rear houses.
+const courtHouses = new Map([
+  [655, {
+    id: "368-68", spec: "e01d086ba563", lot: "114-92", loc: "F_763527_2960410", address: "2 and 3 Farrell Way",
+    note: "The two doors share one red stair. The City points do not assign a number to each door. " +
+      "A Historical Commission photo shows this front. The parcel photos show the yellow house.",
+    estimates: "The side landings and roof fittings are estimates.",
+  }],
+  [3887, {
+    id: "711-13", spec: "855b39d3c972", lot: "102-45", loc: "F_761488_2956084", address: "462 Putnam Ave",
+    note: "The house behind 460 has two three-story bays facing the drive. The 2021 scan measures the overhangs at several heights. " +
+      "The illustration follows the upper roof and shows the lower porch separately.",
+    estimates: "The entry and hidden windows are estimates from City views.",
+  }],
+  [5644, {
+    id: "453-11", spec: "a2b044992143", lot: "116-119", loc: "F_761242_2960152", address: "10-2 Ellery St",
+    note: "This mansard stands behind the cottage. City views show four dormers facing the court and three above the garden bay. " +
+      "The 2021 scan gives their roof heights.",
+    estimates: "The sheltered door and garden stair are estimates.",
+  }],
+]);
+
+function courtHouse(b) {
+  const info = courtHouses.get(b[4]), detail = details.rows[b[4]];
+  if (info && b[2] === "BLDG" && index.snapshot === "cambridge-2026-12-23" && b[0] === info.id &&
+      detail?.id === b[0] && detail.spec === info.spec && houseLook(b)?.passed === false) return info;
+}
+
 export function houseAddress(b, parcel) {
   if (b[2] === "BLDG" && parcel?.[1] === "94-61" && parcel[2] === "F_762935_2956837" &&
       decaturFront(b) && houseLook(b)) return "7 Decatur St";
+  const info = courtHouse(b);
+  if (info && info.lot === parcel?.[1] && info.loc === parcel[2]) return info.address;
 }
 
 // These houses share a parcel with the building in the assessor
@@ -44,6 +75,9 @@ const sharedLots = new Map([
 export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
+  const info = courtHouse(b);
+  if (info) return info.note + " " + (measured ? info.estimates : "Walk estimates the openings.") +
+    " Choose Geometry for the City reference.";
   if (b[4] === 775 && b[0] === "362-13" && index.snapshot === "cambridge-2026-12-23" &&
       details.rows[775]?.spec === "62620e19d288" && !look.passed) {
     return "The garage behind 12 Maple Avenue became an accessory apartment under permit 202041. " +

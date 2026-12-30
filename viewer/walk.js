@@ -67,7 +67,7 @@ import { createTimedSky } from "./timed-sky.mjs";
 import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { dataFile, readCity } from "./context.js";
-import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
+import { addressesByLot, buildingAddressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
@@ -5753,7 +5753,7 @@ function showAddresses() {
   const el = $("lotAddresses"), p = P[chosen?.[5][0]?.[0]];
   if (el && p) {
     const door = buildingAddress(chosen, p) || p[0];
-    el.innerHTML = addressList(doors.get(p[2]), door, clean);
+    el.innerHTML = buildingAddressList(doors.get(p[2]), door, clean);
   }
 }
 function describe(b) {

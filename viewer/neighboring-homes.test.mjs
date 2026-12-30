@@ -36,7 +36,15 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 2550));
       assert.deepEqual([...other], [6079, 6125]);
     }
-    assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis, "Check selection of row " + key);
+    // Retain the old clearance to the street house even after a
+    // court house receives its first individual drawing.
+    const court = +key === 655 || +key === 3887;
+    if (court) {
+      const [street, gap] = +key === 655 ? [5975, 32.666] : [3869, 26.716];
+      assert.deepEqual(pairs, [[street, gap, digest(street)]]);
+      assert.ok(!selected.has(+key) && !match(b, P));
+    }
+    assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || court, "Check selection of row " + key);
     if (!separateBuildings(b, other, digest, parts)) {
       const changed = pairs.filter(([n, , hash]) => hash !== digest(n)).map(([n]) => n);
       assert.fail("Recheck clearance for row " + key + " beside " + (changed.length ? changed : [...other]).join(", ") +
@@ -85,6 +93,24 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
   for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
+});
+
+test("The Putnam, Farrell and Ellery courts retain the street houses and sampled roof colors", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [rear, id, roof, front, pairs] of [
+    [655, "368-68", "#827367", 6027, [655, 5975]],
+    [3887, "711-13", "#3a3d43", 3899, [3869, 3887]],
+    [5644, "453-11", "#484c52", 5668, [5644]],
+  ]) {
+    assert.ok(!rows.includes(rear) && rows.includes(front));
+    assert.equal(details[rear].id, id);
+    assert.equal(models[rear][0], id);
+    assert.equal(models[rear][3], roof);
+    assert.deepEqual(reviewed[front].slice(1).map(([n]) => n), pairs);
+    assert.ok(!models[front] && !details[front]);
+  }
+  assert.ok(models[5975] && models[3869] && details[3869]);
 });
 
 test("64 Prince faces the street and 14½ Cottage faces the court on their shared lots", () => {
