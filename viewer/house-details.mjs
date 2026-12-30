@@ -77,6 +77,12 @@ const kelly = [4413, "948740ad9f69", [[770.918, -5686.984, .113]], .39];
 const franklin = [5062, "595aa621965e", [[299.404, -3807.032, -.143]], .31];
 const stairGrades = [
   decatur,
+  // 56½ Howard. Anchor the covered flight at the drive. The rear
+  // risers follow Walk's shallower change of grade in walk_details.py.
+  [368, "155f2478b17b", [[382.148, -4375.605, .981]], .33],
+  // 147 Hamilton and 529 Franklin each have two short flights to the lawn.
+  [3924, "c3b927da3dec", [[1250.907, -6761.098, .146], [1270.311, -6776.872, .139]], .31],
+  [5153, "61ee9eecc94a", [[202.736, -3594.303, .319], [216.993, -3578.565, .398]], .31],
   kelly,
   franklin,
   // 37-R Jefferson. Seven risers down to the existing asphalt drive.
@@ -168,6 +174,46 @@ function onCogswellCourt(streets) {
 const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
+  // The end of drive 855 faces the flight under the short arm of
+  // the porch. The dense planting stops short of the railing.
+  [368, {
+    onCourt: streets => streets.drives?.[855]?.[0]?.join() ===
+      "3824,-43781,3833,-43780,3837,-43809,3262,-43886,3255,-43819,3326,-43819,3735,-43770,3734,-43761,3820,-43747",
+    view: [374.692, -4379.448, 391.667, -4374.098, 306.76, -4387.85],
+    pavers: [],
+    shrubs: [[382.92,4370.502,3.46,5.57], [382.381,4368.221,4.32,5.21],
+      [382.141,4365.593,4.18,4.96], [382.138,4363.303,3.816,4.74]],
+  }],
+  // The Unit 3 survey (143 Hamilton, BZA 109095, p. 51) distinguishes
+  // four square stones from the walk beside the hedge. Approximate the
+  // joints and vary the top of the hedge with the 2021 returns.
+  [3924, {
+    onCourt: streets => streets.drives?.[242]?.[0]?.join() === "12217,-68200,12109,-68117,12217,-67975,12321,-68053",
+    view: [1227.328, -6803.027, 1250.726, -6778.448, 1205.74, -6831.589],
+    pavers: [],
+    axis: [.624801, .780784],
+    patio: [[1222.643,-6798.204], [1242.501,-6772.943], [1240.574,-6771.418],
+      [1220.648,-6796.745], [1221.7,-6797.5]],
+    stones: [
+      [[1242.567,-6772.715], [1243.864,-6771.093], [1242.211,-6769.77], [1240.914,-6771.392]],
+      [[1244.084,-6770.818], [1245.382,-6769.196], [1243.729,-6767.874], [1242.431,-6769.495]],
+      [[1245.584,-6768.944], [1246.881,-6767.323], [1245.228,-6766], [1243.931,-6767.622]],
+      [[1247.075,-6767.081], [1248.373,-6765.459], [1246.72,-6764.136], [1245.422,-6765.758]],
+    ],
+    shrubs: [
+      [1225.58,6797.542,3.58,4.06], [1226.858,6795.388,3.58,3.84], [1228.593,6793.2,3.58,4.231],
+      [1230.095,6791.021,3.58,4.457], [1231.876,6789.133,3.58,4.49], [1233.452,6787.084,3.58,4.498],
+      [1235.058,6785.019,3.58,4.486], [1236.624,6782.957,3.58,4.584], [1238.307,6780.933,3.58,4.56],
+      [1240.053,6778.961,3.58,4.367], [1241.59,6776.625,3.58,4.341],
+    ],
+  }],
+  // 529 Franklin faces the garden. The narrow passage back to the
+  // sidewalk runs beside the separate street house at 533.
+  [5153, {
+    onCourt: streets => streets.walks?.[3631]?.[0]?.slice(18, 22).join() === "277,-35924,2422,-36889",
+    view: [208.746, -3603.631, 204.447, -3583.613, 174.05, -3679.946],
+    pavers: [],
+  }],
   // At 508–510 Franklin the drive goes around both covers. Continue
   // the brick to the red door. Stay inside the gap at the surveyed
   // drive edge. The low planting below the sash is estimated from G-3.2.

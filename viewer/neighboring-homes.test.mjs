@@ -73,11 +73,31 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   assert.deepEqual(reviewed[391].slice(1).map(([n]) => n), [5055, 5069]);
   assert.ok(!separateBuildings(byRow.get(391), new Set([5055, 5069, 5062]), digest, parts));
   for (const n of [4338, 5571, 15735]) assert.ok(selected.has(n));
-  for (const n of [368, 782, 820, 825, 1295, 3778, 3924, 4162, 4917, 5153, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  for (const n of [782, 820, 825, 1295, 3778, 4162, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
   for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
+});
+
+test("Three rear homes have separate entrances and keep the street buildings", () => {
+  const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
+  const close = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [n, id, sides] of [
+    [368, "578-22", ["left", "front"]], [3924, "710-14", ["left", "right"]], [5153, "515-25", ["front"]],
+  ]) {
+    const { spec } = JSON.parse(readFileSync("building-models/specs/" + n + ".json"));
+    assert.deepEqual(spec.parts.filter(p => p.type === "door").map(p => p.wall), sides);
+    assert.equal(models[n][0], id);
+    assert.equal(close[n].id, id);
+    assert.ok(!rows.includes(n) && !reviewed[n]);
+  }
+  // Hamilton's street house keeps its City wall and automatic openings.
+  assert.ok(rows.includes(3908) && !models[3908] && !close[3908]);
+  assert.deepEqual(reviewed[3908].slice(1).map(([n, gap]) => [n, gap]), [[3924, 2.238]]);
+  assert.ok(rows.includes(16610));
+  assert.deepEqual(reviewed[16610].slice(1).map(([n]) => n), [5127, 5130, 5153]);
+  assert.ok(models[4895] && models[5130]);
 });
 
 test("Kelly and Franklin have their own doors alongside the previous models", () => {
