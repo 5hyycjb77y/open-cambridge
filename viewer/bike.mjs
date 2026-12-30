@@ -54,7 +54,8 @@ export function bikeInput(held) {
     pedal: has("pedal") || has("w") || has("ArrowUp"),
     brake: has("brake") || has("s") || has("ArrowDown") || has(" "),
     sprint: has("Shift"),
-    steer: (has("d") || has("ArrowRight") ? 1 : 0) - (has("a") || has("ArrowLeft") ? 1 : 0),
+    // Keys turn all the way. The thumb slider (ride-controls.js) turns by degrees.
+    steer: (has("d") || has("ArrowRight") ? 1 : 0) - (has("a") || has("ArrowLeft") ? 1 : 0) || held?.turn || 0,
   };
 }
 

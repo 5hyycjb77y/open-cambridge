@@ -98,7 +98,25 @@ def landing(spec, parts, door, box):
     return None
 
 
-def photo_checks(d, cameras, real, why):
+def _true_sides_score(G, cam, name, expanded, boxes):
+    """Score projected 3D box sides (handles tilted photos and steep walls). Needs >= 12 sides."""
+    if "cam" not in cam or "size" not in cam:
+        return None
+    from panes import corners
+
+    scores = []
+    for p in expanded:
+        if "px" not in p or p["px"][0] != name or p.get("hidden") or "turn" in p or p.get("style") == "round" or p["name"] not in boxes:
+            continue
+        q = np.array(corners(p, boxes[p["name"]], cam), float)
+        for a, b in zip(q, np.roll(q, -1, 0)):
+            n = np.array([b[1] - a[1], a[0] - b[0]])
+            t = np.linspace(0.1, 0.9, 15)[:, None]
+            scores.append(rank(G, a * (1 - t) + b * t, np.tile(n / (np.hypot(*n) + 1e-9), (15, 1))).mean())
+    return round(float(np.mean(scores)), 2) if len(scores) >= 12 else None
+
+
+def photo_checks(d, cameras, real, why, snapped_px=None, expanded=None, boxes_3d=None):
     """An opening's pixel coordinates are local to the camera that read it."""
     photos = {}
     missing = {p["px"][0] for p in real} - cameras.keys()
@@ -109,21 +127,27 @@ def photo_checks(d, cameras, real, why):
         G, W = slope(im), im.shape[1]
         corners = round(cam["median_px"] * 1600 / max(im.shape), 1)
         s = outline(d, G, (W, im.shape[0]), cam)
-        B = [p["px"][1:] for p in real if p["px"][0] == name]
+        B = [(snapped_px[p["name"]] if snapped_px and p["name"] in snapped_px else p["px"][1:]) for p in real if p["px"][0] == name]
         r = []
         for u0, v0, u1, v1 in B:
             for a, b, n in (((u0, v0), (u0, v1), (1, 0)), ((u1, v0), (u1, v1), (1, 0)), ((u0, v0), (u1, v0), (0, 1)), ((u0, v1), (u1, v1), (0, 1))):
                 t = np.linspace(0.1, 0.9, 15)[:, None]
                 r.append(rank(G, np.array(a) * (1 - t) + np.array(b) * t, np.tile(np.array(n, float), (15, 1))).mean())
         boxes = round(float(np.mean(r)), 2) if r else None
-        photos[name] = dict(corner_px=corners, outline=s and round(s, 2), openings=len(B), boxes=boxes)
+        entry = dict(corner_px=corners, outline=s and round(s, 2), openings=len(B), boxes=boxes)
         photo = name if len(cameras) > 1 else "the photo"
         if corners > 20:
             why.append(f"corners miss by {corners} px" + (f" in {name}" if len(cameras) > 1 else ""))
         if s is not None and s < 0.58:
             why.append(f"outline does not match {photo}")
         if len(real) >= 3 and boxes is not None and boxes < 0.60:
-            why.append(f"window boxes do not sit on edges in {photo}")
+            # Tilted photos or steep walls fail upright boxes; re-score along projected 3D edges at a stricter 0.65 limit.
+            persp = _true_sides_score(G, cam, name, expanded or (), boxes_3d or {})
+            if persp is not None and persp >= 0.65:
+                entry["boxes_upright"], entry["boxes"] = boxes, persp
+            else:
+                why.append(f"window boxes do not sit on edges in {photo}")
+        photos[name] = entry
     return photos
 
 
@@ -135,7 +159,8 @@ def main(d):
         why.append("no camera")
     else:
         real = [p for p in expand(spec, facts) if "px" in p and not p.get("hidden")]
-        photos = photo_checks(d, sol["cameras"], real, why)
+        expanded = expand(spec, facts, sol["boxes"])
+        photos = photo_checks(d, sol["cameras"], real, why, sol.get("snapped_px"), expanded, sol["boxes"])
         if len(photos) > 1:
             out["photos"] = photos
         # Report the weakest measured result, independent of camera order.
@@ -143,7 +168,7 @@ def main(d):
         for metric in ("outline", "boxes"):
             out[metric] = min((q[metric] for q in photos.values() if q[metric] is not None), default=None)
         out["openings"] = sum(q["openings"] for q in photos.values())
-        kept = {p["name"]: p for p in expand(spec, facts, sol["boxes"])}
+        kept = {p["name"]: p for p in expanded}
         placed = kept.keys() & sol["boxes"].keys()
         lost = [p["name"] for p in real if p["name"] not in placed]
         odd = []

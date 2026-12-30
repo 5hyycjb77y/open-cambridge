@@ -93,8 +93,8 @@ function accelerate(car, input, dt, road, paved, blocked) {
   advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
   // Bleed off overspeed smoothly when leaving pavement or releasing boost.
   const grip = (car.offroad ? .67 : 1) * (1 - .28 * (car.suspension ?? 0));
-  const top = (car.race.boost ? FAST : CRUISE) * grip;
-  me.speed = min(me.speed, max(top, previous - 35 * dt));
+  const { pace } = input, top = min((car.race.boost ? FAST : CRUISE) * grip, pace ?? Infinity);
+  me.speed = min(me.speed, max(top, previous - (pace ? 14 : 35) * dt), pace ? previous + 17 * dt : Infinity);
   me.offset = me.side = 0;
   const v = me.speed - car.back, slip = slow(car.vx * cos(car.heading) - car.vy * sin(car.heading), 24 * grip * dt);
   const steer = me.steer * sign(v) * min(abs(v) / 20, 27 * grip / max(abs(v), 1)) * dt;
@@ -118,6 +118,8 @@ function coast(o, dt, blocked) {
   o.rolled = (o.rolled ?? 0) + (sin(o.heading) * o.vx + cos(o.heading) * o.vy) * dt;
 }
 
+// input is {gas, brake, left, right, boost}. steer, from -1 to 1, turns by degrees. pace, in ft/s, is a
+// lower top speed reached gently, for a car that drives on by itself.
 // Others are {x,y,heading,size,speed,kind}. Only a collision transfers
 // control of scripted traffic to the solver, marked by loose = true.
 export function drive(car, input, seconds, road, others = [], paved = null, blocked = null, height = null) {

@@ -55,6 +55,56 @@ export function frameResponse(cam, ride, reach, width, height) {
   if (ride.near < .995) frame(Math.min(1, Math.max(safety / Math.hypot(dx, dy), ride.near)));
 }
 
+// How far along a line from (x, y, z) the view stays out of leaves, from 0 to 1. trees hold tenths of
+// a foot. size(tree) gives a crown's radius, half height (tall) and middle (center) in feet.
+export function createCrowns(trees, size) {
+  const cell = 60, cells = new Map(), key = (i, j) => i + "/" + j;
+  for (const tree of trees) {
+    const k = key(Math.floor(tree[0] / 10 / cell), Math.floor(tree[1] / 10 / cell));
+    if (!cells.has(k)) cells.set(k, []);
+    cells.get(k).push({ tree });
+  }
+  return (x, y, z, dx, dy, dz) => {
+    const ci = Math.floor((x + dx / 2) / cell), cj = Math.floor((y + dy / 2) / cell);
+    let free = 1;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const entry of cells.get(key(ci + i, cj + j)) ?? []) {
+      const { radius, tall, center } = entry.size ??= size(entry.tree);
+      // Where the line enters the crown. Branches reach past the average radius and hang below the base.
+      const r = radius * 1.3 + 2, h = tall * 1.15 + 1;
+      const ax = (x - entry.tree[0] / 10) / r, ay = (y - entry.tree[1] / 10) / r, az = (z - center) / h;
+      const bx = dx / r, by = dy / r, bz = dz / h;
+      const a = bx * bx + by * by + bz * bz, b = ax * bx + ay * by + az * bz, c = ax * ax + ay * ay + az * az - 1;
+      const root = b * b - a * c;
+      if (a === 0 || root <= 0) continue;
+      const enter = (-b - Math.sqrt(root)) / a, leave = (-b + Math.sqrt(root)) / a;
+      if (leave > 0 && enter < free) free = Math.max(0, enter);
+    }
+    return free;
+  };
+}
+
+// Follow the car a visitor drives: farther back at speed, looking a little into a turn. Walls and
+// trunks bring the camera in at once. Leaves here or just ahead bring it in, and so down, more gently.
+export function frameChase(cam, ride, reach, leaves, width, height) {
+  const { at: [x, y], lift = 0, heading = 0, mph = 0 } = ride.pose;
+  const frame = (amount) => frameRide(cam, {
+    ...ride, zoom: ride.zoom * 0.75 * (1 + (ride.pull ?? 0)) * amount, orbit: ride.orbit + (ride.into ?? 0), elevation: ride.elevation - 0.35,
+  }, null, width, height);
+  frame(1);
+  const dx = cam.position.x - x, dy = -cam.position.z - y, dz = cam.position.y - lift - 6, last = ride.near ?? 1;
+  const ahead = mph * 0.9, clear = Math.min(leaves(x, y, 6, dx, dy, dz),
+    leaves(x + Math.sin(heading) * ahead, y + Math.cos(heading) * ahead, 6, dx, dy, dz));
+  ride.near = Math.min(reach(x, y, dx, dy), last + (clear - last) * (clear < last ? 0.2 : 0.04));
+  if (ride.near < 0.995) frame(Math.min(1, Math.max(15 / Math.hypot(dx, dy), ride.near)));
+  // Still among leaves, as under a low tree: skip those between the camera and the car, but not the road.
+  const ex = cam.position.x - x, ey = -cam.position.z - y, ez = cam.position.y - lift - 6;
+  if (leaves(x, y, 6, ex, ey, ez) > 0.995) return;
+  const flat = Math.hypot(ex, ey), half = cam.fov * Math.PI / 360;
+  const road = (ez + 6) * Math.cos(half) / Math.sin(Math.min(1.5, Math.atan2(ez, flat) + half));
+  cam.near = Math.max(cam.near, Math.min(road * 0.8, Math.hypot(flat, ez) - (ride.pose.size ?? 16) / 2 - 2));
+  cam.updateProjectionMatrix();
+}
+
 // Follow the visitor's boat from astern, or look out from the bow seat. `duck`
 // rises to 1 near a bridge and brings the camera down to pass under the arch.
 export function frameBoat(cam, { pose, yaw, orbit, elevation, zoom, seat, duck }) {
