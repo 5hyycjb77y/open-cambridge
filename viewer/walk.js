@@ -6906,6 +6906,11 @@ function controls(locate) {
     pointer = null;
     if (ride) ride.dragging = false;
   };
+  // The pointer release can put a card link under the fingertip. Suppress
+  // the follow-up click for this canvas touch. Taps on the card still work.
+  canvas.addEventListener("touchend", (e) => {
+    if (e.cancelable && !$("detail").hidden) e.preventDefault();
+  }, { passive: false });
   canvas.addEventListener("lostpointercapture", () => (orbiting = false));
   canvas.addEventListener(
     "wheel",
