@@ -52,6 +52,31 @@ The first exterior in [MLS PIN 72441386](https://www.compass.com/homedetails/9-D
 - Projected the rendered panes onto 14 marked openings in the 904-pixel exterior. The mean intersection over union increased from 0.052 to 0.808. This measures the fit to the same photograph used for placement. A few edges behind the railing and slope are approximate.
 - The two City house outlines leave 11.66 ft. The existing 11.87 ft separation check against the saved front model stays in place. Including the screens, the closest drawn features leave 5.33 ft to 7 Decatur and 4.27 ft to outbuilding 227. Only the house-facing branches on yard tree 54029 have reduced reach. The driveway remains on the original collision map. Turning the district drawings off restores the automatic windows and entrance.
 
+## 382 Franklin Street at Soden
+
+[Row 376 · City 572-32](../walk.html?light=day#F_761971_2958764~row-376) is the two-story house on 124-87. Point 7347 identifies the address but lies 0.17 ft outside the prepared polygon. The [inventory](https://cdash.cambridgema.gov/s/cdash/item/96233) and [two November 2020 views](https://cdash.cambridgema.gov/s/cdash/item/96235) show four dark sashes under the Soden gable, its vent, the open upper porch and a gravel approach beside the garden. A [2014 view from Franklin](https://housing.crschmidt.net/prop-images/9661.jpg) shows the lower pair, porch sash and two square lights facing different directions. The direct Illustrated link looks from Soden. Address search keeps the Franklin approach.
+
+The [2023 and 2024 City comparison](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) helps locate the gable beneath the tree crowns. The 2021 and 2026 flights show a narrow raised strip on the roof. Its material and glazing are estimates. The [2023 patio door record](https://data.cambridgema.gov/resource/qu2z-8suj.json?id=206463) lists two replacements without locating them. It was active when checked. The door pair on the partly visible west deck, the recessed leaf and stair, colors, rail profiles, plantings and gravel limits are illustrative. The unobserved south wall stays plain.
+
+### Checking the Franklin drawing
+
+The automatic draft stopped with **34 first building returns** against its minimum of 60. There is no new kit pass, saved model or reclassification. A separate Illustrated drawing replaces the low flat rectangle only for this snapshot, ring, terrain and source mesh. The original building and parcel records stay intact. For the [2021 survey](https://www.fisheries.noaa.gov/inport/item/69417), take points half a foot inside the prepared footprint. In feet west and south on the survey axes, reserve points where the nearest integer to `124.755 x + 237.491 y` is divisible by three. Fit the gable, shed, west pitch and raised light on the rest.
+
+Counts within one vertical foot follow. The trial extends the fitted planes. The displayed shell uses the highest triangle at each point after the 0.216 ft seat adjustment. Missing coverage counts as a miss. The two subsets by height and classification overlap. The full sample includes branches well above the ridge.
+
+| Sample | Trial | Trial reserved | Display | Display reserved |
+|---|---:|---:|---:|---:|
+| First building returns | 34/34 | 10/10 | 34/34 | 10/10 |
+| Later building returns | 60/68 | 25/27 | 60/68 | 25/27 |
+| All building returns | 94/102 | 35/37 | 94/102 | 35/37 |
+| All classes from 16 to 26 ft | 182/185 | 66/68 | 175/185 | 65/68 |
+| All first returns | 63/366 | 24/125 | 61/366 | 23/125 |
+| All returns including canopy | 182/620 | 66/221 | 175/620 | 65/221 |
+
+The original 13.68 ft roof plane matches 0/102 building returns. The median error drops from 6.60 to 0.094 ft on the displayed shell and to 0.077 ft on the 37 reserved building returns. Seven later hits sit near deck height and one is lower. In a separate deck strip the 11.62 ft level matches 36/36 readings, including 12/12 reserved. The south slope continues past the footprint. In a strip across that edge the extended plane fits 43/44 points and the shorter drawing covers and fits 40/44, both 11/11 reserved. The complete trim stays 0.67 ft inside the parcel and clears the rendered neighbors 4924 and 4938 by 1.86 and 12.25 ft respectively.
+
+Reprojecting the actual window outlines with the kit camera and edge checks gives a mean edge rank of 0.797 for the five Franklin openings and 0.808 and 0.605 for the four gable sashes in the two Commission views. Median corner errors are 7.4, 10.4 and 10.5 pixels. The oblique view has a 24 px miss at the porch. These check visible faces only. A wall-side limit on a single supplementary yard crown keeps the deck rail and eave clear without moving its trunk.
+
 ## The rear court on Amory Street
 
 [107–109 Amory Street parcel](../walk.html?light=day#F_764068_2960824~row-6609) · 6609 / 374-25 on [110-29](https://gis.cambridgema.gov/blockmaps/Block_110.pdf) · checked December 30, 2026.
