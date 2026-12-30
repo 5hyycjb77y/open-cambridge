@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=e3e6597b8b" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=53fc43ffb2" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -81,6 +81,22 @@
       }
       button:active {
         transform: translateY(1px);
+      }
+      /* Preserve each camera's framing and the SVG filter used for film contrast.
+         Include new overlays and their children, even those with visibility:visible. */
+      body.screenshot > :not(#scene,#sceneFilters,#screenshotExit),
+      body.screenshot > :not(#scene,#sceneFilters,#screenshotExit) * {visibility:hidden !important}
+      #screenshotEnter {background:#dfe9db;color:var(--pine);min-height:44px;gap:9px}
+      #screenshotEnter:hover {background:#cfe2d8}
+      #screenshotEnter kbd {margin-left:auto;padding:1px 6px;border:1px solid #176e7b59;border-radius:5px;font:inherit;font-size:12px}
+      #screenshotExit {position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+        z-index:10;min-height:36px;padding:7px 13px;gap:7px;border-radius:24px;
+        color:white;background:#182a3edb;border:1px solid #ffffff50;box-shadow:0 1px 6px #0a232833;font-size:12px}
+      #screenshotExit:hover {background:#182a3e}
+      #screenshotExit:focus-visible {outline:3px solid var(--warm);outline-offset:2px}
+      @media (pointer:coarse) {
+        #screenshotEnter kbd {display:none}
+        #screenshotExit {min-height:44px}
       }
       #scene {
         position: fixed;
@@ -1729,7 +1745,7 @@
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <svg id="sceneFilters" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
       <defs>
         <filter id="filmCurve" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="linearRGB">
           <feColorMatrix type="matrix" values="
@@ -1750,6 +1766,10 @@
       tabindex="0"
       aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a tree or building to inspect its sources."
     ></canvas>
+    <button type="button" id="screenshotExit" aria-keyshortcuts="Escape" title="Exit screenshot mode (Esc)" hidden>
+      <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M3 13L13 3"/></svg>
+      Exit screenshot mode
+    </button>
     <div id="crosshair" aria-hidden="true" hidden></div>
     <div id="treeTip" role="status" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
@@ -1829,6 +1849,12 @@
         <details id="placeSettings">
           <summary>Display</summary>
           <div id="placeOptions" class="card">
+            <button type="button" id="screenshotEnter" aria-keyshortcuts="H" title="Hide the controls until you exit or press Esc">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>
+              </svg>
+              Screenshot mode <kbd aria-hidden="true">H</kbd>
+            </button>
             <label>Graphics <select id="walkGraphics">
               <option value="full">High</option>
               <option value="auto">Auto</option>

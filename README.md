@@ -20,6 +20,8 @@ Try the [79-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Change the time in Walk**](walk/SKY.md) to compare sunlight on the same street in summer and winter. Select Time Machine from the sunlight menu.
 
+For a clear view in Walk, choose **Display → Screenshot mode** or press **H** while looking at the street. Drag to frame your shot, then use your device’s screenshot shortcut. Your ride continues. Press **Esc** or choose **Exit screenshot mode** at the bottom right to restore the controls.
+
 [**Play your commute in Walk**](walk/COMMUTE.md). Choose two addresses, a time of day, and walking, biking or driving, then watch the trip at up to 10x speed. It is a simulation, not directions. [Method, checks and limits](walk/COMMUTE.md#what-is-measured-and-what-is-estimated).
 
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).

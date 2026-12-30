@@ -161,6 +161,7 @@ import { createTrips } from "./trips.js";
 import { crownSize } from "./distant-trees.mjs";
 import { createCrowns, frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide, setRiderView } from "./ride-camera.js";
 import { Held, rideControls } from "./ride-controls.js";
+import { screenshotMode } from "./screenshot-mode.mjs";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
@@ -5957,6 +5958,7 @@ function pick(x, y) {
   closeDetails();
 }
 function controls(locate) {
+  const screenshot = screenshotMode($);
   const tripKeys = ["departures", "trip", "vehicle", "route", "tripColors"];
   let restoring = false;
   trips = createTrips({
@@ -6318,6 +6320,10 @@ function controls(locate) {
     capturing = false;
     pointer = null;
     $("crosshair").hidden = !captured();
+    if (screenshot.active) {
+      if (captured()) document.exitPointerLock();
+      return;
+    }
     if (!captured()) $("mouseLook").checked = false;
     if (captured())
       notice(
@@ -6358,6 +6364,7 @@ function controls(locate) {
   canvas.onpointerdown = (e) => {
     aimed = null;
     if (captured()) {
+      if (screenshot.active) return;
       if (e.button === 0) {
         immediate();
         setWalk(false);
@@ -6381,9 +6388,9 @@ function controls(locate) {
       ride.dragging = true;
       return;
     }
-    if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
+    if (!screenshot.active && !utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     // A bike rides on while the button is down, so note which one was under the pointer first.
-    aimed = riderAt(e.clientX, e.clientY, e.pointerType === "touch");
+    if (!screenshot.active) aimed = riderAt(e.clientX, e.clientY, e.pointerType === "touch");
     pointer = [e.clientX, e.clientY, state.yaw, domeOrbit() ? domePose.angle : state.roof ? state.angle : state.tilt];
     // In third person a drag circles the rider. A finger steers while the bike is moving.
     if (cycling() && chasing() && (e.pointerType === "mouse" || bike.speed < 1)) {
@@ -6397,6 +6404,7 @@ function controls(locate) {
   let hoverWait = 0, riderWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
+      if (screenshot.active) return;
       if (e.pointerType === "mouse" && performance.now() - riderWait > 80) {
         riderWait = performance.now();
         canvas.classList.toggle("onRider", !!riderAt(e.clientX, e.clientY));
@@ -6433,7 +6441,8 @@ function controls(locate) {
     dirty = true;
   };
   canvas.onpointerup = (e) => {
-    if (pointer && !ride?.car && !ride?.drone && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
+    // Framing a shot must not open a hidden panel or stop a ride on a tap.
+    if (!screenshot.active && pointer && !ride?.car && !ride?.drone && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
       immediate();
       pauseRide();
