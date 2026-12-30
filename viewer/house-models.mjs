@@ -27,7 +27,9 @@ function decaturFront(b) {
 }
 
 // Points 24412 and 25682 share one footprint. They do not tell us
-// which door is which. Points 8149 and 32729 identify the rear houses.
+// which door is which. Points 8149, 32729 and 2968 identify rear houses.
+// At 94-38 the numbered site plan (CHC 92009) agrees with points
+// 32683–88 on Valentine and 31012 and 27731 at the Decatur end.
 const courtHouses = new Map([
   [655, {
     id: "368-68", spec: "e01d086ba563", lot: "114-92", loc: "F_763527_2960410", address: "2 and 3 Farrell Way",
@@ -35,11 +37,38 @@ const courtHouses = new Map([
       "A Historical Commission photo shows this front. The parcel photos show the yellow house.",
     estimates: "The side landings and roof fittings are estimates.",
   }],
+  [820, {
+    id: "365-37", spec: "200ae16fe464", lot: "112-66", loc: "F_762793_2960867", address: "15-R Maple Ave",
+    note: "The assessor photo shows the street house. City views show three lights in the rear gable and two tall pairs facing the yard. " +
+      "The 2021 scan reaches the ground under the mapped south projection.",
+    estimates: "The drawing stops the roof short there. The landing and window sizes are estimates. The drive entrance is unclear.",
+  }],
   [3887, {
     id: "711-13", spec: "855b39d3c972", lot: "102-45", loc: "F_761488_2956084", address: "462 Putnam Ave",
     note: "The house behind 460 has two three-story bays facing the drive. The 2021 scan measures the overhangs at several heights. " +
       "The illustration follows the upper roof and shows the lower porch separately.",
     estimates: "The entry and hidden windows are estimates from City views.",
+  }],
+  [4105, {
+    id: "691-25", spec: "852f3fd09d60", lot: "94-38", loc: "F_762788_2956715", address: "15-1 and 15-2 Valentine St",
+    passed: true,
+    note: "The site plan places this pair at the mouth of the lane. The assessor photo lines up with the first stair tower and the trellis.",
+    estimates: "The drawing fits 16 openings to that photo. The garden side is partly estimated. Walk flattens the dip under the porch.",
+  }],
+  [4125, {
+    id: "691-27", spec: "c61104f52e00", lot: "94-38", loc: "F_762788_2956715", address: "15-3 and 15-4 Valentine St",
+    note: "Two polygonal stair towers flank the garden deck of this second pair. The assessor photo shows the first pair.",
+    estimates: "The openings follow City views. The stairs meet a flatter drive and lawn here than in the scan.",
+  }],
+  [4144, {
+    id: "691-29", spec: "5933f1fb694b", lot: "94-38", loc: "F_762788_2956715", address: "15-5 and 15-6 Valentine St",
+    note: "The site plan places this pair third along the drive. The 2021 scan shows four widely spaced rooftop boxes. The assessor photo shows the first pair.",
+    estimates: "The shaded openings and deck rails are estimates. Walk flattens the dip below the two entrances.",
+  }],
+  [4150, {
+    id: "691-33", spec: "ee80baa5d0ec", lot: "94-38", loc: "F_762788_2956715", address: "16 and 18 Decatur St",
+    note: "This pair faces Decatur. A Historical Commission photo shows a projecting balcony and a recessed balcony above. The parcel photo faces Valentine.",
+    estimates: "The side bay follows the photo and the scan. The drawing estimates back windows and omits the shared deck.",
   }],
   [5644, {
     id: "453-11", spec: "a2b044992143", lot: "116-119", loc: "F_761242_2960152", address: "10-2 Ellery St",
@@ -52,7 +81,7 @@ const courtHouses = new Map([
 function courtHouse(b) {
   const info = courtHouses.get(b[4]), detail = details.rows[b[4]];
   if (info && b[2] === "BLDG" && index.snapshot === "cambridge-2026-12-23" && b[0] === info.id &&
-      detail?.id === b[0] && detail.spec === info.spec && houseLook(b)?.passed === false) return info;
+      detail?.id === b[0] && detail.spec === info.spec && houseLook(b)?.passed === (info.passed === true)) return info;
 }
 
 export function houseAddress(b, parcel) {
