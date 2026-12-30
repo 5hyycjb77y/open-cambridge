@@ -542,6 +542,9 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // Both doors under the common hood at 10–12 Pleasant meet walk 254.
+  ["4863.bin?v=a83d967080b4", [[1610.765, -4431.03, 1624.527, -4462.656, 12.5],
+    streets => streets.walks?.[254]?.[0]?.slice(180, 184).join() === "16199,-44360,16197,-44311"]],
   // Look past the street trees on Pleasant and William, and across
   // the sidewalks toward the River and Auburn entrances.
   ["4544.bin?v=bd0db133ed4d", [[793.018, -5373.688, 776.015, -5354.374, 12],
