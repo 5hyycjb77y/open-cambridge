@@ -1493,6 +1493,36 @@ class Kit(unittest.TestCase):
             self.assertIs(secondary_flight(key, "entry steps", v, faces)[0], v)
             self.assertIs(secondary_flight((*key[:2], "later"), name, v, faces)[0], v)
 
+    def test_photo_hoods_and_porch_details_check_all_three_identifiers(self):
+        from walk_details import porch_woodwork
+
+        for row, city, version, count in (
+            (5331, "462-33", "da723ae02105", 101),
+            (6137, "449-5", "ea09a1f73e1f", 40),
+            (6499, "418-11", "5945759eeb58", 39),
+            (6826, "392-10", "b9378f14ca4d", 42),
+            (6924, "381-13", "45f85c698c6a", 12),
+        ):
+            pieces = list(porch_woodwork((row, city, version)))
+            self.assertEqual(len(pieces), count)
+            self.assertTrue(all(piece.volume() > 0 for _, piece in pieces))
+            for other in ((0, city, version), (row, "other", version), (row, city, "changed")):
+                self.assertEqual(list(porch_woodwork(other)), [])
+
+    def test_windsor_sash_bars_leave_both_door_lights_open(self):
+        from walk_details import porch_woodwork
+
+        bars = [piece.bounding_box() for paint, piece in porch_woodwork((6499, "418-11", "5945759eeb58"))
+                if paint == "#582628"]
+        for a, b, low, high in ((2.61, 5.61, 5.237, 10.01), (-5.29, -2.43, 5.413, 9.96)):
+            frame = [bb for bb in bars if a < (bb[1] + bb[4])/2 < b]
+            self.assertEqual(len(frame), 7)
+            for u in (.125, .375, .625, .875):
+                for v in (.1, .3, .5, .7, .9):
+                    y, z = a + u*(b-a), low + v*(high-low)
+                    self.assertFalse(any(y0 <= y <= y1 and z0 <= z <= z1 for _, y0, z0, _, y1, z1 in frame))
+            self.assertTrue(all(x0 < -22.76 < x1 for x0, _, _, x1, _, _ in frame))
+
     def test_pleasant_and_gilmore_entry_detail_stays_with_its_drawing(self):
         import walk_details as w
 
