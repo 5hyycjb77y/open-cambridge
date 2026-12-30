@@ -77,7 +77,7 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   }
   // The Cogswell, Montgomery, Pemberton and Bellis Court homes replace estimated gables.
   // The split house on Mt Pleasant (18185) also has a City solid.
-  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912,18042,18049,18066,18067,18068,18078,18079,18095,18096,18097,18098,18107,18112,18185,18226]) {
+  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912,18042,18049,18066,18067,18068,18071,18078,18079,18095,18096,18097,18098,18107,18112,18185,18226]) {
     const b = B.find(candidate => candidate[4] === row);
     assert.ok(houseLook(b), "loaded model for " + row);
     assert.equal(cityFallback(b, districtStudy(b)), null);
@@ -121,5 +121,5 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:571, inset:526, study:70, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:570, inset:526, study:70, mansard:4, shed:1, gambrel:2});
 });
