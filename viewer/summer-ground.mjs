@@ -181,7 +181,20 @@ export function summerGround(pavement, compact, redraw) {
 // Standard keeps the original blue material. A dedicated water batch
 // lets both finishes draw whole basins independently of pavement tiles.
 const pondName = "Open water below bridges";
-const blue = new T.Color(0x517f93);
+const stillPonds = new WeakMap(), blue = new T.Color(0x517f93);
+
+// Standard keeps the original flat blue material on foot. Splitting
+// the same vertices out of the curb batch lets a drone take off beside
+// a pond and reflect immediately, without rebuilding the entire block.
+export function flightPonds(group, flying) {
+  const pond = stillPonds.get(group);
+  if (!pond) return;
+  const { mesh, still } = pond;
+  // Leave temporary X-ray and utility materials alone.
+  if (flying && mesh.material === still) mesh.material = riverWater();
+  else if (!flying && mesh.material !== still && mesh.material === riverWater()) mesh.material = still;
+}
+
 export function summerPonds(group, water, x, y, bank, haveCharles, still = null, terrain = null) {
   const useCharles = bank && haveCharles, rivers = [];
   const at = new T.Vector2(x, y), offset = bank ? -4.5 : -.13;
@@ -206,6 +219,7 @@ export function summerPonds(group, water, x, y, bank, haveCharles, still = null,
     if (!batch.ix.length) continue;
     batch.mount(group, name);
     const mesh = group.children.at(-1);
+    if (name === pondName && still) stillPonds.set(group, { mesh, still });
     if (terrain) mesh.geometry.userData.waterTiles = tiles;
   }
   return rivers;

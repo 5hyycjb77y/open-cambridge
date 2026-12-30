@@ -14,7 +14,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (rate, dt) => 1 - Math.exp(-rate * dt);
 
 export function launch(x, y, ground, yaw) {
-  return { x, y, z: ground + GEAR, vx: 0, vy: 0, vz: 0, yaw, turn: 0, pitch: 0, roll: 0, spin: 0, landed: false, rise: ground + 13, home: [x, y] };
+  return { x, y, z: ground + GEAR, vx: 0, vy: 0, vz: 0, yaw, turn: 0, pitch: 0, roll: 0, spin: 0, landed: false, rise: ground + 13, home: [x, y], homeYaw: yaw };
 }
 
 // Two on-screen sticks, a gamepad and the keyboard add up. Each axis stays within -1 to 1.
@@ -34,11 +34,12 @@ export function sticks(held, pads = {}, gamepad = null) {
   };
 }
 
-// What is above and below one spot. land is the walking surface, including a bridge deck. water is
-// the river, which carries on under it. top is the drawn building, or -Infinity where there is none.
-export function column({ land, water = land, top = -Infinity }, z) {
-  let floor = land, ceiling = Infinity;
-  if (land - water > 7 && z < land - DECK / 2) [floor, ceiling] = [water, land - DECK];
+// The terrain's water field extends under dry land. Only an actual water
+// polygon supplies a waterline, at the height of the rendered waves.
+export function column({ land, water = land, waterline, top = -Infinity }, z) {
+  const bridge = land - water > 7;
+  let floor = bridge ? land : waterline ?? land, ceiling = Infinity;
+  if (bridge && z < land - DECK / 2) [floor, ceiling] = [waterline ?? water, land - DECK];
   if (top > floor + 1) {
     if (z >= top - 0.5) floor = top;
     else return { floor, ceiling, solid: true };
@@ -96,7 +97,7 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
         d.bumped = true;
       } else d[axis] = next[axis];
     }
-    const land = survey(d.x, d.y).land, { floor, ceiling } = here(d.x, d.y);
+    const spot = survey(d.x, d.y), { land } = spot, { floor, ceiling } = column(spot, d.z);
     d.z += d.vz * h;
     const high = Math.min(land + (highFlight ? AIR_CEILING : CEILING), ceiling - GEAR);
     if (d.z > high) {
@@ -106,6 +107,12 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
     } else if (d.z < high - 1) d.capped = false;
     if (d.z <= floor + GEAR) {
       d.z = floor + GEAR;
+      // Check each swept step, even if the pilot released the stick
+      // while the craft was still descending.
+      if (floor === spot.waterline) {
+        d.splash = true;
+        return d;
+      }
       if (stick.climb < 0) {
         d.landed = true;
         d.vx = d.vy = 0;
@@ -115,6 +122,12 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
   }
   d.moving = active || !d.landed;
   return d;
+}
+
+// A normal exit drops the pilot on the nearest street. Water contact
+// returns to the launch position and heading, even after orbiting.
+export function droneExit({ craft, pose, yaw, orbit }) {
+  return craft.splash ? [craft.home, craft.homeYaw] : [pose.at, yaw + orbit];
 }
 
 export const mph = (d) => Math.hypot(d.vx, d.vy, d.vz) * 0.681818;
