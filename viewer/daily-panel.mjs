@@ -22,16 +22,16 @@ export function createDailyPanel(root, actions) {
     selection = resident;
     index = k;
     person.textContent = resident.name + " · " + resident.job;
-    info.textContent = "Fictional weekday · Choose a leg to follow";
+    info.textContent = "Fictional weekday · Choose a leg to join";
     trip.hidden = true;
     choices.replaceChildren(...resident.legs.map((leg, i) => {
-      const node = button(clockText(leg.start / 60) + "   " + leg.title, () => follow(i));
+      const node = button(clockText(leg.start / 60) + "   " + leg.title, () => join(i));
       if (i === index) node.setAttribute("aria-current", "step");
       return node;
     }));
-    if (elapsed > 0) choices.prepend(button("Follow from here", () => follow(index, elapsed)));
+    if (elapsed > 0) choices.prepend(button("Join here", () => join(index, elapsed)));
   }
-  async function follow(k, elapsed = 0) {
+  async function join(k, elapsed = 0) {
     const resident = selection;
     choices.hidden = true;
     try {
@@ -59,7 +59,7 @@ export function createDailyPanel(root, actions) {
       actions.change(t => t.pause());
       const version = serial;
       setTimeout(() => {
-        if (!root.hidden && version === serial && !trip.hidden) follow(index + 1);
+        if (!root.hidden && version === serial && !trip.hidden) join(index + 1);
       }, 1800);
     }
   }
@@ -68,7 +68,7 @@ export function createDailyPanel(root, actions) {
     root.hidden = choices.hidden = false;
     trip.hidden = true;
     choices.replaceChildren();
-    person.textContent = "A day in Cambridge";
+    person.textContent = "Walk with a neighbor";
     info.textContent = "Finding people nearby…";
     try {
       const daily = await actions.load();
@@ -86,7 +86,7 @@ export function createDailyPanel(root, actions) {
     }
   }
   get("dailyOff").onclick = () => { actions.end(); close(); };
-  get("dailyNext").onclick = () => follow(index + 1);
+  get("dailyNext").onclick = () => join(index + 1);
   get("dailyPlan").onclick = () => { actions.end(); open({ resident: selection, index }); };
   play.onclick = () => {
     serial++;
@@ -94,6 +94,7 @@ export function createDailyPanel(root, actions) {
   };
   rate.onclick = () => actions.change(t => t.setRate(t.rates[(t.rates.indexOf(t.rate) + 1) % t.rates.length]));
   root.addEventListener("keydown", e => {
+    if (!trip.hidden && e.key.toLowerCase() === "v") return;
     e.stopPropagation();
     if (e.key === "Escape") get("dailyOff").click();
   });

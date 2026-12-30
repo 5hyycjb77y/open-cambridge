@@ -1,6 +1,8 @@
-# Follow a neighbor
+# Walk with a neighbor
 
-In [Walk](../walk.html?light=day#street=central), open **Views → Follow a neighbor**. Pick a passer-by or select Ari’s day. Clicking a visible moving walker or runner in the scene also opens their schedule. Follow from the clicked spot or start at either end of their walk. The same fictional person wears the same clothes on the way home. Use **Day** to jump to a leg, **Next leg** to skip ahead or the speed button to change playback. **Esc** leaves the trip. Turn off simulated street activity to hide the ambient layer. Geometry and roof views omit it too.
+In [Walk](../walk.html?light=day#street=central), open **Views → Walk with a neighbor**. Pick a passer-by or select Ari’s day. Clicking a visible moving walker or runner in the scene also opens their schedule. Choose **Join here** to start where you clicked, or pick a leg to start from its beginning.
+
+Your character walks alongside the neighbor in third person. You each keep your own clothes. Dogs come along too. On narrow paths you can fall in behind them. **V** switches to your own eyes and back. The bus legs of Ari’s day use the bus camera. Use **Day** to jump to a leg, **Next leg** to skip ahead or the speed button to change playback. **Esc** leaves the trip. Turn off simulated street activity to hide the ambient layer. Geometry and roof views omit it too.
 
 ## How many residents might be walking?
 
