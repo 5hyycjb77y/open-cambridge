@@ -111,6 +111,40 @@ The lower decks, upper roof and two light objects are visible in the [2021](http
 
 I compared both roof surfaces at 244 building returns in a systematic spatial sample at least 1.25 ft inside the City outline. The median absolute difference fell from 0.97 to 0.07 ft and the 95th percentile from 7.94 to 1.33 ft. This comparison helped locate the deck edges. Returns near those edges can still land on the other level, with a maximum error of 9.72 ft.
 
+## The two courts between Prospect and Tremont
+
+Checked December 30, 2026. Four [City addresses](../data/addresses.csv) on [lot 87-156](https://gis.cambridgema.gov/blockmaps/Block_87.pdf) lead to three buildings. Point 3891 identifies 190 Prospect and 3615 identifies 17 Tremont. Point 3890 for 188 Prospect sits about an inch outside the footprint but inside the survey wall, by the right pair of doors. Point 16282 for 19 Tremont is in the same building. The passage between its courts is a visual reconstruction. Collision and access stay as in the original map.
+
+### 5577 / 462-20 · [190 Prospect Street](../walk.html?light=day#F_764259_2960057~row-5577)
+
+[The Denman Group’s photographs](https://www.ddglistings.com/190-prospect-street-unit-3) show the balcony over the entrance, the two stair runs and the garage on the drive. The images are undated. The [City views from 2023 and 2024](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show the back door across the court. In the 2010 solid the wall reaches the outer edge of the overhang. [The drawing](../viewer/neighborhood-east-prospect.mjs) sets it back to meet the top of the mapped porch. The brick paving stops 1.47 ft short of the model at 182–184 Prospect (5489) and 2.84 ft short of its City solid.
+
+Projecting the corners of the drawn glass back onto 17 marked openings on the front and ten on the driveway gives a mean intersection over union of 0.924. The rail heights, screened windows, planting and outlines of the eight groups of roof equipment are estimates.
+
+### 5536 / 462-23 · [17 Tremont Street](../walk.html?light=day#F_764259_2960057~row-5536)
+
+[The 2017 listing photograph](https://www.redfin.com/MA/Cambridge/17-Tremont-St-02139/unit-2/home/17318917) shows a blue front, round posts, lattice and two wood doors under a broad gable. [The porch](../viewer/neighborhood-east-tremont.mjs) opens where the old model extended to grade. The three front and side stair runs follow the mapped steps. A fourth, detached outline by the wall lacks a clear destination and has no new stair. Two sheltered parking bays face the court behind the house. Their depth, the hidden windows and the extent of the paving are estimates.
+
+The projected door corners fall within 2.2 pixels in the 485-pixel-wide photograph. Three lower windows have overlaps of 0.85, 0.86 and 0.94. The pitched roof retains its sampled color. Four roof lights and the darker low roof follow the aerials.
+
+### 5600 / 462-16 · [188 Prospect Street and 19 Tremont Street](../walk.html?light=day#F_764259_2960057~row-5600)
+
+[Three gables](../viewer/neighborhood-east-courtside.mjs) rise over two pairs of recessed doors on Prospect. The higher wing connects them to a lower roof across the back. The driveway view from 190 and the City views help place the doorways. [A 2017 listing](https://www.redfin.com/MA/Cambridge/188-Prospect-St-02139/unit-6/home/25725761) shows the curved guards, steps and condensers. On [the 19 Tremont side](https://www.trulia.com/home/19-tremont-st-2-cambridge-ma-02139-113265879), two doors share a landing and a third has its own steps. The lower siding changes to cream at the upper floor. The return windows, passage, screened ends and small roof fittings are estimates.
+
+The mean overlap of ten window groups and three door lights on the Tremont court is 0.909. The largest fitted corner error was 6.5 pixels at 984 pixels wide. All photographic checks here use views that informed the drawings. They measure agreement with those views only.
+
+### Checks on the three roofs
+
+The [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417) and [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer), [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) aerials guide roof pitches and fittings. Reserve one in three 3 ft squares on a staggered grid. For each building return at least 1.25 ft inside the footprint, compare the top roof triangle above that point in each version. Errors below are absolute heights in feet, from City to Illustrated.
+
+| Building | Comparable returns | Median | 95th percentile |
+| --- | ---: | ---: | ---: |
+| 190 Prospect | 553 | 0.50 → 0.13 | 21.55 → 21.04 |
+| 17 Tremont | 501 | 0.48 → 0.10 | 0.90 → 0.37 |
+| 188 Prospect and 19 Tremont | 1,498 | 0.45 → 0.07 | 1.12 → 0.68 |
+
+At 190, lower returns beneath the overhang are far below the upper roof. The largest remaining difference is 29.56 ft and the 90th percentile rises from 1.20 to 1.70 ft. At 17, 23 more reserved returns lack a matching main roof triangle after opening the porch and bays. At 188, a difference of 8.05 ft remains at the roof steps. The nine tree adjustments affect only the Illustrated branches facing these structures. The City surfaces, tree records and neighboring buildings stay intact.
+
 ## The even side of Mildred Hamilton Place
 
 ### 4579 / 630-11 · [2–18 Mildred Hamilton Place](../walk.html?light=day#F_761249_2957706~row-4579)

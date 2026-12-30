@@ -2,6 +2,31 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // 17 Tremont. A low garden on each side of the split flight.
+  [5536, {
+    trees: [],
+    shrubs: [
+      [3400.607, -2981.522, 2.04, 2.81], [3403.058, -2980.144, 2.05, 2.95],
+      [3403.378, -2976.188, 1.89, 3.6], [3404.271, -2973.435, 2.53, 3.61],
+      [3408.519, -2973.13, 2.09, 3.13], [3411.204, -2973.844, 1.797, 2.759],
+      [3415.929, -2956.887, 2.48, 3.127], [3418.824, -2958.168, 1.932, 3.42],
+      [3418.471, -2955.203, 2.124, 3.32], [3418.306, -2952.261, 1.71, 3.693],
+      [3418.861, -2949.263, 2.265, 3.26], [3422.143, -2948.298, 2.023, 3.109],
+      [3409.598, -2938.561, 1.834, 2.4], [3407.855, -2937.589, 1.361, 2.098],
+      [3406.136, -2936.656, 1.649, 2.167],
+    ],
+  }],
+  // Prospect Street. The opening in the wall, the side flights and
+  // the small lower doorway break the line of shrubs under the windows.
+  [5577, {
+    trees: [],
+    shrubs: [
+      [3149.095, -2884.210, 2.7, 3.38], [3146.373, -2889.862, 2.08, 3.04],
+      [3144.867, -2891.671, 2.689, 3.94], [3144.367, -2894.793, 2.65, 3.63],
+      [3131.657, -2918.955, 2.73, 3.56], [3126.255, -2927.585, 3.613, 3.83],
+      [3200.701, -2934.697, 3.59, 2.236], [3202.101, -2932.878, 2.634, 2.653],
+    ],
+  }],
   // Mildred Hamilton Place. Tall clusters flank the recessed
   // entrances on the west side of the even-numbered row.
   [4579, {
