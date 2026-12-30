@@ -14,7 +14,7 @@
   "x_axis_deg": -76.19185520910696,
   "z0_navd88_ft": 10.46585833333314
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -66,17 +66,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "45c80732bb1120cb171f392bc25b0213f0c605f6",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -98,14 +106,14 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 2225,
+   "model_sqft": 2223,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
-   "laser": 22,
-   "guess": 100,
-   "photo": 107
+   "laser": 24,
+   "guess": 54,
+   "photo": 115
   }
  },
  "gate": {
@@ -115,33 +123,49 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    0.6719243535717473,
-    -1.6672939987038955,
-    1.8524067602648453,
-    -55.02814448000131,
-    45.48720974995601,
-    5.01693776389603,
-    1350.621743652731
+    0.6793799540799288,
+    -1.6826331555434704,
+    1.842450858643507,
+    -53.853575588348214,
+    44.211254651240445,
+    6.034415598057686,
+    1302.902430583306,
+    0.012813866286655332
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 6.337968093767947,
-   "renamed": {}
+   "median_px": 6.0686568662684826,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.708,
+    "outline_after": 0.727,
+    "wire_before": 0.614,
+    "wire_after": 0.644,
+    "matched_edges": 439,
+    "edge_median_px": 3.23,
+    "mark_median_before": 6.32,
+    "mark_median_after": 6.07
+   }
   }
  },
  "spec": {
   "title": "10-16 Seckel St",
   "notes": [
    "Match: the photo shows a two-story house with two angled front bays, a shingled skirt roof along the front and a porch between the bays. The City outline has the same bays and porch, and the laser measures the skirt roof top at 28.0 to 28.6 ft above a flatter main roof. Eave and porch corners fit the photo with a median miss under 8 px.",
-   "The photo carries the date stamp 04/09/2013."
+   "The photo carries the date stamp 04/09/2013.",
+   "Eleven points between the front piers are close to 2.9 ft. At the back the points fall along the building from the 2.9 ft side landing toward the yard. I estimated the rise count in both places.",
+   "The iron steps at opposite ends of the brick porch tie into its three open posts. Their feet sit on the outer treads. A raised sill is visible to the right of the first door.",
+   "The 2023 City view shows the side landing and the small hood at the back. Two returns over the yard door reach 8.1 and 8.2 ft. Paired outer windows sit below two higher landing windows. The lower buff paint wraps the extension."
   ],
   "unresolved": [
-   "The right wall, back wall and back wing are not visible. Their windows are guesses, and so are any windows on the faces of the two bays turned away from the camera.",
+   "The 2023 and 2024 City views show the yard and side landing. I estimated spacing on those walls and the hidden sides of the bays. No window is inferred on the short return behind the porch roof.",
    "A utility pole covers half of both windows on the left face of the left bay. Their widths are guesses.",
    "A fence covers the foot of the left wall.",
-   "The photo is eight years older than the laser scan. The roof and outline agree, but siding and porch details may have changed."
+   "The photo is eight years older than the laser scan. The roof and outline agree, but siding and porch details may have changed.",
+   "I drew the pale rectangular panels beside the yard door as closed panels. Their use and the detail inside the upper pairs are unknown."
   ],
   "corners": {
    "A.fl": [
@@ -296,17 +320,19 @@
    {
     "type": "steps",
     "name": "steps 1",
-    "wall": "right",
-    "at": -15.8,
-    "z": 2.6,
+    "wall": "back",
+    "at": 23.09,
+    "z": 2.94,
     "span": [
-     19.7,
-     26.1
+     -19.66,
+     -15.28
     ],
-    "count": 5,
-    "run": 1.02,
-    "back": 1.248393808901568,
-    "from": "guess"
+    "count": 4,
+    "run": 0.96,
+    "back": 0.2,
+    "from": "guess",
+    "to": 1.06,
+    "material": "brick"
    },
    {
     "type": "mass",
@@ -580,7 +606,7 @@
     ],
     "z": [
      "ground",
-     3.3
+     2.65
     ],
     "material": "brick",
     "from": "photo"
@@ -595,8 +621,8 @@
      9.4
     ],
     "z": [
-     3.2,
-     3.5
+     2.56,
+     2.87
     ],
     "material": "concrete",
     "from": "photo"
@@ -637,7 +663,7 @@
     "d": 0.4,
     "square": true,
     "z": [
-     3.5,
+     2.83,
      11
     ],
     "material": "trim",
@@ -650,12 +676,12 @@
      [
       -28.4,
       8.4,
-      3.5
+      2.87
      ],
      [
       -28.4,
-      -7.3,
-      3.5
+      -7.6,
+      2.87
      ]
     ],
     "from": "photo"
@@ -665,13 +691,13 @@
     "name": "left steps",
     "wall": "left",
     "at": 9.4,
-    "z": 3.5,
+    "z": 2.87,
     "span": [
      -28.6,
      -26.45
     ],
-    "count": 6,
-    "run": 0.75,
+    "count": 5,
+    "run": 0.93,
     "material": "brick",
     "from": "photo"
    },
@@ -680,13 +706,13 @@
     "name": "right steps",
     "wall": "right",
     "at": -7.6,
-    "z": 3.5,
+    "z": 2.87,
     "span": [
      -28.6,
      -26.45
     ],
-    "count": 6,
-    "run": 0.6,
+    "count": 5,
+    "run": 0.82,
     "material": "brick",
     "from": "photo"
    },
@@ -697,12 +723,12 @@
      [
       -28.4,
       9.4,
-      3.5
+      2.87
      ],
      [
       -28.4,
       13,
-      0.4
+      0.35
      ]
     ],
     "from": "photo"
@@ -714,12 +740,12 @@
      [
       -28.4,
       -7.6,
-      3.5
+      2.87
      ],
      [
       -28.4,
       -10.4,
-      0.4
+      0.35
      ]
     ],
     "from": "photo"
@@ -827,6 +853,573 @@
     ],
     "material": "metal",
     "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "corner link",
+    "line": [
+     [
+      -28.4,
+      8.4,
+      2.87
+     ],
+     [
+      -28.4,
+      9.4,
+      2.87
+     ]
+    ],
+    "h": 2.9,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lower iron",
+    "area": [
+     -28.473,
+     -28.327,
+     12.838,
+     12.982
+    ],
+    "z": [
+     0.15,
+     3.46
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left corner iron",
+    "area": [
+     -28.473,
+     -28.327,
+     9.328,
+     9.473
+    ],
+    "z": [
+     2.69,
+     5.87
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lower iron",
+    "area": [
+     -28.473,
+     -28.327,
+     -10.502,
+     -10.357
+    ],
+    "z": [
+     0.15,
+     3.46
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right corner iron",
+    "area": [
+     -28.473,
+     -28.327,
+     -7.672,
+     -7.527
+    ],
+    "z": [
+     2.69,
+     5.87
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left sill",
+    "area": [
+     -24.18,
+     -23.02,
+     1.84,
+     5.75
+    ],
+    "z": [
+     2.79,
+     3.61
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right sill",
+    "area": [
+     -24.45,
+     -23.02,
+     -5.69,
+     -2.18
+    ],
+    "z": [
+     3.39,
+     4.09
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right sill step",
+    "area": [
+     -25.4,
+     -23.3,
+     -5.78,
+     -2.16
+    ],
+    "z": [
+     2.77,
+     3.47
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear north landing",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     2.29,
+     4.83,
+     15.72,
+     18.9
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear north pair",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     7.545,
+     10.695,
+     13.05,
+     16.35
+    ],
+    "panes": 2,
+    "style": "casement",
+    "post": 0.2,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear north dining",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     2.2,
+     4.92,
+     7.47,
+     11.28
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear north return 1",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     17.125,
+     20.075,
+     6.2,
+     10.11
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear north return 2",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     17.125,
+     20.075,
+     15.5,
+     19.51
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear south landing",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     -4.83,
+     -2.29,
+     15.72,
+     18.9
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear south pair",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     -10.695,
+     -7.545,
+     13.05,
+     16.35
+    ],
+    "panes": 2,
+    "style": "casement",
+    "post": 0.2,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear south dining",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     -4.92,
+     -2.2,
+     7.47,
+     11.28
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear south return 1",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     -20.075,
+     -17.125,
+     6.2,
+     10.11
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear south return 2",
+    "wall": "back",
+    "at": 19,
+    "box": [
+     -20.075,
+     -17.125,
+     15.5,
+     19.51
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "back yard entry",
+    "wall": "back",
+    "at": 27.1,
+    "box": [
+     -1.36,
+     1.36,
+     0.84,
+     7.4
+    ],
+    "glass_from": 0.4,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear hood",
+    "area": [
+     26.98,
+     29.4,
+     -1.59,
+     1.61
+    ],
+    "z": [
+     7.86,
+     8.2
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear panel 1",
+    "area": [
+     27.02,
+     27.23,
+     -10.889999999999999,
+     -8.17
+    ],
+    "z": [
+     0.72,
+     7.13
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear panel edge 1",
+    "area": [
+     27.21,
+     27.25,
+     -10.94,
+     -8.12
+    ],
+    "z": [
+     7.08,
+     7.28
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear panel 2",
+    "area": [
+     27.02,
+     27.23,
+     5.489999999999999,
+     8.209999999999999
+    ],
+    "z": [
+     0.72,
+     7.13
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear panel edge 2",
+    "area": [
+     27.21,
+     27.25,
+     5.4399999999999995,
+     8.26
+    ],
+    "z": [
+     7.08,
+     7.28
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear panel 3",
+    "area": [
+     27.02,
+     27.23,
+     8.620000000000001,
+     11.34
+    ],
+    "z": [
+     0.72,
+     7.13
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear panel edge 3",
+    "area": [
+     27.21,
+     27.25,
+     8.57,
+     11.39
+    ],
+    "z": [
+     7.08,
+     7.28
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear stoop",
+    "area": [
+     18.92,
+     23.15,
+     -19.74,
+     -14.98
+    ],
+    "z": [
+     "ground",
+     2.94
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "rear side entry",
+    "wall": "right",
+    "at": -15.1,
+    "box": [
+     20.045,
+     22.795,
+     2.94,
+     9.35
+    ],
+    "trim": "none",
+    "glass_from": 0.74,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 1-1",
+    "wall": "right",
+    "at": -22.3,
+    "box": [
+     -15.75,
+     -11.05,
+     6.91,
+     10.98
+    ],
+    "panes": 2,
+    "post": 0.17,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 1-2",
+    "wall": "right",
+    "at": -22.3,
+    "box": [
+     -3.35,
+     1.35,
+     6.91,
+     10.98
+    ],
+    "panes": 2,
+    "post": 0.17,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 1-3",
+    "wall": "right",
+    "at": -22.3,
+    "box": [
+     9.45,
+     14.15,
+     6.91,
+     10.98
+    ],
+    "panes": 2,
+    "post": 0.17,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 2-1",
+    "wall": "right",
+    "at": -22.3,
+    "box": [
+     -15.75,
+     -11.05,
+     16.48,
+     20.35
+    ],
+    "panes": 2,
+    "post": 0.17,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 2-2",
+    "wall": "right",
+    "at": -22.3,
+    "box": [
+     -3.35,
+     1.35,
+     16.48,
+     20.35
+    ],
+    "panes": 2,
+    "post": 0.17,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side pair 2-3",
+    "wall": "right",
+    "at": -22.3,
+    "box": [
+     9.45,
+     14.15,
+     16.48,
+     20.35
+    ],
+    "panes": 2,
+    "post": 0.17,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
    }
   ],
   "colors": {
@@ -837,7 +1430,16 @@
    "roof": "#a5a5a2",
    "asphalt": "#5d4f47",
    "stone": "#a98e78",
-   "brick": "#74463d"
+   "brick": "#74463d",
+   "metal": "#332e2f",
+   "trim on porch post *": "#302c2a",
+   "trim on porch rail": "#312d2c",
+   "trim on * step rail": "#312d2c",
+   "trim on rear *": "#e4decd",
+   "door on rear *": "#e1decf",
+   "door on back *": "#dfddd4",
+   "trim on back *": "#dfddd4",
+   "trim on * sill": "#978980"
   },
   "openings": [
    {
@@ -1069,9 +1671,24 @@
      11.7
     ],
     "color": "#a98e78"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     6.5
+    ],
+    "color": "#b29679"
    }
   ],
   "stoop": false,
-  "fill": true
+  "fill": true,
+  "blank": [
+   "back B",
+   "right B",
+   "left B",
+   "back A",
+   "right A"
+  ]
  }
 }

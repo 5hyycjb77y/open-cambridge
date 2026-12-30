@@ -20,6 +20,10 @@ const tremontPair = [33618, -31653, 34110, -30721, 34516, -30934, 34591, -30785]
 const pleasantGate = [9744, -51955, 9852, -51835, 9898, -51875];
 const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
 const cuts = [
+  // 370–372 Windsor. Leave the garden run in place on both sides of
+  // the common flight. Estimate a little room outside its iron rails.
+  { row: 5699, id: 14092, segment: 5, from: .4255, to: .5295,
+    path: [48822, -28575, 49244, -28682, 49239, -28461, 49253, -28159, 48946, -28083, 48422, -27941, 48283, -28427] },
   // Stop the end of the pickets beside the short walk at 14 Callender.
   { row: 4806, id: 4829, path: [1743, -46810, 1669, -46249, 1751, -46242],
     segment: 1, from: .9272, to: 1 },
