@@ -475,6 +475,59 @@ def ellery_grade(site, name, vertices):
     return vertices
 
 
+# The scan follows the dip under the Valentine St decks and rises
+# again at the gardens. Walk's single terrain surface crosses the
+# drive above that dip. Heights here are relative to the illustrated
+# base in houseSeats at the west and east ends of each pair of stairs.
+VALENTINE_FEET = {
+    #                                  entries         gardens
+    (4105, "691-25", "852f3fd09d60"): (.940, .856,   .949, .851),
+    (4125, "691-27", "c61104f52e00"): (1.14, 1.031, 1.151, 1.039),
+    (4144, "691-29", "5933f1fb694b"): (.850, .706,   .861, .933),
+}
+
+
+def valentine_flights(site, parts):
+    """Read the separate stair runs and rail endpoints from these three surveys only."""
+    feet = VALENTINE_FEET.get(site)
+    if feet is None:
+        return {}
+    lookup = {p["name"]: p for p in parts}
+    names = ("west entry", "east entry", "west garden", "east garden")
+    return {key: (lookup[key + " risers"], lookup[key + " 0 slope"]["line"], foot)
+            for key, foot in zip(names, feet)}
+
+
+def valentine_grade(flights, name, vertices):
+    """Refit each flight to the ground, keeping both decks and all handrail heights."""
+    fields = name.split(" ", 2)
+    if len(fields) != 3:
+        return vertices
+    side, run, piece = fields
+    flight = flights.get(side + " " + run)
+    if not flight:
+        return vertices
+    steps, line, foot = flight
+    if piece == "risers":
+        return fit_flight(vertices, steps["z"], steps["to"], foot)
+    part, _, suffix = piece.partition(" ")
+    count = steps["count"]
+    if part == "nose" and suffix.isdecimal() and 0 < int(suffix) < count:
+        # Each plank translates as a solid, preserving its thickness.
+        fraction = int(suffix) / count
+    elif part in ("0", "1") and suffix in ("slope", "newel", "cap"):
+        # Both handrails end at the last tread, one rise above grade.
+        fraction = (count - 1) / count
+        if suffix == "slope":
+            start, end = line[0][0], line[1][0]
+            fraction *= (vertices[:, 0] - start) / (end - start)
+    else:
+        return vertices
+    v = np.array(vertices, float)
+    v[:, 2] += (foot - steps["to"]) * fraction
+    return v
+
+
 def putnam_grade(name, vertices):
     """Keep the street steps and back landing fixed at 543 Putnam."""
     # At the illustrated porch grade, the lawn at the garden foot
@@ -1558,6 +1611,7 @@ def pack(row, compact=False, fit_grid=False):
             groups.setdefault(("paint", "#944534"), []).append((turn(m.vert_properties, saved["frame"]), m.tri_verts))
     site = (row, saved["building_id"], digest)
     garden = GARDEN_FLIGHTS.get(site)
+    flights = valentine_flights(site, saved["spec"]["parts"])
     for paint, edge in chain(entrance_edges(site), pleasant_roofs(site), porch_woodwork(site)):
         mesh = edge.to_mesh()
         groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
@@ -1626,6 +1680,8 @@ def pack(row, compact=False, fit_grid=False):
             v = perry_grade(site, name, v)
         elif row == 5644:
             v = ellery_grade(site, name, v)
+        elif flights:
+            v = valentine_grade(flights, name, v)
         v, f = turn(v, saved["frame"]), np.asarray(f)
         if trim and (name.endswith(" frame") or name in ("fascia 2", "porch lattice", "porch lattice right")):
             f = stable_diagonals(v - [*middle, 0], f)

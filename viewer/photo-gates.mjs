@@ -4,6 +4,7 @@ import stairs from "./photo-stairs.json" with { type: "json" };
 import details from "../walk/house-details/index.json" with { type: "json" };
 import { current } from "./homes/identity.mjs";
 import { sixthGate, sixthVersion } from "./homes/sixth.mjs";
+import { decaturGate, decaturPair } from "./homes/valentine.mjs";
 import { gateOpenings, gates as districtGates } from "./neighborhood-gates.mjs";
 
 // 134 and 136 Gore each show a separate gate in photo-1.
@@ -105,11 +106,13 @@ const cuts = [
   { row: 5259, id: 18190, path: [17297, -32935, 17355, -32975, 17050, -33404, 16638, -33107],
     segment: 1, from: .495, to: .599 },
   sixthGate,
+  decaturGate,
 ];
 const versions = new Map(stairs.map(([row, version]) => [row, version]));
 // The gate at 12 Murdock serves a low sill rather than a stair.
 versions.set(6234, "448031284446");
 versions.set(sixthGate.row, sixthVersion);
+versions.set(decaturGate.row, decaturPair[1]);
 const rows = new Set(cuts.map(cut => cut.row));
 
 export function photoGates(active, other) {
