@@ -113,7 +113,8 @@ function* wallMaterialSteps(key, variant, plain) {
   map.anisotropy = sharpness;
   const mat = new T.MeshLambertMaterial({ map, side: T.DoubleSide, vertexColors: true });
   mat.userData.shared = true;
-  shadeArchitecture(mat, plain ? "wall" : "facade");
+  const surface = key === "wood" ? "wood" : ["brick", "stone", "stucco"].includes(key) ? "masonry" : "";
+  shadeArchitecture(mat, plain ? "wall" : "facade", surface);
   cache.set(id, mat);
   return mat;
 }

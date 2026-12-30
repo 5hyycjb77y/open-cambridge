@@ -103,7 +103,9 @@ export function boardCourses(texture) {
   if (!laps.has(texture)) laps.set(texture, { value: 0 });
   return laps.get(texture);
 }
+export const wallDetail = { value: true };
 export function setWallFinish(mats, enabled) {
+  wallDetail.value = enabled;
   for (const [name, paint] of [["brick", brickPixels], ["boards", boardPixels]]) {
     const texture = mats[name].mat.map;
     if (name === "boards") boardCourses(texture).value = enabled ? 24 : 16;

@@ -1,10 +1,11 @@
 // Shared light on walls, trim and pavement for the illustrated walk. Geometry view never uses it.
-// Everything is computed from the scene that is already there: no extra textures, passes or lights.
+// The finishes share the existing scene geometry, lights and render passes.
 import { Color, Vector3 } from "three";
 import { streetSkyGLSL } from "./street-sky.js";
 import { roomGLSL } from "./rooms.js";
 import { trimFinish } from "./summer-roof.mjs";
-import { summerPreview } from "./summer-preview.mjs";
+import { graphics, summerPreview } from "./summer-preview.mjs";
+import { genericRelief } from "./generic-materials.mjs";
 import { summerWalls, summerGlazing, summerClapboards } from "./summer-coating.mjs";
 
 // One set of uniforms for every material, written by lighting.js. `on` stays at zero until the
@@ -83,13 +84,15 @@ const shadeGLSL = `
 `;
 
 // kind: "wall" for walls and trim, "facade" for textures with painted windows, "ground" for pavement.
-export function shadeArchitecture(material, kind = "wall") {
+// An explicit surface opts generic walls and roofs into the shared High relief sheet.
+export function shadeArchitecture(material, kind = "wall", surface = "") {
+  const scanned = graphics === "full" && surface;
   const facade = kind === "facade";
   // Terrain seating supplies the vertical translation per vertex or instance.
   // A block on level ground has no offset. Trim has no eave by default.
   if (kind !== "ground") material.userData.architecture = true;
   material.defaultAttributeValues = { wallBase: [0], wallInfo: [0, 0] };
-  material.customProgramCacheKey = () => "oc-architecture-" + kind;
+  material.customProgramCacheKey = () => "oc-architecture-" + kind + (scanned ? "-" + surface : "");
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { ocOn: art.on, ocDepth: art.depth, ocSun: art.sun, ocCool: art.cool, ocWarm: art.warm });
     if (facade) Object.assign(shader.uniforms,
@@ -156,11 +159,12 @@ export function shadeArchitecture(material, kind = "wall") {
       #include <opaque_fragment>
     `);
     if (kind !== "ground") {
-      if (!material.map && !facade) trimFinish(shader);
+      if (!material.map && !facade && !scanned) trimFinish(shader);
       summerWalls(shader);
       summerClapboards(shader, material.map);
     }
     if (facade) summerGlazing(shader, true);
+    if (scanned) genericRelief(shader, surface);
   };
   return material;
 }
