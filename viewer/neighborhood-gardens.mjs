@@ -2,6 +2,21 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Three slender evergreens beside 11 Hubbard and the row behind
+  // the patio. Keep the middle of the brick approach open.
+  [18123, {
+    trees: [],
+    shrubs: [
+      [-3758.189, 3871.625, 2.36, 8.83, "upright"],
+      [-3761.033, 3872.192, 2.47, 7.48, "upright"],
+      [-3764.063, 3872.796, 2.36, 10.08, "upright"],
+      [-3757.304, 3908.208, 2.93, 9.21, "upright"],
+      [-3760.736, 3908.893, 2.92, 9.93, "upright"],
+      [-3764.169, 3909.578, 2.83, 10.36, "upright"],
+      [-3767.503, 3910.243, 2.88, 9.67, "upright"],
+      [-3770.837, 3910.908, 2.91, 9.73, "upright"],
+    ],
+  }],
   // Two small evergreens along the 10 Thingvalla entrance, a low
   // planting at the north corner and another beside the west path.
   [18019, {

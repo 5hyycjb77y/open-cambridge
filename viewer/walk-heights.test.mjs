@@ -60,6 +60,31 @@ test("Geometry keeps the original distant roofs at both public facilities", () =
   }
 });
 
+test("the skyline and window reflections follow terrain-dependent roofs in both directions", () => {
+  const disabled = { ...illustrated, districts: false };
+  const geometry = { ...illustrated, plain: true };
+  // Zero allows the distant renderer to use the ordinary summer roof.
+  // The gravel tower retains its existing Geometry-mode cap.
+  for (const [row, id, fitted, ordinary, plain = ordinary] of [
+    [5903, "368-7", 29.5081232, 30.7], [6415, "999-3486", 99.29, 98.9, 99.29],
+    [18014, "59-53", 46, 0], [18018, "311-12", 33.1875, 0], [18019, "311-16", 32.6425, 0],
+    [18123, "107-34", 32.45, 0],
+  ]) {
+    const b = city.get(row);
+    assert.equal(b[0], id);
+    // A neighboring window can still reflect the inactive roof when
+    // the street has gone back to the ordinary extrusion or gable.
+    for (const terrain of [true, false, true]) {
+      const active = terrain ? new Set([row]) : new Set();
+      const height = terrain ? fitted : ordinary;
+      assert.equal(skylineHeight(b, illustrated, peaks, terrain, active), height, id);
+      assert.equal(distantHeight(b, illustrated, peaks, terrain), height, id);
+      assert.equal(distantHeight(b, disabled, peaks, terrain), ordinary, id);
+      assert.equal(distantHeight(b, geometry, peaks, terrain), plain, id);
+    }
+  }
+});
+
 test("changing the illustration also replaces cached distant roofs on level ground", () => {
   for (const grade of [false, true]) {
     const style = skylineStyle(illustrated, grade);

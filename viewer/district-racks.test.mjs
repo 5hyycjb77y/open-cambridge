@@ -81,6 +81,20 @@ test("illustrated planting beds stay off mapped routes and clear the tree invent
   const hits = [];
   for (const [row, {trees, shrubs}] of courts) {
     assert.ok(districtStudy(B.find((b) => b[4]===row)));
+    // At 11 Hubbard the wall and the end of the driveway are only
+    // four feet apart. Check the edges of the three shrubs as well.
+    if (row === 18123) {
+      const front = shrubs.filter(([, y]) => y < 3880);
+      assert.equal(front.length, 3);
+      for (const [x,y,d] of front) {
+        for (let i = 0; i < 36; i++) {
+          const t = i * Math.PI / 18, radius = d / 2 + .25;
+          const X = x + radius * Math.cos(t), Y = y + radius * Math.sin(t);
+          assert.ok(!inside(streets.drives[8487], X * 10, Y * 10));
+          assert.ok(!walls.inside(X,Y));
+        }
+      }
+    }
     // Walk 2980 includes both photographed beds at 3 Brookline Pl.
     // Check the entire shrub width and a clear strip beyond each rim.
     if (row === 4256) {

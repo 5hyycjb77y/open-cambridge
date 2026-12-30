@@ -12,7 +12,9 @@ export function skylineHeight(b, state, bankPeaks, terrainEnabled, frontages) {
   if (square && !isAvenueStudy(b)) return specHeight(square);
   const wing = state.memorial && courtWingHeight(b);
   if (wing) return wing;
-  const h = state.districts ? districtHeight(b, frontages) : illustrationHeight(b);
+  // Use the same terrain switch as districtSites, even outside the
+  // current block where there is no set of active frontages.
+  const h = state.districts ? districtHeight(b, frontages, false, terrainEnabled) : illustrationHeight(b);
   // Where the waterfront study supplies the illustrated shell,
   // its roof must meet the skyline even outside the downloaded area.
   const peak = state.memorial && bankPeaks.get(b[4]);
