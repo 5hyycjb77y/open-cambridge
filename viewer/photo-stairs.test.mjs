@@ -29,6 +29,9 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
+    [5351, "Spring St", "walks"], [6097, "Willow St", "walks"], [6209, "Marcella St", "walks"],
+    [6239, "Lincoln St", "walks"], [6328, "Marcella St", "walks"], [6367, "Crawford St", "drives"],
+    [6735, "Carlisle St", "walks"], [6898, "Harding St", "walks"], [6945, "Norfolk St", "walks"],
     [4039, "Magazine St", "walks"], [4060, "Erie St", "walks"], [4354, "Pleasant St", "walks"],
     [4642, "River St", "trees"], [4682, "Magazine St", "walks"], [4958, "Green St", "walks"],
     [5312, "Spring St", "walks"], [5420, "Webster Ave", "walks"],
@@ -116,12 +119,12 @@ test("the 179 Prospect link looks past the street tree toward the porch", () => 
       4259, 4322, 4349, 4354, 4362, 4388, 4413, 4435, 4499, 4544, 4560, 4578,
       4593, 4594, 4617, 4618, 4636, 4642, 4653, 4657, 4659, 4661, 4679, 4682,
       4730, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4897, 4958, 4964, 4981,
-      5191, 5195, 5215, 5260, 5303, 5312, 5331, 5346, 5371, 5406, 5420, 5458,
+      5191, 5195, 5215, 5260, 5303, 5312, 5331, 5346, 5351, 5371, 5406, 5420, 5458,
       5538, 5545, 5555, 5558, 5565, 5619, 5642, 5665, 5694, 5699, 5705, 5740,
-      5743, 5746, 5777, 5788, 5907, 5939, 6086, 6107,
-      6137, 6183, 6234, 6247, 6271, 6273, 6395, 6423, 6442, 6491, 6499,
-      6578, 6654, 6716, 6764, 6779, 6799, 6826, 6854, 6860, 6873, 6880,
-      6924, 6973, 6974, 8012, 8108, 8189, 8192, 18071]);
+      5743, 5746, 5777, 5788, 5907, 5939, 6086, 6097, 6107,
+      6137, 6183, 6209, 6234, 6239, 6247, 6271, 6273, 6328, 6367, 6395, 6423, 6442, 6491, 6499,
+      6578, 6654, 6716, 6735, 6764, 6779, 6799, 6826, 6854, 6860, 6873, 6880,
+      6898, 6924, 6945, 6973, 6974, 8012, 8108, 8189, 8192, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
   const [x, y, tx, ty] = houseStreetView(house, streets);
@@ -159,6 +162,10 @@ test("the packed bottom treads meet the mapped surface, including both corners",
   // their own slopes. Each record gives a tread height, the expected
   // rise, then the two ends of that tread in the displayed model.
   const yardFlights = new Map([
+    [6209, [[1.085, .594, 6161.18, -2415.593, 6157.624, -2414.092]]],
+    [6367, [[-1.255, 0.514, 1354.576, -2360.515, 1351.831, -2365.624],
+      [1.83, 0.618, 1287.821, -2487.72, 1285.076, -2492.829]]],
+    [6945, [[0.46, 0.67, 4157.113, -1920.468, 4155.391, -1924.43]]],
     [5312, [[-1.865, .691, 7809.841, -3185.569, 7809.197, -3189.08]]],
     [5420, [[1.48, .518, 5012.036, -3078.523, 5012.881, -3082.064],
       [1.23, .58, 5003.936, -3044.597, 5004.781, -3048.137],
@@ -208,7 +215,10 @@ test("the packed bottom treads meet the mapped surface, including both corners",
       // from the rail, and both wooden porch stairs in their own right.
       const flight = row === 6654 && i < 2
         ? detailFor(b).groups.find(g => g.paint === "#b3a78f").faces.flat() : vertices;
-      const edge = flight.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
+      // The ends of Spring's concrete sills also sit under the
+      // corners of the upper floors. Check the two level slabs.
+      const tread = row === 5351 ? faces.filter(f => f.every(p => p[2] === 2.1)).flat() : flight;
+      const edge = tread.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
       const top = Math.max(...edge.map(p => p[2]));
       const rise = base + top - terrain.elevationAt(X, Y) - height;
       // The recessed floors at River and Cambridge and the aluminum
@@ -224,6 +234,10 @@ test("the packed bottom treads meet the mapped surface, including both corners",
         const corner = tread.find(([X, Y]) => Math.hypot(X - i, Y - j) < .01);
         assert.ok(corner, row + " garden tread at " + [i, j]);
         let surface = lift(i, j);
+        if (row === 6945 || row === 6367) {
+          const { patio } = photoPaths.find(([n]) => n === row)[1];
+          if (insidePolygon([patio.flat()], i, j)) surface = pathHeight;
+        }
         if (row === 5777) {
           const { stones } = photoPaths.find(([n]) => n === row)[1];
           assert.ok(stones.some(p => insidePolygon([p.flat()], i, j)));
@@ -348,6 +362,8 @@ test("the packed bottom treads meet the mapped surface, including both corners",
 
 test("measured stairs connect to their mapped sidewalks or driveways", () => {
   for (const [row, layer, id, type] of [
+    [5351, "walks", 384, 1], [6209, "walks", 2364, 1], [6239, "walks", 2326, 1],
+    [6735, "walks", 536, 1], [6966, "drives", 7465, 1],
     [5699, "walks", 451, 1],
     [1949, "lawns", 1762, 1], [5312, "walks", 380, 1], [5420, "walks", 2332, 1],
     [6601, "lawns", 3802, 1], [8192, "walks", 669, 1],
@@ -418,8 +434,10 @@ test("measured stairs connect to their mapped sidewalks or driveways", () => {
   }
 });
 
-test("the Magazine and Erie hedges leave the approach and public walk clear", () => {
-  for (const [row, count, walk] of [[4039, 11, 88], [4060, 5, 2797]]) {
+test("the garden shrubs leave each approach and public walk clear", () => {
+  for (const [row, count, walk] of [
+    [4039, 11, 88], [4060, 5, 2797], [6239, 1, 2326], [6945, 2, 2285], [6966, 1, 2285],
+  ]) {
     const b = byRow.get(row);
     const study = photoPaths.find(([n]) => n === row)[1];
     const shrubs = [];
@@ -522,6 +540,47 @@ for (const [row, layer, id] of [[4149, "drives", 339], [4560, "walks", 174]]) {
     }
   });
 }
+
+test("the Norfolk side and uphill Crawford flights meet their own footpaths", () => {
+  for (const [row, layer, id, walk, ends] of [
+    [6367, "drives", 1787, 1827, [[1287.821, -2487.72], [1285.076, -2492.829]]],
+    [6945, "walks", 2285, 2285, [[4157.113, -1920.468], [4155.391, -1924.43]]],
+  ]) {
+    const b = byRow.get(row);
+    const [, , primary] = stairs.find(([n]) => n === row);
+    const study = photoPaths.find(([n]) => n === row)[1];
+    const pad = [study.patio.flat()];
+    assert.ok(study.onCourt(streets));
+    assert.equal(study.onCourt({ ...streets, [layer]: [] }), false);
+    assert.ok(ends.every(([x, y]) => insidePolygon(pad, x, y)));
+    assert.ok(study.patio.filter(([x, y]) => insidePolygon(streets[layer][id], x * 10, y * 10)).length >= 2);
+    for (const [x, y] of primary) {
+      assert.ok(!insidePolygon(pad, x, y));
+      assert.ok(insidePolygon(streets[layer][walk], x * 10, y * 10));
+    }
+    assert.equal(houseStreetView(b.with(0, "other building"), streets), undefined);
+  }
+});
+
+test("Lincoln and Norfolk open only the pickets across their approach", () => {
+  for (const [row, id] of [[6239, 1088], [6945, 625]]) {
+    const path = streets.perimeters.fences.find(([i]) => i === id)[3];
+    const gate = photoGates(n => n === row);
+    const [left, right] = gate(id, "FENCE", path);
+    const { patio } = photoPaths.find(([n]) => n === row)[1];
+    assert.deepEqual(left.slice(0, -2), path.slice(0, 2));
+    assert.deepEqual(right.slice(2), path.slice(2));
+    assert.equal(gate(id, "FENCE", path.with(1, 0)), undefined);
+    assert.equal(photoGates(() => false), undefined);
+    const [x, y] = left.slice(-2), [a, b] = right;
+    const d = Math.hypot(x - a, y - b) / 10;
+    assert.ok(d > 4 && d < 4.75);
+    for (const t of [0, .5, 1]) {
+      const inside = insidePolygon([patio.flat()], (x + t * (a - x)) / 10, (y + t * (b - y)) / 10);
+      assert.equal(inside, t === .5);
+    }
+  }
+});
 
 test("the Callender pickets end beside the gate and Soden keeps both fence runs", () => {
   for (const [row, id] of [[4806, 4829], [4846, 3574]]) {
@@ -1012,6 +1071,7 @@ function detailBatches(row, detail, panels) {
 
 test("only the measured slate pitches pick up the mansard courses", () => {
   for (const [row, count, hex] of [
+    [5351, 4, "#4b4a4b"],
     [4354, 28, "#57515b"], [4682, 11, "#565761"],
     [4661, 69, "#7a6156"],
     [5303, 48, "#8d6660"], [5337, 25, "#4b4848"], [5371, 39, "#4d5157"], [5939, 36, "#7d7d82"],
@@ -1188,6 +1248,8 @@ test("the William Street brick stops at the cream sill", () => {
 test("secondary siding keeps the measured colors and changes courses at the recorded heights", () => {
   const extras = ["boards", "cedar", "scallop", "buffBrick", "ashlar"];
   for (const [row, bands] of [
+    [6073, [["wall", "#b3ae9e", -2.35, 1.7]]],
+    [6898, [["wall", "#c8c2b0", -1.935, 7.45], ["boards", "#77797a", 26.50, 35.745]]],
     [4082, [["ashlar", "#bcbcb0", -2.64, 13.90]]],
     [5312, [["ashlar", "#ac9986", -3.73, 14.15]]],
     [5420, [["boards", "#8a4a3c", -1.29, 13.1], ["boards", "#935346", -1.29, 13.1],

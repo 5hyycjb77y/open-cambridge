@@ -25,6 +25,13 @@ const pleasantLift = [9866, -51935, 9842, -51962, 9876, -51990, 9899, -51964];
 const otis = { row: 5777, id: 2891, path: [85202, -27481, 84307, -27338],
   segment: 0, from: .6815, to: .823 };
 const cuts = [
+  // Use the opening between the Lincoln pickets in photo-1.
+  { row: 6239, id: 1088, path: [47216, -24371, 47442, -24463],
+    segment: 0, from: .645, to: .834 },
+  // The Norfolk gate in the shared photograph faces the side awning
+  // of 341. The street steps are already between 625 and 14165.
+  { row: 6945, id: 625, path: [41609, -19359, 41721, -19134, 41705, -19128],
+    segment: 0, from: .322, to: .49 },
   // 11 Magazine. The mapped return ends in the side stringer.
   // Stop the illustrated timber post about six inches short of it.
   { row: 4682, id: 15009, path: [17778, -49721, 17826, -49755, 17921, -49637],
