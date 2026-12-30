@@ -14,7 +14,7 @@
   "x_axis_deg": 80.7261933911571,
   "z0_navd88_ft": 9.481608333333288
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -77,17 +77,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "2d8f3be98d36f4bd544f2e55a6c63b0c37d5c198",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "93031f8b978e"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -115,47 +123,55 @@
   },
   "parts_by_source": {
    "laser": 6,
-   "photo": 58,
+   "photo": 64,
    "guess": 27
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "1 windows buried in a wall"
-  ]
+  "pass": true,
+  "why": []
  },
  "cameras": {
   "photo-0": {
    "cam": [
-    0.6890281754306803,
-    -1.6637391472145648,
-    1.7750314659492235,
-    -57.289753956948005,
-    46.38408936334147,
-    5.478464210403697,
-    1599.4810085504919
+    0.6890612731479594,
+    -1.6636438036886692,
+    1.7751130588357977,
+    -57.29692812271723,
+    46.388242251054464,
+    5.473214523465036,
+    1599.7195061600455
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 2.6838421239820125,
-   "renamed": {}
+   "median_px": 2.697552554191403,
+   "renamed": {},
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.881,
+    "outline_after": 0.876,
+    "wire_before": 0.615,
+    "wire_after": 0.669
+   }
   }
  },
  "spec": {
   "title": "157 Spring St",
   "notes": [
    "Match: the photo shows the corner of Spring St and Seventh St by its street signs. The City addresses 155 and 157 Spring St both belong to this building, and the photo shows two front doors. The laser gable, 36 ft wide at the eaves with its ridge at 30.4 ft, lands on the photographed gable. A 2019 photo of the same record shows the same house.",
-   "The doors face Seventh St, which is the left side here. The upper floor overhangs the brick first floor by about 1.8 ft on that side, measured from the photo."
+   "The doors face Seventh St, which is the left side here. The upper floor overhangs the brick first floor by about 1.8 ft on that side, measured from the photo.",
+   "The four second-floor pairs facing Seventh have thin white frames, a narrow meeting strip and wider light shutters. Use the frame without an extra projecting casing throughout the row.",
+   "The 2019 view and primary photo both show a tall, light screen on each of the two doors. The post partly occludes the far one. The metal bars across the glass are simplified."
   ],
   "unresolved": [
    "The back and right walls are not visible. Their first-floor windows are guesses, and no upper windows were added there. The plain upper walls are unseen, not known to be blank.",
    "The City maps two sets of steps on the right side and a low deck at the right front corner. They are left out because no photo shows them.",
    "The porch position, depth and steps come from one photo, about 0.5 ft uncertain. The laser has no returns on the porch roof.",
    "The iron porch rail, downspouts and open window screens are left out. A sign post hides the left divider of the near picture window, so equal side panes are assumed.",
-   "The gate calls left A window 1 buried. It is seen almost edge-on, and it shows in the model picture, so the flag is harmless."
+   "A sash in the far pair stands open in the photograph. All are shown closed. Trees and the porch hide part of the next pair."
   ],
   "corners": {
    "A.fl": [
@@ -564,6 +580,196 @@
     ],
     "material": "shutter",
     "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "Seventh door 1",
+    "wall": "left",
+    "at": 15.2,
+    "px": [
+     "photo-0",
+     395,
+     641,
+     440,
+     825
+    ],
+    "glass_from": 0.2,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "Seventh door 2",
+    "wall": "left",
+    "at": 15.2,
+    "px": [
+     "photo-0",
+     335,
+     649,
+     366,
+     825
+    ],
+    "glass_from": 0.2,
+    "from": "photo"
+   },
+   {
+    "name": "near sill",
+    "type": "block",
+    "area": [
+     -4.3,
+     -0.65,
+     15.16,
+     15.73
+    ],
+    "z": [
+     1.86,
+     2.36
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "name": "far sill",
+    "type": "block",
+    "area": [
+     1.02,
+     3.72,
+     15.16,
+     15.62
+    ],
+    "z": [
+     1.86,
+     1.97
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "name": "near screen bar 1",
+    "type": "block",
+    "area": [
+     -2.635,
+     -2.565,
+     14.9,
+     15.09
+    ],
+    "z": [
+     3.63,
+     8.43
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "near screen bar 2",
+    "type": "block",
+    "area": [
+     -2.315,
+     -2.245,
+     14.9,
+     15.09
+    ],
+    "z": [
+     3.63,
+     8.43
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "near screen bar 3",
+    "type": "block",
+    "area": [
+     -1.995,
+     -1.925,
+     14.9,
+     15.09
+    ],
+    "z": [
+     3.63,
+     8.43
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "near screen rail",
+    "type": "block",
+    "area": [
+     -3.2,
+     -1.36,
+     14.9,
+     15.11
+    ],
+    "z": [
+     4.88,
+     5.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "far screen bar 1",
+    "type": "block",
+    "area": [
+     1.965,
+     2.035,
+     14.9,
+     15.09
+    ],
+    "z": [
+     3.63,
+     8.43
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "far screen bar 2",
+    "type": "block",
+    "area": [
+     2.285,
+     2.355,
+     14.9,
+     15.09
+    ],
+    "z": [
+     3.63,
+     8.43
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "far screen bar 3",
+    "type": "block",
+    "area": [
+     2.605,
+     2.675,
+     14.9,
+     15.09
+    ],
+    "z": [
+     3.63,
+     8.43
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "name": "far screen rail",
+    "type": "block",
+    "area": [
+     1.4,
+     3.24,
+     14.9,
+     15.11
+    ],
+    "z": [
+     4.88,
+     5.05
+    ],
+    "material": "trim",
+    "from": "photo"
    }
   ],
   "colors": {
@@ -606,10 +812,11 @@
      ]
     ],
     "panes": 2,
-    "post": 0.25,
+    "post": 0.12,
     "shutters": true,
     "style": "casement",
-    "door": []
+    "door": [],
+    "trim": "none"
    },
    {
     "on": "left lower",
@@ -648,24 +855,6 @@
     "post": 0.3,
     "style": "casement",
     "door": []
-   },
-   {
-    "on": "left lower",
-    "px": [],
-    "door": [
-     [
-      396,
-      642,
-      439,
-      822
-     ],
-     [
-      335,
-      650,
-      366,
-      825
-     ]
-    ]
    },
    {
     "on": "front lower",

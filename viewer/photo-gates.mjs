@@ -24,6 +24,15 @@ const cuts = [
     segment: 1, from: 0, to: .045 },
   { row: 6096, id: 20181, kind: "HEDGE", path: [-919, -25301, -882, -25325, -961, -25494],
     segment: 1, from: .94, to: 1 },
+  // Acorn. End the side rail beside the column as in photo-0.
+  // The extra 1.8 feet would pass through the porch floor.
+  { row: 3696, id: 14661, path: [8095, -74070, 8146, -74108, 8280, -73942, 7820, -73596,
+    8087, -73260, 8228, -73077, 8677, -73425, 8462, -73710, 8301, -73914],
+    segment: 0, from: 0, to: .28 },
+  // Clinton. Estimate the pedestrian opening from the later brick walk
+  // and stair axis, keeping the separate driveway end of the run.
+  { row: 5259, id: 18190, path: [17297, -32935, 17355, -32975, 17050, -33404, 16638, -33107],
+    segment: 1, from: .495, to: .599 },
 ];
 const versions = new Map(stairs.map(([row, version]) => [row, version]));
 const rows = new Set(cuts.map(cut => cut.row));

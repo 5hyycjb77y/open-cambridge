@@ -3,12 +3,14 @@
 // instead of placing its own openings. See building-models/walk_details.py.
 import index from "../walk/house-details/index.json" with { type: "json" };
 import photoStairs from "./photo-stairs.json" with { type: "json" };
+import { photoPaths } from "./photo-paths.mjs";
 import { finishNow } from "./slices.mjs";
 import { paintOver } from "./house-models.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
 import { pathHeight } from "./homes/grade.mjs";
+import { FACADE_SIZE } from "./facades.js";
 
 const loaded = new Map(), waiting = new Map();
 // The building ID must still match, as for the plain shapes.
@@ -254,6 +256,7 @@ const approaches = new Map([
     ],
     patio: [[506.409,-4515.234], [488.496,-4517.449], [490.977,-4537.516], [508.891,-4535.301]],
   }],
+  ...photoPaths,
 ]);
 
 function approachFor(b) {
@@ -455,6 +458,10 @@ export function courtTree(inventory, yards, surveyed) {
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Acorn's brick foundation below the bay, and the recessed brick wall
+  // facing Seventh at 155–157 Spring. The upper stories remain wood.
+  ["3696.bin?v=d1345365919e", ["727-3", { "#8a4a3a": "brick" }]],
+  ["5565.bin?v=34a339b9f908", ["477-13", { "#a08a70": "buffBrick" }]],
   // At 33 Hancock the same courses continue through two shades of gray.
   ["5079.bin?v=8f6f873a8229", ["545-22", { "#a59a90": "wall", "#bcc2bc": "wall" }]],
   // 502 Green, from the foundation up to the left return.
@@ -556,9 +563,9 @@ function normal([p, q, r]) {
   return n.map((v) => v / len);
 }
 // Siding courses follow height, so clapboards line up around a corner.
-function wallUV(tri, [nx, ny]) {
+function wallUV(tri, [nx, ny], width = 8.3, height = 9) {
   const len = Math.hypot(nx, ny) || 1;
-  return tri.map(([x, y, z]) => [(x * ny - y * nx) / len / 8.3, (z - .52) / 9]);
+  return tri.map(([x, y, z]) => [(x * ny - y * nx) / len / width, (z - .52) / height]);
 }
 const flatUV = (tri) => tri.map(([x, y]) => [x / 8, y / 8]);
 
@@ -627,6 +634,9 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         put(kind, tri, tri.map((p) => tint.map((v) => v * wallTone(p[2]))), wallUV(tri, n));
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
+      } else if (kind === "buffBrick") {
+        const uv = level < .5 ? wallUV(tri, n, FACADE_SIZE.feetWide, FACADE_SIZE.feetHigh) : flatUV(tri);
+        put(kind, tri, [tint, tint, tint], uv);
       } else {
         for (const [x, y, z] of tri) painted(x, y, z, color);
       }

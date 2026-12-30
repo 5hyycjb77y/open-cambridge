@@ -5,18 +5,21 @@ import index from "../walk/house-details/index.json" with { type: "json" };
 import stairs from "./photo-stairs.json" with { type: "json" };
 import { insidePolygon } from "./footprint.mjs";
 import { localCity } from "./homes/select.mjs";
-import { detailFor, drawDetail, houseSeats, houseStreetView, readDetail } from "./house-details.mjs";
+import { detailFor, drawDetail, houseSeats, houseStreetView, measuredApproach, readDetail } from "./house-details.mjs";
+import { pathHeight } from "./homes/grade.mjs";
+import { paths } from "./homes/paths.mjs";
+import { photoPaths } from "./photo-paths.mjs";
 import { createNavigator } from "./navigation.mjs";
 import { createWalls } from "./roam.mjs";
 import { ensureTiles, hasCloseDetail, hasOpenings } from "./houses.js";
 import { photoGates } from "./photo-gates.mjs";
 import { buildingSite, createTerrain } from "./terrain.js";
-import { Color } from "three";
+import { Color, Group, MeshBasicMaterial } from "three";
 import { wallTone } from "./building-geometry.mjs";
 import { walkDetail } from "./walk-visibility.mjs";
 
 const root = new URL("../", import.meta.url);
-const { B, streets } = await localCity();
+const { B, P, streets } = await localCity();
 const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
@@ -77,13 +80,69 @@ test("the packed bottom treads meet the mapped surface, including both corners",
     const vertices = detailFor(b).groups.flatMap(g => g.faces.flat());
     assert.ok(ends.length >= 2 && ends.length % 2 === 0);
     for (const [X, Y, z] of ends) {
-      assert.equal(surface, lift(X, Y), row + " surface");
+      const path = photoPaths.find(([n]) => n === row)?.[1];
+      const pad = path?.patio ?? path?.pavers[0];
+      const paved = path?.onCourt(streets) && insidePolygon([pad.flat()], X, Y);
+      assert.equal(surface, paved ? Math.max(pathHeight, lift(X, Y)) : lift(X, Y), row + " surface");
       const edge = vertices.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
       const top = Math.max(...edge.map(p => p[2]));
       const rise = base + top - terrain.elevationAt(X, Y) - surface;
       assert.ok(rise > .25 && rise < .8 && Math.abs(rise - (top - z)) < .22, row + " rise " + rise);
     }
   }
+});
+
+test("brick walks at Lee and Clinton and concrete at Acorn and Spring meet their mapped pavement", () => {
+  for (const [row, layer, id, type] of [
+    [3696, "walks", 45, 1], [5191, "walks", 2467, 2], [5259, "walks", 4759, 2], [5565, "drives", 1510, 1],
+  ]) {
+    const house = byRow.get(row);
+    const [, , ends, surface] = stairs.find(([n]) => n === row);
+    assert.equal(surface, pathHeight);
+    const [x, y] = ends[0];
+    function pathFor(data, b = house) {
+      const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+      const pavement = paths(data, P, new Group(), material, x, y, 150);
+      let ring;
+      measuredApproach(b, { paving: { add(...args) {
+        const study = args[3];
+        ring = study.patio ?? study.pavers[0];
+        return pavement.add(...args);
+      } } });
+      const mesh = pavement.finish();
+      if (!mesh) return;
+      assert.deepEqual([...mesh.geometry.attributes.pavingType.array], Array(ring.length).fill(type));
+      return ring;
+    }
+    const ring = pathFor(streets);
+    assert.ok(ring.filter(([u, v]) => insidePolygon(streets[layer][id], u * 10, v * 10)).length >= 2, row + " connection");
+    for (const [u, v] of ends) assert.ok(insidePolygon([ring.flat()], u, v), row + " tread");
+    assert.equal(pathFor({ ...streets, [layer]: [] }), undefined);
+    assert.equal(pathFor(streets, house.with(0, "another house")), undefined);
+  }
+});
+
+test("Clinton opens at the walk, Acorn ends at the porch and Seventh keeps its fence", () => {
+  const path = id => streets.perimeters.fences.find(([key]) => key === id)[3];
+  const gate = photoGates(row => row === 3696 || row === 5259 || row === 5565);
+  const [left, right] = gate(18190, "FENCE", path(18190));
+  const [x, y] = left.slice(-2), [u, v] = right;
+  const width = Math.hypot(x - u, y - v) / 10;
+  assert.ok(width > 5 && width < 5.6);
+  const [[a, b], [c, d]] = stairs.find(([row]) => row === 5259)[2];
+  const offset = ((x + u) / 20 - (a + c) / 2) * (c - a) + ((y + v) / 20 - (b + d) / 2) * (d - b);
+  assert.ok(Math.abs(offset) < .15 * Math.hypot(c - a, d - b));
+  assert.deepEqual(left.slice(0, 4), path(18190).slice(0, 4));
+  assert.deepEqual(right.slice(2), path(18190).slice(4));
+  const [rail] = gate(14661, "FENCE", path(14661));
+  assert.deepEqual(rail.slice(2), path(14661).slice(2));
+  const trim = Math.hypot(rail[0] - path(14661)[0], rail[1] - path(14661)[1]) / 10;
+  assert.ok(trim > 1.7 && trim < 1.9);
+  for (const id of [18190, 14661]) {
+    assert.equal(gate(id, "FENCE", path(id).with(0, 0)), undefined);
+    assert.equal(gate(id, "WALL", path(id)), undefined);
+  }
+  assert.equal(gate(535, "FENCE", path(535)), undefined);
 });
 
 test("the two Gore gates follow separate close models on one continuous survey line", () => {
@@ -155,8 +214,10 @@ test("33 Hancock keeps both painted courses in its clapboard batch", () => {
 });
 
 test("secondary siding keeps the measured colors and changes courses at the recorded heights", () => {
-  const extras = ["boards", "cedar", "scallop"];
+  const extras = ["boards", "cedar", "scallop", "buffBrick"];
   for (const [row, bands] of [
+    [3696, [["brick", "#8a4a3a", -1.695, 2.6]]],
+    [5565, [["buffBrick", "#a08a70", -1.835, 9.62]]],
     [5029, [["brick", "#70403a", -2.275, 1.5], ["cedar", "#8a908b", 1.5, 4.6], ["boards", "#8b7d74", 4.6, 34.295]]],
     [5561, [["boards", "#7f8766", 4.1, 13.6]]],
     [6140, [["scallop", "#adb091", 25.4, 32.6]]],
@@ -170,7 +231,7 @@ test("secondary siding keeps the measured colors and changes courses at the reco
       const color = new Color(hex).toArray(), heights = [];
       assert.ok(uv.every(Number.isFinite) && uv.length * 3 === xyz.length * 2);
       for (let i = 0; i < xyz.length; i += 3) {
-        const z = xyz[i + 1], shade = kind === "brick" ? 1 : wallTone(z);
+        const z = xyz[i + 1], shade = kind === "brick" || kind === "buffBrick" ? 1 : wallTone(z);
         if (color.every((v, j) => Math.abs(cols[i + j] - v * shade) < 1e-6)) heights.push(z);
       }
       assert.ok(Math.abs(Math.min(...heights) - low) < .01, `${row} ${kind} base`);
