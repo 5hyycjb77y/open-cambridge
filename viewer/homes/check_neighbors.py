@@ -85,19 +85,32 @@ def check():
     pairs = json.loads((HERE / "evidence/neighbors.json").read_text())
     extras = json.loads(PARTS.read_bytes())
     city = outlines(set(map(int, pairs)))
+    drawn = json.loads((HERE.parents[1] / "walk/house-models/index.json").read_bytes())["rows"]
     checked = 0
     for key, (_, *neighbors) in pairs.items():
+        # A reviewed City shell can later get a drawing of its own.
+        # Keep the original gap and check the displayed pair as well.
+        own = None
+        if key in drawn:
+            spec = json.loads((PARTS.parent / "specs" / f"{key}.json").read_bytes())
+            own = projection(*model(spec, extras.get(key, []))[0])
+            close = own.union(details(int(key)))
         for row, gap, fingerprint in neighbors:
             data = (PARTS.parent / "specs" / f"{row}.json").read_bytes()
             if sha256(data).hexdigest() != fingerprint or extras.get(str(row)):
                 raise ValueError(f"Review the new model at {row} beside {key}")
             record = json.loads(data)
             body = model(record, extras.get(str(row), []))[0]
-            distance = city[int(key)].distance(projection(*body))
+            neighbor = projection(*body)
+            distance = city[int(key)].distance(neighbor)
             if record["row"] != row or distance < 1.5 or abs(distance - gap) > .001:
                 raise ValueError(f"Check {key} beside {row} at {distance:.3f} feet")
-            if city[int(key)].distance(details(row)) < 1:
+            trim = details(row)
+            if city[int(key)].distance(trim) < 1:
                 raise ValueError(f"Check {key} beside the steps and trim of {row}")
+            if own is not None:
+                if own.distance(neighbor) < 1.5 or close.distance(neighbor.union(trim)) < 1:
+                    raise ValueError(f"Check the displayed shapes and trim of {key} and {row}")
             checked += 1
     print(checked, "separate pairs")
 
