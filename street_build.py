@@ -114,6 +114,8 @@ def main():
         .replace(b'@@DAILY@@',hashlib.sha256((output/'daily-life.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@COMMUTE@@',hashlib.sha256((output/'commute-graph.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@BOSTON_DISTANCE@@',hashlib.sha256((output/'boston-distance.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@BOSTON_BASE@@',hashlib.sha256((output/'boston-distance.webp').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BOSTON@@',hashlib.sha256((output/'boston.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BOSTON_GROUND@@',hashlib.sha256((output/'boston-ground.webp').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@CHECKS@@',hashlib.sha256((output/'site-checks.json.gz').read_bytes()).hexdigest()[:12].encode())
