@@ -3,6 +3,7 @@
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import { buildingFinish, profiles, layers } from "./memorial-buildings-finish.mjs";
+import { riverSites, houseWall, lowellColor, lowellVane } from "./river-house-trim.mjs";
 import { isMetal, isPowerStation, powerStation, wallColor } from "./memorial-power-station.mjs";
 
 const tones = {
@@ -560,6 +561,14 @@ function dunsterTrim(batch, w) {
   const mid = width / 2;
   const arc = (h, a, r, d) => p(mid + Math.cos(a) * r, h + Math.sin(a) * r, d);
   function ring(h, r, outer, steps, d, color) {
+    // Each filled pair of sectors shares the center and one spoke.
+    if (!r) {
+      for (let i = 0; i < steps; i += 2) {
+        const point = j => arc(h, j * Math.PI / 16, outer, d);
+        batch.quad(p(mid, h, d), point(i), point(i + 1), point(i + 2), color);
+      }
+      return;
+    }
     for (let i = 0; i < steps; i++) {
       const a = (i * Math.PI) / 16,
         b = ((i + 1) * Math.PI) / 16;
@@ -611,6 +620,8 @@ function dunsterTrim(batch, w) {
 function building(batch, record, route, vertices, peak) {
   const [row, dist, kind, levels, , , indices, id] = record;
   const plant = isPowerStation(row, id);
+  const riverSite = riverSites[row] && riverSites[row][0] === id;
+  const dunster = riverSite && row === 5275, lowell = riverSite && row === 17923;
   const palette = tones[kind] || [0xffffff];
   const tint = rgb(colorByRow[row] || palette[row % palette.length]);
   const { walls, roofs } = surfaces(vertices, indices);
@@ -623,17 +634,11 @@ function building(batch, record, route, vertices, peak) {
   const roofColor = rgb(row === 5365 ? 0xb36747 : row === 16559 ? 0xfffbed : 0xffffff);
   for (const [a, b, c, slope] of roofs) {
     const high = Math.min(a[2], b[2], c[2]);
-    const tower = (row === 5275 && high >= 80) || (row === 17923 && high >= 80);
+    // Exclude the tall brick chimneys flanking Dunster’s lantern.
+    const tower = (dunster && high >= 73.5 && Math.hypot(a[0] + 1047.1, a[1] + 3383.1) < 27)
+      || (lowell && high >= 81.7);
     const paint = tower
-      ? rgb(
-          row === 5275 && high >= 119
-            ? 0x9f4333
-            : row === 17923 && high >= 159
-              ? 0xd2a542
-              : row === 17923 && high >= 135
-                ? 0x396086
-                : 0xece5d4,
-        )
+      ? rgb(lowell ? lowellColor(high, Math.max(a[2], b[2], c[2])) : high >= 119 ? 0x9f4333 : 0xece5d4)
       : roofColor;
     const layer =
       (row === 4091 && high > 294) || row === 5365 || row === 16559 || tower
@@ -645,6 +650,7 @@ function building(batch, record, route, vertices, peak) {
     for (const p of [a, b, c]) batch.vertex(p, p[0] / 30, p[1] / 30, layer, paint, 0.87);
     batch.index.push(start, start + 1, start + 2);
   }
+  if (lowell) lowellVane(batch, vertices);
   if (plant) {
     // Blank buff brick at one scale on every step of the shell.
     const paint = rgb(wallColor);
@@ -694,7 +700,8 @@ function building(batch, record, route, vertices, peak) {
       wall.layout.count = 5;
       wall.layout.span = wall.width / 5;
     }
-    if (wall.layout.score > (doorway?.layout.score || 0)) doorway = wall;
+    if (riverSite) wall.study = houseWall(row, wall);
+    if (!wall.study && wall.layout.score > (doorway?.layout.score || 0)) doorway = wall;
   }
   for (const w of walls.values()) {
     const { surface, anchor, span, band, relief } = w.layout;
@@ -777,14 +784,13 @@ function building(batch, record, route, vertices, peak) {
       }
     }
     // Retain the complete registered Dunster mesh, including the lantern.
-    // The older Lowell study also contains its full bell tower geometry.
-    if ((row === 5275 || row === 17923) && w.top > 81) {
-      const [below, upper] = cutAtHeight(w.points, row === 5275 ? 74 : 81);
-      const [body, crown] = cutAtHeight(upper, row === 5275 ? 122.95 : 137);
+    if (dunster && w.top > 81 && w.low >= 73.5) {
+      const [below, upper] = cutAtHeight(w.points, 74);
+      const [body, crown] = cutAtHeight(upper, 122.95);
       faces = [
         [below, layers[surface]],
         [body, layers.paint, rgb(0xeee9dc)],
-        [crown, layers.paint, rgb(row === 5275 ? 0x9f4333 : 0x396086)],
+        [crown, layers.paint, rgb(0x9f4333)],
       ];
     }
     if (row === 16957 && w.top >= 84) {
@@ -803,6 +809,8 @@ function building(batch, record, route, vertices, peak) {
         [last, layers.dorm],
       ];
     }
+    if (w.study)
+      faces = w.study.paint ? [[w.points, layers.paint, rgb(w.study.paint)]] : [[w.points, layers.plain]];
     for (const [points, layer, faceTint = tint, base = anchor, step = band, bay = span] of faces)
       for (const p of points) {
         const u = ((p[0] - w.x) * w.dx + (p[1] - w.y) * w.dy) / bay;
@@ -811,7 +819,8 @@ function building(batch, record, route, vertices, peak) {
         batch.vertex(p, (u + (row % 3)) / 3, (-v + ((row % 7) % 3)) / 3, layer, faceTint, shade);
       }
     for (let i = start; i < batch.layer.length; i++) batch.index.push(i);
-    if (relief && row !== 17019 && row !== 16559) details(batch, w, kind, row, w === doorway);
+    if (w.study) w.study.draw(batch, w);
+    else if (relief && row !== 17019 && row !== 16559) details(batch, w, kind, row, w === doorway);
     if (row === 17167 && w.low < 1 && w.y < -5547 && w.dx > 0.98 && w.width > 18) {
       // South-facing lobby only. The street is on the right of this edge.
       const point = (u, z, d) => [w.x + w.dx * u + w.dy * d, w.y + w.dy * u - w.dx * d, z];
@@ -851,7 +860,7 @@ function building(batch, record, route, vertices, peak) {
           0x31383b,
         );
     }
-    if (row === 5275 && w.top > 81) dunsterTrim(batch, w);
+    if (dunster && w.top > 81 && w.low >= 73.5) dunsterTrim(batch, w);
   }
 }
 
