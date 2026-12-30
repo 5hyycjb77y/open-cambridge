@@ -4,6 +4,7 @@
 // original crowding limits. After those come the new horizontal caps
 // in half feet, counterclockwise from east. Keep the eight shade heights.
 import { districtStudy } from "./districts.mjs";
+import { amoryCourt } from "./neighborhood-east-amory-court.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
 import { bayHouse } from "./neighborhood-east-erie-bay.mjs";
@@ -260,13 +261,21 @@ const clearances = new Map([
     [[.90857484, .41772211, 9.12, 28.63]]]],
   [54045, [4316, "20894,-58788,7.8", "78,26,7,22,25,22,17,19,23,22,19,20,18,17,16,15,13",
     [[-.12004168, -.99276885, 9.14, 22.63]]]],
+  // The cedar court at Amory. The long reach of the last crown
+  // approaches the corner between two staggered back walls.
+  [55401, [6609, "30112,-21895,28.2", "282,65,10,54,60,58,41,48,75,44,47,20,17,20,17,16,12",
+    [[0.43807034, 0.8989407, 13.11, 28.13]]]],
+  [55403, [6609, "30622,-21797,13.4", "134,34,9,27,38,45,34,28,34,49,31,20,18,16,15,13,12",
+    [[-0.8989407, 0.43807034, 6.36, 27.15]]]],
+  [55405, [6609, "30156,-21206,24.8", "248,52,7,68,49,46,57,73,17,70,66,20,17,16,15,13,11",
+    [[0.75592592, -0.65465717, 30.21, 21.45]]]],
 ]);
 
 function besideWall([row, position, size, facade, seed, species = "", near], i, point, shape, buildings, terrainEnabled) {
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row];
+  const study = allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
   const variant = allstonCourt[row] ? "allston-court" : elmPorch[row] ? "elm-porch" :
     riceGable[row] ? "rice-gable" : elmGable[row] ? "elm-gable" :
@@ -275,6 +284,7 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
     rollins[row] ? "rollins-court" :
     sodenCourt[row] ? "soden-court" :
     websterCorner[row] ? "webster-corner" :
+    amoryCourt[row] ? "amory-court" :
     prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
   return { ...shape, facade, variant };
@@ -282,14 +292,18 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
 
 export function auburnTree(i, point, shape, buildings, terrainEnabled) {
   const clearance = clearances.get(i);
-  if (i === 52727 && shape?.facade) {
-    // Only combine the opposite Erie wall with the single known limit
-    // from 199 Hamilton (4041, 697-14, photo pack 671586fb2e50).
+  if ((i === 52727 || i === 55401) && shape?.facade) {
+    // The opposite face was already limited by the photo pack at
+    // 199 Hamilton (4041, 671586fb2e50) or 104A Inman (6601, a1a1d3e63fee).
+    // Combine only the exact single plane. Keep the incoming shape intact.
     const { facade, ...stock } = shape;
+    const other = i === 52727 ? [-.613204, -.789925, 23.56, 36.8] : [-.88598, .463724, 14.92, 36.8];
     if (!Array.isArray(facade) || facade.length !== 1 || !Array.isArray(facade[0]) ||
-        facade[0].length !== 4 || ![-.613204, -.789925, 23.56, 36.8].every((v, k) => facade[0][k] === v)) return shape;
+        facade[0].length !== 4 || !other.every((v, k) => facade[0][k] === v)) return shape;
     const fit = besideWall(clearance, i, point, stock, buildings, terrainEnabled);
-    return fit === stock ? shape : { ...fit, facade: [...facade, ...fit.facade], variant: "erie-hamilton" };
+    if (fit === stock) return shape;
+    const variant = i === 52727 ? "erie-hamilton" : "amory-inman";
+    return { ...fit, facade: [...facade, ...fit.facade], variant };
   }
   if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);

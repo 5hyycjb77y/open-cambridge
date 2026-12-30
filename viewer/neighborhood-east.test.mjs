@@ -77,6 +77,7 @@ test("Illustrated court buildings use independent copies of the surveyed shells"
     [5634, "466-4", 28.019],
     [4132, "684-8", 11.851], [4152, "684-14", 20.28], [4172, "684-25", 15.218],
     [4298, "676-15", 21.3], [3860, "711-32", 9.897],
+    [6609, "374-25", 12.179],
     [1275, "267-30", 12.364],
     [3778, "719-17", 13.13],
     [3870, "710-16", 19.55], [5764, "471-11", 25.36], [4340, "675-13", 14.939],
@@ -144,6 +145,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [4132, sites.get(4132).study.courtView],
     [4152, sites.get(4152).study.courtView], [4172, sites.get(4172).study.courtView],
     [4298, sites.get(4298).study.courtView], [3860, sites.get(3860).study.courtView],
+    [6609, sites.get(6609).study.courtView],
     [1275, sites.get(1275).study.courtView],
     [3778, sites.get(3778).study.courtView],
     [4078, sites.get(4078).study.courtView],
@@ -220,6 +222,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [3841, [52696, 52698, 53166], 0], [6279, [55905, 55906, 55908], 0],
     [993, [56207, 56483], 0], [3049, [45175], 0],
     [3778, [52079, 52686], 0],
+    [6609, [55401, 55403, 55405], 0],
     [4172, [54024], 0],
     [4078, [52126, 52727, 52733], 0], [4089, [51534, 51536], 0],
     [3870, [12108, 53168, 53171, 53172], 0], [5764, [1482], 0], [4340, [3340, 54044], 0],
@@ -255,6 +258,10 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       // Upper and lower parts of the shaded screen on the left. The
       // two neighboring yards approach at nearly perpendicular angles.
       [-24.124, -23.49, 17.952, 36.421, 33.34], [-23.56, 9.473, 35.841, 36.452, 33.283],
+    ] : row === 6609 ? [
+      // Brick chimney, shingled side and the end of the cross gable.
+      [-34.55, -31.99, 11.62, 14.64, 27.29], [-34.06, -33.71, -9.11, 21.07, 19.69],
+      [-33.74, -16.07, -9.46, -9.07, 24.98],
     ] : row === 4172 ? [
       // Glass and trim on the two sides of the corner, in the left front frame.
       [41.92, 50.97, -.181, .268, 25.34], [50.519, 50.973, .255, 19.545, 25.23],
@@ -339,7 +346,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
-      const fitName = { 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
+      const fitName = { 6609: "amory-court", 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
       if (fitName) {
         const { variant, facade, ...retained } = fitted;
         assert.equal(variant, fitName);
@@ -374,7 +381,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
             const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
             // A distant leaf can span an entire porch even with every
             // corner clear. Check the triangles as the cards shrink.
-            if (leafFade && (side || (level === 2 && [3841, 6279, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860].includes(row)))) {
+            if (leafFade && (side || (level === 2 && [3841, 6279, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860, 6609].includes(row)))) {
               const frame = side ?? front;
               const bounds = boxes.map(([l, r, s, t, h, bottom = 0]) =>
                 new Box3(new Vector3(l, s, bottom), new Vector3(r, t, h)));
@@ -404,22 +411,22 @@ test("Close and street-distance branches clear the walls and open decks", () => 
           return false;
         }
         for (const level of [0, 1, 2]) assert.ok(!conflict(fitted, level), "tree " + i + " at level " + level);
-        if (i === 52727) {
-          const hamilton = withPhotos(i);
-          const original = [[-.613204, -.789925, 23.56, 36.8]];
-          assert.deepEqual(hamilton.facade, original);
-          assert.equal(auburnTree(i, point, hamilton, new Map(), true), hamilton);
-          assert.equal(auburnTree(i, point, hamilton, byRow, false), hamilton);
-          assert.ok(conflict(hamilton, 0));
-          const both = auburnTree(i, point, hamilton, byRow, true);
+        if (i === 52727 || i === 55401) {
+          const other = withPhotos(i);
+          const original = i === 52727 ? [[-.613204, -.789925, 23.56, 36.8]] : [[-.88598, .463724, 14.92, 36.8]];
+          assert.deepEqual(other.facade, original);
+          assert.equal(auburnTree(i, point, other, new Map(), true), other);
+          assert.equal(auburnTree(i, point, other, byRow, false), other);
+          assert.ok(conflict(other, 0));
+          const both = auburnTree(i, point, other, byRow, true);
           assert.deepEqual(both.facade, [...original, ...facade]);
-          assert.equal(both.variant, "erie-hamilton");
-          assert.deepEqual(hamilton.facade, original);
+          assert.equal(both.variant, i === 52727 ? "erie-hamilton" : "amory-inman");
+          assert.deepEqual(other.facade, original);
           assert.equal(auburnTree(i, point, both, byRow, true), both);
           for (const level of [0, 1, 2]) assert.ok(!conflict(both, level), "shared tree at level " + level);
           for (const stale of [{ variant: "other" }, { seed: 1 }, { near: [] },
             { facade: [original[0].with(2, 23)] }, { facade: [...original, ...original] }]) {
-            const edited = { ...hamilton, ...stale };
+            const edited = { ...other, ...stale };
             assert.equal(auburnTree(i, point, edited, byRow, true), edited);
           }
         }
@@ -483,6 +490,47 @@ function checkBacking(n, near, faces) {
       assert.ok(support.some(path => inside(x + a * w, y + t * h, path)), n + " unsupported window at " + [x, y]);
   }
 }
+
+test("The Amory court has two independent window bands across a stepped gable", () => {
+  const row = 6609;
+  const { study, display, roof, faces, frames } = sites.get(row);
+  closedShell(display);
+  assert.equal(study.address, undefined);
+  assert.equal(study.keepAutomatic, true);
+  assert.match(exteriorSource(row, study).url, /item\/5618$/);
+  assert.equal(study.courtHeight, 13.54);
+  const close = trace(row), front = frames[0];
+  assert.equal(close.sign.length, 0);
+  assert.equal(close.glass.length, 33);
+  checkBacking(row, close, faces);
+  const measured = close.glass.filter(({ f }) => f.front || f.base > 0);
+  // Sills in feet above the common seat. The two raised walls begin
+  // at different heights and are neither transoms nor roof lights.
+  assert.deepEqual(measured.map(({ f, args: [, y] }) => +(f.base + y).toFixed(3)),
+    [15.368, 15.368, 8.825, 23.615, 23.615, 22.819, 22.819]);
+  for (const [dist, mobile] of [[55, true], [290, false], [355, true]]) {
+    const street = trace(row, dist, mobile);
+    assert.deepEqual(street.glass.map(p => p.args), close.glass.map(p => p.args));
+  }
+  // On both returns the upper plane overhangs the lower one.
+  // Sample above and below the step without hitting the vertical edge.
+  for (const [x, y, expected] of [
+    [-14, 5, 21.11], [-14, 18, 21.33], [-3, 15, 25.35], [-3, 16, 22.05],
+    [20, 23, 24.99], [21, 23, 21.22], [17, 4, 22.67],
+  ]) {
+    const u = -8.4365 - x, d = 21.07035 - y;
+    const a = front.X + front.u * u - front.v * d;
+    const b = front.Y + front.v * u + front.u * d;
+    const z = Math.max(...roof.map(t => roofHeight(a, b, t)));
+    assert.ok(Math.abs(z - expected) < .05, "Amory roof at " + [x, y] + " got " + z);
+  }
+  // No projections down the tight end toward 6693. It keeps its own
+  // roof detail. The picture of the front building belongs to 6588.
+  for (const parts of [close.box, close.glass, close.column]) {
+    assert.ok(!parts.some(({ f }) => f.bearing > 25 && f.bearing < 27 && f.w > 20));
+  }
+  for (const other of [6588, 6537, 6601, 6693]) assert.ok(!sites.has(other));
+});
 
 test("The two building notes lead to separate records on the shared parcels", () => {
   const front = sites.get(5452), rear = sites.get(4405);

@@ -247,7 +247,8 @@ const approaches = new Map([
   [1295, {
     onCourt: streets => streets.drives?.[2975]?.[0]?.join() ===
       "-85293,-3385,-85406,-3376,-85367,-3080,-85276,-3111",
-    street: [-8505.131, -298.901, -8536.126, -339.288, 9.1],
+    // In third person, keep the garage above the visitor at the center of the view.
+    street: [-8505.131, -298.901, -8536.126, -339.288, 16.8, 9.1],
     axis: [.080515, .996753], asphalt: true,
     pavers: [
       [[-8529.4196,-338.4905], [-8526.724,-338.702], [-8526.394,-334.617], [-8527.612,-329.141], [-8528.623,-325.6503]],

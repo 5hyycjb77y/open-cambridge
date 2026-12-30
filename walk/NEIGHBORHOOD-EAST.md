@@ -8,6 +8,27 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## The rear court on Amory Street
+
+[107–109 Amory Street parcel](../walk.html?light=day#F_764068_2960824~row-6609) · 6609 / 374-25 on [110-29](https://gis.cambridgema.gov/blockmaps/Block_110.pdf) · checked December 30, 2026.
+
+Look up from the courtyard at the white pair and the short window below it. In Rooftops, turn toward the brick chimney. The two ridges step up at right angles, each with two windows facing out over a lower slope. A short, shallower plane connects the ridges.
+
+The [Cambridge Historical Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/5618) describes two buildings from 1976 with four homes between them. The [1977 account](https://cdash.cambridgema.gov/s/cdash/item/5620) identifies cedar shingles and a common courtyard. [Point 32267](../data/addresses.csv) and the [street photograph](https://cdash.cambridgema.gov/s/cdash/item/5621) belong to the other building, 6588. The [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show the seven openings on the rear building. Trees obscure the entrance. The drawing assigns no door, porch, unit or separate address. The other 26 panes follow estimated window positions. Colors, flashing, vent profiles and trim are illustrative.
+
+The end facing 6693 stays plain. A possible second stack at that end is too close to the adjoining roof to place reliably. The City shells are 1.392 ft apart. The original automatic trim leaves just 0.139 ft between rendered surfaces at close range. With the new drawing the minimum gaps to the neighboring house are 0.746 ft close up, 0.861 ft with reduced detail and 1.387 ft with the bare neighboring shell. Turning district drawings off restores the automatic treatment. The neighboring roofs, models and paths remain intact. Three yard trees have adjusted reaches on the house side only. One retains an independent limit at 104-A Inman.
+
+### Checks at Amory
+
+For the [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417), reserve one in three staggered three-foot cells before fitting the slopes. Compare each building return at least 1.25 ft inside the footprint with the highest rendered surface after seating. All three versions cover the same 318 reserved returns. Absolute vertical differences are in feet.
+
+| Surface | Median | 95th percentile | Largest |
+| --- | ---: | ---: | ---: |
+| City | 0.67 | 1.34 | 6.95 |
+| Automatic illustration | 0.67 | 1.62 | 6.95 |
+| New illustration | 0.04 | 0.26 | 6.21 |
+
+The largest discrepancy is beside the chimney cap, where a ray can hit the lower roof instead. All returns stay in the comparison. In ten fitting views of the City scene, I compared the marked glass with the closest matching window on the same face. I grouped the upper and lower panes of each old sash and counted missing windows as zero. Mean intersection over union across 21 observations of the seven visible openings rose from 0.049 to 0.745. For the three existing positions on the court wall alone it rose from 0.114 to 0.662. The largest corner difference was 31 pixels at 1,320 × 880. This measures agreement with the images used to place the windows. It provides no independent camera validation.
 ## Rear houses at Allston and Elm
 
 Checked December 30, 2026. On each parcel the assessor photograph centers the house nearer the street. Use the [City address points](../data/addresses.csv), [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) and [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) to distinguish the gables. Compare the illustrated entrance with Geometry at the same link.

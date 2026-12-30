@@ -88,9 +88,9 @@ test("the photo links face the intended building from the mapped street", () => 
   assert.equal(houseStreetView(byRow.get(5565), { ...streets, perimeters: {} }), undefined);
 });
 
-test("the direct views on Putnam and Lincoln keep the low facades in frame in both camera modes", () => {
+test("the direct views on Meadow, Putnam and Lincoln keep the low facades in frame in both camera modes", () => {
   const views = B.map(b => [b[4], houseStreetView(b, streets)]).filter(([, view]) => view?.length > 5);
-  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[1653, 14.35, 7.65], [3767, 17.2, 10]]);
+  assert.deepEqual(views.map(([row, view]) => [row, ...view.slice(4)]), [[1295, 16.8, 9.1], [1653, 14.35, 7.65], [3767, 17.2, 10]]);
   const house = B.find(b => b[4] === 3767);
   const walks = streets.walks.slice();
   walks[51] = [walks[51][0].with(22, 0)];
