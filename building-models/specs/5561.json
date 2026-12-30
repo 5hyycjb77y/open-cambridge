@@ -14,7 +14,7 @@
   "x_axis_deg": 151.21570717917746,
   "z0_navd88_ft": 13.87792500000006
  },
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "sources": {
   "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
   "photos": [
@@ -66,17 +66,25 @@
  },
  "made_with": {
   "kit": {
-   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "commit": "ce88a89e09df642ade3d03448ac90df7145d042e",
    "local_edits": false,
-   "fingerprint": "f97d6a04a29e"
+   "fingerprint": "ad4a144a8b08"
   },
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
    "thinking": "medium",
    "date": "2026-12-28"
-  }
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-30"
+   }
+  ]
  },
  "check": {
   "model": {
@@ -98,13 +106,13 @@
   },
   "walk_is_box": false,
   "first_floor": {
-   "model_sqft": 2554,
+   "model_sqft": 2557,
    "assessor_sqft": null,
    "slice_ft": 11
   },
   "parts_by_source": {
    "laser": 31,
-   "photo": 131,
+   "photo": 95,
    "guess": 171
   }
  },
@@ -115,20 +123,32 @@
  "cameras": {
   "photo-0": {
    "cam": [
-    0.9888129561438761,
-    -0.9213064424337837,
-    1.3017249629478944,
-    -73.05862172776214,
-    -1.2508868252648613,
-    3.4768681151338945,
-    1463.1975332249808
+    1.030247567661318,
+    -0.9241469879803803,
+    1.2639915169866205,
+    -76.20558712735442,
+    -3.021806812687573,
+    4.169890665374124,
+    1555.9989479504634,
+    -0.10146615963055756
    ],
    "size": [
     1600,
     1200
    ],
-   "median_px": 5.037575812796544,
-   "renamed": {}
+   "median_px": 7.472128606245156,
+   "renamed": {},
+   "align": {
+    "refined": true,
+    "outline_before": 0.617,
+    "outline_after": 0.68,
+    "wire_before": 0.58,
+    "wire_after": 0.602,
+    "matched_edges": 715,
+    "edge_median_px": 3.59,
+    "mark_median_before": 5.04,
+    "mark_median_after": 7.47
+   }
   }
  },
  "spec": {
@@ -136,7 +156,8 @@
   "notes": [
    "Match: the photo shows a three-story flat-roofed front with a three-sided bay at each end and a pedimented porch in the middle. The City outline has the same two bays, and the laser has the same gabled porch roof with its peak at 18 ft. Nine corners of the roof and pediment set the camera.",
    "The walls stand about 1.3 ft inside the City outline at the front because the outline follows the cornice. The bay corners read from the photo stay in the same place to about 0.7 ft at all three floors.",
-   "Windows on the angled bay faces are entered in feet, from their pixel corners placed on each face."
+   "Windows on the angled bay faces are entered in feet, from their pixel corners placed on each face.",
+   "Each slanted face has three individually placed photo windows. The projection names keep the kit from repeating front windows over those twelve."
   ],
   "unresolved": [
    "The sides and back are not visible. Their windows, colors and foundation are guesses carried around from the front.",
@@ -281,7 +302,7 @@
    },
    {
     "type": "mass",
-    "name": "bay L",
+    "name": "left projection",
     "area": [
      [
       -27,
@@ -317,7 +338,7 @@
    },
    {
     "type": "mass",
-    "name": "bay R",
+    "name": "right projection",
     "area": [
      [
       -27,
@@ -1164,7 +1185,7 @@
     "door": []
    },
    {
-    "on": "front bay L",
+    "on": "front left projection",
     "px": [
      [
       360,
@@ -1188,7 +1209,7 @@
     "door": []
    },
    {
-    "on": "front bay R",
+    "on": "front right projection",
     "px": [
      [
       1298,
@@ -1222,7 +1243,7 @@
     "color": "#7c5449"
    },
    {
-    "on": "bay L",
+    "on": "left projection",
     "z": [
      -5,
      3.8
@@ -1230,7 +1251,7 @@
     "color": "#7c5449"
    },
    {
-    "on": "bay R",
+    "on": "right projection",
     "z": [
      -5,
      3.8
@@ -1254,7 +1275,7 @@
     "color": "#7f8766"
    },
    {
-    "on": "bay L",
+    "on": "left projection",
     "z": [
      4.1,
      13.6
@@ -1262,7 +1283,7 @@
     "color": "#7f8766"
    },
    {
-    "on": "bay R",
+    "on": "right projection",
     "z": [
      4.1,
      13.6
@@ -1286,7 +1307,7 @@
     "color": "#66725b"
    },
    {
-    "on": "bay L",
+    "on": "left projection",
     "z": [
      33.4,
      35.2
@@ -1294,7 +1315,7 @@
     "color": "#66725b"
    },
    {
-    "on": "bay R",
+    "on": "right projection",
     "z": [
      33.4,
      35.2
@@ -1310,7 +1331,7 @@
     "color": "#d9d3c4"
    },
    {
-    "on": "bay L",
+    "on": "left projection",
     "z": [
      32.9,
      33.4
@@ -1318,7 +1339,7 @@
     "color": "#d9d3c4"
    },
    {
-    "on": "bay R",
+    "on": "right projection",
     "z": [
      32.9,
      33.4
@@ -1327,10 +1348,10 @@
    }
   ],
   "blank": [
-   "left bay L",
-   "right bay L",
-   "left bay R",
-   "right bay R",
+   "left left projection",
+   "right left projection",
+   "left right projection",
+   "right right projection",
    "front rear raised block",
    "left rear raised block",
    "right rear raised block",
