@@ -244,9 +244,33 @@ class Building:
     def window(s, p, box_=None, tag=""):
         u0, u1, z0, z1 = box_ or p.get("box") or s.boxes[p["name"]]
         W, A, n, src = p["wall"], p["at"], p["name"] + tag, p["from"]
-        def on(*a):
-            m = s.on(W, A, *a)
+
+        def place(m):
             return m.rotate([0, 0, p["turn"][2]]).translate([*p["turn"][:2], 0]) if "turn" in p else m
+
+        def on(*a):
+            return place(s.on(W, A, *a))
+
+        if p.get("style") == "round":
+            # The marked box circumscribes the outside of the casing. Cut the
+            # actual curved aperture, including on a turned gable wall.
+            axis, sign = SIDE[W]
+            u, z = (u0 + u1) / 2, (z0 + z1) / 2
+            ru, rz = (u1 - u0) / 2, (z1 - z0) / 2
+            if min(ru, rz) <= .52:
+                raise ValueError(f"{n} is too small for a round casing and frame")
+
+            def disc(inset, near, far):
+                t = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+                rim = np.c_[u + (ru - inset) * np.cos(t), z + (rz - inset) * np.sin(t)]
+                return place(hull([np.insert(q, axis, A + sign * d) for d in (near, far) for q in rim]))
+
+            hole = disc(.36, -.35, .6)
+            s.holes.append((W, hole))
+            s.add(n + " casing", "trim", src, disc(0, -.02, .14) - hole)
+            s.add(n + " frame", "frame", src, disc(.36, -.33, -.1) - disc(.52, -.38, 0))
+            s.add(n + " glass", "glass", src, disc(.36, -.37, -.24))
+            return
 
         panes = p.get("panes", 1)
         w = np.array(panes if np.ndim(panes) else [1.0] * panes, float)

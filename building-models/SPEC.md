@@ -75,6 +75,10 @@ Window options: `panes` (a count, or relative widths such as `[1, 1.6, 1]`), `po
 
 Mark `px` around the opening, or around the outside of the trim for `casing`. It works only on a wall the camera faces, and `at` must be right.
 
+For a single round or oval light use `"style": "round"`. Mark the enclosing box around the outside of the casing on the wall. Each dimension must exceed 1.04 ft to leave room for the casing and frame.
+
+For an oblique window wall, `"turn": [x, y, degrees]` rotates the window counterclockwise about the building origin, then translates it in feet. Add `"measure_turn": true` when reading `px` directly on that plane. Give `wall` and `at` in its local axes. For example, `"wall": "front", "at": 0, "turn": [10, 5, 30], "measure_turn": true` reads a window on the plane through (10, 5) whose outward normal is the front normal rotated 30 degrees. A plain `turn` still moves the window after measuring it on the original wall.
+
 ## Porches and trim
 
 | type | fields |
