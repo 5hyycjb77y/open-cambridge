@@ -77,12 +77,16 @@ import { carhouse } from "./carhouse.mjs";
 import { oakYard } from "./oak-yard.mjs";
 import { towerA } from "./tower-a.mjs";
 import { prisonPoint } from "./prison-point.mjs";
+import { westCambridge } from "./west-cambridge.mjs";
+import { harvardLoo, centralLoo } from "./square-restrooms.mjs";
 
 const schedule = {
   755: norfolkTrailer,
   875: jefferson,
+  1037: harvardLoo,
   2448: concordYard,
   2568: waldenYard,
+  2844: westCambridge,
   3175: carhouse,
   3232: edmunds,
   3438: plaza,
@@ -154,6 +158,7 @@ const schedule = {
   17004: waterhouse,
   17074: gately,
   17483: windsor,
+  18011: centralLoo,
   18016: school,
 };
 

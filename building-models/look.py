@@ -17,6 +17,10 @@ from shapely.geometry import Polygon
 def raster(P, colors, cam=None, view=None, size=(1600, 1200), light=(-0.5, 0.45, 0.8), depth=False):
     """P: parts [(name, material, source, vertices, faces)]. cam: solved photo camera. view: (eye, target, zoom).
     With depth, also returns for each pixel its distance, the number of the part it shows, and which way that surface faces."""
+    if cam and len(cam["cam"]) > 7 and float(cam["cam"][7]) != 0.0:
+        from render import raster as fast_raster
+
+        return fast_raster(P, colors, cam, view, size, light, depth)
     W, H = size
     Zb = np.full((H, W), np.inf)
     part, face = np.full((H, W), -1), np.zeros((H, W, 3))

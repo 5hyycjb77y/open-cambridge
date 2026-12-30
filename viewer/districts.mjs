@@ -286,8 +286,9 @@ export function returnBands(f, bands) {
 }
 
 // Use the same height for shadows and distant silhouettes as at the curb.
-export function districtHeight(b, active) {
+export function districtHeight(b, active, plain = false) {
   const study = districtStudy(b);
+  if (plain && study?.keepSummerRoof) return illustrationHeight(b);
   if ((study?.dependsOn || study?.activeHeightOnly) && !active?.has(b[4])) return illustrationHeight(b);
   if (study?.supported) return study.sourcePeak;
   return study?.peak ?? study?.height ?? illustrationHeight(b);

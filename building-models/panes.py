@@ -15,7 +15,7 @@ from pathlib import Path
 import cv2, numpy as np
 from look import raster
 from shorthand import SIDE, expand
-from solve import WALL, project
+from solve import WALL, project, wall_camera
 
 PX = 44  # pixels per foot in the straightened pictures
 
@@ -25,7 +25,7 @@ def corners(p, box, cam):
     axis, run = WALL[p["wall"]]
     X = np.zeros((4, 3))
     X[:, axis], X[:, run], X[:, 2] = p["at"], [box[0], box[1], box[1], box[0]], [box[3], box[3], box[2], box[2]]
-    uv = project(cam["cam"], X, cam["size"])[0]
+    uv = project(wall_camera(cam["cam"], p), X, cam["size"])[0]
     return uv if uv[0, 0] < uv[1, 0] else uv[[1, 0, 3, 2]]
 
 
@@ -49,10 +49,12 @@ def outlines(d, spec, facts, sol):
     for name, cam in sol["cameras"].items():
         im = cv2.imread(str(d / f"{name}.png"))
         for p in expand(spec, facts, sol["boxes"]):
-            if p["type"] not in ("window", "door", "fill") or p.get("hidden") or "turn" in p or p.get("px", [name])[0] != name:
+            if p["type"] not in ("window", "door", "fill") or p.get("hidden") or p.get("px", [name])[0] != name:
+                continue
+            if "turn" in p and not p.get("measure_turn"):
                 continue
             axis, _ = WALL[p["wall"]]
-            if (cam["cam"][3 + axis] - p["at"]) * SIDE[p["wall"]][1] < 1:  # the camera is behind this wall
+            if (wall_camera(cam["cam"], p)[3 + axis] - p["at"]) * SIDE[p["wall"]][1] < 1:
                 continue
             many = [[c - p["width"] / 2, c + p["width"] / 2, *p["z"]] for c in p["centers"]] if p["type"] == "fill" else [p.get("box") or sol["boxes"].get(p["name"])]
             for b in many:

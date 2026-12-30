@@ -171,3 +171,15 @@ test("scenery stays put, and a bike stops the player without becoming a wreck", 
     assert.equal(car.damage.front > 0, !bike);
   }
 });
+
+test("a car that drives on by itself keeps a steady pace, and a slider turns it by degrees", () => {
+  const run = (input) => {
+    const car = takeWheel({ x: 0, y: 0, heading: 0 }, 0, 15);
+    for (let i = 0; i < 480; i++) drive(car, { gas: true, pace: 36, ...input }, 1 / 60, () => ({ over: 0 }));
+    return car;
+  };
+  const straight = run({}), slight = run({ steer: 0.2 }), full = run({ steer: 1 });
+  assert.ok(Math.abs(straight.speed - 36) < 1);
+  assert.equal(straight.heading, 0);
+  assert.ok(slight.heading > 0.05 && slight.heading < full.heading);
+});

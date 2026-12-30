@@ -1,5 +1,6 @@
 // Display-only models. Never add an estimate to the survey or home cache.
-// Table fields: BldgID, source TOP_GL, display peak, form, slope votes / 9.
+// Table fields: BldgID, source TOP_GL, display peak, form, slope votes / 9,
+// optionally [ordinary peak, form] when the district drawing is absent.
 import earcut from "earcut";
 import { houseLook } from "./house-models.mjs";
 import estimates from "./summer-roofs.json" with { type: "json" };
@@ -12,13 +13,14 @@ function profile(b) {
   if (p && b[2] === "BLDG" && !b[6] && !houseLook(b) && b[0] === p[0] && b[1] === p[1]) return p;
 }
 
-export function fittedPeak(b) {
-  return profile(b)?.[2];
+export function fittedPeak(b, withoutStudy = false) {
+  const p = profile(b);
+  return withoutStudy && p?.[5] ? p[5][0] : p?.[2];
 }
 
-export function needsFittedRoof(b) {
+export function needsFittedRoof(b, withoutStudy = false) {
   const p = profile(b);
-  return !!p && p[3] !== "study";
+  return !!p && (p[3] !== "study" || (withoutStudy && !!p[5]));
 }
 
 // Lower the deck behind a coping. The original footprint, walls and peak
@@ -134,7 +136,8 @@ function lowRoof(b,h) {
 export function cityFallback(b, design) {
   const p = profile(b);
   if (!p) return null;
-  const [, , peak, form] = p;
+  const ordinary = !design && p[5];
+  const peak = ordinary ? ordinary[0] : p[2], form = ordinary ? ordinary[1] : p[3];
   if (form === "study") return design?.fittedFallback?.(b) ?? kendallTiers(b) ?? fallback(b,peak);
   if (form !== "flat") {
     const roof=pitchedHouse(b,peak,form);

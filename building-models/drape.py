@@ -36,10 +36,15 @@ def drape(K, photo, cam, seen, view, size):
     z = np.where(hit, deep, 1)
     P = np.stack([(X - W / 2) / f * z, (Y - H / 2) / f * z, z], -1) @ R + o
     Rc, oc, fc = frame(cam)
+    k1 = float(cam["cam"][7]) if len(cam["cam"]) > 7 else 0.0
     q = (P - oc) @ Rc.T
     d = np.where(q[..., 2] > 0.5, q[..., 2], 1e9)
+    xn, yn = q[..., 0] / d, q[..., 1] / d
+    if k1 != 0.0:
+        s = 1.0 + k1 * np.minimum(xn * xn + yn * yn, 2.2)
+        xn, yn = xn * s, yn * s
     w, h = cam["size"]
-    u, v = (w / 2 + fc * q[..., 0] / d).astype("f4"), (h / 2 + fc * q[..., 1] / d).astype("f4")
+    u, v = (w / 2 + fc * xn).astype("f4"), (h / 2 + fc * yn).astype("f4")
     near = cv2.remap(seen.astype("f4"), u, v, cv2.INTER_NEAREST, borderValue=0)
     ok = hit & (u > 0) & (u < w - 1) & (v > 0) & (v < h - 1) & (d < near + 0.35 + 0.004 * d)
     k = photo.shape[1] / w

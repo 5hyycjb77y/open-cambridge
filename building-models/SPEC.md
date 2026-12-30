@@ -37,6 +37,8 @@ Every part needs `type`, a unique `name`, and `from`: `laser`, `photo`, `record`
 
 `material` is a color name: `brick stone concrete wood trim slate asphalt metal panel glass frame door deck roof wall`.
 
+In `colors`, a key `"MATERIAL on NAME"` (with `*` wildcards; later keys win) tints that material on matching parts only, for example `"door on front A door 2": "#1d1e20"`. Walls, roofs and glass keep their own rules (`paint` for walls, separate `material` for roofs) so Walk can still group them by finish.
+
 `area` is `[x0, x1, y0, y1]` or a list of `[x, y]` corners.
 
 `top` is a height, or one of these. Each may add `"cap": 41.3` to cut the ridge flat.
@@ -69,11 +71,15 @@ Top level `paint` colors a stretch of a mass between two heights: `[{"on": "A", 
 | `window` | `wall`, `at`, and `px` `["photo-0", u0, v0, u1, v1]` (top left, bottom right) or `box` `[from, to, bottom, top]` in feet |
 | `windows` | the same window repeated: `wall`, `at`, `centers`, `width`, `z` |
 | `fill` | like `windows`, always marked as a guess. For walls no photo shows |
-| `door` | `wall`, `at`, `px` or `box`. Optional `glass_from` (0 to 1), `trim` |
+| `door` | `wall`, `at`, `px` or `box`. Optional `glass_from` (0 to 1), `trim`, `turn` `[x, y, deg]` (angled walls) |
 
 Window options: `panes` (a count, or relative widths such as `[1, 1.6, 1]`), `post` (width between panes), `style` (`hung` or `casement`), `grid` `[across, up]`, `both` (grid in both sashes), `trim` (`casing`, `sill`, `stone`, `keystone`, `none`), `lintel` (height, with `stone`).
 
 Mark `px` around the opening, or around the outside of the trim for `casing`. It works only on a wall the camera faces, and `at` must be right.
+
+For a single round or oval light use `"style": "round"`. Mark the enclosing box around the outside of the casing on the wall. Each dimension must exceed 1.04 ft to leave room for the casing and frame.
+
+For an oblique window wall, `"turn": [x, y, degrees]` rotates the window counterclockwise about the building origin, then translates it in feet. Add `"measure_turn": true` when reading `px` directly on that plane. Give `wall` and `at` in its local axes. For example, `"wall": "front", "at": 0, "turn": [10, 5, 30], "measure_turn": true` reads a window on the plane through (10, 5) whose outward normal is the front normal rotated 30 degrees. A plain `turn` still moves the window after measuring it on the original wall.
 
 ## Porches and trim
 
@@ -85,6 +91,7 @@ Mark `px` around the opening, or around the outside of the trim for `casing`. It
 | `lattice` | `line` `[[x, y], [x, y]]`, `z` |
 | `brackets` | `wall`, `at`, `span`, `every`, `out`, `width`, `z` |
 | `pergola` | `area`, `z`, `posts` `[along x, along y]` |
+| `fence` | `style` (`picket`, `iron`, `chain`, `board`, `wall`), `line` `[[x, y], ...]`, and either `h` (feet above ground) or `z` `[from, to]`. Optional `material`, `post`, `gap`, `wide`, `thick`, and `cap` `{"h", "out", "material"}` for `wall` |
 
 ## Short forms
 
