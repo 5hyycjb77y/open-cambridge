@@ -1351,6 +1351,93 @@ class Kit(unittest.TestCase):
             x = foot[:, 0].min()
             self.assertLess(foot[:, 2].min(), 1.49 + (x + 36.5) * 3.59 / 6.94)
 
+    def test_dana_double_flight_follows_the_crossfall_below_a_level_porch(self):
+        import walk_details as w
+
+        key = (6654, "399-7", "6ccc1e35d711")
+        for name, count, survey, grade in (
+            ("front steps", 4, .7984, [.5284, 1.0684]),
+            ("left porch steps", 5, .8069, [1.216, 1.216]),
+            ("right porch steps", 5, .0826, [-.424, -.424]),
+        ):
+            z = np.repeat(np.linspace(3.3, survey, count+1), 2)
+            v = np.column_stack((np.arange(len(z)), np.tile([-9.8, 8.2], count+1), z))
+            original = v.copy()
+            out, _ = w.secondary_flight(key, name, v, None)
+            np.testing.assert_array_equal(v, original)
+            np.testing.assert_array_equal(out[:, :2], v[:, :2])
+            np.testing.assert_allclose(out[:, 2].reshape(-1, 2), np.linspace([3.3, 3.3], grade, count+1))
+            self.assertIs(w.secondary_flight((*key[:2], "stale"), name, v, None)[0], v)
+        posts = np.array([[-47, -9.6, .6], [-47, -9.6, 4.7]])
+        np.testing.assert_allclose(w.secondary_flight(key, "step posts 3", posts, None)[0][:, 2], [.35, 4.7])
+        self.assertIs(w.secondary_flight(key, "step posts 1", posts, None)[0], posts)
+
+    def test_lower_tread_and_rail_ends_on_pleasant(self):
+        import walk_details as w
+
+        key = (4863, "604-1", "901b9552c321")
+        tread, *rails = [piece.bounding_box() for _, piece in w.entrance_edges(key)]
+        np.testing.assert_allclose(tread, [-25.57, -5.3, -.55, -24.64, 1.9, .6])
+        self.assertEqual(len(rails), 4)
+        for post, bar in zip(rails[::2], rails[1::2]):
+            self.assertLess(post[2], tread[5])
+            self.assertGreater(post[5], bar[2])
+            self.assertGreater(bar[3], -24.2)
+            self.assertTrue(tread[1] < post[1] < post[4] < tread[4])
+        self.assertEqual(list(w.entrance_edges((*key[:2], "stale"))), [])
+
+    def test_thorndike_recess_is_open_from_sill_to_head(self):
+        import walk_details as w
+
+        key = (5740, "458-33", "e3ffc321ee7b")
+        for name, face, base, top in (
+            ("A", -20, -4.38, 28),
+            ("arched gable", -21.3, .9, 30),
+            ("arched gable on 5", -21.3, -4.38, .9),
+        ):
+            panel = build.box(face, -15, -5.2, 5.2, base, top).to_mesh()
+            v, f = panel.vert_properties, panel.tri_verts
+            new_v, new_f = w.thorndike_entry(key, name, v, f)
+            solid = build.Manifold(build.Mesh(vert_properties=new_v, tri_verts=new_f))
+            self.assertGreater(solid.volume(), 0)
+            self.assertAlmostEqual((solid ^ build.box(-22, -17.54, -4, 1.4, 0, 7.9)).volume(), 0)
+            self.assertIs(w.thorndike_entry((*key[:2], "old"), name, v, f)[0], v)
+        door = np.array([[-21.1, -3.78, .68], [-20.88, .46, 6.69]])
+        for name in ("entry", "entry glass"):
+            moved, _ = w.thorndike_entry(key, name, door, None)
+            np.testing.assert_allclose(moved, [[-17.8, -3.42, 1.82], [-17.58, .82, 7.83]])
+        self.assertIs(w.thorndike_entry(key, "entry post right", door, None)[0], door)
+        nosings = [edge.bounding_box()[5] for color, edge in w.entrance_edges(key) if color == "#c4c0b4"]
+        np.testing.assert_allclose(nosings, [1.212, 1.812])
+        self.assertEqual(list(w.entrance_edges((5740, "other", key[2]))), [])
+
+    def test_thorndike_recess_keeps_a_continuous_soffit_above_the_mansard_light(self):
+        import walk_details as w
+
+        key = (5740, "458-33", "e3ffc321ee7b")
+        for i in range(3):
+            self.assertFalse(w.porch_profiles(*key[:i], None, *key[i+1:]))
+        arch = w.porch_profiles(*key)["arch band"]
+        v = arch.vert_properties
+        np.testing.assert_allclose(v.min(0), [-22.6, -5.2, 23])
+        np.testing.assert_allclose(v.max(0), [-21.2, 5.2, 29.77])
+        soffit = np.unique(v[(v[:, 1]**2 + (v[:, 2]-24.5)**2 < 4.21**2) & (v[:, 2] >= 24.5), 1:], axis=0)
+        self.assertEqual(len(soffit), 33)
+        np.testing.assert_allclose(soffit[:, 0]**2 + (soffit[:, 1]-24.5)**2, 4.2**2, atol=.00002)
+
+    def test_thorndike_recess_neighbor_has_a_curved_sash_with_the_original_jambs(self):
+        import walk_details as w
+
+        v, f = w.thorndike_sash("attic frame", None, None)
+        np.testing.assert_allclose(v.min(0), [-33.3, -2.82, 24.97])
+        np.testing.assert_allclose(v.max(0), [-33.07, -.27, 30.21])
+        self.assertTrue(np.allclose(v[v[:, 2] > 30.205, 1], -1.545))
+        glass = np.array([[-33.16, -2.82, 24.97], [-33.03, -.27, 29.32]])
+        new, _ = w.thorndike_sash("attic glass", glass, None)
+        np.testing.assert_allclose(new-glass, [[0, 0, 0], [0, 0, .89]])
+        self.assertIs(w.thorndike_sash("front glass", glass, None)[0], glass)
+        self.assertEqual(glass[1, 2], 29.32)
+
     def test_kenwood_and_pleasant_keep_their_street_flights(self):
         from walk_details import secondary_flight
 
