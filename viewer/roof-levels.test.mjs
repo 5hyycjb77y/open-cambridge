@@ -6,6 +6,7 @@ import { Group } from "three";
 import { skylineSteps } from "./avenue.mjs";
 import { finishNow } from "./slices.mjs";
 import { farCitySteps } from "./far-city.mjs";
+import { aerialRoof } from "./aerial-roof.mjs";
 import { roofLevels } from "./roof-levels.mjs";
 import { distantHeight } from "./walk-heights.mjs";
 import { houseLook } from "./house-models.mjs";
@@ -107,4 +108,28 @@ test("both skyline passes agree across a tile handoff and prefer loaded geometry
   const loaded = finishNow(skylineSteps({ ...street, modelFor }));
   assert.deepEqual(heights(loaded), [1]);
   assert.equal(finishNow(skylineSteps({ ...street, near: [b] })), undefined);
+});
+
+test("a sampled finish colors every stepped deck without recoloring the vertical returns", () => {
+  const b = structuredClone(rows.get(14626));
+  b.box = [7300, -4100, 7600, -3600];
+  const swatch = aerialRoof(b);
+  assert.ok(swatch && roofLevels(b, height(b)));
+  const render = roofColorOf => finishNow(farCitySteps({
+    group: new Group(), from: [6900, -3800], buildings: [b], heightOf: height,
+    colorOf: () => 0x887766, terrain: { elevationAt: () => 0 },
+    roofProfileFor: roofLevels, roofColorOf,
+  })).tiles[0].meshes[0].geometry.attributes;
+  const base = render(), sampled = render(aerialRoof), decks = new Set();
+  for (const key of ["position", "normal", "row", "uv"]) assert.deepEqual(sampled[key].array, base[key].array);
+  for (let i = 0; i < sampled.color.count; i++) {
+    if (sampled.normal.getY(i) > .99) {
+      decks.add(sampled.position.getY(i));
+      for (const [get, channel] of [["getX", "r"], ["getY", "g"], ["getZ", "b"]])
+        assert.ok(Math.abs(sampled.color[get](i) - swatch[channel]) < .003);
+    } else {
+      assert.deepEqual(sampled.color.array.slice(4*i, 4*i+4), base.color.array.slice(4*i, 4*i+4));
+    }
+  }
+  assert.equal(decks.size, profiles[b[4]][4].length + 1);
 });

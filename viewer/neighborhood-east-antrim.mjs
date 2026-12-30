@@ -24,7 +24,9 @@ export const antrim = {
     sourceParcels: "[[2578,100]]", sourceHeight: 30.7, sourcePeak: null, sourceDate: null, ring,
     height: peak, keepSummerRoof: true, requiresTerrain: true, fittedFallback: gable,
     frontWidth: length, minW: 1.8, minH: 3, upper: true, section: true, groundSection: "piers",
-    roof: slate, address: "14 Antrim Street", courtView: [2413, -2676, 2384, -2677],
+    // Stand on the south side of the drive so the third-person camera
+    // looks under the branches toward the door and not into the canopy.
+    roof: slate, address: "14 Antrim Street", courtView: [2401, -2693, 2380, -2680],
     exteriorSource: {
       label: "City of Cambridge · 2023 and 2024 courtyard views",
       url: "https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035",
