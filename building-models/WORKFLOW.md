@@ -35,7 +35,7 @@ This builds the model and prints the gate's verdict. The two flags are saved wit
 View `DIR/drape.png`, `DIR/compare.png` and `DIR/views.png`. Fix `readings.json` and apply again, in this order:
 
 1. The photo painted on the model, in `drape.png`. Siding should end where walls end. Sky, a neighbor or part of the front painted on a side wall means the camera or that wall is off, even if the edges in `compare.png` look right. The front of the house spilling onto the ground means the height is off: mark a corner at ground level, as `[x, y, X, Y, Z]`. Ignore trees and cars.
-2. Red edges that miss real edges. Everything wrong means a wrong corner name. One thing wrong means its position.
+2. Red edges that miss real edges. Everything wrong means a wrong corner name, and so does a camera far from 4 to 7 ft above the ground, which `review.py` prints (set `eye_ft` if it was a drone or an upper window). If the marks are right and the automatic adjustment still made the overlay worse, set `"align": false`. One thing wrong means its position.
 3. The roof. Compare it with the laser score. Do not remove a dormer or chimney the laser measured because the photo does not show it.
 4. Porches and bays modeled as solid blocks, or missing.
 5. Openings. `DIR/openings.png` outlines measured openings in green and guessed windows in red on the photo. A red box on a wall you can see is a mistake: list the real window, or add the wall to `blank`. Then missing or extra windows and doors. A window marked BURIED in `DIR/windows.png` is behind another wall.

@@ -16,9 +16,13 @@ By default, solving also applies:
 
 Set ALIGN_MODE=baseline to disable all four stages and run the plain pinhole solver. Other modes:
 all (default), k1_ground, ground_only, edge_only, cam_only, snap_only.
+
+A spec can also overrule these stages, and the choice is saved with the building: "align": false on a photo keeps
+the camera its marks give, and "snap": false on a window or door keeps the box as it was marked. "eye_ft": [60, 100]
+on a photo says how far above the ground the camera was, for one taken from a drone or an upper window.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import itertools
 import json
@@ -36,10 +40,13 @@ from shorthand import SHAPED_WINDOWS, SIDE, expand, face, shape, spot, surface, 
 
 HERE = Path(__file__).resolve().parent
 WALL = {"front": (0, 1), "back": (0, 1), "left": (1, 0), "right": (1, 0)}  # fixed axis, running axis
-ALIGN_VERSION = "v3.0"
+ALIGN_VERSION = "v3.1"
 # Wide-angle street cameras show barrel distortion (k1 <= 0) and at most tiny pincushion;
 # [-0.12, 0.02] keeps g(r) = r * (1 + k1 * r^2) strictly monotonic across 1600x1200 frames (f >= 900).
 K1_BOUNDS = (-0.12, 0.02)
+# Height of the camera above the ground beneath it, in feet. A person holds one at 4 to 7. The rest allows for
+# a sloping street, a raised arm and the error of a fit from a few corners.
+EYE = (1.0, 12.0)
 
 
 @dataclass
@@ -206,7 +213,39 @@ def street_ground_z(d, facts, survey):
     return g_survey
 
 
-def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 110), effort=200, use_k1=None):
+def ground_returns(d):
+    """Class-2 lidar points, for eye_ground."""
+    f = Path(d) / "points.npy"
+    if not f.exists():
+        return np.empty((0, 3))
+    P = np.load(f)
+    return P[P[:, 3] == 2][:, :3]
+
+
+def eye_ground(G, cam, fallback):
+    """Ground height under the camera, or the fallback when no returns lie within 15 ft."""
+    near = G[np.hypot(G[:, 0] - cam[3], G[:, 1] - cam[4]) < 15]
+    return float(np.median(near[:, 2])) if len(near) >= 10 else float(fallback)
+
+
+def eye_miss(height, eye=None):
+    """Feet by which a camera's height falls outside the photo's own range, or EYE."""
+    lo, hi = eye or EYE
+    return max(0.0, lo - height, height - hi)
+
+
+def eye_range(name, ph):
+    """The photo's "eye_ft": [lowest, highest], or None when it was taken from the street."""
+    eye = ph.get("eye_ft")
+    if eye is None:
+        return None
+    ok = isinstance(eye, (list, tuple)) and len(eye) == 2 and all(type(v) in (int, float) and np.isfinite(v) for v in eye)
+    if not ok or eye[0] >= eye[1]:
+        sys.exit(f'{name}: eye_ft must be [lowest, highest] in feet above the ground, such as [60, 100]')
+    return [float(v) for v in eye]
+
+
+def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 110), effort=200, use_k1=None, eye=None):
     """Fit camera pose (and optional regularized k1) from 2D-3D marks and vertical wall edges."""
     if use_k1 is None:
         use_k1 = _ACTIVE_CONFIG.radial_k1
@@ -214,6 +253,9 @@ def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 
     uv, X = M[:, :2], M[:, 2:5]
     mid = X.mean(0)
     f0 = focal or size[0] * 0.75
+    # Without a range, only a camera under the street or far above it is penalized.
+    lowest, highest = (ground - 1.5, ground + 25.0) if eye is None else (ground + eye[0], ground + eye[1])
+    start = ground + (5.5 if eye is None else sum(eye) / 2)
     solve_k1 = bool(use_k1 and (2 * len(marks) + len(edges)) >= 10)
 
     def to_cam(p):
@@ -236,8 +278,8 @@ def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 
         penalties = [
             100 * np.minimum(z - 3, 0),
             p[6] / (0.02 if focal else 0.25),
-            max(0.0, ground - 1.5 - p[5]) * 5.0,
-            max(0.0, p[5] - ground - 25.0),
+            max(0.0, lowest - p[5]) * 5.0,
+            max(0.0, p[5] - highest) * (1.0 if eye is None else 5.0),
         ]
         if solve_k1:
             penalties.append(p[7] / 0.09)
@@ -249,7 +291,7 @@ def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 
     for az in np.radians(np.array(turns, float)):
         for dist in far:
             C = mid + [dist * np.cos(az), dist * np.sin(az), 0]
-            C[2] = ground + 5.5
+            C[2] = start
             z_dir = mid - C
             z_dir /= np.linalg.norm(z_dir)
             x_dir = np.cross(z_dir, [0, 0, 1])
@@ -296,7 +338,7 @@ def camera(marks, edges, focal, size, ground, turns=range(0, 360, 30), far=(50, 
     return cam, res(best.x, True), float(best.cost)
 
 
-def rename(spec, ph, focal, size, ground):
+def rename(spec, ph, focal, size, ground, eye=None):
     """A corner given the wrong wing's name is the usual mistake. Try the others of its kind; keep a much better fit only."""
     C = spec["corners"]
 
@@ -335,7 +377,7 @@ def rename(spec, ph, focal, size, ground):
             continue
         if (at := place(names)) is None:
             continue
-        _, _, cost = camera(*at, focal, size, ground, (150, 180, 210), (60,), 40, use_k1=False)
+        _, _, cost = camera(*at, focal, size, ground, (150, 180, 210), (60,), 40, use_k1=False, eye=eye)
         tries.append((cost + 1.5 * sum(a != b for a, b in names.items()), names))
     tries.sort(key=lambda t: t[0])
     return tries[0][1] if tries else {n: n for n in given}
@@ -539,7 +581,7 @@ def _wireframe_edge_rank(pts_3d, tang_3d, weights, G_fine, size, cam):
     return float(np.average(r, weights=weights[ok]))
 
 
-def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts, sharp_segs, use_k1=True):
+def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts, sharp_segs, use_k1=True, ground_pts=None, eye=None):
     """Coarse-to-fine 3D wireframe edge alignment at full photo resolution with non-regression gate."""
     if not shell_parts or not sharp_segs:
         return cam0, {"refined": False, "reason": "no_shell"}
@@ -556,6 +598,15 @@ def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts
         q, _ = project(c, X_m, size)
         return float(np.median(np.hypot(*(q - uv_m).T)))
 
+    def height_miss(c):
+        return eye_miss(c[5] - (ground if ground_pts is None else eye_ground(ground_pts, c, ground)), eye)
+
+    height0 = height_miss(cam0)
+    under = ground if ground_pts is None else eye_ground(ground_pts, cam0, ground)
+    # Search at plausible heights, but do not drag a camera that starts outside them.
+    reach = eye or EYE
+    lowest, highest = min(under + reach[0], cam0[5]), max(under + reach[1], cam0[5])
+    held = eye or (4.0, 7.0)  # where a person holds a camera
     outline0 = _shell_outline_score(shell_parts, G_fine, size, cam0)
     sampled, _ = _sample_visible_edges(shell_parts, sharp_segs, cam0, size, ground)
     if sampled is None or len(sampled[0]) < 25:
@@ -591,12 +642,14 @@ def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts
         max_rot_deg = 6.5
 
     def combined_obj(out_s, wire_s, med_s):
-        return 0.70 * out_s + 0.30 * wire_s - 0.004 * max(0.0, (med_s - med0) / k_scale)
+        # The further the marks move, the more the outline has to gain. Rough marks can move far and be right.
+        moved = max(0.0, (med_s - med0) / k_scale)
+        return 0.70 * out_s + 0.30 * wire_s - 0.004 * moved - 0.006 * max(0.0, moved - 4.5)
 
     best_cam = cam0.copy()
     init_obj = combined_obj(outline0, wire0, med0)
     best_obj, best_outline, best_wire = init_obj, outline0, wire0
-    matched_count, edge_med_px = 0, None
+    matched_count, edge_med_px, bad_height = 0, None, False
 
     for it, (sig, rad, sig_p, step, mark_sig) in enumerate(schedule):
         if (not tight_init) and it == 1:
@@ -703,8 +756,9 @@ def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts
                 100.0 * np.minimum(z_e - 3.0, 0.0),
                 100.0 * np.minimum(z_m - 3.0, 0.0),
                 np.log(c[6] / f_init) / (0.04 if focal else 0.25),
-                max(0.0, ground - 1.5 - c[5]) * 5.0,
-                max(0.0, c[5] - ground - 25.0),
+                max(0.0, lowest - c[5]) * 5.0,
+                max(0.0, c[5] - highest) * 5.0,
+                max(0.0, under + held[0] - c[5], c[5] - under - held[1]) * 1.5,  # a gentle pull
                 max(0.0, rot_deg - 4.5) * 3.0,
                 max(0.0, d_lat - 5.0) * 2.0,
                 max(0.0, abs(d_along) - 14.0) * 1.5,
@@ -737,7 +791,10 @@ def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts
         out_c = _shell_outline_score(shell_parts, G_fine, size, cam_cur)
         wire_c = _wireframe_edge_rank(pts_init, tang_init, weights_init, G_fine, size, cam_cur)
         obj_c = combined_obj(out_c, wire_c, med_cand)
-        if obj_c > best_obj:
+        if height_miss(cam_cur) > height0 + 0.05:
+            # A better outline does not make up for a camera below the street or far above it.
+            bad_height = bad_height or obj_c > best_obj
+        elif obj_c > best_obj:
             best_obj, best_cam, best_outline, best_wire = obj_c, cam_cur.copy(), out_c, wire_c
             matched_count = int(keep.sum())
             q_chk, _ = project(cam_cur, P_k, size)
@@ -747,7 +804,7 @@ def refine_camera_edges(cam0, marks, edges, focal, size, ground, im, shell_parts
     if not ((best_obj > init_obj + margin) and (best_outline >= outline0 + (0.01 if tight_init else 0.0))):
         return cam0, {
             "refined": False,
-            "reason": "no_strict_improvement",
+            "reason": "camera_height" if bad_height else "no_strict_improvement",
             "outline_before": round(outline0, 3),
             "outline_after": round(best_outline, 3),
             "wire_before": round(wire0, 3),
@@ -876,7 +933,8 @@ def snap_opening_boxes(parts, boxes, cameras, photos_bgr, spec):
     for p in openings:
         # The edge search and supporting masses use straight sides in the
         # building frame. Keep the measured box on shaped or turned openings.
-        if "turn" in p or p.get("style") in SHAPED_WINDOWS:
+        # A reader who has checked a box can hold it with "snap": false.
+        if "turn" in p or p.get("style") in SHAPED_WINDOWS or p.get("snap") is False:
             continue
         stats["total"] += 1
         ph_name = p["px"][0]
@@ -1030,7 +1088,7 @@ def _code_digest():
     return h.hexdigest()[:16]
 
 
-def _cache_key(d, name, marks, edges, focal, size, ground, spec, cfg):
+def _cache_key(d, name, marks, edges, focal, size, ground, spec, cfg, eye=None):
     shell_sig = [
         {k: p.get(k) for k in ("name", "type", "area", "top", "base", "overhang", "thick", "z", "from")}
         for p in spec.get("parts", [])
@@ -1046,6 +1104,7 @@ def _cache_key(d, name, marks, edges, focal, size, ground, spec, cfg):
         focal and float(focal),
         [float(v) for v in size],
         round(float(ground), 3),
+        eye,
         shell_sig if cfg.edge_refine else None,
         spec.get("porches", {}) if cfg.edge_refine else None,
         ph_stat if cfg.edge_refine else None,
@@ -1071,7 +1130,7 @@ def main(d, cfg=None):
             cache = {}
 
     shell_parts = sharp_segs = None
-    photos_bgr = {}
+    photos_bgr, ground_pts = {}, ground_returns(d)
 
     for name, ph in spec.get("photos", {}).items():
         if 2 * len(ph.get("marks", [])) + len(ph.get("edges", [])) < 8:
@@ -1081,6 +1140,9 @@ def main(d, cfg=None):
         focal, low = sizes[name].get("focal_px"), ph.get("ground", g_default)
         known = all(n in spec["corners"] for n in [m[2] for m in ph["marks"] if len(m) == 3] + [e[4] for e in ph.get("edges", []) if len(e) == 5])
 
+        eye = eye_range(name, ph)
+        edge_refine = cfg.edge_refine and ph.get("align") is not False
+
         def resolve_obs(new):
             M = [m if len(m) == 5 else [*m[:2], *spot(spec, new.get(m[2], m[2]))] for m in ph["marks"]]
             E = [e if len(e) == 6 else [*e[:4], *spot(spec, new.get(e[4], e[4]), True)[:2]] for e in ph.get("edges", [])]
@@ -1089,7 +1151,7 @@ def main(d, cfg=None):
         def fitted(new):
             M, E = resolve_obs(new)
             # Keep k1 = 0 during marks-only init when edge_refine runs, so sparse marks never overfit k1.
-            return camera(M, E, focal, size, low, use_k1=(cfg.radial_k1 and not cfg.edge_refine))
+            return camera(M, E, focal, size, low, use_k1=(cfg.radial_k1 and not cfg.edge_refine), eye=eye)
 
         im_path = d / f"{name}.png"
         if cfg.enabled and im_path.exists():
@@ -1098,7 +1160,7 @@ def main(d, cfg=None):
         ckey = None
         if cfg.enabled and cfg.use_cache and known:
             M_init, E_init = resolve_obs({})
-            ckey = _cache_key(d, name, M_init, E_init, focal, size, low, spec, cfg)
+            ckey = _cache_key(d, name, M_init, E_init, focal, size, low, spec, replace(cfg, edge_refine=edge_refine), eye)
 
         if ckey and ckey in cache:
             entry = cache[ckey]
@@ -1109,7 +1171,7 @@ def main(d, cfg=None):
             changed, new_map = {}, {}
             has_named = any(len(m) == 3 for m in ph.get("marks", [])) or any(len(e) == 5 for e in ph.get("edges", []))
             if has_named and (not known or np.median(err) > 14 * max(size) / 1600):
-                new_map = rename(spec, ph, focal, size, low)
+                new_map = rename(spec, ph, focal, size, low, eye)
                 again = fitted(new_map)
                 if again[2] < 0.5 * cost:
                     (cam, err, cost), changed = again, {a: b for a, b in new_map.items() if a != b}
@@ -1118,11 +1180,11 @@ def main(d, cfg=None):
                     new_map = {}
 
             diag = {}
-            if cfg.edge_refine and name in photos_bgr:
+            if edge_refine and name in photos_bgr:
                 if shell_parts is None:
                     shell_parts, sharp_segs = _build_coarse_shell(d, spec, facts)
                 M_use, E_use = resolve_obs(new_map)
-                cam, diag = refine_camera_edges(cam, M_use, E_use, focal, size, low, photos_bgr[name], shell_parts, sharp_segs, use_k1=cfg.radial_k1)
+                cam, diag = refine_camera_edges(cam, M_use, E_use, focal, size, low, photos_bgr[name], shell_parts, sharp_segs, use_k1=cfg.radial_k1, ground_pts=ground_pts, eye=eye)
                 M_arr = np.array(M_use, float)
                 q_m, _ = project(cam, M_arr[:, 2:5], size)
                 err = np.hypot(*(q_m - M_arr[:, :2]).T)
@@ -1135,7 +1197,10 @@ def main(d, cfg=None):
                 part_f.write_text(json.dumps(cache))
                 part_f.replace(cache_file)
 
-        cam_entry = dict(cam=cam.tolist(), size=size, median_px=float(np.median(err)), renamed=changed)
+        cam_entry = dict(cam=cam.tolist(), size=size, median_px=float(np.median(err)), renamed=changed,
+                         eye_ft=round(float(cam[5]) - eye_ground(ground_pts, cam, low), 1))
+        if eye:
+            cam_entry["eye_range"] = eye
         if diag:
             cam_entry["align"] = diag
         out["cameras"][name] = cam_entry

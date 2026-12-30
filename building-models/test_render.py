@@ -105,6 +105,7 @@ class RenderParity(unittest.TestCase):
                     same(ref_camera(*ask, use_k1=radial)[:2], got[:2], "wrong lens mode in cache")
                     self.assertEqual(len(got[0]), 8 if radial else 7)
                 self.assertEqual(len(json.loads((Path(d) / "cameras.json").read_text())), 2)
+                same(ref_camera(*ask, eye=[40, 60])[:2], solve.camera(*ask, eye=[40, 60])[:2], "height range hit stale cache")
                 moved = [[marks[0][0] + 9, *marks[0][1:]], *marks[1:]]
                 self.assertFalse(np.array_equal(solve.camera(moved, *ask[1:])[0], want[0]), "moved mark hit stale cache")
         finally:

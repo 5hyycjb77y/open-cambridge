@@ -1,0 +1,140 @@
+export const meta = {
+  name: 'model-queue',
+  description: 'Match photos to buildings, or model, review and fix buildings in a queue of up to 8 agents',
+  whenToUse: 'Many Cambridge buildings from saved assessor photos. Read building-models/assessor-photos/batches.md first',
+  phases: [
+    { title: 'Match', detail: 'does each photo show its building?' },
+    { title: 'Model', detail: 'one agent per building' },
+    { title: 'Review', detail: 'a fresh agent that did not make the model' },
+    { title: 'Fix', detail: 'only buildings the reviewer sent back' },
+  ],
+}
+
+// args:
+//   do        "match" or "model"
+//   repo      full path of the repository folder
+//   python    full path of the Python to use
+//   scratch   full path of a temporary folder outside the repository
+//   groups    for "match": lists of rows, about five each. Keep rows on one lot together
+//   scan      for "match": what scan.py printed, as text
+//   rows      for "model": [{ row, note }]. The note is what the matcher found
+//   model, thinking   what to record as the reader, for "model"
+// Rows must already be prepared. Nothing here saves, commits, pushes or uses the network.
+
+const { repo, python, scratch } = args
+const GUIDE = `${repo}/building-models/assessor-photos`
+const setup = (brief, what) => `Follow the brief in ${GUIDE}/agents/${brief} exactly.
+
+The lead's blanks: repository folder ${repo}, ${what}.
+Wherever the guide says .venv/bin/python, use ${python}. Run commands from the repository folder.
+Put scratch files only in the folder named below, and delete it before you report.
+You are one of up to eight agents working at once in this checkout. Touch only your own rows.
+In "lesson", write one or two sentences only if the guide or a tool was wrong, unclear or missing something that cost you time, and say what would have helped. Otherwise leave it empty.`
+
+const text = { type: 'string' }
+const lesson = { type: 'string', description: 'empty unless the guide or a tool cost you time' }
+
+const MATCHES = {
+  type: 'object', required: ['rows', 'lesson'],
+  properties: {
+    lesson,
+    rows: {
+      type: 'array',
+      items: {
+        type: 'object', required: ['row', 'verdict', 'evidence', 'best_photo', 'difficulty', 'advice'],
+        properties: {
+          row: { type: 'integer' },
+          verdict: { enum: ['match', 'doubt', 'wrong'] },
+          evidence: { ...text, description: 'at least two pieces of evidence' },
+          best_photo: { ...text, description: 'photo-0, photo-1, photo-2 or none' },
+          difficulty: { enum: ['easy', 'medium', 'hard'] },
+          shows_row: { type: 'integer', description: 'the row the photo really shows, if it is clearly another' },
+          advice: { ...text, description: 'one sentence for the modeler, or why no photo is usable' },
+        },
+      },
+    },
+  },
+}
+const MODELED = {
+  type: 'object', required: ['row', 'status', 'summary', 'guessed', 'lesson'],
+  properties: {
+    row: { type: 'integer' }, status: { enum: ['built', 'skipped'] },
+    summary: { ...text, description: 'photos used, how matched, gate, camera height, roof error, doubts first. For a skip, the reason' },
+    guessed: text, lesson,
+  },
+}
+const REVIEWED = {
+  type: 'object', required: ['row', 'verdict', 'findings', 'lesson'],
+  properties: {
+    row: { type: 'integer' }, verdict: { enum: ['accept', 'fix', 'reject'] },
+    findings: { type: 'array', items: { ...text, description: 'what is wrong, where, how big, which picture shows it, how sure you are' } },
+    lesson,
+  },
+}
+const FIXED = {
+  type: 'object', required: ['row', 'builds', 'shape_changed', 'done', 'left', 'lesson'],
+  properties: {
+    row: { type: 'integer' }, builds: { type: 'boolean', description: 'the last build finished, is watertight and meets the roof limits' },
+    shape_changed: { type: 'boolean', description: 'the camera or the main shape changed' },
+    done: { ...text, description: 'findings fixed, and findings refused with the reason' },
+    left: { ...text, description: 'what is still wrong, or empty' }, lesson,
+  },
+}
+
+if (args.do === 'match') {
+  const seen = await parallel(args.groups.map((g) => () =>
+    agent(`${setup('matcher.md', `rows ${g.join(', ')}`)}\nScratch folder: ${scratch}/match-${g[0]}.\nReport every row, even one you can't judge.
+
+The 2021 laser scan against today's outlines, from scan.py. PARTLY often means that the building was built, rebuilt or enlarged after the scan or after the photo. Then the photo or the laser may show an older building, so say "wrong" if they don't show today's:
+${args.scan || 'not run'}`,
+      { label: `match ${g[0]}+${g.length - 1}`, phase: 'Match', schema: MATCHES })))
+  const rows = seen.filter(Boolean).flatMap((s) => s.rows)
+  const missing = args.groups.flat().filter((r) => !rows.some((x) => x.row === r))
+  if (missing.length) log(`No answer for ${missing.join(', ')}`)
+  return { rows, missing, lessons: seen.filter(Boolean).map((s) => s.lesson).filter(Boolean) }
+}
+
+const who = `your exact model ID ${args.model}, thinking level ${args.thinking}`
+const review = (row, round) =>
+  agent(`${setup('reviewer.md', `rows ${row}`)}\nScratch folder: ${scratch}/review-${row}-${round}.`,
+    { label: `review ${row}${round > 1 ? ' again' : ''}`, phase: 'Review', schema: REVIEWED })
+const fix = (row, findings, round) =>
+  agent(`${setup('fixer.md', `row ${row}, ${who}`)}\nScratch folder: ${scratch}/fix-${row}-${round}.\n\nThe reviewer's findings:\n${findings.map((f, i) => `${i + 1}. ${f}`).join('\n')}`,
+    { label: `fix ${row}${round > 1 ? ' again' : ''}`, phase: 'Fix', schema: FIXED })
+
+const out = await pipeline(
+  args.rows,
+  ({ row, note }) =>
+    agent(`${setup('modeler.md', `row ${row}, ${who}`)}
+Scratch folder: ${scratch}/model-${row}.
+Leave out step 8 of the brief. Don't save: the lead saves after the review.
+A matcher already compared the photos and said: ${note || 'nothing'}. Check that yourself.`,
+      { label: `model ${row}`, phase: 'Model', schema: MODELED }),
+  async (made, { row }) => {
+    const r = { row, status: 'failed', made, reviews: [], fixes: [] }
+    if (!made) return r
+    if (made.status === 'skipped') return { ...r, status: 'skipped' }
+    for (const round of [1, 2]) {
+      const v = await review(row, round)
+      if (!v) return { ...r, status: 'needs lead', why: 'the review did not finish' }
+      r.reviews.push(v)
+      if (v.verdict === 'accept') return { ...r, status: 'ready' }
+      if (v.verdict === 'reject' && round === 2) return { ...r, status: 'needs lead', why: 'rejected twice' }
+      const f = await fix(row, v.findings, round)
+      if (!f) return { ...r, status: 'needs lead', why: 'the fix did not finish' }
+      r.fixes.push(f)
+      if (!f.builds) return { ...r, status: 'needs lead', why: 'the last build is not good enough' }
+      if (!f.shape_changed && v.verdict === 'fix') return { ...r, status: 'ready' }
+    }
+    return { ...r, status: 'needs lead', why: 'the shape changed again after the second review' }
+  },
+)
+const rows = out.map((r, i) => r || { row: args.rows[i].row, status: 'failed', why: 'an agent stopped with an error' })
+for (const s of ['ready', 'needs lead', 'skipped', 'failed']) {
+  const n = rows.filter((r) => r.status === s)
+  if (n.length) log(`${s}: ${n.map((r) => r.row).join(', ')}`)
+}
+return {
+  rows,
+  lessons: rows.flatMap((r) => [r.made, ...(r.reviews || []), ...(r.fixes || [])]).filter((x) => x && x.lesson).map((x) => `${x.row}: ${x.lesson}`),
+}

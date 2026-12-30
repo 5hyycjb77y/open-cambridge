@@ -31,6 +31,8 @@ Feet, in the building's own frame. `x` runs away from the street, `y` is left as
 - `marks`: `[u, v, x, y, z]`, a pixel in `photo-N.png` and the same corner in feet. Five or more, spread over the picture and over depth. Chimney tops, roof ends, eave ends and parapets are best, since the laser measures them.
 - `edges`: `[u1, v1, u2, v2, x, y]`, a vertical wall corner. Optional, very helpful.
 - `ground`: ground height where the photographer stood. Optional.
+- `align`: `false` keeps the camera the marks give, without adjusting it to edges in the photo. Optional.
+- `eye_ft`: `[lowest, highest]`, how far the camera was above the ground beneath it, in feet, as in `[60, 100]` for a drone. Without it, the camera is expected 1 to 12 ft up. Do not set it to clear a warning: a street photo at an odd height has a wrong mark. Optional.
 - Optional: `margin` (ground shown around the building, 7), `slice` (height for the floor area check, 11).
 
 Every part needs `type`, a unique `name`, and `from`: `laser`, `photo`, `record`, `reported` (a person told us) or `guess`. A part without `from` counts as a guess.
@@ -71,9 +73,11 @@ Top level `paint` colors a stretch of a mass between two heights: `[{"on": "A", 
 | `window` | `wall`, `at`, and `px` `["photo-0", u0, v0, u1, v1]` (top left, bottom right) or `box` `[from, to, bottom, top]` in feet |
 | `windows` | the same window repeated: `wall`, `at`, `centers`, `width`, `z` |
 | `fill` | like `windows`, always marked as a guess. For walls no photo shows |
-| `door` | `wall`, `at`, `px` or `box`. Optional `glass_from` (0 to 1), `trim`, `turn` `[x, y, deg]` (angled walls) |
+| `door` | `wall`, `at`, `px` or `box`. Optional `glass` (`false` for a solid door), `glass_from` (0 to 1, how far up the glass starts; 0.55 if left out), `trim`, `turn` `[x, y, deg]` (angled walls) |
 
 Window options: `panes` (a count, or relative widths such as `[1, 1.6, 1]`), `post` (width between panes), `style` (`hung` or `casement`), `grid` `[across, up]`, `both` (grid in both sashes), `trim` (`casing`, `sill`, `stone`, `keystone`, `none`), `lintel` (height, with `stone`).
+
+A window or door with `px` and `"snap": false` keeps the box as marked. Otherwise its sides can move to nearby edges in the photo. Under `openings` this applies to the whole entry. For one window, use `windows`, as in `{"front A window 3": {"snap": false}}`.
 
 Mark `px` around the opening, or around the outside of the trim for `casing`. It works only on a wall the camera faces, and `at` must be right.
 

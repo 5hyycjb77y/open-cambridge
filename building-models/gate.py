@@ -13,6 +13,7 @@ from pathlib import Path
 import cv2, numpy as np
 from look import raster
 from shorthand import SHAPED_WINDOWS, SIDE, expand, shape
+from solve import eye_miss
 
 OFF = [o for o in range(-60, 61, 6) if abs(o) > 11]
 
@@ -136,6 +137,17 @@ def photo_checks(d, cameras, real, why, snapped_px=None, expanded=None, boxes_3d
         boxes = round(float(np.mean(r)), 2) if r else None
         entry = dict(corner_px=corners, outline=s and round(s, 2), openings=len(B), boxes=boxes)
         photo = name if len(cameras) > 1 else "the photo"
+        if cam.get("eye_ft") is not None:
+            entry["eye_ft"] = cam["eye_ft"]
+            eye = cam.get("eye_range")
+            entry["eye_miss"] = eye_miss(cam["eye_ft"], eye)
+            if entry["eye_miss"]:
+                why.append(
+                    f"camera {cam['eye_ft']} ft above the ground"
+                    + (f", not {eye[0]:g} to {eye[1]:g}" if eye else "")
+                    + (f" in {name}" if len(cameras) > 1 else "")
+                    + ": check the marks"
+                )
         if corners > 20:
             why.append(f"corners miss by {corners} px" + (f" in {name}" if len(cameras) > 1 else ""))
         if s is not None and s < 0.58:
@@ -165,6 +177,9 @@ def main(d):
             out["photos"] = photos
         # Report the weakest measured result, independent of camera order.
         out["corner_px"] = max(q["corner_px"] for q in photos.values())
+        eyes = [(q.pop("eye_miss"), q["eye_ft"]) for q in photos.values() if "eye_ft" in q]
+        if eyes:
+            out["eye_ft"] = max(eyes)[1]
         for metric in ("outline", "boxes"):
             out[metric] = min((q[metric] for q in photos.values() if q[metric] is not None), default=None)
         out["openings"] = sum(q["openings"] for q in photos.values())
