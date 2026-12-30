@@ -8,6 +8,25 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## The rear courtyard on Elm Street
+
+### 5753 / 456-14 · [139–141 Elm Street](../walk.html?light=day#F_764996_2960223~row-5753)
+
+Checked December 29, 2026. The parcel card says 137 Elm. [City points 31649 and 31650](../data/addresses.csv) place both 139 and 141 in the rear building on 86-19. Keep the front house at 135–137, row 5720, separate. The Historical Commission's [courtyard view](https://cdash.cambridgema.gov/s/cdash/item/92162) shows the number 141 under a bay of alternating plum and green shingles. The [wider view](https://cdash.cambridgema.gov/s/cdash/item/92163) places that entrance to the right of the front house. The catalog gives an acceptance date of September 1, 2024. The photographs are undated.
+
+The [proposed site plan on PDF page 30](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/135137elmstbza108723documents2.pdf#page=30) shows an angled wall and parking below the upper rooms. The [drawing](../viewer/neighborhood-east-elm.mjs) opens that space only in Illustrated. The bay above 141 begins 0.70 ft higher than the ceiling over the parking space. The apron meets mapped parking 445 and 446. The plan guides the second entrance and rear stair location. The visible step count, exposed rear landing, hidden openings, interior light, finishes and hardware are estimates. Walk keeps its original collision boundary under the overhang.
+
+| Commission view | Image size | Median and largest corner error | Mean glass overlap |
+| --- | --- | --- | --- |
+| 92162 | 1125 × 1500 | 3.72 and 6.51 px | 0.91 |
+| 92163 | 1500 × 1125 | 2.17 and 7.98 px | 0.82 |
+
+For each view I fit the camera to 11 control points and projected the glass emitted by Walk back onto the image. The last column averages intersection divided by union for 13 visible windows on the entrance wall, projecting bay and parking wing. Both views look into the same court and both guided the fitting.
+
+The lower decks, upper roof and two light objects are visible in the [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer/export?bbox=764860,2960107,765096,2960343&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image), [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=764860,2960107,765096,2960343&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=764860,2960107,765096,2960343&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) aerials. The 2021 USGS scan puts the roof and decks about 30.24 ft and 21.23 ft above the Walk base. A small group of returns classified as vegetation coincides with the taller rooftop unit. The Commission photographs show its grille. The precise housings, rails and service lines are illustrative. One supplemental yard crown, 55894, has shorter branches toward the west deck while this drawing is active.
+
+I compared both roof surfaces at 244 building returns in a systematic spatial sample at least 1.25 ft inside the City outline. The median absolute difference fell from 0.97 to 0.07 ft and the 95th percentile from 7.94 to 1.33 ft. This comparison helped locate the deck edges. Returns near those edges can still land on the other level, with a maximum error of 9.72 ft.
+
 ## Broadway and Perry Street
 
 Checked December 29, 2026. The Cambridge Historical Commission lists September 5, 2019 as the acceptance date for the Broadway views. The catalog records do not give the dates of photography.
