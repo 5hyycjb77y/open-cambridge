@@ -3,6 +3,7 @@
 // the offset toward the downstream (Boston University Boathouse) side.
 // Road heights follow USGS lidar. Steel sections and the lower crossing
 // remain photographic estimates. See walk/BU-BRIDGE.md.
+import { addBarrier } from "./bridge-barriers.mjs";
 import * as T from "three";
 import { roadHeight } from "./bridge-profiles.mjs";
 import { graffiti } from "./bu-graffiti.mjs";
@@ -802,6 +803,12 @@ export function buBridge(scene, terrain) {
     paint = sheets(road);
   arch(draw, level);
   railing(draw, level);
+  for (const side of [-1, 1]) {
+    const o = side * 30.4;
+    // Follow the ironwork and stone wall, leaving the Boston stairs open.
+    addBarrier(road, [[START + 5, o], [towers[0], o], [towers[1], o], [head, o]], 1.7, 4.25, level);
+    addBarrier(road, [[head + 9, o], [END, o]], 1.7, 3.81, level);
+  }
   masonry(draw, skin, level, terrain.enabled);
   towerFronts(road, draw, towers, level, { granite, coping });
   bronze(road, towers[1], level(towers[1]));

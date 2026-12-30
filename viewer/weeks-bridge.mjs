@@ -2,6 +2,7 @@
 // Station s runs from Cambridge toward Boston. Deck heights and edges follow
 // 2021 USGS lidar. The balustrade, obelisks, lamps, paving and tablets follow
 // photographs taken on December 27, 2026. See walk/WEEKS-BRIDGE.md.
+import { addBarrier } from "./bridge-barriers.mjs";
 import * as T from "three";
 import { crossing, run, vaults, wall } from "./river-spans.mjs";
 
@@ -154,6 +155,7 @@ function draw(kit) {
       wall(skin, g, stops[i], stops[i + 1], o, wet ? () => -4 : (s, p) => ground(s, p + out * 3) - 2, brick, -0.4);
     }
     // String course, plinth and broad moulded handrail.
+    addBarrier(group, RAIL.map(s => [s, o - out * 0.5]), 1.4, 3.75, g);
     run(solid, g, RAIL[0], RAIL[1], o, -0.7, 0.3, 1.1, lime);
     run(solid, g, RAIL[0], RAIL[1], o - out * 0.5, 0.3, 1.05, 1.1, lime);
     run(solid, g, RAIL[0], RAIL[1], o - out * 0.5, 3.05, 3.35, 0.95, limeDark);
