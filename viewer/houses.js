@@ -26,7 +26,7 @@ import {
 } from "./building-geometry.mjs";
 export { fallback };
 import { chimneyRow, finishParts, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
-import { detailFor, detailsNear, drawDetailSteps, isMeasured, porterApproach } from "./house-details.mjs";
+import { detailFor, detailsNear, drawDetailSteps, isMeasured, measuredApproach } from "./house-details.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -501,7 +501,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // The finished model has its own windows, doors, porches and chimney.
     const finished = own && !ready && distance < detail.entry && detailFor(b);
     if (finished) {
-      if (homes) porterApproach(b, homes);
+      if (homes) measuredApproach(b, homes);
       const shingle = paintOver(look.roof, mats.shingle.mat, .45).toArray();
       const surfaces = {
         wall: finished.siding
