@@ -26,7 +26,7 @@ const byRow = new Map(stairs.map(([row]) => [row, B.find(b => b[4] === row)]));
 test("the photo links face the intended building from the mapped street", () => {
   const nav = createNavigator(streets.paths);
   for (const [row, name, layer] of [
-    [4413, "Kelly Rd", "trees"],
+    [3658, "Putnam Ave", "trees"], [4413, "Kelly Rd", "trees"],
     [3839, "Brookline St", "trees"], [3858, "Hamilton St", "walks"],
     [5260, "Lee St", "walks"], [5346, "Tremont St", "walks"],
     [5371, "Windsor St", "walks"], [5939, "Inman St", "walks"],
@@ -65,7 +65,7 @@ test("the photo links face the intended building from the mapped street", () => 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3839, 3858, 4413, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619,
+    [3658, 3839, 3858, 4413, 5191, 5215, 5260, 5303, 5346, 5371, 5538, 5558, 5565, 5619,
       5642, 5665, 5694, 5746, 5788, 5907, 5939, 6086, 6107, 6183, 6234, 6247,
       6271, 6273, 6395, 6423, 6442, 6491, 6578, 6716, 6764, 6779, 6799, 6854,
       6873, 6880, 6973, 6974, 8108, 18071]);
@@ -134,6 +134,16 @@ test("the packed bottom treads meet the mapped surface, including both corners",
       const top = Math.max(...edge.map(p => p[2]));
       const rise = base + top - terrain.elevationAt(X, Y) - height;
       assert.ok(rise > .25 && rise < .8 && Math.abs(rise - (top - z)) < .22, row + " rise " + rise);
+    }
+    if (row === 3658) {
+      // The street side fixes the shell. The back stair has five
+      // equal rises from the garden to the 3.66 ft landing.
+      for (const [u, v] of [[983.588, -7503.939], [986.695, -7506.426]]) {
+        const edge = vertices.filter(([X, Y]) => Math.hypot(X - u, Y - v) < .01);
+        const top = Math.max(...edge.map(p => p[2]));
+        assert.equal(lift(u, v), .31);
+        assert.ok(Math.abs(base + top - terrain.elevationAt(u, v) - .31 - .672) < .025);
+      }
     }
     if (row === 6423) {
       // 300 Norfolk. Walk's sidewalk is flatter than the survey.
@@ -270,6 +280,21 @@ test("the gates at 6 and 8 Tremont work together and with either close model mis
   assert.ok(Math.abs(Math.hypot(x - u, y - v) / 10 - 6.43) < .1);
   const { patio } = photoPaths.find(([n]) => n === 5346)[1];
   for (const [i, j] of [[x, y], [u, v]]) assert.ok(insidePolygon([patio.flat()], i / 10, j / 10));
+});
+
+test("the Putnam stair and newels fit between the two fence returns", () => {
+  const path = streets.perimeters.fences.find(([id]) => id === 17087)[3];
+  const gate = photoGates(row => row === 3658);
+  const [a, b] = gate(17087, "FENCE", path);
+  assert.deepEqual(a.slice(0, -2), path.slice(0, 6));
+  assert.deepEqual(b.slice(2), path.slice(6));
+  const [[x, y], [u, v]] = stairs.find(([row]) => row === 3658)[2];
+  const w = Math.hypot(u - x, v - y);
+  const along = (X, Y) => ((X / 10 - x) * (u - x) + (Y / 10 - y) * (v - y)) / w;
+  assert.ok(along(...a.slice(-2)) < -.4 && along(...b) > w + .4);
+  assert.equal(gate(17087, "HEDGE", path), undefined);
+  assert.equal(gate(17087, "FENCE", path.with(4, 0)), undefined);
+  assert.equal(photoGates(row => row === 3858)(17087, "FENCE", path), undefined);
 });
 
 test("the gate at 6 Tremont opens only on the original path for that flight", () => {
