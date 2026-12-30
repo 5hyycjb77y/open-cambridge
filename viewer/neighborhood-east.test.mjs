@@ -9,6 +9,7 @@ import { generateTrees } from "./green.js";
 import { courts } from "./neighborhood-gardens.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { glassBlock } from "./glass-blocks.mjs";
+import { stripVertices } from "./district-gravel.mjs";
 import { photoCrowns } from "./photo-crowns.mjs";
 import { auburnTree } from "./neighborhood-east-crowns.mjs";
 import { brookline } from "./neighborhood-east-brookline.mjs";
@@ -59,7 +60,7 @@ const { B, P, sites, streets } = await snapshot();
 
 function trace(row, dist = 35, mobile = false, grade) {
   const { frames, study } = sites.get(row);
-  const actions = { box: [], column: [], form: [], sign: [], glass: [], clearGlass: [], apron: [] };
+  const actions = { box: [], column: [], form: [], sign: [], glass: [], clearGlass: [], apron: [], gravel: [] };
   for (const ref of frames) {
     const f = { ...ref, mobile, dist, fine: dist < (mobile ? 105 : 195) };
     if (grade) f.rise = (a, d) => grade(f.X + f.u * a + f.v * d, f.Y + f.v * a - f.u * d);
@@ -83,6 +84,7 @@ test("Illustrated court buildings use independent copies of the surveyed shells"
     [6609, "374-25", 12.179],
     [4186, "684-21", 9.067],
     [1275, "267-30", 12.364],
+    [2369, "137-17", 22.4],
     [3778, "719-17", 13.13],
     [3870, "710-16", 19.55], [5764, "471-11", 25.36], [4340, "675-13", 14.939],
     [4078, "697-7", 14.165], [4089, "693-22", 40.54], [4106, "692-18", 20.26],
@@ -153,6 +155,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [6609, sites.get(6609).study.courtView],
     [4186, sites.get(4186).study.courtView],
     [1275, sites.get(1275).study.courtView],
+    [2369, sites.get(2369).study.courtView],
     [3778, sites.get(3778).study.courtView],
     [4078, sites.get(4078).study.courtView],
     [4089, sites.get(4089).study.courtView],
@@ -219,6 +222,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [5753, [55894], 2], [5903, [54493], 1],
     [1169, [47394], 0],
     [2979, [41372, 41379], 0],
+    [2369, [48796, 48798, 48803, 48804], 0],
     [2811, [40755, 40756, 40760, 40761, 40763, 40764], 0],
     [2823, [40770, 40771], 0],
     [5654, [54484, 54488, 54489], 0],
@@ -250,6 +254,10 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     const additions = row === 3841 ? [
       // Low projection below the small light and the porch cover.
       [-11.34, -8.67, 18.34, 24.93, 6.76], [1.1, 7.73, -4.423, 0, 11.49],
+    ] : row === 2369 ? [
+      // Doors at the front and low gutters beyond both long walls.
+      [2.04, 20.36, -.4, .04, 9.45],
+      [-1.96, -1.65, -1.48, 25.88, 14.8], [24.05, 24.36, -1.48, 25.88, 15],
     ] : row === 6279 ? [
       // Outer posts and the upper edge over the lower porch.
       [0.22, 22.13, -4.32, -4.12, 10.58], [.13, 22.26, -1.45, 0, 20.19],
@@ -357,7 +365,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       const point = points[i], source = shapeAt(i), limits = source.near?.slice();
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
-      const fitName = { 2979: "clifton", 6609: "amory-court", 4186: "decatur", 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
+      const fitName = { 2979: "clifton", 2369: "lancaster", 6609: "amory-court", 4186: "decatur", 3841: "allston-court", 6279: "elm-porch", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
       if (fitName) {
         const { variant, facade, ...retained } = fitted;
         assert.equal(variant, fitName);
@@ -392,7 +400,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
             const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
             // A distant leaf can span an entire porch even with every
             // corner clear. Check the triangles as the cards shrink.
-            if (leafFade && (side || (level === 2 && [3841, 6279, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860, 6609, 4186].includes(row)))) {
+            if (leafFade && (side || (level === 2 && [2369, 3841, 6279, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860, 6609, 4186].includes(row)))) {
               const frame = side ?? front;
               const bounds = boxes.map(([l, r, s, t, h, bottom = 0]) =>
                 new Box3(new Vector3(l, s, bottom), new Vector3(r, t, h)));
@@ -913,6 +921,99 @@ test("The courtyard gables on Elm and Rice keep their measured pitches and disti
   assert.match(exteriorSource(993, sites.get(993).study).url, /17464/);
   assert.match(exteriorSource(3049, sites.get(3049).study).url, /68734/);
   for (const row of [7487, 7552, 7572, 7585, 13107, 13113, 13123]) assert.ok(!sites.has(row));
+});
+
+test("13-B Lancaster has one glazed gable, a hipped cupola and five separate roof lights", () => {
+  const { b, study, display, frames, faces, roof } = sites.get(2369);
+  assert.equal(b.address, "13 Lancaster St");
+  assert.equal(study.address, "13-B Lancaster Street");
+  assert.match(exteriorSource(2369, study).url, /item\/186191$/);
+  assert.match(study.exteriorNote, /vegetation/);
+  assert.ok(!sites.has(11488) && !sites.has(11495));
+  closedShell(display);
+  const front = frames[0];
+  assert.deepEqual(frames.map(f => +f.w.toFixed(1)).sort(), [22.4, 22.4, 24.4, 24.4]);
+  const at = (u, d) => [front.X + u * front.u + d * front.v, front.Y + u * front.v - d * front.u];
+  const top = (u, d) => Math.max(...roof.map(t => roofHeight(...at(u, d), t)));
+  // Coordinates along and out from the door wall. The cap falls on
+  // all four sides and the brick stack is on the west slope only.
+  for (const [u, d, h] of [[11.2, -12.2, 33.722], [11.2, -9.8, 31.5284],
+    [8.8, -12.2, 31.5284], [13.6, -12.2, 31.5284], [11.2, -14.6, 31.5284],
+    [1.19, -10.075, 25.692], [21.21, -10.075, 17.65]]) {
+    assert.ok(Math.abs(top(u, d) - h) < .035, [u, d, top(u, d)]);
+  }
+  // On both projecting rakes the underside follows the full pitch.
+  const knots = new Map();
+  for (let i = 0; i < display.vertices.length; i += 3) {
+    const [x, y, z] = display.vertices.slice(i, i + 3);
+    const depth = (x - front.X) * front.v - (y - front.Y) * front.u;
+    if (Math.abs(depth - 1.48) > .001 && Math.abs(depth + 25.88) > .001) continue;
+    const key = x + "/" + y;
+    if (!knots.has(key)) knots.set(key, []);
+    knots.get(key).push(z);
+  }
+  assert.equal(knots.size, 6);
+  for (const pair of knots.values()) {
+    assert.equal(pair.length, 2);
+    assert.ok(Math.abs(Math.abs(pair[1] - pair[0]) - .424) < .001);
+  }
+  for (const near of [trace(2369), trace(2369, 150, true)]) {
+    assert.equal(near.glass.length, 5);
+    assert.ok(near.glass.every(g => g.f.front));
+    checkBacking(2369, near, faces);
+    assert.deepEqual(near.glass.map(({ args: [u, z] }) => [+u.toFixed(3), z]),
+      [[4.551, 4.556], [8.389, 4.556], [14.011, 4.556], [17.849, 4.556], [11.2, 14.336]]);
+    const stops = near.box.filter(({args}) => args[2] === .266 || args[2] === .273);
+    assert.equal(stops.length, 5 * (4 + 3));
+    const lights = near.form.filter(({ args }) => args[2] === 0x607887);
+    assert.equal(lights.length, 5);
+    assert.equal(lights.filter(({ args }) => args[0][0][0] < front.w / 2).length, 2);
+    for (const { args: [path, offset, , plane] } of near.form) {
+      assert.equal(plane, "plan");
+      for (const [u, z, d] of path) {
+        const lift = z - top(u, d + offset);
+        assert.ok(lift > .09 && lift < .221);
+      }
+    }
+  }
+});
+
+test("The Lancaster thresholds follow the slope and the apron meets drive 4969 clear of the street house", () => {
+  const { b, study } = sites.get(2369);
+  const lot = P[b[5][0][0]];
+  assert.equal(lot[1], "176-18");
+  const within = (x, y) => lot[8].some(ring => insidePolygon(ring, 10 * x, 10 * y));
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const near = trace(2369, 35, false, (x, y) => terrain.elevationAt(x, y) - base);
+  const steps = near.box.filter(({ args }) => args[5] === 1.156);
+  assert.equal(steps.length, 2);
+  for (const { f, args: [u, z, , w, h] } of steps) {
+    for (const edge of [u - w / 2, u + w / 2]) {
+      const rise = z + h - f.rise(edge, .93) - .36;
+      assert.ok(rise > .14 && rise < .52, rise);
+    }
+  }
+  const [{ f, args: [stations, , closed] }] = near.gravel;
+  const at = (u, d) => [f.X + u * f.u + d * f.v, f.Y + u * f.v - d * f.u];
+  const drive = unpack(streets.drives[4969][0]);
+  for (const [u, , d] of stations.slice(0, 5)) {
+    assert.ok(inside(...at(u, d), drive));
+    assert.ok(!inside(...at(u, d - .03), drive));
+  }
+  const { decks, steps: stairs } = B.find(b => b[4] === 11488).entryFeatures;
+  const other = [...decks, ...stairs].map(unpack);
+  for (const [u, d] of stripVertices(stations, closed).points) {
+    assert.ok(within(...at(u, d)));
+    assert.ok(!other.some(path => inside(...at(u, d), path)));
+  }
+  const [x, y, a, c] = study.courtView;
+  assert.ok(within(x, y));
+  const nav = createNavigator(streets.paths);
+  const rail = nav.sample(nav.nearest(x, y, { dx: a - x, dy: c - y }));
+  assert.equal(rail.name, "Lancaster St");
+  const distance = Math.hypot(rail.x - x, rail.y - y);
+  assert.equal(rejoin(createWalls(B), courtFoot(study.courtView), rail, distance).foot, null);
 });
 
 test("Corcoran Park has a skew ridge and a continuous cross-gable over the center bay", () => {
