@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PerspectiveCamera, Vector3 } from "three";
-import { frameResponse, frameRide, rideHeading, riding, setRiderView } from "./ride-camera.js";
+import { frameResponse, frameRide, rideHeading, riding, setRiderView, tripSeat } from "./ride-camera.js";
 
 test("an actual vehicle, trip and route are all required", () => {
   const target = { vehicleId: "bus", tripId: "trip", route: "70" };
@@ -20,6 +20,16 @@ test("a ride eases across north by the shorter turn", () => {
   assert.ok(yaw < -Math.PI + 0.1 && yaw > -Math.PI - 0.1);
 });
 
+test("automatic bike trips ignore the walking view without changing other commutes", () => {
+  for (const view of ["first", "third"]) {
+    assert.equal(tripSeat("bike", view), false);
+    for (const mode of ["walk", "drive"]) {
+      assert.equal(tripSeat(mode, view), view === "first");
+      assert.equal(tripSeat(mode, view, { id: 1 }), false);
+    }
+  }
+});
+
 test("each bike ride starts behind the rider and can switch views without losing zoom", () => {
   const camera = new PerspectiveCamera(), ride = { zoom: 1.2 };
   camera.setViewOffset(800, 600, 45, 20, 800, 600);
@@ -31,6 +41,9 @@ test("each bike ride starts behind the rider and can switch views without losing
   setRiderView(camera, ride, !ride.seat);
   assert.deepEqual(ride, { seat: true, orbit: 0, elevation: 0, zoom: 1.2 });
   setRiderView(camera, ride, !ride.seat);
+  assert.equal(ride.seat, false);
+  setRiderView(camera, ride, true);
+  setRiderView(camera, ride); // A new ride after an explicit switch.
   assert.equal(ride.seat, false);
 });
 

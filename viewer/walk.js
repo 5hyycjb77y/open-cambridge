@@ -117,7 +117,7 @@ import { riverDistance, lakeDistance, nearMemorial, memorialDistance, memorialRe
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { crownSize } from "./distant-trees.mjs";
-import { createCrowns, frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide, setRiderView } from "./ride-camera.js";
+import { createCrowns, frameBoat, frameChase, frameResponse, frameRide, rideHeading, seatRide, setRiderView, tripSeat } from "./ride-camera.js";
 import { Held, rideControls } from "./ride-controls.js";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
@@ -1328,8 +1328,11 @@ function advanceRider(dt) {
 function steerMyself() {
   if (!ride?.rider) return;
   const { speed } = ride.bike;
+  const view = ride.seat ? "first" : "third";
   riders.release();
   getOut();
+  // Keep the ride camera without overwriting the walking preference.
+  setWalkerView(view, false);
   setBike(true);
   bike = { ...bike, speed };
   updateBikeUI();
@@ -1451,7 +1454,7 @@ async function startTrip({ route, mode, day, minute }) {
   held.clear();
   const trip = createCommute(path, { mode, day, minute });
   ride = {
-    car: true, trip, route, target: { route: "" }, resident: route.resident, seat: !route.resident && walker.view === "first", orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
+    car: true, trip, route, target: { route: "" }, resident: route.resident, seat: tripSeat(mode, walker.view, route.resident), orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
     turn: 0, rolled: 0, still: 0, wait: 0, bike: createBikeState(), dawn: tripInstant(Date.now(), day, minute),
     before: { light: state.light, cars: cars && { day: cars.day, minute: cars.minute, seed: cars.seed } },
     self: { x: 0, y: 0, size: mode === "drive" ? 15.5 : mode === "bike" ? 6 : 2 }, cars: true, failed: false,
@@ -4655,6 +4658,7 @@ function setBike(on, announce = true) {
     setWalk(false);
     if (!state.bike && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(thumbs.wants() ? 0.2 : 1.1)) turnToPath();
   }
+  if (!on && state.bike && walker.view !== preferredView) setWalkerView(preferredView, false);
   state.bike = on;
   orbit = 0;
   clearBike();
