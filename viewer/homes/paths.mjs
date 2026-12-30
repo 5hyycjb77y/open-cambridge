@@ -225,8 +225,12 @@ export function paths(streets, lots, ground, walk, x, y, range, grass) {
         if (study.patio) {
           paving.kind = 1;
           paving.plane([study.patio.flat().map(v => v*10)], pathHeight, concrete, study.axis);
+          // At 46 Pleasant the stone court is darker than the street approach.
+          const tint = study.stoneTint;
+          if (tint != null) paving.kind = -1;
+          const stoneColor = tint == null ? concrete : new Color(tint);
           for (const stone of study.stones ?? [])
-            paving.plane([stone.flat().map(v => v*10)], pathHeight, concrete, study.axis);
+            paving.plane([stone.flat().map(v => v*10)], pathHeight, stoneColor, study.axis);
         }
         if (study.gravel) {
           const { frame, stations, tint } = study.gravel;
