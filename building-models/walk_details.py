@@ -32,6 +32,9 @@ from walk import MASONRY, ORIGIN, ROOT
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "walk/house-details"
 SCALE = 200
+KENWOOD_DECK = (4087, "693-23", "7f852033abd2")
+PLEASANT_PLACE = (4560, "642-15", "7078f79eaa5f")
+RIVER_PORCH = (4617, "628-21", "8e03bc49c3c5")
 PLEASANT_PAIR = (4544, "641-8", "4939c4ded215")
 WILLIAM_ENTRY = (4636, "633-7", "814c583b1173")
 PLEASANT_WING = (4730, "623-14", "31d738ece952")
@@ -282,7 +285,7 @@ def fit_flight(vertices, landing, measured, lawn):
 
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
-    if key == (4087, "693-23", "7f852033abd2") and name == "steps 1":
+    if key == KENWOOD_DECK and name == "steps 1":
         # Kenwood. Walk models a smaller drop from the deck to the rear
         # yard. Its lawn is at 8.89 + .31 ft against a 9.23 ft base.
         return fit_flight(vertices, 2.60, -.572, -.03), faces
@@ -368,11 +371,19 @@ def rounded_lights(key, name, vertices, faces):
     pleasant = key == PLEASANT_PAIR and name in (
         "front porch wall door 1", "front porch wall door 2")
     william = key == WILLIAM_ENTRY and name == "front door"
-    if not (pleasant or william):
+    storm = key == PLEASANT_PLACE and name == "front entry surround door 1"
+    if not (pleasant or william or storm):
         return vertices, faces
     x, a, bottom = vertices.min(axis=0)
     back, b, top = vertices.max(axis=0)
     face = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
+    if storm:
+        # The dark screen runs almost to the foot of the green door.
+        # The original high light concealed the bottom of the saved pane.
+        face -= build.outline([(a+.5, bottom+.71), (b-.5, bottom+.71),
+                               (b-.5, top-.5), (a+.5, top-.5)])
+        mesh = build.Manifold.extrude(face, back - x).rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
+        return mesh.vert_properties, mesh.tri_verts
     if pleasant:
         # Three tall lights per opening in photo-0, the outer one on
         # the narrow leaf. The estimated arcs stay over the existing glass.
@@ -395,6 +406,70 @@ def rounded_lights(key, name, vertices, faces):
 
 def entrance_edges(key):
     """Profiles seen in the street photos, with estimated depths and post widths."""
+    if key == KENWOOD_DECK:
+        # Only the outside of the descending stair has a rail in 5859.
+        # Meet the post on the landing. The opposite rail stays horizontal.
+        yield "#e2e5e2", build.box(-18.88, -18.52, -20.43, -20.09, .54, 3.74)
+        yield "#d2d4d1", build.box(-18.94, -18.46, -20.5, -20.02, 3.71, 3.84)
+        for height, width, depth in ((3.43, .23, .21), (1.02, .15, .15)):
+            yield "#e2e5e2", build.hull([[-18.7 + i*width, y, z + j*depth]
+                                         for y, z in ((-20.22, height), (-16.15, height + 2.94))
+                                         for i in (-.5, .5) for j in (-.5, .5)])
+        for i in range(1, 8):
+            t = i / 8
+            y, z = -20.22 + 4.07*t, 2.94*t
+            yield "#e2e5e2", build.box(-18.756, -18.644, y-.056, y+.056, z+1.01, z+3.45)
+    if key == PLEASANT_PLACE:
+        # 5 Pleasant Place. The shallow hood in 6308 rests on two
+        # scroll brackets. Fit their returns between the sidelights
+        # and the pilasters, leaving the narrow glazed strips clear.
+        white = "#eceae8"
+        yield white, build.box(-29.46, -26.96, 1.36, 10.74, 11.55, 11.79)
+        yield "#d4d3ce", build.box(-29.38, -27.02, 1.42, 10.68, 11.36, 11.57)
+        for y in (2.71, 9.15):
+            yield white, build.box(-27.27, -27, y-.28, y+.28, .05, 10.94)
+            yield white, build.box(-27.35, -27.17, y-.33, y+.33, 7.16, 7.46)
+            bracket = build.outline([(-29.16, 10.93), (-27.16, 10.93), (-27.16, 7.49),
+                                     (-27.55, 7.49), (-27.76, 7.71), (-27.73, 7.97),
+                                     (-27.56, 8.11), (-27.52, 8.64), (-27.72, 9.18),
+                                     (-27.99, 9.57), (-28.26, 9.76), (-28.49, 10.18),
+                                     (-28.66, 10.25), (-28.87, 10.2), (-28.94, 9.93),
+                                     (-29.16, 9.93)])
+            yield white, build.Manifold.extrude(bracket, .34).rotate([90, 0, 0]).translate([0, y+.17, 0])
+            yield white, build.Manifold.cylinder(.43, .04, .15, 10).translate([-29.04, y, 9.54])
+        for a, b, sill in ((3.19, 4.19, 3.34), (7.22, 8.58, 3.07)):
+            yield white, build.box(-27.24, -27.05, a-.05, b+.05, sill-.18, sill+.05)
+            yield "#dad9d2", build.box(-27.16, -27.04, a+.12, b-.12, .74, sill-.39)
+            for t in (1/3, 2/3):
+                z = sill + t * (7.44 - sill)
+                yield "#303936", build.box(-27.03, -26.84, a+.02, b-.02, z-.035, z+.035)
+        # The horizontal member on the green storm door is below the
+        # two sidelights' middle bars. Keep the jambs around its glass.
+        yield "#1e3f3a", build.box(-26.96, -26.84, 4.46, 6.85, 3.24, 3.44)
+        yield "#84704d", build.box(-27.06, -26.88, 6.87, 7.01, 3.35, 3.66)
+    if key == RIVER_PORCH:
+        # 133 River. The front and both returns have open arches below
+        # square beams in 186041. Fit the wider bow between the front
+        # posts and the shallower ones along the two short railings.
+        white = "#e4e4de"
+        angles = np.linspace(0, np.pi, 25)
+        for front, axis in ((True, -29.42), (False, 1.1), (False, 8.0)):
+            mid, radius = (4.55, 3.13) if front else (-27.4, 1.68)
+
+            def curve(r, h):
+                return [(mid + r*np.cos(a), 12.25 + h*np.sin(a)) for a in angles]
+
+            line = build.outline(curve(radius, 1.78) + curve(radius+.24, 2.06)[::-1])
+            arch = build.Manifold.extrude(line, .38).rotate([90, 0, 90 if front else 0])
+            yield white, arch.translate([axis-.19, 0, 0] if front else [0, axis+.19, 0])
+            x, y = (axis, mid) if front else (mid, axis)
+            yield white, build.box(x-.31, x+.31, y-.27, y+.27, 13.89, 14.99)
+            yield white, build.box(x-.37, x+.37, y-.32, y+.32, 14.71, 14.94)
+            yield white, build.Manifold.cylinder(.48, .06, .23, 10).translate([x, y, 13.45])
+        for x in (-29.4, -25.4):
+            for y in (1.1, 8.0):
+                yield white, build.box(x-.445, x+.445, y-.445, y+.445, 12.13, 12.32)
+                yield white, build.box(x-.41, x+.41, y-.41, y+.41, 12.02, 12.16)
     if key == PLEASANT_PAIR:
         # The three pale posts sit two steps up at the double entrance.
         # Short handrails return to the paired piers and the centre post.
