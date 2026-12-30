@@ -4,6 +4,7 @@
 import index from "../walk/house-details/index.json" with { type: "json" };
 import photoStairs from "./photo-stairs.json" with { type: "json" };
 import { finishNow } from "./slices.mjs";
+import { paintOver } from "./house-models.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
@@ -67,7 +68,9 @@ const stairGrades = [
   [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
   // Both ends of each bottom tread in Walk feet. Z is a riser below
   // its top in model feet. The last number is the mapped surface lift.
-  ...(current ? photoStairs : []),
+  // These grades are for the actual treads in the close model. Leave
+  // the ordinary shell alone at distance or if just the detail failed.
+  ...(current ? photoStairs.map(row => [...row, true]) : []),
 ];
 
 // The pale runs in the 2021 and 2026 flights cross the mapped lawn
@@ -214,9 +217,9 @@ export function measuredApproach(b, homes) {
 }
 
 export function houseSeats(byRow, active, terrain, site, seats) {
-  for (const [row, version, grades, surface = 0] of stairGrades) {
+  for (const [row, version, grades, surface = 0, closeOnly = false] of stairGrades) {
     const b = byRow.get(row);
-    if (!b || b[2] !== "BLDG" || seats?.has(b) || entryFor(b)?.file !== row + ".bin?v=" + version || !active(b)) continue;
+    if (!b || b[2] !== "BLDG" || seats?.has(b) || entryFor(b)?.file !== row + ".bin?v=" + version || !active(b, closeOnly)) continue;
     // A shared landing stays level. Split the small residual across the flights.
     const base = surface + grades.reduce((sum, [x, y, z]) => sum + terrain.elevationAt(x, y) - z, 0) / grades.length;
     const ordinary = site(b);
@@ -330,12 +333,16 @@ export function readDetail(data, entry, scale = index.scale) {
   for (let i = 0; i < corners.length; i++)
     if (corners[i] >= entry.vertices) throw Error("Bad house detail index");
   const point = i => [X + shape[i * 3] / scale, Y + shape[i * 3 + 1] / scale, shape[i * 3 + 2] / scale];
+  // In the 33 Hancock photo, the courses on the left continue through
+  // the change from warm gray to cool gray above the first floor.
+  const hancock = current && entry.id === "545-22" && entry.file === "5079.bin?v=8f6f873a8229";
   let n = 0;
   const groups = entry.groups.map(([kind, paint, count]) => {
     const indices = corners.subarray(n, n + count * 3);
     n += count * 3;
     return {
       kind, paint, indices,
+      boards: hancock && kind === "paint" && (paint === "#a59a90" || paint === "#bcc2bc"),
       get faces() {
         return Array.from({ length: count }, (_, i) =>
           [point(indices[3 * i]), point(indices[3 * i + 1]), point(indices[3 * i + 2])]);
@@ -427,8 +434,10 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
     }
   }
   for (const group of detail.groups) {
-    const { kind, paint, indices } = group;
-    const tint = surfaces[kind].tint, color = linear(paint);
+    const { boards, paint, indices } = group;
+    const kind = boards ? "wall" : group.kind;
+    const color = linear(paint);
+    const tint = boards ? paintOver(paint, surfaces.wall.batch.mat).toArray() : surfaces[kind].tint;
     if (kind === "paint") {
       for (let i = 0; i < indices.length; i++) {
         const p = 3 * indices[i];

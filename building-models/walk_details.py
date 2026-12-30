@@ -11,8 +11,8 @@ Each file holds triangles (vertices as int16 at SCALE to the foot from the origi
 panes of glass (float32: x, y, bottom, outward normal x and y, width, height). A model
 with only blank walls has no panes. index.json lists the groups in triangle order.
 `footing` colors the wall that Walk extends below the model on a sloping lot.
-`siding` names the timber color when the textured walls are the upper
-clapboards and the smooth coat underneath is the larger part of the house.
+`siding` names the timber color when the clapboards share a house
+with a larger brick or stucco section.
 """
 
 import json, pickle, struct, sys
@@ -111,10 +111,10 @@ def pack(row):
     if not look:
         sys.exit(f"Walk does not draw row {row} from a saved model. Run walk.py first.")
     color = COLORS | built["colors"]
-    # One textured wall batch per house. The low stucco at the end of
-    # Porter Road has most of the volume. Keep the clapboards shared by
-    # the adjoining gables even here, with smooth paint below.
-    siding = look[1] == "stucco" and len(look) > 8 and any(
+    # Use the textured wall batch for clapboards even when another
+    # material has more area. Stucco keeps its smooth paint at Porter.
+    # The brick return at 149 Hamilton has a separate masonry batch.
+    siding = look[1] in ("stucco", "brick") and len(look) > 8 and any(
         kind == "wood" and paint == color["wood"] for kind, paint, _ in look[8]
     )
     middle = np.array(saved["frame"]["origin"]) - ORIGIN
