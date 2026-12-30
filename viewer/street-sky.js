@@ -78,6 +78,9 @@ void main(){
   float daylight = 1. - nightFactor;
   float sun = daylight * (1. - smoothstep(.08,.47,cloudBias)) * (1. - dusk);
   vec3 sky = mix(low,high,sqrt(h));
+  #ifdef USE_CAMBRIDGE_SKY
+    sky = clearSky(sky, dir, towardSun, .78);
+  #endif
   vec2 uv = dir.xz / (h + .18) - cloudShift;
   float n = 0.;
   if (cloudBias > -.5) n = lite ? oc_noise(uv*1.1) : oc_cloudDensity(uv);

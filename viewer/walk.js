@@ -84,6 +84,7 @@ import { rampGradeSteps } from "./ramp-grades.mjs";
 import { drawTactile } from "./tactile.mjs";
 import { drawApproachSigns } from "./approach-signs.mjs";
 import { afterRain, precipitation } from "./rain.js";
+import { createAtmosphere } from "./atmosphere.mjs";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
@@ -2158,7 +2159,7 @@ function setup() {
   const fill = new T.HemisphereLight();
   city.add(sun, sun.target, fill);
   lighting = createLighting(sun, fill, skybox, city.fog, city.background,
-    summerPreview && summerSky(() => { dirty = true; }));
+    summerPreview && summerSky(() => { dirty = true; }), graphics === "full" ? createAtmosphere() : null);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : summerBudget && summerBudget.tier === 2 ? Math.min(4096, renderer.capabilities.maxTextureSize) : 2048);
   Object.assign(sun.shadow.camera, {

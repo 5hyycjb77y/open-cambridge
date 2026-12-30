@@ -79,6 +79,9 @@ void main(){
   vec3 zenith=high*(1.-.2*back);
   vec3 horizon=mix(low,vec3(.691,.783,.856),.17+.34*back);
   vec3 col=mix(zenith,horizon,exp(-4.6*pow(h,.82)));
+  #ifdef USE_CAMBRIDGE_SKY
+    col=clearSky(col,dir,towardSun,.72*(1.-.55*warmth));
+  #endif
   col=mix(col,horizon,.19*humidity);
   float air=1.-exp(-8.6*h);
   float forward=pow(mu,5.);
