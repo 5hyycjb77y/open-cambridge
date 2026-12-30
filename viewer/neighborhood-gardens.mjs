@@ -19,6 +19,19 @@ export const courts = new Map([
       [4518.372, -1412.405, 3.727, 4.437],
     ],
   }],
+  // Soden side of 382 Franklin. Leave the return to the porch open.
+  [376, {
+    trees: [],
+    shrubs: [
+      [989.875, -4247.542, 3.72, 7.92, "upright"],
+      [990.105, -4244.719, 4.32, 4.51],
+      [991.683, -4242.612, 2.89, 2.46],
+      [988.005, -4241.572, 2.54, 3.37],
+      [988.63, -4237.742, 3.84, 5.07],
+      [990.646, -4235.766, 3.19, 2.97],
+      [987.569, -4232.725, 3.49, 7.03, "upright"],
+    ],
+  }],
   // Putnam. The taller shrub sits below the window unit, beside the stair.
   [3778, {
     trees: [],
