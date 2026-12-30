@@ -53,11 +53,15 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     }
     // Retain the old clearance to the street house even after a
     // court house receives its first individual drawing.
-    const court = +key === 655 || +key === 3887;
+    const court = +key === 655 || +key === 3887 || +key === 820;
     if (court) {
-      const [street, gap] = +key === 655 ? [5975, 32.666] : [3869, 26.716];
+      const [street, gap] = +key === 655 ? [5975, 32.666] : +key === 820 ? [808, 22.081] : [3869, 26.716];
       assert.deepEqual(pairs, [[street, gap, digest(street)]]);
       assert.ok(!selected.has(+key) && !match(b, P));
+      if (+key === 820) {
+        assert.equal(models[key][2], "#46474a");
+        assert.equal(details[key].spec, "200ae16fe464");
+      }
     }
     assert.ok(selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || amory || court, "Check selection of row " + key);
     if (!separateBuildings(b, other, digest, parts)) {
@@ -102,7 +106,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.ok(!selected.has(rear) && details[rear]);
     assert.deepEqual(reviewed[wing].slice(1).map(([n]) => n), [rear]);
   }
-  for (const n of [820, 1295, 3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  for (const n of [1295, 3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
