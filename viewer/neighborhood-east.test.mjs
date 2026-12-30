@@ -64,6 +64,7 @@ function trace(row, dist = 35, mobile = false) {
 test("Illustrated courtyard houses use independent copies of the surveyed shells", () => {
   for (const [n, id, w] of [
     [4256, "665-18", 19.45], [4290, "665-10", 24.31], [4299, "665-9", 22.92],
+    [778, "374-49", 22.955],
     [4317, "682-9", 14.43], [4878, "594-2", 28.04],
     [4405, "660-24", 47.92], [5452, "488-1", 9.1], [5753, "456-14", 28.135],
   ]) {
@@ -106,6 +107,7 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     assert.ok(!walls.inside(x, y) && !inside(x, y, drive), "Fairmont path at " + [x, y]);
   }
   for (const [row, view] of [
+    [778, sites.get(778).study.courtView],
     [4317, fair.study.courtView], [4878, franklin.study.streetView],
     [4405, sites.get(4405).study.courtView], [5452, sites.get(5452).study.streetView],
     [5753, sites.get(5753).study.courtView], [5903, sites.get(5903).study.courtView],
@@ -234,6 +236,57 @@ test("The two building notes lead to separate records on the shared parcels", ()
   assert.equal(rear.study.address, undefined);
   assert.match(exteriorSource(4405, rear.study).url, /11perrystbza223906documents1\.pdf#page=15$/);
   for (const { b } of [front, rear]) assert.equal(exteriorSource(b[4], districtStudy(b, false)), undefined);
+});
+
+test("102-R Inman has three roof lights and stops at the shared walls of 102-2", () => {
+  const { b, study, display, shape, size, frames, roof } = sites.get(778);
+  assert.deepEqual(b[5], [[10974, 100]]);
+  assert.equal(study.address, "102-R Inman Street");
+  assert.equal(exteriorSource(778, study).url, "https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035");
+  assert.ok(!sites.has(16555) && !sites.has(6605));
+  const front = frames[0], near = trace(778);
+  assert.deepEqual(display.index, shape.index);
+  const v = display.vertices;
+  for (let i = 0; i < v.length; i += 3) {
+    assert.equal(v[i], shape.vertices[i]);
+    assert.equal(v[i + 1], shape.vertices[i + 1]);
+    if (shape.vertices[i + 2] < size.base + 1) assert.equal(v[i + 2], shape.vertices[i + 2]);
+    else {
+      const d = (v[i + 1] - front.Y) * front.u - (v[i] - front.X) * front.v;
+      assert.ok(Math.abs(v[i + 2] - size.base - (13.335 - 0.0803 * d)) < 0.001);
+    }
+  }
+  const crowns = near.form.filter(({ args }) => args[2] === 0x7c9298);
+  assert.equal(crowns.length, 3);
+  for (const { f, args: [outline] } of near.form) {
+    assert.ok(f.front);
+    for (const [u, h, d] of outline) {
+      const x = f.X + u * f.u + d * f.v, y = f.Y + u * f.v - d * f.u;
+      const rise = h - Math.max(...roof.map(t => roofHeight(x, y, t)));
+      assert.ok(Math.abs(rise - 0.485) < 0.001 || Math.abs(rise - 0.72) < 0.001);
+    }
+  }
+  // Contact on the high end spans the last 11.17 feet and wraps
+  // around the first 6.22 feet of the long side facing the court.
+  for (const { f, args: [x, , , w] } of [...near.box, ...near.glass]) {
+    assert.ok(f.front || Math.abs(f.bearing - 298.81) > 1);
+    if (f.w > 30) assert.ok(x - w / 2 > 7);
+  }
+  const side = frames.find(f => f.w > 30);
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  const base = buildingSite(b, terrain, streets).base;
+  const rise = (u, d) => terrain.elevationAt(side.X + u*side.u + d*side.v,
+    side.Y + u*side.v - d*side.u) - base;
+  const boxes = [];
+  draw({ ...side, rise, fine: true, dist: 30 }, {
+    box: (...args) => boxes.push(args), glass() {},
+  }, study);
+  const step = boxes.find(([, , , w]) => w === 5.303);
+  const threshold = step[1] + step[4];
+  for (const u of [9.4, 11.76, 14.12]) {
+    const lift = threshold - (rise(u, 0.81) + 0.357);
+    assert.ok(lift > 0.12 && lift < 0.21);
+  }
 });
 
 test("The square entrance tower and the recessed gable belong to 334 Broadway", () => {
@@ -394,6 +447,7 @@ test("Antrim keeps the two roof pitches over inset walls and steps down toward t
 test("The open porches and dormers have closed shells and walls behind each pane", () => {
   for (const [n, counts, labels] of [
     [4299, [48, 40], ["41"]], [4290, [61, 82], ["46", "48"]],
+    [778, [10, 15], []],
     [4317, [43, 19], ["25A"]], [4878, [47, 8], []], [4405, [37, 26], []],
     [5753, [45, 0], ["141"]], [5903, [18, 4], ["14"]],
   ]) {

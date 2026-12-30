@@ -26,6 +26,23 @@ The [illustration](../viewer/neighborhood-east-antrim.mjs) follows the two slope
 
 The City supplies a footprint and height for this building without a matched model. Geometry retains that extrusion. Switching the drawings off restores Walk’s earlier estimated gable.
 
+## The low roof behind 102–104 Inman Street
+
+### 778 / 374-49 · [102-R Inman Street](../walk.html?light=day#F_763913_2960806~row-778)
+
+Checked December 30, 2026. [City address point 30946](../data/addresses.csv) identifies 102-R on [lot 110-6](https://gis.cambridgema.gov/blockmaps/Block_110.pdf). The [2009 commission minutes, MC-3536](https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/meetingminutes/midcambridge/2009/minutes_mc_20091005.pdf#page=2) distinguish the rear house from the garage and describe a proposal to connect them. The proposal alone does not establish the finished design. The street building (6605) and adjoining 102-2 (16555, point 30947) retain their own drawings.
+
+The [City’s 2023 and 2024 views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) show two pairs of tall windows in a yellow wall. Round the corner and a broader opening sits between two sidelights. The [illustration](../viewer/neighborhood-east-inman-rear.mjs) uses two glazed doors there, with the sill set to the local ground. Shadows obscure the lower panels. The hardware, lamps, trim, low planting and end window are estimates. A mapped stair behind the house descends below grade in the [2021 scan](https://www.fisheries.noaa.gov/inport/item/69417). Walk does not cut into the terrain there.
+
+The [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer/export?bbox=763830,2960665,764066,2960901&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image), [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=763830,2960665,764066,2960901&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=763830,2960665,764066,2960901&bboxSR=2249&imageSR=2249&size=1180,1180&format=jpg&f=image) aerials show three square roof lights. A fourth belongs to 102-2. On the rear side, two short overhangs drop faster than the main roof.
+
+| Check | Result |
+| --- | --- |
+| Roof | Fitted the main slope to 499 building returns and checked the narrower wing separately with 28. The roof falls about 0.08 ft per foot of run. Only the ten upper vertex heights change in the Illustrated copy. |
+| Height check | Reserved one in three 3 ft squares on a staggered grid. At 258 reserved building returns at least 1.25 ft inside the plan, median absolute difference from the roof triangles falls from 0.28 to 0.09 ft. The 95th percentile falls from 0.84 to 0.65 ft. These figures exclude the added skylight caps. |
+| Wall check | Registered the two visible wall spans at their eaves in both City views. Mean intersection over union of drawn glass with four marked window groups in 2023 and six in 2024 is 0.90. Both views guided placement. This comparison excludes the doors and partly hidden returns. |
+| Shared corner | The two City outlines touch for about 11.2 and 6.2 ft along adjoining walls. Both runs stay blank. New trim stops at least 0.91 ft from 102-2. The direct Illustrated link faces the court. Geometry retains the original roof and approach. |
+
 ## The rear courtyard on Elm Street
 
 ### 5753 / 456-14 · [139–141 Elm Street](../walk.html?light=day#F_764996_2960223~row-5753)

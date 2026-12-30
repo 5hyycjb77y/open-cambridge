@@ -2,6 +2,16 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // 102-R Inman. Low clusters between the two west windows,
+  // below the court light and beside the sunken rear steps.
+  [778, {
+    trees: [],
+    shrubs: [
+      [2937.11, -2199.63, 4.35, 2.48],
+      [2941.26, -2237.49, 1.93, 2.26], [2943.19, -2238.73, 2.04, 2.62],
+      [2968.42, -2217.70, 3.43, 3.56], [2967.80, -2219.98, 2.89, 3.64],
+    ],
+  }],
   // Charlestown Avenue, inside the raised bed at wall 1879. The
   // 2021 high returns cluster toward the middle. Include the rise
   // from terrain to soil when drawing the lower cover on either side.
