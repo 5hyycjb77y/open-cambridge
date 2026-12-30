@@ -40,7 +40,7 @@ test("the photo links face the intended building from the mapped street", () => 
     [4846, "Soden St", "walks"], [4848, "Pleasant St", "walks"], [4863, "Pleasant St", "walks"],
     [4874, "Soden St", "drives"], [4964, "Howard St", "drives"], [4981, "Franklin St", "drives"],
     [5458, "Centre St", "walks"], [5740, "Thorndike St", "walks"], [5743, "Thorndike St", "walks"],
-    [6654, "Dana St", "walks"],
+    [1295, "Meadow Way", "drives"], [6654, "Dana St", "walks"],
     [3940, "Pearl St", "walks"], [5406, "Seckel St", "walks"],
     [5699, "Windsor St", "walks"], [5705, "Thorndike St", "walks"],
     [5331, "Tremont St", "walks"], [6137, "Otis St", "walks"], [6499, "Windsor St", "walks"],
@@ -100,7 +100,7 @@ test("only 510 Putnam has separate street heights for the porch and overhanging 
 test("the 179 Prospect link looks past the street tree toward the porch", () => {
   const house = byRow.get(5538);
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
-    [3658, 3767, 3839, 3858, 3940, 4041, 4043, 4059, 4087, 4105, 4107, 4130, 4149, 4150,
+    [1295, 3658, 3767, 3839, 3858, 3940, 4041, 4043, 4059, 4087, 4105, 4107, 4130, 4149, 4150,
       4161, 4162, 4166, 4188, 4212, 4259, 4322, 4349, 4413, 4435, 4499,
       4544, 4560, 4578, 4593, 4594, 4617, 4636, 4657, 4659, 4661, 4679,
       4730, 4737, 4806, 4820, 4846, 4848, 4863, 4874, 4964, 4981, 5191,
