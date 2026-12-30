@@ -72,6 +72,11 @@ class Kit(unittest.TestCase):
         check([dict(pane=0, fraction=.975)], left, board(0, 1.9, .3))
         # The two sides of the same half-width shutter are counted once.
         check([], left, board(-2, 0, .2))
+        # Both faces of a 3.6 ft board over 4 ft of glass. The stored
+        # normal can give the same edge two slightly different positions.
+        # Exactly 90% stays clear. A wider board still raises the flag.
+        check([], board(-1.8, 1.8, .1), board(-1.8, 1.8, .3))
+        check([dict(pane=0, fraction=.925)], board(-1.8, 1.9, .1), board(-1.8, 1.9, .3))
         check([], board(-2, 2, 0), board(-2, 2, 1.0))
         # A pitched return crosses both sides of the depth interval.
         # Clipping only its bounding box would flag both panes.
