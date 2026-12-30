@@ -8,6 +8,42 @@ Architectural illustrations for Walk Cambridge. Studies and references checked o
 - Observations below distinguish current or archival views from design documents. Some views were available only as descriptions of images or plan sheets. City property links identify the FY 2027 parcel records used on the study date. Their exterior photographs can be undated, show construction or depict another building on a large parcel. Photo-based notes below apply only to the visible building matched to the plan. No imagery or logos are embedded. Colors, bay counts, frame depths, sign placement, illuminated interiors, hidden sides and small roof details are reconstructions. A number above an entrance is an address cue. It does not certify a current plaque or tenant.
 - These studies affect illustration mode. Cornices, canopies, entrance paving and raised roof details have no collision geometry. The source terrain, public ways and cadastral outlines remain intact. Shadow and reflection cues use Walk's existing renderer. At distance and on phones, small trim and repetitive details are simplified. Movement, fire access and accessible routes cannot be inferred from these drawings.
 
+## Perry and Pearl rear houses
+
+Checked December 30, 2026. Each path leads past another house with a separate drawing. Neither parcel photograph establishes the rear façade. The two photographs match the existing front-house studies at 4323 and 3857. For the buildings behind them, compare the [City address points](../data/addresses.csv), the Historical Commission inventories below and the [2023 and 2024 oblique views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035).
+
+### [8½ Perry Street](../walk.html?light=day#F_762495_2957076~row-4298) · 4298 / 676-15
+
+Follow the narrow walk on [103-34](https://gis.cambridgema.gov/blockmaps/Block_103.pdf) around the projecting porch of 8 Perry. The [older inventory](https://cdash.cambridgema.gov/s/cdash/item/118305) calls the blue house behind it 8A. City point 10865 now places 8½ here. The left bay has three faces. The middle windows span about 2½ to 2¾ feet. The sashes on the slanted faces are under two feet wide. Above the front landing a shallow gable covers the posts, with a short flight extending beyond the covered footprint. The roof falls toward the center. A small enclosure at the back rises about eight feet above it.
+
+The path bends clear of the front house. In plan, the nearest edges of the new trim are 2.19 ft from 4323’s porch and 2.65 ft from the full drawing at 4281. The path itself comes within 0.53 ft of the first porch. Both earlier separation checks remain in place. The hold at 4304 and the sampled roof color `575a5e` stay intact.
+
+### [249 Pearl Street](../walk.html?light=day#F_761755_2956041~row-3860) · 3860 / 711-32
+
+Point 5064 identifies the yellow three-decker on [102-145](https://gis.cambridgema.gov/blockmaps/Block_102.pdf). The [inventory photograph](https://cdash.cambridgema.gov/s/cdash/item/118114) shows the porch to the left of a three-sided bay. The broad white cornice projects farther than the windows. A second bay faces the garages. Two clusters above the membrane coincide with chimney stacks in the [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer) and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) aerials. The laser survey classified those high returns as vegetation, so the two stacks are estimates. The screened rear corner has no simulated interior.
+
+The new trim clears the City outlines of 3843 and 3857 by 2.68 and 4.92 ft and their saved models including trim by 2.45 and 4.72 ft. The garages at 138, 142 and 145 stay at least 2.54 ft away. The hold at 3877 and the sampled color `3d4247` remain.
+
+### Checks and limitations
+
+Door panels in the deep shade, rail profiles, path joints and obscured openings are estimates. Both drawings use separate copies of the shells in Illustrated. The ordinary windows and the original City geometry remain available. No change to parcel labels, unit assignments, routing or tree records.
+
+Five 2024 fitting views per building compare the projected Walk glass with marks on visible windows. A window can appear in several views. The overlap is the mean intersection divided by union per observation. Corner errors use the 1,320 × 880 images. These numbers describe the fit to the views used for drawing.
+
+| House | Distinct windows | Observations | Mean overlap | Median / largest corner miss |
+| --- | ---: | ---: | ---: | ---: |
+| Perry | 17 | 41 | 0.846 | 3.80 / 21.47 px |
+| Pearl | 23 | 54 | 0.829 | 4.13 / 20.36 px |
+
+For the [2021 laser survey](https://www.fisheries.noaa.gov/inport/item/69417), reserve every third three-foot cell in a staggered grid. Compare building returns at least 1.25 ft inside the City footprint with the highest roof triangle at each point. The table gives absolute vertical distances in feet at points covered by both versions.
+
+| House | Reserved | Covered by City / Illustrated / both | Median, City → Illustrated | 95th percentile, City → Illustrated |
+| --- | ---: | ---: | ---: | ---: |
+| Perry | 599 | 599 / 597 / 597 | 1.762 → 0.082 | 24.518 → 23.154 |
+| Pearl | 362 | 358 / 362 / 358 | 0.313 → 0.062 | 0.575 → 0.221 |
+
+The largest differences from the illustrated roofs are still 33.72 ft and 20.20 ft. At Perry, 46 reserved returns lie below 34 ft, including 29 within 1½ ft of the projected roof perimeter. Their heights vary even at nearly the same plan location. Comparing all of them with the top roof can overstate its error. The check retains these points and does not establish the height of a particular lower surface.
+
 ## Rollins Court, Soden Street and Webster Avenue
 
 Checked December 30, 2026. Each drawing follows one City building. The [address points](../data/addresses.csv) distinguish the doorways on each lot. The [2023 and 2024 City views](https://experience.arcgis.com/experience/a787915721824e38bacf603ba05df035) help match the buildings to the photographs. Geometry retains the 2010 solids.
