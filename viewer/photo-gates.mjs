@@ -19,6 +19,9 @@ const cuts = [
   // photo-0. Allow for the newels and keep both garden returns.
   { row: 3658, id: 17087, path: [9628, -75152, 9795, -74944, 10126, -74548, 10354, -74733, 10310, -74785],
     segment: 2, from: .61, to: .84 },
+  // 30 Chalk. Estimate the gate under the veranda. Preserve both
+  // sides of the surveyed line and the passage beyond the house.
+  { row: 4349, id: 5582, path: [5547, -58236, 5768, -58415], segment: 0, from: .093, to: .30 },
   // At 124–126 Hamilton center the board gate between the two doors.
   { row: 3858, id: 14625, path: [13014, -69499, 12982, -69478, 13054, -69390, 13290, -69575, 13207, -69682, 13192, -69670],
     segment: 2, from: .695, to: .834 },

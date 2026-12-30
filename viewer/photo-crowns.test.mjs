@@ -4,7 +4,7 @@ import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import { Box3, DataUtils, Ray, Triangle, Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
-import { houseSeats, readDetail } from "./house-details.mjs";
+import { courtTree, houseSeats, readDetail } from "./house-details.mjs";
 import { createTerrain } from "./terrain.js";
 import { generateTrees } from "./green.js";
 import { photoCrowns } from "./photo-crowns.mjs";
@@ -16,9 +16,16 @@ const read = name => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + nam
 const inventory = read("tree-inventory"), shapes = read("tree-shapes"), yards = read("yard-trees");
 const points = inventory.records.map(row => row.slice(0, 3));
 addExtraTrees(points, inventory, shapes, [...extra.trees, ...yardTrees(yards)]);
-const survey = treeShapes(inventory, shapes);
+const raw = treeShapes(inventory, shapes);
+const survey = courtTree(inventory, yards, raw);
 const fitted = photoCrowns(inventory, yards, survey);
-const ids = [754, 755, 1209, 3898, 5364, 6255, 7360, 37878, 52661, 53164, 53169, 53347, 53350, 54842, 54846, 55585, 55590, 55911, 55912];
+const ids = [
+  754, 755, 797, 804, 805, 1209, 3354, 3381, 3382, 3898, 4624,
+  4625, 4640, 4657, 5364, 6255, 7360, 16439, 19467, 37878, 50963, 51541,
+  51545, 51547, 51550, 51574, 51597, 52661, 52719, 52720, 52727, 52746, 52747,
+  53164, 53169, 53347, 53350, 53622, 53625, 53647, 53650, 53651, 54842, 54846,
+  55585, 55590, 55911, 55912,
+];
 
 function point(i, level, shape) {
   const [x, y, dbh] = points[i];
@@ -32,7 +39,21 @@ function draw(input) {
 test("the photo fits keep the surveyed trees and skip changed records", () => {
   assert.equal(photoCrowns({ ...inventory, sha256: "" }, yards, survey), survey);
   assert.equal(photoCrowns(inventory, { ...yards, sha256: "" }, survey), survey);
-  assert.deepEqual(points.flatMap((_, i) => fitted(i)?.facade ? [i] : []), ids);
+  // The Decatur garden is on the opposite side from 140 Pearl.
+  // Never apply the latter in isolation to the unaltered survey.
+  assert.equal(survey(53651).variant, "decatur");
+  assert.deepEqual(photoCrowns(inventory, yards, raw)(53651), raw(53651));
+  const other = { ...survey(53651), variant: "another house" };
+  assert.equal(photoCrowns(inventory, yards, i => i === 53651 ? other : survey(i))(53651), other);
+  // Walk fits rear courts first. Those crowns must pass through intact
+  // and are separate from the trees changed by the photo drawings.
+  const added = [];
+  for (let i = 0; i < points.length; i++) {
+    const before = survey(i), after = fitted(i);
+    if (before?.facade) assert.deepEqual(after, before, "court tree " + i);
+    else if (after?.facade) added.push(i);
+  }
+  assert.deepEqual(added, ids);
   for (const i of ids) {
     const source = survey(i);
     assert.equal(source.facade, undefined);
@@ -56,7 +77,10 @@ test("the photo fits keep the surveyed trees and skip changed records", () => {
 // Test both directions against the delivered faces and panes, including
 // their actual heights on the terrain. Index in five-foot cells.
 function houseFaces(terrain) {
-  const rows = [3658, 3858, 5260, 5371, 5939, 6234, 6491, 6799, 8108];
+  const rows = [
+    216, 3658, 3858, 4041, 4043, 4059, 4107, 4161, 4188, 4212, 4259,
+    4322, 4349, 4499, 5260, 5371, 5939, 6234, 6491, 6799, 8108,
+  ];
   const houses = new Map(rows.map(n => [n, [index.rows[n].id, , "BLDG", , n]]));
   const seats = houseSeats(houses, () => true, terrain, () => ({ bottom: 0 }));
   const grid = new Map(), box = new Box3();
