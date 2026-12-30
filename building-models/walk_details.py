@@ -38,6 +38,10 @@ RIVER_PORCH = (4617, "628-21", "8e03bc49c3c5")
 PLEASANT_PAIR = (4544, "641-8", "4939c4ded215")
 WILLIAM_ENTRY = (4636, "633-7", "814c583b1173")
 PLEASANT_WING = (4730, "623-14", "31d738ece952")
+DANA_STEPS = (6654, "399-7", "6ccc1e35d711")
+PLEASANT_HOOD = (4863, "604-1", "901b9552c321")
+THORNDIKE_SASH = (5743, "465-21", "57fda73efe73")
+THORNDIKE_RECESS = (5740, "458-33", "e3ffc321ee7b")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -318,6 +322,22 @@ def fit_flight(vertices, landing, measured, lawn):
 
 def secondary_flight(key, name, vertices, faces):
     """Meet the illustrated yard while keeping the street entrance at its own level."""
+    if key == DANA_STEPS:
+        # 43–45 Dana. The walk rises .54 ft across the three posts in
+        # photo 10867. Carry the crossfall through the bottom tread and
+        # taper it to zero at the level porch. Both side porches have
+        # that same landing height, but the lawns differ by 1.64 ft.
+        if name == "front steps":
+            grade = .7984 + .030 * (vertices[:, 1] + .8)
+            return fit_flight(vertices, 3.3, .7984, grade), faces
+        if name == "left porch steps":
+            return fit_flight(vertices, 3.3, .8069, 1.216), faces
+        if name == "right porch steps":
+            return fit_flight(vertices, 3.3, .0826, -.424), faces
+        if name == "step posts 3":
+            v = vertices.copy()
+            v[v[:, 2] < .61, 2] = .35
+            return v, faces
     if key == KENWOOD_DECK and name == "steps 1":
         # Kenwood. Walk models a smaller drop from the deck to the rear
         # yard. Its lawn is at 8.89 + .31 ft against a 9.23 ft base.
@@ -437,8 +457,102 @@ def rounded_lights(key, name, vertices, faces):
     return mesh.vert_properties, mesh.tri_verts
 
 
+def thorndike_sash(name, vertices, faces):
+    """109 Thorndike. The pale eyebrow follows the bowed top of the glass.
+
+    Retain the photo's jambs, sill, meeting rail and pane depth. In the
+    drawing the separate cap above them was solid. Open it to the arc
+    visible in photo-0, masking the corners of the same rectangular pane.
+    """
+    def whole(solid):
+        mesh = solid.to_mesh()
+        return mesh.vert_properties[:, :3], mesh.tri_verts
+
+    def front(section, x, end):
+        return build.Manifold.extrude(section, end-x).rotate([90, 0, 90]).translate([x, 0, 0])
+
+    def arc(r, rise):
+        return [(-1.545 + r*np.cos(t), 29.32 + rise*np.sin(t)) for t in np.linspace(np.pi, 0, 25)]
+
+    if name == "attic glass":
+        v = vertices.copy()
+        v[v[:, 2] > 29, 2] = 30.21
+        return v, faces
+    if name in ("A front", "attic casing"):
+        # Cut to the back of the same reveal. Trim the existing square
+        # head off the casing without shortening the two straight jambs.
+        cut = build.outline(arc(1.275, .89) + [(-.27, 29), (-2.82, 29)])
+        body = build.Manifold(build.Mesh(vert_properties=np.array(vertices, np.float32),
+                                         tri_verts=np.array(faces, np.uint32)))
+        if name == "attic casing":
+            return whole(body - build.box(-34, -33, -4, 1, 29.32, 30))
+        return whole(body - front(cut, -33.57, -33.05))
+    if name == "attic frame":
+        # The photograph reads as a single sash above the meeting rail.
+        outer = build.outline(arc(1.275, .89) + [(-.27, 24.97), (-2.82, 24.97)])
+        inner = build.outline(arc(1.115, .73) + [(-.43, 25.13), (-2.66, 25.13)])
+        return whole(front(outer - inner, -33.30, -33.07)
+                     + build.box(-33.26, -33.12, -2.71, -.38, 27.07, 27.23))
+    if name in ("attic arch", "attic arch cornice", "attic arch roof"):
+        # Three nested profiles for the casing, outer bead and drip.
+        r, h, x, width = {
+            "attic arch": (1.275, .89, -33.54, .36),
+            "attic arch cornice": (1.52, 1.135, -33.60, .14),
+            "attic arch roof": (1.61, 1.225, -33.67, .105),
+        }[name]
+        return whole(front(build.outline(arc(r, h) + arc(r+width, h+width)[::-1]), x, -33.38))
+    return vertices, faces
+
+
+def thorndike_entry(key, name, vertices, faces):
+    """Set the existing entrance behind the two pale tread edges in photo 1273."""
+    if key != THORNDIKE_RECESS:
+        return vertices, faces
+    if name in ("entry", "entry glass"):
+        return vertices + [3.3, .36, 1.14], faces
+    if name in ("A", "arched gable", "arched gable on 5"):
+        # The arch springs from a projection spanning both the narrow
+        # middle wall and its isolated dark foundation course.
+        solid = build.Manifold(build.Mesh(vert_properties=np.array(vertices, np.float32),
+                                          tri_verts=np.array(faces, np.uint32)))
+        void = build.box(-22, -17.53, -4.15, 1.55, -.6, 7.97)
+        cut = solid - void
+        if not 0 < cut.volume() < solid.volume():
+            raise ValueError(f"Check the Thorndike recess against {name}")
+        mesh = cut.to_mesh()
+        return mesh.vert_properties[:, :3], mesh.tri_verts
+    return vertices, faces
+
+
 def entrance_edges(key):
     """Profiles seen in the street photos, with estimated depths and post widths."""
+    if key == PLEASANT_HOOD:
+        # At 10–12 Pleasant the blue posts stand on the landing. One
+        # lower concrete tread passes between the two short rail ends.
+        yield "#a3a29d", build.box(-25.57, -24.64, -5.3, 1.9, -.55, .6)
+        for y in (-5, 1.7):
+            yield "#454f68", build.box(-25.52, -25.38, y-.07, y+.07, .56, 3.83)
+            yield "#454f68", build.box(-25.55, -24.15, y-.075, y+.075, 3.76, 3.9)
+    if key == THORNDIKE_RECESS:
+        # 121 Thorndike. The white half-round head shelters the dark
+        # flight. Its depth and the lower rise hidden by a car are
+        # estimates. The side boards and sloping rail are on the left.
+        lining, stair = "#cccac4", "#443d3c"
+        for y in (-4.12, 1.32):
+            yield lining, build.box(-21.45, -17.5, y, y+.19, -.12, 7.95)
+        yield lining, build.box(-21.45, -17.5, -4.12, 1.51, 7.82, 8)
+        yield stair, build.box(-17.62, -17.50, -3.98, 1.34, 1.75, 7.86)
+        flight = []
+        for i in range(3):
+            x, z = -21.78 + i*.94, (i+1)*.6
+            flight.append(build.box(x, -17.5, -3.98, 1.38, -.46, z))
+            if i:
+                yield "#c4c0b4", build.box(x-.06, x+.12, -3.93, 1.32, z-.065, z+.012)
+        yield stair, build.total(flight)
+        for x in (-21.32, -20.19, -19.06, -17.93):
+            yield stair, build.box(x, x+.24, 1.24, 1.35, 1.9, 6.72)
+        yield stair, build.hull([(x, y, z+t) for x, z in ((-21.36, 3.34), (-18.22, 5.25))
+                                 for y in (1.05, 1.31) for t in (0, .13)])
     if key == KENWOOD_DECK:
         # Only the outside of the descending stair has a rail in 5859.
         # Meet the post on the landing. The opposite rail stays horizontal.
@@ -622,12 +736,12 @@ def entrance_joinery(row, building_id, digest, name, v):
 
 
 def porch_profiles(row, building_id, digest):
-    """Continuous soffits for the block samples under three porches.
+    """Continuous soffits for the block samples under porches and gables.
     Keep the saved depth, piers, capitals, half walls and keystones.
     """
     key = row, building_id, digest
     if key not in ((4212, "691-2", "c49eb1a040d4"), (4349, "682-5", "5c360610692c"),
-                    PLEASANT_PAIR):
+                    PLEASANT_PAIR, THORNDIKE_RECESS):
         return {}
 
     def arc(mid, radius, base, rise, quarter=False):
@@ -639,6 +753,14 @@ def porch_profiles(row, building_id, digest):
         if side:
             return solid.rotate([90, 0, 0]).translate([0, end, 0]).to_mesh()
         return solid.rotate([90, 0, 90]).translate([start, 0, 0]).to_mesh()
+
+    if row == 5740:
+        # 121 Thorndike. Carry the two curves through the 21 stepped
+        # samples below the mansard cap. Retain both short straight
+        # returns to the eaves, and the little light set behind them.
+        band = ([(-5.2, 23), (-4.2, 23)] + arc(0, 4.2, 24.5, 4.2)
+                + [(4.2, 23), (5.2, 23)] + arc(0, 5.2, 25.35, 4.42)[::-1])
+        return {"arch band": panel(band, -22.6, -21.2)}
 
     if row == 4544:
         # At 59 Pleasant the white arches in photo-0 are open above.
@@ -971,6 +1093,8 @@ def pack(row, compact=False, fit_grid=False):
                 v, f = panel.vert_properties, panel.tri_verts
         if material == "ground":
             continue
+        if site == PLEASANT_HOOD and name.startswith("entry hood posts "):
+            material = "iron"
         if site == WILLIAM_ENTRY and name == "front steps":
             material = "concrete"
         if material == "door":
@@ -989,7 +1113,11 @@ def pack(row, compact=False, fit_grid=False):
             v = montgomery_grade(name, v)
         elif putnam:
             v = putnam_grade(name, v)
-        elif row in (4087, 4578, 4730):
+        elif site == THORNDIKE_SASH:
+            v, f = thorndike_sash(name, v, f)
+        elif site == THORNDIKE_RECESS:
+            v, f = thorndike_entry(site, name, v, f)
+        elif site == DANA_STEPS or row in (4087, 4578, 4730):
             v, f = secondary_flight(site, name, v, f)
         elif laurel:
             v = laurel_grade(name, v)
