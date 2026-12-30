@@ -4351,6 +4351,18 @@ test("only the matching Prison Point screens use the sloping crowns and their ow
   layer.finish();
   const mesh = group.getObjectByName("District screens");
   assert.ok(mesh.geometry.index, "no second terrain skirt");
+  assert.ok(mesh.castShadow && mesh.receiveShadow);
+  const paving = group.getObjectByName("District court paving");
+  assert.ok(paving.geometry.index && paving.receiveShadow && !paving.castShadow);
+  assert.equal(paving.material, mesh.material);
+  const pavement = paving.geometry.attributes;
+  assert.equal(pavement.uv.count, pavement.position.count);
+  assert.equal(paving.userData.rows.length, pavement.position.count / 3);
+  assert.ok(paving.userData.rows.every((n) => n === 5866));
+  for (let j = 0; j < pavement.position.count; j++) {
+    assert.equal(Math.abs(pavement.normal.getY(j)), 1);
+    assert.equal(pavement.uv.getX(j), finishes.indexOf("exposed aggregate"));
+  }
   const { position, uv } = mesh.geometry.attributes;
   assert.equal(uv.count, position.count);
   assert.equal(mesh.userData.rows.length, position.count / 3);

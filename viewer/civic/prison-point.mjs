@@ -285,6 +285,7 @@ function courtPanels(plan) {
 
 function court(f, p) {
   const stone = p.screen ?? p.form;
+  const pavement = p.pavement ?? stone;
   const planter = local(bed).slice(0, -1);
   const inner = offset(planter, -0.4, true),
     outer = offset(planter, 0.4, true);
@@ -328,14 +329,14 @@ function court(f, p) {
   if (f.dist < 345) {
     inlay ??= courtPanels(plan);
     for (const [path, tone] of inlay)
-      stone(
+      pavement(
         path.map((a) => point(a, back)),
         0,
         tone,
         "plan",
       );
   } else {
-    stone(
+    pavement(
       plan.map((a) => point(a, back)),
       0,
       border,
@@ -354,7 +355,7 @@ function court(f, p) {
       l = level(i + 1);
     side(p.form, [x, near], [x, far], l - 0.018, l - 0.018, y, y, 0x837668);
     if (i === 3) break;
-    stone(
+    pavement(
       [
         [x, l, near],
         [x + run, l, near],

@@ -351,7 +351,7 @@ export function districtLayer({
   const gravel = ground && gravelLayer();
   const photographs = summerPreview && textured;
   const material = districtWall(field, mobile, photographs);
-  let painted = false, screens;
+  let painted = false, screens, courtPaving;
   return {
     affected,
     terraces,
@@ -422,6 +422,8 @@ export function districtLayer({
           // terrain pass must not add another skirt to the same faces.
           screens ??= ornaments(group, true, material);
           pen.screen = screens.writer(f, art.uv[0]);
+          courtPaving ??= ornaments(group, true, material);
+          pen.pavement = courtPaving.writer(f, art.uv[0]);
           f.screenWalls = streets?.perimeters?.walls;
         }
         if (summerPreview && textured && study.photoDetails && ground && sky) study.photoDetails(f, group);
@@ -503,6 +505,7 @@ export function districtLayer({
       yield;
       details.finish();
       screens?.finish();
+      courtPaving?.finish({ pavement: true });
       yield;
       loose.finish();
       if (!painted) material.dispose();

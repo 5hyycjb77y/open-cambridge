@@ -34,7 +34,7 @@ export function ornaments(group, loose = false, wallMaterial) {
       }
     };
   }
-  function finish() {
+  function finish({ pavement = false } = {}) {
     if (!owners.length) return;
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
@@ -43,9 +43,18 @@ export function ornaments(group, loose = false, wallMaterial) {
     g.computeVertexNormals();
     if (loose) g.setIndex(owners.flatMap((_, i) => [3 * i, 3 * i + 1, 3 * i + 2]));
     const m = new T.Mesh(g, wallMaterial ?? new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
-    m.name = wallMaterial ? "District screens" : loose ? "District yard objects" : "District stonework and tracery";
+    m.name = pavement
+      ? "District court paving"
+      : wallMaterial
+        ? "District screens"
+        : loose
+          ? "District yard objects"
+          : "District stonework and tracery";
     m.userData.rows = new Uint32Array(owners);
-    m.castShadow = m.receiveShadow = true;
+    // The horizontal court receives shadows from the risers and walls.
+    // Drawing it into its own shadow map causes bands at phone resolution.
+    m.castShadow = !pavement;
+    m.receiveShadow = true;
     group.add(m);
   }
   return { writer, finish };
