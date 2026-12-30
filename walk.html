@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=e3e6597b8b" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=fda2a1f71b" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -519,6 +519,7 @@
       #droneBar dt {font-size:11px;color:#5b6675}
       #droneBar dd {margin:0;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
       #droneBar b {font-size:19px}
+      #droneHealth[data-low] {color:#a13620}
       #droneBar p {flex-basis:100%;margin:0;text-align:center;font-size:12px;color:#5b6675}
       #droneBar kbd {display:inline-block;min-width:18px;margin-left:3px;padding:1px 4px;border:1px solid var(--edge);border-radius:5px;background:white;color:var(--ink);font:600 11px system-ui;text-align:center}
       #droneBar .droneActions {display:flex;gap:6px}
@@ -531,7 +532,9 @@
       @media (any-pointer:coarse), (max-width:790px) {
         #droneBar {bottom:auto;top:112px;gap:6px 12px;padding:7px 10px;width:max-content}
         #droneBar p {display:none}
-        #droneBar dl {gap:10px}
+        #droneBar dl {gap:clamp(5px,2vw,10px)}
+        #droneBar dl div {min-width:0}
+        #droneBar b {font-size:clamp(15px,4.5vw,19px)}
         body[data-riding=drone] #map {display:none}
         body[data-riding=drone] #dronePads {display:flex;justify-content:space-between;position:fixed;left:18px;right:18px;bottom:max(26px,env(safe-area-inset-bottom));z-index:4;pointer-events:none}
         #dronePads > div {position:relative;width:132px;height:132px;border-radius:50%;background:#fcf4e58c;border:2px solid #fcf4e5e0;box-shadow:0 2px 14px #26375233;display:grid;place-items:center;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -2203,7 +2206,7 @@
       <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
-      <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div></dl>
+      <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div><div><dt>Health</dt><dd><b id="droneHealth">100</b>%</dd></div></dl>
       <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button></div>
       <p><kbd>W</kbd><kbd>S</kbd> up, down <kbd>A</kbd><kbd>D</kbd> turn <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly <kbd>Shift</kbd> fast</p>
     </section>

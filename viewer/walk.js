@@ -165,6 +165,7 @@ import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
+import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
 import { bostonSteps } from "./boston.mjs";
@@ -1712,7 +1713,7 @@ function endFlyby() {
   }
 }
 function spotFlight() {
-  if (!ride?.drone || state.plain || !$("airTraffic").checked) return;
+  if (!ride?.drone || ride.craft.failed || state.plain || !$("airTraffic").checked) return;
   if (ride.preview) return endFlyby();
   ride.preview = flyby(flightIndex++);
   $("spotFlight").setAttribute("aria-pressed", "true");
@@ -1770,7 +1771,7 @@ const survey = (x, y) => {
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
 // path against the stonework as it is drawn.
 const flight = new T.Raycaster(), heading = new T.Vector3();
-function toBridge(a, b, room) {
+function toBridge(a, b, room, physical = false) {
   const { land, water: wet } = survey(b.x, b.y);
   if (land - wet < 5 || b.z > land + 6) return Infinity;
   const near = [["BU Bridge", nearBridge], ...riverCrossings.map(([span]) => [span.name, span.near])]
@@ -1783,7 +1784,20 @@ function toBridge(a, b, room) {
   if (far < 1e-4) return Infinity;
   flight.set(cam.position.clone().set(a.x, a.z, -a.y), heading.divideScalar(far));
   flight.far = far + room;
-  return flight.intersectObjects(near, true)[0]?.distance ?? Infinity;
+  const hit = flight.intersectObjects(near, true)[0];
+  if (physical && hit?.face) {
+    const matrix = hit.object.matrixWorld.clone();
+    if (hit.instanceId != null) {
+      const instance = new T.Matrix4();
+      hit.object.getMatrixAt(hit.instanceId, instance);
+      matrix.multiply(instance);
+    }
+    const n = hit.face.normal.clone().applyNormalMatrix(new T.Matrix3().getNormalMatrix(matrix));
+    if (n.dot(heading) > 0) n.negate();
+    // The landing gear is closer to the hub than the propeller tips.
+    if (n.y < .6 || hit.distance <= far + GEAR) strikeBridge(a, b, [n.x, -n.z, n.y]);
+  }
+  return hit?.distance ?? Infinity;
 }
 const touchSticks = () => $("dronePads").offsetWidth > 0;
 function flyOff(illustrate = true) {
@@ -1807,6 +1821,8 @@ function flyOff(illustrate = true) {
   document.body.dataset.riding = "drone";
   $("flyDrone").classList.add("on");
   $("flyDrone").setAttribute("aria-pressed", "true");
+  $("droneHealth").textContent = "100";
+  $("droneHealth").removeAttribute("data-low");
   $("droneBar").hidden = false;
   $("droneView").textContent = "Drone's camera";
   updateBikeUI();
@@ -1835,7 +1851,7 @@ function advanceDrone(dt) {
     if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
   }
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
-  if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
+  toBridge(before, next, 1.4, true);
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
   const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
@@ -1853,6 +1869,14 @@ function advanceDrone(dt) {
   }
   if (next.capped && !before.capped) notice(AIR_CEILING + " ft · top of the simulated airspace.");
   ride.craft = next;
+  if (next.crashed) return landDrone("Drone crashed. Back at the launch point.", true);
+  if (next.damage > (before.damage ?? 0)) {
+    endFlyby();
+    if (next.failed && ride.seat) droneView();
+    notice(next.failed ? "Motors failed. The drone is falling." : "Impact · " + (100 - next.damage) + "% health left.");
+    $("droneHealth").textContent = String(100 - next.damage);
+    $("droneHealth").toggleAttribute("data-low", next.damage >= 65);
+  }
   ride.pose = { at: [next.x, next.y] };
   // The view turns with the drone. After a look around, it swings back behind once you fly on.
   if (!ride.dragging && ride.orbit && (stick.turn || stick.ahead || stick.side)) {
@@ -1876,7 +1900,7 @@ function advanceDrone(dt) {
 const poseNormal = new T.Vector3();
 function poseDrone() {
   const enabled = !state.plain && $("airTraffic").checked && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
-  $("spotFlight").hidden = !enabled;
+  $("spotFlight").hidden = !enabled || !!ride.craft.failed;
   if (!enabled) endFlyby();
   drone.group.visible = !ride.preview;
   if (ride.preview) return frameFlight(cam, ride.preview);
@@ -1898,6 +1922,9 @@ function poseDrone() {
   cam.lookAt(target[0], target[2], -target[1]);
 }
 function landDrone(message, dropOff) {
+  // Leaving the ride mid-fall also returns to the pilot. Ordinary exits
+  // still drop the walker on the nearest street below the aircraft.
+  if (ride.craft.failed) Object.assign(ride, crashLanding(ride.craft));
   endFlyby();
   const { pose, yaw, orbit } = ride;
   ride = null;

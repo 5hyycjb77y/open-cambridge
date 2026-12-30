@@ -24,3 +24,11 @@ python3.13 walk/air-traffic.py /path/to/archive.zip
 python3.13 street_build.py
 node --test viewer/aircraft.test.mjs viewer/drone.test.mjs viewer/links.test.mjs
 ```
+
+## Drone crashes
+
+Each launch starts at 100% health. Watch the Health readout beside Facing. The props can glance off a wall, a steep bank, a bridge pier or the underside of a deck. A head-on strike causes more damage than a scrape at the same speed. Release Shift before landing. Ordinary descents are safe and hard touchdowns on streets, bridge decks or roofs can break the drone.
+
+At zero health the motors stop. The drone keeps its momentum, rolls and falls under gravity. The camera follows the fall from outside. After impact the walker returns to the launch point with the original heading. Leaving the drone during the fall also returns there.
+
+The game uses impact energy above a safe speed and approximate collision surfaces from Walk's building heights, terrain and drawn bridge geometry. Damage thresholds and bounce are illustrative. Simulated aircraft and the airspace ceiling remain harmless.
