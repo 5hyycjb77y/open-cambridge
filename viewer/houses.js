@@ -293,7 +293,7 @@ export function shellInputs(near, x, y, exclude = () => false, detail = defaultD
     const row = b[4], look = finishFor(b, plain), model = (look && drawn.get(row)) ?? models.get(row);
     // The worker extrudes a constant height. Let the main thread clip
     // evidence-backed roof forms so they do not flatten during movement.
-    if (!model && !plain && summerPreview && needsFittedRoof(b)) continue;
+    if (!model && !plain && summerPreview && needsFittedRoof(b, true)) continue;
     if (!model && (b.business?.peak || (b.housing && (b[8]?.[0] || !b[1])))) continue;
     if (model) bytes += model.vertices.byteLength + model.index.byteLength;
     houses.push({
@@ -391,7 +391,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const project = work && !official && !b[1] && customHeight == null ? work.peak : undefined;
     const estimate = project ?? (housing && !b[1] ? residentialHeight(b) : undefined);
     const estimatedRoof = summerPreview && !plain && !official && !ready && !design && !replaceFront &&
-      customHeight == null && !project && needsFittedRoof(b) ? cityFallback(b) : null;
+      customHeight == null && !project && needsFittedRoof(b, true) ? cityFallback(b) : null;
     const pitch = !estimatedRoof && housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
     const shape = ready ? null : upperRoof || yard?.shape || official || roofFit || estimatedRoof || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);

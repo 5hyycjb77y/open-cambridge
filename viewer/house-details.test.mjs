@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { isDeepStrictEqual } from "node:util";
 import { gunzipSync } from "node:zlib";
 import { Box3, Group, MeshBasicMaterial, Ray, Triangle, Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
@@ -360,9 +361,9 @@ test("Only the fitted supplemental crowns change, clearing 15 and its approach e
   for (const j of changed) {
     const raw = toItem(0, 0, shape(j)), drawn = toItem(0, 0, fitted(j));
     const plain = treeBuffers([raw]), illustrated = reverse([drawn]);
-    assert.notDeepEqual(plain, illustrated, "expected a distinct crown at " + j);
-    assert.deepEqual(treeBuffers([drawn]), illustrated, "switch to Illustrated at " + j);
-    assert.deepEqual(reverse([raw]), plain, "switch to Geometry at " + j);
+    assert(!isDeepStrictEqual(plain, illustrated), "expected a distinct crown at " + j);
+    assert(isDeepStrictEqual(treeBuffers([drawn]), illustrated), "switch to Illustrated at " + j);
+    assert(isDeepStrictEqual(reverse([raw]), plain), "switch to Geometry at " + j);
   }
 
   const [east, north] = points[i].map(x => x / 10);
