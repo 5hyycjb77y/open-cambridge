@@ -133,7 +133,7 @@ function finish(drawn) {
 
 // One shared set of materials per city, with an independent mesh for each tile.
 export function* farCitySteps({
-  buildings, trees = [], from, heightOf, colorOf, terrain, compact = false, summer = false, describeTree, group,
+  buildings, trees = [], from, heightOf, colorOf, roofOf, terrain, compact = false, summer = false, describeTree, group,
   range = Infinity, settings = () => 0, onChange = () => {},
 }) {
   // Leave at least one row for a view with only trees.
@@ -183,7 +183,8 @@ export function* farCitySteps({
     for (const { b, ring } of parts) {
       if (++count % 24 === 0) yield;
       const height = heightOf(b) || (summer && fittedPeak(b, true)) || 12, wall = color.set(colorOf(b, height)), row = b[4];
-      const flat = flats[row % 4], pitched = pitches[row % 4];
+      const finish = roofOf?.(b);
+      const flat = finish ?? flats[row % 4], pitched = finish ?? pitches[row % 4];
       const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
       drawRing(ring, height, (x, y, z, normal, part, u, v) => {
         const i = used++, j = 4 * i;
