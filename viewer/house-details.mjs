@@ -118,7 +118,11 @@ const sixth = [5571, sixthVersion, [[7160.702, -2916.699, .064], [7160.068, -292
 // The converted garage has a low sill on the shared Maple drive.
 // Split the crossfall between the two ends of the level threshold.
 const maple = [775, "0076f2f32ad5", [[2030.740, -2206.700, .59], [2033.785, -2208.500, .59]], .33, true];
+// 4 Meadow Way. Match the grade across both leaves, leaving a
+// short lip to the .41 ft stone sills at each side of the drive.
+const meadowWay = [1295, "dc96e3bade85", [[-8527.890, -338.294, .31], [-8544.328, -336.966, .31]], pathHeight, true];
 const stairGrades = [
+  meadowWay,
   maple,
   // 28–30 Winter. Set the porch on the brick passage. The short rear
   // stair meets the higher lawn at the side of the new deck.
@@ -237,6 +241,19 @@ const cogswellExit = [-3493.226, 4730.904, { x: -3569.595, y: 4789.137 }];
 
 const approaches = new Map([
   ...valentineCourts,
+  // The 2026 aerial and the two views from Meadow Way show the apron
+  // flaring out at both garage doors. Lap each taper .12 ft over drive
+  // 2975 so the .026 ft difference in paving height cannot expose lawn.
+  [1295, {
+    onCourt: streets => streets.drives?.[2975]?.[0]?.join() ===
+      "-85293,-3385,-85406,-3376,-85367,-3080,-85276,-3111",
+    street: [-8505.131, -298.901, -8536.126, -339.288, 9.1],
+    axis: [.080515, .996753], asphalt: true,
+    pavers: [
+      [[-8529.4196,-338.4905], [-8526.724,-338.702], [-8526.394,-334.617], [-8527.612,-329.141], [-8528.623,-325.6503]],
+      [[-8540.4804,-337.6095], [-8537.9073,-318.082], [-8540.153,-320.704], [-8544.655,-327.427], [-8545.445,-337.207]],
+    ],
+  }],
   // A1 places the walls inside Walk's old garage outline. A2 shows
   // the asphalt meeting the sill. Join both exposed edges of the
   // drive under the eaves, stopping before the garden.
@@ -1116,6 +1133,17 @@ function farrellTree(fit) {
   if (end) end.facade = [[.609120, .793078, 8.06, 7]];
 }
 
+// 4 Meadow Way. Keep the two gables clear up to their rakes. On
+// the west slope the dormer sits behind the low edge of the roof.
+function meadowTrees(fit) {
+  const garden = fit(37058, -85499, -3833, "132,37,9,29,48,17,25,40,38,25,32,20,18,17,17,12,12");
+  if (garden) garden.facade = [[.080515, .996753, 19.36, 22.2]];
+  const dormer = fit(37061, -85578, -3592, "186,71,10,22,16,33,19,17,26,29,24,20,17,18,16,14,12");
+  if (dormer) dormer.facade = [[.996753, -.080515, 8.12, 14.7]];
+  const drive = fit(37062, -85495, -3159, "176,49,9,38,45,38,29,34,33,44,31,20,17,13,16,15,11");
+  if (drive) drive.facade = [[.088008, -.99612, 20.56, 20]];
+}
+
 function putnamTrees(fit) {
   const south = fit(51508, 5525, -68992, "250,68,15,32,50,54,25,24,55,47,26,20,17,15,14,16,16");
   if (south) south.facade = [[-.785139, .619320, 11.46, 37.2]];
@@ -1189,7 +1217,8 @@ export function courtTree(inventory, yards, surveyed) {
   const drive = fitCourt(inventory, garden, [jay], "jay", jayTrees);
   const road = fitCourt(inventory, drive, [kelly], "kelly", kellyTree);
   const landing = fitCourt(inventory, road, [franklin], "franklin", franklinTrees);
-  const withMaple = fitCourt(inventory, landing, [maple], "maple", mapleTree);
+  const meadow = fitCourt(inventory, landing, [meadowWay], "meadow", meadowTrees);
+  const withMaple = fitCourt(inventory, meadow, [maple], "maple", mapleTree);
   const wing = fitCourt(inventory, withMaple, [howard], "howard", howardTree);
   const gable = fitCourt(inventory, wing, [hamilton], "hamilton", hamiltonTree);
   const rear = fitCourt(inventory, gable, [franklinGarden], "franklin-garden", gardenTrees);
