@@ -49,3 +49,30 @@ test("the details button names what it opens, and only phones on a ride show it"
   assert.match(markup, /\n      #riderMore \{display:none\}\n      @media\(max-width:790px\) \{/);
   assert.match(markup, /body\[data-riding=rider\] #riderMore \{display:inline-block\}/);
 });
+
+test("a conflicting bike link joins the car clock and keeps riding while the panel is folded", async (t) => {
+  const had = { document: globalThis.document, location: globalThis.location, history: globalThis.history };
+  t.after(() => Object.assign(globalThis, had));
+  globalThis.document = { hidden: false };
+  globalThis.location = { href: "https://example.test/walk.html?cars=weekday-1050&riders=9-sunday-495" };
+  globalThis.history = { replaceState() {} };
+  const $ = page(), cars = { day: "weekday", minute: 1050 };
+  $("riders").checked = true;
+  $("trafficBody").hidden = true;
+  const bikes = {
+    group: { visible: true }, updates: 0,
+    setTime(month, day, minute) { this.time = { month, day, minute }; },
+    choose() {}, covers: () => true, settle() {}, update() { ++this.updates; },
+    board(o) { this.rider = o; }, ridden() { return this.rider; },
+  };
+  const panel = ridersPanel({ $, load: async () => bikes, scene: () => ({ available: true, cars }), notice() {}, changed() {}, leave() {} });
+  await panel.show(true, { month: 8, day: 6, minute: 495 });
+  assert.deepEqual(panel.time, { month: 8, day: 1, minute: 1050 });
+  const bike = {};
+  panel.board(bike);
+  cars.minute = 1050.1;
+  panel.tick(1 / 60);
+  assert.equal(panel.ridden(), bike);
+  assert.equal(panel.time.minute, cars.minute);
+  assert.equal(bikes.updates, 1);
+});

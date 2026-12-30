@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=e3e6597b8b" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=622adc7895" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -510,7 +510,7 @@
       #nav #flyDrone {border-radius:11px;min-width:82px;font-size:15px;padding:10px 13px;color:var(--ink);background:#e9f1ea}
       #nav #flyDrone:hover {background:#d2e4dc}
       #nav #flyDrone.on {background:var(--pine);color:white}
-      body[data-riding=drone] :is(#squareBar,#crosshair,#carPanel) {display:none}
+      body[data-riding=drone] :is(#squareBar,#crosshair,#trafficPanel) {display:none}
       #droneBar {position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:9px 14px;max-width:min(560px,calc(100vw - 20px))}
       #droneBar[hidden] {display:none}
       #droneBar dl {display:flex;gap:16px;margin:0}
@@ -989,14 +989,29 @@
       #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
-      #carPanel {position:fixed;left:20px;top:92px;z-index:4;display:block;width:286px;max-height:calc(100dvh - 210px);overflow:auto;padding:10px 14px 12px;font-size:13px}
-      #carPanel[hidden],body:not([data-riding=car]):has(#detail:not([hidden]),#tripPanel:not([hidden])) #carPanel {display:none}
-      #carPanel :is(.carHead,.carTime) {display:flex;align-items:center;justify-content:space-between;gap:8px}
-      #carPanel button {padding:5px 9px;min-height:30px;font-size:13px}
-      #carPanel select {font:inherit;padding:5px;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
-      #carClock {font-size:20px;flex:1;font-variant-numeric:tabular-nums}
-      #carRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
-      #carPanel p {margin:2px 0 6px}
+      /* One clock for both layers. Folding the controls leaves the street and ride running. */
+      #trafficPanel {position:fixed;left:20px;top:92px;z-index:4;display:block;width:max-content;max-width:calc(100vw - 40px);padding:0;font-size:13px}
+      #trafficPanel[hidden],#trafficPanel [hidden],
+      #trafficPanel[data-kind=car] #riderPanel,#trafficPanel[data-kind=bike] #carPanel,
+      body:has(#detail:not([hidden]),#tripPanel:not([hidden])) #trafficPanel,
+      body[data-riding=boat] #trafficPanel {display:none}
+      #trafficBody {width:min(310px,100vw - 20px);max-height:calc(100dvh - 244px);overflow:auto;overscroll-behavior:contain;padding:2px 12px 12px}
+      #trafficPanel button {padding:5px 9px;min-height:34px;font-size:13px}
+      #trafficPanel #trafficToggle {width:100%;min-height:44px;padding:8px 15px 8px 12px;gap:7px;border-radius:15px;font-size:14px}
+      #trafficToggle:after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
+      #trafficToggle[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
+      #carClock {color:var(--pine);margin-left:auto;padding-left:4px;font-variant-numeric:tabular-nums}
+      #trafficDate,#trafficTabs,#carPanel .carHead {display:flex;align-items:center;justify-content:space-between;gap:6px}
+      #trafficDate select {flex:1;min-width:0;font:inherit;padding:6px 3px;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
+      #trafficDate #carNow {background:#dfe9db;color:var(--pine)}
+      #carRail {width:100%;height:24px;margin:3px 0;accent-color:var(--pine);cursor:pointer}
+      #trafficTabs {padding:3px;border-radius:12px;background:#e3ebe2;margin-bottom:8px}
+      #trafficTabs button {flex:1}
+      #trafficTabs button[aria-pressed=true] {background:var(--pine);color:white}
+      #trafficTabs button[aria-pressed=false]:hover {background:#cfe2d8}
+      #trafficPanel p {margin:4px 0 8px}
+      #trafficPanel:has(#carPanel.offering) #trafficSchedule,#carPanel.offering :is(#trafficDrive,#responseRides) {display:none}
+      #carPanel #trafficDrive {width:100%}
       #carDetail {border-top:1px solid var(--edge);padding-top:8px;margin-bottom:6px}
       #carDetail #carStatus {color:#1b62c4}
       #carLabel {display:none}
@@ -1015,7 +1030,7 @@
       .carActions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
       #carPanel :is(#carRide,#carOut) {background:var(--pine);color:white}
       #carPanel :is(#carView,#carDrone) {background:#dfe9db;color:var(--pine)}
-      body:not([data-riding=car]) :is(#carOut,#carView,#carDrone), body[data-riding=car] #carPanel :is(#carClear,#carRail,#carNote,#carNow,small,#carsOff) {display:none}
+      body:not([data-riding=car]) :is(#carOut,#carView,#carDrone), body[data-riding=car] #carPanel :is(#carClear,#carNote,small) {display:none}
       body[data-riding=car] #squareBar {display:none}
       body:not([data-riding=car]) #carTake, body[data-driving] #carTake, body:not([data-driving]) #carMeter, body[data-driving] #carVents, body:not([data-driving]) #carPad {display:none}
       #carPanel #carTake {background:var(--warm);color:#263752}
@@ -1045,17 +1060,14 @@
       #carPanel small {display:block;color:#5b6675;line-height:1.35}
       #carPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
       @media(max-width:790px) {
-        #carPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh;padding:8px 12px 10px}
-        /* Keep the map, intersection controls and bicycle bell reachable. */
-        #carPanel:not(.offering) {top:112px;bottom:auto}
-        body:has(#placeBar:not([hidden])):not([data-riding]) #carPanel:not(.offering) {top:166px}
-        body:has(#turns:not([hidden])) #carPanel {display:none}
-        body:has(#carPanel.offering,#carPanel:not([hidden]) #carDetail:not([hidden])) #timeMachine {display:none}
-        body:has(#timeMachine:not([hidden])) #carPanel :is(.carTime,#carRail,small) {display:none}
-        body:has(#liveWeather:not([hidden])) #carPanel:not(.offering) {top:162px}
-        body[data-riding=car] #carPanel :is(.carHead,.carTime) {display:none}
+        #trafficPanel {left:10px;top:112px;max-width:calc(100vw - 20px)}
+        #trafficBody {max-height:min(48dvh,100dvh - 246px)}
+        #trafficPanel button {min-height:40px}
+        #trafficDate select {min-height:40px}
+        body:has(#placeBar:not([hidden]),#liveWeather:not([hidden]),#timeMachine:not([hidden]) #skyFields[hidden]):not([data-riding]) #trafficPanel {top:166px}
+        body:has(#turns:not([hidden])) #trafficPanel {display:none}
+        body:has(#trafficPanel:not([hidden]) #trafficBody:not([hidden])) :is(#timeMachine,#liveWeather) {display:none}
         body[data-riding=car] #carLabel {display:inline}
-        #carPanel.offering :is(.carTime,#carRail,.carHead:has(#carsOff)) {display:none}
         #carRig {width:900px;left:calc(50% + 150px)}
         #quadPanel {left:10px;right:10px;top:112px;width:auto;padding:8px 12px}
         #quadPanel p {margin:4px 0}
@@ -1064,17 +1076,9 @@
         #nav :is(#drive,#flyDrone) {min-width:62px;font-size:13px;padding:9px 8px;gap:4px}
       }
       @media(max-width:790px) and (max-height:530px) {
-        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #carPanel:not(.offering):has(#carDetail[hidden]) {display:none}
+        #trafficBody {max-height:calc(100dvh - 192px)}
+        body:has(#placeBar:not([hidden]),#liveWeather:not([hidden]),#timeMachine:not([hidden]) #skyFields[hidden]):not([data-riding]) #trafficBody {max-height:calc(100dvh - 230px)}
       }
-      #riderPanel {position:fixed;left:20px;top:var(--under,92px);z-index:4;display:block;width:286px;max-height:calc(100dvh - var(--under,92px) - 118px);overflow:auto;padding:10px 14px 12px;font-size:13px}
-      #riderPanel[hidden],body:has(#detail:not([hidden]),#tripPanel:not([hidden]),#walkerPanel:not([hidden]),#commute:not([hidden]),#domeBar:not([hidden]),#carPanel.offering) #riderPanel,body:is([data-riding=drone],[data-riding=boat]) #riderPanel {display:none}
-      #riderPanel :is(.carHead,.carTime) {display:flex;align-items:center;justify-content:space-between;gap:8px}
-      #riderPanel button {padding:5px 9px;min-height:30px;font-size:13px}
-      #riderPanel select {font:inherit;padding:5px;min-width:0;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
-      #riderClock {font-size:20px;flex:1;font-variant-numeric:tabular-nums}
-      #riderDates {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-      #riderRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
-      #riderPanel p {margin:4px 0 6px}
       #riderList {list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:4px}
       #riderList[hidden] {display:none}
       #riderPanel #riderList button {display:block;width:100%;text-align:left;white-space:normal;padding:6px 9px;background:#e6efe6}
@@ -1087,28 +1091,20 @@
       #riderPanel :is(#riderRide,#riderOut) {background:var(--pine);color:white}
       #riderPanel #riderView {background:#dfe9db;color:var(--pine)}
       #riderPanel #riderTake {background:var(--warm);color:#263752}
-      body:not([data-riding=rider]) :is(#riderOut,#riderView,#riderTake), body[data-riding=rider] :is(#riderRide,#riderPanel #riderClear,#riderDates,#riderRail,#riderNote,#riderNow,#riderPanel small,#ridersOff,#squareBar) {display:none}
+      body:not([data-riding=rider]) :is(#riderOut,#riderView,#riderTake), body[data-riding=rider] :is(#riderRide,#riderPanel #riderClear,#riderNote,#riderPanel small,#squareBar) {display:none}
       #riderPanel small {display:block;color:#5b6675;line-height:1.35}
       #riderPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
-      /* With cars on too, their panel keeps the time for both. */
-      #riderPanel.shared :is(.carTime,#riderRail) {display:none}
       #riderMore {display:none}
       @media(max-width:790px) {
         /* On a ride, fold to the status and controls so the rider and the road ahead stay in view. */
-        body[data-riding=rider] :is(#carPanel,#riderPanel .carHead,#riderPanel .carTime), body[data-riding=rider] #riderPanel:not(.open) #riderRows {display:none}
+        body[data-riding=rider] #riderPanel:not(.open) #riderRows {display:none}
         body[data-riding=rider] #riderDetail {border-top:0;padding-top:0;margin-bottom:0}
         body[data-riding=rider] #riderDetail .carActions {margin-top:6px}
         body[data-riding=rider] #riderMore {display:inline-block}
-        #riderPanel {left:10px;right:10px;top:var(--under,112px);width:auto;max-height:42dvh;padding:8px 12px 10px}
-        #riderPanel.shared small,#riderPanel:has(#riderDetail:not([hidden])) small {display:none}
-        body:has(#turns:not([hidden])) #riderPanel {display:none}
-        body:has(#placeBar:not([hidden])):not([data-riding]) #riderPanel:not(.shared) {top:166px}
-        body:has(#liveWeather:not([hidden])) #riderPanel:not(.shared) {top:162px}
-        body:has(#riderPanel:not([hidden]) #riderDetail:not([hidden])) #timeMachine {display:none}
-        body:has(#timeMachine:not([hidden])) #riderPanel :is(.carTime,#riderRail,small) {display:none}
+        #riderPanel:has(#riderDetail:not([hidden])) small {display:none}
       }
       #walkerPanel {position:fixed;left:20px;top:92px;z-index:5;display:block;width:300px;max-height:calc(100dvh - 290px);overflow:auto;overscroll-behavior:contain;padding:10px 14px 12px;font-size:13px}
-      #walkerPanel[hidden],body:has(#walkerPanel:not([hidden])) :is(#carPanel,#squareBar,#localBar,#placeBar,#notice) {display:none}
+      #walkerPanel[hidden],body:has(#walkerPanel:not([hidden])) :is(#trafficPanel,#squareBar,#localBar,#placeBar,#notice) {display:none}
       .walkerHead {display:flex;align-items:center;justify-content:space-between;gap:8px}
       #walkerPanel button {padding:6px 11px;min-height:32px;font-size:13px;background:#dfe9db;color:var(--pine)}
       #walkerPanel button[data-done] {background:var(--pine);color:white}
@@ -1339,7 +1335,7 @@
       #hackDate {color:#8e1c35;font-weight:700}
       #domeBar a {margin-left:auto;color:var(--pine);font-size:13px;font-weight:600}
       #domeBar .domeSelect {margin:8px 0}
-      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction,#carPanel,#walkerCard) {display:none}
+      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction,#trafficPanel,#walkerCard) {display:none}
       @media(max-width:520px),(max-height:600px) {
         #domeBar {bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px}
         #domeBar #hackInfo {font-size:13px}
@@ -1466,7 +1462,10 @@
       #rideMenu .modes [aria-pressed=true] {background:var(--ride-blue);color:#fff}
       :is(#rideUI,#rideMenu) :focus-visible {outline:3px solid var(--ride-blue);outline-offset:2px}
       body[data-ride-ui] :is(header,#squareBar,#localBar,#placeBar,#timeMachine,#liveWeather,#estimateNote) {visibility:hidden}
-      body[data-ride-ui] :is(#nav,#junction,#carPad,#carPanel:not(.offering),#quickRace) {display:none}
+      body[data-ride-ui] :is(#nav,#junction,#carPad,#quickRace),
+      body:is([data-ride-ui=car],[data-ride-panel]) #trafficPanel {display:none}
+      body[data-ride-ui=bike] #trafficPanel {top:calc(max(14px,env(safe-area-inset-top)) + 60px)}
+      body[data-ride-ui=bike]:has(#trafficPanel:not([hidden]) #trafficBody:not([hidden])) #map {display:none}
       body[data-ride-ui] #map {display:block;left:auto;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 60px);bottom:auto;width:84px;height:84px}
       body[data-ride-ui] #notice {top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 92px)}
       body[data-ride-panel] :is(#map,#ridePad) {display:none}
@@ -1476,7 +1475,7 @@
       <style>
       body.embed #searchbox, body.embed #views, body.embed #level, body.embed #toolbar, body.embed #map,
       body.embed #nav, body.embed #junction, body.embed #detail, body.embed #notice, body.embed #crosshair,
-      body.embed #bikeRig { display: none !important; }
+      body.embed #bikeRig, body.embed #trafficPanel { display: none !important; }
       #meet summary {white-space:nowrap;gap:7px;padding-inline:12px}
       #meet.connected summary {background:var(--pine);color:white}
       body.embed #meet {display:none}
@@ -1622,7 +1621,7 @@
       #dailyTrip button {display:inline-flex;vertical-align:middle}
       #dailyChoices button {display:block;width:100%;margin-bottom:5px}
       #dailyPanel small {display:block;margin-top:6px;color:var(--pine)}
-      body:has(#dailyPanel:not([hidden])) :is(#map,#carPanel,#riderPanel) {display:none}
+      body:has(#dailyPanel:not([hidden])) :is(#map,#trafficPanel) {display:none}
       @media(max-width:740px),(max-height:590px){
         #dailyPanel {left:10px;top:auto;bottom:88px;width:calc(100vw - 20px);max-height:42dvh;padding:8px 12px}
       }
@@ -1686,7 +1685,7 @@
       #commuteDone .commuteActions {grid-template-columns:repeat(3,1fr);margin-top:10px}
       #commuteDone p {color:#475566}
       #commuteArrived {display:block;font-size:17px;line-height:1.3;color:var(--ink)}
-      body:has(#commute:not([hidden])) :is(#carPanel,#walkerPanel,#walkerCard,#squareBar,#localBar,#placeBar),
+      body:has(#commute:not([hidden])) :is(#trafficPanel,#walkerPanel,#walkerCard,#squareBar,#localBar,#placeBar),
       body:has(#detail:not([hidden])) #commute[data-view=setup],
       body:has(#commute:not([hidden]):not([data-view=setup])) :is(#nav,#junction,#timeMachine,#liveWeather) {display:none}
       /* A building picked during the trip opens on the other side. */
@@ -2046,26 +2045,52 @@
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
     </div>
-    <section id="carPanel" class="card" aria-label="Simulated traffic" hidden>
-      <div class="carHead"><strong>Simulated traffic</strong><button id="carsOff" type="button" aria-label="Turn off simulated traffic">✕</button></div>
-      <div class="carTime"><b id="carClock"></b>
-        <select id="carDay" aria-label="Day"><option value="weekday">Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
-        <button id="carNow" type="button">Now</button></div>
-      <input id="carRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for traffic">
-      <p id="carNote" role="status"></p>
-      <div id="carOffers" role="group" aria-label="Choose a simulated car to ride in" hidden>
-        <div class="carHead"><strong>Choose a simulated car</strong><button id="carOffersOff" type="button">Cancel</button></div>
-        <ul id="carList"></ul><p id="carNone" hidden>No cars nearby with far to go. Try a busier street or time.</p>
+    <section id="trafficPanel" class="card" aria-label="Simulated traffic" hidden>
+      <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/>
+        </svg>
+        Traffic <b id="carClock"></b>
+      </button>
+      <div id="trafficBody" hidden>
+        <div id="trafficSchedule">
+          <div id="trafficDate">
+            <select id="carDay" aria-label="Traffic day"><option value="weekday">Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
+            <select id="riderMonth" aria-label="Month for bikes"></select>
+            <select id="riderDay" aria-label="Traffic day of the week"></select>
+            <button id="carNow" type="button">Now</button>
+          </div>
+          <input id="carRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for traffic">
+        </div>
+        <div id="trafficTabs" role="group" aria-label="Show traffic options">
+          <button id="trafficCars" type="button" aria-pressed="true" aria-controls="carPanel">Cars</button>
+          <button id="trafficBikes" type="button" aria-pressed="false" aria-controls="riderPanel">Bikes</button>
+        </div>
+        <section id="carPanel" aria-label="Simulated cars" hidden>
+          <p id="carNote" role="status"></p>
+          <button type="button" id="trafficDrive" class="pine">Choose a car</button>
+          <div id="carOffers" role="group" aria-label="Choose a simulated car to ride in" hidden>
+            <div class="carHead"><strong>Choose a simulated car</strong><button id="carOffersOff" type="button">Cancel</button></div>
+            <ul id="carList"></ul><p id="carNone" hidden>No cars nearby with far to go. Try a busier street or time.</p>
+          </div>
+          <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
+            <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
+          <details id="responseRides">
+            <summary>Ride along on a simulated call</summary>
+            <button type="button" data-service="ambulance">Ambulance</button>
+            <button type="button" data-service="fire">Fire engine</button>
+            <button type="button" data-service="police">Police</button>
+          </details>
+          <small>Simulated from City counts, call totals, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+        </section>
+        <section id="riderPanel" aria-label="Simulated bikes" hidden>
+          <p id="riderNote" role="status"></p>
+          <ul id="riderList" aria-label="Nearby simulated bikes" hidden></ul>
+          <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl>
+            <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Rider's view</button><button id="riderMore" type="button" aria-expanded="false" aria-controls="riderRows">Details</button><button id="riderClear" type="button">Clear selection</button></div></div>
+          <small>Simulated from City counts and Bluebikes trip records. Not live, and not real people. <a href="bikes/" id="riderMap">Bike map →</a></small>
+        </section>
       </div>
-      <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
-        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
-      <details id="responseRides">
-        <summary>Ride along on a simulated call</summary>
-        <button type="button" data-service="ambulance">Ambulance</button>
-        <button type="button" data-service="fire">Fire engine</button>
-        <button type="button" data-service="police">Police</button>
-      </details>
-      <small>Simulated from City counts, call totals, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
     </section>
     <section id="dailyPanel" class="card" aria-label="Follow a neighbor" hidden>
       <div class="walkerHead"><strong id="dailyPerson"></strong><button type="button" id="dailyOff" aria-label="Stop following">✕</button></div>
@@ -2079,17 +2104,6 @@
         <button type="button" id="dailyPlan">Day</button>
       </div>
       <small>Invented people and trips. Weekday estimates from the 2024 Census ACS. Bus times are fictional.</small>
-    </section>
-    <section id="riderPanel" class="card" aria-label="Simulated bike traffic" hidden>
-      <div class="carHead"><strong>Simulated bike traffic</strong><button id="ridersOff" type="button" aria-label="Turn off simulated bike traffic">✕</button></div>
-      <div class="carTime"><b id="riderClock"></b><button id="riderNow" type="button">Now</button></div>
-      <div id="riderDates"><select id="riderMonth" aria-label="Month"></select><select id="riderDay" aria-label="Day of the week"></select></div>
-      <input id="riderRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for bikes">
-      <p id="riderNote" role="status"></p>
-      <ul id="riderList" aria-label="Nearby simulated bikes" hidden></ul>
-      <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl>
-        <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Rider's view</button><button id="riderMore" type="button" aria-expanded="false" aria-controls="riderRows">Details</button><button id="riderClear" type="button">Clear selection</button></div></div>
-      <small>Simulated from City counts and Bluebikes trip records. Not live, and not real people. <a href="bikes/" id="riderMap">Bike map →</a></small>
     </section>
     <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>
       <div id="commuteSetup">

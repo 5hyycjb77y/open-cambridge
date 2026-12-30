@@ -186,6 +186,7 @@ import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { samples as responseSamples } from "./response-rates.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
+import { trafficPanel } from "./traffic-panel.mjs";
 import { ridersPanel } from "./riders-panel.mjs";
 import { bikeCity, walkRiders } from "./walk-riders.js";
 import { lanes } from "../bikes/ride.mjs";
@@ -410,18 +411,37 @@ const carScenario = () => riverDesign || visiblePlaza(square, false, ...anchor);
 const carsShown = () => !!cars?.group.visible;
 const rideInCar = () => !!ride?.car && !ride.boat && !ride.trip && !ride.rider; // one of the simulated cars
 const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars ?? [] : [];
-// Simulated bikes (viewer/walk-riders.js). The panel keeps their clock, which cars share when both are on.
+// Simulated bikes follow the car clock whenever both layers are on.
 const riders = ridersPanel({
   $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches, travelSurfaces.road), notice: (...words) => notice(...words), changed: () => { dirty = true; },
   scene: () => ({
     ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip,
     trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
     available: !localView && !state.plain && !utilities.mode && !network.mode && !carScenario(),
-    sky: state.light === "time" && !ride?.car ? timeMachine : null, cars: $("cars").checked || ride?.trip ? cars : null, carsShown: carsShown(), riding: !!ride?.rider,
+    sky: state.light === "time" && !ride?.car ? timeMachine : null, cars: $("cars").checked || ride?.trip ? cars : null, carsShown: carsShown(),
   }),
-  setCars: (day, minute) => setCarTime(day, minute, true, cars.seed),
-  opened: () => { showTrainCard(null); closeDetails(); cars?.choose(null); },
+  opened: () => { showTrainCard(null); closeDetails(); cars?.choose(null); trafficUI.open("bike"); },
   getOn: (o) => getOn(o), leave: () => { if (ride?.rider) getOut(); },
+});
+const trafficUI = trafficPanel({
+  $,
+  read() {
+    const machine = state.light === "time" && !ride?.car;
+    return {
+      cars: $("carPanel").hidden ? null : cars,
+      bikes: $("riderPanel").hidden || ride?.trip ? null : riders.time,
+      ride: ride?.rider ? "bike" : rideInCar() ? "car" : null,
+      machine, paused: machine && timeMachine.fastForwarding,
+    };
+  },
+  setTime(car, bike, now) {
+    if (car) {
+      setCarTime(car.day, car.minute, !now, now ? 1 : cars.seed);
+      if (now) saveCars("1");
+    }
+    if (bike) riders.setTime(bike, now);
+  },
+  cancelOffers() { if (!$("carOffers").hidden) offerCars(false); },
 });
 // The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
 function trainAt(x, y) {
@@ -871,6 +891,9 @@ async function showCars(on, asked) {
     if (request === carsRequest) throw err;
     return;
   }
+  // If the switch was used during a bike ride, start cars at the rider's
+  // current position in time, including any seconds spent loading.
+  asked ??= riders.carTime;
   if (asked?.day) setCarTime(asked.day, asked.minute, true, asked.seed);
   else {
     const now = cambridgeClock(new Date());
@@ -913,22 +936,23 @@ function tickCars(dt) {
     carsUI = 0;
   }
   if (!available) return;
+  if (machine && !paused) {
+    const clock = cambridgeClock(timeMachine.instant);
+    if (clock.day !== cars.day || Math.abs(clock.minute - cars.minute) > 0.0005) {
+      cars.setTime(clock.day, clock.minute);
+      carsMoved = true;
+    }
+  } else if (!machine && !still && !document.hidden) {
+    cars.advance(dt);
+    carsMoved = true;
+  }
+  // Keep the clock moving for bikes even outside the car coverage area.
   if (!show) {
     if (performance.now() - carsUI > 400) {
       carsUI = performance.now();
       carPanel(machine, paused);
     }
     return;
-  }
-  if (machine) {
-    const clock = cambridgeClock(timeMachine.instant);
-    if (clock.day !== cars.day || Math.abs(clock.minute - cars.minute) > 0.0005) {
-      cars.setTime(clock.day, clock.minute);
-      carsMoved = true;
-    }
-  } else if (!still && !document.hidden) {
-    cars.advance(dt);
-    carsMoved = true;
   }
   // Walking into view of new cars has to place them even when the clock is still.
   if (carsMoved || dirty) {
@@ -944,11 +968,6 @@ function tickCars(dt) {
 }
 function carPanel(machine, paused = false) {
   const s = at(), put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
-  put("carClock", paused ? "Paused" : cars.clock());
-  $("carDay").value = cars.day;
-  if (document.activeElement !== $("carRail")) $("carRail").value = Math.floor(cars.minute % 1440);
-  for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine || rideInCar();
-  $("carRail").setAttribute("aria-valuetext", cars.clock());
   put("carNote", paused ? "Pause the Time Machine to show simulated cars at the selected time."
     : !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Cambridge."
     : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
@@ -956,6 +975,7 @@ function carPanel(machine, paused = false) {
   if (!$("carOffers").hidden && performance.now() - offered > 4000 && !$("carOffers").matches(":hover,:focus-within")) listOffers();
   $("responseRides").hidden = !!ride || machine || !carsShown() || !$("carOffers").hidden;
   const card = cars.card();
+  $("trafficDrive").hidden = !!card || !carsShown() || !!ride || !$("carOffers").hidden;
   $("carDetail").hidden = !card;
   if (!card) return;
   put("carStatus", ride?.wheel && ride.drivingStatus || card.status);
@@ -979,7 +999,9 @@ function chooseCar(x, y) {
   if (!found) return false;
   showTrainCard(null);
   closeDetails();
+  offerCars(false);
   cars.choose(found);
+  trafficUI.open("car");
   carsMoved = true;
   carsUI = 0;
   return true;
@@ -998,7 +1020,7 @@ function toStreet(illustrate = true) {
   setWalk(false);
 }
 async function drive() {
-  if (!$("carOffers").hidden) return offerCars(false);
+  if (!$("carOffers").hidden) return trafficUI.close();
   if (carScenario()) return notice("Switch to today’s streets to ride in a simulated car.");
   if (ride?.drone || ride?.boat || ride?.trip || ride?.rider) getOut();
   timeMachine.pause();
@@ -1023,6 +1045,7 @@ function offerCars(on) {
   $("drive").setAttribute("aria-pressed", String(on || rideInCar()));
   $("drive").classList.toggle("on", on);
   if (!on) return;
+  trafficUI.open("car");
   listOffers();
   $("carOffers").querySelector("button")?.focus({ preventScroll: true });
 }
@@ -1064,6 +1087,7 @@ function getIn(o) {
   seatView(true);
   advanceDrive(0);
   if (!ride?.car) return;
+  trafficUI.open("car");
   carPanel(false);
   $("carOut").focus({ preventScroll: true });
   notice("This simulated ride runs in real time. Drag to look around. Press Esc or Get out to walk from here.", 5000);
@@ -1302,6 +1326,7 @@ function getOn(o) {
   riderSeat();
   advanceRider(0);
   if (!ride?.rider) return;
+  trafficUI.open("bike");
   lastUI = 0;
   $("riderOut").focus({ preventScroll: true });
   notice("Drag to look around. Choose Rider’s view or press V to switch cameras. Press Esc or Get off to walk from here.", 5000);
@@ -1334,6 +1359,7 @@ function steerMyself() {
   if (!ride?.rider) return;
   const { speed } = ride.bike;
   riders.release();
+  trafficUI.close();
   getOut();
   setBike(true);
   bike = { ...bike, speed };
@@ -5065,6 +5091,7 @@ function frame() {
   steerCar(dt);
   tickCars(dt);
   riders.tick(dt);
+  trafficUI.update();
   tickQuad(dt);
   if (!ride?.drone || !meetup?.waiting) advanceRide(dt);
   if (riding() && needsBlock(loadCenter(), anchor, pendingCenter, ridingReach)) loadBlock().catch(error);
@@ -6528,6 +6555,10 @@ function controls(locate) {
         offerCars(false);
         return $("drive").focus();
       }
+      if (trafficUI.expanded && $("trafficPanel").contains(e.target)) {
+        trafficUI.close();
+        return $("trafficToggle").focus();
+      }
       if (wardrobe) {
         openWardrobe(false);
         return $("walkerLook").focus();
@@ -6849,25 +6880,14 @@ function controls(locate) {
       notice("The Grand Junction proposal could not load.");
     });
   $("cars").onchange = (e) =>
-    showCars(e.target.checked, e.asked ?? riders.carTime).catch((err) => {
+    showCars(e.target.checked, e.asked).catch((err) => {
       console.error(err);
       e.target.checked = false;
       showCars(false);
       notice("Simulated traffic could not load.");
     });
   $("riders").onchange = (e) => riders.show(e.target.checked, e.asked);
-  $("carsOff").onclick = () => {
-    $("cars").checked = false;
-    showCars(false);
-  };
-  $("carNow").onclick = () => {
-    const now = cambridgeClock(new Date());
-    setCarTime(now.day, now.minute);
-    saveCars("1");
-  };
-  $("carDay").onchange = () => setCarTime($("carDay").value, cars.minute, true, cars.seed);
-  $("carRail").oninput = () => setCarTime(cars.day, +$("carRail").value, true, cars.seed);
-  $("drive").onclick = () => drive().catch((err) => {
+  $("trafficDrive").onclick = $("drive").onclick = () => drive().catch((err) => {
     console.error(err);
     $("cars").checked = false;
     showCars(false);
