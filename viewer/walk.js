@@ -124,6 +124,7 @@ import { Held, rideControls } from "./ride-controls.js";
 import { screenshotMode } from "./screenshot-mode.mjs";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
+import { walkingLanding } from "./drone-landing.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
@@ -1994,7 +1995,7 @@ function toBridge(a, b, room, physical = false) {
 }
 const touchSticks = () => $("dronePads").offsetWidth > 0;
 function flyOff(illustrate = true) {
-  if (ride?.drone) return getOut("Back on foot.");
+  if (ride?.drone) return walkFromDrone();
   getOut();
   offerCars(false);
   toStreet(illustrate);
@@ -2089,6 +2090,7 @@ function advanceDrone(dt) {
     ride.target.route = nav.sample(road).name;
   }
   const { floor } = column(survey(next.x, next.y), next.z), put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+  put("droneLand", next.landed ? "Walk here" : "Land");
   put("droneHeight", String(Math.max(0, Math.round(next.z - GEAR - floor))));
   put("droneFar", String(Math.round(Math.hypot(next.x - next.home[0], next.y - next.home[1]))));
   put("droneSpeed", String(Math.round(mph(next))));
@@ -2119,31 +2121,64 @@ function poseDrone() {
   cam.position.set(eye[0], eye[2], -eye[1]);
   cam.lookAt(target[0], target[2], -target[1]);
 }
-function landDrone(message, dropOff) {
-  // Leaving the ride mid-fall also returns to the pilot. Ordinary exits
-  // still drop the walker on the nearest street below the aircraft.
+// A drone can reach places a walker cannot. Leave the pilot in control
+// there until they choose dry ground or use Escape to return to launch.
+function droneFooting() {
+  return walkingLanding(ride.craft, {
+    survey, ground: standingHeight, blocked: carBlocked,
+    wet: (x, y) => recovery.open(x, y, !state.plain && state.districts),
+  });
+}
+function walkFromDrone() {
+  if (!ride?.drone) return;
+  const at = droneFooting();
+  if (!at) {
+    if (ride.craft.failed) return getOut("Back at the launch point.");
+    endFlyby();
+    $("droneReturn").hidden = false;
+    notice("Move to clear ground or return to launch.", 4200);
+    canvas.focus({ preventScroll: true });
+    return;
+  }
+  landDrone("Back on foot.", true, at);
+  canvas.focus({ preventScroll: true });
+}
+function landDrone(message, dropOff, at = null) {
+  // Exits caused by a mode change also retain a valid touchdown. A
+  // disabled aircraft never teleports the walker to the impact site.
+  const d = ride.craft;
+  const exact = dropOff && (at ?? droneFooting());
+  if (dropOff && !exact && !d.failed && !d.splash && !d.crashed) {
+    Object.assign(ride, crashLanding(d));
+    if (message) message = "Back at the launch point.";
+  }
   if (ride.craft.failed) Object.assign(ride, crashLanding(ride.craft));
   endFlyby();
   const exit = droneExit(ride);
+  if (exact) exit[0] = exact;
   ride = null;
   drone.group.removeFromParent();
   below.group.removeFromParent();
   delete document.body.dataset.riding;
   delete pads.left;
   delete pads.right;
+  $("droneLand").textContent = "Land";
+  $("droneReturn").hidden = true;
   $("flyDrone").classList.remove("on");
   $("flyDrone").setAttribute("aria-pressed", "false");
   $("droneBar").hidden = true;
   held.clear();
   lastUI = 0;
-  if (dropOff) stepOut(...exit);
+  if (dropOff) stepOut(...exit, true, exact ? "landing" : false);
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
 }
 function stepOut(spot, yaw, link = true, offroad = false) {
   pos = nav.nearest(...spot, { dx: Math.sin(yaw), dy: Math.cos(yaw) });
-  foot = offroad && !carBlocked(...spot) && !recovery.open(...spot, false) ? [...spot] : null;
+  // droneFooting already checked the actual drawn landing and walkway.
+  const keep = offroad === "landing" || (offroad && !carBlocked(...spot) && !recovery.open(...spot, false));
+  foot = keep ? [...spot] : null;
   focusB = null;
   selected = -1;
   state.yaw = yaw;
@@ -7107,7 +7142,8 @@ function controls(locate) {
     if (onFoot() && railAhead(at())) jumpWalker();
   };
   $("walk").onclick = () => {
-    if (ride?.drone || ride?.trip || ride?.rider) return getOut("Back on foot.");
+    if (ride?.drone) return walkFromDrone();
+    if (ride?.trip || ride?.rider) return getOut("Back on foot.");
     if (ride) trips.stopFollowing();
     if (state.roof) changeView(false);
     if (state.bike) setBike(false, false);
@@ -7378,7 +7414,13 @@ function controls(locate) {
     notice("Simulated traffic could not load.");
   });
   $("flyDrone").onclick = $("carDrone").onclick = flyOff;
-  $("droneLand").onclick = () => getOut("Back on foot.");
+  $("droneLand").onclick = walkFromDrone;
+  $("droneReturn").onclick = () => {
+    if (!ride?.drone) return;
+    Object.assign(ride, crashLanding(ride.craft));
+    landDrone("Back at the launch point.", true, false);
+    canvas.focus({ preventScroll: true });
+  };
   $("droneView").onclick = droneView;
   $("spotFlight").onclick = spotFlight;
   $("airTraffic").onchange = () => { dirty = true; };
