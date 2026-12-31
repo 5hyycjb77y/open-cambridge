@@ -157,7 +157,7 @@ export function flyDrone(from, stick, dt, survey, highFlight = false, contacts =
   return d;
 }
 
-// A normal exit drops the pilot on the nearest street. Water contact
+// A normal exit retains the coordinates and camera direction. Water contact
 // returns to the launch position and heading, even after orbiting.
 export function droneExit({ craft, pose, yaw, orbit }) {
   return craft.splash ? [craft.home, craft.homeYaw] : [pose.at, yaw + orbit];
