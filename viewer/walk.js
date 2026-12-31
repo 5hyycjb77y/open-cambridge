@@ -126,6 +126,7 @@ import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
+import { flightContacts } from "./flight-obstacles.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { distantBoston } from "./boston-distance.mjs";
@@ -1217,7 +1218,9 @@ function steerCar(dt) {
     Object.assign(input, { boost: false, pace: push ? PUSH : PACE, gas: !brake && !ride.waiting });
     if (thumbs.paused) Object.assign(input, { gas: false, brake: !still });
   }
-  const w = cars.steer(input, dt, carBlocked);
+  const live = trains?.visible && trains.bodies, proposed = gj?.visible && gj.bodies;
+  const rails = live?.length && proposed?.length ? live.concat(proposed) : live?.length ? live : proposed;
+  const w = cars.steer(input, dt, carBlocked, rails);
   // The speed display updates before the next input frame. Remember a stop
   // now, even when the driver releases Brake as soon as the display hits 0.
   if (input.pace && brake && Math.abs(w.speed) < 1.467) ride.waiting = true;
@@ -2052,7 +2055,12 @@ function advanceDrone(dt) {
     ride.preview.age += dt;
     if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
   }
-  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
+  const contacts = flightContacts(before, dt, {
+    points: trees?.visible && canopy?.points, dimensions: crownDimensions, terrain,
+    groups: [ground, avenue?.life, network.overhead], cars: carsShown() ? cars.streetCars : [],
+    parked: parkedCars(), still: reducedMotion.matches || state.light === "time",
+  });
+  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true, contacts);
   toBridge(before, next, 1.4, true);
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
@@ -2489,6 +2497,9 @@ function sceneStatus() {
   sceneBusy = busy;
   if (busy) canvas.setAttribute("aria-busy", "true");
   else canvas.removeAttribute("aria-busy");
+}
+function crownDimensions(tree) {
+  return crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14));
 }
 function describeTree(p, level) {
   const record = treeRecords.get(p);
@@ -4819,7 +4830,7 @@ function visitorPhysics(dt) {
     motion.skid = push.delay || Math.hypot(push.vx, push.vy) > .1 ? push : null;
   }
   const to = at(), base = standingHeight(to.x, to.y) + (chasing() ? footing.to : 0);
-  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to) && cars.contact(motion, to, dt, {
+  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to, riding) && cars.contact(motion, to, dt, {
     bike: riding, yaw: state.yaw, feet: motion.feet ?? base,
     still: reducedMotion.matches || state.light === "time",
   });
@@ -5446,11 +5457,14 @@ function frame() {
     else if (dir) roam(dir, dt * walkRate(state, 1));
     else if (state.auto) step(dt * walkRate(state, 0));
   }
-  if (trains?.visible && !localView && ((trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
+  // A driver and a passing train share the same simulation step. Other
+  // views keep the lower update rate and the existing live polling clock.
+  const driver = ride?.wheel && !localView ? { ...at(), dt } : null;
+  if (trains?.visible && !localView && (driver || (trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
     trainWait = 0;
     const s = at(), target = ride?.rail ? ride.target : null;
     const [x, y] = target && !ride.pose ? target.at : [s.x, s.y];
-    const n = trains.update(x, y, target, vehicleColor);
+    const n = trains.update(x, y, target, vehicleColor, driver);
     if (trains.error && !trainFailure) notice("Live trains unavailable. Retrying automatically.");
     trainFailure = !!trains.error;
     expireTransitTip(trains, trains.count);
@@ -5471,7 +5485,7 @@ function frame() {
     if (publicArt.update(s.x, s.y)) dirty = true;
   }
   if (gj?.visible && !localView) {
-    gj.update();
+    gj.update(driver);
     dirty = true;
   }
   if (buses?.visible && !localView) {
@@ -7725,7 +7739,7 @@ function fitDrawings() {
   const illustrated = homes ? photoCrowns(inventory, yards, courtTree(inventory, yards, elmwoodTrees(inventory, surveyed))) : surveyed;
   const withLindens = squareLindens(inventory, illustrated);
   treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
-  crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));
+  crownReach = createCrowns([...streets.trees, ...parkTrees], crownDimensions);
   meshed = cityShapes(byId);
 }
 async function start() {

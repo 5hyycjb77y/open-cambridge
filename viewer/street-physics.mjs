@@ -1,6 +1,7 @@
 // Walk uses local feet and seconds. Heights here are on the same vertical
 // datum as the street, not heights above the current patch of terrain.
-const { abs, cos, sin, max, min, hypot } = Math;
+import { previousVehicle, vehicleSweep } from "./vehicle-sweep.mjs";
+const { abs, max, min, hypot } = Math;
 const GRAVITY = 32.2;
 const clamp = (x, cap) => min(cap, max(-cap, x));
 
@@ -52,11 +53,11 @@ export function rollHeight(body, ground, dt) {
   body.vz = slopeSpeed;
 }
 
-export function movingInTraffic(from, to) {
+export function movingInTraffic(from, to, bike = false) {
   // Cars run on first visit. A parked camera or a jump to another address
   // must never start a collision at the new viewpoint.
   const travel = Math.hypot(to.x - from.x, to.y - from.y);
-  return travel > 0.001 && travel <= 12;
+  return (bike || travel > 0.001) && travel <= 12;
 }
 
 // A swept visitor against the visible vehicle hulls. Transform both
@@ -70,38 +71,14 @@ export function trafficContact(from, to, dt, vehicles, { bike, yaw, feet, still 
   for (const o of vehicles) {
     const p = o.pose;
     if (abs(x - p.x) > 32 || abs(y - p.y) > 32 || o.away > .5 || o.age < .35) continue;
-    if (feet > p.z + (o.kind === "truck" ? 11 : 5) || feet + 5 < p.z) continue;
-    const s = sin(p.heading), c = cos(p.heading), speed = still || o.parked ? 0 : o.speed;
-    const wide = (o.kind === "truck" ? 4.1 : o.car.service === "ambulance" ? 3.75 : 3.1)
-      + (bike ? 1 + 2 * abs(sin(yaw - p.heading)) : 1);
-    const long = o.size / 2 + (bike ? 1 + 2 * abs(cos(yaw - p.heading)) : 1);
-    const side = (x - p.x) * c - (y - p.y) * s, end = (x - p.x) * s + (y - p.y) * c;
-    const a = (from.x - p.x) * c - (from.y - p.y) * s;
-    const b = (from.x - p.x) * s + (from.y - p.y) * c + speed * dt;
-    // Clip the relative segment to the box. Resolve at the entry face,
-    // retaining all travel along that face, including past a corner.
-    let enter = -Infinity, leave = Infinity, sideHit = false, sign;
-    function slab(start, finish, span, lateral) {
-      const d = finish - start;
-      if (abs(d) < 1e-8) return abs(start) < span;
-      const face = d < 0 ? 1 : -1;
-      const first = (face * span - start) / d;
-      if (first > enter) { enter = first; sideHit = lateral; sign = face; }
-      leave = min(leave, (-face * span - start) / d);
-      return leave > enter;
-    }
-    if (!slab(a, side, wide, true) || !slab(b, end, long, false) || enter >= 1 || leave <= 0) continue;
-    if (enter < 0) {
-      // A car may come into view already overlapping the visitor.
-      if (abs(side) >= wide || abs(end) >= long) continue;
-      sideHit = wide - abs(side) < long - abs(end);
-      sign = (sideHit ? side : end) < 0 ? -1 : 1;
-    }
-    const nx = sign * (sideHit ? c : s), ny = sign * (sideHit ? -s : c);
-    const depth = (sideHit ? wide - side * sign : long - end * sign) + .005;
+    const face = vehicleSweep({ x: from.x, y: from.y, z: from.feet ?? feet }, { x, y, z: feet }, o, {
+      dt, bike, yaw, previous: previousVehicle(o, dt, still),
+    });
+    if (!face || face.nz || (face.t < 0 && bike && hypot(x - from.x, y - from.y) <= .001)) continue;
+    const { nx, ny, depth } = face;
     x += depth * nx;
     y += depth * ny;
-    const closing = max(0, (speed * s - vx) * nx + (speed * c - vy) * ny);
+    const closing = max(0, (face.vx - vx) * nx + (face.vy - vy) * ny);
     impact = max(impact, closing);
     const push = closing * (bike ? 1.36 : 1.2);
     vx += push * nx;

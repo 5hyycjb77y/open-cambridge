@@ -5,6 +5,7 @@ import * as T from "three";
 import { clockText, ends, fleet, locate, read, unpack } from "../bikes/model.mjs";
 import { LENGTH, riders } from "../bikes/ride.mjs";
 import { sequence, streetFigure } from "./streetside-figure.mjs";
+import { riderContact } from "./rider-contact.mjs";
 import { figureBatch } from "./streetside-life.mjs";
 
 const RANGE = { street: 900, phone: 560, above: 1500 }, HOLD = 20, CLOSE = { street: 100, phone: 55 };
@@ -93,12 +94,18 @@ export async function walkRiders(scene, terrain, phone, road) {
   // cars come from walk-traffic.js. guest is someone on a commute, whom bikes fade out for.
   function update(x, y, dt, above, camera, { cars = [], guest = null } = {}) {
     const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
+    const driver = cars[0]?.wheel ? cars[0] : null;
+    if (driver) for (const o of shown) {
+      const { x, y } = o.pose;
+      o.previous = Math.hypot(driver.x - x, driver.y - y) < 85 ? { x, y, z: o.ground } : null;
+    }
     shown = crowd.update(riding, month, minute, x, y, range, dt, cars).filter((o) => Math.hypot(o.pose.x - x, o.pose.y - y) < range);
     camera.updateMatrixWorld();
     frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     picked = [];
     marker.visible = false;
     for (const o of shown) {
+      if (driver || o.slide) riderContact(o, driver, dt, terrain);
       const { x: bx, y: by, up } = o.pose, ground = terrain.elevationAt(bx, by);
       const away = Math.hypot(bx - x, by - y), gap = Math.hypot(bx - camera.position.x, by + camera.position.z);
       const clear = (d, from) => T.MathUtils.smoothstep(d, from, from + 2.6);
