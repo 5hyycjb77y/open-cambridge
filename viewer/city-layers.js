@@ -402,5 +402,5 @@ export function networkViewer(scene,redraw,switchMode,lights){
     $("networkSource").href=recordURL(row,meta);
     return true;
   }
-  return {syncOverhead,get subset(){return subset;},set subset(value){subset=value;},get mode(){return mode;},get scope(){return scope;},get selected(){return !selection.hidden;},setView,render,pick,clear};
+  return {syncOverhead,get overhead(){return wires?.visible ? wires : null;},get subset(){return subset;},set subset(value){subset=value;},get mode(){return mode;},get scope(){return scope;},get selected(){return !selection.hidden;},setView,render,pick,clear};
 }

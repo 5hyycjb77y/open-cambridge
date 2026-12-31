@@ -33,6 +33,17 @@ function grid(points) {
   return cells;
 }
 
+// Reuse the render grid for short flight sweeps. The active inventory
+// may change between ordinary streets and the riverbank.
+export function nearbyTrees(points, x, y, reach, visit) {
+  const cells = grid(points), cell = canopySizes[0];
+  for (let i = Math.floor((x - reach) / cell); i <= (x + reach) / cell; i++)
+    for (let j = Math.floor((y - reach) / cell); j <= (y + reach) / cell; j++) {
+      const trees = cells.get(i * 65536 + j);
+      if (trees) trees.forEach(visit);
+    }
+}
+
 export function canopyWindow(points, x, y, ranges, live, limit = Infinity) {
   const cells = grid(points), result = new Map(), center = new T.Vector2(x, y);
   for (let level = 0; level < ranges.length; level++) {

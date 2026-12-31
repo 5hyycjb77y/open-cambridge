@@ -121,3 +121,5 @@ export function collide(a, b, blocked) {
   }
   if (!b.bike) impact(a, nx, ny, impulse * ma, at);
 }
+
+export { width as vehicleWidth };

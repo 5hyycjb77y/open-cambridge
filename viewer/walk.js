@@ -126,6 +126,7 @@ import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
+import { flightContacts } from "./flight-obstacles.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { distantBoston } from "./boston-distance.mjs";
@@ -2044,7 +2045,12 @@ function advanceDrone(dt) {
     ride.preview.age += dt;
     if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
   }
-  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
+  const contacts = flightContacts(before, dt, {
+    points: trees?.visible && canopy?.points, dimensions: crownDimensions, terrain,
+    groups: [ground, avenue?.life, network.overhead], cars: carsShown() ? cars.streetCars : [],
+    parked: parkedCars(), still: reducedMotion.matches || state.light === "time",
+  });
+  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true, contacts);
   toBridge(before, next, 1.4, true);
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
@@ -2481,6 +2487,9 @@ function sceneStatus() {
   sceneBusy = busy;
   if (busy) canvas.setAttribute("aria-busy", "true");
   else canvas.removeAttribute("aria-busy");
+}
+function crownDimensions(tree) {
+  return crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14));
 }
 function describeTree(p, level) {
   const record = treeRecords.get(p);
@@ -4807,7 +4816,7 @@ function visitorPhysics(dt) {
     motion.skid = push.delay || Math.hypot(push.vx, push.vy) > .1 ? push : null;
   }
   const to = at(), base = standingHeight(to.x, to.y) + (chasing() ? footing.to : 0);
-  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to) && cars.contact(motion, to, dt, {
+  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to, riding) && cars.contact(motion, to, dt, {
     bike: riding, yaw: state.yaw, feet: motion.feet ?? base,
     still: reducedMotion.matches || state.light === "time",
   });
@@ -7705,7 +7714,7 @@ function fitDrawings() {
   const illustrated = homes ? photoCrowns(inventory, yards, courtTree(inventory, yards, elmwoodTrees(inventory, surveyed))) : surveyed;
   const withLindens = squareLindens(inventory, illustrated);
   treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
-  crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));
+  crownReach = createCrowns([...streets.trees, ...parkTrees], crownDimensions);
   meshed = cityShapes(byId);
 }
 async function start() {

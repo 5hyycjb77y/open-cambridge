@@ -8,6 +8,7 @@ import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
 import { services, responseRates } from "./response-rates.mjs";
 import { responderGeometry, signalPart } from "./response-vehicles.mjs";
 import { drive, pavement, roadway, takeWheel } from "./take-wheel.mjs";
+import { parkedPose } from "./vehicle-sweep.mjs";
 import { trafficContact } from "./street-physics.mjs";
 import { initDamage, writeDamage } from "./car-damage.mjs";
 export { DAY_NAMES, readCars } from "./cars-link.mjs";
@@ -230,6 +231,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   // A sped-up trip passes more than one step, since the cars brake for things in short steps.
   function update(x, y, dt, above, camera, steps = 1) {
     const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
+    // Record actual travel through bends near the visitor. Avoid using
+    // a scalar cruising speed to infer movement at a stop or a turn.
+    for (const o of shown) {
+      const p = o.pose;
+      o.previous = dt && Math.abs(p.x - x) < 65 && Math.abs(p.y - y) < 65 ? p : null;
+    }
     for (let i = steps - 1; i > 0; i--) crowd.update(carsAt, minute - (i * dt) / steps / 60, x, y, range, dt / steps);
     const nearby = crowd.update(carsAt, minute, x, y, range, dt / steps);
     material.userData.pulse.value = dt && !reduced?.matches ? Math.sin(minute * 60 * 1.25 * Math.PI * 2) : 0;
@@ -341,13 +348,13 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   }
   function steer(input, dt, blocked) {
     const w = mine.wheel;
-    // Decorative avenue cars are baked into the scenery. Bikes remain
-    // independent (including their normal braking and yielding logic).
+    // Riders advance after cars. Test their two paths together there,
+    // instead of treating a moving cyclist as a fixed wall here.
+    mine.previous = { x: w.x, y: w.y, z: mine.pose.z ?? terrain.elevationAt(w.x, w.y) };
     const loose = [...struck.values()], obstacles = loose.slice();
     const close = ({ x, y }) => Math.hypot(x - w.x, y - w.y) < 85 ||
       loose.some(b => Math.hypot(x - b.x, y - b.y) < 55);
     for (const o of parked()) if ((!mine.curb || o.id !== mine.curb.id) && close(o)) obstacles.push({ ...o, fixed: true });
-    for (const o of crowd.bikes) if (close(o)) obstacles.push({ heading: 0, ...o, fixed: true, bike: true });
     const candidates = [];
     for (const o of shown) {
       if (o.id === mine.id || struck.has(o) || !close(o.pose)) continue;
@@ -447,7 +454,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       else if (mine) { mine = null; struck.clear(); crowd.inTheWay.length = 0; }
     },
     takeOver, steer,
-    contact(from, to, dt, options) { return trafficContact(from, to, dt, shown, options); },
+    contact(from, to, dt, options) {
+      const fixed = options.bike && parked();
+      if (!fixed?.length) return trafficContact(from, to, dt, shown, options);
+      const bodies = fixed.map(o => ({ ...o, pose: parkedPose(o, terrain), parked: true }));
+      return trafficContact(from, to, dt, shown.concat(bodies), options);
+    },
     // Someone on a commute, as {x, y, size}, or null. The caller moves it, and cars behind it brake.
     yieldTo(o) {
       crowd.inTheWay.length = 0;
@@ -456,7 +468,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     },
     // Simulated bikes and cars make room for each other. Bikes are {x, y, size}.
     makeRoom(bikes) { crowd.bikes.splice(0, Infinity, ...bikes); },
-    get bodies() { return (mine ? [mine, ...shown] : shown).map((o) => ({ ...o.pose, size: o.size, parked: o.parked })); },
+    get bodies() {
+      const bodies = shown.map((o) => ({ ...o.pose, size: o.size, parked: o.parked }));
+      if (mine) bodies.unshift({ ...mine.pose, size: mine.size, kind: mine.kind, service: mine.car.service,
+        parked: false, wheel: mine.wheel, previous: mine.previous });
+      return bodies;
+    },
     ended: () => !!chosen && !mine && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
     settle() { if (chosen && !aboard && !shown.includes(chosen)) chosen = null; },
