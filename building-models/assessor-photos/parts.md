@@ -5,7 +5,7 @@ Most buildings never need this page. Use it when the drafted roof or walls are w
 Make changes in `reading.json`, never in `spec.json`:
 
 - `set`: change a drafted part, as in `{"bay 1": {"top": 12}}`
-- `drop`: remove parts, as in `["steps 1"]`
+- `drop`: remove parts, as in `["steps 1"]`. Names must match exactly, so `*` does nothing
 - `parts`: add parts, in the form described below
 
 To find positions in feet, use `corners.py` and `photo.py`, as [review.md](review.md#helpful-commands) lists.
@@ -118,7 +118,7 @@ Top level `paint` colors a stretch of a mass between two heights: `[{"on": "A", 
 | `window` | `wall`, `at`, and `px` `["photo-0", u0, v0, u1, v1]` (top left, bottom right) or `box` `[from, to, bottom, top]` in feet |
 | `windows` | the same window repeated: `wall`, `at`, `centers`, `width`, `z` |
 | `fill` | like `windows`, always marked as a guess. For walls no photo shows |
-| `door` | `wall`, `at`, `px` or `box`. Optional `glass` (`false` for a solid door), `glass_from` (0 to 1, how far up the glass starts; 0.55 if left out), `trim`, `turn` `[x, y, deg]` (angled walls) |
+| `door` | `wall`, `at`, `px` or `box`. Optional `glass` (`false` for a solid door), `glass_from` (0 to 1, how far up the glass starts; 0.55 if left out), `glass_inset` (feet of door around the glass; 0.5 if left out), `grid` `[across, up]`, `trim`, `turn` `[x, y, deg]` (angled walls) |
 
 Window options: `panes` (a count, or relative widths such as `[1, 1.6, 1]`), `post` (width between panes), `style` (`hung` or `casement`), `grid` `[across, up]`, `both` (grid in both sashes), `trim` (`casing`, `sill`, `stone`, `keystone`, `none`), `lintel` (height, with `stone`).
 
@@ -175,5 +175,49 @@ Four things earlier models ran into:
 - With `"shutters": true`, each shutter is 0.42 of the window's width. For other widths, use thin blocks.
 - A `column` needs two numbers for `z`. `"ground"` works for blocks only.
 - Near a raised door, `steps` marked `guess` get their `count` from the door's height, whatever you wrote. To keep your own, use plain blocks and `"stoop": false`.
+
+## Lessons from later models
+
+**Openings**
+
+- Windows and doors are cut only into a `mass`. Behind the face of a `block` they are buried. So make a recessed panel with a door in it a `mass`, and lay thin cladding as strips around the openings.
+- A window's frame takes 0.16 ft on every side, even with `"trim": "none"`. The casing takes another 0.36 ft.
+- For a door that is nearly all glass, set `"glass_from": 0` and `"glass_inset": 0.25`. Keep it a `door`: a `window` down to the floor gets no landing or steps, and `backs.py` doesn't count it as a way out.
+- **Small lights.** The kit leaves out a marked opening under about 0.6 ft wide or 1 ft tall, and `apply_row.py` says so. For a transom or a row of tiny panes, mark one window around all of them with a `grid`, or use a thin `block` with `"material": "glass"`.
+- The post between joined windows is trim-colored when there is a casing. If it is dark in the photo, tint it: `"trim on *window* post": "#33302c"` in `colors`. For sliding windows, use `"style": "casement"`.
+- Next to a corner, or on a wall seen at a steep angle, the casing can run past the wall. Use `"trim": "none"` there and a thinner `post`.
+- A door that opens onto a deck gets automatic steps. Set `"stoop": false`, and draw any real steps yourself.
+- A picture window over 6 ft wide counts as an odd size at the gate. If the photo shows one, keep it and say so in `unresolved`.
+
+- **Windows you add under `parts` don't stop the automatic ones.** Only an entry in `openings` or `blank` does. List their wall in `blank`, also for guessed windows, doors placed in feet, and every wall of a mass you added. Otherwise a second window is drawn over yours.
+- A list of `panes` widths starts at the right as seen from outside on `front` and `left` walls, and at the left on `back` and `right` walls.
+- With a casing, the box includes the sill: the glass opening starts 0.3 ft above the bottom of the box.
+- To frame a measured window with thin blocks, build once, copy its size from `corners.py ROW --windows`, and make the frame 0.04 ft larger on each side.
+
+**Solids**
+
+- A `mass` with a `base` and a `roof` has a roof slab 0.5 ft thick. For a thin canopy or hood, set `thick`.
+- Two parts that share a face flicker in the viewer. Set a `block` 0.04 ft in or out from the wall it lies on.
+- A chimney or pipe has to start below the roof, but above the ceiling line of any wall next to it, or it shows through that wall. Check it in `views.png`.
+- Balusters are about 0.42 ft apart whatever you write. For a rail with wide gaps, use a few thin blocks.
+- `overhang` does nothing on a mass that has no `roof` material.
+- `overhang` is `[front, back, left, right]`, but `area` is `[x0, x1, y0, y1]`, and left is the high `y` side. So the last two are in the opposite order.
+- The upper `z` of a block also cuts off a sloped `top`. Set it above the highest point of the slope.
+- For a plain sloping handrail, use a thin `coping` whose `top` is `{"planes": [[slope, 0, height]]}`, where `height` is its height at x = 0.
+- For a valley between two ridges, make two masses that overlap. One list of `planes` can't do it, because the lowest plane wins.
+- Entries in `paint` apply in order, and the first one to reach a surface keeps it. Put an entry for one side before an entry for the whole mass.
+- A `rail` takes only a 2-endpoint `line` (not a polyline) and accepts `material`. Its bars start slightly above `z`, so extend supporting `column` posts through `z + h` to avoid a `Touches nothing` warning.
+- `lattice` ignores `material` and always renders with material `"lattice"`: tint it through `"colors": {"lattice": "#..."}`.
+- A `block`'s `cap` sits inside the top `h` ft of `z`, not above `z`.
+- `steps` without a separate porch mass omits the `k=0` landing, so add a separate landing block with `to=` matching walkway lidar.
+- Window glass sits about 0.24 ft behind `at`. Keep dormer faces at least 0.3 ft proud of a steep mansard slope so the roof slab does not bleed into the glass.
+- `paint` `"wall"` slices use a fixed 0.2 ft axis-aligned slab (angled walls need explicit bounds) and span the full wall width (use a thin block for a partial header band).
+- Setting `"align": false` on a photo keeps marks-only `k1` radial distortion fitting when marks are plentiful.
+- If you replace a drafted mass with several of your own, list their unseen walls in `blank`, or each gets guessed windows.
+
+**Row houses**
+
+- Two houses with a chimney on the shared wall each get only the half on their own side, up to the outline.
+- Laser points and photos from the house next door help here. Its photo may show your corner better.
 
 Shared files in `specs/` are full examples, under their `spec` key.

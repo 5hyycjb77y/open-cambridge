@@ -52,6 +52,19 @@ def add_photos(spec, r, facts):
     return spec
 
 
+def ignored(spec, r):
+    """Things in a reading that have no effect, one line each. Names must match a drafted part exactly."""
+    drafted = {p["name"] for p in spec["parts"]}
+    for key in ("drop", "set"):
+        for name in r.get(key, []):
+            if name not in drafted:
+                yield f"{key}: no drafted part is called {name!r}, so nothing changed. See part.py DIR list for exact names"
+    for o in [o for m in [r, *r.get("more", [])] for o in m.get("openings", [])]:
+        for key in ("glass_from", "glass_inset"):
+            if key in o and not o.get("door"):
+                yield f"openings, {o.get('on')}: {key} is only for doors, and this entry has none"
+
+
 def apply(spec, r):
     spec["parts"] = [p for p in spec["parts"] if p["name"] not in r.get("drop", [])]
     for p in spec["parts"]:
@@ -87,6 +100,8 @@ def apply_reading(d, reading, who):
     fresh = draft.main(d, write=False)
     if current != fresh and (reader.get("spec") != made.spec_digest(d) or reader.get("edits")):
         sys.exit(f"{f} has local edits. Keep the work folder and apply corrections by hand.")
+    for line in ignored(fresh, reading):
+        print(f"LOOK: {line}")
     updated = add_photos(apply(fresh, to_photo(reading, 1 / shown(*photo["size"]))), reading, facts)
     # An earlier reading, even one with no hand edits, is worth keeping.
     if reader and current != updated:

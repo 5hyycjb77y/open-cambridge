@@ -26,7 +26,8 @@ Orange `bay N` areas are parts of the footprint in front of a wing: a bay window
 - `openings`: a list, one entry per wall: `{"on": "front A", "px": [[...], ...], "door": [[...]]}`. `on` is
   `front|left|right` plus a wing or bay name. Boxes go around the outside of the window trim. One box per window.
   For windows joined in one frame, use a separate entry with `"panes": 2` or 3. Other options for an entry:
-  `"shutters": true`, `"hood": true` (small roof over a door), `"glass": false` (solid doors, with no window in them), `"grid": [3, 2]` (small panes across, down).
+  `"shutters": true`, `"hood": true` (small roof over a door), `"glass": false` (solid doors, with no window in them), `"glass_from": 0.1` (how far up a door its glass starts, 0 to 1), `"glass_inset": 0.25` (feet of door around the glass), `"grid": [3, 2]` (small panes across, up).
+  A `grid` in an entry with both `px` and `door` is only for the windows. Give a door with small panes its own entry.
   `"snap": false` keeps these boxes where you marked them, instead of moving them to nearby photo edges.
   A door box covers the door leaf only, down to its sill.
 - `windows`: muntins and sash type, by window name, from `windows.png` after the first build. `"*"` covers all, and a later

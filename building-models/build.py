@@ -10,7 +10,7 @@ import fnmatch, json, pickle, sys
 from pathlib import Path
 import numpy as np, trimesh
 from manifold3d import CrossSection, JoinType, Manifold, Mesh, OpType
-from scipy.interpolate import NearestNDInterpolator, LinearNDInterpolator
+from scipy.interpolate import NearestNDInterpolator, LinearNDInterpolator, RegularGridInterpolator
 from scipy.ndimage import gaussian_filter
 import made
 from shorthand import SHAPED_WINDOWS, expand
@@ -38,6 +38,9 @@ COLORS = dict(
 SIDE = dict(front=(0, -1), back=(0, 1), left=(1, 1), right=(1, -1))
 FIXED_TINTS = ("glass", "ground", "brick", "wood", "wall", "roof", "slate")
 FENCE_STYLES = dict(picket=("trim", 8, 0.5), iron=("metal", 6, 0.42), chain=("metal", 8, 0.6), board=("deck", 0, 0), wall=("concrete", 0, 0))
+
+
+GROUND = 3.0  # feet between ground points. Finer adds bulk to every record and moves almost nothing
 
 
 def tints(colors):
@@ -83,7 +86,13 @@ def fitted_door(p, b):
         raise SystemExit(f'{p["name"]}: "glass" is true or false. Set where the glass starts with "glass_from"')
     if p.get("glass") is False:
         return p
-    most = 1 - 0.6 / high
+    grid, inset = p.get("grid", [0, 0]), p.get("glass_inset", 0.5)
+    if np.shape(grid) != (2,):
+        raise SystemExit(f'{p["name"]}: "grid" on a door is [across, up]')
+    widest = round(min(wide, high) / 2 - 0.1, 2)
+    if isinstance(inset, bool) or not isinstance(inset, (int, float)) or ("glass_inset" in p and not 0.15 <= inset <= widest):
+        raise SystemExit(f'{p["name"]}: "glass_inset" is in feet, from 0.15 to {widest} on this door')
+    most = 1 - (inset + 0.1) / high
     if p.get("glass_from", 0.55) > most:
         print(f'{p["name"]}: "glass_from" {p["glass_from"]} leaves no glass, so it is {most:.2f}. For a solid door, use "glass": false')
         p = {**p, "glass_from": most}
@@ -233,11 +242,15 @@ class Building:
         m = s.spec.get("margin", 7)
         x0, x1 = min([x0] + [e[0] for e in ext]) - m, max([x1] + [e[1] for e in ext]) + m
         y0, y1 = min([y0] + [e[2] for e in ext]) - m, max([y1] + [e[3] for e in ext]) + m
-        s.gx, s.gy = np.linspace(x0, x1, int((x1 - x0) / 1.5) + 1), np.linspace(y0, y1, int((y1 - y0) / 1.5) + 1)
-        X, Y = np.meshgrid(s.gx, s.gy, indexing="ij")
-        Z = LinearNDInterpolator(G[:, :2], G[:, 2])(X, Y)
-        Z = np.where(np.isnan(Z), NearestNDInterpolator(G[:, :2], G[:, 2])(X, Y), Z)
-        s.gz = gaussian_filter(Z, 1.0)
+        if saved := s.facts.get("ground_grid"):  # rebuild.py: keep the grid and heights the record was saved with
+            s.gx, s.gy, s.gz = np.linspace(*saved["x"]), np.linspace(*saved["y"]), np.array(saved["z"], float)
+            X, Y = np.meshgrid(s.gx, s.gy, indexing="ij")
+        else:
+            s.gx, s.gy = (np.linspace(a, b, int((b - a) / GROUND) + 1) for a, b in ((x0, x1), (y0, y1)))
+            X, Y = np.meshgrid(s.gx, s.gy, indexing="ij")
+            Z = LinearNDInterpolator(G[:, :2], G[:, 2])(X, Y)
+            Z = np.where(np.isnan(Z), NearestNDInterpolator(G[:, :2], G[:, 2])(X, Y), Z)
+            s.gz = gaussian_filter(Z, 1.5 / GROUND)  # smooth over 1.5 ft
         s.floor = float(s.gz.min()) - 2
         n, k = X.size, s.gz.shape
         V = np.r_[np.c_[X.ravel(), Y.ravel(), s.gz.ravel()], np.c_[X.ravel(), Y.ravel(), np.full(n, s.floor)]]
@@ -263,7 +276,10 @@ class Building:
         )
 
     def ground(s, x, y):
-        return float(s.gz[abs(s.gx - x).argmin(), abs(s.gy - y).argmin()])
+        if s.gx[1] - s.gx[0] < 2:  # records saved on the older 1.5 ft grid took the nearest point. Keep their steps as they were
+            return float(s.gz[abs(s.gx - x).argmin(), abs(s.gy - y).argmin()])
+        x, y = np.clip(x, s.gx[0], s.gx[-1]), np.clip(y, s.gy[0], s.gy[-1])
+        return float(RegularGridInterpolator((s.gx, s.gy), s.gz)((x, y)))
 
     def add(s, name, mat, src, m):
         if m is not None and not m.is_empty():
@@ -481,9 +497,17 @@ class Building:
         if p.get("glass") is False:
             s.add(p["name"], "door", src, leaf)
             return
-        gl = on(u0 + 0.5, u1 - 0.5, -0.3, 0.5, z0 + (z1 - z0) * p.get("glass_from", 0.55), z1 - 0.5)
-        s.add(p["name"], "door", src, leaf - gl)
-        s.add(p["name"] + " glass", "glass", src, on(u0 + 0.4, u1 - 0.4, -0.42, -0.24, z0 + 0.5, z1 - 0.4))
+        i, low = p.get("glass_inset", 0.5), z0 + (z1 - z0) * p.get("glass_from", 0.55)
+        if "glass_inset" in p:
+            low = max(low, z0 + i)
+        a, b, top = u0 + i, u1 - i, z1 - i
+        leaf -= on(a, b, -0.3, 0.5, low, top)
+        nx, nz = p.get("grid", [0, 0])
+        bars = [on(m - 0.035, m + 0.035, -0.3, -0.2, low, top) for m in (a + (b - a) * j / nx for j in range(1, nx))]
+        bars += [on(a, b, -0.3, -0.2, m - 0.035, m + 0.035) for m in (low + (top - low) * j / nz for j in range(1, nz))]
+        s.add(p["name"], "door", src, total([leaf, *bars]) if bars else leaf)
+        s.add(p["name"] + " glass", "glass", src, on(a - 0.1, b + 0.1, -0.42, -0.24, min(z0 + 0.5, low - 0.1), top + 0.1) if "glass_inset" in p
+              else on(u0 + 0.4, u1 - 0.4, -0.42, -0.24, z0 + 0.5, z1 - 0.4))
 
     def dormer(s, p):
         """Front face on a side; peak: triangle, arc, shed or flat."""

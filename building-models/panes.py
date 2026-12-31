@@ -37,7 +37,8 @@ def ring(im, a, b):
     """Pixels between a and b feet in from the left and right edges, away from the top and bottom."""
     h, a, b = len(im), round(a * PX), round(b * PX)
     q = im[h // 6 : -h // 6]
-    return np.vstack([q[:, a:b].reshape(-1, 3), q[:, -b:-a].reshape(-1, 3)])
+    q = np.vstack([q[:, a:b].reshape(-1, 3), q[:, -b:-a].reshape(-1, 3)])
+    return q if len(q) else im.reshape(-1, 3)  # too small to have a middle
 
 
 def hexed(bgr):
@@ -83,11 +84,12 @@ def main(d):
             photos[name] = cv2.imread(str(full if full.exists() else d / f"{name}.png"))
             drawn[name] = raster(K["parts"], K["colors"], cam, None, tuple(cam["size"]))
         uv = corners(p, box, cam)
-        w, h = round((box[1] - box[0]) * PX), round((box[3] - box[2]) * PX)
+        w, h = (max(3, round((box[i + 1] - box[i]) * PX)) for i in (0, 2))
         shot = straight(photos[name], uv * photos[name].shape[1] / cam["size"][0], w, h)
         wide = np.linalg.norm(uv[1] - uv[0]) / (box[1] - box[0]) / (np.linalg.norm(uv[3] - uv[0]) / (box[3] - box[2]))
         model = straight(drawn[name], uv, w, h)
         q = model[h // 5 : -h // 5, w // 5 : -w // 5]
+        q = q if q.size else model
         shade = np.median(q.reshape(-1, 3), 0) / glass
         flat = q.std(0).max() < 3 and shade.std() > 0.03 * shade.mean()  # one plain color, and not a shade of glass
         seen[p["name"]] = dict(buried=bool(flat), facing=round(float(wide), 2), trim=hexed(np.median(ring(shot, 0.08, 0.26), 0)), frame=hexed(np.median(ring(shot, 0.40, 0.50), 0)), grid=p.get("grid", [0, 0]))
@@ -99,15 +101,17 @@ def main(d):
     json.dump(dict(colors=mid, windows=seen), open(d / "windows.json", "w"), indent=1)
     H, out = 250, []
     for n, a, b, wide in cells:
-        pair = [cv2.resize(q, None, fx=H / len(q), fy=H / len(q), interpolation=cv2.INTER_AREA) for q in (a, b)]
+        s = min(H / len(a), 740 / a.shape[1])  # a long strip is drawn smaller, so that both halves fit on the sheet
+        size = max(1, round(a.shape[1] * s)), max(1, round(len(a) * s))
+        pair = [cv2.resize(q, size, interpolation=cv2.INTER_AREA) for q in (a, b)]
         c = np.full((H + 24, max(230, pair[0].shape[1] * 2 + 14), 3), 255, np.uint8)
         x = pair[0].shape[1]
-        c[24:, :x], c[24:, x + 4 : 2 * x + 4] = pair
+        c[24 : 24 + size[1], :x], c[24 : 24 + size[1], x + 4 : 2 * x + 4] = pair
         cv2.putText(c, n + ("" if wide > 0.5 else " (edge-on)") + (" BURIED" if seen[n]["buried"] else ""), (2, 16), 0, 0.45, (0, 0, 160), 1, cv2.LINE_AA)
         out.append(c)
     rows, line = [], []
     for c in out + [None]:
-        if c is None or sum(q.shape[1] for q in line) + c.shape[1] > 1500:
+        if line and (c is None or sum(q.shape[1] for q in line) + c.shape[1] > 1500):
             row = np.hstack(line)
             rows.append(np.hstack([row, np.full((H + 24, max(0, 1500 - row.shape[1]), 3), 255, np.uint8)])[:, :1500])
             line = []

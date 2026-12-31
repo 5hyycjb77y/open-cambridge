@@ -36,15 +36,17 @@ def openings(parts, boxes):
             continue
         b = p.get("box") or boxes.get(p["name"])
         if b and "turn" in p:
-            a = np.radians(p["turn"][2] + 180)
-            n = np.cos(a), np.sin(a)
+            a = np.radians(p["turn"][2])
+            turn = lambda x, y: (x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a))  # noqa: E731
+            n = turn(*OUT[p["wall"]])
             wall = max(OUT, key=lambda w: OUT[w][0] * n[0] + OUT[w][1] * n[1])
-            u = (b[0] + b[1]) / 2
+            u, at = (b[0] + b[1]) / 2, p.get("at", 0)
+            spot = turn(*((at, u) if p["wall"] in ("front", "back") else (u, at)))
             yield (
                 "door" if p["type"] == "door" else "window",
                 wall,
                 p["name"],
-                Point(p["turn"][0] + n[1] * u, p["turn"][1] - n[0] * u),
+                Point(p["turn"][0] + spot[0], p["turn"][1] + spot[1]),
                 float(b[2]),
                 float(b[3]),
                 p.get("from", "guess"),
@@ -65,7 +67,7 @@ def openings(parts, boxes):
 NOT_FLOORS = (
     r"roof\b(?! deck)|soffit|cornice|ceiling|beam|cap\b|header|step|tread|pier|base|"
     r"foundation|gutter|canopy|hood|belt|skirt|band|trim|frieze|eave|water table|"
-    r"planter|bulkhead|hatch|chimney|window well"
+    r"planter|bulkhead|hatch|chimney|window well|skylight"
 )
 
 
@@ -266,10 +268,10 @@ def main(d):
             told = [
                 s
                 for s in re.split(r"(?<=[.;])\s", words)
-                if re.search(rf"\b{w}\b", s, re.I)
+                if re.search(rf"\b{w}\b(?!\s+(?:side\s+)?(?:of\s+the\s+)?(?:front|street))", s, re.I)
                 and re.search(rf"\b{kind}s?\b", s, re.I)
                 and re.search(r"guess", s, re.I)
-                and not re.search(r"\bno\b[^.]*" + kind + r"[^.]*(model|drawn|added)", s, re.I)
+                and not re.search(r"\bno\b[^.;,]*" + kind + r"s?\b", s, re.I)
             ]
             told = [
                 s

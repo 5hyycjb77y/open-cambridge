@@ -134,6 +134,9 @@ def main(a):
 
         d = Path(args.target)
         identity.require_row(json.loads((d / "facts.json").read_text()), identity.source_rows(REPO))
+        reading, spec = d / "reading.json", d / "spec.json"
+        if reading.exists() and reading.stat().st_mtime > spec.stat().st_mtime + 1:
+            sys.exit(f"{reading} was changed after the last build, so the model doesn't have that change. Build it again, then save")
         made.sign(d, who)
         r = pack.record(d)
         if args.with_build:

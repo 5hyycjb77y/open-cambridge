@@ -383,6 +383,29 @@ class Kit(unittest.TestCase):
         with self.assertRaises(ValueError):
             solve.wall_camera(cam, dict(win, type="door"))
 
+    def test_photo_names_and_tiny_panes(self):
+        import panes
+        import photo
+
+        v = np.zeros((3, 3))
+        parts = [(n, "wood", "photo", v, None) for n in ("front A window 2 frame", "front A window 2 glass", "chimney", "rail 1", "rail 2", "rail 3", "rail 4")]
+        out, unknown = photo.pick(parts, ["front A window 2", "chimney", "nope"])
+        self.assertEqual([n for n, _ in out], ["front A window 2", "chimney"])
+        self.assertEqual(len(out[0][1]), 6)
+        self.assertEqual(unknown, ["nope"])
+        self.assertEqual([n for n, _ in photo.pick(parts, ["rail*"])[0]], ["rail*"])
+        self.assertEqual([n for n, _ in photo.pick(parts, ["front*"])[0]], ["front A window 2 frame", "front A window 2 glass"])
+        for w in (3, 10, 30):
+            self.assertGreater(len(panes.ring(np.zeros((6, w, 3), np.uint8), 0.4, 0.5)), 0)
+
+    def test_doors_on_angled_walls_face_the_right_way(self):
+        import backs
+
+        for wall, turn, faces in (("front", 0, "front"), ("front", 180, "back"), ("left", 0, "left"), ("right", 90, "back")):
+            door = dict(type="door", name="d", wall=wall, at=2, turn=[10, 5, turn], box=[0, 3, 0, 7])
+            self.assertEqual([h[:2] for h in backs.openings([door], {})], [("door", faces)])
+        self.assertEqual(next(backs.openings([dict(door, wall="front", turn=[10, 5, 0])], {}))[3].coords[0], (12, 6.5))
+
     def test_round_light_leaves_the_corners_of_the_wall_intact(self):
         for wall in build.SIDE:
             b = build.Building.__new__(build.Building)
@@ -555,6 +578,41 @@ class Kit(unittest.TestCase):
         spec = dict(corners={}, photos={"photo-0": {}}, parts=[dict(type="mass", name="A", area=[-10, 10, -8, 8], top=20)],
                     openings=[dict(on="front A", door=[[1, 1, 5, 9]], glass=False)], fill=False)
         self.assertIs(next(p for p in shorthand.expand(spec, {}) if p["type"] == "door")["glass"], False)
+
+    def test_a_door_can_be_nearly_all_glass_with_small_panes(self):
+        def made(**o):
+            b = object.__new__(build.Building)
+            b.boxes, b.holes, b.out = {}, [], {}
+            b.add = lambda name, material, src, m: b.out.update({name: m})
+            b.door(dict(name="d", type="door", wall="front", at=0, box=[0, 3, 0, 7], trim="none", **{"from": "photo"}, **o))
+            return b.out
+
+        def shown(door):  # the open part of the front of the door, in square feet
+            t = build.as_mesh(door["d"])
+            front = (t.face_normals[:, 0] < -0.99) & (t.triangles[:, :, 0].max(1) < 0.21)
+            return 21 - t.area_faces[front].sum()
+
+        self.assertAlmostEqual(shown(made(glass_from=0, glass_inset=0.25)), 2.5 * 6.5, 3)
+        self.assertAlmostEqual(shown(made(glass_from=0, glass_inset=0.25, grid=[2, 3])), (2.5 - 0.07) * (6.5 - 0.14), 3)
+        self.assertAlmostEqual(shown(made()), 2 * (7 * 0.45 - 0.5), 3)
+        self.assertEqual(made()["d glass"].bounding_box(), made(grid=[2, 2])["d glass"].bounding_box())
+        x0, y0, z0, x1, y1, z1 = made(glass_from=0, glass_inset=0.25)["d glass"].bounding_box()
+        np.testing.assert_allclose([y0, y1, z0, z1], [0.15, 2.85, 0.15, 6.85], atol=1e-6)
+        for bad in (dict(glass_inset=0.1), dict(glass_inset=1.5), dict(glass_inset="wide"), dict(glass_inset=True), dict(grid=2), dict(grid=[[1, 2], [1, 2]])):
+            with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                made(**bad)
+
+    def test_a_door_in_openings_keeps_its_glass_and_only_its_own_grid(self):
+        def door(**o):
+            spec = dict(corners={}, photos={"photo-0": {}}, parts=[dict(type="mass", name="A", area=[-10, 10, -8, 8], top=20)],
+                        openings=[dict(on="front A", door=[[1, 1, 5, 9]], glass_from=0.1, glass_inset=0.2, grid=[2, 3], **o)], fill=False)
+            return {p["type"]: p for p in shorthand.expand(spec, {})}
+
+        alone, beside = door(), door(px=[[8, 1, 12, 9]])
+        self.assertEqual([alone["door"][k] for k in ("glass_from", "glass_inset", "grid")], [0.1, 0.2, [2, 3]])
+        self.assertNotIn("grid", beside["door"])
+        self.assertEqual(beside["window"]["grid"], [2, 3])
+        self.assertNotIn("glass_from", beside["window"])
 
     def test_door_glass_does_not_share_a_plane_with_the_door(self):
         """Two faces in one plane flicker. The pane belongs between the recessed face and the front of the door."""
@@ -2402,6 +2460,44 @@ class Kit(unittest.TestCase):
         np.testing.assert_array_equal(edges, original)
         for name in ("garden exit", "blue porch steps"):
             self.assertIs(putnam_grade(name, edges), edges)
+
+    def test_laser_summary_and_box_class_z_ranges(self):
+        import contextlib, io, laser
+
+        # Class-2 ground at 0, class-3 raised courtyard at 3.5, class-6 roof at 20, class-5 chimney at 25 (4 returns).
+        g = np.array([[x, y, 0.0, 2, 1] for x in (-10, 10) for y in (-10, 10)], float)
+        c3 = np.array([[x, y, 3.5, 3, 1] for x in range(-4, 0) for y in range(-2, 0)], float)
+        r = np.array([[x, y, 20.0, 6, 1] for x in range(-8, 9, 4) for y in range(-8, 9, 4)], float)
+        ch = np.array([[0.0, 0.0, 25.0, 5, 1], [0.5, 0.0, 25.1, 5, 1], [0.0, 0.5, 24.9, 5, 1], [0.5, 0.5, 25.0, 5, 1]], float)
+        P = np.vstack([g, c3, r, ch])
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            np.save(d / "points.npy", P)
+            (d / "facts.json").write_text(json.dumps({"footprint": [[[-10, -10], [10, -10], [10, 10], [-10, 10]]]}))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                laser.summary(d)
+            text = out.getvalue()
+            self.assertIn("low veg 8 (z 3.5..3.5)", text)
+            self.assertIn("high veg 4", text)
+            self.assertIn("25.0", text)
+            with contextlib.redirect_stdout(io.StringIO()) as out2:
+                laser.box(P, [-2, 2, -2, 2])
+            self.assertIn("high veg 4 (z 24.9..25.1)", out2.getvalue())
+
+    def test_shorthand_keeps_snap_limit_px(self):
+        import shorthand
+
+        self.assertIn("snap_limit_px", shorthand.KEEP)
+
+    def test_backs_ignores_skylight_and_front_side_phrase(self):
+        import backs
+        import re
+
+        self.assertIsNotNone(re.search(backs.NOT_FLOORS, "roof skylight", re.I))
+        self.assertIsNotNone(re.search(backs.NOT_FLOORS, "center skylight", re.I))
+        s = "The right side of the front window is guessed; no door at the back."
+        self.assertIsNone(re.search(r"\bright\b(?!\s+(?:side\s+)?(?:of\s+the\s+)?(?:front|street))", s, re.I))
+        self.assertIsNotNone(re.search(r"\bno\b[^.;,]*doors?\b", s, re.I))
 
 
 if __name__ == "__main__":

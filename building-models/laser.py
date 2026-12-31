@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Query a building's lidar points without writing code.
 
-    python building-models/laser.py DIR box X0 X1 Y0 Y1 [Z0 Z1]    planes, levels and wall lines in a box
+    python building-models/laser.py DIR summary                    one-shot footprint, ground/courtyard levels, and roof protrusions. Needs no built model
+    python building-models/laser.py DIR box X0 X1 Y0 Y1 [Z0 Z1]    planes, levels and wall lines in a box. Needs no built model
     python building-models/laser.py DIR box NAME                   same, over a part of the built model (+/- 3 ft z)
     python building-models/laser.py DIR draw [X0 X1 Y0 Y1 [Z0 Z1]] write laser.png (plan, front and right side)
     python building-models/laser.py DIR score [all]                score every upward surface against the lidar
@@ -36,7 +37,7 @@ def load(d):
 def parts_of(d):
     f = Path(d) / "parts.pkl"
     if not f.exists():
-        sys.exit("No built model yet. Run model.py finish first, or give the box in feet.")
+        sys.exit("No built model yet, so parts have no names. Give the box in feet, as in: box -16 -13 -10 10")
     return [p for p in pickle.loads(f.read_bytes())["parts"] if p[1] != "ground"]
 
 
@@ -46,11 +47,16 @@ def within(P, b):
     return P[keep & (P[:, 2] >= z[0]) & (P[:, 2] <= z[1])] if z else P[keep]
 
 
-def labels(q):
-    return ", ".join(
-        f"{LABEL.get(int(k), int(k))} {n}"
-        for k, n in sorted(zip(*np.unique(q[:, 3], return_counts=True)), key=lambda t: -t[1])
-    )
+def labels(q, with_z=False):
+    parts = []
+    for k, n in sorted(zip(*np.unique(q[:, 3], return_counts=True)), key=lambda t: -t[1]):
+        name = LABEL.get(int(k), int(k))
+        if with_z:
+            zk = q[q[:, 3] == k, 2]
+            parts.append(f"{name} {n} (z {zk.min():.1f}..{zk.max():.1f})")
+        else:
+            parts.append(f"{name} {n}")
+    return ", ".join(parts)
 
 
 def span(v, lo=2, hi=98):
@@ -119,7 +125,7 @@ def layers(X, least, tol=0.25, steepest=1.6, most=8):
 
 def box(P, b):
     q = within(P, b)
-    print(f"{len(q)} returns ({labels(q) if len(q) else 'none'})")
+    print(f"{len(q)} returns ({labels(q, with_z=True) if len(q) else 'none'})")
     if not len(q):
         return
     print(f"  x {span(q[:, 0])}   y {span(q[:, 1])}   z {span(q[:, 2])}   (2nd to 98th percentile)")
@@ -328,14 +334,74 @@ def draw(d, b=None):
     print(d / "laser.png")
 
 
+def summary(d):
+    """Print footprint bounds, corner/courtyard ground levels, and flat roof protrusions in one shot."""
+    d, P = load(d)
+    facts = json.loads((d / "facts.json").read_text())
+    here = shapely.union_all([Polygon(r).buffer(0) for r in facts["footprint"]])
+    x0, y0, x1, y1 = here.bounds
+    print(f"footprint: x {x0:.1f} to {x1:.1f}, y {y0:.1f} to {y1:.1f} ({here.area:.0f} sq ft)")
+    survey_path = d / "survey.json"
+    if survey_path.exists():
+        g = json.loads(survey_path.read_text()).get("ground", {})
+        print("ground (class 2): " + ", ".join(f"{k} {v:g}" for k, v in g.items() if v is not None))
+    g_pts = P[P[:, 3] == 2]
+    g_med = float(np.median(g_pts[:, 2])) if len(g_pts) else 0.0
+    low_veg = P[np.isin(P[:, 3], (3, 4)) & shapely.contains_xy(here.buffer(8), P[:, 0], P[:, 1]) & (P[:, 2] > g_med + 1.0) & (P[:, 2] < g_med + 8.0)]
+    if len(low_veg) >= 8:
+        print(f"low non-ground near grade (check raised courtyards/porches): {labels(low_veg, with_z=True)}")
+    inside = P[(P[:, 4] == 1) & ~np.isin(P[:, 3], (2, 7, 18)) & shapely.contains_xy(here, P[:, 0], P[:, 1])]
+    if len(inside):
+        roof_z = np.full(len(inside), float(np.median(inside[inside[:, 3] == 6, 2])) if (inside[:, 3] == 6).any() else float(np.median(inside[:, 2])))
+        if (d / "parts.pkl").exists():
+            from render import top
+
+            big = [(V, F) for *_, V, F in parts_of(d) if np.ptp(V[:, 0]) * np.ptp(V[:, 1]) > 60]
+            if big:
+                roof_z = np.max([top(V, F, inside[:, :2]) for V, F in big], axis=0)
+                roof_z = np.where(np.isfinite(roof_z), roof_z, np.median(inside[:, 2]))
+        from scipy.spatial import cKDTree
+
+        high = inside[inside[:, 2] > roof_z + 1.0]
+        if len(high) >= 4:
+            tree = cKDTree(high[:, :2])
+            seen, clusters = set(), []
+            for i in range(len(high)):
+                if i in seen:
+                    continue
+                todo, grp = [i], []
+                while todo:
+                    j = todo.pop()
+                    if j in seen:
+                        continue
+                    seen.add(j)
+                    grp.append(j)
+                    todo += [k for k in tree.query_ball_point(high[j, :2], 1.8) if k not in seen]
+                q = high[grp]
+                flat = abs(q[:, 2] - np.median(q[:, 2])) < 0.7
+                if flat.sum() >= 4 and flat.mean() > 0.7:
+                    clusters.append(q[flat])
+            if clusters:
+                print("flat clusters above roof (possible chimneys/vents/skylights, incl. class 5):")
+                for q in sorted(clusters, key=lambda a: -len(a))[:8]:
+                    print(
+                        f"  {len(q):>3} pts  z {np.median(q[:, 2]):>5.1f}  "
+                        f"x {q[:, 0].min():.1f}..{q[:, 0].max():.1f}  y {q[:, 1].min():.1f}..{q[:, 1].max():.1f}  "
+                        f"({labels(q)})"
+                    )
+
+
 def main(a):
-    if len(a) < 2 or a[1] not in ("box", "draw", "score"):
+    if len(a) < 2 or a[1] not in ("summary", "box", "draw", "score"):
         sys.exit(__doc__)
     folder, what, *rest = a
+    words = " ".join(rest).split()  # four numbers can arrive as one word when a shell doesn't split a variable
+    if what == "summary":
+        return summary(folder)
     if what == "score":
         return score(folder, rest == ["all"])
     try:
-        b = [float(v) for v in rest]
+        b = [float(v) for v in words]
     except ValueError:
         b = None
     if what == "draw":
