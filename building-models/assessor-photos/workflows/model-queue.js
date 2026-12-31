@@ -19,9 +19,9 @@ export const meta = {
 //   scan      for "match": what scan.py printed, as text
 //   rows      for "model": [{ row, note }]. The note is what the matcher found
 //   model, thinking   what to record as the reader, for "model"
-//   workers           optional concurrency limit (default 8; use fewer on a smaller computer)
+//   workers           optional build concurrency limit (default and maximum 8)
 //   maxRounds         optional review/fix round cap (default 2; use 1 when quota is tight)
-// Afterwards, run tools/neighbors.py on all the rows: no agent here compares attached houses.
+// Afterwards, run tools/neighbors.py on all the rows to catch pairs that were unfinished during review.
 // Rows must already be prepared. Nothing here saves, commits, pushes or uses the network.
 
 const { repo, python, scratch } = args
@@ -97,6 +97,10 @@ ${args.scan || 'not run'}`,
   return { rows, missing, lessons: seen.filter(Boolean).map((s) => s.lesson).filter(Boolean) }
 }
 
+const { workers = 8, maxRounds = 2 } = args
+for (const [name, value] of Object.entries({ workers, maxRounds })) {
+  if (!Number.isSafeInteger(value) || value < 1) throw new Error(`${name} must be a positive integer`)
+}
 const who = `your exact model ID ${args.model}, thinking level ${args.thinking}`
 const review = (row, round) =>
   agent(`${setup('reviewer.md', `rows ${row}`)}\nScratch folder: ${scratch}/review-${row}-${round}.`,
@@ -123,12 +127,12 @@ A matcher already compared the photos and said: ${note || 'nothing'}. Check that
     { label: `model ${row}`, phase: 'Model', schema: MODELED })
   if (!r.made) return r
   if (r.made.status === 'skipped') return { ...r, status: 'skipped' }
-  for (const round of Array.from({ length: args.maxRounds || 2 }, (_, k) => k + 1)) {
+  for (let round = 1; round <= maxRounds; round++) {
     const v = await review(row, round)
     if (!v) return { ...r, status: 'needs lead', why: 'the review did not finish' }
     r.reviews.push(v)
     if (v.verdict === 'accept') return { ...r, status: 'ready' }
-    if (v.verdict === 'reject' && round === (args.maxRounds || 2)) return { ...r, status: 'needs lead', why: 'rejected at round limit' }
+    if (v.verdict === 'reject' && round === maxRounds) return { ...r, status: 'needs lead', why: 'rejected at round limit' }
     const f = await fix(row, v.findings, round)
     if (!f) return { ...r, status: 'needs lead', why: 'the fix did not finish' }
     r.fixes.push(f)
@@ -147,8 +151,7 @@ A matcher already compared the photos and said: ${note || 'nothing'}. Check that
 // so reviews don't wait behind models that haven't started, and a run that stops early leaves finished buildings, not half-done ones.
 const out = args.rows.map(() => null)
 let next = 0
-const workers = Math.max(1, args.workers || 8)
-await parallel(Array.from({ length: Math.min(workers, args.rows.length) }, () => async () => {
+await parallel(Array.from({ length: Math.min(8, workers, args.rows.length) }, () => async () => {
   while (next < args.rows.length) {
     const i = next++
     try {

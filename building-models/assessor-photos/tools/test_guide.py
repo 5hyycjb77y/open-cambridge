@@ -276,6 +276,7 @@ class Guide(unittest.TestCase):
         source = (HERE / "workflows/model-queue.js").read_text().replace("export const meta", "const meta")
         play = """
 const order = [], args = {do: 'model', rows: Array.from({length: 20}, (_, i) => ({row: i + 1})), repo: '', python: '', scratch: ''};
+Object.assign(args, JSON.parse(process.argv[1]));
 let busy = 0, most = 0;
 const log = () => {}, parallel = (f) => Promise.all(f.map((g) => g()));
 const agent = async (_, {label}) => {
@@ -290,12 +291,22 @@ const agent = async (_, {label}) => {
 const got = await (async () => {""" + source + """})();
 console.log(JSON.stringify({order, most, status: got.rows.map((r) => r.status)}));
 })()"""
-        r = json.loads(subprocess.run(["node", "-e", play], capture_output=True, text=True, check=True).stdout)
+        def run(**options):
+            cmd = ["node", "-e", play, json.dumps(options)]
+            return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout)
+
+        r = run()
         self.assertEqual(r["status"], ["failed", "failed", "skipped", "needs lead", *["ready"] * 16])
         self.assertLessEqual(r["most"], 8)
         self.assertLess(r["order"].index("review 7"), r["order"].index("model 20"))
         self.assertIn("review 5 again", r["order"])
         self.assertIn("check 6", r["order"])
+        self.assertEqual(run(workers=12)["most"], 8)
+        limited = run(workers=2, maxRounds=1)
+        self.assertEqual(limited["most"], 2)
+        self.assertNotIn("review 5 again", limited["order"])
+        self.assertEqual(limited["status"][4], "needs lead")
+        self.assertIn("check 6", limited["order"])
 
     def test_clean_keeps_what_it_says(self):
         import contextlib
