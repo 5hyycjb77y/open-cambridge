@@ -1,4 +1,5 @@
 import {evaluate} from './core.mjs';
+import {contractNote,inventoryRows,rawDimension} from './ramp-inventory.mjs';
 const data=await fetch('./crossing.json').then(r=>{if(!r.ok)throw Error('Missing pilot data');return r.json()});
 const map=document.querySelector('#map'), ns='http://www.w3.org/2000/svg';
 const node=(tag,attrs,parent=map)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);parent.append(x);return x};
@@ -39,3 +40,26 @@ function render(){
 }
 for(const b of document.querySelectorAll('button[data-mode]'))b.addEventListener('click',()=>{mode=b.dataset.mode;render()});
 render();
+
+async function renderInventory(){
+ const panel=document.querySelector('#ramp-inventory');
+ try{
+  const inventory=await fetch('./ramp-inventory.json').then(r=>{if(!r.ok)throw Error('Missing inventory');return r.json()});
+  const rows=inventoryRows(data,inventory);
+  if(!rows.length)return;
+  const make=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
+  const table=make('table'), head=make('tr');
+  for(const text of ['City field',...rows.map(r=>`Ramp ${r.id.slice(5)}, ${r.end} side`)]){const th=make('th',text);th.scope='col';head.append(th)}
+  table.append(make('thead'),make('tbody'));table.tHead.append(head);
+  const says=k=>r=>r.raw[k]||'Blank', size=k=>r=>rawDimension(r.raw[k]);
+  for(const [label,read] of [
+   ['Distance from the paved edge',r=>`${r.distanceM.toFixed(2)} m`],
+   ['SLOPE_COMP',says('SLOPE_COMP')],['CONDITION',says('CONDITION')],['PUDDLING',says('PUDDLING')],
+   ['SW_WIDTH',size('SW_WIDTH')],['TOTAL_RAMP',size('TOTAL_RAMP')],['OPENING_WI',size('OPENING_WI')],['LIP',size('LIP')],
+   ['DATE',says('DATE')],['CONTRACT',says('CONTRACT')],
+  ]){const tr=make('tr'), th=make('th',label);th.scope='row';tr.append(th,...rows.map(r=>make('td',read(r))));table.tBodies[0].append(tr)}
+  const note=contractNote(inventory);
+  panel.replaceChildren(table,...(note?[make('p',note)]:[]));
+ }catch{/* Original line test remains usable; unavailable evidence remains labelled unknown. */}
+}
+renderInventory();

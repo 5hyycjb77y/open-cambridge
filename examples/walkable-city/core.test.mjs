@@ -71,3 +71,58 @@ test('both approaches end inside mapped sidewalk, so line length adds no gap',()
  assert.deepEqual(approaches.map(p=>[p.state,p.supports]),[['mapped',['sidewalk:599']],['mapped',['sidewalk:4043']]]);
  for(const p of approaches)near(p.metres,1.5);
 });
+
+import {contractNote,inventoryRows,rawDimension} from './ramp-inventory.mjs';
+test('nearby raw inventory receipts cannot upgrade the line access result',()=>{
+ const d=JSON.parse(readFileSync(new URL('./crossing.json',import.meta.url)));
+ const v=JSON.parse(readFileSync(new URL('./ramp-inventory.json',import.meta.url)));
+ const rows=inventoryRows(d,v);
+ assert.deepEqual(rows.map(r=>[r.id,r.end,r.distanceM,r.raw.DATE,r.raw.SLOPE_COMP,r.raw.CONDITION]),
+  [['ramp:4068','west',2.6,'20171109','YES','E'],['ramp:4069','east',1.83,'20171109','YES','E']]);
+ for(const r of rows)for(const k of ['SW_WIDTH','TOTAL_RAMP','OPENING_WI','LIP'])assert.equal(rawDimension(r.raw[k]),'Unknown');
+ for(const mode of ['record','hypothetical-verified','hypothetical-closure']){
+  const a=evaluate(d,mode),b=evaluate({...d,inventory:v},mode);
+  assert.deepEqual(a,b);assert.equal(b.currentAccess,'not-assessed');
+ }
+ assert.equal(rawDimension('3.2'),'3.2 (raw; unit undocumented)');
+ for(const raw of ['', ' ', '0.0', '-1','NaN','Infinity',null])assert.equal(rawDimension(raw),'Unknown');
+});
+test('moved, missing, duplicated, changed source and malformed inventory cannot attach',()=>{
+ const d=JSON.parse(readFileSync(new URL('./crossing.json',import.meta.url)));
+ const v=JSON.parse(readFileSync(new URL('./ramp-inventory.json',import.meta.url)));
+ for(const edit of [
+  x=>x.archiveSha256='other',x=>x.sourceCommit='other',x=>x.originUSSurveyFt[0]++,
+  x=>x.records.pop(),x=>x.records[1]=x.records[0],x=>x.records[0].pilotPointM[0]++,
+  x=>x.records[0].pointDifferenceM=1,x=>x.records[0].distanceM=0,
+  x=>x.records[0].raw.DATE=20171109,x=>x.records[0].end='east'
+ ]){
+  const bad=structuredClone(v);edit(bad);assert.deepEqual(inventoryRows(d,bad),[]);
+ }
+ const moved=structuredClone(d);moved.ramps.find(r=>r.id==='ramp:4068').point[0]++;
+ assert.deepEqual(inventoryRows(moved,v),[]);
+});
+test('the contract note states the City counts, and says nothing when they do not hold',()=>{
+ const v=JSON.parse(readFileSync(new URL('./ramp-inventory.json',import.meta.url)));
+ assert.equal(contractNote(v),'The City lists 26 ramps under “Ch 90 Contract 21”. All of them say SLOPE_COMP YES, CONDITION E and PUDDLING NO, and 24 have no sizes at all. That makes the YES weak evidence about this corner.');
+ for(const edit of [x=>delete x.sameContract,x=>x.sameContract.records=-1,x=>x.sameContract.sameAnswers=27,x=>x.sameContract.contract='other',x=>x.records[1].raw.CONDITION='P']){
+  const bad=structuredClone(v);edit(bad);assert.equal(contractNote(bad),null);
+ }
+});
+test('contract inference refuses impossible selected counts and unsupported weakening claims',()=>{
+ const v=JSON.parse(readFileSync(new URL('./ramp-inventory.json',import.meta.url)));
+ for(const edit of [
+  x=>Object.assign(x.sameContract,{records:0,sameAnswers:0,withAnyDimension:0}),
+  x=>x.sameContract.sameAnswers=1,
+  x=>Object.assign(x.sameContract,{records:2,sameAnswers:2,withAnyDimension:0}),
+  x=>x.sameContract.sameAnswers=25,
+  x=>x.sameContract.withAnyDimension=25,
+  x=>{x.records[0].raw.SW_WIDTH='2';x.sameContract.withAnyDimension=0},
+  x=>x.records.forEach(r=>r.raw.SLOPE_COMP='NO'),
+  x=>Object.assign(x.sameContract,{records:Number.MAX_SAFE_INTEGER+1,sameAnswers:Number.MAX_SAFE_INTEGER+1}),
+  x=>Object.assign(x.sameContract,{records:4607,sameAnswers:4607}),
+  x=>x.sourceRowCount=1,
+  x=>{x.sameContract.contract='';x.records.forEach(r=>r.raw.CONTRACT='')}
+ ]){
+  const bad=structuredClone(v);edit(bad);assert.equal(contractNote(bad),null);
+ }
+});
