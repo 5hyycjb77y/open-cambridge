@@ -77,6 +77,10 @@ export function trafficPanel({ $, read, setTime, cancelOffers }) {
     cancelOffers();
   }
   toggle.onclick = () => body.hidden ? open() : close();
+  $("trafficClose").onclick = () => {
+    close();
+    toggle.focus({ preventScroll: true });
+  };
   $("trafficCars").onclick = () => open("car");
   $("trafficBikes").onclick = () => open("bike");
 

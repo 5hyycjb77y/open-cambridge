@@ -1158,6 +1158,7 @@ function takeTheWheel() {
   ride.wheel = true;
   seatView(false);
   document.body.dataset.driving = "";
+  $("trafficSpeed").textContent = Math.round(Math.abs(ride.pose?.mph ?? 0)) + " mph";
   canvas.focus({ preventScroll: true });
   carsUI = 0;
   if (thumbs.wants()) {
@@ -1232,7 +1233,9 @@ function steerCar(dt) {
   ride.steer = w.steer;
   const mph = Math.round(Math.abs(w.speed) / 1.467);
   const damage = Math.round(100 * Math.max(...Object.values(w.damage)));
-  ride.drivingStatus = (w.speed < -.7 ? "R · " : "") + mph + " mph" +
+  const speed = (w.speed < -.7 ? "R · " : "") + mph + " mph";
+  if ($("trafficSpeed").textContent !== speed) $("trafficSpeed").textContent = speed;
+  ride.drivingStatus = speed +
     (w.clearance > 1 ? " · Airborne" : w.offroad ? " · Off road" : "") +
     (damage ? " · Worst dent " + damage + "%" : "") +
     (w.suspension ? " · Suspension damage " + Math.ceil(100 * w.suspension) + "%" : "");
@@ -6986,6 +6989,14 @@ function controls(locate) {
       summons.cancel();
       departure.cancel();
       seat.cancel();
+      // The first press dismisses a visible disclosure. Holding Escape
+      // cannot then eject the driver. F always exits directly.
+      if (ride?.wheel && e.repeat) return;
+      if (ride?.wheel && trafficUI.expanded && $("trafficPanel").offsetWidth) {
+        trafficUI.close();
+        canvas.focus({ preventScroll: true });
+        return;
+      }
       if (ride?.car || ride?.drone) return getOut(ride.boat ? "Back on Riverside's dock." : "Back on foot.");
       if (!$("carOffers").hidden) {
         offerCars(false);
