@@ -8,7 +8,9 @@ import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
 import { services, responseRates } from "./response-rates.mjs";
 import { responderGeometry, signalPart } from "./response-vehicles.mjs";
 import { drive, pavement, roadway, takeWheel } from "./take-wheel.mjs";
+import { parkedPose } from "./vehicle-sweep.mjs";
 import { trafficContact } from "./street-physics.mjs";
+import { underBridge } from "./commute.mjs";
 import { initDamage, writeDamage } from "./car-damage.mjs";
 export { DAY_NAMES, readCars } from "./cars-link.mjs";
 
@@ -204,8 +206,33 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   // A struck vehicle leaves its scripted route, just like the player's.
   // Keep its original body, paint and identity for the rest of this drive.
   const struck = new Map();
-  const height = (x, y) => terrain.elevationAt(x, y);
-  const altitude = o => height(o.pose.x, o.pose.y) + (o.wheel?.clearance ?? struck.get(o)?.clearance ?? 0);
+  // Two different roads occupy the same map coordinates at Longfellow.
+  // Use the trip's current leg, including through the turns on either bank.
+  const streetOf = o => city.streets[o.path?.legs[o.leg]?.k];
+  const lowerRoad = { street: "Memorial Dr" };
+  function surfaceAt(x, y, street, body) {
+    if (!terrain.enabled || !terrain.land || terrain.raised === false) return terrain;
+    // A driver who has taken the wheel, or a car knocked off its path, no
+    // longer follows the original street. Continue on its last road level.
+    if (body?.dynamic && Number.isFinite(body.ground)) {
+      if (!underBridge(lowerRoad, x, y)) return terrain;
+      const lo = terrain.land.elevationAt(x, y), hi = terrain.elevationAt(x, y);
+      return Math.abs(lo - body.ground) < Math.abs(hi - body.ground) ? terrain.land : terrain;
+    }
+    return street && underBridge(street, x, y) ? terrain.land : terrain;
+  }
+  function roadPose(o) {
+    const { x, y, heading } = o.pose, body = o.wheel ?? struck.get(o);
+    const ground = surfaceAt(x, y, streetOf(o), body);
+    const lift = ground.elevationAt(x, y) + (body?.clearance ?? 0);
+    // The upper field's slope follows the bridge. The lower field has a
+    // cut through the embankment, so sample both sides on that same road.
+    const [east, north] = !terrain.enabled ? [0, 0] : ground === terrain ? terrain.slopeAt(x, y)
+      : [(ground.elevationAt(x + 1, y) - ground.elevationAt(x - 1, y)) / 2,
+         (ground.elevationAt(x, y + 1) - ground.elevationAt(x, y - 1)) / 2];
+    return { lift, grade: Math.atan(east * Math.sin(heading) + north * Math.cos(heading)), below: ground !== terrain };
+  }
+  const height = (x, y, body) => surfaceAt(x, y, body.street, body).elevationAt(x, y);
 
   function setTime(nextDay, nextMinute, nextSeed = seed) {
     if (nextDay !== day || nextSeed !== seed || !carsAt) {
@@ -230,6 +257,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   // A sped-up trip passes more than one step, since the cars brake for things in short steps.
   function update(x, y, dt, above, camera, steps = 1) {
     const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
+    // Record actual travel through bends near the visitor. Avoid using
+    // a scalar cruising speed to infer movement at a stop or a turn.
+    for (const o of shown) {
+      const p = o.pose;
+      o.previous = dt && Math.abs(p.x - x) < 65 && Math.abs(p.y - y) < 65 ? p : null;
+    }
     for (let i = steps - 1; i > 0; i--) crowd.update(carsAt, minute - (i * dt) / steps / 60, x, y, range, dt / steps);
     const nearby = crowd.update(carsAt, minute, x, y, range, dt / steps);
     material.userData.pulse.value = dt && !reduced?.matches ? Math.sin(minute * 60 * 1.25 * Math.PI * 2) : 0;
@@ -265,10 +298,9 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       const along = Math.abs(dx * Math.sin(heading) + dy * Math.cos(heading)), side = Math.abs(dx * Math.cos(heading) - dy * Math.sin(heading));
       const own = o.id === aboard?.id, clear = above || own ? 9 : Math.max(along - o.size / 2 - 0.5, side - (o.kind === "truck" ? 4.6 : 3.5));
       const fade = own ? (seated ? 0 : 1) : room(o) * o.age * (1 - o.away) * T.MathUtils.smoothstep(clear, 0.42, 1.95) * (1 - T.MathUtils.smoothstep(away, range * 0.85, range));
-      const [east, north] = terrain.enabled ? terrain.slopeAt(cx, cy) : [0, 0];
+      const { lift, grade } = roadPose(o);
       const flight = o.wheel ?? struck.get(o);
-      const grade = Math.atan(east * Math.sin(heading) + north * Math.cos(heading));
-      o.pose.z = altitude(o);
+      o.pose.z = lift;
       pose.position.set(cx, o.pose.z + 0.03, -cy);
       pose.rotation.set(flight?.clearance ? flight.pitch : grade, -heading, 0, "YXZ");
       pose.scale.set(1, 1, 1);
@@ -332,6 +364,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     road ??= roadway(city.streets);
     paved ??= pavement(outlines);
     mine = { ...o, pose: { ...o.pose }, parked: false, away: 0, age: 1, wheel: takeWheel(o.pose, o.speed, o.size, o.kind, o.car.service) };
+    mine.wheel.street = streetOf(o);
     mine.damage = mine.wheel.damage;
     if (!o.curb) crowd.release(o.id);
     mine.wheel.dynamic = true;
@@ -339,23 +372,23 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     aboard = chosen = mine;
     return true;
   }
-  function steer(input, dt, blocked) {
+  function steer(input, dt, blocked, rails) {
     const w = mine.wheel;
-    // Decorative avenue cars are baked into the scenery. Bikes remain
-    // independent (including their normal braking and yielding logic).
+    // Riders advance after cars. Test their two paths together there,
+    // instead of treating a moving cyclist as a fixed wall here.
+    mine.previous = { x: w.x, y: w.y, z: mine.pose.z ?? terrain.elevationAt(w.x, w.y) };
     const loose = [...struck.values()], obstacles = loose.slice();
     const close = ({ x, y }) => Math.hypot(x - w.x, y - w.y) < 85 ||
       loose.some(b => Math.hypot(x - b.x, y - b.y) < 55);
     for (const o of parked()) if ((!mine.curb || o.id !== mine.curb.id) && close(o)) obstacles.push({ ...o, fixed: true });
-    for (const o of crowd.bikes) if (close(o)) obstacles.push({ heading: 0, ...o, fixed: true, bike: true });
     const candidates = [];
     for (const o of shown) {
       if (o.id === mine.id || struck.has(o) || !close(o.pose)) continue;
-      const body = { ...o.pose, size: o.size, kind: o.kind, service: o.car.service, speed: o.speed, rolled: o.d };
+      const body = { ...o.pose, street: streetOf(o), size: o.size, kind: o.kind, service: o.car.service, speed: o.speed, rolled: o.d };
       candidates.push([o, body]);
       obstacles.push(body);
     }
-    drive(w, input, dt, road, obstacles, paved, blocked, height);
+    drive(w, input, dt, road, obstacles, paved, blocked, height, rails);
     for (const body of [w, ...obstacles]) if (body.clearance) {
       const forward = body.vx * Math.sin(body.heading) + body.vy * Math.cos(body.heading);
       const pitch = Math.atan(body.vz * Math.sign(forward) / Math.max(20, Math.abs(forward)));
@@ -384,10 +417,10 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   function ridden() {
     const o = mine ?? boarded();
     if (!o) return null;
-    const { x, y, heading } = o.pose, [east, north] = terrain.enabled ? terrain.slopeAt(x, y) : [0, 0];
+    const { x, y, heading } = o.pose, { lift, grade, below } = roadPose(o);
     return {
-      at: [x, y], heading, lift: altitude(o),
-      climb: o.wheel?.clearance ? o.wheel.pitch : Math.atan(east * Math.sin(heading) + north * Math.cos(heading)),
+      at: [x, y], heading, lift, below,
+      climb: o.wheel?.clearance ? o.wheel.pitch : grade,
       service: o.car.service,
       eye: o.kind === "truck" ? 7.4 : ["suv", "pickup", "van"].includes(o.kind) ? 5 : 4.1, mph: o.speed / 1.467,
       street: mine || o.curb ? "" : city.streets[o.path.legs[o.leg].k].street, arrived: !mine && o.parked && minute >= o.car.end, hidden: !mine && o.away >= 1 && minute >= o.car.end,
@@ -447,7 +480,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       else if (mine) { mine = null; struck.clear(); crowd.inTheWay.length = 0; }
     },
     takeOver, steer,
-    contact(from, to, dt, options) { return trafficContact(from, to, dt, shown, options); },
+    contact(from, to, dt, options) {
+      const fixed = options.bike && parked();
+      if (!fixed?.length) return trafficContact(from, to, dt, shown, options);
+      const bodies = fixed.map(o => ({ ...o, pose: parkedPose(o, terrain), parked: true }));
+      return trafficContact(from, to, dt, shown.concat(bodies), options);
+    },
     // Someone on a commute, as {x, y, size}, or null. The caller moves it, and cars behind it brake.
     yieldTo(o) {
       crowd.inTheWay.length = 0;
@@ -456,7 +494,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     },
     // Simulated bikes and cars make room for each other. Bikes are {x, y, size}.
     makeRoom(bikes) { crowd.bikes.splice(0, Infinity, ...bikes); },
-    get bodies() { return (mine ? [mine, ...shown] : shown).map((o) => ({ ...o.pose, size: o.size, parked: o.parked })); },
+    get bodies() {
+      const bodies = shown.map((o) => ({ ...o.pose, size: o.size, parked: o.parked }));
+      if (mine) bodies.unshift({ ...mine.pose, size: mine.size, kind: mine.kind, service: mine.car.service,
+        parked: false, wheel: mine.wheel, previous: mine.previous });
+      return bodies;
+    },
     ended: () => !!chosen && !mine && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
     settle() { if (chosen && !aboard && !shown.includes(chosen)) chosen = null; },

@@ -357,6 +357,7 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
         new T.BufferAttribute(new Float32Array(geometry.attributes.position.count * 3).fill(1), 3),
       );
     const mesh = new T.InstancedMesh(geometry, mat, items.length);
+    if (kind === "tubes") mesh.userData.flightRod = .5;
     mesh.name = (state.avenue ? "Mass Ave " : "Hampshire ") + kind;
     geometry.addEventListener("dispose", () => mesh.dispose());
     mesh.receiveShadow = mesh.castShadow = kind !== "lenses";

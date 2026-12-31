@@ -8,11 +8,11 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script type="module" src="walk/app.js?v=29a857ccd1" fetchpriority="high"></script>
+    <script type="module" src="walk/app.js?v=337097250f" fetchpriority="high"></script>
     <!-- Start the first view's scripts and models too. Geometry skips the illustration. -->
     <script>
       {
-        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=81c8e873b11d","walk/packs/models.js?v=689b3b7265e4","walk/packs/drawings-models.js?v=3ccf4d49a447","walk/packs/drawings-models-riverside.js?v=9c86582ebad1","walk/packs/drawings-models-sources.js?v=0bd88f119ca4","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/photo-stairs.json?v=d1bccadd7233","viewer/summer-roofs.json?v=455850b8464c","walk/house-details/index.json?v=b485bc0392cd","walk/house-models/index.json?v=b9915d5ec7f5"],"illustrated":["walk/packs/drawings.js?v=b6324b759573","walk/packs/drawings-riverside.js?v=03d3ceed95ee","walk/packs/drawings-place.js?v=471f40f3150d","walk/packs/drawings-extras.js?v=d737a888cb52","walk/packs/drawings-extras-riverside.js?v=a6c8b59defce","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=fb46144d0c86","viewer/homes/roofs.json?v=0b1e76d0fd33","viewer/homes/rows.json?v=e5863a5cfeed","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=4cdd0ca2b73d","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
+        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=9a4b55b5f56d","walk/packs/models.js?v=213b08768950","walk/packs/drawings-models.js?v=3a6704f01414","walk/packs/drawings-models-riverside.js?v=9bb67e303188","walk/packs/drawings-models-sources.js?v=7b90daa57e2b","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/photo-stairs.json?v=d1bccadd7233","viewer/summer-roofs.json?v=455850b8464c","walk/house-details/index.json?v=b485bc0392cd","walk/house-models/index.json?v=b9915d5ec7f5"],"illustrated":["walk/packs/drawings.js?v=8f8f84726c70","walk/packs/drawings-riverside.js?v=3e9ad70622ea","walk/packs/drawings-place.js?v=6dfa875e595e","walk/packs/drawings-extras.js?v=1ec523f15221","walk/packs/drawings-extras-riverside.js?v=943edddeeedf","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=fb46144d0c86","viewer/homes/roofs.json?v=0b1e76d0fd33","viewer/homes/rows.json?v=e5863a5cfeed","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=4cdd0ca2b73d","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
         for (const href of plain ? files.geometry : [...files.geometry, ...files.illustrated]) {
           const code = /\.js\?/.test(href), link = document.createElement("link");
           link.rel = code ? "modulepreload" : "preload";
@@ -577,7 +577,7 @@
         body:not([data-racing]) #droneBar {top:123px}
       }
       #droneBar button {padding:8px 12px;min-height:36px;font-size:13px;background:#dfe9db;color:var(--pine);border-radius:9px;white-space:nowrap}
-      #droneBar #spotFlight[hidden] {display:none}
+      #droneBar :is(#spotFlight,#droneReturn)[hidden] {display:none}
       #droneBar #spotFlight[aria-pressed=true] {background:var(--pine);color:white}
       @media (max-width:380px){#droneBar button{font-size:12px;padding:7px 8px}}
       #droneBar #droneLand {background:var(--pine);color:white}
@@ -1064,6 +1064,15 @@
       #trafficPanel #trafficToggle {flex:1;justify-content:flex-start;min-height:42px;padding:8px 12px;gap:7px;border-radius:15px;font-size:14px}
       #trafficToggle:after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
       #trafficToggle[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
+      /* While driving the folded Traffic control doubles as a speedometer. */
+      #trafficClose:is(button) {width:42px;height:42px;padding:0;border-radius:14px;color:var(--pine);display:grid;place-items:center}
+      #trafficClose:hover,#trafficClose:focus-visible {background:#dfe9db}
+      #trafficHead:has([aria-expanded=false]) #trafficClose,
+      body:not([data-driving]) :is(#trafficClose,#trafficSpeed),
+      #trafficHead:has([aria-expanded=true]) #trafficSpeed,
+      body[data-driving] #trafficHead:has([aria-expanded=false]) #carClock {display:none}
+      #trafficSpeed {font-variant-numeric:tabular-nums;color:var(--pine);white-space:nowrap;padding:3px 6px;background:#dfe9db;border-radius:8px}
+      body[data-driving] #trafficHead:has([aria-expanded=false]) {padding-right:0}
       #carClock,#trafficTime {color:var(--pine);font-variant-numeric:tabular-nums}
       #carClock {padding-right:6px;font-size:14px}
       #trafficTime {min-width:0;width:124px;height:34px;padding:3px 6px;font-size:14px;font-weight:600;
@@ -2142,9 +2151,12 @@
     </div>
     <section id="trafficPanel" class="card" aria-label="Simulated traffic" hidden>
       <div id="trafficHead">
-        <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">Traffic</button>
+        <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">Traffic <span id="trafficSpeed"></span></button>
         <input id="trafficTime" type="time" step="60" aria-label="Traffic time" title="Set traffic time">
         <b id="carClock" hidden></b>
+        <button type="button" id="trafficClose" aria-controls="trafficBody" aria-label="Close traffic details" title="Close traffic details (Esc)">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M4 14L14 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div id="trafficBody" hidden>
         <div id="trafficSchedule">
@@ -2314,7 +2326,7 @@
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
       <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div><div><dt>Health</dt><dd><b id="droneHealth">100</b>%</dd></div></dl>
-      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button><a href="region/" target="_blank" rel="noopener" title="Regional map sources and limits">Map credits</a></div>
+      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button" title="Land and walk at this spot">Land</button><button id="droneReturn" hidden type="button">Return to launch</button><a href="region/" target="_blank" rel="noopener" title="Regional map sources and limits">Map credits</a></div>
       <p><span><kbd>W</kbd><kbd>S</kbd> up, down</span><span><kbd>A</kbd><kbd>D</kbd> turn</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly</span><span><kbd>Shift</kbd> sport</span><span><kbd>V</kbd> camera</span></p>
     </section>
     <div id="dronePads" role="group" aria-label="Fly the drone">

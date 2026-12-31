@@ -124,8 +124,10 @@ import { Held, rideControls } from "./ride-controls.js";
 import { screenshotMode } from "./screenshot-mode.mjs";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
+import { walkingLanding } from "./drone-landing.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
+import { flightContacts } from "./flight-obstacles.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { distantBoston } from "./boston-distance.mjs";
@@ -166,6 +168,7 @@ import { labelMaterials } from "./label-materials.mjs";
 // These arrive in packs, after the first view asks for them (walk-packs.mjs).
 import * as packs from "./walk-packs.mjs";
 import {
+  longfellowLift, longfellowPark, nearLongfellowPark,
   aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
@@ -1080,8 +1083,8 @@ function carWithinReach(curbOnly = false) {
   const fixed = parkedCars(), live = !curbOnly && carsShown() ? cars.streetCars : [];
   if (!fixed.length && !live.length) return;
   const s = at();
-  return carCandidate(s, state.yaw, live, fixed, (x, y, dx, dy) =>
-    walls.reach(x, y, dx, dy) === 1 && Math.abs(standingHeight(x, y) - terrain.elevationAt(x + dx, y + dy)) < 5);
+  return carCandidate(s, state.yaw, live, fixed, (x, y, dx, dy, z) =>
+    walls.reach(x, y, dx, dy) === 1 && Math.abs(standingHeight(x, y) - (z ?? terrain.elevationAt(x + dx, y + dy))) < 5);
 }
 let loadingCar = false;
 function nearVehicle() {
@@ -1158,6 +1161,7 @@ function takeTheWheel() {
   ride.wheel = true;
   seatView(false);
   document.body.dataset.driving = "";
+  $("trafficSpeed").textContent = Math.round(Math.abs(ride.pose?.mph ?? 0)) + " mph";
   canvas.focus({ preventScroll: true });
   carsUI = 0;
   if (thumbs.wants()) {
@@ -1215,7 +1219,9 @@ function steerCar(dt) {
     Object.assign(input, { boost: false, pace: push ? PUSH : PACE, gas: !brake && !ride.waiting });
     if (thumbs.paused) Object.assign(input, { gas: false, brake: !still });
   }
-  const w = cars.steer(input, dt, carBlocked);
+  const live = trains?.visible && trains.bodies, proposed = gj?.visible && gj.bodies;
+  const rails = live?.length && proposed?.length ? live.concat(proposed) : live?.length ? live : proposed;
+  const w = cars.steer(input, dt, carBlocked, rails);
   // The speed display updates before the next input frame. Remember a stop
   // now, even when the driver releases Brake as soon as the display hits 0.
   if (input.pace && brake && Math.abs(w.speed) < 1.467) ride.waiting = true;
@@ -1232,7 +1238,9 @@ function steerCar(dt) {
   ride.steer = w.steer;
   const mph = Math.round(Math.abs(w.speed) / 1.467);
   const damage = Math.round(100 * Math.max(...Object.values(w.damage)));
-  ride.drivingStatus = (w.speed < -.7 ? "R · " : "") + mph + " mph" +
+  const speed = (w.speed < -.7 ? "R · " : "") + mph + " mph";
+  if ($("trafficSpeed").textContent !== speed) $("trafficSpeed").textContent = speed;
+  ride.drivingStatus = speed +
     (w.clearance > 1 ? " · Airborne" : w.offroad ? " · Off road" : "") +
     (damage ? " · Worst dent " + damage + "%" : "") +
     (w.suspension ? " · Suspension damage " + Math.ceil(100 * w.suspension) + "%" : "");
@@ -1807,7 +1815,11 @@ function seeOwnCar() {
   const [x, y] = ride.pose.at, free = walls.reach(x, y, cam.position.x - x, -cam.position.z - y);
   ride.near = free < ride.near ? free : ride.near + (free - ride.near) * 0.06;
   if (ride.near < 0.99) frame(Math.max(0.35, ride.near));
-  const low = Math.max(duck(ride.trip.pose, x, y), duck(ride.trip.pose, cam.position.x, -cam.position.z));
+  keepUnderDeck(ride.trip.pose);
+}
+function keepUnderDeck(route) {
+  const [x, y] = ride.pose.at;
+  const low = Math.max(duck(route, x, y), duck(route, cam.position.x, -cam.position.z));
   if (low) {
     const { lift } = ride.pose;
     cam.position.y += Math.min(0, lift + 7.5 - cam.position.y) * low;
@@ -1994,7 +2006,7 @@ function toBridge(a, b, room, physical = false) {
 }
 const touchSticks = () => $("dronePads").offsetWidth > 0;
 function flyOff(illustrate = true) {
-  if (ride?.drone) return getOut("Back on foot.");
+  if (ride?.drone) return walkFromDrone();
   getOut();
   offerCars(false);
   toStreet(illustrate);
@@ -2044,7 +2056,12 @@ function advanceDrone(dt) {
     ride.preview.age += dt;
     if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
   }
-  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
+  const contacts = flightContacts(before, dt, {
+    points: trees?.visible && canopy?.points, dimensions: crownDimensions, terrain,
+    groups: [ground, avenue?.life, network.overhead], cars: carsShown() ? cars.streetCars : [],
+    parked: parkedCars(), still: reducedMotion.matches || state.light === "time",
+  });
+  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true, contacts);
   toBridge(before, next, 1.4, true);
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
@@ -2089,6 +2106,7 @@ function advanceDrone(dt) {
     ride.target.route = nav.sample(road).name;
   }
   const { floor } = column(survey(next.x, next.y), next.z), put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+  put("droneLand", next.landed ? "Walk here" : "Land");
   put("droneHeight", String(Math.max(0, Math.round(next.z - GEAR - floor))));
   put("droneFar", String(Math.round(Math.hypot(next.x - next.home[0], next.y - next.home[1]))));
   put("droneSpeed", String(Math.round(mph(next))));
@@ -2119,31 +2137,64 @@ function poseDrone() {
   cam.position.set(eye[0], eye[2], -eye[1]);
   cam.lookAt(target[0], target[2], -target[1]);
 }
-function landDrone(message, dropOff) {
-  // Leaving the ride mid-fall also returns to the pilot. Ordinary exits
-  // still drop the walker on the nearest street below the aircraft.
+// A drone can reach places a walker cannot. Leave the pilot in control
+// there until they choose dry ground or use Escape to return to launch.
+function droneFooting() {
+  return walkingLanding(ride.craft, {
+    survey, ground: standingHeight, blocked: carBlocked,
+    wet: (x, y) => recovery.open(x, y, !state.plain && state.districts),
+  });
+}
+function walkFromDrone() {
+  if (!ride?.drone) return;
+  const at = droneFooting();
+  if (!at) {
+    if (ride.craft.failed) return getOut("Back at the launch point.");
+    endFlyby();
+    $("droneReturn").hidden = false;
+    notice("Move to clear ground or return to launch.", 4200);
+    canvas.focus({ preventScroll: true });
+    return;
+  }
+  landDrone("Back on foot.", true, at);
+  canvas.focus({ preventScroll: true });
+}
+function landDrone(message, dropOff, at = null) {
+  // Exits caused by a mode change also retain a valid touchdown. A
+  // disabled aircraft never teleports the walker to the impact site.
+  const d = ride.craft;
+  const exact = dropOff && (at ?? droneFooting());
+  if (dropOff && !exact && !d.failed && !d.splash && !d.crashed) {
+    Object.assign(ride, crashLanding(d));
+    if (message) message = "Back at the launch point.";
+  }
   if (ride.craft.failed) Object.assign(ride, crashLanding(ride.craft));
   endFlyby();
   const exit = droneExit(ride);
+  if (exact) exit[0] = exact;
   ride = null;
   drone.group.removeFromParent();
   below.group.removeFromParent();
   delete document.body.dataset.riding;
   delete pads.left;
   delete pads.right;
+  $("droneLand").textContent = "Land";
+  $("droneReturn").hidden = true;
   $("flyDrone").classList.remove("on");
   $("flyDrone").setAttribute("aria-pressed", "false");
   $("droneBar").hidden = true;
   held.clear();
   lastUI = 0;
-  if (dropOff) stepOut(...exit);
+  if (dropOff) stepOut(...exit, true, exact ? "landing" : false);
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
 }
 function stepOut(spot, yaw, link = true, offroad = false) {
   pos = nav.nearest(...spot, { dx: Math.sin(yaw), dy: Math.cos(yaw) });
-  foot = offroad && !carBlocked(...spot) && !recovery.open(...spot, false) ? [...spot] : null;
+  // droneFooting already checked the actual drawn landing and walkway.
+  const keep = offroad === "landing" || (offroad && !carBlocked(...spot) && !recovery.open(...spot, false));
+  foot = keep ? [...spot] : null;
   focusB = null;
   selected = -1;
   state.yaw = yaw;
@@ -2482,6 +2533,9 @@ function sceneStatus() {
   if (busy) canvas.setAttribute("aria-busy", "true");
   else canvas.removeAttribute("aria-busy");
 }
+function crownDimensions(tree) {
+  return crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14));
+}
 function describeTree(p, level) {
   const record = treeRecords.get(p);
   let shape = record && treeShape(record[1]);
@@ -2720,6 +2774,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
     frontages.park = nearPark(x, y);
+    frontages.longfellowPark = nearLongfellowPark(x, y);
     frontages.alden = nearAlden(x, y);
     frontages.field = nearField(x, y);
   }
@@ -2903,6 +2958,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
     jfkPark(g, x, y, terrain);
+    stage.longfellowPark = longfellowPark(g, x, y, terrain, nextMats.grass, streets.footpaths);
     aldenPark(g, x, y, terrain);
     sacramentoField(g, x, y, terrain);
   }
@@ -3127,7 +3183,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
-  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null);
+  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null, stage.longfellowPark);
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
@@ -4180,6 +4236,7 @@ function draw() {
     else if (ride.pose.service) frameResponse(cam, ride, cameraReach, innerWidth, innerHeight);
     else if (ride.wheel) frameChase(cam, ride, cameraReach, crownReach, innerWidth, innerHeight);
     else frameRide(cam, ride, null, innerWidth, innerHeight);
+    if (rideInCar() && !ride.seat) keepUnderDeck(ride.pose.below ? { street: "Memorial Dr" } : ride.pose);
   } else if (ride?.pose) {
     cam.near = STREET_NEAR;
     cam.up.set(0, 1, 0);
@@ -4488,7 +4545,8 @@ function standingHeight(x, y) {
   const ground = ride?.trip ? tripGround(x, y) : terrain.elevationAt(x, y);
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
     : !state.plain && state.districts
-      ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground), fieldLift(x, y)) : 0);
+      ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground),
+          longfellowLift(x, y, terrain, ground), fieldLift(x, y)) : 0);
 }
 let onCampus, costumed = false;
 function syncCostume() {
@@ -4807,7 +4865,7 @@ function visitorPhysics(dt) {
     motion.skid = push.delay || Math.hypot(push.vx, push.vy) > .1 ? push : null;
   }
   const to = at(), base = standingHeight(to.x, to.y) + (chasing() ? footing.to : 0);
-  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to) && cars.contact(motion, to, dt, {
+  const hit = free && $("detail").hidden && carsShown() && movingInTraffic(motion, to, riding) && cars.contact(motion, to, dt, {
     bike: riding, yaw: state.yaw, feet: motion.feet ?? base,
     still: reducedMotion.matches || state.light === "time",
   });
@@ -5434,11 +5492,14 @@ function frame() {
     else if (dir) roam(dir, dt * walkRate(state, 1));
     else if (state.auto) step(dt * walkRate(state, 0));
   }
-  if (trains?.visible && !localView && ((trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
+  // A driver and a passing train share the same simulation step. Other
+  // views keep the lower update rate and the existing live polling clock.
+  const driver = ride?.wheel && !localView ? { ...at(), dt } : null;
+  if (trains?.visible && !localView && (driver || (trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
     trainWait = 0;
     const s = at(), target = ride?.rail ? ride.target : null;
     const [x, y] = target && !ride.pose ? target.at : [s.x, s.y];
-    const n = trains.update(x, y, target, vehicleColor);
+    const n = trains.update(x, y, target, vehicleColor, driver);
     if (trains.error && !trainFailure) notice("Live trains unavailable. Retrying automatically.");
     trainFailure = !!trains.error;
     expireTransitTip(trains, trains.count);
@@ -5459,7 +5520,7 @@ function frame() {
     if (publicArt.update(s.x, s.y)) dirty = true;
   }
   if (gj?.visible && !localView) {
-    gj.update();
+    gj.update(driver);
     dirty = true;
   }
   if (buses?.visible && !localView) {
@@ -6953,6 +7014,8 @@ function controls(locate) {
   addEventListener("keydown", (e) => {
     if ($("timeMachine").contains(e.target)) return;
     if (e.key === "Escape") {
+      // Let the native dialog dismiss itself without also ending the ride.
+      if ($("rideMenu").open) return;
       if (skyMenu.isOpen) return skyMenu.close(true);
       for (const menu of [$("views"), $("placeSettings"), $("meet")]) {
         if (menu.open) {
@@ -6986,6 +7049,14 @@ function controls(locate) {
       summons.cancel();
       departure.cancel();
       seat.cancel();
+      // The first press dismisses a visible disclosure. Holding Escape
+      // cannot then eject the driver. F always exits directly.
+      if (ride?.wheel && e.repeat) return;
+      if (ride?.wheel && trafficUI.expanded && $("trafficPanel").offsetWidth) {
+        trafficUI.close();
+        canvas.focus({ preventScroll: true });
+        return;
+      }
       if (ride?.car || ride?.drone) return getOut(ride.boat ? "Back on Riverside's dock." : "Back on foot.");
       if (!$("carOffers").hidden) {
         offerCars(false);
@@ -7107,7 +7178,8 @@ function controls(locate) {
     if (onFoot() && railAhead(at())) jumpWalker();
   };
   $("walk").onclick = () => {
-    if (ride?.drone || ride?.trip || ride?.rider) return getOut("Back on foot.");
+    if (ride?.drone) return walkFromDrone();
+    if (ride?.trip || ride?.rider) return getOut("Back on foot.");
     if (ride) trips.stopFollowing();
     if (state.roof) changeView(false);
     if (state.bike) setBike(false, false);
@@ -7378,7 +7450,13 @@ function controls(locate) {
     notice("Simulated traffic could not load.");
   });
   $("flyDrone").onclick = $("carDrone").onclick = flyOff;
-  $("droneLand").onclick = () => getOut("Back on foot.");
+  $("droneLand").onclick = walkFromDrone;
+  $("droneReturn").onclick = () => {
+    if (!ride?.drone) return;
+    Object.assign(ride, crashLanding(ride.craft));
+    landDrone("Back at the launch point.", true, false);
+    canvas.focus({ preventScroll: true });
+  };
   $("droneView").onclick = droneView;
   $("spotFlight").onclick = spotFlight;
   $("airTraffic").onchange = () => { dirty = true; };
@@ -7705,7 +7783,7 @@ function fitDrawings() {
   const illustrated = homes ? photoCrowns(inventory, yards, courtTree(inventory, yards, elmwoodTrees(inventory, surveyed))) : surveyed;
   const withLindens = squareLindens(inventory, illustrated);
   treeShape = i => state.plain ? surveyed(i) : state.districts ? withLindens(i) : illustrated(i);
-  crownReach = createCrowns([...streets.trees, ...parkTrees], (tree) => crownSize(tree, describeTree, clamp(5 + (tree[2] || 14) * 0.4, 7, 14)));
+  crownReach = createCrowns([...streets.trees, ...parkTrees], crownDimensions);
   meshed = cityShapes(byId);
 }
 async function start() {

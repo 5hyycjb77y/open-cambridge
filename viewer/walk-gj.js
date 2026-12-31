@@ -12,6 +12,7 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { measure, along } from "./rail.js";
+import { trainBodies } from "./train-bodies.mjs";
 import { trainsAt } from "./gj-sim.js";
 import { inWater } from "./walk-trains.js";
 import { onRailBridge, railHeight, seatTrack } from "./bu-bridge.mjs";
@@ -572,10 +573,12 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
       },
     };
   })();
-  function place(trains) {
+  const contacts = trainBodies();
+  function place(trains, driver) {
+    contacts.begin(driver);
     let lit = 0;
     const n = { lead: 0, tail: 0, crloco: 0, coach: 0, loco: 0, car: 0 }, occ = [];
-    for (const tr of trains) {
+    for (const [index, tr] of trains.entries()) {
       const ln = tracks[tr.dir], cm = tr.dir === "northbound" ? tracks.cumN : tracks.cumS;
       const lengths = tr.kind === "freight" ? [60, ...Array(tr.cars || 4).fill(50)] : tr.kind === "cr" ? [64, ...Array(tr.cars || 5).fill(84)] : Array(tr.cars || 2).fill(85);
       let back = 0;
@@ -599,6 +602,13 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
         q.multiply(pitch.setFromAxisAngle(side, -Math.atan2(gA - gB, len)));
         m4.compose(v.set((A[0] + B[0]) / 2, 1.25 + (gA + gB) / 2, -(A[1] + B[1]) / 2), q, one);
         mesh.setMatrixAt(n[key]++, m4);
+        if (driver && !(hero != null && heroHidden)) {
+          const id = [proposal.id, tr.service, tr.dir, tr.kind, index, i].join("/");
+          if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+          const { min, max } = mesh.geometry.boundingBox;
+          contacts.add(id, v.x, -v.z, v.y, Math.atan2(A[0] - B[0], A[1] - B[1]),
+            Math.atan2(gA - gB, len), len, max.x - min.x, max.y);
+        }
       });
       const front = tr.dir === "northbound" ? tr.head : L - tr.head;
       occ.push({ dir: tr.dir, front, rear: tr.dir === "northbound" ? front - back : front + back, speed: tr.speed || 0 });
@@ -642,7 +652,8 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     group,
     proposals: story.proposals,
     get visible() { return group.visible; },
-    set visible(x) { group.visible = x; },
+    get bodies() { return contacts.bodies; },
+    set visible(x) { group.visible = x; if (!x) contacts.begin(); },
     get proposal() { return proposal; },
     set plainBridge(on) {
       plainBridge = on;
@@ -720,14 +731,14 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     status() {
       return { minute: clock ?? minutesNow(), trains: lastTrains.length, gateMinutes: gateLastHour, proposal: proposal.id, playing, speed };
     },
-    update() {
+    update(driver) {
       // Terrain arrives after the line on a fresh load, and the level view turns it off and on.
       const t = terrain();
       if (t !== gradedWith || !!t?.enabled !== gradedOn) {
         regrade();
         build(proposal);
       }
-      const now = performance.now(), dt = Math.min(0.1, (now - lastReal) / 1000);
+      const now = performance.now(), dt = driver?.dt ?? Math.min(0.1, (now - lastReal) / 1000);
       lastReal = now;
       if (clock == null) clock = minutesNow();
       else if (playing) clock = (clock + (dt * speed) / 60 + 1440) % 1440;
@@ -739,7 +750,7 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
         heroPrev = null;
         lastTrains = trainsAt(proposal, stationsFor(proposal), L, clock);
       }
-      const occ = place(lastTrains);
+      const occ = place(lastTrains, driver);
       if (hero != null && heroHidden) for (const m of Object.values(meshes)) m.count = 0;
       const shut = setGates(occ, proposal.gateApproachSec || 30, dt * Math.min(8, Math.max(1, speed)));
       // Minutes of gates down per crossing, over each simulated hour.

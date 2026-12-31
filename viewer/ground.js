@@ -518,14 +518,16 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
       if (dx || dy) segments.push([p[i] * 0.1, p[i + 1] * 0.1, dx, dy, dx * dx + dy * dy]);
     }
   });
-  const heads = (group.userData.lampHeads = []);
+  const heads = (group.userData.lampHeads = []), posts = (group.userData.lampPosts = []);
   for (const [p, q] of streets.lights || []) {
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
     if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1)) {
       if (heads.length && heads.length % 16 === 0) yield;
-      heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
+      const head = streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue);
+      heads.push(head);
+      posts.push([p * .1, q * .1, head.x, -head.z, head.y]);
     }
   }
   yield;

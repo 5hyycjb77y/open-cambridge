@@ -176,6 +176,7 @@ export function trolleyWires(rows, terrain) {
     mesh.setMatrixAt(i, m.compose(a.clone().lerp(b, 0.5), turn, new T.Vector3(r, length, r)));
     mesh.setColorAt(i, color.set(c));
   });
+  mesh.userData.flightRod = 1;
   mesh.name = "Huron and Concord avenues · illustrative trolley wires";
   return mesh;
 }

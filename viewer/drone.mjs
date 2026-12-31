@@ -80,7 +80,7 @@ function poweredFlight(d, stick, dt, survey, highFlight) {
   d.roll += ((d.landed ? 0 : Math.atan((px * c - py * s) / G)) - d.roll) * tilt;
 }
 
-export function flyDrone(from, stick, dt, survey, highFlight = false) {
+export function flyDrone(from, stick, dt, survey, highFlight = false, contacts = null) {
   const d = { damage: 0, ...from };
   if (d.crashed) return d;
   const here = (x, y) => column(survey(x, y), d.z);
@@ -101,7 +101,8 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
   d.bumped = false;
   const steps = Math.max(1, Math.ceil(Math.hypot(d.vx, d.vy, d.vz) * dt));
   for (let i = 0, h = dt / steps; i < steps; i++) {
-    const inside = here(d.x, d.y).solid;
+    const inside = here(d.x, d.y).solid, z = d.z;
+    const start = contacts && { x: d.x, y: d.y, z };
     for (const [axis, speed] of [["x", "vx"], ["y", "vy"]]) {
       if (!d[speed]) continue;
       const next = { x: d.x, y: d.y };
@@ -115,8 +116,10 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
         d.bumped = true;
       } else d[axis] = next[axis];
     }
-    const spot = survey(d.x, d.y), { land } = spot, { floor, ceiling } = column(spot, d.z);
     d.z += d.vz * h;
+    contacts?.(start, d, i / steps, (i + 1) / steps);
+    if (d.crashed) return d;
+    const spot = survey(d.x, d.y), { land } = spot, { floor, ceiling } = column(spot, z);
     const high = Math.min(land + (highFlight ? AIR_CEILING : CEILING), ceiling - GEAR);
     if (d.z > high) {
       d.z = Math.max(floor + GEAR, high);
@@ -154,7 +157,7 @@ export function flyDrone(from, stick, dt, survey, highFlight = false) {
   return d;
 }
 
-// A normal exit drops the pilot on the nearest street. Water contact
+// A normal exit retains the coordinates and camera direction. Water contact
 // returns to the launch position and heading, even after orbiting.
 export function droneExit({ craft, pose, yaw, orbit }) {
   return craft.splash ? [craft.home, craft.homeYaw] : [pose.at, yaw + orbit];

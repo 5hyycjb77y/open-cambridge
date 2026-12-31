@@ -577,7 +577,7 @@
         body:not([data-racing]) #droneBar {top:123px}
       }
       #droneBar button {padding:8px 12px;min-height:36px;font-size:13px;background:#dfe9db;color:var(--pine);border-radius:9px;white-space:nowrap}
-      #droneBar #spotFlight[hidden] {display:none}
+      #droneBar :is(#spotFlight,#droneReturn)[hidden] {display:none}
       #droneBar #spotFlight[aria-pressed=true] {background:var(--pine);color:white}
       @media (max-width:380px){#droneBar button{font-size:12px;padding:7px 8px}}
       #droneBar #droneLand {background:var(--pine);color:white}
@@ -1064,6 +1064,15 @@
       #trafficPanel #trafficToggle {flex:1;justify-content:flex-start;min-height:42px;padding:8px 12px;gap:7px;border-radius:15px;font-size:14px}
       #trafficToggle:after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
       #trafficToggle[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
+      /* While driving the folded Traffic control doubles as a speedometer. */
+      #trafficClose:is(button) {width:42px;height:42px;padding:0;border-radius:14px;color:var(--pine);display:grid;place-items:center}
+      #trafficClose:hover,#trafficClose:focus-visible {background:#dfe9db}
+      #trafficHead:has([aria-expanded=false]) #trafficClose,
+      body:not([data-driving]) :is(#trafficClose,#trafficSpeed),
+      #trafficHead:has([aria-expanded=true]) #trafficSpeed,
+      body[data-driving] #trafficHead:has([aria-expanded=false]) #carClock {display:none}
+      #trafficSpeed {font-variant-numeric:tabular-nums;color:var(--pine);white-space:nowrap;padding:3px 6px;background:#dfe9db;border-radius:8px}
+      body[data-driving] #trafficHead:has([aria-expanded=false]) {padding-right:0}
       #carClock,#trafficTime {color:var(--pine);font-variant-numeric:tabular-nums}
       #carClock {padding-right:6px;font-size:14px}
       #trafficTime {min-width:0;width:124px;height:34px;padding:3px 6px;font-size:14px;font-weight:600;
@@ -2142,9 +2151,12 @@
     </div>
     <section id="trafficPanel" class="card" aria-label="Simulated traffic" hidden>
       <div id="trafficHead">
-        <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">Traffic</button>
+        <button id="trafficToggle" type="button" aria-expanded="false" aria-controls="trafficBody" title="Show traffic controls">Traffic <span id="trafficSpeed"></span></button>
         <input id="trafficTime" type="time" step="60" aria-label="Traffic time" title="Set traffic time">
         <b id="carClock" hidden></b>
+        <button type="button" id="trafficClose" aria-controls="trafficBody" aria-label="Close traffic details" title="Close traffic details (Esc)">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M4 14L14 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div id="trafficBody" hidden>
         <div id="trafficSchedule">
@@ -2314,7 +2326,7 @@
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
       <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div><div><dt>Health</dt><dd><b id="droneHealth">100</b>%</dd></div></dl>
-      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button><a href="region/" target="_blank" rel="noopener" title="Regional map sources and limits">Map credits</a></div>
+      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button" title="Land and walk at this spot">Land</button><button id="droneReturn" hidden type="button">Return to launch</button><a href="region/" target="_blank" rel="noopener" title="Regional map sources and limits">Map credits</a></div>
       <p><span><kbd>W</kbd><kbd>S</kbd> up, down</span><span><kbd>A</kbd><kbd>D</kbd> turn</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly</span><span><kbd>Shift</kbd> sport</span><span><kbd>V</kbd> camera</span></p>
     </section>
     <div id="dronePads" role="group" aria-label="Fly the drone">

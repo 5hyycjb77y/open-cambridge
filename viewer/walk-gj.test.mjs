@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { offsetLine } from "./walk-gj.js";
+import { gunzipSync } from "node:zlib";
+import { Group } from "three";
+import { offsetLine, walkGrandJunction } from "./walk-gj.js";
+import { createTerrain } from "./terrain.js";
+import { walkSurface } from "./walk-surface.mjs";
+import { drive, takeWheel } from "./take-wheel.mjs";
 import { onRailBridge, seatTrack, track } from "./bu-bridge.mjs";
 import { stopTimes, positionAt, tripsAt, trainsAt } from "./gj-sim.js";
 
@@ -81,5 +86,56 @@ test("the actual proposal line fits each BU railway bay in one- and two-track vi
       const across = ((y - a[1]) * dx - (x - a[0]) * dy) / length;
       assert.ok(Math.abs(across - bay * 17) < 0.5, `bay ${bay} at ${across} ft`);
     }
+  }
+});
+
+test("a model Grand Junction train strikes a driver at the Broadway crossing on its rendered grade", async t => {
+  const previous = { document: globalThis.document, location: globalThis.location };
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+  });
+  // The station labels and lights need a canvas. The geometry and
+  // crossing coordinates come from the same checked-in data as Walk.
+  const context = new Proxy({
+    measureText: () => ({ width: 100 }), createRadialGradient: () => ({ addColorStop() {} }),
+  }, { get: (target, key) => target[key] ?? (() => {}) });
+  globalThis.document = { createElement: () => ({ getContext: () => context }) };
+  globalThis.location = { search: "" };
+  const read = name => readFileSync(new URL("../" + name, import.meta.url));
+  t.mock.method(globalThis, "fetch", async name => new Response(read(name)));
+  const { water } = JSON.parse(gunzipSync(read("walk/sites.dat")));
+  const terrain = walkSurface(createTerrain(JSON.parse(read("data/terrain.json")), water));
+  terrain.enabled = terrain.raised = true;
+  const rail = await walkGrandJunction(new Group(), water, () => terrain);
+  rail.visible = true;
+  rail.setClock({ play: false });
+  // Distance along the offset northbound track at the street centerline.
+  const at = 10400.4;
+  rail.setHero(at);
+  const [x, , south] = rail.heroPoint(0), y = -south;
+  assert.ok(Math.hypot(x - 6041.4, y + 4732.2) < 1);
+  for (const rate of [12, 60, 144]) {
+    const dt = 1 / rate, driver = { x, y, dt };
+    rail.setHero(at - 15);
+    rail.update(driver);
+    const car = takeWheel({ x, y, heading: -1.13 }, 0, 15.5, "sedan");
+    let hits = 0;
+    for (let i = 1; i <= .75 * rate; i++) {
+      rail.setHero(at - 15 + 34 * i * dt);
+      rail.update(driver);
+      const before = { x: car.x, y: car.y };
+      drive(car, {}, dt, null, [], () => true, null, terrain.elevationAt, rail.bodies);
+      if (car.bumped) hits++;
+      assert.ok(Math.hypot(car.x - before.x, car.y - before.y) < 38 * dt);
+    }
+    assert.equal(hits, 1);
+    assert.ok(car.damage.left > .66 && car.damage.left < .72 && !car.clearance);
+    assert.ok(Math.abs(Math.hypot(car.x - x, car.y - y) - 15) < .5);
+    rail.setHero(at + 11, "emu", 2, true);
+    rail.update(driver);
+    assert.equal(rail.bodies.length, 0);
   }
 });

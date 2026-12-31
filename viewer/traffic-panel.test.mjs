@@ -75,6 +75,28 @@ test("one Traffic button starts folded, reopens to either ride and never changes
   assert.deepEqual(changes, []);
 });
 
+test("the driver can dismiss details, keep moving and reopen them from the speed control", t => {
+  const { $, panel, state, changes } = setup(t);
+  state.ride = "car";
+  panel.open("car");
+  let focused = false;
+  $("trafficToggle").focus = () => { focused = true; };
+  $("trafficClose").onclick();
+  assert.equal(focused, true);
+  assert.equal($("trafficBody").hidden, true);
+  assert.equal($("trafficToggle")["aria-expanded"], "false");
+  for (let i = 0; i < 12; i++) {
+    state.cars.minute++;
+    panel.update();
+    assert.equal(panel.expanded, false);
+    assert.equal(state.ride, "car");
+  }
+  $("trafficToggle").onclick();
+  assert.equal(panel.expanded, true);
+  assert.equal($("carClock").textContent, "5:42 PM");
+  assert.deepEqual(changes, []);
+});
+
 test("one slider, date and Now keep both models together, including weekends", t => {
   const { $, state, changes } = setup(t);
   $("trafficToggle").onclick();
