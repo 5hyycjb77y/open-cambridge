@@ -19,7 +19,7 @@ export const meta = {
 //   scan      for "match": what scan.py printed, as text
 //   rows      for "model": [{ row, note }]. The note is what the matcher found
 //   model, thinking   what to record as the reader, for "model"
-//   workers           optional concurrency limit (default 8; increase on larger machines)
+//   workers           optional concurrency limit (default 8; use fewer on a smaller computer)
 //   maxRounds         optional review/fix round cap (default 2; use 1 when quota is tight)
 // Afterwards, run tools/neighbors.py on all the rows: no agent here compares attached houses.
 // Rows must already be prepared. Nothing here saves, commits, pushes or uses the network.
