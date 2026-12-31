@@ -41,6 +41,7 @@ export { longyWall } from "../longy-wall.mjs";
 export { concordHiker, nearHiker } from "../concord-hiker.mjs";
 export { downeySquare } from "../downey-square.mjs";
 export { cambridgeCommon, nearCircle } from "../cambridge-common.mjs";
+export { longfellowLift, longfellowPark, nearLongfellowPark } from "../longfellow-park.mjs";
 export { jfkPark, nearPark } from "../jfk-park.mjs";
 export { sheltersAt, railingRest, riverPath, matchingRailings } from "../river-path.mjs";
 export { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "../pilot.js";

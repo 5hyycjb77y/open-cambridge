@@ -35,6 +35,7 @@ import * as saintJohn from "./district-st-john.mjs";
 import * as longfellow from "./district-longfellow.mjs";
 import * as skatingClub from "./district-skating-club.mjs";
 import { fences as parkFences, walls as parkWalls } from "./jfk-park.mjs";
+import { fences as longfellowFences, walls as longfellowWalls } from "./longfellow-park.mjs";
 import { fences as aldenFences, walls as aldenWalls } from "./alden-park.mjs";
 import { fences as fieldFences } from "./sacramento-field.mjs";
 import { higherEd } from "./higher-ed/index.mjs";
@@ -211,6 +212,10 @@ const churchFences = new Map([
 // The former schoolyard wall runs through the new lobby on Vassal Lane.
 const schoolWall = [-75857,22943,-75847,22658,-75314,22410,-75195,22497];
 export function stationWork(sites, id, kind, path) {
+  if (kind?.endsWith("WALL") && sites?.longfellowPark && longfellowWalls.has(id)) {
+    const wall = longfellowWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (kind?.endsWith("WALL") && sites?.park && parkWalls.has(id)) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
@@ -253,6 +258,7 @@ export function stationWork(sites, id, kind, path) {
   if (sites.hiker && hikerFences.has(id)) fence = hikerFences.get(id);
   if (sites.common && commonFences.has(id)) fence = commonFences.get(id);
   if (longfellow.fences.has(id) && sites.get(8639)?.lattice) fence = longfellow.fences.get(id);
+  if (sites.longfellowPark && longfellowFences.has(id)) fence = longfellowFences.get(id);
   if (sites.park && parkFences.has(id)) fence = parkFences.get(id);
   if (sites.alden && aldenFences.has(id)) fence = aldenFences.get(id);
   if (sites.field && fieldFences.has(id)) fence = fieldFences.get(id);

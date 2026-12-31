@@ -166,6 +166,7 @@ import { labelMaterials } from "./label-materials.mjs";
 // These arrive in packs, after the first view asks for them (walk-packs.mjs).
 import * as packs from "./walk-packs.mjs";
 import {
+  longfellowLift, longfellowPark, nearLongfellowPark,
   aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
@@ -2720,6 +2721,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
     frontages.park = nearPark(x, y);
+    frontages.longfellowPark = nearLongfellowPark(x, y);
     frontages.alden = nearAlden(x, y);
     frontages.field = nearField(x, y);
   }
@@ -2903,6 +2905,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
     jfkPark(g, x, y, terrain);
+    stage.longfellowPark = longfellowPark(g, x, y, terrain, nextMats.grass, streets.footpaths);
     aldenPark(g, x, y, terrain);
     sacramentoField(g, x, y, terrain);
   }
@@ -3127,7 +3130,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
-  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null);
+  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null, stage.longfellowPark);
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
@@ -4488,7 +4491,8 @@ function standingHeight(x, y) {
   const ground = ride?.trip ? tripGround(x, y) : terrain.elevationAt(x, y);
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
     : !state.plain && state.districts
-      ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground), fieldLift(x, y)) : 0);
+      ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground),
+          longfellowLift(x, y, terrain, ground), fieldLift(x, y)) : 0);
 }
 let onCampus, costumed = false;
 function syncCostume() {
