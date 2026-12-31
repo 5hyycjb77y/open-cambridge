@@ -579,6 +579,41 @@ class Kit(unittest.TestCase):
                     openings=[dict(on="front A", door=[[1, 1, 5, 9]], glass=False)], fill=False)
         self.assertIs(next(p for p in shorthand.expand(spec, {}) if p["type"] == "door")["glass"], False)
 
+    def test_a_door_can_be_nearly_all_glass_with_small_panes(self):
+        def made(**o):
+            b = object.__new__(build.Building)
+            b.boxes, b.holes, b.out = {}, [], {}
+            b.add = lambda name, material, src, m: b.out.update({name: m})
+            b.door(dict(name="d", type="door", wall="front", at=0, box=[0, 3, 0, 7], trim="none", **{"from": "photo"}, **o))
+            return b.out
+
+        def shown(door):  # the open part of the front of the door, in square feet
+            t = build.as_mesh(door["d"])
+            front = (t.face_normals[:, 0] < -0.99) & (t.triangles[:, :, 0].max(1) < 0.21)
+            return 21 - t.area_faces[front].sum()
+
+        self.assertAlmostEqual(shown(made(glass_from=0, glass_inset=0.25)), 2.5 * 6.5, 3)
+        self.assertAlmostEqual(shown(made(glass_from=0, glass_inset=0.25, grid=[2, 3])), (2.5 - 0.07) * (6.5 - 0.14), 3)
+        self.assertAlmostEqual(shown(made()), 2 * (7 * 0.45 - 0.5), 3)
+        self.assertEqual(made()["d glass"].bounding_box(), made(grid=[2, 2])["d glass"].bounding_box())
+        x0, y0, z0, x1, y1, z1 = made(glass_from=0, glass_inset=0.25)["d glass"].bounding_box()
+        np.testing.assert_allclose([y0, y1, z0, z1], [0.15, 2.85, 0.15, 6.85], atol=1e-6)
+        for bad in (dict(glass_inset=0.1), dict(glass_inset=1.5), dict(glass_inset="wide"), dict(glass_inset=True), dict(grid=2), dict(grid=[[1, 2], [1, 2]])):
+            with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                made(**bad)
+
+    def test_a_door_in_openings_keeps_its_glass_and_only_its_own_grid(self):
+        def door(**o):
+            spec = dict(corners={}, photos={"photo-0": {}}, parts=[dict(type="mass", name="A", area=[-10, 10, -8, 8], top=20)],
+                        openings=[dict(on="front A", door=[[1, 1, 5, 9]], glass_from=0.1, glass_inset=0.2, grid=[2, 3], **o)], fill=False)
+            return {p["type"]: p for p in shorthand.expand(spec, {})}
+
+        alone, beside = door(), door(px=[[8, 1, 12, 9]])
+        self.assertEqual([alone["door"][k] for k in ("glass_from", "glass_inset", "grid")], [0.1, 0.2, [2, 3]])
+        self.assertNotIn("grid", beside["door"])
+        self.assertEqual(beside["window"]["grid"], [2, 3])
+        self.assertNotIn("glass_from", beside["window"])
+
     def test_door_glass_does_not_share_a_plane_with_the_door(self):
         """Two faces in one plane flicker. The pane belongs between the recessed face and the front of the door."""
         for wall, (ax, sg) in build.SIDE.items():

@@ -118,7 +118,7 @@ Top level `paint` colors a stretch of a mass between two heights: `[{"on": "A", 
 | `window` | `wall`, `at`, and `px` `["photo-0", u0, v0, u1, v1]` (top left, bottom right) or `box` `[from, to, bottom, top]` in feet |
 | `windows` | the same window repeated: `wall`, `at`, `centers`, `width`, `z` |
 | `fill` | like `windows`, always marked as a guess. For walls no photo shows |
-| `door` | `wall`, `at`, `px` or `box`. Optional `glass` (`false` for a solid door), `glass_from` (0 to 1, how far up the glass starts; 0.55 if left out), `trim`, `turn` `[x, y, deg]` (angled walls) |
+| `door` | `wall`, `at`, `px` or `box`. Optional `glass` (`false` for a solid door), `glass_from` (0 to 1, how far up the glass starts; 0.55 if left out), `glass_inset` (feet of door around the glass; 0.5 if left out), `grid` `[across, up]`, `trim`, `turn` `[x, y, deg]` (angled walls) |
 
 Window options: `panes` (a count, or relative widths such as `[1, 1.6, 1]`), `post` (width between panes), `style` (`hung` or `casement`), `grid` `[across, up]`, `both` (grid in both sashes), `trim` (`casing`, `sill`, `stone`, `keystone`, `none`), `lintel` (height, with `stone`).
 
@@ -182,7 +182,7 @@ Four things earlier models ran into:
 
 - Windows and doors are cut only into a `mass`. Behind the face of a `block` they are buried. So make a recessed panel with a door in it a `mass`, and lay thin cladding as strips around the openings.
 - A window's frame takes 0.16 ft on every side, even with `"trim": "none"`. The casing takes another 0.36 ft.
-- A door's glass always starts 0.5 ft in from its sides and top, and a door ignores `grid`. For a door that is nearly all glass, use a `window` down to the floor.
+- For a door that is nearly all glass, set `"glass_from": 0` and `"glass_inset": 0.25`. Keep it a `door`: a `window` down to the floor gets no landing or steps, and `backs.py` doesn't count it as a way out.
 - **Small lights.** The kit leaves out a marked opening under about 0.6 ft wide or 1 ft tall, and `apply_row.py` says so. For a transom or a row of tiny panes, mark one window around all of them with a `grid`, or use a thin `block` with `"material": "glass"`.
 - The post between joined windows is trim-colored when there is a casing. If it is dark in the photo, tint it: `"trim on *window* post": "#33302c"` in `colors`. For sliding windows, use `"style": "casement"`.
 - Next to a corner, or on a wall seen at a steep angle, the casing can run past the wall. Use `"trim": "none"` there and a thinner `post`.

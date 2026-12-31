@@ -60,8 +60,9 @@ def ignored(spec, r):
             if name not in drafted:
                 yield f"{key}: no drafted part is called {name!r}, so nothing changed. See part.py DIR list for exact names"
     for o in [o for m in [r, *r.get("more", [])] for o in m.get("openings", [])]:
-        if "glass_from" in o:
-            yield f"openings, {o.get('on')}: glass_from does nothing here. Add that door under parts instead"
+        for key in ("glass_from", "glass_inset"):
+            if key in o and not o.get("door"):
+                yield f"openings, {o.get('on')}: {key} is only for doors, and this entry has none"
 
 
 def apply(spec, r):

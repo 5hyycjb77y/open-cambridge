@@ -227,7 +227,7 @@ class Guide(unittest.TestCase):
         import apply
 
         spec = {"parts": [{"name": "steps 1"}]}
-        reading = {"drop": ["steps 1", "steps *"], "set": {"bay 9": {}}, "openings": [{"on": "front A", "glass_from": 0.2}]}
+        reading = {"drop": ["steps 1", "steps *"], "set": {"bay 9": {}}, "openings": [{"on": "front A", "glass_from": 0.2}, {"on": "back A", "door": [[0, 0, 1, 1]], "glass_from": 0.2}]}
         self.assertEqual([line.split(":")[0] for line in apply.ignored(spec, reading)], ["drop", "set", "openings, front A"])
 
     def test_corners_next_door_need_a_clear_height(self):

@@ -40,7 +40,7 @@
 | `corners renamed to fit` | The kit changed a corner name for you. Check that it was right |
 | `LOOK: the glass of ... overlaps` | Two windows are drawn over each other. Usually one is an automatic guess: put its wall in `blank`. If both are real, correct their edges |
 | `LOOK: drop: no drafted part is called`, or `set:` | The name must match exactly, and `*` doesn't work. `part.py DIR list` prints the names |
-| `LOOK: openings, ...: glass_from does nothing here` | Take that door out of `openings` and add it under `parts` |
+| `LOOK: openings, ...: glass_from is only for doors` | Move it to the entry that lists the door |
 | `LOOK: no camera was solved` | Add marks |
 | `was changed after the last build` | `reading.json` is newer than the model. Run `apply_row.py`, look at the pictures again, then save |
 | `doesn't rebuild the same`, `no longer builds as saved` | Look for `steps` marked `guess`. The kit chooses their number from the height above the ground, and a tiny rounding can add or remove one. Give them `to`, the height of the ground at their foot in feet. Then build and save again |
@@ -62,7 +62,7 @@
 
 ## Known gaps
 
-- For a solid door, put `"glass": false` in its `openings` entry. `glass_from` is ignored there. To set where the glass starts, add the door under `parts` and leave it out of `openings`.
+- For a solid door, put `"glass": false` in its `openings` entry. To set where the glass starts, use `glass_from`, and for how close it comes to the edges, `glass_inset`.
 - If you list no window on the slanted side of a bay, the kit copies the front ones and labels them as seen in the photo. Say so in `unresolved`.
 - Recessed entries, angled buildings and fronts behind trees often need a stronger AI model or a person.
 - A building that already has a model may also be packed for Walk. If you replace its spec, `test_records.py` fails until a maintainer packs it again.

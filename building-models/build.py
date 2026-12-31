@@ -86,7 +86,13 @@ def fitted_door(p, b):
         raise SystemExit(f'{p["name"]}: "glass" is true or false. Set where the glass starts with "glass_from"')
     if p.get("glass") is False:
         return p
-    most = 1 - 0.6 / high
+    grid, inset = p.get("grid", [0, 0]), p.get("glass_inset", 0.5)
+    if np.shape(grid) != (2,):
+        raise SystemExit(f'{p["name"]}: "grid" on a door is [across, up]')
+    widest = round(min(wide, high) / 2 - 0.1, 2)
+    if isinstance(inset, bool) or not isinstance(inset, (int, float)) or ("glass_inset" in p and not 0.15 <= inset <= widest):
+        raise SystemExit(f'{p["name"]}: "glass_inset" is in feet, from 0.15 to {widest} on this door')
+    most = 1 - (inset + 0.1) / high
     if p.get("glass_from", 0.55) > most:
         print(f'{p["name"]}: "glass_from" {p["glass_from"]} leaves no glass, so it is {most:.2f}. For a solid door, use "glass": false')
         p = {**p, "glass_from": most}
@@ -491,9 +497,17 @@ class Building:
         if p.get("glass") is False:
             s.add(p["name"], "door", src, leaf)
             return
-        gl = on(u0 + 0.5, u1 - 0.5, -0.3, 0.5, z0 + (z1 - z0) * p.get("glass_from", 0.55), z1 - 0.5)
-        s.add(p["name"], "door", src, leaf - gl)
-        s.add(p["name"] + " glass", "glass", src, on(u0 + 0.4, u1 - 0.4, -0.42, -0.24, z0 + 0.5, z1 - 0.4))
+        i, low = p.get("glass_inset", 0.5), z0 + (z1 - z0) * p.get("glass_from", 0.55)
+        if "glass_inset" in p:
+            low = max(low, z0 + i)
+        a, b, top = u0 + i, u1 - i, z1 - i
+        leaf -= on(a, b, -0.3, 0.5, low, top)
+        nx, nz = p.get("grid", [0, 0])
+        bars = [on(m - 0.035, m + 0.035, -0.3, -0.2, low, top) for m in (a + (b - a) * j / nx for j in range(1, nx))]
+        bars += [on(a, b, -0.3, -0.2, m - 0.035, m + 0.035) for m in (low + (top - low) * j / nz for j in range(1, nz))]
+        s.add(p["name"], "door", src, total([leaf, *bars]) if bars else leaf)
+        s.add(p["name"] + " glass", "glass", src, on(a - 0.1, b + 0.1, -0.42, -0.24, min(z0 + 0.5, low - 0.1), top + 0.1) if "glass_inset" in p
+              else on(u0 + 0.4, u1 - 0.4, -0.42, -0.24, z0 + 0.5, z1 - 0.4))
 
     def dormer(s, p):
         """Front face on a side; peak: triangle, arc, shed or flat."""
