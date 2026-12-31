@@ -7014,6 +7014,8 @@ function controls(locate) {
   addEventListener("keydown", (e) => {
     if ($("timeMachine").contains(e.target)) return;
     if (e.key === "Escape") {
+      // Let the native dialog dismiss itself without also ending the ride.
+      if ($("rideMenu").open) return;
       if (skyMenu.isOpen) return skyMenu.close(true);
       for (const menu of [$("views"), $("placeSettings"), $("meet")]) {
         if (menu.open) {
