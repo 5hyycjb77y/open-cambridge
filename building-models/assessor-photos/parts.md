@@ -206,6 +206,13 @@ Four things earlier models ran into:
 - For a plain sloping handrail, use a thin `coping` whose `top` is `{"planes": [[slope, 0, height]]}`, where `height` is its height at x = 0.
 - For a valley between two ridges, make two masses that overlap. One list of `planes` can't do it, because the lowest plane wins.
 - Entries in `paint` apply in order, and the first one to reach a surface keeps it. Put an entry for one side before an entry for the whole mass.
+- A `rail` takes only a 2-endpoint `line` (not a polyline) and accepts `material`. Its bars start slightly above `z`, so extend supporting `column` posts through `z + h` to avoid a `Touches nothing` warning.
+- `lattice` ignores `material` and always renders with material `"lattice"`: tint it through `"colors": {"lattice": "#..."}`.
+- A `block`'s `cap` sits inside the top `h` ft of `z`, not above `z`.
+- `steps` without a separate porch mass omits the `k=0` landing, so add a separate landing block with `to=` matching walkway lidar.
+- Window glass sits about 0.24 ft behind `at`. Keep dormer faces at least 0.3 ft proud of a steep mansard slope so the roof slab does not bleed into the glass.
+- `paint` `"wall"` slices use a fixed 0.2 ft axis-aligned slab (angled walls need explicit bounds) and span the full wall width (use a thin block for a partial header band).
+- Setting `"align": false` on a photo keeps marks-only `k1` radial distortion fitting when marks are plentiful.
 - If you replace a drafted mass with several of your own, list their unseen walls in `blank`, or each gets guessed windows.
 
 **Row houses**

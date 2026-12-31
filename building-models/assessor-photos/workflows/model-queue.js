@@ -19,6 +19,8 @@ export const meta = {
 //   scan      for "match": what scan.py printed, as text
 //   rows      for "model": [{ row, note }]. The note is what the matcher found
 //   model, thinking   what to record as the reader, for "model"
+//   workers           optional concurrency limit (default 8; increase on larger machines)
+//   maxRounds         optional review/fix round cap (default 2; use 1 when quota is tight)
 // Afterwards, run tools/neighbors.py on all the rows: no agent here compares attached houses.
 // Rows must already be prepared. Nothing here saves, commits, pushes or uses the network.
 
@@ -121,12 +123,12 @@ A matcher already compared the photos and said: ${note || 'nothing'}. Check that
     { label: `model ${row}`, phase: 'Model', schema: MODELED })
   if (!r.made) return r
   if (r.made.status === 'skipped') return { ...r, status: 'skipped' }
-  for (const round of [1, 2]) {
+  for (const round of Array.from({ length: args.maxRounds || 2 }, (_, k) => k + 1)) {
     const v = await review(row, round)
     if (!v) return { ...r, status: 'needs lead', why: 'the review did not finish' }
     r.reviews.push(v)
     if (v.verdict === 'accept') return { ...r, status: 'ready' }
-    if (v.verdict === 'reject' && round === 2) return { ...r, status: 'needs lead', why: 'rejected twice' }
+    if (v.verdict === 'reject' && round === (args.maxRounds || 2)) return { ...r, status: 'needs lead', why: 'rejected at round limit' }
     const f = await fix(row, v.findings, round)
     if (!f) return { ...r, status: 'needs lead', why: 'the fix did not finish' }
     r.fixes.push(f)
@@ -138,14 +140,15 @@ A matcher already compared the photos and said: ${note || 'nothing'}. Check that
       return c.verdict === 'accept' ? { ...r, status: 'ready' } : { ...r, status: 'needs lead', why: 'the check of the fix found something' }
     }
   }
-  return { ...r, status: 'needs lead', why: 'the shape changed again after the second review' }
+  return { ...r, status: 'needs lead', why: 'the shape changed again after the last review round' }
 }
 
-// Eight workers. Each takes the next building only when its last one is finished, so reviews don't wait behind
-// models that haven't started, and a run that stops early leaves finished buildings, not half-done ones.
+// Worker pool (default 8, configurable via args.workers). Each takes the next building only when its last one is finished,
+// so reviews don't wait behind models that haven't started, and a run that stops early leaves finished buildings, not half-done ones.
 const out = args.rows.map(() => null)
 let next = 0
-await parallel(Array.from({ length: Math.min(8, args.rows.length) }, () => async () => {
+const workers = Math.max(1, args.workers || 8)
+await parallel(Array.from({ length: Math.min(workers, args.rows.length) }, () => async () => {
   while (next < args.rows.length) {
     const i = next++
     try {

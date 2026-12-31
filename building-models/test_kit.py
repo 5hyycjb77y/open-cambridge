@@ -2461,6 +2461,44 @@ class Kit(unittest.TestCase):
         for name in ("garden exit", "blue porch steps"):
             self.assertIs(putnam_grade(name, edges), edges)
 
+    def test_laser_summary_and_box_class_z_ranges(self):
+        import contextlib, io, laser
+
+        # Class-2 ground at 0, class-3 raised courtyard at 3.5, class-6 roof at 20, class-5 chimney at 25 (4 returns).
+        g = np.array([[x, y, 0.0, 2, 1] for x in (-10, 10) for y in (-10, 10)], float)
+        c3 = np.array([[x, y, 3.5, 3, 1] for x in range(-4, 0) for y in range(-2, 0)], float)
+        r = np.array([[x, y, 20.0, 6, 1] for x in range(-8, 9, 4) for y in range(-8, 9, 4)], float)
+        ch = np.array([[0.0, 0.0, 25.0, 5, 1], [0.5, 0.0, 25.1, 5, 1], [0.0, 0.5, 24.9, 5, 1], [0.5, 0.5, 25.0, 5, 1]], float)
+        P = np.vstack([g, c3, r, ch])
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            np.save(d / "points.npy", P)
+            (d / "facts.json").write_text(json.dumps({"footprint": [[[-10, -10], [10, -10], [10, 10], [-10, 10]]]}))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                laser.summary(d)
+            text = out.getvalue()
+            self.assertIn("low veg 8 (z 3.5..3.5)", text)
+            self.assertIn("high veg 4", text)
+            self.assertIn("25.0", text)
+            with contextlib.redirect_stdout(io.StringIO()) as out2:
+                laser.box(P, [-2, 2, -2, 2])
+            self.assertIn("high veg 4 (z 24.9..25.1)", out2.getvalue())
+
+    def test_shorthand_keeps_snap_limit_px(self):
+        import shorthand
+
+        self.assertIn("snap_limit_px", shorthand.KEEP)
+
+    def test_backs_ignores_skylight_and_front_side_phrase(self):
+        import backs
+        import re
+
+        self.assertIsNotNone(re.search(backs.NOT_FLOORS, "roof skylight", re.I))
+        self.assertIsNotNone(re.search(backs.NOT_FLOORS, "center skylight", re.I))
+        s = "The right side of the front window is guessed; no door at the back."
+        self.assertIsNone(re.search(r"\bright\b(?!\s+(?:side\s+)?(?:of\s+the\s+)?(?:front|street))", s, re.I))
+        self.assertIsNotNone(re.search(r"\bno\b[^.;,]*doors?\b", s, re.I))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -119,7 +119,8 @@ With two photos, `review.png` shows the boxes on both, and the summary has a lin
 | Do attached houses agree? | `assessor-photos/tools/neighbors.py ROW ROW` |
 | How big is this opening on that wing or bay? | `photo.py DIR wall "A" U0,V0,U1,V1` |
 | Which roof surfaces are off? | `laser.py DIR score` |
-| What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1`, as numbers. It works before the first build |
+| What did the laser see across the whole building? | `laser.py DIR summary` (footprint, class-2/3 ground levels, flat protrusions down to 4 returns including class 5). Works before the first build |
+| What did the laser see here? | `laser.py DIR box X0 X1 Y0 Y1`, as numbers (shows per-class z ranges). It works before the first build |
 | Is a porch or bay roof missing? | `low_roofs.py DIR` |
 | Where are the corners, in feet? | `assessor-photos/tools/corners.py ROW` |
 | Which roof corners next door could be marks? | `assessor-photos/tools/corners.py ROW --neighbors` |
@@ -130,3 +131,5 @@ With two photos, `review.png` shows the boxes on both, and the summary has a lin
 `part.py` changes only `reading.json`. Run `apply_row.py` again to see the result.
 
 **Two pixel scales.** `marks`, `edges`, `openings`, `bays` and `dormers` in a reading use the pixels of `read.png`. `photo.py`, and any `px` inside `parts`, use the pixels of `photo-0.png`. `apply_row.py` prints the number to multiply by.
+
+**Reading the review pictures.** `photo.py DIR zoom U0 V0 U1 V1` draws the raw photo without red model edges; pass part names to overlay edges. `openings.png` draws recessed and rear openings without occlusion, so verify against `compare.png` or `photo.py zoom` when a parapet or foreground wall sits in front. On raised paved courtyards labeled class 3 in the laser scan, `eye_ft` is measured from lower class-2 rear grade and can read above 4 to 7 ft even when the camera is right.

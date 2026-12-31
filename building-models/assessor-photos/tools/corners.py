@@ -24,6 +24,8 @@ def windows(d, spec):
     boxes = json.loads((d / "solved.json").read_text())["boxes"]
     facts = json.loads((d / "facts.json").read_text())
     print("A window seen in two photos ties them together. Once the first photo's camera is right, use these in the other's marks.")
+    import math
+
     for p in expand(spec, facts, boxes):
         if "px" not in p or p["name"] not in boxes or p.get("hidden"):
             continue
@@ -32,6 +34,10 @@ def windows(d, spec):
         at = (lambda u: (p["at"], u)) if p["wall"] in ("front", "back") else (lambda u: (u, p["at"]))
         for label, u, z in (("top left", left, z1), ("bottom right", right, z0)):
             x, y = at(u)
+            if "turn" in p:
+                tx, ty, deg = p["turn"]
+                c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+                x, y = tx + c * x - s * y, ty + s * x + c * y
             print(f"  [PX, PY, {x:.1f}, {y:.1f}, {z:.1f}]   {label} of {p['name']}, from {p['px'][0]}")
 
 
@@ -75,6 +81,17 @@ def main(row, *flags):
     for name, (x, y, z) in spec["corners"].items():
         print(f"{name:<7} {x:>8.1f} {y:>19.1f} {z:>12.1f}")
     print("\nGround near the building's corners, in feet: " + ", ".join(f"{k} {v:g}" for k, v in ground.items() if v is not None))
+    if (d / "points.npy").exists():
+        import numpy as np
+
+        P = np.load(d / "points.npy")
+        g_vals = [v for v in ground.values() if v is not None]
+        g_ref = float(np.median(g_vals)) if g_vals else 0.0
+        xs = [c[0] for c in spec["corners"].values()]
+        ys = [c[1] for c in spec["corners"].values()]
+        c3 = P[(P[:, 3] == 3) & (P[:, 0] >= min(xs) - 6) & (P[:, 0] <= max(xs) + 6) & (P[:, 1] >= min(ys) - 6) & (P[:, 1] <= max(ys) + 6) & (P[:, 2] >= g_ref + 1.5) & (P[:, 2] <= g_ref + 8.0)]
+        if len(c3) >= 10:
+            print(f"Note: {len(c3)} class-3 returns near the footprint sit at z {c3[:, 2].min():.1f} to {c3[:, 2].max():.1f} ft (possible raised courtyard or terrace; check with laser.py DIR summary).")
     print("\nGround marks. The height is the nearest building corner's, so check it on a slope:")
     for name in spec["corners"]:
         wing, corner = name.split(".")

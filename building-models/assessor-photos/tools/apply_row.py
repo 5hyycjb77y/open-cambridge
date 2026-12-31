@@ -27,14 +27,34 @@ def run(*args):
 
 
 def twice(d, solved):
-    """Pairs of openings read from different photos that land on each other."""
+    """Pairs of openings read from different photos that land on each other in world space."""
+    import numpy as np
     from shorthand import expand
+
+    out = {"front": (-1, 0), "back": (1, 0), "left": (0, 1), "right": (0, -1)}
+
+    def world(p, box):
+        u = (box[0] + box[1]) / 2
+        if "turn" in p:
+            a = np.radians(p["turn"][2])
+            c, s = np.cos(a), np.sin(a)
+            nx, ny = out[p["wall"]]
+            n = (c * nx - s * ny, s * nx + c * ny)
+            at = p.get("at", 0)
+            lx, ly = (at, u) if p["wall"] in ("front", "back") else (u, at)
+            return n, (p["turn"][0] + c * lx - s * ly, p["turn"][1] + s * lx + c * ly)
+        at = p["at"]
+        return out[p["wall"]], ((at, u) if p["wall"] in ("front", "back") else (u, at))
 
     spec, facts = (json.loads((d / n).read_text()) for n in ("spec.json", "facts.json"))
     seen = [p for p in expand(spec, facts, solved["boxes"]) if "px" in p and p["name"] in solved["boxes"] and not p.get("hidden")]
     for i, p in enumerate(seen):
+        np_v, cp = world(p, solved["boxes"][p["name"]])
         for q in seen[i + 1 :]:
-            if p["px"][0] == q["px"][0] or p["wall"] != q["wall"] or abs(p["at"] - q["at"]) > 2:
+            if p["px"][0] == q["px"][0]:
+                continue
+            nq_v, cq = world(q, solved["boxes"][q["name"]])
+            if np_v[0] * nq_v[0] + np_v[1] * nq_v[1] < 0.8 or np.hypot(cp[0] - cq[0], cp[1] - cq[1]) > 2.5:
                 continue
             (a0, a1, b0, b1), (c0, c1, d0, d1) = solved["boxes"][p["name"]], solved["boxes"][q["name"]]
             both = max(0, min(a1, c1) - max(a0, c0)) * max(0, min(b1, d1) - max(b0, d0))
@@ -184,7 +204,9 @@ def main(row, *flags):
         print(f"LOOK: the laser has {len(found)} things standing on the roof that the model lacks. The largest four:")
     for q, have in found[:4]:
         (x0, y0), (x1, y1) = q[:, :2].min(0), q[:, :2].max(0)
-        print(f"LOOK: the laser has {len(q)} points with a flat top at about {sorted(q[:, 2])[len(q) // 2]:.1f} ft, standing on the roof at x {x0:.1f} to {x1:.1f}, y {y0:.1f} to {y1:.1f}. The model covers {have:.0%} of it. Is it a chimney, a hatch or a vent?")
+        from laser import labels as laser_labels
+
+        print(f"LOOK: the laser has {len(q)} points ({laser_labels(q)}) with a flat top at about {sorted(q[:, 2])[len(q) // 2]:.1f} ft, standing on the roof at x {x0:.1f} to {x1:.1f}, y {y0:.1f} to {y1:.1f}. The model covers {have:.0%} of it. Is it a chimney, a hatch or a vent?")
     for name, (w, h) in tiny(d, solved):
         print(f"LOOK: {name} is {w} by {h} ft, too small for openings, so it was left out. The camera isn't at fault. See 'Small lights' in parts.md")
     sizes = {p["file"][:-4]: p["size"] for p in facts["photos"]}

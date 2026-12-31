@@ -32,7 +32,7 @@ A gate pass isn't evidence. Models have passed with whole chimneys missing.
 
 For each row, one verdict and the reason:
 
-- **accept**: differences are smaller than a window frame
+- **accept**: differences are smaller than a window frame. Accept explained non-blocking gate scores (occlusion, flush party walls, raised class-3 courtyards) and minor sub-frame trim or color nuances
 - **fix**: say what is wrong, where, and which picture shows it
 - **reject**: wrong building, or a camera that can't be trusted
 

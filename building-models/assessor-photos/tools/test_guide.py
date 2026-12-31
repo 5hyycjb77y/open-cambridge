@@ -342,6 +342,41 @@ console.log(JSON.stringify({order, most, status: got.rows.map((r) => r.status)})
         self.assertGreaterEqual(2 * len(r["marks"]) + len(r["edges"]), 8)
         self.assertIsInstance(r["notes"], list)
 
+    def test_twice_respects_turn_transforms(self):
+        from unittest import mock
+
+        import apply_row
+        import shorthand
+
+        a = {"type": "window", "name": "bay L", "wall": "right", "at": 0.0, "px": ["photo-0", 0, 0, 10, 10], "turn": [0.0, 5.0, 45.0]}
+        b = {"type": "window", "name": "bay R", "wall": "right", "at": 0.0, "px": ["photo-1", 0, 0, 10, 10], "turn": [0.0, -5.0, -45.0]}
+        solved = {"boxes": {"bay L": [-1.5, 1.5, 4.0, 8.0], "bay R": [-1.5, 1.5, 4.0, 8.0]}}
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "spec.json").write_text("{}")
+            (d / "facts.json").write_text("{}")
+            with mock.patch.object(shorthand, "expand", lambda *_: [a, b]):
+                self.assertEqual(list(apply_row.twice(d, solved)), [])
+
+    def test_corners_windows_applies_turn(self):
+        import contextlib
+        import io
+        from unittest import mock
+
+        import corners
+        import shorthand
+
+        w = {"type": "window", "name": "bay W", "wall": "front", "at": -2.0, "px": ["photo-0", 0, 0, 10, 10], "turn": [10.0, 5.0, 90.0]}
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "solved.json").write_text(json.dumps({"boxes": {"bay W": [-1.0, 1.0, 4.0, 8.0]}}))
+            (d / "facts.json").write_text("{}")
+            with mock.patch.object(shorthand, "expand", lambda *_: [w]), contextlib.redirect_stdout(io.StringIO()) as out:
+                corners.windows(d, {})
+        # Rotate (-2, 1) and (-2, -1) by +90 deg -> (-1, -2) and (1, -2), plus (10, 5) -> (9, 3) and (11, 3).
+        self.assertIn("[PX, PY, 9.0, 3.0, 8.0]", out.getvalue())
+        self.assertIn("[PX, PY, 11.0, 3.0, 4.0]", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

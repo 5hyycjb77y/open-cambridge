@@ -1162,7 +1162,7 @@ def main(d, cfg=None):
         def fitted(new):
             M, E = resolve_obs(new)
             # Keep k1 = 0 during marks-only init when edge_refine runs, so sparse marks never overfit k1.
-            return camera(M, E, focal, size, low, use_k1=(cfg.radial_k1 and not cfg.edge_refine), eye=eye)
+            return camera(M, E, focal, size, low, use_k1=(cfg.radial_k1 and not edge_refine), eye=eye)
 
         im_path = d / f"{name}.png"
         if cfg.enabled and im_path.exists():

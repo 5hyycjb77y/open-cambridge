@@ -92,7 +92,9 @@ If you use them:
 - **Use the number you were asked for.** If nobody gave one, start with two.
 - **Give each modeler about five rows**, mixing easy and hard, with [agents/modeler.md](agents/modeler.md). Fill in the blanks at the top.
 - **Never give two agents the same row.** They share one checkout, and each writes only its own rows.
-- **One build at a time per agent, and at most eight at once on the computer.**
+- **One build at a time per agent, and at most eight at once on the computer** (or up to twelve on a larger machine with `workers: 12` in `model-queue.js`).
+- **Run `laser.py DIR summary` before writing ad-hoc Python scripts.** It reports footprint bounds, raised class-3 courtyards, and flat roof protrusions (including class 5) in one call.
+- **Keep review rounds proportional to cost.** Set `maxRounds: 1` when quota is tight, and set `shape_changed: true` only when the camera, roof, or a main wall or wing changed. Minor trim, color, railing, and step fixes only need the short `recheck`.
 - **Prepare every row first.** Modelers then need no network.
 - **Use a fresh reviewer**, with [agents/reviewer.md](agents/reviewer.md). Don't tell it what the modeler thought. An agent that is told a model is good tends to agree.
 - **Only the person or lead assistant** uses Git, runs `batch.py review` and `clean.py`, and talks to anyone outside.

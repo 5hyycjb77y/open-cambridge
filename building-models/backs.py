@@ -67,7 +67,7 @@ def openings(parts, boxes):
 NOT_FLOORS = (
     r"roof\b(?! deck)|soffit|cornice|ceiling|beam|cap\b|header|step|tread|pier|base|"
     r"foundation|gutter|canopy|hood|belt|skirt|band|trim|frieze|eave|water table|"
-    r"planter|bulkhead|hatch|chimney|window well"
+    r"planter|bulkhead|hatch|chimney|window well|skylight"
 )
 
 
@@ -268,10 +268,10 @@ def main(d):
             told = [
                 s
                 for s in re.split(r"(?<=[.;])\s", words)
-                if re.search(rf"\b{w}\b", s, re.I)
+                if re.search(rf"\b{w}\b(?!\s+(?:side\s+)?(?:of\s+the\s+)?(?:front|street))", s, re.I)
                 and re.search(rf"\b{kind}s?\b", s, re.I)
                 and re.search(r"guess", s, re.I)
-                and not re.search(r"\bno\b[^.]*" + kind + r"[^.]*(model|drawn|added)", s, re.I)
+                and not re.search(r"\bno\b[^.;,]*" + kind + r"s?\b", s, re.I)
             ]
             told = [
                 s
