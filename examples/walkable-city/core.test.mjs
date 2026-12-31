@@ -126,3 +126,21 @@ test('contract inference refuses impossible selected counts and unsupported weak
   const bad=structuredClone(v);edit(bad);assert.equal(contractNote(bad),null);
  }
 });
+
+test('blank field review handoff keeps identities and all observations unknown',()=>{
+ const pilot=JSON.parse(readFileSync(new URL('./crossing.json',import.meta.url)));
+ const template=JSON.parse(readFileSync(new URL('./ramp-field-record-template.json',import.meta.url)));
+ assert.equal(template.schema,'cambridge-ramp-field-record-template/1');
+ assert.equal(template.sourceCommit,pilot.sourceCommit);
+ assert.equal(template.snapshot,pilot.snapshot);
+ assert.deepEqual(template.originUSSurveyFt,pilot.originUSSurveyFt);
+ assert.deepEqual(template.records.map(({id,end,mappedPointM})=>({id,end,point:mappedPointM})),
+   pilot.ramps.filter(r=>r.end).map(({id,end,point})=>({id,end,point})));
+ for(const row of template.records)for(const field of ['observationDate','publicEvidenceUrl','locationBasis','runningSlopePercent','crossSlopePercent','clearWidthMm','lipMm','conditionNote'])assert.strictEqual(row[field],null);
+ const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ assert.match(html,/id="project-history"[^>]*aria-labelledby="project-history-title"/);
+ assert.match(html,/href="\.\/ramp-field-record-template\.json" download/);
+ assert.match(html,/No historical plan is treated as a current observation/);
+ const view=readFileSync(new URL('./view.mjs',import.meta.url),'utf8');
+ assert.ok(!view.includes('ramp-field-record-template')&&!view.includes('project-history'));
+});

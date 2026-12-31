@@ -54,6 +54,19 @@ python3 examples/walkable-city/ramp-inventory.py /path/to/DPW_PedestrianRamps.sh
 
 The script accepts only the reviewed file, SHA-256 `f7b24e75c48670e9d82a8cf1d398cb1fc05a308cfcafe22c40cc757063cfd98c`. If the City updates it, review the new rows before changing the hash.
 
+## Historical project evidence and review handoff
+
+The City’s [Lawn Street Reconstruction project page](https://www.cambridgema.gov/departments/publicworks/cityprojects/2017/lawnstreconstruction) links two April 27, 2017 Stantec drawings as its May 2017 plans. The URL path names Chapter 90 Contract 21, the contract in the two ramp inventory rows. Visual review of each sheet shows the May Street/Lawn Street junction and planned pedestrian features. The north-leg crossing appears in both drawings, with a planned warning panel at each end. The red dashed route they label “Accessible path” crosses May Street about 23 m farther south; it is not the GIS test line. To check, sheet 1 prints survey station 101 (N 2963014.89, E 749655.64) at 1 inch to 20 ft. Measured from there, the test line falls on the drawn north crossing. These are design drawings, **not as-built surveys**. The project page’s May 11, 2017 update describes three planting bump-outs. Two are near this corner, both south of the test line: May Street northbound between Lawn Street and Lawn Court, and the south side of Lawn Street at May. The page also marks the project complete, without naming a completion date.
+
+| Primary source | SHA-256 of PDF reviewed December 31, 2026 UTC |
+|---|---|
+| [Sheet 1, page 1](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/chapter90contract21/lawnst/lawnstsheet1v5reduced.pdf#page=1) | `661a0e0a2d3fce24124c38ad9070d2e4559ac812dcb14742b53a082e6e11bd2c` |
+| [Sheet 2, page 1](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/chapter90contract21/lawnst/lawnstsheet2v5reduced.pdf#page=1) | `8a710210759fed60a5535ca77ce1d5e1f803d3c4526bda482c304fb8810db36a` |
+
+The two design sheets overlap at May Street; neither says which inventory ID is which, nor proves installed or current ramp slopes, dimensions, surface continuity or condition. The project page was read on December 31, 2026 UTC. It has no stable hash, because the site changes hidden fields on every request. No external file is embedded or newly committed. No design line is digitised or joined to the mapped test line. Do not infer a date for the individual ramps from project completion or the DATE code.
+
+The downloadable [blank field record](ramp-field-record-template.json) gives a contributor the existing two ramp IDs and mapped points in the original frame, independently of the historical plans. All observation fields are null. A public source with an observation date, location basis and supported measurements can be reviewed before any unknown changes. One row may be filled while the other remains unknown. The template is not consumed by the evaluator, and does not certify present access.
+
 ## Checks and reproduction
 
 ```sh
