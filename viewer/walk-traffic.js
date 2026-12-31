@@ -346,7 +346,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     aboard = chosen = mine;
     return true;
   }
-  function steer(input, dt, blocked) {
+  function steer(input, dt, blocked, rails) {
     const w = mine.wheel;
     // Riders advance after cars. Test their two paths together there,
     // instead of treating a moving cyclist as a fixed wall here.
@@ -362,7 +362,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       candidates.push([o, body]);
       obstacles.push(body);
     }
-    drive(w, input, dt, road, obstacles, paved, blocked, height);
+    drive(w, input, dt, road, obstacles, paved, blocked, height, rails);
     for (const body of [w, ...obstacles]) if (body.clearance) {
       const forward = body.vx * Math.sin(body.heading) + body.vy * Math.cos(body.heading);
       const pitch = Math.atan(body.vz * Math.sign(forward) / Math.max(20, Math.abs(forward)));

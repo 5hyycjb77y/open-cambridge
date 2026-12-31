@@ -5,6 +5,9 @@ import fleet from "../data/train-fleet.json" with { type: "json" };
 import { runningSurface } from "./rail-finish.mjs";
 import { walkTrains, carsAt, carGeometry, seriesAt, inWater, yawFor, CONSISTS } from "./walk-trains.js";
 import { local, measure } from "./rail.js";
+import { drive, takeWheel } from "./take-wheel.mjs";
+import routes from "../data/service-shapes.json" with { type: "json" };
+import grades from "../data/rail-depth.json" with { type: "json" };
 
 test("cars trail the head along the line and stop at its start", () => {
   const line = [[0, 0], [0, 1000]], cum = measure(line);
@@ -113,7 +116,11 @@ test("a Green Line ride tracks the elevated pivot and tints both halves of each 
   trains.update(x + 700, y, target, colorFor);
   assert.equal(active().length, 1);
   assert.deepEqual([tint(active()[0]), tint(active()[0], 1)], ["25ba94", "e4513d"]);
-  trains.update(x, y, target);
+  const driver = { x, y: y - 130, dt: .05 };
+  trains.update(x, y, target, null, driver);
+  trains.update(x, y, target, null, driver);
+  assert.equal(trains.bodies.length, 4);
+  assert.ok(trains.bodies.every(({ current }) => current.z > 60 && current.length < 40));
   for (const mesh of active()) assert.deepEqual([tint(mesh), tint(mesh, 1)], ["ffffff", "ffffff"]);
   trains.visible = false;
   assert.equal(trains.pose, null);
@@ -141,7 +148,8 @@ test("X-ray ride follows the lead car and ends on stale data or a different trip
   trains.update(x, y, target);
   assert.equal(trains.pose, null, "underground cars unavailable without X-ray");
   trains.xray = true;
-  trains.update(x, y, target, () => "#ffb02e");
+  for (let i = 0; i < 2; i++) trains.update(x, y, target, () => "#ffb02e", { x, y, dt: .05 });
+  assert.equal(trains.bodies.length, 0, "underground X-ray cars do not occupy the street");
   assert.equal(trains.pose.lift, 35);
   assert.equal(trains.pose.depth, 30);
   const ghosts = trains.group.children.filter(m => m.userData.cars && m.count);
@@ -156,4 +164,54 @@ test("X-ray ride follows the lead car and ends on stale data or a different trip
   await poll();
   trains.update(x, y, { ...target, tripId: "next" });
   assert.equal(trains.pose, null);
+});
+
+test("a driven car meets the visible Fitchburg locomotive between two successive reports", async t => {
+  // Successive points on the public service shape. The nose travels
+  // between the reports. It does not jump straight to the second point.
+  const attributes = { longitude: -71.08588025, latitude: 42.37539137, bearing: 100, updated_at: new Date().toISOString() };
+  const target = { route: "CR-Fitchburg", vehicleId: "train", tripId: "fixture" };
+  const vehicle = { id: target.vehicleId, attributes, relationships: {
+    route: { data: { id: target.route } }, trip: { data: { id: target.tripId } },
+  } };
+  const sources = {
+    "data/service-shapes.json": routes, "data/rail-depth.json": grades, "data/train-fleet.json": fleet,
+  };
+  t.mock.method(globalThis, "fetch", async url => Response.json(sources[url] ?? { data: [vehicle] }));
+  let poll;
+  t.mock.method(globalThis, "setTimeout", fn => { poll = fn; });
+  const trains = await walkTrains(new Group(), [], { enabled: true, elevationAt: () => 13 });
+  trains.visible = true;
+  t.after(() => { trains.visible = false; });
+  await new Promise(resolve => setImmediate(resolve));
+  const x = 7078, y = -908, dt = 1 / 30;
+  const render = () => trains.update(x, y, target, null, { x, y, dt });
+  render();
+  assert.equal(trains.bodies.length, 0);
+  attributes.longitude = -71.08480089;
+  attributes.latitude = 42.37524945;
+  await poll();
+  const car = takeWheel({ x, y, heading: 0 }, 0, 15.5, "sedan");
+  let hits = 0;
+  for (let i = 0; i < 10; i++) {
+    render();
+    const mesh = trains.group.children.find(m => m.userData.cars?.some(info => info.lead) && m.count);
+    const { old, current } = trains.bodies[0], matrix = mesh.instanceMatrix.array;
+    assert.ok(Math.abs(current.x - matrix[12]) < .001 && Math.abs(current.y + matrix[14]) < .001);
+    assert.ok(Math.abs(current.z - matrix[13]) < .001);
+    assert.ok(Math.hypot(current.x - old.x, current.y - old.y) <= 90 * dt + .01);
+    drive(car, {}, dt, null, [], () => true, null, () => 13, trains.bodies);
+    if (car.bumped) hits++;
+  }
+  assert.equal(hits, 1);
+  assert.ok(car.x > x + 10 && car.damage.left > .95 && !car.clearance);
+  vehicle.relationships.trip.data.id = "changed";
+  await poll();
+  render();
+  assert.equal(trains.bodies.length, 0);
+  attributes.updated_at = new Date(Date.now() - 180000).toISOString();
+  await poll();
+  render();
+  assert.equal(trains.count, 0);
+  assert.equal(trains.bodies.length, 0);
 });

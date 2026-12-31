@@ -4,6 +4,7 @@
 // Positions are local feet, headings clockwise from north in radians.
 import { advance, newRace } from "./circuit-race.mjs";
 import { startHeight, rollHeight } from "./street-physics.mjs";
+import { railContact } from "./rail-contact.mjs";
 import { collide, move, undamaged } from "./car-contact.mjs";
 
 const CRUISE = 40 * 1.467, FAST = 60 * 1.467; // ft/s, 40 mph, or 60 with boost, so the city can load ahead of the car
@@ -122,7 +123,7 @@ function coast(o, dt, blocked) {
 // lower top speed reached gently, for a car that drives on by itself.
 // Others are {x,y,heading,size,speed,kind}. Only a collision transfers
 // control of scripted traffic to the solver, marked by loose = true.
-export function drive(car, input, seconds, road, others = [], paved = null, blocked = null, height = null) {
+export function drive(car, input, seconds, road, others = [], paved = null, blocked = null, height = null, rails = null) {
   car.bumped = false;
   if (!Number.isFinite(seconds) || seconds <= 0) return car;
   const steps = Math.ceil(seconds * 60), dt = seconds / steps;
@@ -134,6 +135,7 @@ export function drive(car, input, seconds, road, others = [], paved = null, bloc
     o.spin = 0;
   }
   for (let n = 0; n < steps; n++) {
+    const before = rails?.length && { x: car.x, y: car.y, z: car.z, heading: car.heading };
     if (car.clearance) {
       // No grip or braking while airborne. The chassis can still spin.
       move(car, dt, car.spin * dt, blocked);
@@ -155,6 +157,8 @@ export function drive(car, input, seconds, road, others = [], paved = null, bloc
         if (j !== i && (j > i || !b.loose)) collide(a, b, blocked);
       }
     }
+    if (car.railPressure) car.railPressure = max(0, car.railPressure - dt);
+    if (before) railContact(before, car, rails, n / steps, (n + 1) / steps, dt, blocked, height);
     car.speed = sin(car.heading) * car.vx + cos(car.heading) * car.vy;
     car.race.player.speed = max(0, car.speed);
     car.back = max(0, -car.speed);

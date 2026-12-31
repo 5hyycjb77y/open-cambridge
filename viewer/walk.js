@@ -1216,7 +1216,9 @@ function steerCar(dt) {
     Object.assign(input, { boost: false, pace: push ? PUSH : PACE, gas: !brake && !ride.waiting });
     if (thumbs.paused) Object.assign(input, { gas: false, brake: !still });
   }
-  const w = cars.steer(input, dt, carBlocked);
+  const live = trains?.visible && trains.bodies, proposed = gj?.visible && gj.bodies;
+  const rails = live?.length && proposed?.length ? live.concat(proposed) : live?.length ? live : proposed;
+  const w = cars.steer(input, dt, carBlocked, rails);
   // The speed display updates before the next input frame. Remember a stop
   // now, even when the driver releases Brake as soon as the display hits 0.
   if (input.pace && brake && Math.abs(w.speed) < 1.467) ride.waiting = true;
@@ -5443,11 +5445,14 @@ function frame() {
     else if (dir) roam(dir, dt * walkRate(state, 1));
     else if (state.auto) step(dt * walkRate(state, 0));
   }
-  if (trains?.visible && !localView && ((trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
+  // A driver and a passing train share the same simulation step. Other
+  // views keep the lower update rate and the existing live polling clock.
+  const driver = ride?.wheel && !localView ? { ...at(), dt } : null;
+  if (trains?.visible && !localView && (driver || (trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
     trainWait = 0;
     const s = at(), target = ride?.rail ? ride.target : null;
     const [x, y] = target && !ride.pose ? target.at : [s.x, s.y];
-    const n = trains.update(x, y, target, vehicleColor);
+    const n = trains.update(x, y, target, vehicleColor, driver);
     if (trains.error && !trainFailure) notice("Live trains unavailable. Retrying automatically.");
     trainFailure = !!trains.error;
     expireTransitTip(trains, trains.count);
@@ -5468,7 +5473,7 @@ function frame() {
     if (publicArt.update(s.x, s.y)) dirty = true;
   }
   if (gj?.visible && !localView) {
-    gj.update();
+    gj.update(driver);
     dirty = true;
   }
   if (buses?.visible && !localView) {

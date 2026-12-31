@@ -1,3 +1,4 @@
+import { trainBodies } from "./train-bodies.mjs";
 import { runningSurface, trackBuilder } from "./rail-finish.mjs";
 import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 // Live trains in the street view. Positions come from the MBTA V3 API, requested from the browser
@@ -418,7 +419,7 @@ export async function walkTrains(scene, water, terrain, environment) {
   }
 
   let vehicles = [], retrieved = 0, error = null;
-  const drawn = new Map();
+  const drawn = new Map(), contacts = trainBodies();
   const feed = liveSession((next, failure) => {
     vehicles = next.map(v => ({...v, units: fleetCars(v, fleet)}));
     error = failure;
@@ -427,9 +428,10 @@ export async function walkTrains(scene, water, terrain, environment) {
   });
   let last = performance.now(), pose = null;
   // Place every reported train near (x, y). Returns how many are in range.
-  function update(x, y, target, colorFor) {
+  function update(x, y, target, colorFor, driver) {
+    contacts.begin(driver);
     pose = null;
-    const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
+    const now = performance.now(), dt = driver?.dt ?? Math.min(1, (now - last) / 1000);
     last = now;
     count = ghostCount = 0;
     for (const k of kinds.values()) { k.n = k.g = 0; k.solid.userData.cars.length = k.ghost.userData.cars.length = 0; }
@@ -486,6 +488,18 @@ export async function walkTrains(scene, water, terrain, environment) {
           place(mesh, k.n, center, yawFor(hinge.headings[j]), level, undefined, pitch);
         });
         place(k.solid, k.n++, center, yawFor(car.heading), level, undefined, pitch);
+        if (driver && close) {
+          // Use the displayed height, including the Longfellow deck. At a
+          // tram bend each half has its own heading around the same pivot.
+          const key = [vehicle.id, vehicle.tripId, match.index, i, info.label].join("/");
+          const height = spec.width * 1.15 * (car.lead ? spec.lead.tall : spec.tall);
+          if (hinge) hinge.headings.forEach((heading, j) => {
+            const d = (j ? -1 : 1) * car.length / 4, along = d * Math.cos(pitch);
+            contacts.add(key + "/" + j, center[0] + along * Math.sin(heading), center[1] + along * Math.cos(heading),
+              level + d * Math.sin(pitch), heading, pitch, car.length / 2, spec.width, height);
+          });
+          else contacts.add(key, ...center, level, car.heading, pitch, car.length, spec.width, height);
+        }
         k.solid.userData.cars.push(lift > 1 ? { ...info, height: lift } : info);
         count++;
       });
@@ -518,6 +532,7 @@ export async function walkTrains(scene, water, terrain, environment) {
   return {
     group, update, pick, data, fleet, depth: depthData, layTrack,
     get pose() { return pose; },
+    get bodies() { return contacts.bodies; },
     get retrieved() { return retrieved; },
     get error() { return error; },
     set visible(on) {
