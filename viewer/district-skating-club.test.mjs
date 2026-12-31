@@ -3,12 +3,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readCity } from "./context.js";
 import { ensureTiles, shellInputs } from "./houses.js";
+import { insidePolygon } from "./footprint.mjs";
+import { dimensions, wallPlanes } from "./building-geometry.mjs";
+import { districtFrames } from "./district-frames.mjs";
 import { districtStudy } from "./districts.mjs";
 import { studies, draw, roof } from "./district-skating-club.mjs";
 
 const root = new URL("../", import.meta.url);
 globalThis.fetch = async (p) => new Response(readFileSync(new URL(String(p).split("?")[0], root)));
-const { B } = await readCity();
+const { B, streets } = await readCity();
 
 const b = B.find((i) => i[4] === 7713);
 await ensureTiles(...b.box.slice(0, 2));
@@ -53,4 +56,25 @@ test("the sign carries the club's name and year", () => {
   draw({ ...front }, p);
   const text = calls.filter((c) => c[0] === "sign").map((c) => c[6]);
   assert.ok(text.includes("CAMBRIDGE SKATING CLUB") && text.includes("1898"));
+});
+
+test("the garden keeps its fieldstone edge clear of Mount Auburn Street toward Longfellow Park", () => {
+  const walls = wallPlanes(faces, dimensions(faces), b[7]?.[2], b[8]?.[2], null, () => {}).faces;
+  const [{ f }] = districtFrames(b, walls, studies[7713], streets);
+  assert.ok(f.front && Math.abs(f.w - 43.2) < 0.2);
+  // Use the actual paved polygon through the former run of boards.
+  const road = streets.roads.find(poly => insidePolygon(poly, -42100, -12760));
+  assert.ok(road && insidePolygon(road, -41880, -12750));
+  for (const [dist, mobile] of [[44, false], [71, true], [225, false], [325, true]]) {
+    const { p, calls } = recorder();
+    draw({ ...f, fine: dist < 90, dist, mobile }, p);
+    const boxes = calls.filter(([op]) => op === "box");
+    assert.ok(boxes.some(([, , , z]) => z >= 7.4 && z < 7.6), "fieldstone edge");
+    for (const [, x, , z, w, , d] of boxes) {
+      for (const a of [x - w / 2, x, x + w / 2]) for (const t of [z - d / 2, z + d / 2]) {
+        const east = f.X + a * f.u + t * f.v, north = f.Y + a * f.v - t * f.u;
+        assert.ok(!insidePolygon(road, east * 10, north * 10), "road intrusion at " + [east, north]);
+      }
+    }
+  }
 });

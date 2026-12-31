@@ -189,14 +189,6 @@ function garden(f, p) {
   }
   for (const [x, r] of [[-9, 1.9], [-5.2, 2.3], [2, 1.8], [7.4, 2.1], [10.4, 1.5], [25, 1.3], [33.2, 1.9], [38.8, 1.6]])
     for (let i = 0; i < 6; i++) p.column(x + 0.2 * ((i % 3) - 1), -0.4 + i * r * 0.25, 3.9, r * [0.95, 1.12, 1.16, 1.02, 0.78, 0.45][i], r * 0.26, [0x4c6238, 0x5a7340, 0x536a3b][i % 3]);
-  // Cream board fence on the City's line toward Longfellow Park.
-  for (let i = 0; i < 40; i++) {
-    const [x, z] = [53.5 + i * 3.85, 11.2 + i * 0.58];
-    p.box(x, -0.6, z, 3.9, 6.2, 0.2, i % 2 ? 0xd6c6ae : 0xd1c0a7);
-    p.box(x, 5.5, z, 3.9, 0.22, 0.6, 0xc6b498);
-    p.box(x - 1.9, -0.6, z - 0.3, 0.45, 6.4, 0.45, 0xc6b498);
-    if (f.fine && f.dist < 90) for (let k = 1; k < 7; k++) p.box(x - 1.95 + k * 0.56, -0.4, z + 0.12, 0.05, 5.9, 0.03, 0xb09d84);
-  }
 }
 
 // The low wings and the walls toward the rink.

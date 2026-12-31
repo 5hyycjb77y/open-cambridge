@@ -13,8 +13,9 @@ Two photographs taken on December 27, 2026 show dark brown boards with gray brac
 ## What is estimated
 
 - The positions of braces, windows and trim within each wall.
-- The board fence along the street, which follows one photograph rather than a survey.
 - The rink side and both wings, which were not photographed up close. They repeat the street wall's materials.
+
+The earlier board fence projected across the Mount Auburn Street sidewalk and into a travel lane toward Longfellow Park. The illustrated gardens stop at the fieldstone edging. The park railing and the low wall remain separate. The location of any board fence inside the club grounds is unverified.
 
 ## Check it
 
