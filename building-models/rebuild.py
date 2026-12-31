@@ -10,7 +10,8 @@ A record saved with `model.py save --with-build` keeps in "build" what build.py 
   boxes       each opening measured from a photo, in feet on its wall: [from, to, bottom, top]
   footprint   the building's outline, in the record's frame
   neighbors   outlines within 45 ft, which decide where no window is guessed
-  ground      the smoothed ground grid: x and y as [first, last, count], and hundredths of a foot per row
+  ground      the smoothed ground grid: x and y as [first, last, count], and hundredths of a foot per row.
+              Points are 3 ft apart, or 1.5 ft in older records. Each is rebuilt on its own grid
 
 "built" records the bounding box in feet and material areas in square feet at save time. A rebuild whose
 shape differs beyond floating-point tolerance stops so the change can be reviewed before publishing.
@@ -67,20 +68,16 @@ def glb(record):
     x, y = np.meshgrid(np.linspace(*g["x"]), np.linspace(*g["y"]), indexing="ij")
     if z.shape != x.shape:
         raise SystemExit(f"Model {record['row']}: ground grid is {z.shape}, expected {x.shape}")
-    # The saved ground is already smoothed on build.py's exact grid; skip a second blur pass.
-    orig_filter = build.gaussian_filter
-    build.gaussian_filter = lambda arr, *_: arr
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            d = Path(tmp)
-            np.save(d / "points.npy", np.c_[x.ravel(), y.ravel(), z.ravel(), np.full(z.size, 2), np.ones(z.size)])
-            (d / "spec.json").write_text(json.dumps(record["spec"]))
-            (d / "solved.json").write_text(json.dumps(dict(boxes=saved["boxes"])))
-            (d / "facts.json").write_text(json.dumps(dict(footprint=saved["footprint"], around=dict(neighbors=saved["neighbors"]))))
-            build.main(d)
-            return (d / "model.glb").read_bytes()
-    finally:
-        build.gaussian_filter = orig_filter
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        np.save(d / "points.npy", np.c_[x.ravel(), y.ravel(), z.ravel(), np.full(z.size, 2), np.ones(z.size)])
+        (d / "spec.json").write_text(json.dumps(record["spec"]))
+        (d / "solved.json").write_text(json.dumps(dict(boxes=saved["boxes"])))
+        # The saved ground is already smoothed, at whatever spacing it was saved with. build.py uses it as it is.
+        facts = dict(footprint=saved["footprint"], around=dict(neighbors=saved["neighbors"]), ground_grid=dict(x=g["x"], y=g["y"], z=z.tolist()))
+        (d / "facts.json").write_text(json.dumps(facts))
+        build.main(d)
+        return (d / "model.glb").read_bytes()
 
 
 def size(data):

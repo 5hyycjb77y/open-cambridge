@@ -15,7 +15,8 @@ from shapely.geometry import Polygon, box
 SIDE = dict(front=(0, -1), back=(0, 1), left=(1, 1), right=(1, -1))
 # The photo box encloses the opening. Its full sides are not edges to snap to.
 SHAPED_WINDOWS = ("round", "arched", "octagonal", "diamond", "quarter-arch")
-KEEP = ("shutters", "hood", "glass", "panes", "post", "grid", "both", "style", "trim", "lintel", "sill", "snap")
+KEEP = ("shutters", "hood", "glass", "panes", "post", "grid", "both", "style", "trim", "lintel", "sill", "snap", "snap_limit_px")
+KEEP_DOOR = (*KEEP, "glass_from", "glass_inset")
 
 
 def shape(area):
@@ -102,10 +103,13 @@ def expand(spec, facts, boxes=None):
     for o in spec.get("openings", []):
         wall, at, *_ = face(spec, o["on"])
         for kind in ("px", "door"):
+            keep = KEEP_DOOR if kind == "door" else KEEP
+            if kind == "door" and o.get("px"):  # listed with windows, a grid describes the windows
+                keep = [k for k in keep if k != "grid"]
             for q in o.get(kind, []):
                 k = f"{o['on']} {'door' if kind == 'door' else 'window'}"
                 n[k] = n.get(k, 0) + 1
-                parts.append({"type": "door" if kind == "door" else "window", "name": f"{k} {n[k]}", "wall": wall, "at": at, "auto": True, "out": o.get("out", 0), "px": [o.get("photo", photo), *q], "from": "photo", **{k: o[k] for k in KEEP if k in o}})  # fmt: skip
+                parts.append({"type": "door" if kind == "door" else "window", "name": f"{k} {n[k]}", "wall": wall, "at": at, "auto": True, "out": o.get("out", 0), "px": [o.get("photo", photo), *q], "from": "photo", **{k: o[k] for k in keep if k in o}})  # fmt: skip
     for p in parts:  # muntins and sash type by window name; a later, narrower pattern wins
         if p["type"] == "window" and "px" in p:
             for k, o in spec.get("windows", {}).items():

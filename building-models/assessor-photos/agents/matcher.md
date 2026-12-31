@@ -11,8 +11,8 @@ You decide whether each photo shows the building it's supposed to. You don't mod
 
 ## For each row
 
-1. Run `.venv/bin/python building-models/assessor-photos/tools/find.py <row>`. Note other buildings on the lot. The stories and year built may describe one of those.
-2. Look at `building-models/work/maps/<row>.png` if it's there. It shows the laser roof of 2021 under today's outlines, with row numbers. Empty space inside the outline, or roof running past it, means the building has changed. It also shows which building on the lot a photo fits. `read.png` can hide this, because its drafted roof covers the whole outline.
+1. Run `.venv/bin/python building-models/assessor-photos/tools/find.py <row>`. Note other buildings on the lot, this building's own addresses, and any housing permits: a demolition or a new building matters, an alteration may not. The stories and year built may describe one of those.
+2. Look at `building-models/work/maps/<row>.png` if it's there. It shows the laser roof of 2021 under today's outlines, with row numbers. Empty space inside the outline, or roof running past it, means the building has changed. It also shows which building on the lot a photo fits, with streets and lot lines. If `<row>-low.png` is there, it shows porches, steps and bays, which help to tell the houses in a row apart. `read.png` can hide this, because its drafted roof covers the whole outline.
 3. Look at `building-models/work/<row>/read.png`: the photo, and the plan with roof heights in feet.
 4. Compare:
    - **Front:** width against height, bays and porches in the same places as on the plan
@@ -21,6 +21,7 @@ You decide whether each photo shows the building it's supposed to. You don't mod
    - **Every side:** the drafted plan can put the street on the wrong side, above all on rear buildings and corners. Compare the photo with each side of the outline before you say `wrong`
    - **Neighbors:** gaps, attached walls, driveways
    - **House number**, if you can read it, against the address
+   - **Chimneys** in the photo but not on the plan are no reason for `doubt`. The scan often files them as plants
    - **Changes** between the photo, the laser scan of spring 2021 and today's outline. What `scan.py` printed names later building dates and permits. If the building is assessed as built after the photo, say `doubt` at best, even if everything fits: it may have been replaced
 5. If there are several photos, look at every `read-photo-*.png`. Check each one separately, since one may show a different building. Say which is clearest, and whether another shows a wall that one doesn't.
 

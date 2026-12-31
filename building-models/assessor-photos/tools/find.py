@@ -7,13 +7,37 @@
   python find.py --open --street "Chalk St"   only those with a photo and no saved model
 """
 import argparse
+import hashlib
+import os
 import re
+from pathlib import Path
 
-from common import CITY, KIT, accounts, buildings, lots, photos_for
+from common import CITY, COLLECTIONS, KIT, PHOTOS, REPO, accounts, buildings, lots, photos_for, table
+
+LOCAL = "OPEN_CAMBRIDGE_PHOTOS"  # a folder of photos someone saved, with an index.csv. See city-photos.md
 
 
 def plain(s):
     return re.sub(r"\W+", " ", s).lower().strip()
+
+
+def local_photos(row, ids):
+    """Photos in the person's own folder for this row, or for an account on its lot, filed under any row."""
+    folder = Path(os.environ[LOCAL]).expanduser() if os.environ.get(LOCAL) else None
+    if not folder:
+        return []
+    return [(folder / r["file"], r) for r in table(folder / "index.csv")
+            if str(row) in re.findall(r"\d+", r["map_rows"]) or (r["city_account"] and r["city_account"] in ids)]
+
+
+def records(lot, building_id):
+    """This building's own addresses, and housing permits on its lot, from files in this repository."""
+    names = sorted({a["full_addr"] for a in table(REPO / "data/addresses.csv") if building_id and a["building_id"] == building_id})
+    if names:
+        yield "addresses of this building: " + ", ".join(names[:8]) + (f" and {len(names) - 8} more" if names[8:] else "")
+    for p in table(REPO / "housing/inputs/housing-permits.csv"):
+        if p["map_lot"] == lot:
+            yield f"housing permit on the lot, {p['year_permitted'] or 'no year'}: {p['permit_type'] or 'no type'}, net change {p['net_change'] or '?'} homes, {p['address']}"
 
 
 def main():
@@ -56,10 +80,26 @@ def main():
         for p in found:
             years = " and ".join(k[-4:] for k in ("photo_2019", "photo_2021") if p[k] == "1")
             facts = ", ".join(v for v in (p["style"], p["stories"] and p["stories"] + " stories", p["wall"], p["year_built"] and "built " + p["year_built"]) if v)
-            print(f"   photo saved {years}, account {p['property_id']}: {facts or 'no description'}")
+            away = "" if lot in (p["lot"], p["unit_lot"]) else f"   << from lot {p['lot'] or p['unit_lot']}, not this building's main lot, so it may show a neighbor"
+            print(f"   photo saved {years}, account {p['property_id']}: {facts or 'no description'}{away}")
         if not found:
             print("   no saved photo")
         if a.target:
+            same = {}
+            for p in found:
+                for key, name in COLLECTIONS.items():
+                    f = PHOTOS / name / f"{p['property_id']}.jpg"
+                    if p[key] == "1" and f.exists():
+                        same.setdefault(hashlib.sha256(f.read_bytes()).hexdigest(), []).append(f"{name}/{f.name}")
+            for f, r in local_photos(row, {p["property_id"] for p in found}):
+                print(f"   your own copy: {f}, filed under row {r['map_rows']}, account {r['city_account'] or 'unknown'}")
+                if f.exists():
+                    same.setdefault(hashlib.sha256(f.read_bytes()).hexdigest(), []).append(f.name)
+            for names in same.values():
+                if names[1:]:
+                    print(f"   the same picture: {', '.join(names)}")
+            for line in records(lot, all_rows[row]["building_id"]):
+                print(f"   {line}")
             pages = [f"{CITY}/{p['property_id']}" for p in found[:3]]
             print(f"   no usable photo? See city-photos.md. City page: {' or '.join(pages) or CITY + ' and search for the address'}")
     if not shown:

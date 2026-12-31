@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CITY_PHOTOS = "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"
+CITY_PHOTO_FOLDERS = (CITY_PHOTOS, CITY_PHOTOS.replace("/Assess/", "/"))  # the City's pages have used both
 # Other photo collections the project has agreed to use. Adding one is a reviewed change to this file.
 COLLECTIONS = json.loads((Path(__file__).resolve().parent / "photo-sources.json").read_text())
 PHOTO_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*[.](jpg|jpeg|png)", re.I)
@@ -40,7 +41,7 @@ def collection_path(url):
 
 def require_photo_source(photo):
     """A saved camera needs a City photo, or one from a listed collection whose checksum shows if it ever changes."""
-    if photo["url"].startswith(CITY_PHOTOS):
+    if photo["url"].startswith(CITY_PHOTO_FOLDERS):
         return
     if not collection_path(photo["url"]):
         raise ValueError(f"{photo['file']} is not from the City or a collection in photo-sources.json: {photo['url']}")

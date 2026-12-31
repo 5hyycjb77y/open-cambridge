@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Match', detail: 'does each photo show its building?' },
     { title: 'Model', detail: 'one agent per building' },
-    { title: 'Review', detail: 'a fresh agent that did not make the model' },
+    { title: 'Review', detail: 'a fresh agent that did not make the model, and a short check after a small fix' },
     { title: 'Fix', detail: 'only buildings the reviewer sent back' },
   ],
 }
@@ -19,6 +19,9 @@ export const meta = {
 //   scan      for "match": what scan.py printed, as text
 //   rows      for "model": [{ row, note }]. The note is what the matcher found
 //   model, thinking   what to record as the reader, for "model"
+//   workers           optional build concurrency limit (default and maximum 8)
+//   maxRounds         optional review/fix round cap (default 2; use 1 when quota is tight)
+// Afterwards, run tools/neighbors.py on all the rows to catch pairs that were unfinished during review.
 // Rows must already be prepared. Nothing here saves, commits, pushes or uses the network.
 
 const { repo, python, scratch } = args
@@ -94,6 +97,10 @@ ${args.scan || 'not run'}`,
   return { rows, missing, lessons: seen.filter(Boolean).map((s) => s.lesson).filter(Boolean) }
 }
 
+const { workers = 8, maxRounds = 2 } = args
+for (const [name, value] of Object.entries({ workers, maxRounds })) {
+  if (!Number.isSafeInteger(value) || value < 1) throw new Error(`${name} must be a positive integer`)
+}
 const who = `your exact model ID ${args.model}, thinking level ${args.thinking}`
 const review = (row, round) =>
   agent(`${setup('reviewer.md', `rows ${row}`)}\nScratch folder: ${scratch}/review-${row}-${round}.`,
@@ -102,33 +109,59 @@ const fix = (row, findings, round) =>
   agent(`${setup('fixer.md', `row ${row}, ${who}`)}\nScratch folder: ${scratch}/fix-${row}-${round}.\n\nThe reviewer's findings:\n${findings.map((f, i) => `${i + 1}. ${f}`).join('\n')}`,
     { label: `fix ${row}${round > 1 ? ' again' : ''}`, phase: 'Fix', schema: FIXED })
 
-const out = await pipeline(
-  args.rows,
-  ({ row, note }) =>
-    agent(`${setup('modeler.md', `row ${row}, ${who}`)}
+const recheck = (row, findings, done) =>
+  agent(`${setup('reviewer.md', `rows ${row}`)}\nScratch folder: ${scratch}/recheck-${row}.
+This is a short check, not a full review. Another reviewer listed the findings below, and a fixer worked on them. The camera and the main shape didn't change.
+Look only at those places and at whatever stands next to them, in the photo and in the new pictures. Say "accept" if each one is fixed or was refused for a good reason, and nothing beside it broke. Otherwise say "fix" and list only what is still wrong.
+
+The findings:\n${findings.map((f, i) => `${i + 1}. ${f}`).join('\n')}\n\nWhat the fixer says was done. Check it, don't trust it: ${done}`,
+    { label: `check ${row}`, phase: 'Review', schema: REVIEWED })
+
+// One building from start to finish: model, review, then fix if needed.
+async function finish({ row, note }) {
+  const r = { row, status: 'failed', made: null, reviews: [], fixes: [] }
+  r.made = await agent(`${setup('modeler.md', `row ${row}, ${who}`)}
 Scratch folder: ${scratch}/model-${row}.
 Leave out step 8 of the brief. Don't save: the lead saves after the review.
 A matcher already compared the photos and said: ${note || 'nothing'}. Check that yourself.`,
-      { label: `model ${row}`, phase: 'Model', schema: MODELED }),
-  async (made, { row }) => {
-    const r = { row, status: 'failed', made, reviews: [], fixes: [] }
-    if (!made) return r
-    if (made.status === 'skipped') return { ...r, status: 'skipped' }
-    for (const round of [1, 2]) {
-      const v = await review(row, round)
-      if (!v) return { ...r, status: 'needs lead', why: 'the review did not finish' }
-      r.reviews.push(v)
-      if (v.verdict === 'accept') return { ...r, status: 'ready' }
-      if (v.verdict === 'reject' && round === 2) return { ...r, status: 'needs lead', why: 'rejected twice' }
-      const f = await fix(row, v.findings, round)
-      if (!f) return { ...r, status: 'needs lead', why: 'the fix did not finish' }
-      r.fixes.push(f)
-      if (!f.builds) return { ...r, status: 'needs lead', why: 'the last build is not good enough' }
-      if (!f.shape_changed && v.verdict === 'fix') return { ...r, status: 'ready' }
+    { label: `model ${row}`, phase: 'Model', schema: MODELED })
+  if (!r.made) return r
+  if (r.made.status === 'skipped') return { ...r, status: 'skipped' }
+  for (let round = 1; round <= maxRounds; round++) {
+    const v = await review(row, round)
+    if (!v) return { ...r, status: 'needs lead', why: 'the review did not finish' }
+    r.reviews.push(v)
+    if (v.verdict === 'accept') return { ...r, status: 'ready' }
+    if (v.verdict === 'reject' && round === maxRounds) return { ...r, status: 'needs lead', why: 'rejected at round limit' }
+    const f = await fix(row, v.findings, round)
+    if (!f) return { ...r, status: 'needs lead', why: 'the fix did not finish' }
+    r.fixes.push(f)
+    if (!f.builds) return { ...r, status: 'needs lead', why: 'the last build is not good enough' }
+    if (!f.shape_changed && v.verdict === 'fix') {
+      const c = await recheck(row, v.findings, f.done)
+      if (!c) return { ...r, status: 'needs lead', why: 'the check of the fix did not finish' }
+      r.reviews.push(c)
+      return c.verdict === 'accept' ? { ...r, status: 'ready' } : { ...r, status: 'needs lead', why: 'the check of the fix found something' }
     }
-    return { ...r, status: 'needs lead', why: 'the shape changed again after the second review' }
-  },
-)
+  }
+  return { ...r, status: 'needs lead', why: 'the shape changed again after the last review round' }
+}
+
+// Worker pool (default 8, configurable via args.workers). Each takes the next building only when its last one is finished,
+// so reviews don't wait behind models that haven't started, and a run that stops early leaves finished buildings, not half-done ones.
+const out = args.rows.map(() => null)
+let next = 0
+await parallel(Array.from({ length: Math.min(8, workers, args.rows.length) }, () => async () => {
+  while (next < args.rows.length) {
+    const i = next++
+    try {
+      out[i] = await finish(args.rows[i])
+      log(`${args.rows[i].row}: ${out[i].status}`)
+    } catch (e) {
+      out[i] = { row: args.rows[i].row, status: 'failed', why: `an agent stopped with an error: ${e.message}` }
+    }
+  }
+}))
 const rows = out.map((r, i) => r || { row: args.rows[i].row, status: 'failed', why: 'an agent stopped with an error' })
 for (const s of ['ready', 'needs lead', 'skipped', 'failed']) {
   const n = rows.filter((r) => r.status === s)
